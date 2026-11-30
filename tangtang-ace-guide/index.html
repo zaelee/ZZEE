@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#111d35">
+  <title>탕탕에이스 무기 티어표 · 초중후반 가이드</title>
+  <style>
+    :root {
+      --paper: #f5f0e6;
+      --surface: #fffaf1;
+      --surface-strong: #ffffff;
+      --ink: #182033;
+      --muted: #697181;
+      --navy: #111d35;
+      --navy-2: #233856;
+      --orange: #ed6a2b;
+      --orange-pale: #fee1d0;
+      --line: #d9d1c3;
+      --ss: #c63b2e;
+      --s: #d77219;
+      --a: #477048;
+      --b: #46658b;
+      --radius: 1rem;
+      --shadow: 0 1rem 2.5rem rgb(17 29 53 / 9%);
+      --page: 76rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(rgb(17 29 53 / 3%) 1px, transparent 1px) 0 0 / 100% 2rem,
+        var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--orange);
+    }
+
+    :focus-visible {
+      outline: 0.2rem solid var(--orange);
+      outline-offset: 0.2rem;
+    }
+
+    .skip {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 20;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.5rem;
+      background: var(--surface-strong);
+      color: var(--navy);
+      font-weight: 800;
+      transform: translateY(-180%);
+    }
+
+    .skip:focus {
+      transform: translateY(0);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-bottom: 0.4rem solid var(--orange);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 50%;
+    }
+
+    .hero::before {
+      top: -11rem;
+      right: -6rem;
+      width: 28rem;
+      height: 28rem;
+      box-shadow: 0 0 0 4rem rgb(255 255 255 / 3%);
+    }
+
+    .hero::after {
+      right: 12%;
+      bottom: -7rem;
+      width: 13rem;
+      height: 13rem;
+    }
+
+    .hero-inner {
+      width: min(100% - 2rem, var(--page));
+      margin-inline: auto;
+      padding: clamp(3.4rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.25rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.9rem;
+      color: #ffb48d;
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 1.6rem;
+      height: 0.16rem;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      max-width: 13ch;
+      margin: 0;
+      font-size: clamp(2.45rem, 7vw, 5.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    .hero .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.25rem;
+      margin-top: 1.2rem;
+      color: #cbd5e4;
+      font-size: 0.88rem;
+    }
+
+    .quick {
+      width: min(100% - 2rem, var(--page));
+      margin: -1.25rem auto 0;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.8fr repeat(3, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-strong);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .quick h2,
+    .quick article {
+      margin: 0;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .quick h2 {
+      display: grid;
+      place-items: center start;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+    }
+
+    .quick article + article {
+      border-left: 1px solid var(--line);
+    }
+
+    .quick strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .quick p {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgb(245 240 230 / 94%);
+      backdrop-filter: blur(0.7rem);
+    }
+
+    .toc ul {
+      display: flex;
+      width: min(100% - 2rem, var(--page));
+      margin: 0 auto;
+      padding: 0;
+      overflow-x: auto;
+      list-style: none;
+      scrollbar-width: thin;
+    }
+
+    .toc a {
+      display: block;
+      padding: 0.9rem 1.05rem;
+      border-bottom: 0.2rem solid transparent;
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .toc a:hover,
+    .toc a:focus-visible {
+      border-bottom-color: var(--orange);
+      color: var(--orange);
+    }
+
+    main {
+      width: min(100% - 2rem, var(--page));
+      margin-inline: auto;
+      padding-block: clamp(2.75rem, 7vw, 5.5rem);
+    }
+
+    .guide-section {
+      scroll-margin-top: 4.75rem;
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+    }
+
+    .guide-section + .guide-section {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 31rem);
+      gap: 1.5rem 3rem;
+      align-items: end;
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.35rem;
+      color: var(--orange);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .section-head > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .notice {
+      margin-block: 1.5rem 2rem;
+      border-left: 0.32rem solid var(--orange);
+      background: var(--orange-pale);
+      padding: 0.95rem 1.15rem;
+      color: #4c3022;
+      font-size: 0.9rem;
+    }
+
+    .filter-set {
+      border: 0;
+      margin: 0 0 1.75rem;
+      padding: 0;
+    }
+
+    .filter-set legend {
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .filter-set input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .filter-set label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      margin: 0 0.35rem 0.45rem 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 0.35rem 0.85rem;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .filter-set input:checked + label {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .filter-set input:focus-visible + label {
+      outline: 0.2rem solid var(--orange);
+      outline-offset: 0.2rem;
+    }
+
+    #filter-base:checked ~ .tier-list li[data-kind="skin"],
+    #filter-skin:checked ~ .tier-list li[data-kind="base"] {
+      display: none;
+    }
+    .count-base, .count-skin,
+    #filter-base:checked ~ .tier-list .count-all,
+    #filter-skin:checked ~ .tier-list .count-all { display: none; }
+    #filter-base:checked ~ .tier-list .count-base,
+    #filter-skin:checked ~ .tier-list .count-skin { display: block; }
+    .rank-summary { display: grid; gap: 0; margin: 1.1rem 0 2rem; border-top: 2px solid var(--navy); }
+    .rank-summary div { display: grid; grid-template-columns: 3.5rem 1fr; align-items: baseline; gap: 1rem; padding: .6rem .2rem; border-bottom: 1px solid var(--line); }
+    .rank-summary dt { text-align: center; font-weight: 900; }
+    .rank-summary dd { margin: 0; font-weight: 650; }
+    .filter-set { min-inline-size: 0; }
+
+    .tier-list {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .tier-group {
+      display: grid;
+      grid-template-columns: 6.25rem minmax(0, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 0.6rem 1.7rem rgb(17 29 53 / 6%);
+    }
+
+    .tier-group > h3 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      margin: 0;
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+    }
+
+    .tier-group > h3 b {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .tier-group > h3 small {
+      color: #cbd5e4;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .tier-group[data-tier="SS"] > h3 {
+      background: var(--ss);
+    }
+
+    .tier-group[data-tier="S"] > h3 {
+      background: var(--s);
+    }
+
+    .tier-group[data-tier="A"] > h3 {
+      background: var(--a);
+    }
+
+    .tier-group[data-tier="B"] > h3 {
+      background: var(--b);
+    }
+
+    .weapons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .weapons li {
+      min-width: 0;
+      padding: 1.15rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .weapons li:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+
+    .weapons li:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .weapons li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      border-right: 0;
+    }
+
+    .weapon-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.65rem;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+    }
+
+    .weapon-head strong {
+      color: var(--navy);
+      font-size: 1.03rem;
+    }
+
+    .weapon-head span {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .weapons p {
+      margin: 0 0 0.65rem;
+      color: #3a4352;
+      font-size: 0.87rem;
+      line-height: 1.58;
+    }
+
+    .original {
+      color: #315d91;
+      font-size: 0.75rem;
+      font-weight: 750;
+    }
+
+    .table-wrap {
+      max-width: 100%;
+      margin-top: 1.5rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-strong);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.035em;
+      white-space: nowrap;
+    }
+
+    tbody th {
+      min-width: 8.8rem;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    tbody td:nth-child(2),
+    tbody td:nth-child(3) {
+      min-width: 5.4rem;
+    }
+
+    tbody td:last-child {
+      min-width: 16rem;
+    }
+
+    tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+
+    .grade {
+      display: inline-grid;
+      place-items: center;
+      min-width: 2.35rem;
+      min-height: 1.7rem;
+      border-radius: 0.35rem;
+      background: var(--navy-2);
+      color: #fff;
+      padding: 0.12rem 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .grade-ss {
+      background: var(--ss);
+    }
+
+    .grade-s {
+      background: var(--s);
+    }
+
+    .grade-a {
+      background: var(--a);
+    }
+
+    .grade-b {
+      background: var(--b);
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .article-grid article {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-top: 0.3rem solid var(--navy);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 1.25rem;
+      box-shadow: 0 0.7rem 2rem rgb(17 29 53 / 6%);
+    }
+
+    .article-grid h3 {
+      margin: 0 0 0.65rem;
+      color: var(--navy);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .article-grid p,
+    .article-grid ul {
+      margin-top: 0.5rem;
+      color: #414957;
+      font-size: 0.88rem;
+    }
+
+    .article-grid ul {
+      padding-left: 1.2rem;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 0.65rem;
+      margin: 1.5rem 0 0;
+      padding-left: 1.5rem;
+    }
+
+    .source-list li::marker {
+      color: var(--orange);
+      font-weight: 900;
+    }
+
+    .source-list a {
+      color: #315d91;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid rgb(255 255 255 / 16%);
+      background: var(--navy);
+      color: #cbd5e4;
+    }
+
+    footer p {
+      width: min(100% - 2rem, var(--page));
+      margin: 0 auto;
+      padding-block: 1.25rem;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 60rem) {
+      .quick {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .quick h2 {
+        grid-column: 1 / -1;
+        place-items: center;
+        padding-block: 0.65rem;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .article-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 44rem) {
+      .hero-inner,
+      .quick,
+      .toc ul,
+      main,
+      footer p {
+        width: min(100% - 1.25rem, var(--page));
+      }
+
+      .quick {
+        grid-template-columns: 1fr;
+      }
+
+      .quick h2 {
+        grid-column: auto;
+      }
+
+      .quick article + article {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .tier-group {
+        grid-template-columns: 4rem minmax(0, 1fr);
+      }
+
+      .tier-group > h3 b {
+        font-size: 1.45rem;
+      }
+
+      .weapons {
+        grid-template-columns: 1fr;
+      }
+
+      .weapons li,
+      .weapons li:nth-child(odd),
+      .weapons li:nth-last-child(-n + 2) {
+        grid-column: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .weapons li:last-child {
+        border-bottom: 0;
+      }
+
+      .article-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 0.84rem;
+      }
+
+      th,
+      td {
+        padding: 0.72rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 9pt;
+      }
+
+      .skip,
+      .toc,
+      .filter-set > label, .filter-set > legend {
+        display: none;
+      }
+
+      .hero {
+        border-bottom-width: 2pt;
+        background: #fff;
+        color: #111;
+      }
+
+      .hero-inner {
+        width: 100%;
+        padding: 0 0 7mm;
+      }
+
+      .hero .meta,
+      .eyebrow {
+        color: #444;
+      }
+
+      .quick,
+      main,
+      footer p {
+        width: 100%;
+      }
+
+      .quick {
+        margin-top: 6mm;
+        box-shadow: none;
+      }
+
+      .guide-section,
+      .tier-group,
+      .weapons li,
+      .article-grid article,
+      table tr {
+        break-inside: avoid;
+      }
+
+      .tier-group,
+      .table-wrap,
+      .article-grid article {
+        box-shadow: none;
+      }
+
+      a {
+        color: #111;
+        text-decoration: none;
+      }
+
+      .original[href]::after,
+      .source-list a[href]::after {
+        content: " (" attr(href) ")";
+        color: #555;
+        font-size: 7pt;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        background: #fff;
+        color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">2026.11.30 기준</p>
+      <h1>탕탕에이스 무기 티어표</h1>
+      <div class="meta" aria-label="문서 기준">
+        <span>기본 무기 11종 · 고유 외형 17종</span>
+        <span>보스전과 잡몹전 추천 조합</span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="quick" aria-labelledby="quick-title">
+    <h2 id="quick-title">빠른 답</h2>
+    <article>
+      <strong>보스전 · 에너지 광검</strong>
+      <p>가까이서 베고, 탄 소거·회복 돌파를 우선</p>
+    </article>
+    <article>
+      <strong>잡몹전 · 작열 광선과 빙결 톱날</strong>
+      <p>앞길은 광선, 기체 옆과 뒤는 톱날</p>
+    </article>
+    <article>
+      <strong>초반 · 얼음 칼날탄</strong>
+      <p>피하면서 추적 칼날로 공격을 이어가기</p>
+    </article>
+  </aside>
+
+  <nav class="toc" aria-label="문서 목차">
+    <ul>
+      <li><a href="#weapons">무기 티어표</a></li>
+      <li><a href="#skills">보스전·잡몹전</a></li>
+      <li><a href="#progress">초중후반 진행</a></li>
+      <li><a href="#builds">추천 조합</a></li>
+      <li><a href="#sources">출처</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section id="weapons" class="guide-section">
+      <header class="section-head">
+        <div>
+          <p class="kicker">출격 전 장착</p>
+          <h2>무기별 티어표</h2>
+        </div>
+        <p>Game8의 11월 30일 종합 순위입니다. 같은 티어는 동급이며, 보유한 무기의 성급과 돌파 효과에 따라 실제 선택이 달라집니다.</p>
+      </header>
+
+      <h3>기본 무기 11종 한눈에 보기</h3>
+      <dl class="rank-summary"><div><dt><span class="grade grade-ss">SS</span></dt><dd>에너지 광검</dd></div><div><dt><span class="grade grade-s">S</span></dt><dd>얼음 칼날탄 · 전자폭풍총 · 작열 광선 · 빙결 톱날</dd></div><div><dt><span class="grade grade-a">A</span></dt><dd>폭연 미사일 · 고에너지 레이저 · 산성총 · 산성 블랙홀</dd></div><div><dt><span class="grade grade-b">B</span></dt><dd>속사 기관포 · 아크건</dd></div></dl>
+      <h3>무기와 외형별 효과</h3>
+      <p class="notice">외형은 대응 무기에 고유 효과를 더합니다. 예를 들어 기본 고에너지 레이저는 A, 추가 탄막을 쏘는 성휘 레이저 외형은 SS입니다. 한국어 이름을 확인하지 못한 외형은 일본명과 뜻풀이를 함께 실었습니다.</p>
+
+      <fieldset class="filter-set">
+        <legend id="filter-label">표시할 항목</legend>
+        <input type="radio" name="weapon-filter" id="filter-all" checked>
+        <label for="filter-all">전체</label>
+        <input type="radio" name="weapon-filter" id="filter-base">
+        <label for="filter-base">기본 무기만</label>
+        <input type="radio" name="weapon-filter" id="filter-skin">
+        <label for="filter-skin">외형만</label>
+
+        <div class="tier-list" aria-labelledby="filter-label">
+          <section class="tier-group" data-tier="SS"><h3><b>SS</b><small class="count-all">4종</small><small class="count-base">1종</small><small class="count-skin">3종</small></h3><ul class="weapons"><li data-kind="skin"><div class="weapon-head"><strong>성휘 레이저</strong><span>고에너지 레이저 외형</span></div><p>1성에서 공격 주기가 끝날 때 30% 확률로 레이저 탄막을 더 쏜다. 적이 줄지어 오면 관통과 추가 탄막을 함께 맞힐 수 있다.</p><a class="original" href="https://game8.jp/survivorace/836998" lang="ja">星輝レーザー ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>에너지 광검</strong><span>기본 무기</span></div><p>보스에 붙어 벨 수 있을 때 가장 강력하다. 탄을 지울 때마다 회복하는 돌파를 얻으면 근접전을 오래 유지할 수 있다.</p><a class="original" href="https://game8.jp/survivorace/836988" lang="ja">エネルギーブレード ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>별하늘의 검</strong><span>에너지 광검 외형</span></div><p>1성은 네 번 공격한 뒤 다음 베기가 원형으로 나간다. 5성은 체력이 절반 아래인 적에게 피해가 100% 늘어 보스 마무리에 강하다.</p><a class="original" href="https://game8.jp/survivorace/836987" lang="ja">星空の剣 ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>모구모구</strong><span>얼음 칼날탄 외형</span></div><p>추적 칼날이 작게 시작하지만 명중할 때마다 피해와 크기가 증가한다. 탄을 피하며 움직여도 보스를 계속 때리기 쉽다.</p><a class="original" href="https://game8.jp/survivorace/843309" lang="ja">もぐもぐ ↗</a></li></ul></section>
+<section class="tier-group" data-tier="S"><h3><b>S</b><small class="count-all">10종</small><small class="count-base">4종</small><small class="count-skin">6종</small></h3><ul class="weapons"><li data-kind="base"><div class="weapon-head"><strong>얼음 칼날탄</strong><span>기본 무기</span></div><p>추적으로 명중을 유지하기 쉬운 첫 주력. 보스라면 월광·치명타 피해를, 적이 몰리면 명중 시 분열이나 칼날 추가를 고른다.</p><a class="original" href="https://game8.jp/survivorace/836995" lang="ja">フロストブレード ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>얼음나비 칼날</strong><span>얼음 칼날탄 외형</span></div><p>1성은 칼날탄이 사라지는 자리에서 얼음 가시 3발을 뿌린다. 추적 칼날이 지나간 자리까지 공격을 이어 간다.</p><a class="original" href="https://game8.jp/survivorace/836994" lang="ja">氷蝶ブレード ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>전자폭풍총</strong><span>기본 무기</span></div><p>가까운 적에게 높은 화력을 집중한다. 보스에게 붙을 수 있으면 2연사나 치명타 확률을 올리는 분사 범위 강화를 고른다. 국내에선 자기폭풍총으로도 부른다.</p><a class="original" href="https://game8.jp/survivorace/836993" lang="ja">マグストームキャノン ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>리듬 노트건</strong><span>전자폭풍총 외형</span></div><p>1성은 사격할 때마다 무작위 낙뢰가 2~4회 떨어진다. 정면의 적을 쏘면서 다른 적에게도 타격을 줄 수 있다.</p><a class="original" href="https://game8.jp/survivorace/836992" lang="ja">リズムノートガン ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>작열 광선</strong><span>기본 무기</span></div><p>명중한 광선이 꺾여 적 무리를 정리한다. 치명타 시 폭발을 얻었으면 치명타 확률을, 사선이 짧으면 사거리 연장을 고른다.</p><a class="original" href="https://game8.jp/survivorace/836991" lang="ja">灼熱ビーム ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>불꽃놀이 광선</strong><span>작열 광선 외형</span></div><p>1성은 광선 경로 위의 모든 적에게도 피해를 준다. 적 여러 마리가 한 줄로 밀려올 때 유리하다.</p><a class="original" href="https://game8.jp/survivorace/836990" lang="ja">花火ビーム ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>호박 열파</strong><span>작열 광선 외형</span></div><p>1성은 피해를 8회 준 뒤 다음 공격이 용암 공격으로 바뀐다. 그 공격의 피해가 200%, 치명타 확률이 15% 오른다.</p><a class="original" href="https://game8.jp/survivorace/836989" lang="ja">パンプキン熱波 ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>빙결 톱날</strong><span>기본 무기</span></div><p>기체 주위를 도는 톱날로 옆과 뒤를 지킨다. 포위되면 톱날 +2를, 탄막에 자주 맞으면 확률로 적 탄을 막는 돌파를 고른다.</p><a class="original" href="https://game8.jp/survivorace/836986" lang="ja">フロストソー ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>얼음가시 구슬</strong><span>빙결 톱날 외형</span></div><p>1성은 6초마다 톱날에서 바깥쪽으로 얼음 가시 3발을 발사한다. 기체 주변을 지키면서 회전 반경 밖에도 공격이 닿는다.</p><a class="original" href="https://game8.jp/survivorace/836985" lang="ja">氷棘ボール ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>레인 스퍼트</strong><span>고에너지 레이저 외형</span></div><p>1성은 5회 발사한 뒤 다음 공격이 과부하 레이저로 바뀌어 피해가 200% 증가한다. 강화 사격이 나갈 때 보스와 사선을 맞춘다.</p><a class="original" href="https://game8.jp/survivorace/843308" lang="ja">レインスパート ↗</a></li></ul></section>
+<section class="tier-group" data-tier="A"><h3><b>A</b><small class="count-all">8종</small><small class="count-base">4종</small><small class="count-skin">4종</small></h3><ul class="weapons"><li data-kind="base"><div class="weapon-head"><strong>폭연 미사일</strong><span>기본 무기</span></div><p>잡몹과 보스 모두 A인 보조 화력. 초반에 추적 칼날을 키우면서 두 번째 공격 수단이 필요할 때 더하기 좋다.</p><a class="original" href="https://game8.jp/survivorace/837001" lang="ja">爆燃ミサイル ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>불꽃놀이 미사일</strong><span>폭연 미사일 외형</span></div><p>1성은 4회 사격한 뒤 다음 사격에서 미사일을 1발 더 쏜다. 폭연 미사일을 계속 쓸 때 추가 발사를 챙길 수 있다.</p><a class="original" href="https://game8.jp/survivorace/837000" lang="ja">花火ミサイル ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>고에너지 레이저</strong><span>기본 무기</span></div><p>일직선상의 적을 관통한다. 보스가 움직이면 회피한 뒤 다시 사선을 잡는다. 추가 탄막은 성휘 레이저 외형의 효과다.</p><a class="original" href="https://game8.jp/survivorace/836999" lang="ja">高エネルギーレーザー ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>산성총</strong><span>기본 무기</span></div><p>보스와 잡몹 모두 A. 산성총을 키웠다면 작열 광선과 함께 중반을 밀 수 있다. 국내 149챕터 이용자는 슬라임 외형과 관련 파일럿을 갖춘 경우를 권했다.</p><a class="original" href="https://game8.jp/survivorace/836997" lang="ja">アシッドガン ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>슬라임 버블건</strong><span>산성총 외형</span></div><p>1성은 4초마다 다음 사격에 확장 산성탄 6발을 더한다. 산성총을 주력으로 키웠을 때 노릴 외형이다.</p><a class="original" href="https://game8.jp/survivorace/836996" lang="ja">スライムバブルガン ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>산성 블랙홀</strong><span>기본 무기</span></div><p>적을 끌어들여 회피 공간을 만든다. 제한 시간 안에 처치해야 하는 탑에서는 적을 화면 밖으로 보내는 강화에 주의한다.</p><a class="original" href="https://game8.jp/survivorace/836982" lang="ja">酸性ブラックホール ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>먹보 블랙홀</strong><span>산성 블랙홀 외형</span></div><p>1성은 피격될 때 블랙홀 충격파를 쏜다. 적탄을 전부 피하는 동안에는 이 고유 효과가 발동하지 않는다.</p><a class="original" href="https://game8.jp/survivorace/836877" lang="ja">大食いブラックホール ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>메두사의 분노</strong><span>전자폭풍총 외형</span></div><p>1성은 매 공격에 50% 확률로 전격 가시 3발을 추가한다. 전자폭풍총을 쓰는 계정에서 활용할 외형이다.</p><a class="original" href="https://game8.jp/survivorace/843310" lang="ja">メデューサの怒り ↗</a></li></ul></section>
+<section class="tier-group" data-tier="B"><h3><b>B</b><small class="count-all">6종</small><small class="count-base">2종</small><small class="count-skin">4종</small></h3><ul class="weapons"><li data-kind="base"><div class="weapon-head"><strong>속사 기관포</strong><span>기본 무기</span></div><p>빠른 연사가 치명타 횟수 조건과 맞는다. 에픽 장거리 전술 목걸이·부츠가 있으면 치명타로 낙뢰를 띄우는 조합에 쓸 수 있다.</p><a class="original" href="https://game8.jp/survivorace/837004" lang="ja">速射キャノン ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>개틀링 캐논</strong><span>속사 기관포 외형</span></div><p>속사 기관포 계열 외형. 공개 무기표에는 B로 실렸고 개별 페이지에는 1성 효과가 빠져 있다. 투자 전 게임 내 외형 설명을 확인한다.</p><a class="original" href="https://game8.jp/survivorace/837003" lang="ja">ガトリングキャノン ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>고스트 캐논</strong><span>속사 기관포 외형</span></div><p>1성은 탄이 한 번 도탄하는 대신 초기 피해가 15% 감소한다. 도탄할 두 번째 적이 많은 웨이브에서 쓰기 좋다.</p><a class="original" href="https://game8.jp/survivorace/837002" lang="ja">ゴーストキャノン ↗</a></li><li data-kind="base"><div class="weapon-head"><strong>아크건</strong><span>기본 무기</span></div><p>연쇄 번개가 적 무리 사이를 잇는다. 치명타 낙뢰와 전자기 분열이 갖춰지면 고챕터에서 전자폭풍총과 조합한다.</p><a class="original" href="https://game8.jp/survivorace/836984" lang="ja">アークブラスター ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>네온 비트건</strong><span>아크건 외형</span></div><p>1성은 연쇄 번개가 명중할 때 15% 확률로 낙뢰를 부른다. 연쇄가 자주 일어나는 적 무리에서 발동 기회를 늘린다.</p><a class="original" href="https://game8.jp/survivorace/836983" lang="ja">ネオンビートガン ↗</a></li><li data-kind="skin"><div class="weapon-head"><strong>유통기한 지난 버거</strong><span>산성총 외형</span></div><p>1성은 체력이 25% 미만인 적에게 피해가 100% 증가한다. 체력이 많이 남은 보스에게는 이 보너스가 붙지 않는다.</p><a class="original" href="https://game8.jp/survivorace/843311" lang="ja">賞味期限切れバーガー ↗</a></li></ul></section>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="skills" class="guide-section">
+      <header class="section-head">
+        <div>
+          <p class="kicker">11.27 기준</p>
+          <h2>전투 중 스킬 순위</h2>
+        </div>
+        <p>레벨업 선택지가 떴다면 막히는 쪽의 등급을 보세요. 대시(—)는 Game8의 해당 전투 표에 평가가 없는 항목입니다.</p>
+      </header>
+
+      <div class="table-wrap" role="region" aria-label="전투 중 스킬 비교표" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">스킬</th>
+              <th scope="col">보스</th>
+              <th scope="col">잡몹</th>
+              <th scope="col">운용 메모</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">에너지 광검</th><td><span class="grade grade-ss">SS</span></td><td><span class="grade grade-b">B</span></td><td>근접이 가능하면 보스 1순위. 회복 돌파가 뜨기 전에는 탄막이 비는 순간에만 붙는다.</td></tr>
+<tr><th scope="row">얼음 칼날탄</th><td><span class="grade grade-s">S</span></td><td><span class="grade grade-a">A</span></td><td>원거리 보스용. 추적을 강화하고, 보스 체력이 남으면 월광·치명타 피해 쪽으로 돌파한다.</td></tr>
+<tr><th scope="row">전자폭풍총</th><td><span class="grade grade-s">S</span></td><td><span class="grade grade-a">A</span></td><td>보스와 거리를 좁힐 수 있으면 2연사와 치명타 확률을 고른다.</td></tr>
+<tr><th scope="row">작열 광선</th><td><span class="grade grade-a">A</span></td><td><span class="grade grade-ss">SS</span></td><td>잡몹이 많으면 치명타 시 폭발과 광선 추가. 보스와 거리를 벌리고 싶으면 사거리를 늘린다.</td></tr>
+<tr><th scope="row">빙결 톱날</th><td><span class="grade grade-a">A</span></td><td><span class="grade grade-ss">SS</span></td><td>옆에서 맞으면 톱날 +2와 회전 범위, 탄막 피해가 크면 탄 방어 돌파를 고른다.</td></tr>
+<tr><th scope="row">폭연 미사일</th><td><span class="grade grade-a">A</span></td><td><span class="grade grade-a">A</span></td><td>초반 두 번째 화력으로 무난하다. 첫 주력기의 돌파가 임박했으면 주력 강화를 먼저 집는다.</td></tr>
+<tr><th scope="row">산성총</th><td><span class="grade grade-a">A</span></td><td><span class="grade grade-a">A</span></td><td>작열 광선과 함께 중반을 밀 때 사용한다. 슬라임 버블건이 있으면 4초마다 추가 탄을 쏜다.</td></tr>
+<tr><th scope="row">아크건</th><td><span class="grade grade-b">B</span></td><td><span class="grade grade-s">S</span></td><td>웨이브는 연쇄·분열, 후반은 치명타 낙뢰를 노린다. Game8은 보스 화력을 원할 때 기술 연구 20을 권한다.</td></tr>
+<tr><th scope="row">고에너지 레이저</th><td><span class="grade grade-b">B</span></td><td><span aria-label="평가 미수록">—</span></td><td>보스가 직선상에 머물 때 조사한다. 성휘 레이저 외형을 보유했으면 장착 티어도 함께 본다.</td></tr>
+<tr><th scope="row">산성 블랙홀</th><td><span class="grade grade-b">B</span></td><td><span class="grade grade-b">B</span></td><td>포위됐을 때 공간을 만든다. 별하늘 탑에서 시간이 모자라면 적을 밀어내는 강화부터 바꾼다.</td></tr>
+<tr><th scope="row">속사 기관포</th><td><span aria-label="평가 미수록">—</span></td><td><span aria-label="평가 미수록">—</span></td><td>장거리 전술 목걸이·부츠의 치명타 낙뢰를 활용할 때 선택한다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="progress" class="guide-section">
+      <header class="section-head">
+        <div>
+          <p class="kicker">성장 구간별</p>
+          <h2>초반부터 후반까지</h2>
+        </div>
+        <p>첫 주력기를 돌파한 뒤에는 직전 판에서 막힌 구간에 맞춰 두 번째 무기를 고르세요.</p>
+      </header>
+
+      <div class="article-grid">
+        <article id="early"><h3>초반 · 첫 주력 돌파</h3><p><strong>얼음 칼날탄 + 폭연 미사일</strong></p><ul><li>기본 기체로 메인 챕터를 밀면서 얼음 칼날탄을 반복 선택한다. 추적 덕분에 탄을 피하는 동안에도 공격이 이어진다.</li><li>적 무리가 길을 막으면 명중 시 분열, 보스 체력이 남으면 월광과 치명타 확률을 고른다.</li><li>두 번째 무기는 폭연 미사일. 옆에서 파고드는 적에게 계속 맞으면 빙결 톱날로 바꾼다.</li></ul></article>
+<article id="mid"><h3>중반 · 막히는 구간 보완</h3><p><strong>잡몹은 작열 광선, 보스는 광검 또는 칼날탄</strong></p><ul><li>보스에 닿기 전에 죽으면 작열 광선의 치명타 폭발이나 빙결 톱날 +2를 먼저 고른다.</li><li>보스만 남고 시간이 부족하면 근접 가능한 패턴엔 에너지 광검, 거리를 벌려야 하면 얼음 칼날탄을 쓴다.</li><li>에픽 장거리 전술 목걸이·부츠가 모두 있으면 속사 기관포의 연사로 낙뢰를 발동시킨다. 선택상자는 무작위 장비 보상을 받은 뒤 부족한 부위에 쓴다.</li></ul></article>
+<article id="late"><h3>후반 · 100챕터 전후</h3><p><strong>아크건 + 전자폭풍총 + 작열 광선 또는 얼음 칼날탄</strong></p><ul><li>디시 149·150챕터 이용자들이 쓴 조합. 아크의 치명타 낙뢰·치명타 확률을 챙기고, 셋째 자리는 더 키운 속성으로 채운다.</li><li>전자기 저항이 높은 판은 작열이나 얼음 칼날탄 비중을 높인다. 아크 연구가 낮다면 기존 작열·산성 세팅으로 진행해도 된다.</li><li>150챕터 이용자의 투자 순서는 주력 무기 → 장비 → 주력에 맞는 S급 칩 → 파일럿. 부품 설계도가 필요하면 생존 모드를 돈다.</li></ul></article>
+      </div>
+    </section>
+
+    <section id="builds" class="guide-section">
+      <header class="section-head">
+        <div>
+          <p class="kicker">콘텐츠별</p>
+          <h2>추천 조합</h2>
+        </div>
+        <p>무기를 모두 갖추기 전에는 가장 잘 키운 주력기부터 넣고, 나머지 자리에 필요한 역할을 채우세요.</p>
+      </header>
+
+      <div class="article-grid">
+        <article><h3>메인 · 웨이브와 보스</h3><p><strong>작열 광선 + 전자폭풍총</strong></p><ul><li>광선의 치명타 폭발로 길을 열고, 보스가 나오면 전자폭풍총의 근접 2연사를 맞힌다.</li><li>옆에서 자주 맞으면 광선 자리를 빙결 톱날로 바꾼다. 전자폭풍총이 약하면 보스용 얼음 칼날탄을 쓴다.</li></ul></article>
+<article><h3>보스 · 근접이 가능한 패턴</h3><p><strong>에너지 광검 + 얼음 칼날탄</strong></p><ul><li>광검의 탄 소거·회복 돌파를 우선한다. 보스에게 붙을 수 있을 때 광검으로 때리고 탄막이 겹치면 빠진다.</li><li>거리가 벌어진 동안에는 추적 칼날이 공격을 이어 간다. 처음부터 접근이 어려운 보스는 칼날탄을 먼저 강화한다.</li></ul></article>
+<article><h3>운석 폭격 50</h3><p><strong>작열 광선 + 빙결 톱날</strong></p><ul><li>톱날 수와 범위를 늘려 작은 운석을 처리하고 광선으로 앞길을 연다.</li><li>큰 큐브 운석은 흡인에 잘 끌리지 않고 깨지면 둘로 갈라진다. 분열 직후 옆으로 빠질 공간을 남긴다.</li></ul></article>
+<article><h3>성간 모험 60</h3><p><strong>전자폭풍총 + 아크건 + 빙결 톱날</strong></p><ul><li>화염·물리 내성이 있는 60단계 클리어 사례. 아크의 치명타 낙뢰가 뜨면 치명타 확률·피해를 올린다.</li><li>다른 층에 들어가기 전에는 보스의 속성 내성을 다시 확인한다.</li></ul></article>
+      </div>
+    </section>
+
+    <section id="sources" class="guide-section">
+      <header class="section-head">
+        <div>
+          <p class="kicker">원문 확인</p>
+          <h2>출처</h2>
+        </div>
+        <p>등급은 Game8의 평가, 고챕터 편성과 특수 모드 조합은 해당 이용자의 플레이 사례입니다.</p>
+      </header>
+
+      <ol class="source-list">
+        <li><a href="https://game8.jp/survivorace/836851">Game8 · 장착 무기와 외형 28종 종합표 (11.30) ↗</a></li>
+<li><a href="https://game8.jp/survivorace/839234">Game8 · 보스전 / 잡몹전 스킬표 (11.27) ↗</a></li>
+<li><a href="https://gall.dcinside.com/mgallery/board/view/?id=game2027&amp;no=656">디시 탕탕에이스 갤러리 · 149챕터 조합과 산성총 조건 ↗</a></li>
+<li><a href="https://gall.dcinside.com/mgallery/board/view/?id=game2027&amp;no=658">디시 탕탕에이스 갤러리 · 150챕터 3무기와 투자 순서 ↗</a></li>
+<li><a href="https://gall.dcinside.com/mgallery/board/view/?id=game2027&amp;no=647">디시 탕탕에이스 갤러리 · 장비 선택상자 사용 시점 ↗</a></li>
+<li><a href="https://www.youtube.com/watch?v=o6reUhShH1k&amp;t=288s">PlayMe · 에픽 장거리 전술 장비 효과 ↗</a></li>
+<li><a href="https://www.youtube.com/watch?v=6vz1ftW7LNA&amp;t=366s">PlayMe · 무기별 돌파와 별하늘 탑 ↗</a></li>
+<li><a href="https://www.youtube.com/watch?v=3MtwL5dDqxQ">MAY’S GAMEPLAY · 운석 폭격 50 클리어 ↗</a></li>
+<li><a href="https://www.youtube.com/watch?v=2EWc4vI4MnI">MAY’S GAMEPLAY · 성간 모험 60 클리어 ↗</a></li>
+<li><a href="https://www.youtube.com/watch?v=vzXMnFbVExk&amp;t=90s">생존 1-1 · 부품 설계도 보상 ↗</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>티어와 효과는 확인일 기준입니다. 업데이트 뒤에는 원문과 게임 내 설명을 함께 확인하세요.</p>
+  </footer>
+</body>
+</html>
