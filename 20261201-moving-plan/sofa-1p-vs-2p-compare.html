@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>바오트 코듀로이 소파 1~1.5인 vs 2인 · 오늘의집 실사 3D 비교</title>
+<style>
+  :root { --bg:#f5f4ef; --card:#fff; --ink:#1b1b19; --muted:#5f5f59; --line:#dfded6; --green:#1f4d3a; --accent:#c2410c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif; line-height:1.5; }
+  .wrap { max-width:1280px; margin:0 auto; padding:22px 18px 64px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:20px; }
+  h1 { margin:0; font-size:22px; }
+  .sub { font-size:13px; color:var(--muted); margin-top:4px; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; }
+  a.btn, button.btn { font-family:inherit; text-decoration:none; font-weight:700; font-size:13px; padding:9px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  a.btn.primary { background:var(--green); color:#fff; border-color:var(--green); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:22px; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,.04); }
+  .card-head { padding:14px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); }
+  .card-head h2 { margin:0; font-size:16.5px; }
+  .badge { font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; }
+  .badge.a { background:#e6f2ec; color:#166534; }
+  .badge.b { background:#ffedd5; color:#9a3412; }
+  .img-box { position:relative; cursor:zoom-in; background:#111; }
+  .img-box img { width:100%; height:auto; display:block; }
+  .cap { padding:14px 16px; font-size:13.5px; }
+  .cap ul { margin:6px 0 0; padding-left:18px; color:#333; }
+  .cap li { margin-bottom:4px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:13.5px; }
+  th, td { padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#f0efe8; font-weight:800; width:19%; }
+  tr:last-child td, tr:last-child th { border-bottom:none; }
+  .verdict { margin-top:18px; background:#fff; border-left:5px solid var(--green); border-radius:12px; padding:16px 18px; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.04); }
+  #modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:999; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  #modal img { max-width:96vw; max-height:94vh; border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,.5); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🛋️ 바오트 오브 코듀로이 소파 · 2인(160cm) vs 1~1.5인(120cm) 실사 3D 비교</h1>
+      <div class="sub">실측 큰방(375×350cm) · 월넛 보니타 Q + 일자 데스크(240×40) + 듀블 의자/스툴 + 바이빔 하운드투스 러그(200×150) + 딥그린 커튼 기준</div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="./real-floorplan-layout.html">📐 드래그 평면도 ↗</a>
+      <a class="btn primary" href="./index.html">🛒 구매 리스트 ↗</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>A안 · 2인 소파 (160×100cm)</h2>
+        <span class="badge a">309,000원 · 2인 빔시네마 강점</span>
+      </div>
+      <div class="img-box" onclick="zoom('render-sofa-2p-160cm.jpg?v=20261125v4')">
+        <img src="render-sofa-2p-160cm.jpg?v=20261125v4" alt="2인 소파 160x100 실사 사진" />
+      </div>
+      <div class="cap">
+        <b>공간 느낌: 묵직하고 포근한 거실형 라운지</b>
+        <ul>
+          <li>침대 발끝과 소파 사이 여유 약 <b>35~40cm</b> (꽉 차는 밀도감)</li>
+          <li><b>둘이 나란히 앉기 여유롭고</b>, 빔 볼 때 매트 2장 펼치면 <b>200×160cm 퀸침대급</b></li>
+          <li>러그(200×150) 오른쪽 절반을 묵직하게 밟아 밀림 ZERO</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>B안 · 1~1.5인 소파 (120×100cm)</h2>
+        <span class="badge b">269,000원 (쿠폰 249,000원) · 개방감 강점</span>
+      </div>
+      <div class="img-box" onclick="zoom('render-sofa-1p-120cm.jpg?v=20261125v4')">
+        <img src="render-sofa-1p-120cm.jpg?v=20261125v4" alt="1~1.5인 소파 120x100 실사 사진" />
+      </div>
+      <div class="cap">
+        <b>공간 느낌: 여백이 살아있는 카페형 라운지</b>
+        <ul>
+          <li>침대 발끝과 소파 사이 여유 약 <b>75~80cm</b> (시각적으로 훨씬 넓어 보임!)</li>
+          <li>혼자 양반다리·기대앉기는 넉넉, <b>둘이 앉을 땐 1명 소파 + 1명 듀블 의자/스툴</b> 활용</li>
+          <li>빔 볼 때 매트 2장 펼치면 <b>120×200cm 슈퍼싱글급</b> (혼자 길게 눕기 최고 · 둘은 좁음)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>비교 항목</th>
+        <th>A안 · 바오트 2인 (160×100cm)</th>
+        <th>B안 · 바오트 1.5인 (120×100cm, 최소 규격)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th>가격 (무료배송)</th><td>309,000원</td><td><b>269,000원</b> (쿠폰가 249,000원 · <b>4~6만 원 절약</b>)</td></tr>
+      <tr><th>침대~소파 사이 여백</th><td>약 35~40cm (아늑하지만 밀도 높음)</td><td><b>약 75~80cm</b> (확 트이고 청소·동선 쾌적)</td></tr>
+      <tr><th>2명 동시 착석</th><td><b>소파 하나에 둘이 여유롭게 착석</b></td><td>소파엔 1~1.5명 (단, 옆에 <b>듀블 의자+스툴</b>이 있어 손님 착석은 충분!)</td></tr>
+      <tr><th>빔 관람 (매트 2장 펼침)</th><td><b>200×160cm</b> (둘이 나란히 누워 영화 관람 가능)</td><td><b>120×200cm</b> (혼자 뒹굴기 최고 · 둘이 눕기엔 좁음)</td></tr>
+      <tr><th>러그(200×150) 조화</th><td>러그를 꽉 채우는 거실 무드</td><td>러그 패턴(하운드투스)과 낮은 테이블이 더 돋보이는 카페 무드</td></tr>
+    </tbody>
+  </table>
+
+  <div class="verdict">
+    <b>💡 한 줄 결론:</b>
+    이미 왼쪽에 <b>듀블 회전의자 + 발받침 스툴(보조의자)</b>까지 있으니까,
+    <b>① 평소 방 개방감·카페 무드·4~6만 원 절약</b>이 중요하면 <b>B안 (1.5인 120×100cm)</b>이 훨씬 시원하고,
+    <b>② 둘이 소파에 나란히 앉거나 매트 2장 펼쳐서 같이 누워 빔 보는 빈도</b>가 높으면 <b>A안 (2인 160×100cm)</b>이 후회 없습니다!
+  </div>
+</div>
+
+<div id="modal" onclick="this.style.display='none'"><img id="modalImg" src="" /></div>
+<script>
+function zoom(src) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('modal').style.display = 'flex';
+}
+</script>
+</body>
+</html>
