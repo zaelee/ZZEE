@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>큰방 375×350cm 인터랙티브 3D 모델링 (Three.js)</title>
+<style>
+  :root { --bg:#111315; --panel:rgba(24,26,29,0.88); --line:rgba(255,255,255,0.12); --ink:#f5f5f2; --muted:#a1a1aa; --green:#2d6a4f; --green-hi:#40916c; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif; }
+  #canvas-wrap { position:fixed; inset:0; }
+  canvas { display:block; width:100%; height:100%; }
+
+  .hud-top { position:fixed; top:14px; left:14px; right:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; pointer-events:none; z-index:10; }
+  .brand-box, .ctrl-bar { pointer-events:auto; background:var(--panel); backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:14px; padding:10px 14px; box-shadow:0 8px 28px rgba(0,0,0,0.35); }
+  .brand-box h1 { margin:0; font-size:15px; font-weight:800; letter-spacing:-0.2px; }
+  .brand-box .sub { font-size:11.5px; color:var(--muted); margin-top:2px; }
+
+  .ctrl-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .sep { width:1px; height:22px; background:var(--line); margin:0 2px; }
+  button, a.btn { font-family:inherit; font-size:12px; font-weight:700; padding:7px 11px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,0.06); color:var(--ink); cursor:pointer; text-decoration:none; transition:0.15s; white-space:nowrap; }
+  button:hover, a.btn:hover { background:rgba(255,255,255,0.14); }
+  button.active { background:var(--green); border-color:var(--green-hi); color:#fff; }
+  a.btn.primary { background:var(--green); border-color:var(--green-hi); color:#fff; }
+
+  .hud-bottom { position:fixed; bottom:14px; left:14px; right:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; pointer-events:none; z-index:10; }
+  .legend-box { pointer-events:auto; background:var(--panel); backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:12px; padding:9px 13px; font-size:11.5px; color:#d4d4d8; max-width:680px; line-height:1.5; }
+  .legend-box b { color:#fff; }
+  .hint-pill { pointer-events:auto; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:11.5px; color:var(--muted); }
+  @media (max-width:720px) {
+    .brand-box .sub { display:none; }
+    .legend-box { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+
+<div class="hud-top">
+  <div class="brand-box">
+    <h1>🧊 큰방 375×350cm 실측 3D 모델링</h1>
+    <div class="sub">1:1 cm 실측 비례 · 보니타 Q · 일자 데스크(240×40) · 듀블 그린 의자/스툴 · 바오트 소파 · 바이빔 하운드투스 러그</div>
+  </div>
+  <div class="ctrl-bar">
+    <button id="btnDaily" class="active" onclick="setMode('daily')">☀️ 평소 배치</button>
+    <button id="btnCinema" onclick="setMode('cinema')">🎬 빔 관람 (매트 2장)</button>
+    <span class="sep"></span>
+    <button id="btnSofa2" class="active" onclick="setSofaSize(2)">🛋️ 2인 (160cm)</button>
+    <button id="btnSofa15" onclick="setSofaSize(1.5)">🪑 1.5인 (120cm)</button>
+    <span class="sep"></span>
+    <button id="btnDeskProps" onclick="toggleDeskProps()">🖥️ 책상 소품: OFF</button>
+    <span class="sep"></span>
+    <button onclick="setCam('iso')">🧊 아이소</button>
+    <button onclick="setCam('door')">🚪 문앞 시점</button>
+    <button onclick="setCam('top')">🔝 탑뷰</button>
+    <a class="btn primary" href="./index.html">🛒 리스트 ↗</a>
+    <a class="btn" href="./real-floorplan-layout.html">📐 2D 평면도</a>
+  </div>
+</div>
+
+<div class="hud-bottom">
+  <div class="legend-box" id="statusLegend">
+    <b>현재 상태:</b> 평소 배치 · <b>2인 소파(160×100cm)</b> · 침대~소파 여백 약 <b>35cm</b> · 듀블 의자↔러그 이격 <b>60cm+</b> · 책상 위 비움
+  </div>
+  <div class="hint-pill">🖱️ 좌클릭 드래그: 회전 · 휠: 줌 · 우클릭 드래그: 이동</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// Coordinate system: 1 unit = 1 meter (cm / 100)
+// Room: X = 0..3.75m (width 375cm), Z = 0..3.50m (depth 350cm), Y = 0..2.40m (ceiling 240cm)
+// Top wall (door + bed head side): Z = 0
+// Bottom wall (window 180x120 + AC + 100" screen): Z = 3.50
+// Left wall (straight desk 240x40): X = 0
+// Right wall (bed + sofa): X = 3.75
+const W = 3.75, D = 3.50, H = 2.40;
+
+const container = document.getElementById('canvas-wrap');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x16181c);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 50);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.minDistance = 1.2;
+controls.maxDistance = 11;
+
+// Lighting (clean neutral architectural daylight + soft indoor fill)
+const hemi = new THREE.HemisphereLight(0xf8fafc, 0xd6cfc2, 0.95);
+scene.add(hemi);
+
+const dirLight = new THREE.DirectionalLight(0xfffaf0, 1.35);
+dirLight.position.set(1.8, 4.8, 5.2);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.near = 0.5;
+dirLight.shadow.camera.far = 14;
+dirLight.shadow.camera.left = -3.2;
+dirLight.shadow.camera.right = 3.2;
+dirLight.shadow.camera.top = 3.2;
+dirLight.shadow.camera.bottom = -3.2;
+dirLight.shadow.bias = -0.0005;
+scene.add(dirLight);
+
+const fillLight = new THREE.DirectionalLight(0xeef4ff, 0.45);
+fillLight.position.set(-2.5, 3.0, -1.5);
+scene.add(fillLight);
+
+// --- Procedural Textures ---
+function makeWoodTexture(baseHex, grainHex, planks = 10) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 512, 512);
+  // Subtle wood grain
+  for (let i = 0; i < 420; i++) {
+    ctx.fillStyle = grainHex;
+    ctx.globalAlpha = 0.05 + Math.random() * 0.09;
+    ctx.fillRect(Math.random() * 512, 0, 1 + Math.random() * 3, 512);
+  }
+  ctx.globalAlpha = 0.25;
+  ctx.strokeStyle = grainHex;
+  ctx.lineWidth = 1.5;
+  const step = 512 / planks;
+  for (let i = 1; i < planks; i++) {
+    ctx.beginPath(); ctx.moveTo(i * step, 0); ctx.lineTo(i * step, 512); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeCorduroyTexture(baseHex, ribHex) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 256, 256);
+  for (let x = 0; x < 256; x += 6) {
+    ctx.fillStyle = ribHex;
+    ctx.globalAlpha = 0.35;
+    ctx.fillRect(x, 0, 2, 256);
+    ctx.fillStyle = '#ffffff';
+    ctx.globalAlpha = 0.05;
+    ctx.fillRect(x + 2, 0, 2, 256);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 6);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeHoundstoothTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#cfd3c7';
+  ctx.fillRect(0, 0, 256, 256);
+  const s = 16;
+  ctx.fillStyle = '#2d4739';
+  for (let y = 0; y < 256; y += s * 2) {
+    for (let x = 0; x < 256; x += s * 2) {
+      ctx.fillRect(x, y, s, s);
+      ctx.fillRect(x + s, y + s, s, s);
+      ctx.beginPath();
+      ctx.moveTo(x + s, y); ctx.lineTo(x + s * 1.5, y); ctx.lineTo(x + s, y + s * 0.5); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y + s); ctx.lineTo(x + s * 0.5, y + s); ctx.lineTo(x, y + s * 1.5); ctx.fill();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(5, 4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const oakTex = makeWoodTexture('#c8a986', '#8d6e4c', 12);
+oakTex.repeat.set(2.5, 2.5);
+const walnutTex = makeWoodTexture('#4a3222', '#26180f', 4);
+const cordGreenTex = makeCorduroyTexture('#244735', '#152b20');
+const quiltGreenTex = makeCorduroyTexture('#375a47', '#264032');
+const rugTex = makeHoundstoothTexture();
+
+const matFloor = new THREE.MeshStandardMaterial({ map: oakTex, roughness: 0.62, metalness: 0.04 });
+const matWall = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: 0.9 });
+const matWallCut = new THREE.MeshStandardMaterial({ color: 0xd4d4ce, roughness: 0.85 });
+const matWalnut = new THREE.MeshStandardMaterial({ map: walnutTex, roughness: 0.48, metalness: 0.05 });
+const matCordGreen = new THREE.MeshStandardMaterial({ map: cordGreenTex, roughness: 0.88 });
+const matQuiltGreen = new THREE.MeshStandardMaterial({ map: quiltGreenTex, roughness: 0.9 });
+const matCurtain = new THREE.MeshStandardMaterial({ color: 0x1b3a2b, roughness: 0.92, side: THREE.DoubleSide });
+const matChrome = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.18, metalness: 0.92 });
+const matBlack = new THREE.MeshStandardMaterial({ color: 0x1f2023, roughness: 0.5, metalness: 0.2 });
+const matWhitePVC = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+const matGlass = new THREE.MeshStandardMaterial({ color: 0xcbe4f9, roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.45 });
+
+function addBox(parent, w, h, d, mat, x, y, z, cast = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// Coordinate helper: map floorplan (fx: 0=left..3.75=right, fz: 0=door..3.50=window) -> Three.js (X: +left..-right, Z: 0..3.50)
+const fx = (x) => W - x;
+
+const room = new THREE.Group();
+scene.add(room);
+
+// Floor slab
+addBox(room, W + 0.16, 0.10, D + 0.16, matWallCut, W / 2, -0.055, D / 2, false);
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(W, D), matFloor);
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.position.set(W / 2, 0, D / 2);
+floorMesh.receiveShadow = true;
+room.add(floorMesh);
+
+// Left Wall (fx=0 -> X=W) & Right Wall (fx=W -> X=0) & Window Wall (Z=D)
+const wallT = 0.08;
+// Left wall (X=W) — low cutaway height on front half? Full clean wall looks great from center-front camera!
+addBox(room, wallT, H, D, matWall, W + wallT / 2, H / 2, D / 2, false);
+// Right wall (X=0)
+addBox(room, wallT, H, D, matWall, -wallT / 2, H / 2, D / 2, false);
+// Baseboards (걸레받이)
+addBox(room, 0.015, 0.08, D, matWhitePVC, W - 0.008, 0.04, D / 2, false);
+addBox(room, 0.015, 0.08, D, matWhitePVC, 0.008, 0.04, D / 2, false);
+
+// Window wall (Z=D) with real 180x120cm cutout (X: 0.975..2.775, Y: 0.95..2.15)
+const winL = 0.975, winR = 2.775, winB = 0.95, winT = 2.15;
+addBox(room, winL, H, wallT, matWall, winL / 2, H / 2, D + wallT / 2, false);
+addBox(room, W - winR, H, wallT, matWall, (winR + W) / 2, H / 2, D + wallT / 2, false);
+addBox(room, winR - winL, winB, wallT, matWall, (winL + winR) / 2, winB / 2, D + wallT / 2, false);
+addBox(room, winR - winL, H - winT, wallT, matWall, (winL + winR) / 2, (winT + H) / 2, D + wallT / 2, false);
+addBox(room, W, 0.08, 0.015, matWhitePVC, W / 2, 0.04, D - 0.008, false);
+
+// White PVC double sliding window frame
+addBox(room, 1.80, 0.05, 0.07, matWhitePVC, 1.875, winB + 0.025, D + 0.02, false);
+addBox(room, 1.80, 0.05, 0.07, matWhitePVC, 1.875, winT - 0.025, D + 0.02, false);
+addBox(room, 0.05, 1.20, 0.07, matWhitePVC, winL + 0.025, (winB + winT) / 2, D + 0.02, false);
+addBox(room, 0.05, 1.20, 0.07, matWhitePVC, winR - 0.025, (winB + winT) / 2, D + 0.02, false);
+addBox(room, 0.05, 1.20, 0.07, matWhitePVC, 1.875, (winB + winT) / 2, D + 0.02, false);
+const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 1.14), matGlass);
+glass.position.set(1.875, (winB + winT) / 2, D + 0.03);
+room.add(glass);
+
+// Top-left entrance door marker (Z=0, fx=0.13..0.93 -> X=3.62..2.82)
+const doorArcCurve = new THREE.EllipseCurve(fx(0.13), 0, 0.80, 0.80, Math.PI / 2, Math.PI, false, 0);
+const doorArcPts = doorArcCurve.getPoints(32).map(p => new THREE.Vector3(p.x, 0.005, p.y));
+const doorArc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(doorArcPts), new THREE.LineBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.8 }));
+room.add(doorArc);
+
+// Wall-mounted AC (upper-right of window wall -> fx=3.24)
+addBox(room, 0.82, 0.27, 0.20, matWhitePVC, fx(3.24), 2.08, D - 0.10);
+addBox(room, 0.74, 0.03, 0.02, new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }), fx(3.24), 1.98, D - 0.20);
+
+// 8자 Curtain Rail (240cm) + Deep Green Linen Curtains
+addBox(room, 2.40, 0.025, 0.03, matWhitePVC, 1.875, 2.34, D - 0.14);
+function addCurtainPanel(cx) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 6; i++) {
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 2.30, 12), matCurtain);
+    cyl.position.set(cx + (i - 2.5) * 0.055, 1.16, D - 0.14 + (i % 2 ? 0.015 : -0.015));
+    cyl.castShadow = true;
+    g.add(cyl);
+  }
+  room.add(g);
+}
+addCurtainPanel(0.84);
+addCurtainPanel(2.91);
+
+// 100" Projector Screen (200cm wide) — casing + toggleable screen fabric
+addBox(room, 2.08, 0.075, 0.075, matWhitePVC, 1.875, 2.26, D - 0.06);
+const screenCanvas = document.createElement('canvas');
+screenCanvas.width = 512; screenCanvas.height = 384;
+const sctx = screenCanvas.getContext('2d');
+const grad = sctx.createLinearGradient(0, 0, 512, 384);
+grad.addColorStop(0, '#1e293b'); grad.addColorStop(0.5, '#0f172a'); grad.addColorStop(1, '#1f4d3a');
+sctx.fillStyle = grad; sctx.fillRect(0, 0, 512, 384);
+sctx.fillStyle = 'rgba(255,255,255,0.88)'; sctx.font = 'bold 28px sans-serif'; sctx.textAlign = 'center';
+sctx.fillText('100" CINEMA MODE', 256, 188);
+sctx.font = '18px sans-serif'; sctx.fillStyle = 'rgba(255,255,255,0.6)';
+sctx.fillText('아라크네 화이트프리미엄 (200×160cm)', 256, 224);
+const screenTex = new THREE.CanvasTexture(screenCanvas);
+screenTex.colorSpace = THREE.SRGBColorSpace;
+const projectorScreen = new THREE.Mesh(
+  new THREE.BoxGeometry(2.00, 1.48, 0.012),
+  new THREE.MeshStandardMaterial({ map: screenTex, roughness: 0.4, emissive: 0x102018, emissiveIntensity: 0.45 })
+);
+projectorScreen.position.set(1.875, 1.48, D - 0.06);
+projectorScreen.visible = false;
+room.add(projectorScreen);
+
+// --- 2. Queen Storage Bed (보니타 올월넛 Q 216x150cm · Front-Right fx:1.57..3.73, Z:0.04..1.54) ---
+const bed = new THREE.Group();
+bed.position.set(fx(2.65), 0, 0.79); // center of 2.16 x 1.50
+// Frame base (height 30cm) + 3 drawer lines
+addBox(bed, 2.16, 0.30, 1.50, matWalnut, 0, 0.15, 0);
+for (let i = -1; i <= 1; i++) {
+  addBox(bed, 0.66, 0.22, 0.015, new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.55 }), i * 0.69, 0.15, 0.755);
+}
+// Headboard against right wall (X = -1.04 -> room X = 0.06, height 98cm)
+addBox(bed, 0.08, 0.98, 1.50, matWalnut, -1.04, 0.49, 0);
+// Ace Mattress (200x150x25cm)
+addBox(bed, 1.98, 0.24, 1.46, new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 }), 0.02, 0.42, 0);
+// Muted Green Quilted Duvet
+addBox(bed, 1.62, 0.26, 1.50, matQuiltGreen, 0.22, 0.45, 0);
+// Two Green Pillows
+const pillowGeo = new THREE.BoxGeometry(0.42, 0.14, 0.60);
+const p1 = new THREE.Mesh(pillowGeo, matQuiltGreen); p1.position.set(-0.76, 0.61, -0.34); p1.rotation.z = -0.18; p1.castShadow = true; bed.add(p1);
+const p2 = new THREE.Mesh(pillowGeo, matQuiltGreen); p2.position.set(-0.76, 0.61,  0.34); p2.rotation.z = -0.18; p2.castShadow = true; bed.add(p2);
+room.add(bed);
+
+// --- 3. Straight 1-Line Left Desk + 6-Drawer Chest (240x40cm, fx:0..0.40, Z:1.02..3.42) ---
+const deskGroup = new THREE.Group();
+// Desk (Z: 1.02..2.22 -> center Z=1.62)
+addBox(deskGroup, 0.40, 0.035, 1.20, matWalnut, fx(0.20), 0.732, 1.62);
+addBox(deskGroup, 0.36, 0.715, 0.04, matWalnut, fx(0.20), 0.357, 1.04);
+addBox(deskGroup, 0.36, 0.715, 0.04, matWalnut, fx(0.20), 0.357, 2.20);
+// 6-Drawer Chest (Z: 2.22..3.42 -> center Z=2.82)
+addBox(deskGroup, 0.40, 0.75, 1.20, matWalnut, fx(0.20), 0.375, 2.82);
+for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 2; c++) {
+    addBox(deskGroup, 0.012, 0.21, 0.56, new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.55 }), fx(0.402), 0.15 + r * 0.235, 2.52 + c * 0.59);
+  }
+}
+room.add(deskGroup);
+
+// Optional Desk Props (OFF by default per user request "책상위 비움")
+const deskProps = new THREE.Group();
+deskProps.visible = false;
+addBox(deskProps, 0.04, 0.32, 0.04, matBlack, fx(0.06), 0.90, 1.62);
+addBox(deskProps, 0.03, 0.34, 0.62, matBlack, fx(0.14), 1.04, 1.62);
+addBox(deskProps, 0.16, 0.21, 0.14, matBlack, fx(0.18), 0.855, 1.22);
+addBox(deskProps, 0.16, 0.21, 0.14, matBlack, fx(0.18), 0.855, 2.02);
+addBox(deskProps, 0.34, 0.08, 0.42, matBlack, fx(0.20), 0.79, 2.65);
+const platter = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.015, 24), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 }));
+platter.position.set(fx(0.20), 0.838, 2.65);
+deskProps.add(platter);
+room.add(deskProps);
+
+// --- 4. Duvel Swivel Chair (65x83xH75) + Stool (56x45xH42) in Dark Green Corduroy ---
+function make5ProngBase(radius, stemH) {
+  const g = new THREE.Group();
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, stemH, 16), matBlack);
+  stem.position.y = stemH / 2 + 0.08;
+  g.add(stem);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.06, 16), matChrome);
+  hub.position.y = 0.09;
+  g.add(hub);
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5;
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(radius, 0.022, 0.032), matChrome);
+    leg.position.set(Math.cos(a) * radius * 0.5, 0.06, Math.sin(a) * radius * 0.5);
+    leg.rotation.y = -a;
+    leg.rotation.z = -0.14;
+    leg.castShadow = true;
+    g.add(leg);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.02, 12), matBlack);
+    foot.position.set(Math.cos(a) * radius * 0.96, 0.01, Math.sin(a) * radius * 0.96);
+    g.add(foot);
+  }
+  return g;
+}
+
+const duvelChair = new THREE.Group();
+duvelChair.position.set(fx(0.86), 0, 1.66); // bare floor, 60cm+ clear of rug!
+duvelChair.rotation.y = Math.PI * 0.42;
+duvelChair.add(make5ProngBase(0.32, 0.28));
+const seatCush = addBox(duvelChair, 0.65, 0.16, 0.54, matCordGreen, 0, 0.40, 0.06);
+seatCush.rotation.x = -0.08;
+const backCush = addBox(duvelChair, 0.63, 0.46, 0.15, matCordGreen, 0, 0.63, -0.22);
+backCush.rotation.x = -0.22;
+room.add(duvelChair);
+
+const duvelStool = new THREE.Group();
+duvelStool.position.set(fx(0.86), 0, 2.38);
+duvelStool.add(make5ProngBase(0.25, 0.24));
+addBox(duvelStool, 0.54, 0.14, 0.44, matCordGreen, 0, 0.37, 0);
+room.add(duvelStool);
+
+// --- 5. Bybeam Houndstooth Rug (200x150cm · fx:1.72..3.72, Z:1.80..3.30) ---
+const rug = new THREE.Mesh(
+  new THREE.BoxGeometry(2.00, 0.012, 1.50),
+  new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.95 })
+);
+rug.position.set(fx(2.72), 0.006, 2.55);
+rug.receiveShadow = true;
+room.add(rug);
+
+// --- 6. Low Walnut Table (덕하우스 65x57xH28cm) ---
+const table = new THREE.Group();
+addBox(table, 0.57, 0.03, 0.65, matWalnut, 0, 0.265, 0);
+addBox(table, 0.52, 0.25, 0.03, matWalnut, 0, 0.125, -0.28);
+addBox(table, 0.52, 0.25, 0.03, matWalnut, 0, 0.125,  0.28);
+table.position.set(fx(2.24), 0, 2.58);
+room.add(table);
+
+// --- 7. Baot Corduroy Sofa (Switchable: 2P 160x100 vs 1.5P 120x100 + Cinema 2-Mattress Unfold!) ---
+const sofaGroup = new THREE.Group();
+room.add(sofaGroup);
+
+// Jireno Projector block
+const beamProj = new THREE.Group();
+addBox(beamProj, 0.22, 0.16, 0.18, matBlack, 0, 0.08, 0);
+const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xfacc15, emissiveIntensity: 0.6 }));
+lens.rotation.x = Math.PI / 2; lens.position.set(0, 0.09, 0.095);
+beamProj.add(lens);
+beamProj.position.set(fx(2.65), 0.30, 1.52);
+room.add(beamProj);
+
+let currentMode = 'daily';
+let currentSofaSize = 2; // 2 or 1.5
+
+function rebuildSofa() {
+  while (sofaGroup.children.length) sofaGroup.remove(sofaGroup.children[0]);
+  const sofaLen = currentSofaSize === 2 ? 1.60 : 1.20;
+
+  if (currentMode === 'daily') {
+    const centerZ = currentSofaSize === 2 ? 2.66 : 2.86;
+    addBox(sofaGroup, 1.00, 0.19, sofaLen, matCordGreen, fx(3.22), 0.095, centerZ);
+    addBox(sofaGroup, 0.98, 0.19, sofaLen - 0.02, matCordGreen, fx(3.21), 0.285, centerZ);
+    addBox(sofaGroup, 0.24, 0.34, sofaLen - 0.06, matCordGreen, fx(3.58), 0.53, centerZ);
+    addBox(sofaGroup, 0.78, 0.18, 0.16, matCordGreen, fx(3.16), 0.46, centerZ - sofaLen / 2 + 0.09);
+    addBox(sofaGroup, 0.78, 0.18, 0.16, matCordGreen, fx(3.16), 0.46, centerZ + sofaLen / 2 - 0.09);
+
+    table.position.set(fx(2.24), 0, centerZ);
+    projectorScreen.visible = false;
+    beamProj.visible = false;
+  } else {
+    const matW = 1.00;
+    const matLen = sofaLen;
+    const zPos = 2.54;
+    addBox(sofaGroup, matW - 0.02, 0.19, matLen, matCordGreen, fx(2.22), 0.095, zPos);
+    addBox(sofaGroup, matW - 0.02, 0.19, matLen, new THREE.MeshStandardMaterial({ map: cordGreenTex, color: 0xdcfce7, roughness: 0.88 }), fx(3.22), 0.095, zPos);
+    addBox(sofaGroup, 1.94, 0.28, 0.22, matCordGreen, fx(2.72), 0.30, zPos - matLen / 2 + 0.12);
+
+    table.position.set(fx(1.42), 0, 2.98);
+    projectorScreen.visible = true;
+    beamProj.visible = true;
+    beamProj.position.set(fx(2.70), 0.30, 1.52);
+  }
+  updateLegend();
+}
+
+function updateLegend() {
+  const el = document.getElementById('statusLegend');
+  const gap = currentSofaSize === 2 ? '약 35cm' : '약 75cm (확 트임!)';
+  const sofaTxt = currentSofaSize === 2 ? '2인 소파(160×100cm)' : '1.5인 소파(120×100cm)';
+  const modeTxt = currentMode === 'daily' ? '평소 배치' : `빔 관람 (매트 2장 ${currentSofaSize === 2 ? '200×160' : '200×120'}cm 펼침 + 100형 스크린)`;
+  const deskTxt = deskProps.visible ? '책상 소품 ON' : '책상 위 비움';
+  el.innerHTML = `<b>현재 상태:</b> ${modeTxt} · <b>${sofaTxt}</b> · 침대~소파 여백 <b>${gap}</b> · 듀블 의자↔러그 이격 <b>60cm+</b> · ${deskTxt}`;
+}
+
+window.setMode = (m) => {
+  currentMode = m;
+  document.getElementById('btnDaily').classList.toggle('active', m === 'daily');
+  document.getElementById('btnCinema').classList.toggle('active', m === 'cinema');
+  rebuildSofa();
+};
+
+window.setSofaSize = (sz) => {
+  currentSofaSize = sz;
+  document.getElementById('btnSofa2').classList.toggle('active', sz === 2);
+  document.getElementById('btnSofa15').classList.toggle('active', sz === 1.5);
+  rebuildSofa();
+};
+
+window.toggleDeskProps = () => {
+  deskProps.visible = !deskProps.visible;
+  const btn = document.getElementById('btnDeskProps');
+  btn.textContent = deskProps.visible ? '🖥️ 책상 소품: ON' : '🖥️ 책상 소품: OFF';
+  btn.classList.toggle('active', deskProps.visible);
+  updateLegend();
+};
+
+window.setCam = (preset) => {
+  if (preset === 'iso') {
+    camera.position.set(1.88, 3.85, -2.55);
+    controls.target.set(1.88, 0.55, 1.90);
+  } else if (preset === 'door') {
+    camera.position.set(fx(0.55), 1.48, 0.18);
+    controls.target.set(fx(2.05), 0.92, 2.90);
+  } else if (preset === 'top') {
+    camera.position.set(1.88, 6.2, 1.74);
+    controls.target.set(1.88, 0, 1.75);
+  }
+  controls.update();
+};
+
+rebuildSofa();
+setCam('iso');
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+(function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>
