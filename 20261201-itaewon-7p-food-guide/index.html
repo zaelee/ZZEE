@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회나무로32길 28 주변 7인 모임 맛집 24선 (고깃집 · 내장 · 비고깃집 · 승연's pick)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F6F2EB;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DF;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --ink-soft: #78716C;
+      --border: #DFD8CC;
+      --border-strong: #C9BFB0;
+
+      --bbq: #B84222;
+      --bbq-soft: #FBEAE4;
+      --offal: #C26D0E;
+      --offal-soft: #FDF2DF;
+      --other: #1E5A3E;
+      --other-soft: #E5F3EC;
+      --pick: #8E1B4D;
+      --pick-soft: #FCEAF2;
+      --pick-gold: #D99B26;
+
+      --green: #1E5A3E;
+      --green-soft: #E5F3EC;
+      --amber: #9A5B0A;
+      --amber-soft: #FDF2DF;
+      --red: #A32828;
+      --red-soft: #FBE9E9;
+      --slate: #3F4756;
+      --slate-soft: #ECEEF2;
+
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.045);
+      --shadow-hover: 0 10px 26px rgba(28, 25, 23, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #FBF8F3 0%, var(--bg) 100%);
+      padding: 32px 0 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pick);
+      background: var(--pick-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(23px, 3vw, 33px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .meta-pill strong { color: var(--ink); font-weight: 700; }
+
+    .section { margin-top: 28px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Sticky Filter Bar */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(246, 242, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .filter-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-right: 3px;
+    }
+
+    .btn-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-chip.pick-chip { border-color: #DDA5BC; color: var(--pick); background: var(--pick-soft); }
+    .btn-chip.pick-chip.active { background: var(--pick); border-color: var(--pick); color: #fff; }
+
+    /* Interactive Map Box */
+    .map-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #FAF7F2;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+    }
+
+    .map-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .map-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .map-btn:hover { background: var(--surface-alt); }
+
+    #map {
+      width: 100%;
+      height: 460px;
+      z-index: 1;
+    }
+
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      color: #fff;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.32);
+    }
+
+    .custom-pin.origin {
+      width: 34px;
+      height: 34px;
+      background: #111;
+      border-color: #FFD166;
+      font-size: 14px;
+    }
+
+    .custom-pin.pick {
+      background: var(--pick);
+      border-color: #FFD166;
+      width: 30px;
+      height: 30px;
+    }
+
+    .leaflet-popup-content { margin: 10px 12px; width: 250px !important; }
+
+    .pop-card img {
+      width: 100%;
+      height: 124px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .pop-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .pop-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .pop-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--ink);
+      color: #fff !important;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #FAF7F2;
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #EFEAE2;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #FCF9F4; }
+
+    .tbl-place {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tbl-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .tbl-name { font-weight: 800; font-size: 13.5px; color: var(--ink); }
+    .tbl-sub { display: block; font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .b-pick { background: var(--pick); color: #fff; }
+    .b-bbq { background: var(--bbq-soft); color: var(--bbq); }
+    .b-offal { background: var(--offal-soft); color: var(--offal); }
+    .b-other { background: var(--other-soft); color: var(--other); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-slate { background: var(--slate-soft); color: var(--slate); }
+
+    /* Place Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+      scroll-margin-top: 74px;
+    }
+
+    .place-card.is-pick {
+      border-color: #DFB5C6;
+      border-left: 4px solid var(--pick);
+    }
+
+    .place-card:hover { box-shadow: var(--shadow-hover); }
+    .place-card.flash { box-shadow: 0 0 0 3px var(--pick); }
+
+    .card-hero {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 0;
+      border-bottom: 1px solid #EFEAE2;
+    }
+
+    .photo-wrap {
+      position: relative;
+      background: #EAE4DA;
+      min-height: 220px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .pin-tag {
+      background: rgba(20, 18, 16, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-head-body {
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .card-title-row h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card-tagline {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .sy-memo {
+      background: var(--pick-soft);
+      border-left: 3px solid var(--pick);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #5C1031;
+    }
+
+    .sy-memo strong { font-weight: 800; margin-right: 6px; }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: #FAF7F2;
+      border: 1px solid #EAE3D8;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      min-width: 112px;
+      flex: 1;
+    }
+
+    .kpi-label { font-size: 11px; color: var(--ink-soft); font-weight: 600; }
+    .kpi-val { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+    .card-body {
+      padding: 18px 22px 20px;
+    }
+
+    .feature-box {
+      background: #FAF7F2;
+      border-left: 3px solid var(--ink);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .feature-box > strong:first-child {
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pc-panel {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      border: 1px solid transparent;
+    }
+
+    .pc-panel.pros { background: #F4FAF6; border-color: #D2E8DB; }
+    .pc-panel.cons { background: #FDF6F5; border-color: #F0D6D3; }
+
+    .pc-title { font-size: 12.5px; font-weight: 800; margin-bottom: 7px; }
+    .pros .pc-title { color: var(--green); }
+    .cons .pc-title { color: var(--red); }
+
+    .pc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .pc-list li { position: relative; padding-left: 15px; }
+    .pros .pc-list li::before { content: '+'; position: absolute; left: 0; font-weight: 800; color: var(--green); }
+    .cons .pc-list li::before { content: '−'; position: absolute; left: 0; font-weight: 800; color: var(--red); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .detail-box {
+      border: 1px solid #EAE3D8;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--surface);
+    }
+
+    .detail-box h4 {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+
+    .menu-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed #ECE6DC;
+      padding-bottom: 3px;
+    }
+    .menu-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .menu-price { font-weight: 700; white-space: nowrap; }
+
+    .slot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .slot {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .slot.ok { background: var(--green-soft); border-color: #B7DEC8; color: var(--green); }
+    .slot.req { background: var(--amber-soft); border-color: #EBD2A3; color: var(--amber); }
+    .slot.no { background: #F4F2EE; border-color: #E5E0D8; color: #A8A29E; text-decoration: line-through; }
+
+    .booking-note { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #EFEAE2;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .act-btn:hover { background: var(--surface-alt); }
+    .act-btn.primary { background: var(--bbq); border-color: var(--bbq); color: #fff; }
+    .act-btn.primary:hover { background: #9C3519; }
+    .act-btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+    .act-btn.green:hover { background: #16462F; }
+    .act-btn.map-focus { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .act-btn.map-focus:hover { background: #333; }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel h3 { font-size: 15px; font-weight: 800; margin-bottom: 9px; }
+    .info-panel ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
+    .info-panel li strong { color: var(--ink); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .filter-bar { position: static; }
+      .card-hero, .pros-cons, .detail-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .photo-wrap { min-height: 200px; max-height: 240px; }
+      #map { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">경리단길 · 이태원 · 용산 7인 모임 통합 리포트</div>
+      <h1>회나무로32길 28 주변 7명 모임 맛집 24선<br />지도 · 음식사진 · 승연's pick · 장단점 · 12/4(금) 예약 분석</h1>
+      <p class="hero-sub">
+        직접 검증한 <strong>고깃집 6곳 · 내장/곱창 3곳 · 고깃집 외 5곳</strong>에 더해,
+        직접 추천해 주신 <strong>★ 승연's pick 10곳</strong>까지 총 <strong>24곳</strong>의 실제 좌표·리뷰 대표 음식사진·가격·12월 4일(금) 저녁 7명 예약 가능 여부를 한 화면에 통합했습니다.
+      </p>
+      <div class="meta-strip">
+        <div class="meta-pill">출발지 <strong>서울 용산구 회나무로32길 28</strong></div>
+        <div class="meta-pill">예약 기준 <strong>2026.12.04(금) 저녁 · 7명</strong></div>
+        <div class="meta-pill">검증일 <strong>2026.12.01 (화)</strong></div>
+        <div class="meta-pill">총 후보 <strong>24곳 (★ 승연's pick 10 포함)</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Filter & Sort -->
+  <div class="filter-bar">
+    <div class="container filter-inner">
+      <div class="chip-row" id="filterRow">
+        <span class="ctrl-label">카테고리</span>
+        <button class="btn-chip active" data-filter="all">전체 (24)</button>
+        <button class="btn-chip pick-chip" data-filter="pick">★ 승연's pick (10)</button>
+        <button class="btn-chip" data-filter="bbq">고깃집 (6)</button>
+        <button class="btn-chip" data-filter="offal">내장·곱창 (3)</button>
+        <button class="btn-chip" data-filter="other">고깃집 외 (5)</button>
+        <button class="btn-chip" data-filter="instant">12/4 7명 바로확정</button>
+        <button class="btn-chip" data-filter="online">온라인 예약 가능</button>
+      </div>
+      <div class="chip-row" id="sortRow">
+        <span class="ctrl-label">정렬</span>
+        <button class="btn-chip active" data-sort="default">추천·그룹순</button>
+        <button class="btn-chip" data-sort="dist">가까운 순</button>
+        <button class="btn-chip" data-sort="price">가격 부담 낮은 순</button>
+        <button class="btn-chip" data-sort="review">리뷰 많은 순</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Interactive Map -->
+    <section class="section" id="mapSection">
+      <div class="section-head">
+        <h2 class="section-title">전체 맛집 위치 지도 (출발지 기준 마킹)</h2>
+        <span class="section-desc">핀을 클릭하면 대표 음식사진과 예약 정보를 볼 수 있고, 위 필터를 바꾸면 지도 마커도 함께 연동됩니다.</span>
+      </div>
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#111;border-color:#FFD166;"></span>출발지 (회나무로32길 28)</span>
+            <span class="legend-item"><span class="dot" style="background:#8E1B4D;border-color:#FFD166;"></span>★ 승연's pick (10)</span>
+            <span class="legend-item"><span class="dot" style="background:#B84222;"></span>고깃집 (6)</span>
+            <span class="legend-item"><span class="dot" style="background:#C26D0E;"></span>내장·곱창 (3)</span>
+            <span class="legend-item"><span class="dot" style="background:#1E5A3E;"></span>고깃집 외 (5)</span>
+          </div>
+          <div class="map-btns">
+            <button class="map-btn" onclick="focusArea('itaewon')">경리단·이태원 확대</button>
+            <button class="map-btn" onclick="focusArea('all')">용산 전체 보기</button>
+            <button class="map-btn" onclick="focusArea('pick')">★ 승연's pick만 보기</button>
+          </div>
+        </div>
+        <div id="map"></div>
+      </div>
+    </section>
+
+    <!-- Summary Table -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">한눈에 보는 비교표 (<span id="countLabel">24</span>곳)</h2>
+        <span class="section-desc">행의 매장명을 클릭하면 아래 심층 분석 카드로 이동합니다.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>매장명 / 카테고리</th>
+              <th>이동 (회나무로32길 28 출발)</th>
+              <th>대표 가격대</th>
+              <th>12/4(금) 저녁 7명 예약</th>
+              <th>평판 (네이버 / 카카오)</th>
+              <th>금요일 영업</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Cards -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">매장별 대표 음식사진 · 특징 · 장점 · 단점 심층 카드</h2>
+        <span class="section-desc">모든 사진은 네이버 플레이스·방문자 리뷰·카카오맵에서 직접 수집해 로컬에 저장한 실제 음식 사진입니다.</span>
+      </div>
+      <div class="cards-stack" id="cardsStack"></div>
+    </section>
+
+    <!-- Bottom Notes -->
+    <section class="section">
+      <div class="bottom-grid">
+        <div class="info-panel">
+          <h3>도보 15분 초과·조건 미충족으로 기본 리스트에서 제외한 후보</h3>
+          <ul>
+            <li><strong>237화로 (회나무로 13):</strong> 퓨전 야끼니꾸 · 네이버 좌석 안내상 <strong>단체석 최대 6명</strong>으로 탈락.</li>
+            <li><strong>이태원 대흥정육식당 (보광로60길 15):</strong> 7명 신청형 예약 가능하나 도보 <strong>18~19분(1.0~1.1km)</strong>으로 제외.</li>
+            <li><strong>사와참숯화로 / 대흥막창 / 꾸잉 / 이태원 주식:</strong> 회나무로32길 28 기준 도보 16~28분으로 15분 범위 초과.</li>
+            <li><strong>돈막촌 (녹사평대로 174-4):</strong> 네이버 지도상 상호 소멸(‘무뚝 이태원점’) 및 거리 초과.</li>
+            <li><strong>해방왕곱창 / 소부곱창:</strong> 리뷰 표본 부족 또는 도보·예약 검증 미완료로 보류.</li>
+          </ul>
+        </div>
+        <div class="info-panel">
+          <h3>조회 한계 및 방문 전 최종 체크사항</h3>
+          <ul>
+            <li><strong>예약 미확정 원칙:</strong> 모든 온라인 예약은 2026-12-04(금) 7명 시간대 노출 여부까지만 검증했으며 실제 신청·확정·결제는 누르지 않았습니다.</li>
+            <li><strong>도보 미측정 3곳(승연's pick):</strong> 남산막창·이태원 돼지집·김숙성 이태원점은 네이버 길찾기 도보 시간 미측정 상태라 지도 좌표 기준 직선거리를 함께 표기했습니다.</li>
+            <li><strong>7인 연석(붙임 테이블) 확인:</strong> 경리단578·핏제리아오·불이아·레스트 등 대형 홀 매장 외 아담한 매장(비당·추억의연탄구이·남산막창·태원양꼬치·이태원그리들 등)은 7명 한 자리 배치 가능 여부를 전화로 재확인하는 것이 안전합니다.</li>
+            <li><strong>승연's pick 원거리 3곳:</strong> 쌍미곱창(차량 19분)·용산곱창(차량 15분)·남산막창(직선 1.52km)은 경리단길 도보권은 아니므로 택시/대중교통 이동 기준으로 검토하세요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+    const ORIGIN = {
+      name: '출발지: 회나무로32길 28',
+      address: '서울특별시 용산구 회나무로32길 28 (이태원동 210-41)',
+      lat: 37.5392585,
+      lng: 126.9934605
+    };
+
+    const PLACES = [
+      // ==================== ★ 승연's pick (10곳) ====================
+      {
+        id: 'namsan-makchang',
+        pinNo: 'S1',
+        name: '남산막창',
+        group: 'pick',
+        isPick: true,
+        subType: '돼지특수부위 · 막창',
+        address: '서울 용산구 장문로 81 1층',
+        lat: 37.5261623,
+        lng: 126.9985805,
+        img: './images/namsan-makchang.jpg',
+        phone: '02-790-2918',
+        syMemo: '강민경 맛집, 4인 이상 예약 가능, 가로막살 유명',
+        travelShort: '직선 1.52km (차량 권장)',
+        travelDetail: '네이버 도보 경로 미측정 · 출발지 직선 약 1.52km (보광·한남 방면, 택시/차량 권장)',
+        sortDist: 1520,
+        priceShort: '가로막살 20,000 / 막창 18,000원',
+        sortPrice: 19000,
+        bookingTier: 'phone',
+        bookingBadge: '전화/DM 문의',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화/DM 문의', c: 'req' }],
+        bookingNote: '네이버·카카오 온라인 예약 버튼 없음. 실제 후기상 인스타 DM 예약·인당 1만원 예약금 언급이 있으나 현행 조건은 전화(02-790-2918) 확인 필수.',
+        hours: '금 15:00~01:00 (LO 00:00)',
+        ratingShort: '방문자 73 · 블로그 665 / 카카오 3.8 (47)',
+        sortReview: 73,
+        feature: '가수 강민경 추천으로 유명한 보광·장문로 특수부위·생막창 전문점입니다. 직원이 직접 구워주는 가로막살과 통알목살 퀄리티 호평이 많습니다.',
+        pros: [
+          '시그니처 가로막살(20,000원)·통알목살·대구생막창(18,000원) 맛이 탄탄하고 직원이 직접 구워줌.',
+          '반찬과 된장찌개 완성도 호평, 새벽 1시까지 영업해 늦은 모임 가능.'
+        ],
+        cons: [
+          '테이블 약 6개 규모로 좁고, 금요일 포함 2~3시간 웨이팅 언급이 많아 7명 예약 없이는 방문 난이도 매우 높음.',
+          '출발지에서 직선 1.52km로 도보 이동이 어렵고, 카카오 후기(3.8점)에 일부 응대 불친절 지적 존재.'
+        ],
+        menus: [
+          ['가로막살', '20,000원'],
+          ['대구생막창', '18,000원'],
+          ['통알목살', '18,000원'],
+          ['가브리살 / 항정살', '각 23,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1603591552/home',
+          kakao: 'https://place.map.kakao.com/1536981905'
+        }
+      },
+      {
+        id: 'ssangmi-gopchang',
+        pinNo: 'S2',
+        name: '쌍미곱창 용산점',
+        group: 'pick',
+        isPick: true,
+        subType: '소곱창 · 곱창전골 · 뭉티기',
+        address: '서울 용산구 한강대로15길 19-20 1층',
+        lat: 37.5256879,
+        lng: 126.9628624,
+        img: './images/ssangmi-gopchang.jpg',
+        phone: '0507-1489-1692',
+        syMemo: '단체 예약 가능, 난방 야장, 미나리 모듬구이, 곱창전골, 뭉티기',
+        travelShort: '차량 19분 / 대중 36분',
+        travelDetail: '도보 1시간 3분(3.9km) · 차량 19분(5.8km) · 대중교통 36분 (용산역 인근)',
+        sortDist: 3100,
+        priceShort: '미나리모둠 27,000 / 전골 52,000원',
+        sortPrice: 27000,
+        bookingTier: 'online',
+        bookingBadge: '네이버 신청형 (17:00·17:30)',
+        bookingClass: 'b-amber',
+        slots: [
+          { t: '17:00', c: 'req' }, { t: '17:30', c: 'req' },
+          { t: '18:00~21:30 미노출', c: 'no' }
+        ],
+        bookingNote: '네이버 예약 ‘2~10명·신청 후 확정’에서 12/4 7명 기준 17:00·17:30만 노출(야장 상품은 1~4명이라 7명 불가). 18시 이후는 전화 확인 필요.',
+        hours: '금 11:30~14:30, 16:30~22:30 (BT 14:30~16:30)',
+        ratingShort: '방문자 1,028 · 블로그 183 / 카카오 3.4 (21)',
+        sortReview: 1028,
+        feature: '신선한 미나리 모듬곱창과 곱창전골, 한우 뭉티기까지 한 자리에서 즐기는 용산 인기 곱창집입니다. 방문자 리뷰 1,028건으로 수요가 매우 높습니다.',
+        pros: [
+          '잡내 적고 신선한 곱창 + 미나리 조합, 초벌 제공 및 친절 응대 호평.',
+          '구이·전골·뭉티기·곱창국밥까지 메뉴 구성이 풍성해 7명 취향을 두루 맞추기 좋음.'
+        ],
+        cons: [
+          '회나무로32길 28에서 차량 19분·대중교통 36분으로 이동 거리가 가장 멂.',
+          '야장 예약은 최대 4명이라 7명 이용 불가, 18시 이후 온라인 슬롯 없음, 초벌 출고 약 20분·회전 느림·카카오 3.4점(가격 부담 의견).'
+        ],
+        menus: [
+          ['미나리모둠구이', '27,000원'],
+          ['미나리곱창전골 (중)', '52,000원'],
+          ['한우뭉티기 (중)', '33,000원'],
+          ['곱창국밥', '15,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/2017005981/home',
+          booking: 'https://m.place.naver.com/restaurant/2017005981/booking',
+          kakao: 'https://place.map.kakao.com/247167173'
+        }
+      },
+      {
+        id: 'yongsan-gopchang',
+        pinNo: 'S3',
+        name: '용산곱창',
+        group: 'pick',
+        isPick: true,
+        subType: '소곱창 · 막창 · 대창 (1·2층)',
+        address: '서울 용산구 한강대로38길 11-8 1·2층',
+        lat: 37.5297931,
+        lng: 126.969815,
+        img: './images/yongsan-gopchang.jpg',
+        phone: '010-3772-1864',
+        syMemo: '단체가능, 예약 전화 문의',
+        travelShort: '차량 15분 / 대중 30분',
+        travelDetail: '도보 48분(3.1km) · 차량 15분(3.1km) · 대중교통 30분 (신용산역 인근)',
+        sortDist: 2350,
+        priceShort: '모듬·곱·막·대 27,000 / 염통 16,000원',
+        sortPrice: 27000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 문의 필요',
+        bookingClass: 'b-slate',
+        slots: [{ t: '온라인 예약 없음 · 전화 확인', c: 'req' }],
+        bookingNote: '네이버·카카오·캐치테이블 온라인 예약 상품 없음. 지도상 전화번호 미노출(블로그 참고 번호 010-3772-1864 — 변동 가능성 있음).',
+        hours: '금 11:30~익일 03:00 (연중/새벽영업)',
+        ratingShort: '방문자 152 · 블로그 26 / 카카오 4.2 (15)',
+        sortReview: 152,
+        feature: '신용산역 인근 1·2층 규모의 깔끔한 신규 소곱창 전문점입니다. 넓은 실내와 테라스, 새벽 3시까지 이어지는 영업시간이 강점입니다.',
+        pros: [
+          '1·2층 넓은 쾌적 공간과 테라스, 잡내 없이 고소·쫄깃한 곱창과 친절 서비스 호평(카카오 4.2점).',
+          '새벽 3시까지 영업해 금요일 밤 시간 제약 없이 길게 모임 가능.'
+        ],
+        cons: [
+          '회나무로32길 28에서 차량 15분·대중교통 30분 거리로 도보 이동 불가.',
+          '온라인 예약 미지원 및 지도 연락처 미등록 상태, 신규 매장이라 장기 표본이 아직 적고 가격대(27,000원)가 다소 있음.'
+        ],
+        menus: [
+          ['모듬구이', '27,000원'],
+          ['곱창 / 막창 / 대창', '각 27,000원'],
+          ['염통', '16,000원'],
+          ['곱창전골', '45,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/2085273556/home',
+          kakao: 'https://place.map.kakao.com/432702426'
+        }
+      },
+      {
+        id: 'taewon-yangkkochi',
+        pinNo: 'S4',
+        name: '이태원 태원양꼬치',
+        group: 'pick',
+        isPick: true,
+        subType: '양꼬치 · 중식요리',
+        address: '서울 용산구 이태원로27가길 54-3 지하1층',
+        lat: 37.5350516,
+        lng: 126.9920698,
+        img: './images/taewon-yangkkochi.jpg',
+        phone: '02-790-0612',
+        syMemo: '단체 예약 가능, 매장 내부가 넓진 않으나 단체석 있음',
+        travelShort: '도보 14분 / 추천 16분',
+        travelDetail: '큰길·계단회피 도보 14분(752m) / 추천 16분(905m, 계단 1회)',
+        sortDist: 752,
+        priceShort: '양꼬치 13,000 / 꿔바로우 15,000원',
+        sortPrice: 13000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 예약 (단체석有)',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 예약: 02-790-0612', c: 'req' }],
+        bookingNote: '네이버 ‘예약·단체 이용 가능’ 태그 확인(온라인 위젯·캐치테이블 미입점). 금·토는 예약 필수라는 실제 후기가 있어 사전 전화 필수.',
+        hours: '금·토 16:00~익일 03:00',
+        ratingShort: '방문자 314 · 블로그 448 / 카카오 4.3 (26)',
+        sortReview: 314,
+        feature: '양꼬치 13,000원, 꿔바로우·마요새우 15,000원, 옥수수온면 7,000원의 확실한 가성비를 자랑하는 이태원 대표 양꼬치 로컬 맛집입니다.',
+        pros: [
+          '승연\'s pick 중 가성비 최상급(양꼬치 13,000원, 꿔바로우 15,000원, 온면 7,000원).',
+          '큰길 도보 14분으로 걸어갈 수 있고, 잡내 적은 부드러운 양고기와 바삭한 꿔바로우·친절 응대 호평(카카오 4.3점).',
+          '금·토 새벽 3시까지 영업해 회식 1·2차 겸용으로 훌륭함.'
+        ],
+        cons: [
+          '온라인 실시간 예약 불가(전화 전용)이며 매장 내부가 아주 넓지 않아 7명 단체석 선점이 필수.',
+          '지하 1층 위치 및 금요일 저녁 피크 웨이팅 가능성.'
+        ],
+        menus: [
+          ['양꼬치', '13,000원'],
+          ['고급양갈비', '26,000원'],
+          ['꿔바로우 / 마요새우', '각 15,000원'],
+          ['옥수수온면', '7,000원']
+        ],
+        links: {
+          naver: 'https://m.place.naver.com/restaurant/1991516777/home',
+          kakao: 'https://place.map.kakao.com/1195971801'
+        }
+      },
+      {
+        id: 'chakims-store',
+        pinNo: 'S5',
+        name: '차킴스 스토어',
+        group: 'pick',
+        isPick: true,
+        subType: '아시안 퓨전바 · 비스트로',
+        address: '서울 용산구 녹사평대로32길 21 2층',
+        lat: 37.5336338,
+        lng: 126.9901609,
+        img: './images/chakims-store.jpg',
+        phone: '0507-1364-5032',
+        syMemo: '아시안 퓨전바, 중식·일식·동남아 퓨전식, 단체 예약 가능, 비쌈',
+        travelShort: '도보 16분 / 큰길 23분',
+        travelDetail: '추천 도보 16분(928m) / 큰길·계단회피 23분(1.4km)',
+        sortDist: 928,
+        priceShort: '요리 19,000~38,000원 (객단가 높음)',
+        sortPrice: 28000,
+        bookingTier: 'online',
+        bookingBadge: '캐치테이블 7명 가능',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' }, { t: '18:30', c: 'ok' },
+          { t: '19:00', c: 'ok' }, { t: '19:30', c: 'ok' }, { t: '20:00', c: 'ok' },
+          { t: '20:30', c: 'ok' }, { t: '21:00', c: 'ok' }
+        ],
+        bookingNote: '캐치테이블 홀(최대 10명·예약금 0원)에서 12/4 7명 17:30~21:00(30분 간격 8개) 모두 노출 확인. 테라스는 5인 이상 전화 확인.',
+        hours: '금 16:00/17:00~24:00 · 월·화 휴무',
+        ratingShort: '네이버 5.0 (16) / 카카오 4.7 (7) / 캐치 4.7 (76)',
+        sortReview: 92,
+        feature: '감각적인 인테리어와 넓은 테이블 간격 속에서 태국·동남아·중식·일식 터치의 퓨전 요리와 와인을 즐기는 인기 비스트로바입니다.',
+        pros: [
+          '12/4(금) 7명 캐치테이블 홀 17:30~21:00 전 시간대 선택 가능(예약금 0원, 최대 10명).',
+          '전 플랫폼 평점 4.7~5.0으로 분위기·요리 완성도·친절한 메뉴 추천 만족도가 매우 높음.'
+        ],
+        cons: [
+          '요리 단가(1.9만~3.8만원) + 와인/주류 감안 시 예산이 꽤 높아 ‘가성비’ 목적과는 거리가 있음.',
+          '주차 미지원, 어두운 실내·찾기 어려운 골목 입구 및 똠얌 강한 매운맛 후기, 큰길 도보 23분.'
+        ],
+        menus: [
+          ['이싼식 그린망고 쏨땀', '19,000원'],
+          ['그릴드 문어·그린망고·아보카도', '22,000원'],
+          ['씨푸드 똠얌 스프', '26,000원'],
+          ['그릴드 은대구', '38,000원']
+        ],
+        links: {
+          naver: 'https://m.place.naver.com/restaurant/2091545409/home',
+          booking: 'https://app.catchtable.co.kr/ct/shop/chakims_store?date=261204&personCount=7',
+          kakao: 'https://place.map.kakao.com/1057742508'
+        }
+      },
+      {
+        id: 'manimal',
+        pinNo: 'S6',
+        name: '매니멀 스모크하우스',
+        group: 'pick',
+        isPick: true,
+        subType: '미국식 훈연 바비큐',
+        address: '서울 용산구 녹사평대로40길 47 2층',
+        lat: 37.5345359,
+        lng: 126.9884643,
+        img: './images/manimal.jpg',
+        phone: '0507-1412-6788',
+        syMemo: '미국식 바베큐, 단체 예약 가능',
+        travelShort: '도보 15분 (879m)',
+        travelDetail: '네이버 추천 도보 15분(879m) — 부다스벨리 바로 맞은편 골목',
+        sortDist: 879,
+        priceShort: '2 Meat 49,800 / 대형 플래터 159,900원',
+        sortPrice: 26000,
+        bookingTier: 'phone',
+        bookingBadge: '6인+ 전화 예약 필수',
+        bookingClass: 'b-amber',
+        slots: [{ t: '6명 이상 전화 문의 필수', c: 'req' }],
+        bookingNote: '네이버 예약(1~12명 신청형) 안내에 “6명 이상은 반드시 매장 전화 문의” 명시. 테이블 보장이 아닌 우선입장 방식, 저녁 최대 2시간.',
+        hours: '금 11:30~22:30 (LO 22:00)',
+        ratingShort: '방문자 538 (4.77) · 블로그 567 / 카카오 3.7 (94)',
+        sortReview: 538,
+        feature: '이태원·녹사평을 대표하는 정통 텍사스 스타일 훈연 바비큐 전문점으로, 7명이 대형 플래터를 나눠 먹기 좋은 분위기와 구성을 갖췄습니다.',
+        pros: [
+          '출발지에서 도보 15분권(879m)이며 훈연향·부드러운 립·인테리어·친절 응대 호평(네이버 4.77).',
+          'Manimal(159,900원) 등 대형 플래터를 여럿이 나눠 먹으면 다양한 부위를 한 번에 즐길 수 있음.'
+        ],
+        cons: [
+          '6명 이상은 온라인 확정이 아니라 전화 문의 필수(룸 없음, 저녁 최대 2시간 제한, 주차 불가).',
+          '카카오맵 3.7점(후기 94건)으로 호불호가 갈림 — 최근 후기 중 양 부족·사이드 퍽퍽·립 잡내 지적 존재.'
+        ],
+        menus: [
+          ['2 Meat 플래터', '49,800원'],
+          ['3 Meat 플래터', '59,800원'],
+          ['Manimal 대형 플래터', '159,900원'],
+          ['GOAT 플래터', '199,900원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/36624877/home',
+          kakao: 'https://place.map.kakao.com/26827374'
+        }
+      },
+      {
+        id: 'bulia',
+        pinNo: 'S7',
+        name: '불이아 이태원점',
+        group: 'pick',
+        isPick: true,
+        subType: '중식 · 정통 훠궈',
+        address: '서울 용산구 이태원로 211 1층',
+        lat: 37.5348797,
+        lng: 126.9971672,
+        img: './images/bulia.jpg',
+        phone: '02-797-6689',
+        syMemo: '단체 예약 가능, 훠궈, 중식',
+        travelShort: '도보 20분 (1.3km)',
+        travelDetail: '네이버 추천 도보 20분(1.3km) · 이태원역~한강진역 사이 대로변',
+        sortDist: 1300,
+        priceShort: '불이아정식 29,000 / 한우·해물 51,000원',
+        sortPrice: 29000,
+        bookingTier: 'instant',
+        bookingBadge: '네이버 바로확정 (17~21시)',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' },
+          { t: '18:30', c: 'ok' }, { t: '19:00', c: 'ok' }, { t: '19:30', c: 'ok' },
+          { t: '20:00', c: 'ok' }, { t: '20:30', c: 'ok' }, { t: '21:00', c: 'ok' },
+          { t: '21:30', c: 'no' }
+        ],
+        bookingNote: '네이버 예약(1~10명·바로확정)에서 12/4(금) 7명 17:00~21:00(30분 간격 9개) 모두 선택 가능 확인. 식사 최대 2시간, 한남빌딩 5층 무료주차 2시간(발렛 불가).',
+        hours: '금 11:00~23:00',
+        ratingShort: '방문자 210 · 블로그 123 / 카카오 3.8 (18)',
+        sortReview: 210,
+        feature: '겨울 금요일 저녁(12월!)에 7명이 따뜻하게 둘러앉아 먹기 좋은 정통 중국식 훠궈 전문점입니다. 넓은 매장과 무료 주차 2시간이 강점입니다.',
+        pros: [
+          '12/4(금) 7명 17:00~21:00 전 시간대 네이버 바로확정 가능 + 넓은 단체 친화 매장.',
+          '이태원에서 귀한 2시간 무료 주차(한남빌딩 5층) 제공, 신선한 재료와 안정적 맛.'
+        ],
+        cons: [
+          '출발지에서 도보 20분(1.3km)으로 다소 거리가 있고, 정식 29,000~51,000원으로 가성비보다는 깔끔한 중급 회식 가격대.',
+          '식사 이용 최대 2시간 제한, 카카오 3.8점.'
+        ],
+        menus: [
+          ['불이아 정식', '29,000원'],
+          ['한우 정식', '51,000원'],
+          ['해물 정식', '51,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1438211155/home',
+          booking: 'https://m.place.naver.com/restaurant/1438211155/booking',
+          kakao: 'https://place.map.kakao.com/52468740'
+        }
+      },
+      {
+        id: 'itaewon-dwaejijip',
+        pinNo: 'S8',
+        name: '이태원 돼지집',
+        group: 'pick',
+        isPick: true,
+        subType: '냉삼 · 가성비 노포',
+        address: '서울 용산구 이태원로20길 17 지하1층',
+        lat: 37.5336201,
+        lng: 126.9922124,
+        img: './images/itaewon-dwaejijip.jpg',
+        phone: '02-794-0433',
+        syMemo: '가성비노포, 예약 문의, 냉삼, 11시 홀마감',
+        travelShort: '직선 640m (도보 ~15분권)',
+        travelDetail: '네이버 도보 경로 미측정 · 출발지 직선 약 640m (이태원역 인근)',
+        sortDist: 640,
+        priceShort: '냉삼·목살 15,000 / 항정 18,000원',
+        sortPrice: 15000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 문의 전용',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 02-794-0433', c: 'req' }],
+        bookingNote: '네이버 예약 버튼·탭 미노출. 온라인 예약이 없어 12/4(금) 7명 좌석 확보 여부를 전화로 직접 문의해야 합니다.',
+        hours: '금 15:00~23:00 (23시 홀마감)',
+        ratingShort: '방문자 100 · 블로그 57 / 카카오 4.2 (12)',
+        sortReview: 100,
+        feature: '냉동삼겹살·목살 15,000원에 싱싱한 쌈 채소와 파절이가 푸짐하게 나오는 이태원 지하 노포 고깃집입니다.',
+        pros: [
+          '냉삼·목살 15,000원으로 이태원 일대 최상급 가성비, 양·신선한 쌈·친절 응대 호평(카카오 4.2점).',
+          '출발지에서 직선 640m로 이태원역 방면 도보 접근 가능.'
+        ],
+        cons: [
+          '온라인 예약 미지원(전화 필수), 7명 단체 수용 가능 여부 및 주차 미확인.',
+          '23시 홀 마감 및 찌개가 다소 아쉽다는 실제 후기 존재.'
+        ],
+        menus: [
+          ['냉동삼겹살', '15,000원'],
+          ['목살', '15,000원'],
+          ['항정살', '18,000원'],
+          ['등심', '20,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/38275229/home',
+          kakao: 'https://place.map.kakao.com/21353428'
+        }
+      },
+      {
+        id: 'kimsuksung',
+        pinNo: 'S9',
+        name: '김숙성 이태원점',
+        group: 'pick',
+        isPick: true,
+        subType: '숙성 돼지구이 · 24시간 영업',
+        address: '서울 용산구 이태원로19길 12 제2호',
+        lat: 37.535002,
+        lng: 126.9919548,
+        img: './images/kimsuksung.jpg',
+        phone: '0507-1351-6817',
+        syMemo: '단체 예약 가능, 구워줌, 양념게장, 묵은지, 미나리',
+        travelShort: '직선 490m (도보 ~14분권)',
+        travelDetail: '네이버 도보 미측정 · 정든집 바로 맞은편(직선 약 490m, 도보 약 14~15분권)',
+        sortDist: 490,
+        priceShort: '스페셜 550g 56,000 / 삼겹 160g 17,000원',
+        sortPrice: 17000,
+        bookingTier: 'online',
+        bookingBadge: '네이버·캐치 (슬롯 확인필요)',
+        bookingClass: 'b-amber',
+        slots: [{ t: '2~30명 신청형 (12/4 가능표시)', c: 'req' }],
+        bookingNote: '네이버 예약(2~30명·신청후확정, 10명+ 전화문의) + 공식 캐치테이블 운영. 12/4 예약가능 확인됐으나 모달 상태 미유지로 정확한 7명 시간 슬롯은 링크/전화 재확인 필요.',
+        hours: '금 24시간 영업 · 연중무휴 (브레이크 없음)',
+        ratingShort: '방문자 1,604 · 블로그 706 / 카카오 4.6 (35)',
+        sortReview: 1604,
+        feature: '직원이 두툼한 숙성 고기를 직접 구워주고 양념게장밥·묵은지·미나리 조합이 뛰어난 24시간 연중무휴 이태원 인기 고깃집입니다. 카카오맵 4.6점(35건), 네이버 방문자 1,604건으로 검증력이 아주 탄탄합니다.',
+        pros: [
+          '직접 그릴링 + 숙성 목살·삼겹 + 양념게장밥·묵은지·미나리 조합으로 모임 만족도가 매우 높음(카카오 4.6점).',
+          '24시간·연중무휴·넓은 매장(2~30명 단체 예약)이라 시간 제약이 전혀 없음.',
+          '정든집 바로 길 건너편이라 출발지에서 도보 14~15분권 접근 가능.'
+        ],
+        cons: [
+          '100g 환산 약 10,180~10,625원(550g 56,000원 / 160g 17,000원)으로 경리단578·추억의연탄구이보다는 단가가 높음.',
+          '네이버 신청후확정형이며 12/4 7명 세부 시간대는 조회 단계에서 재확인이 필요.'
+        ],
+        menus: [
+          ['스페셜 1 (800g)', '81,000원'],
+          ['스페셜 2 (550g)', '56,000원'],
+          ['삼겹살 (160g)', '17,000원'],
+          ['양념게장밥', '9,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/2062665135/home',
+          booking: 'https://app.catchtable.co.kr/ct/shop/gimsugseong_itaewon',
+          kakao: 'https://place.map.kakao.com/1006388437'
+        }
+      },
+      {
+        id: 'pizza-brooklyn',
+        pinNo: 'S10',
+        name: '피자브루클린 이태원',
+        group: 'pick',
+        isPick: true,
+        subType: '아메리칸 피자 · 파스타',
+        address: '서울 용산구 녹사평대로26길 91-1 (1~3층)',
+        lat: 37.5315791,
+        lng: 126.9945914,
+        img: './images/pizza-brooklyn.jpg',
+        phone: '0507-1466-7958',
+        syMemo: '단체 예약 가능, 걍 피자임',
+        travelShort: '도보 24분 / 차량 9분',
+        travelDetail: '네이버 추천 도보 24분(1.4km) · 차량 약 9분(1.6km)',
+        sortDist: 1400,
+        priceShort: '피자 25,000~26,000 / 파스타 17,000원',
+        sortPrice: 17000,
+        bookingTier: 'instant',
+        bookingBadge: '네이버 바로확정 (17:00~20:30)',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' },
+          { t: '18:30', c: 'ok' }, { t: '19:00', c: 'ok' }, { t: '19:30', c: 'ok' },
+          { t: '20:00', c: 'ok' }, { t: '20:30', c: 'ok' },
+          { t: '21:00~21:30', c: 'no' }
+        ],
+        bookingNote: '네이버 예약(2~8인·바로확정)에서 12/4 7명 17:00~20:30(30분 간격 8개) 선택 가능 확인. 10분 이상 지각 시 자동 취소 가능. 카카오예약(승인형)도 별도 운영.',
+        hours: '금 11:00~22:00 (LO 21:15)',
+        ratingShort: '방문자 2,792 (4.8) · 블로그 433 / 카카오 3.7 (34)',
+        sortReview: 2792,
+        feature: '1~3층 규모의 이태원 인기 피자 펍으로, 쫄깃한 베이글 도우와 바삭한 치즈 크러스트가 특징입니다. 네이버 방문자 리뷰 2,792건(4.8점)을 기록하고 있습니다.',
+        pros: [
+          '12/4(금) 7명 17:00~20:30 전 시간대 네이버 바로확정 가능(2~8인 상품).',
+          '피자·파스타를 7명이 쉐어하면 인당 예산 부담이 낮고 분위기·접근성(차량 9분) 양호.'
+        ],
+        cons: [
+          '출발지에서 도보 24분(1.4km)이라 걸어가기엔 멀고 매장 주차 불가(유료주차장 이용).',
+          '카카오맵 3.7점 — 도우가 단단하거나 식은 피자·서비스 아쉬움 등 호불호 후기 존재. 10분 지각 시 자동 취소 주의.'
+        ],
+        menus: [
+          ['페퍼로니 피자', '25,000원'],
+          ['슈퍼 피자', '25,000원'],
+          ['콰트로치즈 피자', '26,000원'],
+          ['쉬림프 로제 파스타', '17,000원']
+        ],
+        links: {
+          naver: 'https://m.place.naver.com/restaurant/1834702292/home',
+          booking: 'https://m.booking.naver.com/booking/6/bizes/1564694/items/7449048',
+          kakao: 'https://place.map.kakao.com/1313366442'
+        }
+      },
+
+      // ==================== 고깃집 (6곳) ====================
+      {
+        id: 'gyeong578',
+        pinNo: 'G1',
+        name: '경리단578',
+        group: 'bbq',
+        isPick: false,
+        subType: '숙성 숯불구이 · 착한가격업소',
+        address: '서울 용산구 녹사평대로 226 1층',
+        lat: 37.5378075,
+        lng: 126.9869957,
+        img: './images/gyeong578.jpg',
+        phone: '0507-1314-6577',
+        travelShort: '도보 11분 / 추천 14분',
+        travelDetail: '큰길·계단회피 도보 11분(703m) / 추천 14분(871m)',
+        sortDist: 703,
+        priceShort: '생삼겹·목살 200g 17,000원 (100g 8,500)',
+        sortPrice: 17000,
+        bookingTier: 'instant',
+        bookingBadge: '네이버 바로확정 (17~21시)',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '18:00', c: 'ok' }, { t: '19:00', c: 'ok' },
+          { t: '20:00', c: 'ok' }, { t: '21:00', c: 'ok' }
+        ],
+        bookingNote: '네이버 ‘숯불구이 4~52명·바로확정’ 12/4 7명 정각 5개 슬롯 모두 확인. 당일 취소 불가·첫 주문 인원수 맞춤·선예약 시 취소 가능 안내. 18시 이후 이태원우체국 무료주차.',
+        hours: '금 11:00~22:00 (LO 21:00) · 일 휴무',
+        ratingShort: '방문자 273 (4.65) · 블로그 334 / 카카오 4.2 (13)',
+        sortReview: 273,
+        feature: '행정안전부 선정 착한가격업소이자 4~52명 온라인 바로확정을 지원하는 고깃집 1순위 후보입니다. 200g(갈비 230g) 기준 17,000원의 확실한 중량 가성비와 쾌적한 환기가 강점입니다.',
+        pros: [
+          '7명 예약 확실성 최상(17~21시 정각 바로확정, 최대 52명 단체 수용).',
+          '삼겹·목살 200g 17,000원, 돼지갈비 230g 17,000원으로 100g 단가가 가장 합리적.',
+          '환기 시설 호평 + 18시 이후 이태원우체국 무료 주차 안내 제공.'
+        ],
+        cons: [
+          '당일 취소 불가, 첫 주문은 예약 인원수(7명)에 맞춰 주문해야 하며 22:00 영업 종료(LO 21:00)로 마감이 이른 편.',
+          '정각 단위만 예약 가능, 선예약 중복 시 취소 가능 문구가 있어 확정 후 한 번 체크 권장.'
+        ],
+        menus: [
+          ['숙성 생삼겹살 (200g)', '17,000원'],
+          ['숙성 생목살 (200g)', '17,000원'],
+          ['숙성 돼지갈비 (230g)', '17,000원'],
+          ['갈비본살 (140g)', '22,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/13570143/home',
+          booking: 'https://m.booking.naver.com/booking/6/bizes/252451/items/5554418',
+          kakao: 'https://place.map.kakao.com/1553459106'
+        }
+      },
+      {
+        id: 'bidang',
+        pinNo: 'G2',
+        name: '비당 고깃집',
+        group: 'bbq',
+        isPick: false,
+        subType: '비장탄 숯불 · 콜키지 프리',
+        address: '서울 용산구 녹사평대로 246 1층',
+        lat: 37.5395476,
+        lng: 126.987487,
+        img: './images/bidang.jpg',
+        phone: '0507-1414-3316',
+        travelShort: '도보 13분 / 추천 14분',
+        travelDetail: '큰길·계단회피 도보 13분(776m) / 추천 14분(808m)',
+        sortDist: 776,
+        priceShort: '삼겹·목살 160g 16,000 / 모듬 500g 52,000원',
+        sortPrice: 16000,
+        bookingTier: 'instant',
+        bookingBadge: '네이버 부분확정 (17:00·17:30)',
+        bookingClass: 'b-amber',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' },
+          { t: '18:00~21:30 미노출', c: 'no' }
+        ],
+        bookingNote: '네이버 ‘저녁 예약 1~12명·바로확정’ 12/4 7명 기준 17:00·17:30만 버튼 노출. 18시 이후 및 7인 연석 배치는 전화(0507-1414-3316) 문의 필수.',
+        hours: '금 14:00~01:00 (LO 23:30) · 월 휴무',
+        ratingShort: '방문자 466 (4.99) · 블로그 10 / 카카오 5.0 (7)',
+        sortReview: 466,
+        feature: '블로그(10건) 대비 실방문자 리뷰(466건, 4.99점)가 압도적인 고깃집입니다. 꽃게 된장찌개·치즈계란찜·한강라면/군고구마/아이스크림 후식 + 콜키지 1병 무료까지 체감 만족도가 최상입니다.',
+        pros: [
+          '네이버 4.99점·카카오 5.0점으로 고기 신선도·청결·친절 후기가 전 후보 중 최고 수준.',
+          '테이블당 주종 무관 콜키지 1병 무료(와인·위스키잔 구비) + 찌개·치즈계란찜·후식 기본 제공 + 새벽 1시 영업.'
+        ],
+        cons: [
+          '금요일 18:00 이후 온라인 예약 버튼이 없어 18시 이후 모임은 전화 확인 필수.',
+          '1인분 150~160g으로 순수 g당 단가는 높고, 김치·매콤한 반찬이 없다는 후기 및 주차 불가(명산빌딩 60m).'
+        ],
+        menus: [
+          ['삼겹살 / 목살 (160g)', '16,000원'],
+          ['가브리살 / 갈매기살 (150g)', '16,000원'],
+          ['항정살 (150g)', '18,000원'],
+          ['모듬 (500g / 700g)', '52,000 / 72,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/2020064400/home',
+          booking: 'https://m.booking.naver.com/booking/6/bizes/1612841/items/7768811?area=bmp&theme=place&service-target=map-pc&lang=ko',
+          kakao: 'https://place.map.kakao.com/1408056776'
+        }
+      },
+      {
+        id: 'chueok',
+        pinNo: 'G3',
+        name: '추억의연탄구이',
+        group: 'bbq',
+        isPick: false,
+        subType: '연탄구이 노포 · 무료서비스',
+        address: '서울 용산구 녹사평대로 228-2',
+        lat: 37.5380453,
+        lng: 126.9870016,
+        img: './images/chueok.jpg',
+        phone: '02-793-1610',
+        travelShort: '도보 11분 / 추천 13분',
+        travelDetail: '큰길·계단회피 도보 11분(669m) / 추천 13분(837m)',
+        sortDist: 669,
+        priceShort: '전 부위 200g 17,000원 (+선지국·껍데기)',
+        sortPrice: 17000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 예약 필수',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 02-793-1610', c: 'req' }],
+        bookingNote: '네이버 ‘단체 이용 가능·예약’ 태그는 있으나 실시간 온라인 예약 없음. 테이블 약 6개 규모이므로 7명 사전 전화 확인 필수.',
+        hours: '금 16:00~24:00 · 월 휴무',
+        ratingShort: '방문자 654 · 블로그 65 / 카카오 4.8 (12)',
+        sortReview: 654,
+        feature: '방문자 654건·카카오 4.8점의 경리단길 대표 연탄구이 노포입니다. 200g 17,000원에 선지해장국과 돼지껍데기 무료 서비스까지 제공되어 로컬 가성비가 압도적입니다.',
+        pros: [
+          '녹돈 생삼겹·목살·갈매기·양념갈비 모두 200g 17,000원 + 선지해장국·껍데기 무료.',
+          '연탄 불향과 잡내 없는 고기, 자정까지 영업하는 찐 동네 맛집.'
+        ],
+        cons: [
+          '온라인 예약 미지원 + 테이블 약 6개의 아담한 매장이라 금요일 저녁 7명 확보 난이도 있음.',
+          '피크타임 10~30분 대기 및 바쁜 시간대 추가 반찬 요청이 어렵다는 후기 존재.'
+        ],
+        menus: [
+          ['녹돈 생삼겹살 / 생목살 (200g)', '17,000원'],
+          ['갈매기살 (200g)', '17,000원'],
+          ['양념돼지갈비 (200g)', '17,000원'],
+          ['선지해장국 · 돼지껍데기', '무료 서비스']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/37464350/home',
+          kakao: 'https://place.map.kakao.com/16505071'
+        }
+      },
+      {
+        id: 'hwangto',
+        pinNo: 'G4',
+        name: '황토숯불생고기',
+        group: 'bbq',
+        isPick: false,
+        subType: '경리단 초입 숯불 노포',
+        address: '서울 용산구 회나무로 15',
+        lat: 37.5389112,
+        lng: 126.9884821,
+        img: './images/hwangto.jpg',
+        phone: '02-749-0105',
+        travelShort: '도보 9분 / 추천 11분',
+        travelDetail: '큰길·계단회피 도보 9분(520m) / 추천 11분(691m)',
+        sortDist: 520,
+        priceShort: '삼겹·목살 15,000~18,000원',
+        sortPrice: 18000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 문의 (7명 사례有)',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 02-749-0105', c: 'req' }],
+        bookingNote: '온라인 예약 없음. 2026년 7월 최근 블로그에서 “2테이블 붙여 7명 착석” 실제 사례 확인. 화요일 휴무라 금요일 정상 영업.',
+        hours: '금 17:30~24:00 · 화 휴무',
+        ratingShort: '방문자 207 · 블로그 96 / 카카오 4.5 (10)',
+        sortReview: 207,
+        feature: '도보 9분(520m)으로 노포 고깃집 중 출발지에서 가장 가깝고, 기본 찌개·계란찜이 잘 나오는 로컬 숯불구이집입니다.',
+        pros: [
+          '큰길 도보 9분 초근접 + 2테이블 붙여 7명 착석한 실제 최근 후기 확인.',
+          '카카오 4.5점, 질 좋은 생고기와 뚝배기 계란찜·찌개 기본 제공, 자정 영업.'
+        ],
+        cons: [
+          '온라인 예약 미지원(전화 필수), 네이버 메뉴탭(15,000원)과 최근 블로그(200g 18,000원) 가격 상이.',
+          '외부 화장실·주차 불가, 일부 후기에서 사장님 친절도 아쉬움 언급.'
+        ],
+        menus: [
+          ['삼겹살 / 목살 (최근 200g 기준)', '15,000~18,000원'],
+          ['가브리살', '16,000~19,000원'],
+          ['돼지왕갈비 (300g, 블로그)', '18,000원'],
+          ['갈빗살', '18,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/18727834/home',
+          kakao: 'https://place.map.kakao.com/16039243'
+        }
+      },
+      {
+        id: 'griddle',
+        pinNo: 'G5',
+        name: '이태원그리들',
+        group: 'bbq',
+        isPick: false,
+        subType: '최단거리 그리들 생삼겹',
+        address: '서울 용산구 회나무로 30-1 1층',
+        lat: 37.5395253,
+        lng: 126.9900312,
+        img: './images/griddle.jpg',
+        phone: '0507-1346-6989',
+        travelShort: '도보 6분 / 추천 9분',
+        travelDetail: '큰길·계단회피 도보 6분(368m) / 추천 9분(535m)',
+        sortDist: 368,
+        priceShort: '생삼겹·목살 180g 19,000원',
+        sortPrice: 19000,
+        bookingTier: 'online',
+        bookingBadge: '카카오 승인형 (전 시간)',
+        bookingClass: 'b-amber',
+        slots: [
+          { t: '17:00', c: 'req' }, { t: '17:30', c: 'req' }, { t: '18:00', c: 'req' },
+          { t: '18:30', c: 'req' }, { t: '19:00', c: 'req' }, { t: '19:30', c: 'req' },
+          { t: '20:00', c: 'req' }, { t: '20:30', c: 'req' }, { t: '21:00', c: 'req' }, { t: '21:30', c: 'req' }
+        ],
+        bookingNote: '카카오예약 ‘업체 확인 후 확정’ 상품에서 12/4 7명 17:00~21:30 10개 시간대 모두 신청 가능(단, 실시간 잔여석 확정은 아님). 이용일시까지 취소 가능.',
+        hours: '금 17:00~22:00/23:00 (BT 14~17) · 일 휴무',
+        ratingShort: '네이버 통합 105 / 카카오 4.2 (6)',
+        sortReview: 105,
+        feature: '회나무로32길 28에서 고깃집 중 압도적 최단거리(도보 6분·368m)에 위치하며 카카오예약이 열려 있는 그리들 구이 전문점입니다.',
+        pros: [
+          '고깃집 중 가장 가까운 도보 6분 거리 + 카카오예약 17:00~21:30 전 시간대 7명 신청 가능.',
+          '이용일시까지 취소 가능으로 취소 조건이 여유로움.'
+        ],
+        cons: [
+          '네이버 최신 메뉴판(26.05.20) 기준 180g 19,000원(100g 10,556원)으로 가성비는 경리단578보다 낮음.',
+          '‘업체 확인 후 확정’ 방식이며 7인 단체석·연석 근거 및 폐점시간(22시 vs 23시) 전화 확인 필요.'
+        ],
+        menus: [
+          ['생삼겹살 / 꽃삼겹살 (180g)', '19,000원'],
+          ['생목살 (180g)', '19,000원'],
+          ['가브리살 (150g)', '19,000원'],
+          ['항정살 (160g)', '22,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1351092969/home',
+          booking: 'https://booking.kakao.com/detail/ticket/298967?t_src=kakaomap&t_ch=mapdetail_products',
+          kakao: 'https://place.map.kakao.com/1531369080'
+        }
+      },
+      {
+        id: 'jeongdeun',
+        pinNo: 'G6',
+        name: '정든집 본점',
+        group: 'bbq',
+        isPick: false,
+        subType: '갈비 전문 · B1 30인 회식홀',
+        address: '서울 용산구 이태원로19길 13 1층',
+        lat: 37.5350246,
+        lng: 126.9918034,
+        img: './images/jeongdeun.jpg',
+        phone: '0507-1396-7971',
+        travelShort: '도보 14분 / 추천 15분',
+        travelDetail: '큰길·계단회피 도보 14분(734m) / 추천 15분(855m)',
+        sortDist: 734,
+        priceShort: '돼지갈비 300g 21,000 / LA갈비 22,000원',
+        sortPrice: 14000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 예약 (B1 단체홀)',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 0507-1396-7971', c: 'req' }],
+        bookingNote: '온라인 예약 없음(전화 전용). B1층 약 30인 규모 단체 회식 공간 별도 운영. (김숙성 이태원점 바로 길 건너편)',
+        hours: '금 17:00~23:30 (LO 23:00) · 연중무휴',
+        ratingShort: '방문자 608 · 블로그 752 / 카카오 3.7 (7)',
+        sortReview: 608,
+        feature: '직원이 직접 구워주는 돼지갈비·LA갈비·우대갈비 전문점으로 지하 1층에 대형 단체 회식 공간을 보유한 플랜 B 후보입니다.',
+        pros: [
+          'B1층 약 30인 단체 회식 공간 + 직원 그릴링 + 돼지갈비 300g 21,000원(100g 7,000원) 중량 가성비.',
+          '연중무휴 운영.'
+        ],
+        cons: [
+          '카카오맵 3.7점 — 최근 후기에 초벌고기 30분 이상 지연, 먼저 나온 밥 식음, 큰 음악 소음 지적 존재.',
+          '삼겹살·목살 없이 갈비류만 판매, 온라인 예약 미지원.'
+        ],
+        menus: [
+          ['정든 돼지갈비 (300g)', '21,000원'],
+          ['정든 LA갈비 (200g)', '22,000원'],
+          ['정든 우대갈비 (700g)', '77,000원'],
+          ['소고기김치찌개', '10,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1402818071/home',
+          kakao: 'https://place.map.kakao.com/776415816'
+        }
+      },
+
+      // ==================== 내장 · 곱창 (3곳) ====================
+      {
+        id: 'geumdangsil',
+        pinNo: 'N1',
+        name: '금당실 황소곱창',
+        group: 'offal',
+        isPick: false,
+        subType: '한우 소곱창 · 대창 · 곱창전골',
+        address: '서울 용산구 녹사평대로 248-1 1층',
+        lat: 37.539767,
+        lng: 126.9874943,
+        img: './images/geumdangsil.jpg',
+        phone: '070-4066-6937',
+        travelShort: '도보 13분 (801~833m)',
+        travelDetail: '큰길우선 도보 13분(801m) / 추천 13분(833m, 계단 1회) — 비당 고깃집 바로 옆',
+        sortDist: 801,
+        priceShort: '모듬 2인 46,000 / 단품 24,000 / 전골 37,000원',
+        sortPrice: 23000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 예약 (단체 태그有)',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 070-4066-6937', c: 'req' }],
+        bookingNote: '네이버 ‘예약·단체 이용 가능’ 표시(온라인 버튼 없음). 7명 좌석 확보 및 12/4 잔여석은 전화 문의 필수.',
+        hours: '금 13:00~23:00 (매일 동일)',
+        ratingShort: '방문자 146 (4.6) / 카카오 4.4 (45)',
+        sortReview: 146,
+        feature: '경리단길 도보권 내장·곱창 1순위 찐맛집입니다. 한우 곱창구이와 곱창전골을 모두 즐길 수 있으며, 네이버 4.6점·카카오 4.4점(후기 45건)으로 양쪽 플랫폼 평판이 가장 탄탄합니다.',
+        pros: [
+          '잡내 없는 한우 곱창·대창·막창과 직접 구워주는 서비스, 넓은 매장·푸짐한 양 호평.',
+          '7명 기준 모듬 3인+4인 구성 시 인당 약 22,000원대로 한우 곱창 대비 가성비 우수, 전골 곁들이기 좋음.'
+        ],
+        cons: [
+          '온라인 실시간 예약 미지원(전화 필수), 메뉴 중량(g) 미표기.',
+          '23:00 영업 종료.'
+        ],
+        menus: [
+          ['한우곱창 모듬 (2인)', '46,000원'],
+          ['한우곱창 / 대창 / 막창', '각 24,000원'],
+          ['곱창전골 (중 2~3인)', '37,000원'],
+          ['곱창전골 (대 3~4인)', '56,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1155465485/home',
+          kakao: 'https://place.map.kakao.com/1779572460'
+        }
+      },
+      {
+        id: 'sarangchae',
+        pinNo: 'N2',
+        name: '이태원사랑채',
+        group: 'offal',
+        isPick: false,
+        subType: '소곱창전골 · 한식 전·주점',
+        address: '서울 용산구 이태원로19길 6-10 1층',
+        lat: 37.5347382,
+        lng: 126.9923989,
+        img: './images/sarangchae.jpg',
+        phone: '0507-1340-7904',
+        travelShort: '큰길 15분 / 추천 16분',
+        travelDetail: '큰길우선 도보 15분(810m) / 추천 16분(939m)',
+        sortDist: 810,
+        priceShort: '소곱창전골 30,000 / 해물파전 27,000원',
+        sortPrice: 18000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 예약 (단체 태그有)',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 0507-1340-7904', c: 'req' }],
+        bookingNote: '네이버 ‘예약·단체 이용 가능’ 태그 확인(온라인 예약 버튼 없음). 12/4 7명 좌석은 전화 문의 필요.',
+        hours: '금 14:00~익일 05:00 (LO 04:00)',
+        ratingShort: '네이버 4.92 (통합 2,300) / 카카오 후기 0',
+        sortReview: 600,
+        feature: '소곱창전골(30,000원)과 해물파전·누룽지오징어순대전·충무김밥 등 푸짐한 안주를 새벽 5시까지 즐길 수 있는 이태원 한식 주점입니다.',
+        pros: [
+          '소곱창전골 30,000원 등 여럿이 나눠 먹기 좋은 안주 가성비 + 새벽 5시까지 영업.',
+          '네이버 상단 4.92점·전체 리뷰 2,300건의 높은 인기.'
+        ],
+        cons: [
+          '카카오맵 후기가 0건이고 네이버 방문자/블로그 분리 미완료로 교차 검증 근거가 약함.',
+          '온라인 예약 미지원(전화 필수), 추천 도보 16분으로 거리 경계선.'
+        ],
+        menus: [
+          ['소곱창전골', '30,000원'],
+          ['해물파전', '27,000원'],
+          ['누룽지 오징어순대전', '33,000원'],
+          ['충무김밥', '13,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/2099464351/home',
+          kakao: 'https://place.map.kakao.com/2077551047'
+        }
+      },
+      {
+        id: 'gozunok',
+        pinNo: 'N3',
+        name: '고즈넉 경리단길점',
+        group: 'offal',
+        isPick: false,
+        subType: '한우곱창전골 · 한식주점 (금·토 7인 대관)',
+        address: '서울 용산구 녹사평대로54길 16 1층 101호',
+        lat: 37.5391566,
+        lng: 126.9880608,
+        img: './images/gozunok.jpg',
+        phone: '02-6449-3800',
+        travelShort: '도보 9분 / 추천 12분',
+        travelDetail: '큰길우선 도보 9분(551m) / 추천 12분(722m, 계단 1회)',
+        sortDist: 551,
+        priceShort: '한우곱창전골 40,000~50,000 / 육전 35,000원',
+        sortPrice: 25000,
+        bookingTier: 'phone',
+        bookingBadge: '금·토 6인 제한 (7인 대관문의)',
+        bookingClass: 'b-red',
+        slots: [{ t: '금·토 최대 6인 · 7인 이상 대관 문의', c: 'no' }],
+        bookingNote: '공식 캐치테이블에 “금·토 예약은 최대 6인까지, 6인 이상은 대관 문의” 명시! 7명 일반 예약 불가이므로 대관 조건이 맞을 때만 검토.',
+        hours: '금 18:00~익일 04:00 (LO 02:30) · 화 휴무',
+        ratingShort: '방문자 69 / 카카오 4.8 (6)',
+        sortReview: 69,
+        feature: '한우 곱창전골과 숙성회·차돌육전을 고급스럽고 차분한 다크레드 인테리어에서 즐기는 경리단길 숨은 한식주점입니다.',
+        pros: [
+          '큰길 도보 9분으로 가깝고 한우곱창전골·우동사리·차돌육전 맛과 대화하기 좋은 분위기 호평(카카오 4.8).',
+          '새벽 4시까지 영업.'
+        ],
+        cons: [
+          '금·토 최대 6인 제한(7명은 대관 문의 필요) + 주류 주문 필수 조건.',
+          '전골 중 50,000원·육전 35,000원으로 가성비보다는 깔끔한 술자리 가격대.'
+        ],
+        menus: [
+          ['한우곱창전골 (소 / 중)', '40,000 / 50,000원'],
+          ['한우차돌육전', '35,000원'],
+          ['연어볶음밥', '24,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/2093851618/home',
+          booking: 'https://app.catchtable.co.kr/ct/shop/gozunok_gyeongridangil',
+          kakao: 'https://place.map.kakao.com/1844270679'
+        }
+      },
+
+      // ==================== 고깃집 외 (5곳) ====================
+      {
+        id: 'pizzeriao',
+        pinNo: 'E1',
+        name: '핏제리아오 경리단길점',
+        group: 'other',
+        isPick: false,
+        subType: '화덕피자 · 파스타',
+        address: '서울 용산구 회나무로25길 1 2층',
+        lat: 37.5399099,
+        lng: 126.9914639,
+        img: './images/pizzeriao.jpg',
+        phone: '0507-1431-4333',
+        travelShort: '도보 4분 / 추천 7분',
+        travelDetail: '큰길우선 도보 4분(228m) / 추천 7분(396m, 계단 1회)',
+        sortDist: 228,
+        priceShort: '파스타 15,900~17,900 / 피자 19,900~22,900원',
+        sortPrice: 16500,
+        bookingTier: 'instant',
+        bookingBadge: '네이버 바로확정 (17:00~20:30)',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' },
+          { t: '18:30', c: 'ok' }, { t: '19:00', c: 'ok' }, { t: '19:30', c: 'ok' },
+          { t: '20:00', c: 'ok' }, { t: '20:30', c: 'ok' },
+          { t: '21:00~21:30', c: 'no' }
+        ],
+        bookingNote: '네이버 예약(1~30명·바로확정)에서 12/4 7명 17:00~20:30(30분 간격 8개) 모두 선택 가능 확인. 20명 이상은 전화 문의.',
+        hours: '금 11:30~22:00 (LO 21:00)',
+        ratingShort: '방문자 859 (4.89) · 블로그 578 / 카카오 4.0 (30)',
+        sortReview: 859,
+        feature: '출발지에서 도보 4분 초근접 + 1~30명 네이버 바로확정 + 1인 2만원대 화덕피자·파스타 가성비를 모두 갖춘 비고깃집 1순위입니다.',
+        pros: [
+          '큰길 도보 4분(228m)으로 압도적으로 가깝고 넓은 매장 + 12/4 7명 17:00~20:30 바로확정.',
+          '피자 19,900~22,900원·파스타 15,900~17,900원으로 7명 쉐어 가성비 최강, 방문자 859건(4.89점).'
+        ],
+        cons: [
+          '22:00 영업 종료(LO 21:00)로 늦은 2차 술자리에는 짧음.',
+          '일부 창가석은 높은 바 의자이며 건물 주차 협소.'
+        ],
+        menus: [
+          ['알리오 올리오', '15,900원'],
+          ['감베리 로제 크레마', '17,900원'],
+          ['콰트로 풍기 피자', '19,900원'],
+          ['오피자', '22,900원']
+        ],
+        links: {
+          naver: 'https://m.place.naver.com/restaurant/1666730023/home',
+          booking: 'https://m.booking.naver.com/booking/6/bizes/519707/items/3903077',
+          kakao: 'https://place.map.kakao.com/1546190340'
+        }
+      },
+      {
+        id: 'buddha',
+        pinNo: 'E2',
+        name: '부다스벨리 (레가시)',
+        group: 'other',
+        isPick: false,
+        subType: '태국음식 · 이태원 전설 찐맛집',
+        address: '서울 용산구 녹사평대로40길 48 B1·1층',
+        lat: 37.5344338,
+        lng: 126.9883662,
+        img: './images/buddha.jpg',
+        phone: '1666-2753',
+        travelShort: '추천 14분 / 큰길 20분',
+        travelDetail: '추천 도보 14분(869m) / 큰길우선 20분(1.1km) — 매니멀 스모크하우스 바로 앞',
+        sortDist: 869,
+        priceShort: '똠얌꿍 19,800 / 메인 24,200~26,400원',
+        sortPrice: 23000,
+        bookingTier: 'online',
+        bookingBadge: '캐치테이블 (17:00~21:00)',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' },
+          { t: '18:30', c: 'ok' }, { t: '19:00', c: 'ok' }, { t: '19:30', c: 'ok' },
+          { t: '20:00', c: 'ok' }, { t: '20:30', c: 'ok' }, { t: '21:00', c: 'ok' },
+          { t: '21:30', c: 'no' }
+        ],
+        bookingNote: '캐치테이블(최대 8명·단체좌석) 12/4 7명 17:00~21:00(30분 간격 9개) 표시 확인. 당일 주차증 지참 시 4만원당 2천원(최대 1만원) 할인.',
+        hours: '금 11:30~01:00 (카카오 BT 15:00~16:30)',
+        ratingShort: '카카오 4.5 (591) / 캐치 4.6 (1,172)',
+        sortReview: 1172,
+        feature: '카카오맵 4.5점(후기 591건)·캐치테이블 4.6점(1,172건)의 압도적 표본을 보유한 이태원 태국요리 터줏대감입니다.',
+        pros: [
+          '압도적 후기 표본(591~1,172건)으로 찐맛집 신뢰도 최상, 푸팟퐁커리·모닝글로리·쏨땀 등 7명 쉐어 최적.',
+          '12/4 7명 단체좌석 17:00~21:00 캐치테이블 선택 가능 + 새벽 1시까지 영업.'
+        ],
+        cons: [
+          '골목 추천 도보는 14분이지만 큰길만 이용하면 20분(1.1km)으로 체감 거리가 있음.',
+          '발렛 종료(인근 유료주차장 이용), 확정 방식·취소규정은 예약 단계에서 확인 필요.'
+        ],
+        menus: [
+          ['똠얌꿍', '19,800원'],
+          ['랍까이', '24,200원'],
+          ['까나무그럽', '26,400원'],
+          ['망고 스티키 라이스', '12,100원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/37002840/home',
+          booking: 'https://app.catchtable.co.kr/ct/shop/buddhasbelly?personCount=7&date=261204',
+          kakao: 'https://place.map.kakao.com/17011339'
+        }
+      },
+      {
+        id: 'rest',
+        pinNo: 'E3',
+        name: '레스트 (bar rest)',
+        group: 'other',
+        isPick: false,
+        subType: '다이닝바 · 파스타 (주류 필수)',
+        address: '서울 용산구 녹사평대로46길 5 1층',
+        lat: 37.5374354,
+        lng: 126.9872397,
+        img: './images/rest.jpg',
+        phone: '02-797-0580',
+        travelShort: '도보 12분 / 추천 15분',
+        travelDetail: '큰길우선 도보 12분(767m) / 추천 15분(935m, 계단 1회)',
+        sortDist: 767,
+        priceShort: '파스타·뇨끼 24,000~26,000원 (+주류 필수)',
+        sortPrice: 32000,
+        bookingTier: 'online',
+        bookingBadge: '캐치테이블 (전 시간 가능)',
+        bookingClass: 'b-green',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' },
+          { t: '18:30', c: 'ok' }, { t: '19:00', c: 'ok' }, { t: '19:30', c: 'ok' },
+          { t: '20:00', c: 'ok' }, { t: '20:30', c: 'ok' }, { t: '21:00', c: 'ok' }, { t: '21:30', c: 'ok' }
+        ],
+        bookingNote: '캐치테이블(최대 16명·홀 단체석·예약금 0원) 12/4 7명 17:00~21:30 전 시간대 가능 확인. 단, 금·토·일 인당 글라스 또는 테이블당 보틀 주문 필수.',
+        hours: '금 17:00~익일 02:00',
+        ratingShort: '카카오 4.4 (30) / 캐치 4.8 (290)',
+        sortReview: 290,
+        feature: '넓은 좌석 간격과 모던한 분위기에서 파스타·뇨끼·와인을 즐기는 경리단길 다이닝바입니다.',
+        pros: [
+          '12/4 7명 17:00~21:30 전 시간대 홀 단체석 예약 가능(최대 16명·예약금 0원) + 새벽 2시 영업.',
+          '캐치테이블 4.8점·카카오 4.4점으로 음식과 분위기 만족도가 매우 높음.'
+        ],
+        cons: [
+          '금·토·일 인당 글라스 또는 테이블당 보틀 주문 필수로 1인 예산이 3만원 이상으로 올라감.',
+          '자체 주차 불가(인근 유료), 정기휴무 표기 상충(달력 수요일 vs 설명 연중무휴).'
+        ],
+        menus: [
+          ['세비체', '24,000원'],
+          ['들기름 참나물 파스타', '24,000원'],
+          ['소 알목심 토마토 파스타', '26,000원'],
+          ['포르치니 트러플 생면 뇨끼', '26,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1916560653/home',
+          booking: 'https://app.catchtable.co.kr/ct/shop/barrest?personCount=7&date=261204',
+          kakao: 'https://place.map.kakao.com/1639505190'
+        }
+      },
+      {
+        id: 'hoenamu',
+        pinNo: 'E4',
+        name: '회나무식당',
+        group: 'other',
+        isPick: false,
+        subType: '한식 · 찌개 · 두루치기',
+        address: '서울 용산구 녹사평대로 238-1 1층',
+        lat: 37.5388564,
+        lng: 126.9872151,
+        img: './images/hoenamu.jpg',
+        phone: '02-790-0831',
+        travelShort: '도보 11분 / 추천 14분',
+        travelDetail: '큰길우선 도보 11분(692m) / 추천 14분(863m)',
+        sortDist: 692,
+        priceShort: '찌개 12,000 / 두루치기 14,000 / 불고기 15,000원',
+        sortPrice: 12000,
+        bookingTier: 'phone',
+        bookingBadge: '전화 문의 필요',
+        bookingClass: 'b-slate',
+        slots: [{ t: '전화 문의: 02-790-0831', c: 'req' }],
+        bookingNote: '네이버 ‘예약·단체 이용 가능’ 태그 있으나 온라인 시간 선택 없음. 7명 자리 확보 여부를 전화로 확인해야 합니다.',
+        hours: '금 11:00~21:00 (BT 15:00~17:00)',
+        ratingShort: '방문자 559 / 카카오 4.1 (19)',
+        sortReview: 559,
+        feature: '전체 24곳 중 식사 단가가 가장 저렴한(1.2만~1.5만원) 경리단길 한식 백반·찌개 단골집입니다.',
+        pros: [
+          '초당순두부·흑돼지묵은지 김치찌개 12,000원, 두루치기 14,000원으로 압도적 식사 가성비.',
+          '방문자 559건·카카오 4.1점으로 깔끔한 집밥 스타일 호평.'
+        ],
+        cons: [
+          '온라인 예약 미지원(전화 필수), 21:00 마감이라 술자리 겸 늦은 모임에는 부적합.',
+          '정기휴무·주차 정보 사전 전화 확인 필요.'
+        ],
+        menus: [
+          ['초당순두부', '12,000원'],
+          ['흑돼지묵은지 김치찌개', '12,000원'],
+          ['두루치기', '14,000원'],
+          ['소불고기', '15,000원']
+        ],
+        links: {
+          naver: 'https://m.place.naver.com/restaurant/1912787093/home',
+          kakao: 'https://place.map.kakao.com/1949166296'
+        }
+      },
+      {
+        id: 'uptempo',
+        pinNo: 'E5',
+        name: '업템포 (uptempo)',
+        group: 'other',
+        isPick: false,
+        subType: '브런치 · 파스타 (초근접 대안)',
+        address: '서울 용산구 회나무로42길 36 1층',
+        lat: 37.540066,
+        lng: 126.9943337,
+        img: './images/uptempo.jpg',
+        phone: '02-792-1020',
+        travelShort: '도보 3분 (151~180m)',
+        travelDetail: '큰길 도보 3분(151m) / 추천 3분(180m) — 전체 24곳 중 최단거리',
+        sortDist: 151,
+        priceShort: '리조또 18,000 / 파스타 22,000~25,000원',
+        sortPrice: 22000,
+        bookingTier: 'instant',
+        bookingBadge: '캐치테이블 즉시확정 (17~19시)',
+        bookingClass: 'b-amber',
+        slots: [
+          { t: '17:00', c: 'ok' }, { t: '17:30', c: 'ok' }, { t: '18:00', c: 'ok' },
+          { t: '18:30', c: 'ok' }, { t: '19:00', c: 'ok' },
+          { t: '19:30~21:30', c: 'no' }
+        ],
+        bookingNote: '캐치테이블(예약금 0원·즉시확정·2~8인 창가석/홀 단체석) 12/4 7명 17:00~19:00(5개) 선택 가능. 19:30 이후 미표시.',
+        hours: '금 12:00~21:00 · 화·수 휴무',
+        ratingShort: '카카오 3.8 (9) / 캐치 4.5 (406)',
+        sortReview: 406,
+        feature: '출발지 회나무로32길 28에서 도보 3분(151m) 바로 코앞에 있는 남산뷰 브런치·파스타 레스토랑입니다.',
+        pros: [
+          '전체 후보 중 압도적 최단거리(도보 3분) + 캐치테이블 7명 즉시확정(예약금 0원).',
+          '2~8인 프라이빗 창가석 및 홀 단체석 보유, 남산 뷰 분위기.'
+        ],
+        cons: [
+          '카카오맵 3.8점(후기 9건)으로 서비스·일부 시야 가림·야외 긴 테이블 공유 아쉬움 후기 존재.',
+          '19:30 이후 예약 미표시 및 21:00 마감, 자체 주차 불가(공영주차장).'
+        ],
+        menus: [
+          ['갈릭 버터 리조또', '18,000원'],
+          ['페퍼 치즈 파스타', '22,000원'],
+          ['쉬림프 레몬 파스타', '23,000원'],
+          ['새우 로제 파스타', '25,000원']
+        ],
+        links: {
+          naver: 'https://pcmap.place.naver.com/restaurant/1084049573/home',
+          booking: 'https://app.catchtable.co.kr/ct/shop/uptempo',
+          kakao: 'https://place.map.kakao.com/2128960725'
+        }
+      }
+    ];
+
+    const GROUP_META = {
+      pick: { label: "★ 승연's pick", color: '#8E1B4D', badgeClass: 'b-pick' },
+      bbq: { label: '고깃집', color: '#B84222', badgeClass: 'b-bbq' },
+      offal: { label: '내장·곱창', color: '#C26D0E', badgeClass: 'b-offal' },
+      other: { label: '고깃집 외', color: '#1E5A3E', badgeClass: 'b-other' }
+    };
+
+    // ==================== Leaflet Map Setup ====================
+    const map = L.map('map', { scrollWheelZoom: false }).setView([37.5372, 126.9905], 15);
+    L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ko&x={x}&y={y}&z={z}', {
+      subdomains: ['0', '1', '2', '3'],
+      attribution: '&copy; Google Maps',
+      maxZoom: 20
+    }).addTo(map);
+
+    // 900m (~15min walk) guide circle around origin
+    L.circle([ORIGIN.lat, ORIGIN.lng], {
+      radius: 900,
+      color: '#1C1917',
+      weight: 1.4,
+      dashArray: '6 6',
+      fillColor: '#1C1917',
+      fillOpacity: 0.03
+    }).addTo(map);
+
+    const originIcon = L.divIcon({
+      className: '',
+      html: `<div class="custom-pin origin" title="${ORIGIN.name}">★</div>`,
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+    L.marker([ORIGIN.lat, ORIGIN.lng], { icon: originIcon, zIndexOffset: 1000 })
+      .addTo(map)
+      .bindPopup(`<div class="pop-card"><div class="pop-title">📍 ${ORIGIN.name}</div><div class="pop-meta">${ORIGIN.address}<br/>점선 원: 반경 900m (도보 약 15분권)</div></div>`);
+
+    const markerLayer = L.layerGroup().addTo(map);
+    const markerById = {};
+
+    function createPlaceMarker(p) {
+      const gm = GROUP_META[p.group];
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin ${p.isPick ? 'pick' : ''}" style="background:${gm.color};">${p.pinNo}</div>`,
+        iconSize: p.isPick ? [30, 30] : [28, 28],
+        iconAnchor: p.isPick ? [15, 15] : [14, 14]
+      });
+      const badgeHtml = p.isPick
+        ? `<span class="badge b-pick" style="margin-right:4px;">★ 승연's pick</span>`
+        : `<span class="badge ${gm.badgeClass}" style="margin-right:4px;">${gm.label}</span>`;
+      const popupHtml = `
+        <div class="pop-card">
+          <img src="${p.img}" alt="${p.name}" />
+          <div style="margin-bottom:5px;">${badgeHtml}<span class="badge ${p.bookingClass}">${p.bookingBadge}</span></div>
+          <div class="pop-title">${p.pinNo}. ${p.name}</div>
+          <div class="pop-meta">${p.subType}<br/>이동: ${p.travelShort}<br/>가격: ${p.priceShort}</div>
+          <a class="pop-btn" onclick="jumpToCard('${p.id}')">상세 장단점 보기 ↓</a>
+        </div>`;
+      const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isPick ? 500 : 100 }).bindPopup(popupHtml);
+      markerById[p.id] = m;
+      return m;
+    }
+
+    // ==================== Render & Filter ====================
+    let activeFilter = 'all';
+    let activeSort = 'default';
+
+    function matchesFilter(p) {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'pick') return p.isPick;
+      if (activeFilter === 'bbq' || activeFilter === 'offal' || activeFilter === 'other') return p.group === activeFilter;
+      if (activeFilter === 'instant') return p.bookingTier === 'instant';
+      if (activeFilter === 'online') return p.bookingTier === 'instant' || p.bookingTier === 'online';
+      return true;
+    }
+
+    function getFilteredSorted() {
+      const list = PLACES.filter(matchesFilter);
+      if (activeSort === 'dist') list.sort((a, b) => a.sortDist - b.sortDist);
+      else if (activeSort === 'price') list.sort((a, b) => a.sortPrice - b.sortPrice);
+      else if (activeSort === 'review') list.sort((a, b) => b.sortReview - a.sortReview);
+      return list;
+    }
+
+    function renderAll(refitMap = false) {
+      const list = getFilteredSorted();
+      document.getElementById('countLabel').textContent = list.length;
+
+      // 1) Update map markers
+      markerLayer.clearLayers();
+      const bounds = [[ORIGIN.lat, ORIGIN.lng]];
+      list.forEach(p => {
+        const m = createPlaceMarker(p);
+        m.addTo(markerLayer);
+        bounds.push([p.lat, p.lng]);
+      });
+      if (refitMap && bounds.length > 1) {
+        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 16 });
+      }
+
+      // 2) Render comparison table
+      const tbody = document.getElementById('summaryTbody');
+      tbody.innerHTML = list.map(p => {
+        const gm = GROUP_META[p.group];
+        return `
+          <tr>
+            <td><strong>${p.pinNo}</strong></td>
+            <td>
+              <div class="tbl-place">
+                <img class="tbl-thumb" src="${p.img}" alt="${p.name}" loading="lazy" />
+                <div>
+                  <a href="#card-${p.id}" class="tbl-name" onclick="event.preventDefault();jumpToCard('${p.id}')">${p.name}</a>
+                  <span class="tbl-sub">
+                    <span class="badge ${gm.badgeClass}">${gm.label}</span> ${p.subType}
+                  </span>
+                </div>
+              </div>
+            </td>
+            <td><strong>${p.travelShort}</strong></td>
+            <td>${p.priceShort}</td>
+            <td><span class="badge ${p.bookingClass}">${p.bookingBadge}</span></td>
+            <td>${p.ratingShort}</td>
+            <td>${p.hours}</td>
+          </tr>`;
+      }).join('');
+
+      // 3) Render detail cards
+      const stack = document.getElementById('cardsStack');
+      stack.innerHTML = list.map(p => {
+        const gm = GROUP_META[p.group];
+        const syHtml = p.syMemo
+          ? `<div class="sy-memo"><strong>★ 승연's 메모</strong>${p.syMemo}</div>`
+          : '';
+        const menuHtml = p.menus.map(([k, v]) => `<li><span>${k}</span><span class="menu-price">${v}</span></li>`).join('');
+        const slotsHtml = p.slots.map(s => `<span class="slot ${s.c}">${s.t}</span>`).join('');
+        const prosHtml = p.pros.map(t => `<li>${t}</li>`).join('');
+        const consHtml = p.cons.map(t => `<li>${t}</li>`).join('');
+        const bookingBtn = p.links.booking
+          ? `<a class="act-btn ${p.bookingTier === 'instant' ? 'green' : 'primary'}" href="${p.links.booking}" target="_blank" rel="noopener">예약 페이지 ↗</a>`
+          : '';
+        const phoneBtn = p.phone
+          ? `<button class="act-btn" onclick="copyText('${p.phone}', '${p.name} 전화번호')">전화 복사</button>`
+          : '';
+
+        return `
+          <article class="place-card ${p.isPick ? 'is-pick' : ''}" id="card-${p.id}">
+            <div class="card-hero">
+              <div class="photo-wrap">
+                <img src="${p.img}" alt="${p.name} 대표 음식 사진" loading="lazy" />
+                <div class="photo-overlay-top">
+                  <span class="pin-tag">${p.pinNo}</span>
+                  <span class="badge ${gm.badgeClass}">${gm.label}</span>
+                </div>
+              </div>
+              <div class="card-head-body">
+                <div>
+                  <div class="card-title-row">
+                    <h3>${p.name}</h3>
+                    ${p.isPick ? `<span class="badge b-pick">★ 승연's pick</span>` : ''}
+                    <span class="badge ${p.bookingClass}">${p.bookingBadge}</span>
+                  </div>
+                  <p class="card-tagline">${p.address} · ${p.subType}</p>
+                </div>
+                ${syHtml}
+                <div class="kpi-row">
+                  <div class="kpi-box"><div class="kpi-label">출발지 기준 이동</div><div class="kpi-val">${p.travelShort}</div></div>
+                  <div class="kpi-box"><div class="kpi-label">대표 가격대</div><div class="kpi-val">${p.priceShort}</div></div>
+                  <div class="kpi-box"><div class="kpi-label">평판 (네이버 / 카카오)</div><div class="kpi-val">${p.ratingShort}</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="feature-box">
+                <strong>핵심 특징</strong>
+                ${p.feature}
+              </div>
+
+              <div class="pros-cons">
+                <div class="pc-panel pros">
+                  <div class="pc-title">장점 (Pros)</div>
+                  <ul class="pc-list">${prosHtml}</ul>
+                </div>
+                <div class="pc-panel cons">
+                  <div class="pc-title">단점 · 주의점 (Cons)</div>
+                  <ul class="pc-list">${consHtml}</ul>
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>대표 메뉴 <span>최신 확인 기준</span></h4>
+                  <ul class="menu-list">${menuHtml}</ul>
+                </div>
+                <div class="detail-box">
+                  <h4>12/4(금) 저녁 7명 예약 <span>${p.hours}</span></h4>
+                  <div class="slot-grid">${slotsHtml}</div>
+                  <p class="booking-note">${p.bookingNote}<br/><strong>이동 상세:</strong> ${p.travelDetail}</p>
+                </div>
+              </div>
+
+              <div class="card-foot">
+                <span>전화: ${p.phone || '지도 미등록'} · 좌표: ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</span>
+                <div class="actions">
+                  <button class="act-btn map-focus" onclick="focusMarker('${p.id}')">지도 위치 보기</button>
+                  ${phoneBtn}
+                  <a class="act-btn" href="${p.links.naver}" target="_blank" rel="noopener">네이버 플레이스</a>
+                  <a class="act-btn" href="${p.links.kakao}" target="_blank" rel="noopener">카카오맵</a>
+                  ${bookingBtn}
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function focusArea(mode) {
+      if (mode === 'itaewon') {
+        map.setView([37.5372, 126.9908], 15);
+      } else if (mode === 'pick') {
+        document.querySelector('#filterRow [data-filter="pick"]').click();
+      } else {
+        const pts = [[ORIGIN.lat, ORIGIN.lng], ...PLACES.map(p => [p.lat, p.lng])];
+        map.fitBounds(pts, { padding: [36, 36] });
+      }
+    }
+
+    function focusMarker(id) {
+      const m = markerById[id];
+      if (!m) return;
+      document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        map.setView(m.getLatLng(), 16, { animate: true });
+        m.openPopup();
+      }, 280);
+    }
+
+    function jumpToCard(id) {
+      let el = document.getElementById('card-' + id);
+      if (!el) {
+        document.querySelector('#filterRow [data-filter="all"]').click();
+        el = document.getElementById('card-' + id);
+      }
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1200);
+    }
+
+    document.querySelectorAll('#filterRow .btn-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterRow .btn-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderAll(true);
+      });
+    });
+
+    document.querySelectorAll('#sortRow .btn-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sortRow .btn-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSort = btn.dataset.sort;
+        renderAll(false);
+      });
+    });
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} (${text}) 복사됨`));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(`${label} (${text}) 복사됨`);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    renderAll(false);
+  </script>
+</body>
+</html>
