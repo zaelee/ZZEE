@@ -1031,10 +1031,58 @@
 .sat-plan__note { margin-top: 18px; color: var(--sat-muted); font-size: 10.5px; }
 .sat-plan__note strong { color: var(--sat-ink); }
 
+.sat-place-photo { min-width: 0; margin: 0; }
+.sat-lunch-card .sat-place-photo { margin: 10px 0 14px; }
+.sat-photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #e3e7de;
+  cursor: zoom-in;
+}
+.sat-photo-button:focus-visible { outline: 3px solid #bc902b; outline-offset: 3px; }
+.sat-photo-button img { display: block; width: 100%; aspect-ratio: 1.85; object-fit: cover; }
+.sat-photo-button > span {
+  position: absolute; right: 8px; bottom: 8px; padding: 3px 8px;
+  color: white; background: rgba(18,28,23,.78); border-radius: 12px;
+  font-size: 11px; font-weight: 700; line-height: 1.5;
+}
+.sat-place-photo figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  padding-top: 5px; color: #505f56; font-size: 11px; line-height: 1.5;
+}
+.sat-place-photo figcaption a { flex: none; color: #315740; font-weight: 700; }
+.sat-cafe-card > .sat-place-photo { grid-column: 1 / -1; }
+.sat-cafe-card .sat-photo-button { border-radius: 0; }
+.sat-cafe-card .sat-photo-button img { aspect-ratio: 1.5; }
+.sat-cafe-card--a .sat-photo-button img,
+.sat-cafe-card--c .sat-photo-button img { object-position: center 78%; }
+.sat-lunch-card--korean .sat-photo-button img { object-position: center 64%; }
+.sat-cafe-card .sat-place-photo figcaption { margin: 0 12px; padding: 7px 0; border-bottom: 1px solid var(--sat-line); }
+.sat-fallback { grid-template-columns: minmax(155px,.7fr) minmax(130px,.7fr) minmax(0,1.6fr) auto; }
+.sat-fallback .sat-place-photo figcaption span { font-weight: 500; }
+#sat-photo-viewer {
+  box-sizing: border-box; position: fixed; inset: 0; margin: auto; padding: 0;
+  width: min(760px, 94vw); max-height: 94vh; max-height: 94dvh;
+  color: #162620; background: #fbfcf8; border: 0; border-radius: 14px;
+  box-shadow: 0 12px 70px rgba(0,0,0,.34); overflow: auto;
+}
+#sat-photo-viewer::backdrop { background: rgba(12,20,17,.82); }
+.sat-photo-viewer__bar, .sat-photo-viewer__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+.sat-photo-viewer__bar button { min-height: 38px; padding: 4px 13px; border: 1px solid #c1cfc4; border-radius: 7px; color: #284e3c; background: white; cursor: pointer; }
+.sat-photo-viewer__image { display: block; width: 100%; height: auto; max-height: 70vh; max-height: 70dvh; object-fit: contain; background: #17231c; }
+.sat-photo-viewer__foot { font-size: 13px; }
+.sat-photo-viewer__foot a { flex: none; color: #315740; font-weight: 700; }
+
 @media (max-width: 900px) {
   .sat-plan__head { grid-template-columns: 1fr; gap: 18px; }
   .sat-cafe-grid { grid-template-columns: 1fr; }
   .sat-cafe-card { grid-template-columns: 48px minmax(0, 1fr); }
+  .sat-cafe-card .sat-photo-button img { aspect-ratio: 1.85; max-height: 310px; }
   .sat-cafe-switch { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 14px 18px; }
   .sat-cafe-switch > div { font-size: 13px; }
   .sat-cafe-switch > a { display: flex; align-items: center; gap: 6px; min-height: 38px; margin-left: 12px; padding-left: 18px; border-left: 1px dashed #92a398; font-size: 12px; text-align: left; }
@@ -1246,6 +1294,12 @@
         <span class="sat-status sat-status--call">전화 확인</span>
       </header>
       <h4>회나무식당</h4>
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="회나무식당" aria-label="회나무식당 사진 크게 보기">
+          <img src="./images/hoenamu.jpg" alt="뚝배기 두 그릇에 담긴 찌개와 밥, 반찬이 놓인 회나무식당 식탁" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>뚝배기찌개와 반찬 한 상</span><a href="https://zaelee.github.io/ZZEE/20261201-itaewon-7p-food-guide/images/hoenamu.jpg" target="_blank" rel="noopener" aria-label="회나무식당 사진 출처 · 가이드 원본">가이드 원본 ↗</a></figcaption>
+      </figure>
       <p class="sat-address">녹사평대로 238-1 1층 · 숙소에서 도보 11~14분</p>
       <p class="sat-card-copy">전날 곱창을 먹은 뒤라면 가장 편안한 선택. 토요일 오전 10시부터 열고 단체 이용 표시는 있으나, 7명 한 테이블은 확인이 필요합니다.</p>
       <ul class="sat-menu-list" aria-label="회나무식당 대표 메뉴">
@@ -1268,6 +1322,12 @@
         <span class="sat-status sat-status--checked">정오 선택 가능</span>
       </header>
       <h4>업템포</h4>
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="업템포" aria-label="업템포 사진 크게 보기">
+          <img src="./images/sat-uptempo.jpg" alt="흰 접시에 담은 업템포 갈릭 버터 리조또" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>갈릭 버터 리조또</span><a href="https://m.place.naver.com/restaurant/1084049573/menu/BzhhpHQHMjTWhnBbFcHt" target="_blank" rel="noopener" aria-label="업템포 사진 출처 · 매장 메뉴">매장 메뉴 ↗</a></figcaption>
+      </figure>
       <p class="sat-address">회나무로42길 36 1층 · 숙소에서 도보 3분</p>
       <p class="sat-card-copy">남산을 보는 올데이 브런치. 12/5 정오·7명 조건에서 실내 노을뷰를 선택할 수 있었고, 예약금은 0원이었습니다.</p>
       <ul class="sat-menu-list" aria-label="업템포 대표 메뉴">
@@ -1290,6 +1350,12 @@
         <span class="sat-status sat-status--call">전화 권장</span>
       </header>
       <h4>마오 이태원점</h4>
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="마오 이태원점" aria-label="마오 이태원점 사진 크게 보기">
+          <img src="./images/sat-mao.jpg" alt="접시에 담긴 북경오리와 전병, 채 썬 오이와 대파가 놓인 마오 이태원점의 식탁" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>북경오리와 전병, 오이·대파</span><a href="https://m.place.naver.com/restaurant/18176484/photo" target="_blank" rel="noopener" aria-label="마오 이태원점 사진 출처 · 네이버 방문자 사진">네이버 방문자 사진 ↗</a></figcaption>
+      </figure>
       <p class="sat-address">회나무로 57 1층 · <a class="sat-origin-route" href="https://kko.to/Pic4Ag7PuY" target="_blank" rel="noopener">숙소에서 도보 8분, 계단 1회</a></p>
       <p class="sat-card-copy">넓은 홀과 단체 이용 사례가 있는 정통 중식당. 토요일 점심은 11:30~15:00이며 7명 워크인보다 예약 문의가 안전합니다.</p>
       <ul class="sat-menu-list" aria-label="마오 이태원점 대표 메뉴">
@@ -1312,6 +1378,12 @@
         <span class="sat-status sat-status--caution">연석 미확인</span>
       </header>
       <h4>재재식당</h4>
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="재재식당" aria-label="재재식당 사진 크게 보기">
+          <img src="./images/sat-jaejae.jpg" alt="채 썬 양배추 앞 철망에 올린 두툼한 돈카츠 조각의 가까이 찍은 모습" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>두툼한 돈카츠 단면과 바삭한 튀김옷</span><a href="https://place.map.kakao.com/1797203194" target="_blank" rel="noopener" aria-label="재재식당 사진 출처 · 카카오맵 사진">카카오맵 사진 ↗</a></figcaption>
+      </figure>
       <p class="sat-address">녹사평대로40길 59-1 1층 · 숙소에서 최단 도보 16분, 큰길 22분</p>
       <p class="sat-card-copy">토요일 11시부터 여는 일본식 돈카츠·카레 식당. 단체·예약 표시는 있지만 과거 좌석 정보상 7명 한자리는 꼭 먼저 확인해야 합니다.</p>
       <ul class="sat-menu-list" aria-label="재재식당 대표 메뉴">
@@ -1330,6 +1402,12 @@
   </div>
 
   <aside class="sat-fallback">
+    <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="불이아 이태원점" aria-label="불이아 이태원점 사진 크게 보기">
+          <img src="./images/bulia.jpg" alt="두 가지 육수와 얇게 썬 고기, 채소가 놓인 불이아 훠궈 상차림" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>두 가지 육수에 곁들이는 고기와 채소</span><a href="https://zaelee.github.io/ZZEE/20261201-itaewon-7p-food-guide/images/bulia.jpg" target="_blank" rel="noopener" aria-label="불이아 이태원점 사진 출처 · 가이드 원본">가이드 원본 ↗</a></figcaption>
+      </figure>
     <div>
       <span>중식 예약 확실성을 우선하면</span>
       <strong>불이아 이태원점</strong>
@@ -1347,6 +1425,12 @@
 
   <div class="sat-cafe-grid">
     <article class="sat-cafe-card sat-cafe-card--a" id="cafe-a">
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="Everything But The Hero" aria-label="Everything But The Hero 사진 크게 보기">
+          <img src="./images/sat-hero-cafe.jpg" alt="화이트 노출 콘크리트 천장 아래 원목 바 테이블과 스툴이 놓인 Everything But The Hero 실내 좌석" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>원목 바 테이블과 스툴</span><a href="https://m.place.naver.com/restaurant/35372377/photo?filterType=AI%20View&amp;subFilter=INTERIOR#photo" target="_blank" rel="noopener" aria-label="Everything But The Hero 사진 출처 · 네이버 방문자 사진">네이버 방문자 사진 ↗</a></figcaption>
+      </figure>
       <div class="sat-cafe-card__letter" aria-hidden="true">A</div>
       <div class="sat-cafe-card__body">
         <header><span>대화하기 좋은 1순위</span><span>토 11:30 오픈</span></header>
@@ -1362,6 +1446,12 @@
     </article>
 
     <article class="sat-cafe-card sat-cafe-card--b" id="cafe-b">
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="레인리포트 경리단" aria-label="레인리포트 경리단 사진 크게 보기">
+          <img src="./images/sat-rainreport.jpg" alt="검은 다층 수경 시설과 계단, 로프 조명이 보이는 레인리포트 경리단의 시그니처 실내 전경" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>물길과 계단을 따라 이어지는 실내</span><a href="https://m.place.naver.com/restaurant/1908080026/photo?filterType=%EC%97%85%EC%B2%B4" target="_blank" rel="noopener" aria-label="레인리포트 경리단 사진 출처 · 매장 제공 사진">매장 제공 사진 ↗</a></figcaption>
+      </figure>
       <div class="sat-cafe-card__letter" aria-hidden="true">B</div>
       <div class="sat-cafe-card__body">
         <header><span>공간 경험 1순위</span><span>토 10:30~20:00</span></header>
@@ -1377,6 +1467,12 @@
     </article>
 
     <article class="sat-cafe-card sat-cafe-card--c" id="cafe-c">
+      <figure class="sat-place-photo">
+        <button type="button" class="sat-photo-button" data-place="로너 LONER" aria-label="로너 LONER 사진 크게 보기">
+          <img src="./images/sat-loner.jpg" alt="검은 타일 벽과 나무 벤치·테이블이 있는 로너의 채광 좋은 좌석 공간" loading="lazy" decoding="async"><span aria-hidden="true">크게 보기</span>
+        </button>
+        <figcaption><span>햇빛이 드는 원목 벤치 자리</span><a href="https://www.instagram.com/loner.seoul/p/DYD4JCjErub/" target="_blank" rel="noopener" aria-label="로너 LONER 사진 출처 · 매장 인스타그램">매장 인스타그램 ↗</a></figcaption>
+      </figure>
       <div class="sat-cafe-card__letter" aria-hidden="true">C</div>
       <div class="sat-cafe-card__body">
         <header><span>한식·일식 동선</span><span>토 11:00 오픈</span></header>
@@ -1401,6 +1497,11 @@
   </div>
 
   <p class="sat-plan__note">12/2 공개 정보 기준 · 전화 전용 식당의 7인 연석과 카페 당일 빈자리는 현장에서 달라질 수 있습니다.</p>
+  <dialog id="sat-photo-viewer" aria-labelledby="sat-photo-title">
+    <div class="sat-photo-viewer__bar"><strong id="sat-photo-title"></strong><form method="dialog"><button type="submit" autofocus>닫기</button></form></div>
+    <img alt="" class="sat-photo-viewer__image">
+    <div class="sat-photo-viewer__foot"><span></span><a target="_blank" rel="noopener">사진 출처 ↗</a></div>
+  </dialog>
 </section>
   </main>
 
@@ -1425,6 +1526,22 @@
   }
   selectDay();
   window.addEventListener('hashchange', selectDay);
+
+  const viewer = document.getElementById('sat-photo-viewer');
+  const enlarged = viewer.querySelector('img');
+  saturday.addEventListener('click', event => {
+    const button = event.target.closest('.sat-photo-button');
+    if (!button) return;
+    const photo = button.querySelector('img');
+    const caption = button.parentElement.querySelector('figcaption');
+    enlarged.src = photo.currentSrc || photo.src;
+    enlarged.alt = photo.alt;
+    viewer.querySelector('#sat-photo-title').textContent = button.dataset.place;
+    viewer.querySelector('.sat-photo-viewer__foot span').textContent = caption.querySelector('span').textContent;
+    viewer.querySelector('a').href = caption.querySelector('a').href;
+    viewer.showModal();
+  });
+  viewer.addEventListener('close', () => enlarged.removeAttribute('src'));
 })();
 
   </script>
