@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>회나무로32길 28 주변 7인 모임 맛집 24선 (고깃집 · 내장 · 비고깃집 · 승연's pick)</title>
+  <title>이태원 7인 모임 · 12/4 금요일 저녁, 12/5 토요일 점심과 카페</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -725,9 +725,356 @@
       .photo-wrap { min-height: 200px; max-height: 240px; }
       #map { height: 360px; }
     }
+
+    .weekend-switch {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .weekend-switch-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+    }
+    .weekend-place { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .weekend-place span { color: var(--border-strong); margin: 0 2px; }
+    .weekend-dates { display: flex; flex-wrap: wrap; gap: 5px; }
+    .weekend-dates a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 7px 14px;
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 700;
+      border-radius: 8px;
+      color: var(--ink-muted);
+    }
+    .weekend-dates a:hover { background: var(--surface-alt); }
+    .weekend-dates a[aria-current="page"] { background: var(--ink); color: white; }
+    .weekend-dates a[data-guide-day="saturday"][aria-current="page"] { background: var(--green); }
+    .weekend-switch a:focus-visible, .weekend-next a:focus-visible {
+      outline: 3px solid var(--bbq); outline-offset: 2px;
+    }
+    .weekend-panel[hidden] { display: none !important; }
+    .weekend-panel, #saturday [id] { scroll-margin-top: 68px; }
+    .filter-bar { top: 58px; }
+    .weekend-next { margin: 30px 0 10px; text-align: right; }
+    .weekend-next a { display: inline-block; padding: 12px 18px; background: var(--green); color: white; border-radius: 9px; font-weight: 700; }
+    .weekend-next span { margin-left: 10px; }
+    @media(max-width: 600px) {
+      .weekend-place { display: none; }
+      .weekend-dates { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+      .weekend-switch-inner { padding: 5px 14px; min-height: 54px; }
+      .weekend-dates a { font-size: 13px; }
+    }
+
+/* Day 2 · Saturday plan. Scoped to avoid changing the original guide. */
+#saturday-plan {
+  --sat-ink: #13251e;
+  --sat-muted: #617069;
+  --sat-line: #d3ddd6;
+  --sat-paper: #fbfcf8;
+  --sat-sage: #dfe9dd;
+  --sat-green: #285f49;
+  --sat-yellow: #f1d982;
+  --sat-blue: #dfe9ee;
+  color: var(--sat-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  background: linear-gradient(145deg, #edf2ea 0%, #f6f3ea 48%, #e7eef0 100%);
+  border: 1px solid #ced8d0;
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 46px);
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(31, 55, 44, 0.08);
+}
+
+#saturday-plan a { text-decoration: none; }
+#saturday-plan a:focus-visible { outline: 3px solid #e2b83e; outline-offset: 3px; }
+
+.sat-plan__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(40, 95, 73, .22);
+}
+
+.sat-plan__kicker {
+  color: var(--sat-green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.sat-plan__head h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(28px, 4.5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.sat-plan__lead { max-width: 690px; color: var(--sat-muted); font-size: 15px; }
+.sat-plan__lead strong { color: var(--sat-ink); }
+.sat-jumps { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.sat-jumps a { padding:7px 12px; color:var(--sat-green); background:#fffdf8; border:1px solid var(--sat-line); border-radius:7px; font-size:13px; font-weight:750; }
+.sat-jumps a:hover { border-color:var(--sat-green); }
+
+.sat-plan__facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.sat-plan__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dotted #a9b8ae;
+  font-size: 12px;
+}
+
+.sat-plan__facts dt { color: var(--sat-muted); }
+.sat-plan__facts dd { margin: 0; font-weight: 800; text-align: right; }
+
+.sat-pick {
+  display: grid;
+  grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr);
+  gap: 0;
+  align-items: stretch;
+  margin: 24px 0 36px;
+  padding: 0;
+  background: var(--sat-ink);
+  color: #f7f7ef;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.sat-pick__media { min-width: 0; min-height: 210px; margin: 0; }
+.sat-pick__media img { display: block; width: 100%; height: 100%; min-height: 210px; object-fit: cover; object-position: center 54%; }
+.sat-pick__copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-width: 0; padding: 24px 26px; }
+
+.sat-pick__label {
+  padding: 5px 9px;
+  color: var(--sat-ink);
+  background: var(--sat-yellow);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  margin-bottom: 10px;
+}
+
+.sat-pick strong { font-size: 16px; }
+.sat-pick p { margin: 4px 0 13px; color: #cbd7d0; font-size: 12.5px; }
+.sat-pick__copy > a { color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+.sat-block-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 15px;
+}
+
+.sat-block-head h3 { margin-top: 3px; font-size: 21px; letter-spacing: -.025em; }
+.sat-block-head > p { max-width: 460px; color: var(--sat-muted); font-size: 12.5px; text-align: right; }
+.sat-block-head--cafe { margin-top: 42px; }
+
+.sat-lunch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.sat-lunch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+  background: rgba(255, 255, 252, .88);
+  border: 1px solid var(--sat-line);
+  border-top: 4px solid var(--cuisine, #577064);
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(31, 55, 44, .045);
+}
+
+.sat-lunch-card--korean { --cuisine: #b76732; }
+.sat-lunch-card--western { --cuisine: #4b7862; }
+.sat-lunch-card--chinese { --cuisine: #a84037; }
+.sat-lunch-card--japanese { --cuisine: #436a8a; }
+
+.sat-lunch-card > header { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.sat-genre { color: var(--cuisine); font-size: 11.5px; font-weight: 900; }
+
+.sat-status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sat-status--checked { color: #1e5a42; background: #dcefe5; }
+.sat-status--call { color: #73520e; background: #f5e9c8; }
+.sat-status--caution { color: #823a35; background: #f5dfdd; }
+
+.sat-lunch-card h4 { margin: 11px 0 1px; font-size: 24px; letter-spacing: -.035em; }
+.sat-address { color: var(--sat-muted); font-size: 11.5px; }
+.sat-card-copy { margin: 12px 0; color: #405048; font-size: 13px; }
+
+.sat-menu-list { display: grid; gap: 0; margin: 0 0 12px; padding: 0; list-style: none; }
+.sat-menu-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dotted #c3cec7; font-size: 12.5px; }
+.sat-menu-list strong { white-space: nowrap; }
+
+.sat-callout {
+  margin-bottom: 14px;
+  padding: 7px 9px;
+  color: #69510f;
+  background: #faf1d8;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+.sat-callout--good { color: #1b5b42; background: #e1f0e8; }
+.sat-callout a { text-decoration: underline; text-underline-offset: 2px; }
+
+.sat-route {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.sat-route__point { font-size: 11px; font-weight: 850; white-space: nowrap; }
+.sat-route__point--cafe { color: var(--sat-green); text-decoration: underline !important; text-underline-offset: 3px; }
+.sat-route__line { position: relative; color: var(--sat-muted); font-size: 9.5px; text-align: center; }
+.sat-route__line::after { content: ""; display: block; height: 1px; margin-top: 3px; background: repeating-linear-gradient(90deg, #84968b 0 4px, transparent 4px 8px); }
+
+.sat-lunch-card footer { display: flex; gap: 7px; margin-top: 14px; }
+.sat-lunch-card footer a,
+.sat-cafe-card nav a {
+  padding: 7px 10px;
+  color: var(--sat-green);
+  background: #edf3ee;
+  border: 1px solid #cfddd3;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sat-fallback {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 14px 17px;
+  background: rgba(239, 229, 205, .72);
+  border: 1px solid #ded0aa;
+  border-radius: 13px;
+}
+
+.sat-fallback span { display: block; color: #796632; font-size: 10.5px; font-weight: 800; }
+.sat-fallback strong { font-size: 16px; }
+.sat-fallback p { font-size: 11.5px; color: #5c5134; }
+.sat-fallback > a { color: #4d431f; font-size: 11.5px; font-weight: 850; white-space: nowrap; }
+
+.sat-cafe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sat-cafe-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); min-width: 0; overflow: hidden; background: var(--sat-paper); border: 1px solid var(--sat-line); border-radius: 16px; }
+.sat-cafe-card__letter { display: grid; place-items: start center; padding-top: 18px; color: #fff; background: var(--cafe, var(--sat-green)); font-size: 25px; font-weight: 950; }
+.sat-cafe-card--a { --cafe: #315f4a; }
+.sat-cafe-card--b { --cafe: #3d5668; }
+.sat-cafe-card--c { --cafe: #8c6537; }
+.sat-cafe-card__body { min-width: 0; padding: 17px 15px 16px; }
+.sat-cafe-card header { display: flex; justify-content: space-between; gap: 8px; color: var(--sat-muted); font-size: 9.5px; font-weight: 800; }
+.sat-cafe-card h4 { margin: 9px 0 1px; font-size: 18px; line-height: 1.16; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.sat-cafe-card__body > p:not(.sat-address) { margin: 11px 0; color: #46554e; font-size: 11.5px; }
+.sat-cafe-card dl { margin: 0 0 13px; }
+.sat-cafe-card dl div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dotted #c6d0ca; font-size: 10.5px; }
+.sat-cafe-card dd { margin: 0; font-weight: 850; white-space: nowrap; }
+.sat-cafe-card nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.sat-cafe-switch {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto minmax(120px, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 15px;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, .56);
+  border: 1px solid var(--sat-line);
+  border-radius: 13px;
+}
+
+.sat-cafe-switch > div { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.sat-cafe-switch > a { position: relative; color: var(--sat-muted); text-align: center; font-size: 9.5px; }
+.sat-cafe-switch > a::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; z-index: 0; border-top: 1px dashed #91a198; }
+.sat-cafe-switch > a span,
+.sat-cafe-switch > a strong { position: relative; z-index: 1; display: table; margin: 0 auto; padding: 0 6px; background: #f2f4ed; }
+.sat-cafe-switch > a strong { color: var(--sat-ink); font-size: 10.5px; }
+.sat-switch-dot { display: inline-grid; width: 25px; height: 25px; place-items: center; color: #fff; border-radius: 50%; font-weight: 900; }
+.sat-switch-dot--a { background: #315f4a; }
+.sat-switch-dot--b { background: #3d5668; }
+.sat-switch-dot--c { background: #8c6537; }
+
+.sat-plan__note { margin-top: 18px; color: var(--sat-muted); font-size: 10.5px; }
+.sat-plan__note strong { color: var(--sat-ink); }
+
+@media (max-width: 900px) {
+  .sat-plan__head { grid-template-columns: 1fr; gap: 18px; }
+  .sat-cafe-grid { grid-template-columns: 1fr; }
+  .sat-cafe-card { grid-template-columns: 48px minmax(0, 1fr); }
+  .sat-cafe-switch { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 14px 18px; }
+  .sat-cafe-switch > div { font-size: 13px; }
+  .sat-cafe-switch > a { display: flex; align-items: center; gap: 6px; min-height: 38px; margin-left: 12px; padding-left: 18px; border-left: 1px dashed #92a398; font-size: 12px; text-align: left; }
+  .sat-cafe-switch > a::before { display: none; }
+  .sat-cafe-switch > a span, .sat-cafe-switch > a strong { display: inline; margin: 0; padding: 0; background: none; font-size: 12px; }
+}
+
+@media (max-width: 680px) {
+  #saturday-plan { margin-left: -10px; margin-right: -10px; padding: 22px 16px; border-radius: 18px; }
+  .sat-plan__head h1 { font-size: 31px; }
+  .sat-pick { grid-template-columns: 1fr; }
+  .sat-pick__media { min-height: 152px; max-height: 180px; }
+  .sat-pick__media img { min-height: 152px; max-height: 180px; object-position: center 58%; }
+  .sat-pick__copy { padding: 18px; }
+  .sat-block-head { display: block; }
+  .sat-block-head > p { margin-top: 5px; text-align: left; }
+  .sat-lunch-grid { grid-template-columns: 1fr; }
+  .sat-fallback { grid-template-columns: 1fr; gap: 8px; }
+  .sat-card-copy, .sat-cafe-card__body > p:not(.sat-address) { font-size: 13px; }
+  .sat-cafe-card dl div, .sat-cafe-card header, .sat-menu-list li, .sat-callout, .sat-address { font-size: 12px; }
+  .sat-lunch-card footer a, .sat-cafe-card nav a { padding: 9px 11px; font-size: 12px; }
+  .sat-route { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px; background: #f0f4ef; border-radius: 8px; }
+  .sat-route__line { text-align: left; }
+  .sat-route__line::after { display: none; }
+  .sat-route__line::before { content: "↓ "; color: var(--sat-green); font-weight: 900; }
+}
+
   </style>
 </head>
-<body>
+<body data-start-day="friday">
+  <nav class="weekend-switch" aria-label="모임 날짜">
+    <div class="container weekend-switch-inner">
+      <span class="weekend-place">이태원 <span>·</span> 7인 모임</span>
+      <div class="weekend-dates">
+        <a href="#friday" data-guide-day="friday">12.4 금 <span>저녁</span></a>
+        <a href="#saturday" data-guide-day="saturday">12.5 토 <span>점심과 카페</span></a>
+      </div>
+    </div>
+  </nav>
+  <div id="friday" class="weekend-panel">
 
   <header class="hero">
     <div class="container">
@@ -852,8 +1199,235 @@
         </div>
       </div>
     </section>
+    <div class="weekend-next">
+      <a href="#saturday">다음 날 점심과 카페 보기 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+  </div>
+  <main class="container weekend-panel" id="saturday" aria-label="12월 5일 토요일 점심과 카페">
+<section class="section sat-plan" id="saturday-plan" aria-labelledby="saturday-title">
+  <header class="sat-plan__head">
+    <div>
+      <p class="sat-plan__kicker">DAY 2 · 12월 5일 토요일</p>
+      <h1 id="saturday-title">경리단길 점심과 카페</h1>
+      <p class="sat-plan__lead">숙소는 <strong>회나무로32길 28</strong>. 따뜻한 국물이 당기면 회나무식당에서 순두부를 먹고, 4분 걸어 로너에서 커피를 마셔요.</p>
+      <nav class="sat-jumps" aria-label="토요일 계획 바로가기"><a href="#sat-lunch">점심 4곳 ↓</a><a href="#sat-cafes">카페 플랜 A·B·C ↓</a></nav>
+    </div>
+    <dl class="sat-plan__facts">
+      <div><dt>점심 기준</dt><dd>12:00 · 7명</dd></div>
+      <div><dt>대표 메뉴</dt><dd>8,000~23,000원</dd></div>
+      <div><dt>확인 기준</dt><dd>12/2 공개 예약·지도 정보</dd></div>
+    </dl>
+  </header>
+
+  <aside class="sat-pick" aria-label="토요일 추천 조합">
+    <figure class="sat-pick__media">
+      <img src="./images/uptempo.jpg" alt="업템포의 나무 테이블 위에 놓인 파스타 한 접시" />
+    </figure>
+    <div class="sat-pick__copy">
+      <span class="sat-pick__label">가장 편한 조합</span>
+      <strong>업템포 → Everything But The Hero</strong>
+      <p>숙소에서 식당까지 3분, 식후 카페까지 2~3분. 12/5 정오·7명 조건에서 실내 노을뷰를 선택할 수 있었어요.</p>
+      <a href="https://app.catchtable.co.kr/ct/shop/uptempo?personCount=7&amp;date=261205" target="_blank" rel="noopener">예약 화면 보기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="sat-block-head" id="sat-lunch">
+    <div>
+      <h3>점심은 네 가지 중 하나</h3>
+    </div>
+    <p>12월 5일 정오 · 7명 기준</p>
+  </div>
+
+  <div class="sat-lunch-grid">
+    <article class="sat-lunch-card sat-lunch-card--korean">
+      <header>
+        <span class="sat-genre">한식 · 국물</span>
+        <span class="sat-status sat-status--call">전화 확인</span>
+      </header>
+      <h4>회나무식당</h4>
+      <p class="sat-address">녹사평대로 238-1 1층 · 숙소에서 도보 11~14분</p>
+      <p class="sat-card-copy">전날 곱창을 먹은 뒤라면 가장 편안한 선택. 토요일 오전 10시부터 열고 단체 이용 표시는 있으나, 7명 한 테이블은 확인이 필요합니다.</p>
+      <ul class="sat-menu-list" aria-label="회나무식당 대표 메뉴">
+        <li>초당순두부 <strong>12,000원</strong></li>
+        <li>흑돼지 묵은지 김치찌개 <strong>12,000원</strong></li>
+      </ul>
+      <div class="sat-callout">7명 문의 <a href="tel:027900831">02-790-0831</a></div>
+      <div class="sat-route" aria-label="회나무식당에서 로너까지 이동">
+        <span class="sat-route__point">회나무식당</span><span class="sat-route__line">4분 · 222m</span><a class="sat-route__point sat-route__point--cafe" href="#cafe-c">C 로너</a>
+      </div>
+      <footer>
+        <a href="https://m.place.naver.com/restaurant/1912787093/home" target="_blank" rel="noopener">매장 정보</a>
+        <a href="https://kko.to/el55Zbp_8-" target="_blank" rel="noopener">카페 길찾기</a>
+      </footer>
+    </article>
+
+    <article class="sat-lunch-card sat-lunch-card--western">
+      <header>
+        <span class="sat-genre">양식 · 브런치</span>
+        <span class="sat-status sat-status--checked">정오 선택 가능</span>
+      </header>
+      <h4>업템포</h4>
+      <p class="sat-address">회나무로42길 36 1층 · 숙소에서 도보 3분</p>
+      <p class="sat-card-copy">남산을 보는 올데이 브런치. 12/5 정오·7명 조건에서 실내 노을뷰를 선택할 수 있었고, 예약금은 0원이었습니다.</p>
+      <ul class="sat-menu-list" aria-label="업템포 대표 메뉴">
+        <li>갈릭 버터 리조또 <strong>18,000원</strong></li>
+        <li>쉬림프 레몬 파스타 <strong>23,000원</strong></li>
+      </ul>
+      <div class="sat-callout sat-callout--good">7명 선택 가능 · 예약 신청 전</div>
+      <div class="sat-route" aria-label="업템포에서 Everything But The Hero까지 이동">
+        <span class="sat-route__point">업템포</span><span class="sat-route__line">2~3분 · 117~179m</span><a class="sat-route__point sat-route__point--cafe" href="#cafe-a">A Everything But The Hero</a>
+      </div>
+      <footer>
+        <a href="https://app.catchtable.co.kr/ct/shop/uptempo?personCount=7&amp;date=261205" target="_blank" rel="noopener">예약 화면</a>
+        <a href="https://kko.to/5RO6L8T5V3" target="_blank" rel="noopener">카페 길찾기</a>
+      </footer>
+    </article>
+
+    <article class="sat-lunch-card sat-lunch-card--chinese">
+      <header>
+        <span class="sat-genre">중식 · 면과 요리</span>
+        <span class="sat-status sat-status--call">전화 권장</span>
+      </header>
+      <h4>마오 이태원점</h4>
+      <p class="sat-address">회나무로 57 1층 · <a class="sat-origin-route" href="https://kko.to/Pic4Ag7PuY" target="_blank" rel="noopener">숙소에서 도보 8분, 계단 1회</a></p>
+      <p class="sat-card-copy">넓은 홀과 단체 이용 사례가 있는 정통 중식당. 토요일 점심은 11:30~15:00이며 7명 워크인보다 예약 문의가 안전합니다.</p>
+      <ul class="sat-menu-list" aria-label="마오 이태원점 대표 메뉴">
+        <li>야채탕면 <strong>8,000원</strong></li>
+        <li>해물탕면 <strong>15,000원</strong></li>
+      </ul>
+      <div class="sat-callout">7명 문의 <a href="tel:027938845">02-793-8845</a></div>
+      <div class="sat-route" aria-label="마오 이태원점에서 레인리포트 경리단까지 이동">
+        <span class="sat-route__point">마오</span><span class="sat-route__line">5분 · 245m</span><a class="sat-route__point sat-route__point--cafe" href="#cafe-b">B 레인리포트</a>
+      </div>
+      <footer>
+        <a href="https://m.place.naver.com/restaurant/18176484/menu/list" target="_blank" rel="noopener">메뉴 보기</a>
+        <a href="https://kko.to/m1XEBAJcog" target="_blank" rel="noopener">카페 길찾기</a>
+      </footer>
+    </article>
+
+    <article class="sat-lunch-card sat-lunch-card--japanese">
+      <header>
+        <span class="sat-genre">일식 · 돈카츠</span>
+        <span class="sat-status sat-status--caution">연석 미확인</span>
+      </header>
+      <h4>재재식당</h4>
+      <p class="sat-address">녹사평대로40길 59-1 1층 · 숙소에서 최단 도보 16분, 큰길 22분</p>
+      <p class="sat-card-copy">토요일 11시부터 여는 일본식 돈카츠·카레 식당. 단체·예약 표시는 있지만 과거 좌석 정보상 7명 한자리는 꼭 먼저 확인해야 합니다.</p>
+      <ul class="sat-menu-list" aria-label="재재식당 대표 메뉴">
+        <li>등심돈카츠 <strong>13,000원</strong></li>
+        <li>안심돈카츠 <strong>14,000원</strong></li>
+      </ul>
+      <div class="sat-callout">예약 문의 <a href="tel:01058571342">010-5857-1342</a></div>
+      <div class="sat-route" aria-label="재재식당에서 로너까지 이동">
+        <span class="sat-route__point">재재식당</span><span class="sat-route__line">7~8분 · 503~572m</span><a class="sat-route__point sat-route__point--cafe" href="#cafe-c">C 로너</a>
+      </div>
+      <footer>
+        <a href="https://place.map.kakao.com/1797203194" target="_blank" rel="noopener">매장 정보</a>
+        <a href="https://kko.to/zwiX8uBcOp" target="_blank" rel="noopener">카페 길찾기</a>
+      </footer>
+    </article>
+  </div>
+
+  <aside class="sat-fallback">
+    <div>
+      <span>중식 예약 확실성을 우선하면</span>
+      <strong>불이아 이태원점</strong>
+    </div>
+    <p>이태원로 211 1층 · 숙소에서 도보 약 20분 · 불이아정식 29,000원. 12/5(토) 정오·7명을 선택할 수 있었던 바로확정 상품입니다. 실제 신청은 하지 않았습니다.</p>
+    <a href="https://m.place.naver.com/restaurant/1438211155/booking" target="_blank" rel="noopener">예약 화면 보기 <span aria-hidden="true">↗</span></a>
+  </aside>
+
+  <div class="sat-block-head sat-block-head--cafe" id="sat-cafes">
+    <div>
+      <h3>카페는 A에서 시작, 만석이면 B</h3>
+    </div>
+    <p>C는 한식·일식 동선에서 바로 가는 별도 플랜입니다.</p>
+  </div>
+
+  <div class="sat-cafe-grid">
+    <article class="sat-cafe-card sat-cafe-card--a" id="cafe-a">
+      <div class="sat-cafe-card__letter" aria-hidden="true">A</div>
+      <div class="sat-cafe-card__body">
+        <header><span>대화하기 좋은 1순위</span><span>토 11:30 오픈</span></header>
+        <h4>Everything But The Hero</h4>
+        <p class="sat-address">회나무로 62 1층</p>
+        <p>콘크리트와 짙은 우드톤, 넓은 2층과 남산이 보이는 창가. 단체 테이블이 있지만 7명 한 테이블은 당일 빈자리에 달려 있습니다.</p>
+        <dl><div><dt>아메리카노</dt><dd>7,000원</dd></div><div><dt>카페라떼</dt><dd>8,000원</dd></div></dl>
+        <nav aria-label="Everything But The Hero 링크">
+          <a href="https://m.place.naver.com/restaurant/35372377/home" target="_blank" rel="noopener">지도·영업</a>
+          <a href="https://www.instagram.com/everythingbutthehero/" target="_blank" rel="noopener">공간 사진</a>
+        </nav>
+      </div>
+    </article>
+
+    <article class="sat-cafe-card sat-cafe-card--b" id="cafe-b">
+      <div class="sat-cafe-card__letter" aria-hidden="true">B</div>
+      <div class="sat-cafe-card__body">
+        <header><span>공간 경험 1순위</span><span>토 10:30~20:00</span></header>
+        <h4>레인리포트 경리단</h4>
+        <p class="sat-address">소월로40길 85 1·2층</p>
+        <p>대나무 진입로, 블랙톤 실내와 빗소리·물 연출. 7명이 이야기하려면 창가 리클라이너보다 2층 소파형 공간이 낫습니다.</p>
+        <dl><div><dt>세서미클라우드</dt><dd>7,800원</dd></div><div><dt>블랙 클라우드</dt><dd>13,800원</dd></div></dl>
+        <nav aria-label="레인리포트 경리단 링크">
+          <a href="https://m.place.naver.com/restaurant/1908080026/home" target="_blank" rel="noopener">지도·영업</a>
+          <a href="https://m.place.naver.com/restaurant/1908080026/menu/list" target="_blank" rel="noopener">메뉴</a>
+        </nav>
+      </div>
+    </article>
+
+    <article class="sat-cafe-card sat-cafe-card--c" id="cafe-c">
+      <div class="sat-cafe-card__letter" aria-hidden="true">C</div>
+      <div class="sat-cafe-card__body">
+        <header><span>한식·일식 동선</span><span>토 11:00 오픈</span></header>
+        <h4>로너 LONER</h4>
+        <p class="sat-address">녹사평대로 222 1층</p>
+        <p>통창 채광과 원목·식물의 북유럽풍 공간. 긴 공용 테이블이 있지만 주말에는 주문 전 7자리부터 확인하는 편이 좋습니다.</p>
+        <dl><div><dt>아이스라떼</dt><dd>6,000원</dd></div><div><dt>바질자몽소다</dt><dd>8,500원</dd></div></dl>
+        <nav aria-label="로너 링크">
+          <a href="https://place.map.kakao.com/798208606" target="_blank" rel="noopener">지도·메뉴</a>
+          <a href="https://www.instagram.com/loner.seoul" target="_blank" rel="noopener">공간 사진</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+
+  <div class="sat-cafe-switch" aria-label="카페 만석 시 이동 동선">
+    <div><span class="sat-switch-dot sat-switch-dot--a">A</span><strong>Everything But The Hero</strong></div>
+    <a href="https://map.kakao.com/?map_type=TYPE_MAP&amp;target=walk&amp;rt=498565%2C1122385%2C498601%2C1122856&amp;rt1=%EC%97%90%EB%B8%8C%EB%A6%AC%EC%94%BD%EB%B2%97%EB%8D%94%ED%9E%88%EC%96%B4%EB%A1%9C&amp;rt2=%ED%98%B8%EC%9A%B0%EC%A3%BC%EC%9D%98%EB%B3%B4&amp;rtIds=21555431%2C1917109225&amp;rtTypes=PLACE%2CPLACE" target="_blank" rel="noopener"><span>만석이면</span><strong>도보 7분 · 296m</strong></a>
+    <div><span class="sat-switch-dot sat-switch-dot--b">B</span><strong>레인리포트</strong></div>
+    <a href="https://map.kakao.com/?map_type=TYPE_MAP&amp;target=walk&amp;rt=498601%2C1122856%2C497140%2C1121620&amp;rt1=%ED%98%B8%EC%9A%B0%EC%A3%BC%EC%9D%98%EB%B3%B4&amp;rt2=%EB%A1%9C%EB%84%88&amp;rtIds=1917109225%2C798208606&amp;rtTypes=PLACE%2CPLACE" target="_blank" rel="noopener"><span>플랜 C까지</span><strong>최단 14분 · 925m</strong></a>
+    <div><span class="sat-switch-dot sat-switch-dot--c">C</span><strong>로너</strong></div>
+  </div>
+
+  <p class="sat-plan__note">12/2 공개 정보 기준 · 전화 전용 식당의 7인 연석과 카페 당일 빈자리는 현장에서 달라질 수 있습니다.</p>
+</section>
   </main>
 
+  <script>
+(() => {
+  const friday = document.getElementById('friday');
+  const saturday = document.getElementById('saturday');
+  const links = document.querySelectorAll('[data-guide-day]');
+  function selectDay() {
+    const hash = window.location.hash.slice(1);
+    const target = document.getElementById(hash);
+    const isSaturday = target ? saturday.contains(target) : !hash && document.body.dataset.startDay === 'saturday';
+    friday.hidden = isSaturday;
+    saturday.hidden = !isSaturday;
+    links.forEach(link => {
+      if (link.dataset.guideDay === (isSaturday ? 'saturday' : 'friday')) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (!isSaturday) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    if (hash === 'friday' || hash === 'saturday') window.scrollTo(0, 0);
+    else if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
+  selectDay();
+  window.addEventListener('hashchange', selectDay);
+})();
+
+  </script>
   <div class="toast" id="toast">복사되었습니다</div>
 
   <script>
