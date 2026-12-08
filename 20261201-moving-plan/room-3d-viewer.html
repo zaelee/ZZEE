@@ -87,7 +87,7 @@ const W = 3.75, D = 3.50, H = 2.40;
 
 const container = document.getElementById('canvas-wrap');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x16181c);
+scene.background = new THREE.Color(0xeaecef);
 
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 50);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -269,7 +269,12 @@ const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 1.14), matGlass);
 glass.position.set(1.875, (winB + winT) / 2, D + 0.03);
 room.add(glass);
 
-// Top-left entrance door marker (Z=0, fx=0.13..0.93 -> X=3.62..2.82)
+// Top-left entrance doorway on TOP WALL (Z=0, fx=0.13..0.93 -> X=3.62..2.82)
+// Low cutaway top wall (height 0.45m) on bed side + clean door jamb + inward-opening door leaf
+addBox(room, 0.13, 2.10, wallT, matWall, fx(0.065), 1.05, -wallT / 2, false);
+addBox(room, 2.82, 0.42, wallT, matWall, fx(2.34), 0.21, -wallT / 2, false);
+// Open door leaf swung inward along left wall (X=fx(0.13), Z=0..0.80)
+addBox(room, 0.04, 2.02, 0.80, matWhitePVC, fx(0.15), 1.01, 0.40, true);
 const doorArcCurve = new THREE.EllipseCurve(fx(0.13), 0, 0.80, 0.80, Math.PI / 2, Math.PI, false, 0);
 const doorArcPts = doorArcCurve.getPoints(32).map(p => new THREE.Vector3(p.x, 0.005, p.y));
 const doorArc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(doorArcPts), new THREE.LineBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.8 }));
@@ -389,8 +394,8 @@ function make5ProngBase(radius, stemH) {
 }
 
 const duvelChair = new THREE.Group();
-duvelChair.position.set(fx(0.86), 0, 1.66); // bare floor, 60cm+ clear of rug!
-duvelChair.rotation.y = Math.PI * 0.42;
+duvelChair.position.set(fx(0.86), 0, 1.62); // bare floor, facing the LEFT desk, 60cm+ clear of rug!
+duvelChair.rotation.y = Math.PI * 0.5;
 duvelChair.add(make5ProngBase(0.32, 0.28));
 const seatCush = addBox(duvelChair, 0.65, 0.16, 0.54, matCordGreen, 0, 0.40, 0.06);
 seatCush.rotation.x = -0.08;
