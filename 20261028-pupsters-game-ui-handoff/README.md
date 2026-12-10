@@ -10,10 +10,6 @@
 4. [게임·강아지툰 SNS·키즈 YouTube 운영안](THREE_CHANNEL_OPERATIONS.md)
 5. [최신 사용자 요청 원문](USER_REQUESTS_20261028.md)
 
-[**통합 ZIP 다운로드**](https://github.com/zaelee/ZZEE/raw/refs/heads/gh-pages/20261028-pupsters-game-ui-handoff/pupsters-complete-handoff-20261028.zip)
-
-ZIP을 풀면 이 폴더와 `20261028-pupsters-sns-handoff`가 나란히 생깁니다. 두 폴더의 상대 위치를 유지하면 참고 문서·브랜드 HTML·만화를 오프라인에서 열 수 있습니다. 원래 SNS 전달본의 ZIP도 함께 보존했습니다. 현재 통합 ZIP 자체는 ZIP 안에 다시 넣지 않습니다.
-
 ## 포함된 결정
 
 - 가로 전투 맵, 강아지 소환·설치 창, 맵 선택 미리보기, 빌리지 배치, 전체 모달·설정창 재설계.
@@ -30,7 +26,7 @@ ZIP을 풀면 이 폴더와 `20261028-pupsters-sns-handoff`가 나란히 생깁�
 - [SNS 인수인계](../20261028-pupsters-sns-handoff/HANDOFF.md) · [최신 4컷 〈좋은 자리〉](../20261028-pupsters-sns-handoff/comic/EP01-good-spot.png)
 - [만화 제작 규칙](../20261028-pupsters-sns-handoff/comic/workflow-notes.txt) · [선 두께 기준](../20261028-pupsters-sns-handoff/reference/line-weight-spec.json)
 - [키즈 채널 계획](../20261028-pupsters-sns-handoff/brand/kids-channel-plan.json) · [키즈 파일럿 대본](../20261028-pupsters-sns-handoff/kids/2026-10-27/KIDS01/script.txt)
-- [기존 2D 게임·에셋](https://github.com/zaelee/ZZEE/tree/gh-pages/20261026-pupsters-2d) — 별도 저장소 폴더이며 통합 ZIP에 게임 전체를 복제하지 않음.
+- [기존 2D 게임·에셋](https://github.com/zaelee/ZZEE/tree/gh-pages/20261026-pupsters-2d) — 별도 저장소 폴더.
 
 ## 먼저 알아둘 것
 

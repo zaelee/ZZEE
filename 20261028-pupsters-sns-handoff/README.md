@@ -10,7 +10,6 @@
 
 - [최신 그림 원본](comic/EP01-good-spot.png) — 1122×1402 PNG
 - [다음 작업 메모](HANDOFF.md)
-- [전체 ZIP 다운로드](pupsters-handoff-20261028.zip)
 - [브랜드와 세 채널 운영안](brand/index.html)
 - [4컷 대본](comic/storyboard.txt) · [캡션과 대체 텍스트](comic/caption.txt)
 - [스킬 분석과 반영 규칙](comic/workflow-notes.txt) · [실제 생성 프롬프트](comic/generation-prompt.txt)
@@ -22,10 +21,10 @@
 | --- | --- |
 | `comic/` | 최신 4컷 〈좋은 자리〉, 대본·캡션·프롬프트·검수 |
 | `brand/` | 브랜드, SNS 회차, 국내외 참고 자료, 플랫폼·상표 조사, 키즈 운영 계획 |
-| `brand/assets/` | 강아지 여섯 마리의 참고 원화 |
 | `reference/` | 2D 아트 방향과 선 두께 기준 |
 | `kids/` | 〈왕관보다 큰 집〉 대본·콘티·필요 소재. 영상은 미제작 |
-| `archive/rejected-ep01/` | 사용자가 거절한 첫 재채기 만화. 실패 기록용이며 사용 기준 아님 |
+
+강아지 여섯 마리의 참고 원화는 `../20261026-pupsters-2d/assets/characters/`를 공통 참조합니다.
 
 ## 기존 게임 작업
 
