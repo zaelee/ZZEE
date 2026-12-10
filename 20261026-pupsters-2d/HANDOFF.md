@@ -4,7 +4,7 @@
 
 ## 시작
 
-이 폴더 전체를 받거나 ZIP을 풀고 `index.html`을 여세요. 새 대화에는 이 파일과 `docs/art-direction.json`, `docs/line-weight-spec.json`을 먼저 읽게 하면 됩니다. 저장소 전체를 받았으면 작업 폴더는 `20261026-pupsters-2d/`입니다.
+이 폴더에서 `index.html`을 여세요. 새 대화에는 이 파일과 `docs/art-direction.json`, `docs/line-weight-spec.json`을 먼저 읽게 하면 됩니다. 저장소 전체를 받았으면 작업 폴더는 `20261026-pupsters-2d/`입니다.
 
 ## 현재 확정 사항
 
@@ -51,4 +51,4 @@ node tools/package.mjs
 
 `check-flow.mjs`는 브라우저 없는 이벤트/마크업 검사입니다. 실제 브라우저 클릭과 렌더 검증을 했다고 해석하지 않습니다. 이미지 원본 검사와 모아보기 재생성은 Python 3 + Pillow로 `python tools/inspect-assets.py`를 실행합니다. 필요한 경우 환경 변수 `PUPSTERS_FONT`에 한글 폰트 파일 경로를 지정합니다.
 
-수정 후 `node tools/package.mjs`로 원화/부품 해시를 갱신하고, `python tools/build-download.py`로 다운로드 ZIP도 갱신합니다. `docs/publication-check.json`은 이 날짜 공개본의 검사 기록입니다.
+수정 후 `node tools/package.mjs`로 원화/부품 해시를 갱신합니다. `docs/publication-check.json`은 이 날짜 공개본의 검사 기록입니다.
