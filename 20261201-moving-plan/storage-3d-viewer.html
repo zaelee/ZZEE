@@ -1,0 +1,3279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>창고 3D 스테이션 (개방형 정면 타워 + 벽면 수직 신발장) · 1:1 모델링</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: rgba(20, 24, 31, 0.88);
+    --panel-strong: rgba(16, 20, 26, 0.94);
+    --line: rgba(255, 255, 255, 0.12);
+    --line-hi: rgba(56, 189, 248, 0.45);
+    --ink: #f4f5f7;
+    --muted: #9aa3b2;
+    --cyan: #38bdf8;
+    --cyan-bg: rgba(56, 189, 248, 0.16);
+    --green: #2d6a4f;
+    --green-hi: #40916c;
+    --amber: #f59e0b;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  #canvas-wrap { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* 3D Projected Callout Labels */
+  #labels-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+  }
+  .pin-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -100%);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(15, 19, 25, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f1f5f9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+    transition: background 0.16s, border-color 0.16s, transform 0.12s;
+    user-select: none;
+  }
+  .pin-label::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 6px;
+    height: 6px;
+    background: rgba(15, 19, 25, 0.88);
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .pin-label:hover, .pin-label.selected {
+    background: rgba(14, 116, 144, 0.92);
+    border-color: var(--cyan);
+    color: #fff;
+    z-index: 8;
+  }
+  .pin-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pin-dot.cyan { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+  .pin-dot.amber { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
+  .pin-dot.green { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+  .pin-dot.rose { background: #fb7185; box-shadow: 0 0 6px #fb7185; }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .brand-box, .ctrl-stack {
+    pointer-events: auto;
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  }
+  .brand-box h1 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.25px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-box .sub {
+    font-size: 10.8px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .ctrl-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 10px;
+    max-width: min(1140px, 100%);
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4.5px;
+    align-items: center;
+  }
+  .sep {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+    margin: 0 2px;
+  }
+  button, a.btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5.5px 8.5px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.14s, border-color 0.14s, color 0.14s;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  button:hover, a.btn:hover { background: rgba(255, 255, 255, 0.14); }
+  button.active {
+    background: var(--green);
+    border-color: var(--green-hi);
+    color: #fff;
+  }
+  button.cyan-active {
+    background: rgba(14, 116, 144, 0.85);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+  a.btn.primary {
+    background: var(--green);
+    border-color: var(--green-hi);
+    color: #fff;
+  }
+  button.panel-btn {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+  }
+  button.panel-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+  /* Collapsible Right Checklist Side Panel */
+  .side-panel {
+    position: fixed;
+    top: 98px;
+    right: 12px;
+    bottom: 58px;
+    width: 356px;
+    max-width: calc(100vw - 24px);
+    background: var(--panel-strong);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.52);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 18;
+    transform: translateX(0);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+  }
+  .side-panel.collapsed {
+    transform: translateX(calc(100% + 22px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sp-head {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    flex-shrink: 0;
+  }
+  .sp-head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sp-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .sp-close {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .sp-stats {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .sp-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+  }
+  .sp-budget-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 2px 0;
+  }
+  .sp-budget-box {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9px;
+    padding: 5px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sp-budget-box span {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .sp-budget-box strong {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #86efac;
+  }
+  .sp-budget-box.is-must {
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.07);
+  }
+  .sp-budget-box.is-must strong {
+    color: #7dd3fc;
+  }
+  .sp-progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+  }
+  .sp-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2d6a4f, #38bdf8);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .sp-note {
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .sp-note strong { color: #bae6fd; }
+
+  .sp-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+  .sp-body::-webkit-scrollbar { width: 6px; }
+  .sp-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 99px; }
+
+  .cat-block { margin-bottom: 13px; }
+  .cat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #93c5fd;
+    padding: 4px 4px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 7px;
+  }
+  .cat-count { color: var(--muted); font-weight: 600; }
+
+  .item-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 9px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.035);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  .item-card:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .item-card.selected {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+  .item-card.checked {
+    opacity: 0.62;
+  }
+  .item-card.checked .item-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .item-card.owned-card {
+    border-color: rgba(52, 211, 153, 0.30);
+    background: rgba(16, 185, 129, 0.07);
+  }
+  .item-card.owned-card.checked {
+    opacity: 0.88;
+  }
+  .item-card.owned-card.checked .item-name {
+    text-decoration: none;
+    color: #d1fae5;
+  }
+  .item-check {
+    margin-top: 2px;
+    width: 15px;
+    height: 15px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .item-main { flex: 1; min-width: 0; }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .item-name {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f8fafc;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .badge.must { background: rgba(248, 113, 113, 0.18); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+  .badge.rec { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .badge.opt { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+  .badge.owned { background: rgba(52, 211, 153, 0.20); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.48); }
+
+  .item-spec {
+    font-size: 10.5px;
+    color: #bae6fd;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .item-why {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .item-foot {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+  }
+  .item-price { font-weight: 700; color: #86efac; }
+  .item-price.is-owned { color: #6ee7b7; }
+  .item-fly { color: #7dd3fc; font-weight: 600; font-size: 10px; }
+
+  /* Bottom HUD */
+  .hud-bottom {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 15;
+  }
+  .legend-box {
+    pointer-events: auto;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 11.3px;
+    color: #d4d8e1;
+    max-width: 780px;
+    line-height: 1.45;
+  }
+  .legend-box b { color: #fff; }
+  .hint-pill {
+    pointer-events: auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    transition: margin-right 0.24s ease;
+  }
+  body.panel-open .hint-pill {
+    margin-right: 368px;
+  }
+
+  @media (max-width: 1180px) {
+    .side-panel { top: 136px; }
+    body.panel-open .hint-pill { margin-right: 0; }
+  }
+  @media (max-width: 720px) {
+    .brand-box .sub { display: none; }
+    .legend-box { display: none; }
+    .hint-pill { display: none; }
+    .side-panel { top: 146px; bottom: 12px; width: calc(100vw - 24px); }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+<div id="labels-layer"></div>
+
+<div class="hud-top">
+  <div class="brand-box">
+    <h1>🧊 창고 3D 스테이션 (개방형 정면 타워 + 벽면 수직 신발장) · 1:1 모델링</h1>
+    <div class="sub">사진 역산 약 92×240×235cm · 50×52 정면 3단 타워 · 보유 삼성 공청기·홈플래닛 WL05 활용(₩0) · Wi-Fi 2.4GHz 원격 출력 · 170cm 통로 개방</div>
+  </div>
+  <div class="ctrl-stack">
+    <div class="ctrl-row">
+      <button id="cam-door" class="active" onclick="setCam('door')">🚪 입구(사진각도)</button>
+      <button id="cam-printer" onclick="setCam('printer')">🖨️ 정면 타워·텐트</button>
+      <button id="cam-shoe" onclick="setCam('shoe')">👟 신발장·동선</button>
+      <button id="cam-boiler" onclick="setCam('boiler')">🔥 보일러·롤스크린</button>
+      <button id="cam-top" onclick="setCam('top')">🔝 탑뷰 단면(치수)</button>
+      <span class="sep"></span>
+      <a class="btn primary" href="./index.html">🛒 통합 보드 ↗</a>
+      <a class="btn" href="./real-floorplan-layout.html">📐 2D 평면도</a>
+      <a class="btn" href="./room-3d-viewer.html">🛋️ 큰방 3D</a>
+    </div>
+    <div class="ctrl-row">
+      <button id="btnBlind" onclick="toggleBlind()">🪟 롤스크린: 올림</button>
+      <button id="btnTent" class="cyan-active" onclick="cycleTent()">⛺ 텐트: 앞+옆 개방</button>
+      <button id="btnStool" class="active" onclick="toggleStool()">🪑 스툴: 펼침(앉기)</button>
+      <button id="btnShelf" onclick="toggleShelf()">🪵 접이선반: 접힘</button>
+      <button id="btnFloor" class="active" onclick="toggleFloorTiles()">🧱 바닥매트: ON</button>
+      <button id="btnPurifier" class="active" onclick="togglePurifier()">💨 공청기(보유): ON</button>
+      <button id="btnUpperShoes" class="active" onclick="toggleUpperShoes()">📦 상부 슈케이스: ON</button>
+      <button id="btnPrintAnim" class="active" onclick="togglePrintAnim()">⚙️ 출력동작: ON</button>
+      <button id="btnLabels" class="active" onclick="toggleLabels()">🏷️ 3D 라벨: ON</button>
+      <span class="sep"></span>
+      <button id="btnSidePanel" class="panel-btn" onclick="toggleSidePanel()">📋 준비물 (2/19)</button>
+    </div>
+  </div>
+</div>
+
+<aside id="sidePanel" class="side-panel" aria-label="필요한 준비물 체크리스트">
+  <div class="sp-head">
+    <div class="sp-head-top">
+      <h2 class="sp-title">📋 Layout A 준비물 · 신규 견적</h2>
+      <button class="sp-close" onclick="toggleSidePanel()">닫기 ✕</button>
+    </div>
+    <div class="sp-stats">
+      <div class="sp-stat-row">
+        <span id="spProgressText"><b>2 / 19</b> 준비 완료 (11%)</span>
+        <span id="spOwnedPill" style="color:#6ee7b7;font-weight:800;font-size:10.5px;">보유 2종 ₩0</span>
+      </div>
+      <div class="sp-budget-grid">
+        <div class="sp-budget-box is-must">
+          <span>필수 신규 (<b id="spMustCount">11</b>종)</span>
+          <strong id="spMustBudget">약 40.5 ~ 72만원</strong>
+        </div>
+        <div class="sp-budget-box">
+          <span>권장·선택 포함 (<b id="spNewCount">17</b>종)</span>
+          <strong id="spTotalBudget">약 59.5 ~ 106만원</strong>
+        </div>
+      </div>
+      <div class="sp-progress-bar"><div id="spProgressFill" class="sp-progress-fill"></div></div>
+      <div class="sp-note">
+        <span>※ A1 mini 본체 <strong>₩309,000</strong> 별도</span>
+        <span>항목 클릭 → 3D 이동</span>
+      </div>
+      <div class="sp-note" style="font-size:10px;line-height:1.35;">
+        <span>📡 큰방 PC·LG 노트북 <strong>Wi-Fi 2.4GHz 원격 출력</strong> (노트북 창고 배치 금지 · 문 닫고 신호 체크)</span>
+      </div>
+    </div>
+  </div>
+  <div id="spBody" class="sp-body"></div>
+</aside>
+
+<div class="hud-bottom">
+  <div class="legend-box" id="statusLegend">
+    <b>시점:</b> 입구(사진각도) · <b>정면 3단 타워(50×52)</b> · <b>5단 초슬림 신발장(창문 간섭 0)</b> · <b>우측 상부 슈케이스(총 18~27켤레)</b> · <b>170cm 통로 개방</b>
+  </div>
+  <div class="hint-pill">🖱️ 좌클릭 드래그: 회전 · 휠: 줌 · 우클릭 드래그: 이동</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ============================================================================
+// 1:1 Photo-Accurate Coordinate System — Spacious Layout A (1 unit = 1 meter)
+// Room: W = 0.92m (X: 0..0.92), L = 2.40m (Z: 0..2.40), H = 2.35m (Y: 0..2.35)
+// Standing at Z = 2.40+ doorway looking toward Z = 0 back wall:
+//   Left wall  = X = 0.00 (PVC sliding window Z=0.45..1.80 + 50x52 Print Tower
+//                Z=0.02..0.54 + Fold-Down Shelf Z=0.68..1.28 + Wall Vac/PPE Caddy Z=1.38..1.68
+//                + Tall 5-Tier Ultra-Slim Shoe Tower Z=1.82..2.36, ZERO window overlap!)
+//   Right wall = X = 0.92 (Red brick + boiler Z=0.25..0.68 + yellow gas pipe +
+//                manifold valves + socket Z=0.76 + boiler roller blind Z=0.10..1.10 at X=0.66
+//                + faucet Z=1.73 + Upper Seasonal Shoe Case Shelf Z=1.18..2.22, Y=1.38..2.12)
+//   Back wall  = Z = 0.00 (Olive-beige upper + white lower wainscot)
+//   Doorway    = Z = 2.40 (Open entrance, 60cm+ entry clearance & 170cm open corridor!)
+//   Floor      = Y = 0.00 | Ceiling = Y = 2.35
+// ============================================================================
+const W = 0.92;
+const L = 2.40;
+const H = 2.35;
+
+const container = document.getElementById('canvas-wrap');
+const labelsLayer = document.getElementById('labels-layer');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x13171e);
+
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.03, 40);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.minDistance = 0.30;
+controls.maxDistance = 6.8;
+controls.maxPolarAngle = Math.PI * 0.84;
+
+let camAnim = null;
+controls.addEventListener('start', () => {
+  camAnim = null;
+});
+
+// ============================================================================
+// Lighting — North-facing soft daylight + warm overhead LED batten + gentle fill
+// ============================================================================
+const hemiLight = new THREE.HemisphereLight(0xdce9f7, 0x736b61, 0.80);
+scene.add(hemiLight);
+
+const windowDaylight = new THREE.DirectionalLight(0xe0f0ff, 1.38);
+windowDaylight.position.set(-2.4, 2.35, 1.18);
+windowDaylight.target.position.set(0.55, 0.85, 1.12);
+windowDaylight.castShadow = true;
+windowDaylight.shadow.mapSize.set(2048, 2048);
+windowDaylight.shadow.camera.near = 0.5;
+windowDaylight.shadow.camera.far = 6.5;
+windowDaylight.shadow.camera.left = -2.2;
+windowDaylight.shadow.camera.right = 2.2;
+windowDaylight.shadow.camera.top = 2.2;
+windowDaylight.shadow.camera.bottom = -1.6;
+windowDaylight.shadow.bias = -0.0005;
+scene.add(windowDaylight);
+scene.add(windowDaylight.target);
+
+const ceilingPointA = new THREE.PointLight(0xfff4e0, 1.55, 4.5, 1.4);
+ceilingPointA.position.set(0.46, 2.16, 0.88);
+ceilingPointA.castShadow = true;
+ceilingPointA.shadow.mapSize.set(1024, 1024);
+ceilingPointA.shadow.bias = -0.0008;
+scene.add(ceilingPointA);
+
+const ceilingPointB = new THREE.PointLight(0xfff1d8, 0.98, 4.0, 1.5);
+ceilingPointB.position.set(0.46, 2.12, 1.92);
+scene.add(ceilingPointB);
+
+const doorFill = new THREE.DirectionalLight(0xf3efe8, 0.50);
+doorFill.position.set(0.5, 1.6, 3.8);
+scene.add(doorFill);
+
+// ============================================================================
+// Procedural CanvasTexture Generators (Zero External Image Assets!)
+// ============================================================================
+function makeBrickTextures() {
+  const c = document.createElement('canvas');
+  const b = document.createElement('canvas');
+  c.width = b.width = 512;
+  c.height = b.height = 512;
+  const ctx = c.getContext('2d');
+  const bctx = b.getContext('2d');
+
+  ctx.fillStyle = '#aba49a';
+  ctx.fillRect(0, 0, 512, 512);
+  bctx.fillStyle = '#303030';
+  bctx.fillRect(0, 0, 512, 512);
+
+  const rows = 10;
+  const cols = 4;
+  const rowH = 512 / rows;
+  const colW = 512 / cols;
+  const mortar = 4.5;
+  const palette = ['#8f4736', '#9c5240', '#7e3c2d', '#a45a46', '#763628', '#954c39'];
+
+  let seed = 4219;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let r = 0; r < rows; r++) {
+    const offset = (r % 2) * (colW * 0.5);
+    for (let k = -1; k <= cols; k++) {
+      const x = k * colW + offset + mortar * 0.5;
+      const y = r * rowH + mortar * 0.5;
+      const w = colW - mortar;
+      const h = rowH - mortar;
+
+      ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
+      ctx.fillRect(x, y, w, h);
+
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, 'rgba(255,235,215,0.13)');
+      grad.addColorStop(0.5, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(25,10,5,0.22)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+
+      for (let s = 0; s < 28; s++) {
+        ctx.fillStyle = rand() > 0.5 ? 'rgba(255,210,190,0.08)' : 'rgba(25,10,5,0.14)';
+        ctx.fillRect(x + rand() * w, y + rand() * h, 1.5 + rand() * 3.5, 1.5 + rand() * 2.5);
+      }
+
+      const bv = Math.floor(185 + rand() * 45);
+      bctx.fillStyle = `rgb(${bv},${bv},${bv})`;
+      bctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+    }
+  }
+
+  const map = new THREE.CanvasTexture(c);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(3.2, 3.3);
+  map.colorSpace = THREE.SRGBColorSpace;
+
+  const bump = new THREE.CanvasTexture(b);
+  bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(3.2, 3.3);
+  return { map, bump };
+}
+
+function makePlasterTexture(hex, variation = 10) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = hex;
+  ctx.fillRect(0, 0, 256, 256);
+  let seed = 1093;
+  const rand = () => {
+    seed = (seed * 48271) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 1800; i++) {
+    const light = rand() > 0.5;
+    ctx.fillStyle = light ? `rgba(255,255,255,${0.015 + rand() * 0.025})` : `rgba(0,0,0,${0.015 + rand() * (variation / 300)})`;
+    ctx.fillRect(rand() * 256, rand() * 256, 2 + rand() * 5, 2 + rand() * 5);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeConcreteTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#8b8d89';
+  ctx.fillRect(0, 0, 512, 512);
+  let seed = 8821;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 140; i++) {
+    const x = rand() * 512;
+    const y = rand() * 512;
+    const rad = 18 + rand() * 68;
+    const g = ctx.createRadialGradient(x, y, 2, x, y, rad);
+    const tone = rand() > 0.5 ? '255,255,250' : '48,50,47';
+    g.addColorStop(0, `rgba(${tone},${0.03 + rand() * 0.06})`);
+    g.addColorStop(1, `rgba(${tone},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  for (let i = 0; i < 3600; i++) {
+    ctx.fillStyle = rand() > 0.45 ? 'rgba(40,42,40,0.16)' : 'rgba(230,232,228,0.12)';
+    ctx.fillRect(rand() * 512, rand() * 512, 1 + rand() * 2, 1 + rand() * 2);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1.5, 3.5);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeDeckTileTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#191c20';
+  ctx.fillRect(0, 0, 512, 512);
+
+  const half = 256;
+  const pad = 6;
+  for (let gy = 0; gy < 2; gy++) {
+    for (let gx = 0; gx < 2; gx++) {
+      const ox = gx * half + pad;
+      const oy = gy * half + pad;
+      const sz = half - pad * 2;
+      const horiz = (gx + gy) % 2 === 0;
+      ctx.fillStyle = '#2c3037';
+      ctx.fillRect(ox, oy, sz, sz);
+
+      const slats = 6;
+      const gap = 5;
+      if (horiz) {
+        const sh = (sz - gap * (slats + 1)) / slats;
+        for (let i = 0; i < slats; i++) {
+          const sy = oy + gap + i * (sh + gap);
+          ctx.fillStyle = '#363b44';
+          ctx.fillRect(ox + 6, sy, sz - 12, sh);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(ox + 6, sy, sz - 12, 3);
+        }
+      } else {
+        const sw = (sz - gap * (slats + 1)) / slats;
+        for (let i = 0; i < slats; i++) {
+          const sx = ox + gap + i * (sw + gap);
+          ctx.fillStyle = '#363b44';
+          ctx.fillRect(sx, oy + 6, sw, sz - 12);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(sx, oy + 6, 3, sz - 12);
+        }
+      }
+      ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(ox, oy, sz, sz);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1.55, 3.9);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeWoodTopTexture(repX = 1, repY = 1) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#cfa97e';
+  ctx.fillRect(0, 0, 512, 512);
+  let seed = 319;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const staves = 8;
+  const sw = 512 / staves;
+  for (let i = 0; i < staves; i++) {
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,244,225,0.09)' : 'rgba(130,85,45,0.08)';
+    ctx.fillRect(i * sw, 0, sw, 512);
+    ctx.strokeStyle = 'rgba(110,74,40,0.22)';
+    ctx.beginPath();
+    ctx.moveTo(i * sw, 0);
+    ctx.lineTo(i * sw, 512);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 420; i++) {
+    ctx.fillStyle = rand() > 0.4 ? 'rgba(120,78,42,0.11)' : 'rgba(255,245,225,0.07)';
+    ctx.fillRect(rand() * 512, 0, 1 + rand() * 2.5, 512);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repX, repY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeGraniteTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#aeb3b8';
+  ctx.fillRect(0, 0, 256, 256);
+  let seed = 7711;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 2400; i++) {
+    const r = rand();
+    ctx.fillStyle = r < 0.35 ? 'rgba(35,38,42,0.45)' : r < 0.7 ? 'rgba(245,247,250,0.45)' : 'rgba(120,126,132,0.35)';
+    ctx.fillRect(rand() * 256, rand() * 256, 1.5 + rand() * 2.5, 1.5 + rand() * 2.5);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makePEITexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#c89b3c';
+  ctx.fillRect(0, 0, 256, 256);
+  let seed = 515;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 1800; i++) {
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(255,232,160,0.22)' : 'rgba(120,82,20,0.22)';
+    ctx.fillRect(rand() * 256, rand() * 256, 1.5, 1.5);
+  }
+  ctx.strokeStyle = 'rgba(255,244,210,0.38)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(14, 14, 228, 228);
+  ctx.lineWidth = 1;
+  for (let k = 1; k < 6; k++) {
+    const p = 14 + (228 / 6) * k;
+    ctx.beginPath(); ctx.moveTo(p, 14); ctx.lineTo(p, 242); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, p); ctx.lineTo(242, p); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(255,246,216,0.72)';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('Bambu Textured PEI', 64, 236);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeDuctRibTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  const ribs = 44;
+  const rw = 512 / ribs;
+  for (let i = 0; i < ribs; i++) {
+    const x = i * rw;
+    const g = ctx.createLinearGradient(x, 0, x + rw, 0);
+    g.addColorStop(0, '#6d737d');
+    g.addColorStop(0.28, '#e3e8ee');
+    g.addColorStop(0.55, '#c4cbd4');
+    g.addColorStop(0.85, '#595f68');
+    g.addColorStop(1, '#444952');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, 0, rw + 0.5, 128);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeBlindFabricTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ddd9cf';
+  ctx.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 4) {
+    ctx.fillStyle = y % 8 === 0 ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.06)';
+    ctx.fillRect(0, y, 256, 2);
+  }
+  for (let x = 0; x < 256; x += 6) {
+    ctx.fillStyle = 'rgba(0,0,0,0.025)';
+    ctx.fillRect(x, 0, 1, 256);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 6);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeDisplayTexture(drawFn, w = 256, h = 144) {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  drawFn(ctx, w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Shared Materials
+const brickTex = makeBrickTextures();
+const matBrick = new THREE.MeshStandardMaterial({
+  map: brickTex.map,
+  bumpMap: brickTex.bump,
+  bumpScale: 0.014,
+  roughness: 0.88,
+  metalness: 0.03,
+  side: THREE.FrontSide
+});
+const matOliveWall = new THREE.MeshStandardMaterial({
+  map: makePlasterTexture('#9ea086', 10),
+  roughness: 0.90,
+  side: THREE.FrontSide
+});
+const matWainscot = new THREE.MeshStandardMaterial({
+  map: makePlasterTexture('#dcdbd4', 6),
+  roughness: 0.84,
+  side: THREE.FrontSide
+});
+const matConcrete = new THREE.MeshStandardMaterial({
+  map: makeConcreteTexture(),
+  roughness: 0.92,
+  metalness: 0.02
+});
+const matDeckTile = new THREE.MeshStandardMaterial({
+  map: makeDeckTileTexture(),
+  roughness: 0.72,
+  metalness: 0.08
+});
+const matWoodTop = new THREE.MeshStandardMaterial({
+  map: makeWoodTopTexture(1, 1),
+  roughness: 0.52,
+  metalness: 0.04
+});
+const matWoodShelf = new THREE.MeshStandardMaterial({
+  map: makeWoodTopTexture(1, 1.4),
+  roughness: 0.50,
+  metalness: 0.04
+});
+const matGalvMetal = new THREE.MeshStandardMaterial({ color: 0x5c636b, roughness: 0.42, metalness: 0.72 });
+const matRackSteel = new THREE.MeshStandardMaterial({ color: 0x22252b, roughness: 0.50, metalness: 0.55 });
+const matShelfSteel = new THREE.MeshStandardMaterial({ color: 0x2b2f37, roughness: 0.56, metalness: 0.42 });
+const matPVCWhite = new THREE.MeshStandardMaterial({ color: 0xf4f5f6, roughness: 0.34, metalness: 0.02 });
+const matShoeCab = new THREE.MeshStandardMaterial({ color: 0xeeece6, roughness: 0.40, metalness: 0.03 });
+const matShoeInner = new THREE.MeshStandardMaterial({ color: 0xd6d3cb, roughness: 0.55, metalness: 0.02 });
+const matIvory = new THREE.MeshStandardMaterial({ color: 0xf2eee3, roughness: 0.42 });
+const matChrome = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.16, metalness: 0.94 });
+const matStainless = new THREE.MeshStandardMaterial({ color: 0xcbd2da, roughness: 0.28, metalness: 0.86 });
+const matCopper = new THREE.MeshStandardMaterial({ color: 0xb87344, roughness: 0.34, metalness: 0.82 });
+const matYellowGas = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.42, metalness: 0.15 });
+const matRedValve = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.38, metalness: 0.12 });
+const matPipeFoam = new THREE.MeshStandardMaterial({ color: 0x72777e, roughness: 0.88, metalness: 0.02 });
+const matBlackRubber = new THREE.MeshStandardMaterial({ color: 0x181a1e, roughness: 0.86, metalness: 0.04 });
+const matGranite = new THREE.MeshStandardMaterial({ map: makeGraniteTexture(), roughness: 0.58, metalness: 0.06 });
+const matBambuGrey = new THREE.MeshStandardMaterial({ color: 0xd6dbe0, roughness: 0.38, metalness: 0.14 });
+const matBambuDark = new THREE.MeshStandardMaterial({ color: 0x2d323a, roughness: 0.46, metalness: 0.24 });
+const matPEI = new THREE.MeshStandardMaterial({ map: makePEITexture(), roughness: 0.42, metalness: 0.42 });
+const matTentFabric = new THREE.MeshStandardMaterial({ color: 0x20242c, roughness: 0.86, metalness: 0.06, side: THREE.DoubleSide });
+const matTentWindow = new THREE.MeshPhysicalMaterial({
+  color: 0xdbeafe,
+  roughness: 0.12,
+  metalness: 0.05,
+  transparent: true,
+  opacity: 0.22,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+const matFrostedGlass = new THREE.MeshPhysicalMaterial({
+  color: 0xdcebf7,
+  roughness: 0.36,
+  metalness: 0.02,
+  transparent: true,
+  opacity: 0.58,
+  transmission: 0.18
+});
+const matDuct = new THREE.MeshStandardMaterial({
+  map: makeDuctRibTexture(),
+  roughness: 0.32,
+  metalness: 0.82
+});
+const matBlindFabric = new THREE.MeshStandardMaterial({
+  map: makeBlindFabricTexture(),
+  roughness: 0.85,
+  metalness: 0.02,
+  side: THREE.DoubleSide
+});
+const matClearPlastic = new THREE.MeshPhysicalMaterial({
+  color: 0xe6f0fa,
+  roughness: 0.18,
+  metalness: 0.02,
+  transparent: true,
+  opacity: 0.38,
+  depthWrite: false
+});
+const matSmokedDome = new THREE.MeshPhysicalMaterial({
+  color: 0x272d38,
+  roughness: 0.14,
+  metalness: 0.08,
+  transparent: true,
+  opacity: 0.52,
+  depthWrite: false
+});
+const matPiping = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.55 });
+const matSilicone = new THREE.MeshStandardMaterial({ color: 0x739481, roughness: 0.78 });
+const matSandpaper = new THREE.MeshStandardMaterial({ color: 0x333840, roughness: 0.96 });
+const matBlueGrip = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.58 });
+const matFilterPink = new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.55 });
+
+// Helper builders
+function addBox(parent, w, h, d, mat, x, y, z, cast = true, receive = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = cast;
+  m.receiveShadow = receive;
+  parent.add(m);
+  return m;
+}
+
+function addCyl(parent, rt, rb, h, seg, mat, x, y, z, rx = 0, ry = 0, rz = 0, cast = true) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+function addTube(parent, pts, radius, mat, tubularSeg = 40, radialSeg = 12) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+  const geo = new THREE.TubeGeometry(curve, tubularSeg, radius, radialSeg, false);
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+function makeSpool(colorHex, scale = 1.0) {
+  const g = new THREE.Group();
+  const matFlange = new THREE.MeshStandardMaterial({ color: 0x1d2026, roughness: 0.45 });
+  const matFil = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.36, metalness: 0.05 });
+  addCyl(g, 0.095 * scale, 0.095 * scale, 0.006 * scale, 24, matFlange, 0, 0, -0.032 * scale, Math.PI / 2);
+  addCyl(g, 0.095 * scale, 0.095 * scale, 0.006 * scale, 24, matFlange, 0, 0, 0.032 * scale, Math.PI / 2);
+  addCyl(g, 0.082 * scale, 0.082 * scale, 0.058 * scale, 24, matFil, 0, 0, 0, Math.PI / 2);
+  addCyl(g, 0.028 * scale, 0.028 * scale, 0.068 * scale, 16, matBambuDark, 0, 0, 0, Math.PI / 2, 0, 0, false);
+  return g;
+}
+
+// ============================================================================
+// 1. ROOM SHELL — Floor, Interlocking Tiles, Walls, Sliding PVC Window, Ceiling
+// ============================================================================
+const roomGroup = new THREE.Group();
+scene.add(roomGroup);
+
+addBox(roomGroup, W + 0.12, 0.06, L + 0.12, new THREE.MeshStandardMaterial({ color: 0x242830, roughness: 0.85 }), W / 2, -0.031, L / 2, false, true);
+
+// Raw concrete floor (Y = 0)
+const concreteFloor = new THREE.Mesh(new THREE.PlaneGeometry(W, L), matConcrete);
+concreteFloor.rotation.x = -Math.PI / 2;
+concreteFloor.position.set(W / 2, 0.0005, L / 2);
+concreteFloor.receiveShadow = true;
+roomGroup.add(concreteFloor);
+
+// Toggleable Interlocking Waterproof EVA/Deck Floor Tiles (notched around right-wall water pipe)
+const floorTileGroup = new THREE.Group();
+scene.add(floorTileGroup);
+addBox(floorTileGroup, W - 0.02, 0.015, 1.65, matDeckTile, W / 2, 0.008, 0.835, false, true);
+addBox(floorTileGroup, 0.77, 0.015, 0.72, matDeckTile, 0.395, 0.008, 2.02, false, true);
+addBox(floorTileGroup, 0.13, 0.015, 0.44, matDeckTile, 0.845, 0.008, 2.16, false, true);
+
+// Back wall (Z = 0, FrontSide facing +Z)
+const backLower = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.95), matWainscot);
+backLower.position.set(W / 2, 0.475, 0);
+backLower.receiveShadow = true;
+roomGroup.add(backLower);
+
+const backUpper = new THREE.Mesh(new THREE.PlaneGeometry(W, H - 0.95), matOliveWall);
+backUpper.position.set(W / 2, 0.95 + (H - 0.95) / 2, 0);
+backUpper.receiveShadow = true;
+roomGroup.add(backUpper);
+
+addBox(roomGroup, W, 0.024, 0.012, matGalvMetal, W / 2, 0.95, 0.006, false, true);
+addBox(roomGroup, W, 0.055, 0.012, matPVCWhite, W / 2, 0.028, 0.006, false, true);
+
+// Right exposed red brick wall (X = 0.92, FrontSide facing -X)
+const rightBrickPlane = new THREE.Mesh(new THREE.PlaneGeometry(L, H), matBrick);
+rightBrickPlane.rotation.y = -Math.PI / 2;
+rightBrickPlane.position.set(W, H / 2, L / 2);
+rightBrickPlane.receiveShadow = true;
+roomGroup.add(rightBrickPlane);
+
+// Architectural cutaway edge rails
+const matCutRim = new THREE.MeshStandardMaterial({ color: 0x323842, roughness: 0.7 });
+addBox(roomGroup, 0.014, 0.014, L, matCutRim, W + 0.007, H, L / 2, false, false);
+addBox(roomGroup, 0.014, 0.014, L, matCutRim, -0.007, H, L / 2, false, false);
+addBox(roomGroup, W, 0.014, 0.014, matCutRim, W / 2, H, -0.007, false, false);
+
+// Left Wall (X = 0, FrontSide facing +X) with Sliding PVC Window cutout (Z = 0.45..1.80, Y = 0.95..2.05)
+function addLeftWallPlane(z0, z1, y0, y1, mat) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), mat);
+  m.rotation.y = Math.PI / 2;
+  m.position.set(0, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.receiveShadow = true;
+  roomGroup.add(m);
+  return m;
+}
+addLeftWallPlane(0, L, 0, 0.95, matWainscot);
+addLeftWallPlane(0, 0.45, 0.95, H, matOliveWall);
+addLeftWallPlane(1.80, L, 0.95, H, matOliveWall);
+addLeftWallPlane(0.45, 1.80, 2.05, H, matOliveWall);
+
+addBox(roomGroup, 0.012, 0.024, 0.45, matGalvMetal, 0.006, 0.95, 0.225, false, true);
+addBox(roomGroup, 0.012, 0.024, L - 1.80, matGalvMetal, 0.006, 0.95, 1.80 + (L - 1.80) / 2, false, true);
+addBox(roomGroup, 0.012, 0.055, L, matPVCWhite, 0.006, 0.028, L / 2, false, true);
+
+// Photo-accurate A4 Wall Notice Poster relocated cleanly above tall 5-tier shoe tower (Y = 2.085..2.295, Z = 1.94..2.24, zero overlap!)
+const posterTex = makeDisplayTexture((ctx, w, h) => {
+  ctx.fillStyle = '#f8f6f0';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, w - 8, h - 8);
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(14, 14, w - 28, 28);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('3D STATION SAFETY GUIDE', 24, 33);
+  ctx.fillStyle = '#475569';
+  for (let i = 0; i < 4; i++) {
+    ctx.fillRect(16, 56 + i * 22, w - 32 - (i % 2) * 34, 8);
+  }
+  ctx.fillStyle = '#0ea5e9';
+  ctx.fillRect(16, 146, w - 32, 16);
+}, 254, 180);
+const posterMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.297, 0.210),
+  new THREE.MeshStandardMaterial({ map: posterTex, roughness: 0.75 })
+);
+posterMesh.rotation.y = Math.PI / 2;
+posterMesh.position.set(0.005, 2.19, 2.09);
+roomGroup.add(posterMesh);
+
+// Foreground Doorway Trim (Z = 2.40)
+const matDoorFrame = new THREE.MeshStandardMaterial({ color: 0x353941, roughness: 0.6 });
+addBox(roomGroup, 0.036, H, 0.045, matDoorFrame, 0.018, H / 2, L - 0.01, false, true);
+addBox(roomGroup, 0.036, H, 0.045, matDoorFrame, W - 0.018, H / 2, L - 0.01, false, true);
+addBox(roomGroup, W, 0.14, 0.045, matDoorFrame, W / 2, H - 0.07, L - 0.01, false, true);
+
+// ============================================================================
+// Left Sliding PVC Window + Far-Side Window Exhaust Seal Panel (Z = 0.45..0.63)
+// ============================================================================
+const windowGroup = new THREE.Group();
+scene.add(windowGroup);
+
+const matSkyGlow = new THREE.MeshBasicMaterial({ color: 0xd9ecfc, side: THREE.DoubleSide });
+const skyPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 1.12), matSkyGlow);
+skyPlane.rotation.y = Math.PI / 2;
+skyPlane.position.set(-0.11, 1.50, 1.125);
+windowGroup.add(skyPlane);
+
+const winD = 0.08;
+addBox(windowGroup, winD + 0.02, 0.04, 1.38, matPVCWhite, -0.02, 0.96, 1.125, false, true); // sill
+addBox(windowGroup, winD, 0.04, 1.36, matPVCWhite, -0.035, 2.04, 1.125, false, true); // head
+addBox(windowGroup, winD, 1.10, 0.042, matPVCWhite, -0.035, 1.50, 0.465, false, true); // far jamb
+addBox(windowGroup, winD, 1.10, 0.042, matPVCWhite, -0.035, 1.50, 1.785, false, true); // near jamb
+
+function addWindowSash(z0, z1, xPos, handleNearEnd = true) {
+  const sw = z1 - z0;
+  const cz = (z0 + z1) / 2;
+  const sh = 1.03;
+  const cy = 1.50;
+  const f = 0.038;
+  addBox(windowGroup, 0.026, f, sw, matPVCWhite, xPos, cy + sh / 2 - f / 2, cz, true, true);
+  addBox(windowGroup, 0.026, f, sw, matPVCWhite, xPos, cy - sh / 2 + f / 2, cz, true, true);
+  addBox(windowGroup, 0.026, sh, f, matPVCWhite, xPos, cy, z0 + f / 2, true, true);
+  addBox(windowGroup, 0.026, sh, f, matPVCWhite, xPos, cy, z1 - f / 2, true, true);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.008, sh - f * 1.8, sw - f * 1.8), matFrostedGlass);
+  glass.position.set(xPos, cy, cz);
+  windowGroup.add(glass);
+  const hz = handleNearEnd ? z1 - 0.026 : z0 + 0.026;
+  addBox(windowGroup, 0.016, 0.11, 0.014, matChrome, xPos + 0.018, 1.46, hz, false, false);
+}
+// Far-side sliding sash cracked open ~16cm (slid from 0.48 -> 0.64)
+addWindowSash(0.64, 1.22, -0.024, false);
+// Fixed near-side sash (Z = 1.15..1.77)
+addWindowSash(1.15, 1.77, -0.052, true);
+
+// Crisp White Window Exhaust Seal Panel (창문 배기 키트) sealing far-side gap (Z = 0.48..0.64)
+const exhaustKitGroup = new THREE.Group();
+scene.add(exhaustKitGroup);
+const kitCZ = 0.562;
+const kitY = 1.54;
+addBox(exhaustKitGroup, 0.018, 1.03, 0.162, matPVCWhite, -0.014, 1.50, kitCZ, true, true);
+// Dark foam weatherstrip edges
+addBox(exhaustKitGroup, 0.022, 1.03, 0.008, matBlackRubber, -0.014, 1.50, 0.485, false, false);
+addBox(exhaustKitGroup, 0.022, 1.03, 0.008, matBlackRubber, -0.014, 1.50, 0.639, false, false);
+// Circular PVC exhaust flange collar facing into room (+X)
+addCyl(exhaustKitGroup, 0.054, 0.054, 0.022, 24, matPVCWhite, 0.002, kitY, kitCZ, 0, 0, Math.PI / 2);
+addCyl(exhaustKitGroup, 0.044, 0.044, 0.042, 24, matPVCWhite, 0.016, kitY, kitCZ, 0, 0, Math.PI / 2);
+addCyl(exhaustKitGroup, 0.038, 0.038, 0.044, 20, matBlackRubber, 0.017, kitY, kitCZ, 0, 0, Math.PI / 2, false);
+
+// ============================================================================
+// Slatted Dark Ceiling + Warm LED Batten + Blinking Ceiling Smoke Detector
+// ============================================================================
+const ceilingGroup = new THREE.Group();
+scene.add(ceilingGroup);
+
+const matCeilingBack = new THREE.MeshStandardMaterial({ color: 0x1a1c20, roughness: 0.9, side: THREE.FrontSide });
+const ceilPlane = new THREE.Mesh(new THREE.PlaneGeometry(W, L), matCeilingBack);
+ceilPlane.rotation.x = Math.PI / 2;
+ceilPlane.position.set(W / 2, H, L / 2);
+ceilingGroup.add(ceilPlane);
+
+const matSlat = new THREE.MeshStandardMaterial({ color: 0x2e3136, roughness: 0.78 });
+const slatCount = 13;
+for (let i = 0; i < slatCount; i++) {
+  const sx = 0.04 + (i / (slatCount - 1)) * (W - 0.08);
+  addBox(ceilingGroup, 0.042, 0.018, L - 0.04, matSlat, sx, H - 0.01, L / 2, false, false);
+}
+
+// Warm white LED batten ceiling light
+addBox(ceilingGroup, 0.068, 0.024, 1.12, matPVCWhite, 0.45, H - 0.028, 1.24, false, false);
+const matLedDiffuser = new THREE.MeshBasicMaterial({ color: 0xfff8e7 });
+addBox(ceilingGroup, 0.056, 0.012, 1.08, matLedDiffuser, 0.45, H - 0.042, 1.24, false, false);
+
+// Ceiling Smoke Detector (단독경보형 연기 감지기)
+const smokeDetectorGroup = new THREE.Group();
+ceilingGroup.add(smokeDetectorGroup);
+addCyl(smokeDetectorGroup, 0.056, 0.052, 0.024, 28, matPVCWhite, 0.45, H - 0.032, 0.56);
+addCyl(smokeDetectorGroup, 0.044, 0.042, 0.014, 24, matBambuGrey, 0.45, H - 0.048, 0.56);
+addCyl(smokeDetectorGroup, 0.010, 0.010, 0.004, 12, matBambuDark, 0.47, H - 0.056, 0.56, 0, 0, 0, false);
+const smokeLedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+const smokeLedMesh = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 10, 10), smokeLedMat);
+smokeLedMesh.position.set(0.425, H - 0.055, 0.56);
+smokeDetectorGroup.add(smokeLedMesh);
+
+// ============================================================================
+// 2. FIXED EXISTING UTILITIES ON RIGHT BRICK WALL (X = 0.92)
+// ============================================================================
+const utilitiesGroup = new THREE.Group();
+scene.add(utilitiesGroup);
+
+// 2.1 Gas Boiler (가스보일러): Z = 0.25..0.68, Y = 1.25..1.90, X = 0.75..0.92
+const matBoilerEnamel = new THREE.MeshStandardMaterial({ color: 0xf1f3f2, roughness: 0.28, metalness: 0.08 });
+addBox(utilitiesGroup, 0.17, 0.65, 0.43, matBoilerEnamel, 0.835, 1.575, 0.465);
+addBox(utilitiesGroup, 0.006, 0.58, 0.37, new THREE.MeshStandardMaterial({ color: 0xe2e5e4, roughness: 0.35 }), 0.749, 1.575, 0.465, false, true);
+
+const boilerPanelTex = makeDisplayTexture((ctx, w, h) => {
+  ctx.fillStyle = '#181c22';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, w - 8, h - 8);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText('CONDENSING BOILER', 18, 28);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(18, 42, 118, 66);
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 42px monospace';
+  ctx.fillText('42°C', 26, 90);
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.arc(172, 62, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath(); ctx.arc(206, 62, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(156, 86, 76, 18);
+}, 256, 128);
+const boilerPanelMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.18, 0.09),
+  new THREE.MeshBasicMaterial({ map: boilerPanelTex })
+);
+boilerPanelMesh.rotation.y = -Math.PI / 2;
+boilerPanelMesh.position.set(0.745, 1.44, 0.465);
+utilitiesGroup.add(boilerPanelMesh);
+
+// Boiler exhaust flue pipe to ceiling
+addCyl(utilitiesGroup, 0.039, 0.039, 0.45, 20, matStainless, 0.84, 2.125, 0.465);
+addCyl(utilitiesGroup, 0.052, 0.052, 0.025, 20, matStainless, 0.84, 2.33, 0.465);
+
+// 2.2 Yellow Corrugated Flex Gas Pipe & Heating Manifold Valves
+addTube(utilitiesGroup, [
+  [0.84, 1.25, 0.61],
+  [0.82, 1.06, 0.64],
+  [0.84, 0.88, 0.61],
+  [0.87, 0.72, 0.65],
+  [0.88, 0.45, 0.65]
+], 0.012, matYellowGas, 36, 10);
+addCyl(utilitiesGroup, 0.017, 0.017, 0.04, 12, matCopper, 0.84, 0.94, 0.625);
+addBox(utilitiesGroup, 0.016, 0.012, 0.055, matRedValve, 0.825, 0.94, 0.625);
+
+const pipeZs = [0.31, 0.39, 0.47, 0.54];
+pipeZs.forEach((pz, idx) => {
+  addCyl(utilitiesGroup, 0.010, 0.010, 0.56, 12, idx % 2 === 0 ? matCopper : matStainless, 0.86, 0.97, pz);
+  addCyl(utilitiesGroup, 0.013, 0.013, 0.032, 12, matCopper, 0.86, 0.76, pz);
+  if (idx < 3) {
+    addBox(utilitiesGroup, 0.022, 0.011, 0.046, matRedValve, 0.838, 0.76, pz);
+  }
+});
+addCyl(utilitiesGroup, 0.016, 0.016, 0.30, 14, matStainless, 0.86, 0.70, 0.43, Math.PI / 2, 0, 0);
+addCyl(utilitiesGroup, 0.010, 0.010, 0.70, 10, matPipeFoam, 0.87, 0.35, 0.35);
+addCyl(utilitiesGroup, 0.010, 0.010, 0.70, 10, matPipeFoam, 0.87, 0.35, 0.49);
+
+// 2.3 Wall Socket (Z = 0.76, Y = 1.38) + Overhead PVC Conduit -> Left Back Corner -> Tower KS 16A Strip + Smart Plug
+const powerGroup = new THREE.Group();
+scene.add(powerGroup);
+
+addBox(powerGroup, 0.016, 0.125, 0.075, matIvory, 0.912, 1.38, 0.76);
+addCyl(powerGroup, 0.019, 0.019, 0.012, 18, new THREE.MeshStandardMaterial({ color: 0xd8d3c8, roughness: 0.5 }), 0.904, 1.408, 0.76, 0, 0, Math.PI / 2);
+addCyl(powerGroup, 0.019, 0.019, 0.012, 18, new THREE.MeshStandardMaterial({ color: 0xd8d3c8, roughness: 0.5 }), 0.904, 1.352, 0.76, 0, 0, Math.PI / 2);
+
+// Boiler black plug in upper socket #1
+addCyl(powerGroup, 0.016, 0.016, 0.028, 16, matBlackRubber, 0.888, 1.408, 0.76, 0, 0, Math.PI / 2);
+addTube(powerGroup, [
+  [0.882, 1.408, 0.76],
+  [0.87, 1.32, 0.71],
+  [0.85, 1.24, 0.64],
+  [0.84, 1.26, 0.58]
+], 0.0045, matBlackRubber, 24, 8);
+
+// White 16A plug in lower socket #2 feeding the Overhead PVC Conduit
+addCyl(powerGroup, 0.016, 0.016, 0.028, 16, matPVCWhite, 0.888, 1.352, 0.76, 0, 0, Math.PI / 2);
+addTube(powerGroup, [[0.882, 1.352, 0.76], [0.895, 1.352, 0.81], [0.902, 1.40, 0.82]], 0.005, matPVCWhite, 12, 8);
+
+// Overhead PVC Conduit: right wall socket -> ceiling (Y=2.316) -> left back corner (X=0.02, Z=0.12) -> down to Y=0.72 -> tower side power strip!
+const conduitW = 0.020;
+const conduitD = 0.014;
+const conduitTopY = 2.316;
+// Up right brick wall (Z = 0.82, Y = 1.40..2.316)
+addBox(powerGroup, conduitD, conduitTopY - 1.39, conduitW, matPVCWhite, 0.908, (1.39 + conduitTopY) / 2, 0.82);
+// Across ceiling above roller blind headrail (Y = 2.316, Z = 0.82, X = 0.01..0.91)
+addBox(powerGroup, 0.90, 0.016, conduitD, matPVCWhite, 0.46, conduitTopY, 0.82);
+// Along left wall ceiling edge to back corner (X = 0.01, Y = 2.316, Z = 0.12..0.82)
+addBox(powerGroup, conduitD, 0.016, 0.71, matPVCWhite, 0.01, conduitTopY, 0.47);
+// Down left wall back corner behind window (X = 0.01, Z = 0.12, Y = 0.72..2.316)
+addBox(powerGroup, conduitD, conduitTopY - 0.72, conduitW, matPVCWhite, 0.01, (0.72 + conduitTopY) / 2, 0.12);
+// Along left wall/back wall behind tower to tower right-side power strip (Y = 0.72)
+addBox(powerGroup, conduitD, conduitW, 0.12, matPVCWhite, 0.01, 0.72, 0.06);
+addBox(powerGroup, 0.51, conduitW, conduitD, matPVCWhite, 0.26, 0.72, 0.01);
+addTube(powerGroup, [[0.505, 0.72, 0.016], [0.525, 0.72, 0.08], [0.528, 0.72, 0.16]], 0.005, matPVCWhite, 14, 8);
+
+// KS 16A Individual-Switch Surge Power Strip mounted cleanly on right outer rail of Print Tower (X = 0.528, Y = 0.72, Z = 0.16..0.44)
+addBox(powerGroup, 0.036, 0.056, 0.27, matPVCWhite, 0.528, 0.72, 0.295);
+const matSwitchRed = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+for (let i = 0; i < 4; i++) {
+  const sz = 0.20 + i * 0.062;
+  addCyl(powerGroup, 0.016, 0.016, 0.008, 16, matBambuGrey, 0.547, 0.715, sz, 0, 0, Math.PI / 2, false);
+  addBox(powerGroup, 0.006, 0.010, 0.016, matSwitchRed, 0.548, 0.738, sz, false, false);
+}
+
+// KS 16A Smart Plug (스마트 플러그) plugged into socket #2 facing open 41cm right gap
+const smartPlugGroup = new THREE.Group();
+powerGroup.add(smartPlugGroup);
+addBox(smartPlugGroup, 0.044, 0.048, 0.048, matPVCWhite, 0.568, 0.715, 0.262);
+const smartLedMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+addBox(smartPlugGroup, 0.006, 0.012, 0.012, smartLedMat, 0.591, 0.728, 0.262, false, false);
+
+// 2.4 Insulated Vertical Water Pipe & Cold-Water Faucet (Z = 1.65..1.90, Y = 0..0.95)
+const faucetGroup = new THREE.Group();
+utilitiesGroup.add(faucetGroup);
+addTube(faucetGroup, [
+  [0.88, 0.00, 1.82],
+  [0.875, 0.36, 1.82],
+  [0.875, 0.74, 1.81],
+  [0.885, 0.92, 1.76]
+], 0.028, matPipeFoam, 28, 14);
+[0.24, 0.56, 0.82].forEach((py) => {
+  addCyl(faucetGroup, 0.030, 0.030, 0.022, 14, matBlackRubber, 0.876, py, 1.815, 0, 0, 0, false);
+});
+addCyl(faucetGroup, 0.022, 0.022, 0.014, 16, matChrome, 0.91, 0.76, 1.73, 0, 0, Math.PI / 2);
+addCyl(faucetGroup, 0.011, 0.011, 0.125, 14, matChrome, 0.848, 0.76, 1.73, 0, 0, Math.PI / 2);
+addCyl(faucetGroup, 0.010, 0.009, 0.042, 12, matChrome, 0.790, 0.742, 1.73, 0, 0, 0.25);
+addCyl(faucetGroup, 0.009, 0.009, 0.034, 12, matChrome, 0.835, 0.782, 1.73);
+addBox(faucetGroup, 0.056, 0.010, 0.012, matChrome, 0.835, 0.802, 1.73);
+addBox(faucetGroup, 0.012, 0.010, 0.056, matChrome, 0.835, 0.802, 1.73);
+
+// 2.5 Right-Wall Upper Seasonal Shoe Case Shelf (오른쪽 상부 슈케이스 수납, default = ON)
+// Positioned cleanly on foreground right brick wall (Z = 1.18..2.22, Y = 1.38..2.12, X = 0.66..0.92)
+// High above foreground faucet (Y = 0.76) & completely separated from far-end boiler/blind (Z = 0.10..1.10)!
+const upperShoeRackGroup = new THREE.Group();
+upperShoeRackGroup.visible = true;
+scene.add(upperShoeRackGroup);
+
+const matShoeBoxAcrylic = new THREE.MeshPhysicalMaterial({
+  color: 0xeef6ff,
+  roughness: 0.10,
+  metalness: 0.04,
+  transparent: true,
+  opacity: 0.26,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+const matShoeBoxTrim = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.32, metalness: 0.05 });
+
+// Matte-charcoal steel wall standards + under-shelf L-brackets & braces on right brick wall
+[1.22, 1.70, 2.18].forEach((rz) => {
+  addBox(upperShoeRackGroup, 0.018, 0.84, 0.022, matRackSteel, 0.910, 1.68, rz);
+  [1.372, 1.738].forEach((by) => {
+    addBox(upperShoeRackGroup, 0.244, 0.016, 0.020, matRackSteel, 0.790, by, rz);
+    const brace = addBox(upperShoeRackGroup, 0.165, 0.012, 0.014, matRackSteel, 0.835, by - 0.062, rz, false, false);
+    brace.rotation.z = 0.64;
+  });
+});
+
+// Clean matte-white steel/coated shelf decks (Z = 1.18..2.22, X = 0.665..0.915)
+addBox(upperShoeRackGroup, 0.252, 0.018, 1.04, matShoeCab, 0.790, 1.389, 1.70); // Lower deck (top Y = 1.398)
+addBox(upperShoeRackGroup, 0.252, 0.018, 1.04, matShoeCab, 0.790, 1.755, 1.70); // Upper deck (top Y = 1.764)
+// Slim charcoal end-frame bars framing the upper shelf cleanly
+[1.184, 2.216].forEach((ez) => {
+  addBox(upperShoeRackGroup, 0.012, 0.70, 0.012, matRackSteel, 0.672, 1.74, ez, false, false);
+  addBox(upperShoeRackGroup, 0.246, 0.012, 0.012, matRackSteel, 0.790, 2.09, ez, false, false);
+});
+
+function makeBoxedSneaker(upperHex, accentHex, soleHex = 0xf8fafc) {
+  const g = new THREE.Group();
+  const matSole = new THREE.MeshStandardMaterial({ color: soleHex, roughness: 0.62 });
+  const matUp = new THREE.MeshStandardMaterial({ color: upperHex, roughness: 0.68 });
+  const matAcc = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.50 });
+  // Outsole & midsole (length along X = 0.172m, width along Z = 0.066m)
+  addBox(g, 0.172, 0.018, 0.066, matSole, 0, 0.009, 0, false, false);
+  // Lower toe/vamp upper
+  addBox(g, 0.156, 0.036, 0.060, matUp, -0.004, 0.034, 0, false, false);
+  // Raised heel counter & ankle collar (+X side)
+  addBox(g, 0.068, 0.056, 0.058, matUp, 0.044, 0.056, 0, false, false);
+  // Contrasting tongue / laces & side stripe accents
+  addBox(g, 0.052, 0.022, 0.046, matAcc, -0.018, 0.058, 0, false, false);
+  addBox(g, 0.088, 0.014, 0.063, matAcc, 0.002, 0.034, 0, false, false);
+  return g;
+}
+
+// 8 Translucent Magnetic-Front Acrylic/White Shoe Display Boxes (2 rows × 4 columns = +8~12 seasonal pairs!)
+const shoeBoxPalette = [
+  // Row 0 (lower deck, Y = 1.398)
+  [
+    { upper: 0x334155, accent: 0xf8fafc, sole: 0xf8fafc }, // Slate / White
+    { upper: 0xe2e8f0, accent: 0x94a3b8, sole: 0xf8fafc }, // Triple White / Cool Grey
+    { upper: 0xea580c, accent: 0x1e293b, sole: 0xf8fafc }, // Burnt Orange / Black
+    { upper: 0x1e3a8a, accent: 0xfef3c7, sole: 0xd4a373 }  // Deep Navy / Gum
+  ],
+  // Row 1 (upper deck, Y = 1.764)
+  [
+    { upper: 0xdc2626, accent: 0xf8fafc, sole: 0xf8fafc }, // Crimson / White
+    { upper: 0x15803d, accent: 0xfef9c3, sole: 0xf8fafc }, // Forest Green / Cream
+    { upper: 0x2563eb, accent: 0xf8fafc, sole: 0xf8fafc }, // Cobalt Blue / White
+    { upper: 0xd97706, accent: 0x1f2937, sole: 0xd4a373 }  // Warm Ochre / Charcoal
+  ]
+];
+const boxRowYs = [1.398, 1.764];
+const boxColZs = [1.316, 1.572, 1.828, 2.084];
+const boxD = 0.236, boxH = 0.280, boxW = 0.242;
+
+boxRowYs.forEach((rowY, rIdx) => {
+  boxColZs.forEach((cz, cIdx) => {
+    const bg = new THREE.Group();
+    bg.position.set(0.788, rowY, cz);
+    upperShoeRackGroup.add(bg);
+
+    // Matte-white modular box shell (bottom, top, back +X, left/right ±Z)
+    addBox(bg, boxD, 0.008, boxW, matPVCWhite, 0, 0.004, 0, true, true);
+    addBox(bg, boxD, 0.008, boxW, matPVCWhite, 0, boxH - 0.004, 0, true, true);
+    addBox(bg, 0.008, boxH, boxW, matShoeCab, boxD / 2 - 0.004, boxH / 2, 0, false, true);
+    addBox(bg, boxD, boxH, 0.008, matPVCWhite, 0, boxH / 2, -boxW / 2 + 0.004, true, true);
+    addBox(bg, boxD, boxH, 0.008, matPVCWhite, 0, boxH / 2, boxW / 2 - 0.004, true, true);
+
+    // Translucent magnetic drop-front acrylic door facing -X into the room
+    const fx = -boxD / 2 + 0.005;
+    const fRim = 0.011;
+    addBox(bg, 0.007, fRim, boxW, matShoeBoxTrim, fx, boxH - fRim / 2, 0, false, false);
+    addBox(bg, 0.007, fRim, boxW, matShoeBoxTrim, fx, fRim / 2, 0, false, false);
+    addBox(bg, 0.007, boxH - fRim * 2, fRim, matShoeBoxTrim, fx, boxH / 2, -boxW / 2 + fRim / 2, false, false);
+    addBox(bg, 0.007, boxH - fRim * 2, fRim, matShoeBoxTrim, fx, boxH / 2, boxW / 2 - fRim / 2, false, false);
+    const doorPane = new THREE.Mesh(
+      new THREE.BoxGeometry(0.003, boxH - fRim * 2, boxW - fRim * 2),
+      matShoeBoxAcrylic
+    );
+    doorPane.position.set(fx, boxH / 2, 0);
+    bg.add(doorPane);
+    // Magnetic top latch & recessed finger pull handle on front door
+    addBox(bg, 0.007, 0.009, 0.044, matChrome, fx - 0.002, boxH - 0.022, 0, false, false);
+    addBox(bg, 0.008, 0.014, 0.036, matBambuDark, fx - 0.002, boxH - 0.044, 0, false, false);
+
+    // Pair of colorful sneakers clearly silhouetted inside the display box
+    const pal = shoeBoxPalette[rIdx][cIdx];
+    [-0.046, 0.046].forEach((sz, sIdx) => {
+      const sn = makeBoxedSneaker(pal.upper, pal.accent, pal.sole);
+      sn.position.set(sIdx === 0 ? -0.004 : 0.008, 0.009, sz);
+      sn.rotation.y = sIdx === 0 ? 0.16 : 0.10;
+      bg.add(sn);
+    });
+  });
+});
+
+// 2.6 Animated Flame-Retardant Roller Blind (방염 롤스크린) covering Boiler + Gas Pipe + Manifold Zone ONLY (X = 0.66, Z = 0.10..1.10)
+// Zero overlap with foreground Right-Wall Upper Shoe Case Shelf (Z = 1.18..2.22)!
+const blindGroup = new THREE.Group();
+scene.add(blindGroup);
+
+const blindZ0 = 0.10;
+const blindZ1 = 1.10;
+const blindLen = blindZ1 - blindZ0; // 1.00m
+const blindCenterZ = (blindZ0 + blindZ1) / 2; // 0.60m
+const blindX = 0.66;
+addBox(blindGroup, 0.044, 0.056, 0.022, matBambuGrey, blindX, H - 0.044, blindZ0 + 0.01, false, false);
+addBox(blindGroup, 0.044, 0.056, 0.022, matBambuGrey, blindX, H - 0.044, blindZ1 - 0.01, false, false);
+addBox(blindGroup, 0.044, 0.044, blindLen + 0.03, matBambuGrey, blindX, 2.266, blindCenterZ);
+addCyl(blindGroup, 0.017, 0.017, blindLen, 18, matBlindFabric, blindX, 2.263, blindCenterZ, Math.PI / 2, 0, 0, false);
+
+const blindFabricGeo = new THREE.BoxGeometry(0.006, 1.0, blindLen);
+const blindFabricMesh = new THREE.Mesh(blindFabricGeo, matBlindFabric);
+blindFabricMesh.castShadow = true;
+blindFabricMesh.receiveShadow = true;
+blindGroup.add(blindFabricMesh);
+
+const blindWeightBar = addBox(blindGroup, 0.018, 0.024, blindLen + 0.01, matStainless, blindX, 2.08, blindCenterZ);
+addCyl(blindGroup, 0.0025, 0.0025, 1.05, 8, matPVCWhite, blindX, 1.78, blindZ1 - 0.01, 0, 0, 0, false);
+addCyl(blindGroup, 0.007, 0.007, 0.032, 10, matPVCWhite, blindX, 1.25, blindZ1 - 0.01, 0, 0, 0, false);
+
+// ============================================================================
+// 3. FAR-LEFT VERTICAL 3-TIER PRINT TOWER (X = 0.01..0.51, Z = 0.02..0.54, H = 0.82)
+//    Compact 50x52cm footprint facing doorway (+Z), leaving 41cm boiler gap!
+// ============================================================================
+const towerGroup = new THREE.Group();
+scene.add(towerGroup);
+
+const towerX0 = 0.01;
+const towerX1 = 0.51;
+const towerW = towerX1 - towerX0; // 0.50m
+const towerCX = (towerX0 + towerX1) / 2; // 0.26m
+const towerZ0 = 0.02;
+const towerZ1 = 0.54;
+const towerD = towerZ1 - towerZ0; // 0.52m
+const towerCZ = (towerZ0 + towerZ1) / 2; // 0.28m
+const towerH = 0.82;
+
+// 4 vertical matte-charcoal steel legs + adjustable rubber leveling feet (NO wheels!)
+const tLegXs = [0.030, 0.490];
+const tLegZs = [0.040, 0.520];
+tLegZs.forEach((lz) => {
+  tLegXs.forEach((lx) => {
+    addBox(towerGroup, 0.032, towerH - 0.04, 0.032, matRackSteel, lx, 0.02 + (towerH - 0.04) / 2, lz);
+    addCyl(towerGroup, 0.021, 0.023, 0.018, 14, matBlackRubber, lx, 0.018, lz);
+  });
+  // Transverse X tie rails (top, mid Y=0.47, bottom Y=0.16)
+  addBox(towerGroup, towerW - 0.04, 0.028, 0.024, matRackSteel, towerCX, towerH - 0.036, lz);
+  addBox(towerGroup, towerW - 0.04, 0.024, 0.022, matRackSteel, towerCX, 0.468, lz);
+  addBox(towerGroup, towerW - 0.04, 0.024, 0.022, matRackSteel, towerCX, 0.158, lz);
+});
+
+// Longitudinal Z tie rails
+tLegXs.forEach((lx) => {
+  addBox(towerGroup, 0.024, 0.028, towerD - 0.04, matRackSteel, lx, towerH - 0.036, towerCZ);
+  addBox(towerGroup, 0.022, 0.024, towerD - 0.04, matRackSteel, lx, 0.468, towerCZ);
+  addBox(towerGroup, 0.022, 0.024, towerD - 0.04, matRackSteel, lx, 0.158, towerCZ);
+});
+
+// Subtle rear X-brace for industrial rigidity
+const braceA = addBox(towerGroup, 0.62, 0.010, 0.008, matRackSteel, towerCX, 0.48, 0.032, false, false);
+braceA.rotation.z = 0.85;
+const braceB = addBox(towerGroup, 0.62, 0.010, 0.008, matRackSteel, towerCX, 0.48, 0.032, false, false);
+braceB.rotation.z = -0.85;
+
+// Warm oak/birch laminated top (top surface Y = 0.820)
+addBox(towerGroup, towerW, 0.026, towerD, matWoodTop, towerCX, towerH - 0.013, towerCZ);
+
+// Middle tier shelf (top surface Y = 0.485) & Bottom tier shelf (15cm elevated off floor, top surface Y = 0.175)
+addBox(towerGroup, towerW - 0.03, 0.018, towerD - 0.04, matShelfSteel, towerCX, 0.476, towerCZ);
+addBox(towerGroup, towerW - 0.03, 0.018, towerD - 0.04, matShelfSteel, towerCX, 0.166, towerCZ);
+
+// ----------------------------------------------------------------------------
+// 3.1 TOP TIER (Y = 0.820): EVA + Granite Paver + Bambu Lab A1 mini (FACING +Z!)
+// ----------------------------------------------------------------------------
+const printerZoneGroup = new THREE.Group();
+scene.add(printerZoneGroup);
+
+const pCenterX = 0.295; // Shifted slightly +X so left poop bucket fits cleanly at X=0.02..0.092!
+const pCenterZ = 0.270;
+
+// 40×40×2cm Black EVA Anti-Vibration Pad + 40×40×3cm Granite Paver
+addBox(printerZoneGroup, 0.40, 0.020, 0.40, matBlackRubber, pCenterX, towerH + 0.010, pCenterZ);
+addBox(printerZoneGroup, 0.40, 0.030, 0.40, matGranite, pCenterX, towerH + 0.035, pCenterZ);
+
+// Detailed Bambu Lab A1 mini (347mm[X] × 315mm[Z] × 365mm[Y], FACING +Z doorway!)
+const printerBaseY = towerH + 0.050; // 0.870m
+const a1Group = new THREE.Group();
+a1Group.position.set(pCenterX, printerBaseY, pCenterZ);
+printerZoneGroup.add(a1Group);
+
+// Sleek light-grey lower base chassis (33.5cm X × 6.2cm Y × 30cm Z)
+addBox(a1Group, 0.335, 0.062, 0.30, matBambuGrey, 0, 0.031, 0);
+// Dark recessed Y-axis linear rail trench along Z (front-to-back!)
+addBox(a1Group, 0.068, 0.014, 0.28, matBambuDark, 0.015, 0.062, 0);
+addBox(a1Group, 0.022, 0.012, 0.27, matStainless, 0.015, 0.070, 0);
+
+// Front-Right Touchscreen facing +Z directly toward doorway & seated user!
+const screenMount = new THREE.Group();
+screenMount.position.set(0.115, 0.044, 0.156);
+screenMount.rotation.x = -0.32;
+a1Group.add(screenMount);
+addBox(screenMount, 0.072, 0.048, 0.014, matBambuDark, 0, 0, 0);
+
+const a1ScreenTex = makeDisplayTexture((ctx, w, h) => {
+  ctx.fillStyle = '#11161d';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(14, 16, 152, 10);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(166, 16, 76, 10);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText('Shiba_0.2mm', 14, 58);
+  ctx.fillStyle = '#4ade80';
+  ctx.font = 'bold 28px monospace';
+  ctx.fillText('68%', 182, 60);
+  ctx.fillStyle = '#fb923c';
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText('NOZ 210°C', 14, 102);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('BED 60°C', 132, 102);
+}, 256, 128);
+const a1ScreenMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.062, 0.038),
+  new THREE.MeshBasicMaterial({ map: a1ScreenTex })
+);
+a1ScreenMesh.position.set(0, 0, 0.008);
+screenMount.add(a1ScreenMesh);
+
+// Sliding Heated Bed + Textured Gold PEI Plate + Faceted Shiba Figurine (facing +Z!)
+const a1BedGroup = new THREE.Group();
+a1BedGroup.position.set(0.015, 0.082, 0);
+a1Group.add(a1BedGroup);
+
+addBox(a1BedGroup, 0.195, 0.012, 0.195, matBambuDark, 0, 0, 0);
+addBox(a1BedGroup, 0.186, 0.004, 0.186, matPEI, 0, 0.008, 0);
+// Front magnetic handle tab facing +Z
+addBox(a1BedGroup, 0.056, 0.003, 0.022, matPEI, 0, 0.008, 0.10, false, false);
+
+// Cute Multi-Faceted 3D-Printed Shiba Dog Figurine mid-print facing +Z!
+const shibaGroup = new THREE.Group();
+shibaGroup.position.set(0, 0.010, 0);
+shibaGroup.rotation.y = -Math.PI / 2; // +X snout rotates to face +Z doorway!
+a1BedGroup.add(shibaGroup);
+
+const matShibaOrange = new THREE.MeshStandardMaterial({ color: 0xe67e35, roughness: 0.45, flatShading: true });
+const matShibaCream = new THREE.MeshStandardMaterial({ color: 0xf7e7cf, roughness: 0.5, flatShading: true });
+addCyl(shibaGroup, 0.036, 0.036, 0.0015, 20, matShibaOrange, 0, 0.001, 0, 0, 0, 0, false);
+const shibaBody = new THREE.Mesh(new THREE.DodecahedronGeometry(0.025, 0), matShibaOrange);
+shibaBody.scale.set(1.05, 1.15, 0.92);
+shibaBody.position.set(0, 0.026, 0);
+shibaBody.castShadow = true;
+shibaGroup.add(shibaBody);
+const shibaChest = new THREE.Mesh(new THREE.DodecahedronGeometry(0.017, 0), matShibaCream);
+shibaChest.position.set(0.012, 0.024, 0);
+shibaGroup.add(shibaChest);
+const shibaHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.022, 0), matShibaOrange);
+shibaHead.position.set(0.005, 0.057, 0);
+shibaHead.castShadow = true;
+shibaGroup.add(shibaHead);
+const shibaSnout = new THREE.Mesh(new THREE.ConeGeometry(0.009, 0.014, 6), matShibaCream);
+shibaSnout.rotation.z = -Math.PI / 2;
+shibaSnout.position.set(0.026, 0.053, 0);
+shibaGroup.add(shibaSnout);
+addCyl(shibaGroup, 0.003, 0.003, 0.003, 8, matBlackRubber, 0.032, 0.055, 0, 0, 0, 0, false);
+[-0.009, 0.009].forEach((ez) => {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0026, 8, 8), matBlackRubber);
+  eye.position.set(0.021, 0.061, ez);
+  shibaGroup.add(eye);
+});
+[-0.012, 0.012].forEach((ez) => {
+  const ear = new THREE.Mesh(new THREE.ConeGeometry(0.0075, 0.018, 4), matShibaOrange);
+  ear.position.set(0.002, 0.078, ez);
+  ear.rotation.x = ez > 0 ? 0.2 : -0.2;
+  shibaGroup.add(ear);
+});
+const shibaTail = new THREE.Mesh(new THREE.TorusGeometry(0.011, 0.0045, 6, 10, Math.PI * 1.4), matShibaOrange);
+shibaTail.position.set(-0.024, 0.034, 0);
+shibaTail.rotation.z = 0.6;
+shibaGroup.add(shibaTail);
+
+// Left Cantilevered Z-Column (on -X side, leaving open cantilever facing +X aisle!)
+addBox(a1Group, 0.068, 0.355, 0.072, matBambuGrey, -0.142, 0.185, 0);
+addBox(a1Group, 0.010, 0.31, 0.024, matBambuDark, -0.107, 0.19, 0, false, false);
+addBox(a1Group, 0.072, 0.018, 0.076, matBambuDark, -0.142, 0.365, 0);
+
+// Cantilevered Horizontal X-Gantry Beam (extends in +X toward open aisle!)
+const a1GantryY = 0.215;
+addBox(a1Group, 0.33, 0.044, 0.044, matBambuGrey, 0.015, a1GantryY, 0);
+addBox(a1Group, 0.31, 0.018, 0.012, matStainless, 0.015, a1GantryY, 0.022, false, false);
+addBox(a1Group, 0.026, 0.048, 0.048, matBambuDark, 0.172, a1GantryY, 0);
+
+// Sculpted Bambu Printhead gliding along X on X-gantry, facing +Z!
+const a1Toolhead = new THREE.Group();
+a1Toolhead.position.set(0.015, a1GantryY - 0.008, 0.014);
+a1Group.add(a1Toolhead);
+
+addBox(a1Toolhead, 0.054, 0.088, 0.056, matBambuGrey, 0, 0, 0);
+addBox(a1Toolhead, 0.046, 0.056, 0.008, matBambuDark, 0, 0.004, 0.027, false, false);
+// Iconic rotating 4-vane extruder spinner wheel facing +Z!
+const spinnerGroup = new THREE.Group();
+spinnerGroup.position.set(0, 0.012, 0.032);
+a1Toolhead.add(spinnerGroup);
+addCyl(spinnerGroup, 0.014, 0.014, 0.006, 16, matBambuGrey, 0, 0, 0, Math.PI / 2, 0, 0, false);
+addBox(spinnerGroup, 0.004, 0.022, 0.008, matBambuDark, 0, 0, 0.002, false, false);
+addBox(spinnerGroup, 0.022, 0.004, 0.008, matBambuDark, 0, 0, 0.002, false, false);
+// Top 4-way filament hub
+addCyl(a1Toolhead, 0.010, 0.014, 0.026, 12, matBambuDark, 0, 0.056, 0);
+// Silicone sock + brass 0.2mm nozzle + glowing white nozzle LED
+addBox(a1Toolhead, 0.018, 0.016, 0.018, matBlackRubber, 0, -0.048, -0.004, false, false);
+addCyl(a1Toolhead, 0.002, 0.005, 0.009, 10, new THREE.MeshStandardMaterial({ color: 0xd4a030, metalness: 0.85, roughness: 0.25 }), 0, -0.060, -0.004, Math.PI, 0, 0, false);
+const nozzleLed = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.006, 0.006), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+nozzleLed.position.set(0, -0.044, 0.018);
+a1Toolhead.add(nozzleLed);
+const nozzleLight = new THREE.PointLight(0xfffef5, 0.45, 0.45, 2);
+nozzleLight.position.set(0, -0.052, 0.015);
+a1Toolhead.add(nozzleLight);
+
+// Poop Chute & Slim Left-Side Poop Bucket cleanly on -X side (X = 0.02..0.092, Z = 0.22..0.32)
+const poopGroup = new THREE.Group();
+poopGroup.position.set(0.056, towerH, pCenterZ);
+printerZoneGroup.add(poopGroup);
+// Purge deflector arm extending from Z-column left (-X)
+addBox(poopGroup, 0.072, 0.022, 0.040, matBambuDark, 0.036, 0.21, 0);
+// Slim 3D-printed open-top purge bucket (7.2cm X × 11.5cm Y × 9.6cm Z)
+const matPoopBin = new THREE.MeshStandardMaterial({ color: 0x3b424d, roughness: 0.62 });
+addBox(poopGroup, 0.070, 0.008, 0.096, matPoopBin, 0, 0.004, 0);
+addBox(poopGroup, 0.070, 0.115, 0.006, matPoopBin, 0, 0.058, -0.045);
+addBox(poopGroup, 0.070, 0.088, 0.006, matPoopBin, 0, 0.044, 0.045);
+addBox(poopGroup, 0.006, 0.115, 0.096, matPoopBin, -0.032, 0.058, 0);
+addBox(poopGroup, 0.006, 0.115, 0.096, matPoopBin, 0.032, 0.058, 0);
+// Coiled filament purges inside bucket
+[[0.008, 0.018, -0.012, 0xf97316], [-0.010, 0.022, 0.014, 0xf8fafc], [0.009, 0.026, 0.016, 0xe67e35]].forEach(([px, py, pz, col]) => {
+  const coil = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(0.0085, 0.0023, 24, 6),
+    new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 })
+  );
+  coil.position.set(px, py, pz);
+  poopGroup.add(coil);
+});
+
+// ----------------------------------------------------------------------------
+// 3.2 2-Side Opening Soft Dust Tent (50×50×52cm, X=0.01..0.51, Z=0.02..0.52, Y=0.82..1.34)
+//     Opens on Front (+Z, toward doorway/user) AND Right (+X, toward open aisle)!
+// ----------------------------------------------------------------------------
+const tentGroup = new THREE.Group();
+scene.add(tentGroup);
+const tX0 = 0.012, tX1 = 0.508;
+const tZ0 = 0.022, tZ1 = 0.522;
+const tY0 = towerH, tY1 = towerH + 0.52; // 0.82..1.34
+const tW = tX1 - tX0; // ~0.50m
+const tL = tZ1 - tZ0; // 0.50m
+const tH = tY1 - tY0; // 0.52m
+const tCX = (tX0 + tX1) / 2;
+const tCZ = (tZ0 + tZ1) / 2;
+const tCY = (tY0 + tY1) / 2;
+
+const rodR = 0.0052;
+const matRod = new THREE.MeshStandardMaterial({ color: 0x3b4048, roughness: 0.4, metalness: 0.65 });
+[[tX0, tZ0], [tX1, tZ0], [tX0, tZ1], [tX1, tZ1]].forEach(([rx, rz]) => {
+  addCyl(tentGroup, rodR, rodR, tH, 8, matRod, rx, tCY, rz, 0, 0, 0, false);
+});
+[tY0 + 0.008, tY1].forEach((ry) => {
+  addCyl(tentGroup, rodR, rodR, tW, 8, matRod, tCX, ry, tZ0, 0, 0, Math.PI / 2, false);
+  addCyl(tentGroup, rodR, rodR, tW, 8, matRod, tCX, ry, tZ1, 0, 0, Math.PI / 2, false);
+  addCyl(tentGroup, rodR, rodR, tL, 8, matRod, tX0, ry, tCZ, Math.PI / 2, 0, 0, false);
+  addCyl(tentGroup, rodR, rodR, tL, 8, matRod, tX1, ry, tCZ, Math.PI / 2, 0, 0, false);
+});
+
+// Fixed opaque Left (X = tX0), Back (Z = tZ0), and Roof (Y = tY1) panels
+addBox(tentGroup, 0.006, tH, tL, matTentFabric, tX0, tCY, tCZ, true, true);
+addBox(tentGroup, tW, tH, 0.006, matTentFabric, tCX, tCY, tZ0, true, true);
+addBox(tentGroup, tW, 0.008, tL, matTentFabric, tCX, tY1, tCZ, true, true);
+
+// Amber reflective piping along openable roof edges (+Z front & +X right)
+addBox(tentGroup, tW + 0.006, 0.008, 0.008, matPiping, tCX, tY1, tZ1, false, false);
+addBox(tentGroup, 0.008, 0.008, tL + 0.006, matPiping, tX1, tY1, tCZ, false, false);
+
+function makeTentFlap(width, height) {
+  const root = new THREE.Group();
+  const sheet = new THREE.Group();
+  root.add(sheet);
+
+  const b = 0.050;
+  addBox(sheet, width, b, 0.005, matTentFabric, 0, -b / 2, 0, false, false);
+  addBox(sheet, width, b, 0.005, matTentFabric, 0, -height + b / 2, 0, false, false);
+  addBox(sheet, b, height - b * 2, 0.005, matTentFabric, -width / 2 + b / 2, -height / 2, 0, false, false);
+  addBox(sheet, b, height - b * 2, 0.005, matTentFabric, width / 2 - b / 2, -height / 2, 0, false, false);
+  const winPane = new THREE.Mesh(new THREE.PlaneGeometry(width - b * 2, height - b * 2), matTentWindow);
+  winPane.position.set(0, -height / 2, 0);
+  sheet.add(winPane);
+
+  const rollGroup = new THREE.Group();
+  root.add(rollGroup);
+  const roll = addCyl(rollGroup, 0.021, 0.021, width - 0.02, 14, matTentFabric, 0, -0.017, 0.012, 0, 0, Math.PI / 2, false);
+  addBox(rollGroup, 0.012, 0.046, 0.050, matPiping, -width * 0.28, -0.017, 0.012, false, false);
+  addBox(rollGroup, 0.012, 0.046, 0.050, matPiping, width * 0.28, -0.017, 0.012, false, false);
+  return { root, sheet, rollGroup, roll };
+}
+
+// Front (+Z) flap facing doorway & seated user!
+const frontFlap = makeTentFlap(tW, tH);
+frontFlap.root.position.set(tCX, tY1, tZ1);
+tentGroup.add(frontFlap.root);
+
+// Right (+X) flap facing open right aisle!
+const rightFlap = makeTentFlap(tL, tH);
+rightFlap.root.position.set(tX1, tY1, tCZ);
+rightFlap.root.rotation.y = Math.PI / 2;
+tentGroup.add(rightFlap.root);
+
+// ----------------------------------------------------------------------------
+// 3.3 Short Window Exhaust Duct (~50cm straight from tent top Y=1.38 to far-side window Z=0.562!)
+// ----------------------------------------------------------------------------
+const ductGroup = new THREE.Group();
+scene.add(ductGroup);
+
+// Tent roof exhaust port collar (Y = 1.34..1.38)
+addCyl(ductGroup, 0.048, 0.052, 0.040, 20, matBambuDark, 0.22, tY1 + 0.020, 0.27);
+
+// Segment 1: Tent roof port -> Inline Exhaust Fan inlet
+addTube(ductGroup, [
+  [0.22, 1.375, 0.27],
+  [0.21, 1.468, 0.32],
+  [0.168, 1.535, 0.398]
+], 0.040, matDuct, 28, 16);
+
+// Matte-Black Cylindrical Inline Exhaust Fan
+const inlineFanGroup = new THREE.Group();
+inlineFanGroup.position.set(0.125, 1.542, 0.450);
+inlineFanGroup.lookAt(0.016, kitY, kitCZ);
+ductGroup.add(inlineFanGroup);
+
+addCyl(inlineFanGroup, 0.053, 0.053, 0.126, 22, matBambuDark, 0, 0, 0, Math.PI / 2);
+addCyl(inlineFanGroup, 0.045, 0.045, 0.022, 20, matStainless, 0, 0, -0.068, Math.PI / 2);
+addCyl(inlineFanGroup, 0.045, 0.045, 0.022, 20, matStainless, 0, 0, 0.068, Math.PI / 2);
+addBox(inlineFanGroup, 0.030, 0.022, 0.052, matBlackRubber, 0.046, 0.030, 0);
+const fanLedMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+addBox(inlineFanGroup, 0.008, 0.008, 0.012, fanLedMat, 0.061, 0.034, 0.010, false, false);
+
+const fanImpeller = new THREE.Group();
+inlineFanGroup.add(fanImpeller);
+const matFanBlade = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.4, metalness: 0.4 });
+for (let b = 0; b < 5; b++) {
+  const blade = addBox(fanImpeller, 0.006, 0.040, 0.016, matFanBlade, 0, 0, 0, false, false);
+  const ang = (b / 5) * Math.PI * 2;
+  blade.position.set(Math.cos(ang) * 0.021, Math.sin(ang) * 0.021, 0);
+  blade.rotation.z = ang + 0.4;
+}
+
+// Segment 2: Inline Fan outlet -> Far-Side Window Exhaust Seal Panel flange (0.016, 1.54, 0.562)
+addTube(ductGroup, [
+  [0.080, 1.541, 0.498],
+  [0.048, 1.540, 0.530],
+  [0.018, kitY, kitCZ]
+], 0.040, matDuct, 22, 16);
+
+// ----------------------------------------------------------------------------
+// 3.4 MIDDLE TIER (Y = 0.485): Filament Dryer (OLED facing +Z) + PTFE -> A1 mini + Hygrometer + Tool Tray
+// ----------------------------------------------------------------------------
+const midTierY = 0.485;
+const midTierGroup = new THREE.Group();
+scene.add(midTierGroup);
+
+// Filament Dryer Box at left side of middle tier (X = 0.16, Z = 0.25)
+const dryerGroup = new THREE.Group();
+dryerGroup.position.set(0.155, midTierY, 0.25);
+midTierGroup.add(dryerGroup);
+
+addBox(dryerGroup, 0.21, 0.078, 0.24, matBambuDark, 0, 0.039, 0);
+const domeGeo = new THREE.CylinderGeometry(0.098, 0.098, 0.18, 28, 1, false, 0, Math.PI);
+const domeMesh = new THREE.Mesh(domeGeo, matSmokedDome);
+domeMesh.rotation.z = Math.PI / 2;
+domeMesh.rotation.y = Math.PI / 2;
+domeMesh.position.set(0, 0.078, 0);
+dryerGroup.add(domeMesh);
+const capGeo = new THREE.CircleGeometry(0.098, 24, 0, Math.PI);
+const capF = new THREE.Mesh(capGeo, matSmokedDome);
+capF.position.set(0, 0.078, 0.09);
+dryerGroup.add(capF);
+const capB = new THREE.Mesh(capGeo, matSmokedDome);
+capB.rotation.y = Math.PI;
+capB.position.set(0, 0.078, -0.09);
+dryerGroup.add(capB);
+
+const dryerSpool = makeSpool(0xf97316, 0.90);
+dryerSpool.position.set(0, 0.108, 0);
+dryerSpool.rotation.y = Math.PI / 2;
+dryerGroup.add(dryerSpool);
+
+// Dryer Glowing Cyan OLED Readout facing +Z (doorway!)
+const dryerOledTex = makeDisplayTexture((ctx, w, h) => {
+  ctx.fillStyle = '#070b10';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#0e7490';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(3, 3, w - 6, h - 6);
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 46px monospace';
+  ctx.fillText('45°C', 14, 58);
+  ctx.fillStyle = '#67e8f9';
+  ctx.font = 'bold 34px monospace';
+  ctx.fillText('18%RH', 14, 108);
+  ctx.fillStyle = '#fb923c';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText('PLA DRY', 154, 48);
+}, 240, 128);
+const dryerOled = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.088, 0.048),
+  new THREE.MeshBasicMaterial({ map: dryerOledTex })
+);
+dryerOled.position.set(0, 0.042, 0.121);
+dryerGroup.add(dryerOled);
+
+// White Curved PTFE Tube feeding vertically up from Middle Tier Dryer -> Top Tier A1 mini Toolhead Hub!
+const matPTFE = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.28, metalness: 0.04 });
+addTube(midTierGroup, [
+  [0.155, 0.655, 0.17],
+  [0.145, 0.76, 0.06],
+  [0.165, 0.94, 0.055],
+  [0.24, 1.16, 0.14],
+  [0.310, 1.135, 0.284]
+], 0.0035, matPTFE, 38, 8);
+
+// Digital Hygrometer (온습도계) at front-right of middle tier facing +Z
+const hygroGroup = new THREE.Group();
+hygroGroup.position.set(0.39, midTierY, 0.455);
+hygroGroup.rotation.y = 0.14;
+midTierGroup.add(hygroGroup);
+addBox(hygroGroup, 0.080, 0.068, 0.022, matPVCWhite, 0, 0.034, 0);
+const hygroTex = makeDisplayTexture((ctx, w, h) => {
+  ctx.fillStyle = '#cfd8ce';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#18221e';
+  ctx.font = 'bold 42px monospace';
+  ctx.fillText('24.5°C', 14, 52);
+  ctx.font = 'bold 40px monospace';
+  ctx.fillText('42% RH', 14, 106);
+}, 200, 130);
+const hygroScreen = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.066, 0.050),
+  new THREE.MeshBasicMaterial({ map: hygroTex })
+);
+hygroScreen.position.set(0, 0.035, 0.012);
+hygroGroup.add(hygroScreen);
+
+// Compact Tool Organizer Tray on right half of middle tier (0.2mm nozzle, flush cutters, deburring tool, rail lube, IPA)
+const toolTrayGroup = new THREE.Group();
+toolTrayGroup.position.set(0.375, midTierY, 0.235);
+midTierGroup.add(toolTrayGroup);
+const matTray = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.68 });
+addBox(toolTrayGroup, 0.195, 0.012, 0.31, matTray, 0, 0.006, 0);
+addBox(toolTrayGroup, 0.195, 0.026, 0.006, matTray, 0, 0.013, -0.152);
+addBox(toolTrayGroup, 0.195, 0.026, 0.006, matTray, 0, 0.013, 0.152);
+addBox(toolTrayGroup, 0.006, 0.026, 0.31, matTray, -0.095, 0.013, 0);
+addBox(toolTrayGroup, 0.006, 0.026, 0.31, matTray, 0.095, 0.013, 0);
+
+// 0.2mm Nozzle Spare Case
+addBox(toolTrayGroup, 0.054, 0.018, 0.078, new THREE.MeshStandardMaterial({ color: 0x1e242c, roughness: 0.4 }), -0.042, 0.021, -0.088);
+addBox(toolTrayGroup, 0.046, 0.004, 0.068, matClearPlastic, -0.042, 0.031, -0.088, false, false);
+addBox(toolTrayGroup, 0.011, 0.008, 0.036, new THREE.MeshStandardMaterial({ color: 0xd4a030, metalness: 0.8, roughness: 0.25 }), -0.042, 0.026, -0.088, false, false);
+
+// IPA Spray Bottle
+const ipaGroup = new THREE.Group();
+ipaGroup.position.set(0.048, 0.012, -0.092);
+toolTrayGroup.add(ipaGroup);
+addCyl(ipaGroup, 0.026, 0.026, 0.105, 18, matClearPlastic, 0, 0.052, 0, 0, 0, 0, false);
+addCyl(ipaGroup, 0.022, 0.022, 0.072, 16, new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.65 }), 0, 0.038, 0, 0, 0, 0, false);
+addCyl(ipaGroup, 0.011, 0.014, 0.024, 12, matPVCWhite, 0, 0.116, 0);
+addBox(ipaGroup, 0.044, 0.018, 0.016, matPVCWhite, 0.012, 0.133, 0);
+
+// Rail Lubricant Bottle
+const lubeGroup = new THREE.Group();
+lubeGroup.position.set(0.048, 0.012, -0.008);
+toolTrayGroup.add(lubeGroup);
+addCyl(lubeGroup, 0.016, 0.016, 0.075, 16, matPVCWhite, 0, 0.038, 0);
+addCyl(lubeGroup, 0.006, 0.011, 0.026, 12, new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.4 }), 0, 0.088, 0);
+
+// Blue-Handle Flush Cutters inside tray
+const trayCutter = new THREE.Group();
+trayCutter.position.set(-0.038, 0.018, 0.058);
+trayCutter.rotation.y = 0.22;
+toolTrayGroup.add(trayCutter);
+const tgL = addBox(trayCutter, 0.011, 0.008, 0.068, matBlueGrip, -0.011, 0, 0.030);
+tgL.rotation.y = -0.18;
+const tgR = addBox(trayCutter, 0.011, 0.008, 0.068, matBlueGrip, 0.011, 0, 0.030);
+tgR.rotation.y = 0.18;
+addCyl(trayCutter, 0.007, 0.007, 0.009, 10, matStainless, 0, 0, -0.005);
+const tJaw = new THREE.Mesh(new THREE.ConeGeometry(0.009, 0.024, 4), matStainless);
+tJaw.rotation.x = -Math.PI / 2;
+tJaw.position.set(0, 0, -0.020);
+trayCutter.add(tJaw);
+
+// Deburring Tool inside tray
+const trayDeburr = new THREE.Group();
+trayDeburr.position.set(0.038, 0.018, 0.072);
+trayDeburr.rotation.y = -0.15;
+toolTrayGroup.add(trayDeburr);
+addCyl(trayDeburr, 0.006, 0.006, 0.100, 6, new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.45, roughness: 0.35 }), 0, 0, 0, Math.PI / 2);
+addCyl(trayDeburr, 0.002, 0.002, 0.030, 8, matChrome, 0, 0, -0.062, Math.PI / 2, 0, 0, false);
+
+// ----------------------------------------------------------------------------
+// 3.5 BOTTOM TIER (Y = 0.175, 15cm off concrete floor!): 2 Airtight Dry-Boxes + Moisture Absorber
+// ----------------------------------------------------------------------------
+const botTierY = 0.175;
+const botTierGroup = new THREE.Group();
+scene.add(botTierGroup);
+
+function addTowerDryBox(x, y, z, spoolColors) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  botTierGroup.add(g);
+  const bw = 0.20, bh = 0.22, bd = 0.31;
+  addBox(g, bw, bh, bd, matClearPlastic, 0, bh / 2, 0, false, false);
+  addBox(g, bw + 0.010, 0.016, bd + 0.010, matPVCWhite, 0, bh + 0.008, 0);
+  addBox(g, bw + 0.005, 0.006, bd + 0.005, new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.4 }), 0, bh - 0.002, 0, false, false);
+  addBox(g, 0.052, 0.030, 0.012, new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.4 }), 0, bh - 0.006, bd / 2 + 0.005, false, false);
+  spoolColors.forEach((col, i) => {
+    const sp = makeSpool(col, 0.85);
+    sp.position.set(-0.038 + i * 0.076, 0.095, -0.02);
+    sp.rotation.y = Math.PI / 2;
+    g.add(sp);
+  });
+  // Blue silica desiccant packet at front
+  addBox(g, 0.055, 0.018, 0.045, new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.65 }), 0, 0.012, 0.11, false, false);
+  return g;
+}
+
+addTowerDryBox(0.150, botTierY, 0.225, [0x2563eb, 0xf8fafc]); // Left dry-box (Blue & White PLA)
+addTowerDryBox(0.368, botTierY, 0.225, [0x34d399, 0xf97316]); // Right dry-box (Mint & Orange PLA)
+
+// Moisture Absorber (제습제) at front-left of bottom tier
+const absorberGroup = new THREE.Group();
+absorberGroup.position.set(0.155, botTierY, 0.445);
+botTierGroup.add(absorberGroup);
+addBox(absorberGroup, 0.145, 0.098, 0.092, matClearPlastic, 0, 0.049, 0, false, false);
+addBox(absorberGroup, 0.130, 0.044, 0.078, matPVCWhite, 0, 0.068, 0, false, false);
+addBox(absorberGroup, 0.150, 0.018, 0.098, new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35 }), 0, 0.104, 0);
+
+// Mini Scrap / Desiccant Refill Bin at front-right of bottom tier
+const miniBinGroup = new THREE.Group();
+miniBinGroup.position.set(0.38, botTierY, 0.445);
+botTierGroup.add(miniBinGroup);
+addCyl(miniBinGroup, 0.058, 0.048, 0.155, 18, new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.65 }), 0, 0.078, 0);
+addCyl(miniBinGroup, 0.060, 0.058, 0.018, 18, matBambuDark, 0, 0.162, 0);
+
+// ============================================================================
+// 4. OPEN MIDDLE WORKING ZONE (Z = 0.56..1.45)
+//    - Articulated Folding Work Stool (default DEPLOYED facing A1 mini!)
+//    - Wall-Mounted Fold-Down Side Work Shelf (60×26cm, default FOLDED flat!)
+//    - Toggleable Compact H13 HEPA + Carbon Air Purifier (X = 0.13, Z = 0.64)
+// ============================================================================
+
+// 4.1 Articulated Folding Work Stool (X = 0.21..0.51, Z = 0.89..1.19 when deployed; folds flat to left wall!)
+const stoolGroup = new THREE.Group();
+stoolGroup.position.set(0.36, 0.016, 1.04);
+scene.add(stoolGroup);
+
+const stoolLegLen = 0.50;
+const stoolHalfL = stoolLegLen / 2;
+const stoolDepthZ = 0.26;
+const stoolFrameA = new THREE.Group(); // Pivots around +Z center axis
+const stoolFrameB = new THREE.Group();
+stoolGroup.add(stoolFrameA);
+stoolGroup.add(stoolFrameB);
+
+// Two scissor legs per frame (at z = -0.12, +0.12) + horizontal footrest/pivot bars
+[-stoolDepthZ / 2, stoolDepthZ / 2].forEach((lz) => {
+  addCyl(stoolFrameA, 0.0095, 0.0095, stoolLegLen, 12, matRackSteel, 0, 0, lz);
+  addCyl(stoolFrameB, 0.0095, 0.0095, stoolLegLen, 12, matRackSteel, 0, 0, lz);
+  // Rubber floor glides on leg tips
+  addCyl(stoolFrameA, 0.011, 0.012, 0.016, 10, matBlackRubber, 0, -stoolHalfL, lz);
+  addCyl(stoolFrameB, 0.011, 0.012, 0.016, 10, matBlackRubber, 0, -stoolHalfL, lz);
+});
+// Crossbars along Z
+addCyl(stoolFrameA, 0.007, 0.007, stoolDepthZ, 10, matRackSteel, 0, -0.12, 0, Math.PI / 2); // footrest A
+addCyl(stoolFrameB, 0.007, 0.007, stoolDepthZ, 10, matRackSteel, 0, -0.12, 0, Math.PI / 2); // footrest B
+addCyl(stoolFrameA, 0.0075, 0.0075, stoolDepthZ + 0.01, 10, matRackSteel, 0, stoolHalfL - 0.01, 0, Math.PI / 2); // top rail A
+addCyl(stoolFrameB, 0.0075, 0.0075, stoolDepthZ + 0.01, 10, matRackSteel, 0, stoolHalfL - 0.01, 0, Math.PI / 2); // top rail B
+// Center scissor pivot axle
+const stoolPivotAxle = addCyl(stoolGroup, 0.007, 0.007, stoolDepthZ + 0.025, 10, matChrome, 0, 0.22, 0, Math.PI / 2);
+
+// Pivoting Oak Seat (hinged at its -X edge so it folds flat downward parallel to wall!)
+const stoolSeatPivot = new THREE.Group();
+stoolGroup.add(stoolSeatPivot);
+addBox(stoolSeatPivot, 0.30, 0.022, 0.30, matWoodTop, 0.15, 0.014, 0);
+addBox(stoolSeatPivot, 0.26, 0.008, 0.26, matRackSteel, 0.15, 0.002, 0, false, false);
+
+// 4.2 Wall-Mounted Fold-Down Side Work Shelf (60×26cm, left wall under window Z = 0.68..1.28, Y = 0.76)
+const foldShelfRoot = new THREE.Group();
+scene.add(foldShelfRoot);
+
+// Fixed wall mounting bracket tracks at Z = 0.74 and Z = 1.22 (outside folded stool Z = 0.89..1.19!)
+[0.74, 1.22].forEach((bz) => {
+  addBox(foldShelfRoot, 0.014, 0.20, 0.024, matRackSteel, 0.012, 0.655, bz);
+});
+// Wall hinge rail along Z
+addBox(foldShelfRoot, 0.012, 0.022, 0.56, matGalvMetal, 0.011, 0.755, 0.98, false, false);
+
+// Animated Folding Support Struts (anchored at wall track so they extend cleanly from wall)
+const shelfStrutsGroup = new THREE.Group();
+shelfStrutsGroup.position.set(0.014, 0.58, 0.98);
+foldShelfRoot.add(shelfStrutsGroup);
+[-0.24, 0.24].forEach((oz) => {
+  const strut = addBox(shelfStrutsGroup, 0.25, 0.014, 0.014, matStainless, 0.098, 0.0775, oz, false, false);
+  strut.rotation.z = 0.669;
+});
+
+// Animated Pivoting Shelf Board (hinge at X = 0.016, Y = 0.755, Z = 0.98)
+const shelfPivotGroup = new THREE.Group();
+shelfPivotGroup.position.set(0.016, 0.755, 0.98);
+foldShelfRoot.add(shelfPivotGroup);
+
+// Oak laminated fold-down board (25.4cm D × 2.0cm H × 60cm W)
+addBox(shelfPivotGroup, 0.254, 0.020, 0.60, matWoodShelf, 0.127, 0, 0);
+// Under-shelf steel bracket arms
+[-0.24, 0.24].forEach((oz) => {
+  addBox(shelfPivotGroup, 0.22, 0.016, 0.018, matRackSteel, 0.11, -0.018, oz, false, false);
+});
+
+// Post-Processing Gear on Fold-Down Shelf (revealed cleanly when unfolded!)
+const shelfItemsGroup = new THREE.Group();
+shelfItemsGroup.position.set(0, 0.010, 0);
+shelfPivotGroup.add(shelfItemsGroup);
+
+// Sage-Green Silicone Work Mat (22×54cm)
+addBox(shelfItemsGroup, 0.22, 0.004, 0.54, matSilicone, 0.13, 0.002, 0, false, true);
+addBox(shelfItemsGroup, 0.006, 0.008, 0.54, matSilicone, 0.023, 0.004, 0, false, false);
+addBox(shelfItemsGroup, 0.006, 0.008, 0.54, matSilicone, 0.237, 0.004, 0, false, false);
+addBox(shelfItemsGroup, 0.22, 0.008, 0.006, matSilicone, 0.13, 0.004, -0.267, false, false);
+addBox(shelfItemsGroup, 0.22, 0.008, 0.006, matSilicone, 0.13, 0.004, 0.267, false, false);
+
+// Wet-Sanding Water Bowl
+const bowlGroup = new THREE.Group();
+bowlGroup.position.set(0.115, 0.004, -0.155);
+shelfItemsGroup.add(bowlGroup);
+addCyl(bowlGroup, 0.056, 0.042, 0.048, 24, matClearPlastic, 0, 0.024, 0, 0, 0, 0, false);
+addCyl(bowlGroup, 0.049, 0.040, 0.030, 24, new THREE.MeshPhysicalMaterial({
+  color: 0x7dd3fc, roughness: 0.08, transparent: true, opacity: 0.65
+}), 0, 0.018, 0, 0, 0, 0, false);
+
+// Wet Sandpaper Stack (400~2000방)
+for (let i = 0; i < 4; i++) {
+  const sheet = addBox(shelfItemsGroup, 0.080, 0.002, 0.105, matSandpaper, 0.125 + i * 0.004, 0.006 + i * 0.0025, -0.02 + i * 0.005, false, true);
+  sheet.rotation.y = -0.16 + i * 0.10;
+}
+
+// Blue-Handle Flush Cutters on work mat
+const shelfCutter = new THREE.Group();
+shelfCutter.position.set(0.145, 0.008, 0.105);
+shelfCutter.rotation.y = 0.52;
+shelfItemsGroup.add(shelfCutter);
+const sgL = addBox(shelfCutter, 0.011, 0.007, 0.068, matBlueGrip, -0.011, 0, 0.030);
+sgL.rotation.y = -0.18;
+const sgR = addBox(shelfCutter, 0.011, 0.007, 0.068, matBlueGrip, 0.011, 0, 0.030);
+sgR.rotation.y = 0.18;
+addCyl(shelfCutter, 0.007, 0.007, 0.009, 10, matStainless, 0, 0, -0.005);
+const sJaw = new THREE.Mesh(new THREE.ConeGeometry(0.009, 0.024, 4), matStainless);
+sJaw.rotation.x = -Math.PI / 2;
+sJaw.position.set(0, 0, -0.020);
+shelfCutter.add(sJaw);
+
+// Protective Work Glasses on shelf
+const shelfGlasses = new THREE.Group();
+shelfGlasses.position.set(0.12, 0.020, 0.205);
+shelfGlasses.rotation.y = 0.25;
+shelfItemsGroup.add(shelfGlasses);
+addBox(shelfGlasses, 0.125, 0.036, 0.010, matTentWindow, 0, 0, 0.020, false, false);
+addBox(shelfGlasses, 0.128, 0.006, 0.012, matBambuDark, 0, 0.017, 0.020, false, false);
+addBox(shelfGlasses, 0.007, 0.008, 0.095, matBambuDark, -0.060, 0.005, -0.024, false, false);
+addBox(shelfGlasses, 0.007, 0.008, 0.095, matBambuDark, 0.060, 0.005, -0.024, false, false);
+
+// 4.3 Owned Samsung Compact White Air Purifier (삼성 소형 화이트 공기청정기 · 블루스카이 3100급 약 35×35×54cm, 보유 중 ₩0)
+//     Placed cleanly on right brick-wall floor between boiler roller blind (Z=1.10) and faucet (Z=1.73), well below upper shoe shelf (Y=1.38)!
+const purifierGroup = new THREE.Group();
+purifierGroup.position.set(0.735, 0.016, 1.41);
+scene.add(purifierGroup);
+
+// Crisp white Samsung BlueSky 3100-class main body (35×54×35cm) + subtle dark base plinth
+addBox(purifierGroup, 0.33, 0.022, 0.33, matBambuDark, 0, 0.011, 0);
+addBox(purifierGroup, 0.35, 0.505, 0.35, matPVCWhite, 0, 0.274, 0);
+// Front-facing (-X toward aisle) matte intake louver grille
+addBox(purifierGroup, 0.010, 0.36, 0.27, matShoeCab, -0.174, 0.24, 0, false, true);
+for (let gi = 0; gi < 9; gi++) {
+  addBox(purifierGroup, 0.012, 0.006, 0.24, matBambuGrey, -0.175, 0.095 + gi * 0.036, 0, false, false);
+}
+// Recessed top air outlet grille & sleek control deck
+addBox(purifierGroup, 0.24, 0.014, 0.24, matBambuDark, 0, 0.530, 0);
+for (let ti = 0; ti < 6; ti++) {
+  addBox(purifierGroup, 0.21, 0.008, 0.008, matBambuGrey, 0, 0.536, -0.09 + ti * 0.036, false, false);
+}
+const purifierRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.058, 0.0042, 10, 28),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+);
+purifierRing.rotation.x = Math.PI / 2;
+purifierRing.position.set(-0.10, 0.539, 0);
+purifierGroup.add(purifierRing);
+
+// ============================================================================
+// 5. SOLID LEFT ENTRY WALL — TALL 5-TIER ULTRA-SLIM TILTING SHOE TOWER
+//    X = 0.01..0.19 (18cm D), Z = 1.82..2.36 (54cm W), Y = 0.08..2.03 (195cm H)
+//    5 stacked IKEA TRONES-style compartments (10–15 pairs), ZERO window overlap!
+//    + Slim Wall Hook/Caddy at Z = 1.38..1.68 (HEPA vac at Z = 1.62) under open window!
+// ============================================================================
+const shoeCabinetGroup = new THREE.Group();
+scene.add(shoeCabinetGroup);
+
+const scX0 = 0.01;
+const scX1 = 0.19;
+const scD = scX1 - scX0; // 0.18m ultra-slim!
+const scCX = (scX0 + scX1) / 2; // 0.10m
+const scZ0 = 1.82; // Cleanly past sliding window near jamb (Z = 1.80) — ZERO window blockage!
+const scZ1 = 2.36; // Cleanly before doorway trim (Z = 2.37..2.40)
+const scW = scZ1 - scZ0; // 0.54m
+const scCZ = (scZ0 + scZ1) / 2; // 2.09m
+const scLegH = 0.08;
+const scTopY = 2.03;
+const scBodyH = scTopY - scLegH; // 1.95m (5 stacked 39cm tilting tiers!)
+
+// 4 slim elevated matte-charcoal legs (8cm off concrete floor so tower stays dry!)
+[[0.032, scZ0 + 0.03], [0.168, scZ0 + 0.03], [0.032, scZ1 - 0.03], [0.168, scZ1 - 0.03]].forEach(([lx, lz]) => {
+  addCyl(shoeCabinetGroup, 0.009, 0.008, scLegH, 12, matRackSteel, lx, scLegH / 2, lz);
+  addCyl(shoeCabinetGroup, 0.011, 0.011, 0.010, 10, matBlackRubber, lx, 0.015, lz, 0, 0, 0, false);
+});
+
+// Sleek Warm-White / Light-Stone 5-Tier IKEA TRONES-Style Vertical Carcass
+addBox(shoeCabinetGroup, scD - 0.018, scBodyH, scW, matShoeCab, scX0 + (scD - 0.018) / 2, scLegH + scBodyH / 2, scCZ);
+// Dark recessed interior shadow backing for crisp compartment reveals
+addBox(shoeCabinetGroup, 0.010, scBodyH - 0.025, scW - 0.024, matBambuDark, scX1 - 0.022, scLegH + scBodyH / 2, scCZ, false, true);
+// Subtle top wall-anchor anti-tip safety L-brackets
+[scZ0 + 0.08, scZ1 - 0.08].forEach((az) => {
+  addBox(shoeCabinetGroup, 0.022, 0.024, 0.018, matGalvMetal, 0.016, scTopY + 0.012, az, false, false);
+});
+
+// Clean Recessed Top Tray Rim (Y = 2.03..2.046)
+addBox(shoeCabinetGroup, scD, 0.012, scW, matShoeCab, scCX, scTopY - 0.006, scCZ);
+addBox(shoeCabinetGroup, 0.010, 0.016, scW, matShoeCab, scX0 + 0.005, scTopY + 0.008, scCZ, false, true);
+addBox(shoeCabinetGroup, 0.010, 0.016, scW, matShoeCab, scX1 - 0.005, scTopY + 0.008, scCZ, false, true);
+addBox(shoeCabinetGroup, scD, 0.016, 0.010, matShoeCab, scCX, scTopY + 0.008, scZ0 + 0.005, false, true);
+addBox(shoeCabinetGroup, scD, 0.016, 0.010, matShoeCab, scCX, scTopY + 0.008, scZ1 - 0.005, false, true);
+
+function makeShoeSneaker(upperHex, accentHex = 0xf8fafc) {
+  const g = new THREE.Group();
+  const matSole = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 });
+  const matUpper = new THREE.MeshStandardMaterial({ color: upperHex, roughness: 0.72 });
+  const matAccent = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.55 });
+  // Angled sneaker resting toe-down inside slim tilting pocket
+  addBox(g, 0.022, 0.21, 0.076, matSole, 0.014, 0, 0, false, false);
+  addBox(g, 0.054, 0.19, 0.072, matUpper, -0.018, -0.005, 0, false, false);
+  addBox(g, 0.036, 0.085, 0.062, matAccent, -0.022, 0.055, 0, false, false); // tongue/laces highlight
+  return g;
+}
+
+// 5 Stacked Slim Tilting Compartments (Y = 0.08..2.03 -> 39cm module pitch, holding 10–15 pairs!)
+const drawerW = scW - 0.020; // 0.52m wide per tier (holds 2–3 pairs side-by-side!)
+const tierPitch = 0.388;
+const tierH = 0.374;
+
+for (let tIdx = 0; tIdx < 5; tIdx++) {
+  const yBot = scLegH + 0.012 + tIdx * tierPitch;
+  const isAjar = tIdx === 2; // Mid-tier (#3, Y = 0.87..1.24) slightly tilted open revealing neat sneakers!
+  const drawerPivot = new THREE.Group();
+  drawerPivot.position.set(scX1 - 0.014, yBot, scCZ);
+  if (isAjar) {
+    drawerPivot.rotation.z = -0.25; // Subtly tilted open (~14°) toward corridor!
+  }
+  shoeCabinetGroup.add(drawerPivot);
+
+  // Molded drawer front panel
+  addBox(drawerPivot, 0.016, tierH, drawerW, matShoeCab, 0.006, tierH / 2, 0);
+  // Crisp recessed top finger-pull handle channel + brushed stainless accent lip on all 5 tiers
+  addBox(drawerPivot, 0.007, 0.024, drawerW - 0.068, matBambuDark, 0.013, tierH - 0.028, 0, false, false);
+  addBox(drawerPivot, 0.008, 0.006, drawerW - 0.062, matStainless, 0.015, tierH - 0.015, 0, false, false);
+  // Subtle recessed center pull lip
+  addBox(drawerPivot, 0.006, 0.010, 0.14, matRackSteel, 0.016, tierH - 0.034, 0, false, false);
+
+  if (isAjar) {
+    // Internal tilting pocket side fins + back bin wall + 2 neat pairs of sneakers visible inside!
+    addBox(drawerPivot, 0.135, tierH - 0.04, 0.008, matShoeInner, -0.064, tierH / 2 - 0.01, -drawerW / 2 + 0.012, false, false);
+    addBox(drawerPivot, 0.135, tierH - 0.04, 0.008, matShoeInner, -0.064, tierH / 2 - 0.01, drawerW / 2 - 0.012, false, false);
+    addBox(drawerPivot, 0.008, tierH - 0.05, drawerW - 0.024, matShoeInner, -0.125, tierH / 2 - 0.015, 0, false, false);
+    [
+      { z: -0.165, col: 0x334155, acc: 0xf8fafc },
+      { z: -0.065, col: 0x334155, acc: 0xf8fafc },
+      { z: 0.065, col: 0xd97706, acc: 0xfef3c7 },
+      { z: 0.165, col: 0xd97706, acc: 0xfef3c7 }
+    ].forEach(({ z, col, acc }) => {
+      const sn = makeShoeSneaker(col, acc);
+      sn.position.set(-0.045, tierH * 0.56, z);
+      drawerPivot.add(sn);
+    });
+  }
+}
+
+// 5.1 Slim Wall Hook/Caddy under 100%-Open Window (Z = 1.36..1.72, Y = 0.44..0.85, only 10cm deep!)
+//     Cleanly placed between Fold-Down Shelf (Z = 0.68..1.28) and Tall 5-Tier Shoe Tower (Z = 1.82..2.36)
+const wallCaddyGroup = new THREE.Group();
+scene.add(wallCaddyGroup);
+
+// Slim matte-charcoal steel wall rail bar (X = 0.012, Y = 0.82, Z = 1.36..1.70)
+addBox(wallCaddyGroup, 0.014, 0.042, 0.34, matRackSteel, 0.012, 0.82, 1.53);
+addBox(wallCaddyGroup, 0.006, 0.010, 0.32, matStainless, 0.020, 0.82, 1.53, false, false);
+
+// 1) Owned Homeplanet Wireless Handheld Vacuum WL05 White (홈플래닛 WL05 화이트, 보유 중 ₩0) vertically docked at Z = 1.62!
+const vacGroup = new THREE.Group();
+vacGroup.position.set(0.056, 0.62, 1.62);
+wallCaddyGroup.add(vacGroup);
+// Wall dock cradle + tiny green charging LED
+addBox(vacGroup, 0.050, 0.095, 0.068, matShoeCab, -0.022, 0.165, 0);
+addBox(vacGroup, 0.006, 0.010, 0.010, new THREE.MeshBasicMaterial({ color: 0x4ade80 }), 0.004, 0.195, 0.022, false, false);
+// Vertical white Homeplanet WL05 body (white motor housing -> clear dust cup + E11 filter -> white/silver crevice nozzle)
+addCyl(vacGroup, 0.031, 0.031, 0.130, 18, matPVCWhite, 0, 0.125, 0);
+addCyl(vacGroup, 0.029, 0.025, 0.092, 18, matClearPlastic, 0, 0.015, 0, 0, 0, 0, false);
+addCyl(vacGroup, 0.016, 0.022, 0.082, 14, matBambuGrey, 0, -0.072, 0);
+// Ergonomic white handle facing +X
+addBox(vacGroup, 0.030, 0.082, 0.022, matPVCWhite, 0.034, 0.125, 0);
+
+// 2) Half-Face Respirator Mask hung neatly on wall hook at Z = 1.49
+addCyl(wallCaddyGroup, 0.004, 0.004, 0.038, 10, matChrome, 0.032, 0.82, 1.49, 0, 0, Math.PI / 2, false);
+const maskGroup = new THREE.Group();
+maskGroup.position.set(0.054, 0.755, 1.49);
+maskGroup.rotation.y = Math.PI * 0.50;
+wallCaddyGroup.add(maskGroup);
+const maskBody = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.65), matBambuDark);
+maskBody.scale.set(0.92, 1.0, 1.08);
+maskGroup.add(maskBody);
+addCyl(maskGroup, 0.024, 0.024, 0.016, 18, matFilterPink, -0.038, -0.006, 0.012, 0, 0, Math.PI / 2.6);
+addCyl(maskGroup, 0.024, 0.024, 0.016, 18, matFilterPink, 0.038, -0.006, 0.012, 0, 0, -Math.PI / 2.6);
+
+// 3) Safety Goggles hung neatly on wall hook at Z = 1.39
+addCyl(wallCaddyGroup, 0.004, 0.004, 0.034, 10, matChrome, 0.030, 0.82, 1.39, 0, 0, Math.PI / 2, false);
+const goggleGroup = new THREE.Group();
+goggleGroup.position.set(0.046, 0.765, 1.39);
+goggleGroup.rotation.y = Math.PI * 0.50;
+goggleGroup.rotation.x = 0.35;
+wallCaddyGroup.add(goggleGroup);
+addBox(goggleGroup, 0.118, 0.036, 0.010, matTentWindow, 0, 0, 0.018, false, false);
+addBox(goggleGroup, 0.122, 0.006, 0.013, matBambuDark, 0, 0.017, 0.018, false, false);
+addBox(goggleGroup, 0.007, 0.009, 0.082, matBambuDark, -0.057, 0.005, -0.022, false, false);
+addBox(goggleGroup, 0.007, 0.009, 0.082, matBambuDark, 0.057, 0.005, -0.022, false, false);
+
+// ============================================================================
+// 6. ARCHITECTURAL TOP-VIEW FLOOR CLEARANCE DIMENSION OVERLAYS
+//    Automatically shown in Top Cutaway mode (proves 170cm corridor & clearances!)
+// ============================================================================
+const topDimGroup = new THREE.Group();
+topDimGroup.visible = false;
+scene.add(topDimGroup);
+
+const matDimCyan = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 });
+const matDimGreen = new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.92 });
+const matDimAmber = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.92 });
+
+function addDimLineX(x0, x1, z, y, mat) {
+  const len = x1 - x0;
+  const cx = (x0 + x1) / 2;
+  addBox(topDimGroup, len, 0.003, 0.010, mat, cx, y, z, false, false);
+  addBox(topDimGroup, 0.008, 0.003, 0.055, mat, x0, y, z, false, false);
+  addBox(topDimGroup, 0.008, 0.003, 0.055, mat, x1, y, z, false, false);
+}
+
+function addDimLineZ(z0, z1, x, y, mat) {
+  const len = z1 - z0;
+  const cz = (z0 + z1) / 2;
+  addBox(topDimGroup, 0.010, 0.003, len, mat, x, y, cz, false, false);
+  addBox(topDimGroup, 0.055, 0.003, 0.008, mat, x, y, z0, false, false);
+  addBox(topDimGroup, 0.055, 0.003, 0.008, mat, x, y, z1, false, false);
+}
+
+function addTopBadge(text, bgHex, borderHex, x, y, z, w, h) {
+  const tex = makeDisplayTexture((ctx, cw, ch) => {
+    ctx.fillStyle = bgHex;
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(6, 6, cw - 12, ch - 12, 18);
+    } else {
+      ctx.rect(6, 6, cw - 12, ch - 12);
+    }
+    ctx.fill();
+    ctx.strokeStyle = borderHex;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 34px Pretendard, Malgun Gothic, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cw / 2, ch / 2 + 2);
+  }, 320, 82);
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+  );
+  plane.rotation.x = -Math.PI / 2;
+  plane.position.set(x, y, z);
+  topDimGroup.add(plane);
+  return plane;
+}
+
+// 170cm Open Corridor Spine (Z = 0.56..2.26)
+addDimLineZ(0.56, 2.26, 0.62, 0.036, matDimGreen);
+addTopBadge('170cm 통로 개방', 'rgba(13,44,34,0.92)', '#4ade80', 0.62, 0.044, 1.44, 0.42, 0.105);
+
+// 41cm Boiler Right-Wall Clearance (X = 0.51..0.92)
+addDimLineX(0.51, 0.91, 0.30, 0.036, matDimAmber);
+addTopBadge('41cm 이격', 'rgba(46,32,12,0.92)', '#fbbf24', 0.71, 0.044, 0.30, 0.32, 0.090);
+
+// 60cm+ Entry Walkway Clearance (X = 0.19..0.84 past tall shoe tower & faucet!)
+addDimLineX(0.19, 0.84, 1.98, 0.036, matDimCyan);
+addTopBadge('입구 통로 65cm+', 'rgba(12,38,54,0.92)', '#38bdf8', 0.515, 0.044, 1.98, 0.40, 0.102);
+
+// 34cm Knee Clearance in front of tower (Z = 0.54..0.88)
+addDimLineZ(0.54, 0.88, 0.36, 0.036, matDimCyan);
+addTopBadge('무릎 34cm', 'rgba(12,38,54,0.92)', '#38bdf8', 0.36, 0.044, 0.71, 0.28, 0.085);
+
+// Middle Zone Wide Clearance (X = 0.05..0.90)
+addDimLineX(0.05, 0.90, 1.24, 0.036, matDimGreen);
+addTopBadge('중앙 폭 85cm', 'rgba(13,44,34,0.92)', '#4ade80', 0.475, 0.044, 1.24, 0.36, 0.095);
+
+// Under-Window Wall 100% Open Indicator (Z = 1.58)
+addTopBadge('창문하부 개방', 'rgba(13,44,34,0.92)', '#4ade80', 0.22, 0.044, 1.62, 0.32, 0.082);
+
+// Footprint Labels on Top of Tower, Tall 5-Tier Shoe Tower, and Right Upper Shoe Cases
+addTopBadge('타워 50×52cm', 'rgba(14,22,36,0.92)', '#38bdf8', 0.26, 1.39, 0.27, 0.38, 0.10);
+addTopBadge('5단 신발장 54×18', 'rgba(40,28,14,0.92)', '#fbbf24', 0.13, 2.08, 2.09, 0.28, 0.070);
+const topUpperShoeBadge = addTopBadge('상부 슈케이스 26cm', 'rgba(40,28,14,0.92)', '#fbbf24', 0.78, 2.16, 1.70, 0.30, 0.070);
+
+// ============================================================================
+// 7. PULSING CYAN 3D HIGHLIGHT RING (for clicked pins & checklist cards!)
+// ============================================================================
+const highlightGroup = new THREE.Group();
+highlightGroup.visible = false;
+scene.add(highlightGroup);
+
+const hlRingOuter = new THREE.Mesh(
+  new THREE.TorusGeometry(0.16, 0.008, 12, 36),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 })
+);
+hlRingOuter.rotation.x = Math.PI / 2;
+highlightGroup.add(hlRingOuter);
+
+const hlDisc = new THREE.Mesh(
+  new THREE.CircleGeometry(0.15, 32),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+);
+hlDisc.rotation.x = -Math.PI / 2;
+highlightGroup.add(hlDisc);
+
+let highlightTimer = 0;
+function pulseHighlightAt(pos, radius = 0.16) {
+  highlightGroup.position.set(pos[0], pos[1], pos[2]);
+  const s = radius / 0.16;
+  highlightGroup.scale.set(s, s, s);
+  highlightGroup.visible = true;
+  highlightTimer = 4.5;
+}
+
+// ============================================================================
+// 8. 19-ITEM EQUIPMENT CHECKLIST DATA (Layout A · 5 Categories · v3 Storage)
+//    Includes 2 verified owned items (₩0, pre-checked) + 17 new items
+// ============================================================================
+const STORAGE_KEY = 'zzae-storage-3d-checklist-v3';
+
+const CHECKLIST_ITEMS = [
+  // Category 1: 타워·신발장·동선 가구 (4)
+  {
+    id: 'tower', cat: '타워·신발장·동선 가구', priority: 'must',
+    name: '50×50cm 무바퀴 3단 강체 스틸 타워',
+    spec: '50×52×82cm · 수평조절발(무바퀴) · 하단 15cm 이격 · 3단 수직 적층',
+    why: '224cm 긴 작업대 대신 콤팩트 수직 적층으로 비용 절감 + 170cm 통로 개방 + 보일러 41cm 이격',
+    minCost: 60000, maxCost: 110000,
+    focus: [0.26, 0.56, 0.28], ring: [0.26, 0.82, 0.28], ringR: 0.30,
+    cam: [0.46, 1.12, 1.38], target: [0.26, 0.72, 0.28]
+  },
+  {
+    id: 'shoeCabinet', cat: '타워·신발장·동선 가구', priority: 'must',
+    name: '입구 벽면 5단 키큰 초슬림 틸팅 신발장 + 오른쪽 앞 상부 자석 슈케이스 선반',
+    spec: '입구 벽면 54×18×195cm (창문 간섭 0, 10~15켤레) + 오른쪽 앞 상부 자석 슈케이스 선반 (보일러 분리, +8~12켤레 · 총 18~27켤레)',
+    why: '미닫이 창문(Z=45~180)을 1mm도 가리지 않고 수직 벽면과 우측 수도꼭지 상부 유휴공간을 활용해 60~85cm 통로 손실 없이 대용량 신발 수납',
+    minCost: 90000, maxCost: 160000,
+    focus: [0.10, 1.05, 2.09], ring: [0.10, 0.04, 2.09], ringR: 0.28,
+    cam: [0.54, 1.16, 3.96], target: [0.45, 1.06, 1.65],
+    action: () => setUpperShoesState(true)
+  },
+  {
+    id: 'stool', cat: '타워·신발장·동선 가구', priority: 'rec',
+    name: '접이식 작업 스툴 (길이 방향 착석)',
+    spec: '32×32×47cm · X프레임 슬림 접이식 + 원목 상판',
+    why: '타워 정면을 향해 무릎 34cm·등뒤 120cm 여유로 편안히 착석, 미사용 시 벽면 7cm로 접어 보관',
+    minCost: 20000, maxCost: 40000,
+    focus: [0.36, 0.46, 1.04], ring: [0.36, 0.04, 1.04], ringR: 0.20,
+    cam: [0.74, 1.14, 2.08], target: [0.34, 0.52, 0.96],
+    action: () => setStoolState(true)
+  },
+  {
+    id: 'foldShelf', cat: '타워·신발장·동선 가구', priority: 'opt',
+    name: '(선택) 벽부착 접이식 보조 작업선반',
+    spec: '60×26cm · 창문 하단 좌측벽(Y=76cm) · 접이식 스틸 브래킷',
+    why: '평소엔 4cm로 접어 85cm 통로 유지, 간단 니퍼·서포트 제거 시에만 펼쳐 활용 (장시간 물사포는 큰방·싱크대)',
+    minCost: 25000, maxCost: 45000,
+    focus: [0.15, 0.77, 0.98], ring: [0.15, 0.77, 0.98], ringR: 0.22,
+    cam: [0.74, 1.16, 1.82], target: [0.15, 0.74, 0.98],
+    action: () => setShelfState(true)
+  },
+
+  // Category 2: 공기질·방진·배기 (4)
+  {
+    id: 'purifier', cat: '공기질·방진·배기', priority: 'owned', owned: true,
+    name: '삼성 소형 화이트 공기청정기 (보유)',
+    spec: '블루스카이 3100급 33~34㎡ · 약 35×35×54cm · 프리+활성탄+H13급 3중 필터 · 우측 벽돌벽 바닥(Z=141) 배치',
+    why: '0.67평 창고 정화에 차고 넘침 — 신규 구매 불필요! 출력 중 약풍/취침(+방진 텐트)으로 직풍 워핑 방지, 종료 후 15~30분 강풍 환기',
+    price: '보유 중 (₩0)', minCost: 0, maxCost: 0,
+    focus: [0.735, 0.30, 1.41], ring: [0.735, 0.04, 1.41], ringR: 0.22,
+    cam: [0.22, 0.96, 2.34], target: [0.73, 0.32, 1.41],
+    action: () => setPurifierState(true)
+  },
+  {
+    id: 'tent', cat: '공기질·방진·배기', priority: 'must',
+    name: '소프트 2면 개방 방진 텐트 (정면+우측)',
+    spec: '50×50×52cm · 정면(+Z)+통로 우측(+X) 2면 롤업 개방',
+    why: '출력 중 창문·공청기 직풍(워핑)과 겨울 외풍 차단, 여름엔 앞+옆 개방으로 열축적(<40°C) 방지, 미사용 시 밀폐 방진',
+    minCost: 40000, maxCost: 70000,
+    focus: [0.26, 1.08, 0.27], ring: [0.26, 0.84, 0.27], ringR: 0.28,
+    cam: [0.58, 1.24, 1.24], target: [0.26, 1.06, 0.28]
+  },
+  {
+    id: 'blind', cat: '공기질·방진·배기', priority: 'rec',
+    name: '방염 롤스크린 (우측 보일러·배관 구역 전용)',
+    spec: '폭 100×높이 210cm (Z=10~110) · 천장 레일 · 보일러 9~15cm 이격',
+    why: '보일러·가스관·분배기 구역만 깔끔하게 가려 우측 앞 상부 슈케이스·삼성 공청기와 겹침 0 + 방염 안전',
+    minCost: 40000, maxCost: 70000,
+    focus: [0.66, 1.38, 0.60], ring: [0.66, 1.20, 0.60], ringR: 0.22,
+    cam: [0.18, 1.36, 1.88], target: [0.66, 1.24, 0.58],
+    action: () => setBlindState(false)
+  },
+  {
+    id: 'duct', cat: '공기질·방진·배기', priority: 'opt',
+    name: '(선택 · 추후 추가) 단거리 자바라 덕트(Ø80mm) + 인라인 배기팬 + 창문 키트',
+    spec: 'Ø80mm 단거리(~50cm) 자바라 · 저소음 인라인팬 · 안쪽 창짝 씰 패널',
+    why: '먼저 보유 삼성 공청기 + 창문 환기 + 방진 텐트로 시작해 보고, 냄새가 거슬릴 때만 추후 추가 (초기 비용 5~9만원 절감)',
+    minCost: 50000, maxCost: 90000,
+    focus: [0.12, 1.54, 0.45], ring: [0.12, 1.54, 0.45], ringR: 0.16,
+    cam: [0.68, 1.54, 1.22], target: [0.12, 1.50, 0.44]
+  },
+
+  // Category 3: 진동·바닥·필라멘트 방습 (4)
+  {
+    id: 'paver', cat: '진동·바닥·필라멘트 방습', priority: 'must',
+    name: '대리석/보도블록(40×40) + 고밀도 EVA 방진 패드',
+    spec: '40×40×3cm 석재 + 40×40×2cm 고밀도 EVA 방진 패드',
+    why: 'A1 mini 고속 출력 시 공진 소음과 3단 스틸 타워 진동 전달을 대폭 감쇠',
+    minCost: 20000, maxCost: 40000,
+    focus: [0.295, 0.85, 0.27], ring: [0.295, 0.85, 0.27], ringR: 0.24,
+    cam: [0.44, 1.10, 1.08], target: [0.29, 0.92, 0.27]
+  },
+  {
+    id: 'floorTiles', cat: '진동·바닥·필라멘트 방습', priority: 'rec',
+    name: '방수 데크/EVA 조립식 바닥 매트',
+    spec: '30×30cm 조립형 · 약 2.2㎡ (수도 배관 코너 재단 마감)',
+    why: '생콘크리트 분진 억제·냉기 완화·170cm 개방 통로 쾌적 보행 및 물걸레 청소 용이',
+    minCost: 40000, maxCost: 70000,
+    focus: [0.54, 0.04, 1.55], ring: [0.54, 0.025, 1.55], ringR: 0.24,
+    cam: [0.54, 1.24, 2.86], target: [0.50, 0.22, 1.32],
+    action: () => setFloorTilesState(true)
+  },
+  {
+    id: 'dryer', cat: '진동·바닥·필라멘트 방습', priority: 'must',
+    name: '필라멘트 건조기 1대 (2단 수납 + PTFE 직결)',
+    spec: '45~55°C 정밀 건조 · 정면 OLED · 상단 A1 mini로 PTFE 수직 급송',
+    why: '북향 창고 여름 장마철 흡습 방지, 타워 2단에서 건조하며 상단 프린터로 바로 급송',
+    minCost: 50000, maxCost: 90000,
+    focus: [0.16, 0.58, 0.28], ring: [0.16, 0.50, 0.26], ringR: 0.16,
+    cam: [0.36, 0.78, 1.04], target: [0.18, 0.58, 0.26]
+  },
+  {
+    id: 'dryBoxes', cat: '진동·바닥·필라멘트 방습', priority: 'must',
+    name: '밀폐 드라이박스 2개 + 실리카겔 + 제습제 + 온습도계',
+    spec: '실리콘 패킹 밀폐함 2ea(1단) + 제습제 + 2단 디지털 온습도계',
+    why: '타워 1단(바닥 15cm 이격)에 스풀을 습도 20~30% 이하로 방습 보관 & 상시 수치 확인',
+    minCost: 30000, maxCost: 60000,
+    focus: [0.26, 0.30, 0.26], ring: [0.26, 0.19, 0.26], ringR: 0.24,
+    cam: [0.42, 0.56, 1.12], target: [0.26, 0.32, 0.26]
+  },
+
+  // Category 4: 전원·화재 안전 (3)
+  {
+    id: 'powerStrip', cat: '전원·화재 안전', priority: 'must',
+    name: 'KS 16A 개별스위치 서지 멀티탭 + 천장 우회 PVC 몰딩',
+    spec: 'KS 16A 4구 개별스위치 · 보일러 콘센트→천장→좌측 뒤코너→타워 우측 거치',
+    why: '보일러 연통·가스관·롤스크린을 피해 천장 상단으로 안전 우회 배선 후 타워 측면에 깔끔 고정',
+    minCost: 25000, maxCost: 40000,
+    focus: [0.53, 0.72, 0.30], ring: [0.53, 0.72, 0.30], ringR: 0.14,
+    cam: [0.76, 1.08, 1.24], target: [0.50, 0.76, 0.30],
+    action: () => setBlindState(true)
+  },
+  {
+    id: 'smartPlug', cat: '전원·화재 안전', priority: 'rec',
+    name: 'KS 16A 스마트 플러그 (원격 차단)',
+    spec: 'KS 16A 고용량 · 전력 모니터링 · 타워 우측 멀티탭 직결',
+    why: 'Wi-Fi 원격 출력 중 내장 카메라·Bambu Handy로 이상 감지 시 앱으로 즉시 전원 차단',
+    minCost: 15000, maxCost: 25000,
+    focus: [0.57, 0.72, 0.26], ring: [0.57, 0.72, 0.26], ringR: 0.09,
+    cam: [0.78, 0.94, 0.96], target: [0.54, 0.72, 0.26],
+    action: () => setBlindState(true)
+  },
+  {
+    id: 'smokeDetector', cat: '전원·화재 안전', priority: 'must',
+    name: '천장 단독경보형 연기 감지기',
+    spec: '무선 10년 배터리 · 천장 중앙(타워·보일러 사이) 부착',
+    why: '소형 창고 원격 출력 및 보일러 인접 공간의 초기 연기 감지·즉시 경보',
+    minCost: 10000, maxCost: 20000,
+    focus: [0.45, 2.30, 0.56], ring: [0.45, 2.28, 0.56], ringR: 0.12,
+    cam: [0.54, 1.42, 1.52], target: [0.45, 2.28, 0.58]
+  },
+
+  // Category 5: 후가공·청소·유지보수 공구 (4)
+  {
+    id: 'handVac', cat: '후가공·청소·유지보수 공구', priority: 'owned', owned: true,
+    name: '홈플래닛 무선 핸디 청소기 WL05 (보유)',
+    spec: '화이트 WL05/WL05A · 2023-12-23 구매(₩37,920) · 6,000Pa · 여과망+EPA E11 2중 물세척 · 벽걸이(Z=162)',
+    why: '필라멘트 찌꺼기(풒)·서포트 조각·선반 먼지 흡입에 충분 — 신규 구매 불필요! (건식 사포 초미세 분진만 회피·습식 유지, 물세척 후 완전 건조)',
+    price: '보유 중 (₩0)', minCost: 0, maxCost: 0,
+    focus: [0.07, 0.68, 1.62], ring: [0.07, 0.68, 1.62], ringR: 0.14,
+    cam: [0.72, 1.02, 2.22], target: [0.08, 0.68, 1.60]
+  },
+  {
+    id: 'wetSanding', cat: '후가공·청소·유지보수 공구', priority: 'must',
+    name: '실리콘 작업 매트 + 습식 사포(400~2000방) + 물통',
+    spec: '세이지그린 실리콘 매트 + 내수 사포 세트 + 물사포 볼 (장시간 물사포는 큰방·싱크대 활용)',
+    why: '건식 연마 대신 습식 물사포질로 미세 플라스틱 분진 비산을 근본 억제 (슬러리는 키친타월로 닦아 일반 쓰레기)',
+    minCost: 25000, maxCost: 45000,
+    focus: [0.14, 0.78, 0.94], ring: [0.14, 0.77, 0.94], ringR: 0.20,
+    cam: [0.70, 1.10, 1.62], target: [0.14, 0.76, 0.96],
+    action: () => setShelfState(true)
+  },
+  {
+    id: 'ppe', cat: '후가공·청소·유지보수 공구', priority: 'must',
+    name: '방진 마스크 + 보안경 + 벽걸이 슬림 홀더',
+    spec: 'KF94/N95·방진 마스크 + 보안경 + 창문 하단 벽걸이 레일(Z=138~168 · WL05 함께 거치)',
+    why: '서포트 제거·후가공 시 파편 및 분진 보호, 창문 하단 슬림 거치로 통로 방해 없이 즉시 착용',
+    minCost: 15000, maxCost: 25000,
+    focus: [0.07, 0.76, 1.45], ring: [0.07, 0.76, 1.45], ringR: 0.15,
+    cam: [0.72, 1.06, 2.12], target: [0.08, 0.76, 1.46]
+  },
+  {
+    id: 'toolsAndNozzle', cat: '후가공·청소·유지보수 공구', priority: 'must',
+    name: '0.2mm 노즐·정밀 니퍼·디버링 툴·IPA·레일 윤활유 (+ 좌측 풒 바스켓)',
+    spec: '타워 2단 공구 트레이 수납 · 0.2mm 노즐·IPA·레일 오일 + 첫 출력 풒 바스켓',
+    why: '시바견 초정밀 피규어 출력 및 북향 습기 대비 레일 방청·좌측 슬림 풒 바스켓 필수 구성',
+    minCost: 40000, maxCost: 60000,
+    focus: [0.38, 0.56, 0.24], ring: [0.38, 0.50, 0.24], ringR: 0.16,
+    cam: [0.62, 0.84, 1.02], target: [0.36, 0.54, 0.24]
+  }
+];
+
+// Floating 3D Callout Pin definitions
+const PIN_DEFS = [
+  { id: 'pin-a1', label: 'A1 mini 정면 (Wi-Fi 원격)', tone: 'cyan', pos: [0.30, 1.24, 0.30], itemId: 'paver', cam: [0.42, 1.16, 1.14], target: [0.28, 0.96, 0.28] },
+  { id: 'pin-duct', label: '(선택) 단거리 창문 배기', tone: 'cyan', pos: [0.12, 1.63, 0.45], itemId: 'duct' },
+  { id: 'pin-tent', label: '2면 개방 텐트', tone: 'cyan', pos: [0.50, 1.35, 0.49], itemId: 'tent' },
+  { id: 'pin-dryer', label: '2단 건조기·공구', tone: 'green', pos: [0.22, 0.68, 0.38], itemId: 'dryer' },
+  { id: 'pin-purifier', label: '삼성 소형 공기청정기 (보유)', tone: 'green', pos: [0.735, 0.62, 1.41], itemId: 'purifier' },
+  { id: 'pin-vac', label: '홈플래닛 WL05 (보유)', tone: 'green', pos: [0.08, 0.86, 1.62], itemId: 'handVac' },
+  { id: 'pin-stool', label: '접이식 스툴 (착석)', tone: 'green', pos: [0.36, 0.58, 1.04], itemId: 'stool' },
+  { id: 'pin-shelf', label: '접이식 보조 선반', tone: 'green', pos: [0.14, 0.81, 0.98], itemId: 'foldShelf' },
+  { id: 'pin-shoe', label: '5단 벽면 신발장 (창문간섭 0)', tone: 'amber', pos: [0.18, 1.48, 2.09], itemId: 'shoeCabinet' },
+  { id: 'pin-upper-shoe', label: '상부 자석 슈케이스 (+8~12켤레)', tone: 'amber', pos: [0.68, 1.88, 1.70], itemId: 'shoeCabinet', cam: [0.34, 1.44, 3.08], target: [0.76, 1.72, 1.66], action: () => setUpperShoesState(true) },
+  { id: 'pin-blind', label: '방염 롤스크린 (보일러 전용)', tone: 'amber', pos: [0.66, 2.12, 0.68], itemId: 'blind' },
+  { id: 'pin-wire', label: '상단 우회 배선', tone: 'amber', pos: [0.46, 2.31, 0.82], itemId: 'powerStrip' },
+  { id: 'pin-smoke', label: '연기 감지기', tone: 'rose', pos: [0.45, 2.24, 0.56], itemId: 'smokeDetector' },
+  { id: 'pin-boiler', label: '보일러 (41cm 이격)', tone: 'amber', pos: [0.78, 1.68, 0.46], itemId: null, cam: [0.24, 1.36, 1.66], target: [0.78, 1.34, 0.54], action: () => setBlindState(true) }
+];
+
+const pinNodes = PIN_DEFS.map((def) => {
+  const el = document.createElement('button');
+  el.className = 'pin-label';
+  el.innerHTML = `<span class="pin-dot ${def.tone}"></span><span>${def.label}</span>`;
+  el.addEventListener('click', () => {
+    if (def.action) def.action();
+    if (def.itemId) {
+      selectChecklistItem(def.itemId, true, def.cam, def.target);
+    } else if (def.cam && def.target) {
+      flyTo(def.cam, def.target);
+      pulseHighlightAt(def.pos, 0.22);
+      setActiveCamBtn(null);
+      updateLegend(`<b>선택:</b> ${def.label} · 우측 벽돌벽 기존 설비 (타워 우측 41cm 완전 이격 · 점검 여유 확보)`);
+    }
+  });
+  labelsLayer.appendChild(el);
+  return { def, el, vec: new THREE.Vector3(...def.pos) };
+});
+
+// ============================================================================
+// 9. STATE & INTERACTIVE CONTROLS
+// ============================================================================
+let currentCamPreset = 'door';
+let blindUp = true;
+let blindDropCurrent = 0.16;
+let blindDropTarget = 0.16;
+
+// Tent states: 0 = 'open' (앞+옆 개방), 1 = 'exhaust' (덕트 배기), 2 = 'closed' (완전 밀폐)
+const TENT_MODES = [
+  { key: 'open', label: '⛺ 텐트: 앞+옆 개방', short: '앞+옆 개방 (작업·여름)', frontDrop: 0.05, rightDrop: 0.05 },
+  { key: 'exhaust', label: '⛺ 텐트: 외풍차단/배기', short: '외풍차단·약풍공청/덕트(선택)', frontDrop: 0.72, rightDrop: 1.0 },
+  { key: 'closed', label: '⛺ 텐트: 완전 밀폐', short: '완전 밀폐 (미사용 방진)', frontDrop: 1.0, rightDrop: 1.0 }
+];
+let tentModeIdx = 0;
+let frontFlapCur = 0.05;
+let rightFlapCur = 0.05;
+
+// Folding Stool state (default DEPLOYED so user immediately sees comfortable sitting!)
+let stoolDeployed = true;
+let stoolFoldCur = 0; // 0 = deployed, 1 = folded flat against left wall
+
+// Fold-Down Side Work Shelf state (default FOLDED flat so corridor feels WIDE OPEN!)
+let shelfOpen = false;
+let shelfOpenCur = 0; // 0 = folded flat (4cm), 1 = unfolded (26cm)
+
+let floorTilesOn = true;
+let purifierOn = true;
+let upperShoeRackOn = true;
+let printAnimOn = true;
+let labelsOn = true;
+let selectedItemId = null;
+
+let checkedMap = {};
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) checkedMap = JSON.parse(saved) || {};
+} catch {
+  checkedMap = {};
+}
+// Pre-check verified owned items (보유 중 · ₩0) by default on fresh load
+CHECKLIST_ITEMS.forEach((it) => {
+  if (it.owned && checkedMap[it.id] === undefined) {
+    checkedMap[it.id] = true;
+  }
+});
+function saveChecked() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+function formatMan(won) {
+  const man = won / 10000;
+  return Number.isInteger(man) ? String(man) : String(Number(man.toFixed(1)));
+}
+function formatCostRange(minCost, maxCost, spaced = false) {
+  if (minCost === 0 && maxCost === 0) return '보유 중 (₩0)';
+  const sep = spaced ? ' ~ ' : '~';
+  return `약 ${formatMan(minCost)}${sep}${formatMan(maxCost)}만원`;
+}
+
+function flyTo(camPos, targetPos, duration = 0.68) {
+  camAnim = {
+    t: 0,
+    dur: duration,
+    startPos: camera.position.clone(),
+    endPos: new THREE.Vector3(...camPos),
+    startTarget: controls.target.clone(),
+    endTarget: new THREE.Vector3(...targetPos)
+  };
+}
+
+function setActiveCamBtn(preset) {
+  currentCamPreset = preset;
+  ['door', 'printer', 'shoe', 'boiler', 'top'].forEach((k) => {
+    const el = document.getElementById(`cam-${k}`);
+    if (el) el.classList.toggle('active', k === preset);
+  });
+}
+
+function updateLegend(customHtml = null) {
+  const el = document.getElementById('statusLegend');
+  if (customHtml) {
+    el.innerHTML = customHtml;
+    return;
+  }
+  const presetNames = {
+    door: '입구(사진각도)',
+    printer: '정면 3단 타워·방진 텐트',
+    shoe: '5단 벽면 신발장 + 상부 슈케이스·동선',
+    boiler: '보일러(41cm 이격)·롤스크린',
+    top: '탑뷰 단면 (170cm 통로 치수)'
+  };
+  const viewTxt = presetNames[currentCamPreset] || '자유 시점';
+  const blindTxt = blindUp ? '롤스크린 올림' : '롤스크린 내림';
+  const tentTxt = TENT_MODES[tentModeIdx].short;
+  const stoolTxt = stoolDeployed ? '스툴 펼침(착석)' : '스툴 접기(통로 최대화)';
+  const shelfTxt = shelfOpen ? '접이선반 펼침(후가공)' : '접이선반 접힘(4cm)';
+  const purifierTxt = purifierOn ? '삼성 공청기(보유) ON' : '삼성 공청기(보유) OFF';
+  el.innerHTML = `<b>시점:</b> ${viewTxt} · <b>텐트:</b> ${tentTxt} · <b>${stoolTxt}</b> · ${shelfTxt} · ${purifierTxt} · ${blindTxt}`;
+}
+
+function setBlindState(up) {
+  blindUp = up;
+  blindDropTarget = blindUp ? 0.16 : 2.06;
+  const btn = document.getElementById('btnBlind');
+  btn.textContent = blindUp ? '🪟 롤스크린: 올림' : '🪟 롤스크린: 내림';
+  btn.classList.toggle('cyan-active', !blindUp);
+  updateLegend();
+}
+
+function setStoolState(deployed) {
+  stoolDeployed = deployed;
+  const btn = document.getElementById('btnStool');
+  btn.textContent = stoolDeployed ? '🪑 스툴: 펼침(앉기)' : '🪑 스툴: 접기(비움)';
+  btn.classList.toggle('active', stoolDeployed);
+  updateLegend();
+}
+
+function setShelfState(open) {
+  shelfOpen = open;
+  const btn = document.getElementById('btnShelf');
+  btn.textContent = shelfOpen ? '🪵 접이선반: 펼침' : '🪵 접이선반: 접힘';
+  btn.classList.toggle('cyan-active', shelfOpen);
+  updateLegend();
+}
+
+function setFloorTilesState(on) {
+  floorTilesOn = on;
+  floorTileGroup.visible = floorTilesOn;
+  const btn = document.getElementById('btnFloor');
+  btn.textContent = floorTilesOn ? '🧱 바닥매트: ON' : '🧱 바닥매트: OFF';
+  btn.classList.toggle('active', floorTilesOn);
+  updateLegend();
+}
+
+function setPurifierState(on) {
+  purifierOn = on;
+  purifierGroup.visible = purifierOn;
+  const btn = document.getElementById('btnPurifier');
+  btn.textContent = purifierOn ? '💨 공청기(보유): ON' : '💨 공청기(보유): OFF';
+  btn.classList.toggle('active', purifierOn);
+  updateLegend();
+}
+
+function setUpperShoesState(on) {
+  upperShoeRackOn = on;
+  upperShoeRackGroup.visible = upperShoeRackOn;
+  topUpperShoeBadge.visible = upperShoeRackOn;
+  const btn = document.getElementById('btnUpperShoes');
+  btn.textContent = upperShoeRackOn ? '📦 상부 슈케이스: ON' : '📦 상부 슈케이스: OFF';
+  btn.classList.toggle('active', upperShoeRackOn);
+  updateLegend();
+}
+
+window.setCam = (preset) => {
+  setActiveCamBtn(preset);
+  if (preset === 'door') {
+    flyTo([0.56, 1.36, 3.08], [0.42, 0.90, 0.92]);
+  } else if (preset === 'printer') {
+    flyTo([0.42, 1.18, 1.24], [0.26, 0.88, 0.28]);
+  } else if (preset === 'shoe') {
+    flyTo([0.54, 1.16, 3.96], [0.45, 1.06, 1.65]);
+  } else if (preset === 'boiler') {
+    if (!blindUp) setBlindState(true);
+    flyTo([0.24, 1.36, 1.66], [0.78, 1.32, 0.56]);
+  } else if (preset === 'top') {
+    flyTo([0.50, 3.46, 1.88], [0.46, 0.52, 1.16]);
+  }
+  updateLegend();
+};
+
+window.toggleBlind = () => setBlindState(!blindUp);
+window.toggleStool = () => setStoolState(!stoolDeployed);
+window.toggleShelf = () => setShelfState(!shelfOpen);
+
+window.cycleTent = () => {
+  tentModeIdx = (tentModeIdx + 1) % TENT_MODES.length;
+  const mode = TENT_MODES[tentModeIdx];
+  const btn = document.getElementById('btnTent');
+  btn.textContent = mode.label;
+  btn.classList.toggle('cyan-active', tentModeIdx === 0 || tentModeIdx === 1);
+  btn.classList.toggle('active', tentModeIdx === 2);
+  updateLegend();
+};
+
+window.toggleFloorTiles = () => setFloorTilesState(!floorTilesOn);
+window.togglePurifier = () => setPurifierState(!purifierOn);
+window.toggleUpperShoes = () => setUpperShoesState(!upperShoeRackOn);
+
+window.togglePrintAnim = () => {
+  printAnimOn = !printAnimOn;
+  const btn = document.getElementById('btnPrintAnim');
+  btn.textContent = printAnimOn ? '⚙️ 출력동작: ON' : '⚙️ 출력동작: OFF';
+  btn.classList.toggle('active', printAnimOn);
+};
+
+window.toggleLabels = () => {
+  labelsOn = !labelsOn;
+  labelsLayer.style.display = labelsOn ? 'block' : 'none';
+  const btn = document.getElementById('btnLabels');
+  btn.textContent = labelsOn ? '🏷️ 3D 라벨: ON' : '🏷️ 3D 라벨: OFF';
+  btn.classList.toggle('active', labelsOn);
+};
+
+function setSidePanelOpen(open) {
+  const panel = document.getElementById('sidePanel');
+  panel.classList.toggle('collapsed', !open);
+  document.body.classList.toggle('panel-open', open);
+}
+
+window.toggleSidePanel = () => {
+  const panel = document.getElementById('sidePanel');
+  setSidePanelOpen(panel.classList.contains('collapsed'));
+};
+
+// ============================================================================
+// 10. RENDER COLLAPSIBLE CHECKLIST SIDE PANEL
+// ============================================================================
+function renderChecklist() {
+  const body = document.getElementById('spBody');
+  const cats = [...new Set(CHECKLIST_ITEMS.map((i) => i.cat))];
+
+  let mustMin = 0;
+  let mustMax = 0;
+  let mustCount = 0;
+  let newMin = 0;
+  let newMax = 0;
+  let newCount = 0;
+  let ownedCount = 0;
+  let doneCount = 0;
+
+  CHECKLIST_ITEMS.forEach((it) => {
+    if (it.owned) {
+      ownedCount += 1;
+    } else {
+      newMin += it.minCost;
+      newMax += it.maxCost;
+      newCount += 1;
+      if (it.priority === 'must') {
+        mustMin += it.minCost;
+        mustMax += it.maxCost;
+        mustCount += 1;
+      }
+    }
+    if (checkedMap[it.id]) doneCount += 1;
+  });
+
+  const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
+  document.getElementById('spProgressText').innerHTML = `<b>${doneCount} / ${CHECKLIST_ITEMS.length}</b> 준비 완료 (${pct}%)`;
+  document.getElementById('spOwnedPill').textContent = `보유 ${ownedCount}종 ₩0`;
+  document.getElementById('spMustCount').textContent = String(mustCount);
+  document.getElementById('spMustBudget').textContent = formatCostRange(mustMin, mustMax, true);
+  document.getElementById('spNewCount').textContent = String(newCount);
+  document.getElementById('spTotalBudget').textContent = formatCostRange(newMin, newMax, true);
+  document.getElementById('spProgressFill').style.width = `${pct}%`;
+  document.getElementById('btnSidePanel').textContent = `📋 준비물 (${doneCount}/${CHECKLIST_ITEMS.length})`;
+
+  body.innerHTML = '';
+  cats.forEach((catName) => {
+    const items = CHECKLIST_ITEMS.filter((i) => i.cat === catName);
+    const catDone = items.filter((i) => checkedMap[i.id]).length;
+
+    const block = document.createElement('div');
+    block.className = 'cat-block';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'cat-header';
+    hdr.innerHTML = `<span>${catName}</span><span class="cat-count">${catDone}/${items.length}</span>`;
+    block.appendChild(hdr);
+
+    items.forEach((item) => {
+      const isChecked = !!checkedMap[item.id];
+      const isSel = selectedItemId === item.id;
+      const badgeLabel = item.priority === 'owned'
+        ? '보유 ₩0'
+        : item.priority === 'must'
+          ? '필수'
+          : item.priority === 'rec'
+            ? '권장'
+            : '선택';
+      const priceText = item.price || formatCostRange(item.minCost, item.maxCost, false);
+
+      const card = document.createElement('div');
+      card.className = `item-card${item.owned ? ' owned-card' : ''}${isChecked ? ' checked' : ''}${isSel ? ' selected' : ''}`;
+      card.dataset.id = item.id;
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'item-check';
+      cb.checked = isChecked;
+      cb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        checkedMap[item.id] = cb.checked;
+        saveChecked();
+        renderChecklist();
+      });
+
+      const main = document.createElement('div');
+      main.className = 'item-main';
+      main.innerHTML = `
+        <div class="item-top">
+          <div class="item-name">${item.name}</div>
+          <span class="badge ${item.priority}">${badgeLabel}</span>
+        </div>
+        <div class="item-spec">${item.spec}</div>
+        <div class="item-why">${item.why}</div>
+        <div class="item-foot">
+          <span class="item-price${item.owned ? ' is-owned' : ''}">${priceText}</span>
+          <span class="item-fly">🎯 3D 보기</span>
+        </div>
+      `;
+
+      card.appendChild(cb);
+      card.appendChild(main);
+      card.addEventListener('click', () => selectChecklistItem(item.id, false));
+      block.appendChild(card);
+    });
+
+    body.appendChild(block);
+  });
+}
+
+function selectChecklistItem(itemId, scrollCardIntoView = false, overrideCam = null, overrideTarget = null) {
+  const item = CHECKLIST_ITEMS.find((i) => i.id === itemId);
+  if (!item) return;
+  selectedItemId = itemId;
+  if (item.action) item.action();
+  setActiveCamBtn(null);
+  flyTo(overrideCam || item.cam, overrideTarget || item.target);
+  pulseHighlightAt(item.ring || item.focus, item.ringR || 0.16);
+  const priceText = item.price || formatCostRange(item.minCost, item.maxCost, false);
+  updateLegend(`<b>선택 항목:</b> ${item.name} · <span style="color:#bae6fd">${item.spec}</span> · <b style="color:${item.owned ? '#6ee7b7' : '#86efac'}">${priceText}</b>`);
+
+  pinNodes.forEach(({ def, el }) => {
+    el.classList.toggle('selected', def.itemId === itemId);
+  });
+  document.querySelectorAll('.item-card').forEach((card) => {
+    const match = card.dataset.id === itemId;
+    card.classList.toggle('selected', match);
+    if (match && scrollCardIntoView) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+}
+
+// ============================================================================
+// 11. INITIAL VIEW & ANIMATION LOOP
+// ============================================================================
+renderChecklist();
+setSidePanelOpen(window.innerWidth >= 1120);
+
+// Initial doorway photo-angle view (immediately showcases open corridor + slim shoe cabinet + stool + front-facing tower!)
+camera.position.set(0.56, 1.36, 3.08);
+controls.target.set(0.42, 0.90, 0.92);
+controls.update();
+updateLegend();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+const clock = new THREE.Clock();
+const projVec = new THREE.Vector3();
+const stoolPinNode = pinNodes.find((p) => p.def.id === 'pin-stool');
+
+function updatePinOverlays() {
+  if (!labelsOn) return;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const camPos = camera.position;
+
+  for (let i = 0; i < pinNodes.length; i++) {
+    const { def, el, vec } = pinNodes[i];
+    if (
+      (def.id === 'pin-smoke' && !ceilingGroup.visible) ||
+      (def.id === 'pin-upper-shoe' && !upperShoeRackOn) ||
+      (def.id === 'pin-purifier' && !purifierOn)
+    ) {
+      el.style.display = 'none';
+      continue;
+    }
+    projVec.copy(vec).project(camera);
+    const inFront = projVec.z >= -1 && projVec.z <= 1;
+    const x = (projVec.x * 0.5 + 0.5) * w;
+    const y = (-projVec.y * 0.5 + 0.5) * h;
+    const inBounds = x > 28 && x < w - 28 && y > 54 && y < h - 36;
+    if (inFront && inBounds && camPos.distanceTo(vec) < 6.4) {
+      el.style.display = 'inline-flex';
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+    } else {
+      el.style.display = 'none';
+    }
+  }
+}
+
+(function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const elapsed = clock.elapsedTime;
+
+  // 1. Smooth camera fly-to easing
+  if (camAnim) {
+    camAnim.t += dt;
+    const raw = Math.min(camAnim.t / camAnim.dur, 1);
+    const ease = 1 - Math.pow(1 - raw, 3);
+    camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+    controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+    if (raw >= 1) camAnim = null;
+  }
+
+  // 2. Automatic ceiling cutaway & floor clearance dimensions in Top Cutaway mode
+  const isTopCutaway = currentCamPreset === 'top' || camera.position.y >= 2.26;
+  ceilingGroup.visible = !isTopCutaway;
+  topDimGroup.visible = isTopCutaway;
+
+  // 3. Smooth Flame-Retardant Roller Blind animation
+  blindDropCurrent += (blindDropTarget - blindDropCurrent) * Math.min(1, dt * 6.5);
+  const topAnchorY = 2.244;
+  blindFabricMesh.scale.y = Math.max(0.04, blindDropCurrent);
+  blindFabricMesh.position.set(blindX, topAnchorY - blindDropCurrent / 2, blindCenterZ);
+  blindWeightBar.position.set(blindX, topAnchorY - blindDropCurrent - 0.010, blindCenterZ);
+
+  // 4. Smooth 2-Side Tent Flap animation (Front +Z & Right +X)
+  const tMode = TENT_MODES[tentModeIdx];
+  frontFlapCur += (tMode.frontDrop - frontFlapCur) * Math.min(1, dt * 7.0);
+  rightFlapCur += (tMode.rightDrop - rightFlapCur) * Math.min(1, dt * 7.0);
+
+  frontFlap.sheet.scale.y = Math.max(0.001, frontFlapCur);
+  frontFlap.sheet.visible = frontFlapCur > 0.07;
+  frontFlap.rollGroup.visible = frontFlapCur < 0.94;
+  const fRollR = 0.55 + (1 - frontFlapCur) * 0.65;
+  frontFlap.roll.scale.set(fRollR, 1, fRollR);
+
+  rightFlap.sheet.scale.y = Math.max(0.001, rightFlapCur);
+  rightFlap.sheet.visible = rightFlapCur > 0.07;
+  rightFlap.rollGroup.visible = rightFlapCur < 0.94;
+  const rRollR = 0.55 + (1 - rightFlapCur) * 0.65;
+  rightFlap.roll.scale.set(rRollR, 1, rRollR);
+
+  // 5. Articulated Folding Work Stool animation (deployed X=0.36 <-> folded flat against left wall X=0.090)
+  const stoolTarget = stoolDeployed ? 0 : 1;
+  stoolFoldCur += (stoolTarget - stoolFoldCur) * Math.min(1, dt * 7.0);
+  const legAng = (1 - stoolFoldCur) * 0.48 + stoolFoldCur * 0.06;
+  const halfH = stoolHalfL * Math.cos(legAng);
+  const halfSpreadX = stoolHalfL * Math.sin(legAng);
+  stoolGroup.position.x = 0.36 * (1 - stoolFoldCur) + 0.090 * stoolFoldCur;
+  stoolFrameA.position.y = halfH;
+  stoolFrameB.position.y = halfH;
+  stoolFrameA.rotation.z = legAng;
+  stoolFrameB.rotation.z = -legAng;
+  stoolPivotAxle.position.y = halfH;
+  // Hinged oak seat sits flat at top when deployed, folds vertically downward when tucked against wall
+  const seatPivotX = -0.15 * (1 - stoolFoldCur) + (halfSpreadX + 0.012) * stoolFoldCur;
+  stoolSeatPivot.position.set(seatPivotX, halfH * 2, 0);
+  stoolSeatPivot.rotation.z = stoolFoldCur * (-Math.PI / 2 + 0.04);
+  if (stoolPinNode) {
+    stoolPinNode.vec.set(stoolGroup.position.x, 0.58, 1.04);
+  }
+
+  // 6. Articulated Wall-Mounted Fold-Down Side Work Shelf (default FOLDED 4cm <-> UNFOLDED 26cm!)
+  const shelfTarget = shelfOpen ? 1 : 0;
+  shelfOpenCur += (shelfTarget - shelfOpenCur) * Math.min(1, dt * 7.0);
+  shelfPivotGroup.rotation.z = -(1 - shelfOpenCur) * (Math.PI / 2);
+  shelfStrutsGroup.visible = shelfOpenCur > 0.25;
+  shelfStrutsGroup.scale.set(Math.max(0.01, shelfOpenCur), Math.max(0.01, shelfOpenCur), 1);
+  const itemsFactor = Math.max(0, (shelfOpenCur - 0.72) / 0.28);
+  shelfItemsGroup.visible = itemsFactor > 0.02;
+  shelfItemsGroup.scale.set(1, Math.max(0.01, itemsFactor), 1);
+
+  // 7. Live Bambu Lab A1 mini print motion (FACING +Z: bed slides in Z, toolhead glides in X, spinner spins around Z!)
+  if (printAnimOn && tentModeIdx !== 2) {
+    a1BedGroup.position.z = Math.sin(elapsed * 2.1) * 0.042;
+    a1Toolhead.position.x = 0.015 + Math.cos(elapsed * 3.1) * 0.036;
+    spinnerGroup.rotation.z += dt * 4.5;
+    nozzleLight.intensity = 0.45 + Math.sin(elapsed * 8.0) * 0.05;
+  } else {
+    a1BedGroup.position.z *= 0.92;
+    a1Toolhead.position.x += (0.015 - a1Toolhead.position.x) * 0.08;
+    nozzleLight.intensity = 0.12;
+  }
+
+  // Inline exhaust fan impeller + status LED
+  const fanSpeed = tentModeIdx === 1 ? 18 : tentModeIdx === 0 ? 7 : 0;
+  fanImpeller.rotation.z += dt * fanSpeed;
+  fanLedMat.color.setHex(tentModeIdx === 2 ? 0x334155 : tentModeIdx === 1 ? 0x22d3ee : 0x4ade80);
+
+  // Ceiling smoke detector subtle periodic red blink
+  const blink = (elapsed % 3.5) < 0.16;
+  smokeLedMat.color.setHex(blink ? 0xff2a2a : 0x551212);
+
+  // Air purifier gentle cyan breathing ring
+  if (purifierOn) {
+    const pulse = 0.65 + 0.35 * Math.sin(elapsed * 2.4);
+    purifierRing.material.color.setRGB(0.22 * pulse, 0.74 * pulse, 0.97 * pulse);
+  }
+
+  // 8. Pulsing cyan highlight ring around selected object
+  if (highlightGroup.visible) {
+    highlightTimer -= dt;
+    const wave = 1 + Math.sin(elapsed * 6.5) * 0.11;
+    hlRingOuter.scale.set(wave, wave, 1);
+    hlRingOuter.material.opacity = Math.min(0.92, Math.max(0, highlightTimer * 0.45));
+    hlDisc.material.opacity = Math.min(0.18, Math.max(0, highlightTimer * 0.08));
+    if (highlightTimer <= 0) {
+      highlightGroup.visible = false;
+    }
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+  updatePinOverlays();
+})();
+</script>
+</body>
+</html>

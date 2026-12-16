@@ -1,0 +1,2356 @@
+(() => {
+  'use strict';
+
+  const DATA = window.ZZEE_HOME_DATA;
+  const CAMPING = window.ZZEE_CAMPING_DATA || DATA?.camping;
+  if (!DATA || !CAMPING) return;
+
+  // =========================================================================
+  // 1. ShoppingMath (exact preserved moving-plan calculation rules)
+  // =========================================================================
+  const finite = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+  const eligible = (item) => !['owned', 'family'].includes(item.kind);
+  const optionFor = (item, saved) =>
+    item.options.find((option) => option.id === saved?.optionId) ||
+    item.options.find((option) => option.id === item.defaultOption) ||
+    item.options[0];
+
+  function calculateMoving(items, movingState = {}) {
+    const result = {
+      selected: 0,
+      goodsMin: 0,
+      goodsMax: 0,
+      shippingMin: 0,
+      shippingMax: 0,
+      unknownGoods: 0,
+      unknownShipping: 0,
+    };
+    for (const item of items) {
+      const saved = movingState[item.id];
+      if (!eligible(item) || !(saved?.selected ?? item.selected)) continue;
+      const option = optionFor(item, saved);
+      result.selected += 1;
+      if (finite(option.priceMin) && finite(option.priceMax)) {
+        result.goodsMin += option.priceMin;
+        result.goodsMax += option.priceMax;
+      } else {
+        result.unknownGoods += 1;
+      }
+      if (finite(option.shippingMin) && finite(option.shippingMax)) {
+        result.shippingMin += option.shippingMin;
+        result.shippingMax += option.shippingMax;
+      } else {
+        if (finite(option.shippingMin)) {
+          result.shippingMin += option.shippingMin;
+          result.shippingMax += option.shippingMin;
+        }
+        result.unknownShipping += 1;
+      }
+    }
+    return {
+      ...result,
+      totalMin: result.goodsMin + result.shippingMin,
+      totalMax: result.goodsMax + result.shippingMax,
+    };
+  }
+
+  function purchaseScenarios(items, movingState = {}) {
+    const cartState = {};
+    const mainState = {};
+    const extraState = {};
+    const allState = {};
+    for (const item of items) {
+      const isPurchase = eligible(item) && item.budgetRole !== 'readiness';
+      const isExtra = item.budgetRole === 'extra';
+      const optionId = optionFor(item, movingState[item.id]).id;
+      cartState[item.id] = { selected: item.kind === 'cart', optionId: item.defaultOption };
+      mainState[item.id] = { selected: isPurchase && !isExtra, optionId };
+      extraState[item.id] = { selected: isPurchase && isExtra, optionId };
+      allState[item.id] = { selected: isPurchase, optionId };
+    }
+    return {
+      cart: calculateMoving(items, cartState),
+      main: calculateMoving(items, mainState),
+      extras: calculateMoving(items, extraState),
+      all: calculateMoving(items, allState),
+    };
+  }
+
+  window.ShoppingMath = { calculate: calculateMoving, eligible, optionFor, purchaseScenarios };
+
+  // =========================================================================
+  // 2. Utilities, Formatting & Escaping
+  // =========================================================================
+  const nf = new Intl.NumberFormat('ko-KR');
+  const esc = (text) =>
+    String(text ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+    );
+
+  const safeHttpUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+  const safeAssetUrl = (url) =>
+    typeof url === 'string' &&
+    (/^https?:\/\//i.test(url.trim()) || /^\.\/[a-zA-Z0-9._/\-?=&%]+$/.test(url.trim()));
+
+  const renderStrongText = (raw) =>
+    String(raw ?? '')
+      .split(/(<strong>.*?<\/strong>)/gi)
+      .map((part) => {
+        const m = /^<strong>(.*?)<\/strong>$/i.exec(part);
+        return m ? `<strong>${esc(m[1])}</strong>` : esc(part);
+      })
+      .join('');
+
+  const moneyRange = (min, max) => {
+    if (!finite(min) || !finite(max)) return '확인 필요';
+    return min === max ? `${nf.format(min)}원` : `${nf.format(min)}~${nf.format(max)}원`;
+  };
+
+  const moneyOne = (val) => (val == null || !Number.isFinite(val) ? '확인 필요' : `${nf.format(val)}원`);
+
+  const formatUsd = (val) => {
+    if (!val) return '';
+    return Number.isInteger(val) ? `$${val}` : `$${val.toFixed(2)}`;
+  };
+
+  const compactKrw = (val) => {
+    if (typeof val !== 'number' || !Number.isFinite(val) || val <= 0) return '-';
+    if (val >= 10000) {
+      const m = val / 10000;
+      const rounded = Math.round(m * 10) / 10;
+      return `₩${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}만`;
+    }
+    if (val >= 1000) {
+      const k = val / 1000;
+      const rounded = Math.round(k * 10) / 10;
+      return `₩${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}천`;
+    }
+    return `₩${nf.format(val)}`;
+  };
+
+  const weightNumber = (w) => Number(String(w || '').replace(/[^0-9.]/g, '')) || 0;
+  const priceNumber = (p) => Number(String(p || '').replace(/[^0-9]/g, '')) || 0;
+  const won = (v) => (v ? `₩${nf.format(v)}` : '-');
+  const gram = (v) => (v >= 1000 ? `${(v / 1000).toFixed(2)}kg` : `${Math.round(v)}g`);
+
+  const compactCampingPrice = (price) => {
+    const v = priceNumber(price);
+    return v ? compactKrw(v) : '-';
+  };
+
+  const brandMark = (brand) => {
+    const clean = String(brand || '').replace(/\s+by\s+.*/i, '').trim();
+    if (!clean) return 'ITEM';
+    if (clean.length <= 10) return clean;
+    return clean
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 4)
+      .toUpperCase();
+  };
+
+  const shortSize = (str) => {
+    if (!str) return '-';
+    return String(str).split('·')[0].split(';')[0].trim().slice(0, 14) || '-';
+  };
+
+  // Minimal clean SVG icon by category for monogram fallback tiles
+  function categoryIconSvg(category) {
+    const c = String(category || '').toLowerCase();
+    if (/침실|sleep/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 14h18"/><path d="M7 10V8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg>';
+    }
+    if (/가전|화면|power|lighting|lantern|headlamp|speaker/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+    }
+    if (/냄비|팬|주방|cook|kitchen|fire/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"/><path d="M2 11h20M9 7v2M15 7v2"/></svg>';
+    }
+    if (/칼|도마|tools/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+    }
+    if (/shelter|캠핑|tent/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 12v8"/></svg>';
+    }
+    if (/backpack|보관|드레스룸|수납|cooler|wagon/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M4 11h16"/></svg>';
+    }
+    if (/카메라|camera/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M9 15h6"/></svg>';
+  }
+
+  function mediaTileHtml({ img, fallbackImg, alt, category, badge, dark = false }) {
+    const validImg = safeAssetUrl(img) ? img : safeAssetUrl(fallbackImg) ? fallbackImg : '';
+    const validFb = safeAssetUrl(fallbackImg) && fallbackImg !== validImg ? fallbackImg : '';
+    return `<div class="gear-image${dark ? ' is-dark' : ''}">
+      ${
+        validImg
+          ? `<img src="${esc(validImg)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-src="${esc(validFb)}" data-img-guard="1" />`
+          : ''
+      }
+      <div class="img-monogram"${validImg ? ' hidden' : ''}>
+        ${categoryIconSvg(category)}
+        <span>${esc(category || badge || 'ITEM')}</span>
+      </div>
+      ${badge ? `<span class="brand-logo" title="${esc(badge)}">${esc(badge)}</span>` : ''}
+    </div>`;
+  }
+
+  function bindImageGuards(root) {
+    if (!root) return;
+    root.querySelectorAll('img[data-img-guard]').forEach((img) => {
+      const onErr = () => {
+        const fbSrc = img.dataset.fallbackSrc;
+        if (fbSrc && img.getAttribute('src') !== fbSrc) {
+          img.dataset.fallbackSrc = '';
+          img.src = fbSrc;
+          return;
+        }
+        img.hidden = true;
+        const mono = img.nextElementSibling;
+        if (mono && mono.classList.contains('img-monogram')) mono.hidden = false;
+      };
+      img.addEventListener('error', onErr);
+      if (img.complete && !img.naturalWidth) onErr();
+    });
+  }
+
+  // =========================================================================
+  // 3. Storage & Legacy Key Preservation (100% backward compatible)
+  // =========================================================================
+  const STORAGE_KEY = 'zzee-home-board-20261216-v1';
+  const LEGACY_MOVING_KEY = 'moving-shopping-20261120-v2';
+  const LEGACY_WISH_SAVED_KEY = 'zzee-wishlist-saved-v1';
+  const LEGACY_WISH_VARIANTS_KEY = 'zzee-wishlist-variants-v2';
+
+  const CAMPING_LOCAL_KEY = 'zzee-camping-local-gear';
+  const CAMPING_NOTES_KEY = 'zzee-camping-gear-notes';
+  const CAMPING_PACK_KEY = 'zzee-camping-pack-preview';
+
+  const movingItems = DATA.moving.items || [];
+  const kitchenItems = DATA.kitchen.items || [];
+  const wishlistItems = DATA.wishlist.items || [];
+  const baseCampingItems = CAMPING.items || [];
+  const requiredPackCategories = CAMPING.requiredPackCategories || [];
+  const printerGuide = DATA.printerGuide || {};
+  const legacyAliases = DATA.wishlist.legacySaveAliases || {};
+
+  const safeReadJSON = (key, fallback) => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  };
+
+  const safeWriteJSON = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {
+      // Page stays functional if storage is unavailable
+    }
+  };
+
+  function normalizeSavedIds(arr) {
+    if (!Array.isArray(arr)) return [];
+    return [...new Set(arr.map((id) => legacyAliases[id] || id).filter((id) => typeof id === 'string' && id))];
+  }
+
+  const VALID_TABS = ['moving', 'kitchen', 'wishlist', 'camping', 'printer'];
+  const CAMPING_SECTION_HASHES = {
+    'shared-gear': 'Shared Gear',
+    backpacking: 'Backpacking',
+    'auto-camping': 'Auto Camping',
+  };
+
+  function resolveTabFromHash() {
+    const raw = window.location.hash.replace(/^#/, '').trim();
+    if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
+    if (CAMPING_SECTION_HASHES[raw]) return { tab: 'camping', section: raw };
+    return { tab: null, section: null };
+  }
+
+  function loadBoardState() {
+    const state = {
+      activeTab: 'moving',
+      moving: {},
+      kitchen: {},
+      wishlist: {
+        checked: {},
+        saved: [],
+        variants: {},
+        sonyLensIncluded: true,
+      },
+      printerChecklist: {},
+      notes: {},
+    };
+
+    const unified = safeReadJSON(STORAGE_KEY, null);
+    let legacyMoving = {};
+    let legacySaved = [];
+    let legacyVariants = {};
+    if (!unified) {
+      legacyMoving = safeReadJSON(LEGACY_MOVING_KEY, {}) || {};
+      legacySaved = safeReadJSON(LEGACY_WISH_SAVED_KEY, []) || [];
+      legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
+    }
+
+    const srcMoving = unified?.moving || legacyMoving;
+    for (const item of movingItems) {
+      const saved = srcMoving[item.id];
+      state.moving[item.id] = {
+        selected: eligible(item) && (typeof saved?.selected === 'boolean' ? saved.selected : Boolean(item.selected)),
+        optionId: item.options.some((o) => o.id === saved?.optionId) ? saved.optionId : item.defaultOption,
+      };
+    }
+
+    const srcKitchen = unified?.kitchen || {};
+    for (const item of kitchenItems) {
+      state.kitchen[item.id] =
+        typeof srcKitchen[item.id] === 'boolean' ? srcKitchen[item.id] : item.include !== false;
+    }
+
+    const srcWish = unified?.wishlist;
+    state.wishlist.saved = normalizeSavedIds(srcWish ? srcWish.saved : legacySaved);
+    state.wishlist.sonyLensIncluded =
+      typeof srcWish?.sonyLensIncluded === 'boolean' ? srcWish.sonyLensIncluded : true;
+    const srcVariants = srcWish?.variants || legacyVariants || {};
+    for (const item of wishlistItems) {
+      state.wishlist.checked[item.id] = Boolean(srcWish?.checked?.[item.id]);
+      if (item.variantGroup && Array.isArray(item.variants)) {
+        const chosen = srcVariants[item.variantGroup];
+        const valid = item.variants.some((v) => v.id === chosen);
+        state.wishlist.variants[item.variantGroup] = valid ? chosen : item.defaultVariant || item.variants[0].id;
+      }
+    }
+
+    const srcChecklist = unified?.printerChecklist || {};
+    for (const entry of printerGuide.checklist || []) {
+      state.printerChecklist[entry.id] = Boolean(srcChecklist[entry.id]);
+    }
+
+    state.notes = unified?.notes && typeof unified.notes === 'object' ? { ...unified.notes } : {};
+
+    const hashInfo = resolveTabFromHash();
+    if (hashInfo.tab) {
+      state.activeTab = hashInfo.tab;
+    } else if (VALID_TABS.includes(unified?.activeTab)) {
+      state.activeTab = unified.activeTab;
+    }
+
+    return state;
+  }
+
+  const state = loadBoardState();
+  const persistBoard = () => safeWriteJSON(STORAGE_KEY, state);
+
+  // Camping state (exact keys & migration from camping-inventory/index.html)
+  const isAsdTestItem = (gear) =>
+    [gear?.item, gear?.brand, gear?.category].some((v) => String(v || '').trim().toLowerCase() === 'asd');
+
+  let localCampingGear = (safeReadJSON(CAMPING_LOCAL_KEY, []) || []).filter((g) => g && !isAsdTestItem(g));
+  safeWriteJSON(CAMPING_LOCAL_KEY, localCampingGear);
+  let campingNotes = safeReadJSON(CAMPING_NOTES_KEY, {}) || {};
+  let selectedPackIds = new Set(safeReadJSON(CAMPING_PACK_KEY, []) || []);
+
+  Object.entries(CAMPING.migratedPackIds || {}).forEach(([from, to]) => {
+    if (selectedPackIds.has(from)) {
+      selectedPackIds.delete(from);
+      selectedPackIds.add(to);
+    }
+  });
+
+  const allCampingGear = () => [...baseCampingItems, ...localCampingGear];
+  const isBackpackingCandidate = (gear) => gear.section === 'Backpacking' || gear.section === 'Shared Gear';
+
+  function ensureDefaultPack() {
+    if (selectedPackIds.size) return;
+    allCampingGear()
+      .filter((g) => g.status === 'Owned' && isBackpackingCandidate(g))
+      .forEach((g) => selectedPackIds.add(g.id));
+    safeWriteJSON(CAMPING_PACK_KEY, [...selectedPackIds]);
+  }
+
+  function syncPackSelection() {
+    const packable = new Set(
+      allCampingGear()
+        .filter((g) => g.status === 'Owned' && isBackpackingCandidate(g))
+        .map((g) => g.id)
+    );
+    selectedPackIds = new Set([...selectedPackIds].filter((id) => packable.has(id)));
+    safeWriteJSON(CAMPING_PACK_KEY, [...selectedPackIds]);
+  }
+
+  ensureDefaultPack();
+
+  // =========================================================================
+  // 4. Filter / Sort State (per tab) & Active Modal Tracker
+  // =========================================================================
+  const filtersByTab = {
+    moving: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+    kitchen: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+    wishlist: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+    camping: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+  };
+
+  let openModalCtx = null; // { domain, id } | null
+
+  // =========================================================================
+  // 5. Domain Calculations
+  // =========================================================================
+  function getActiveWishView(item) {
+    if (item.variantGroup && Array.isArray(item.variants)) {
+      const vId = state.wishlist.variants[item.variantGroup] || item.defaultVariant;
+      const v = item.variants.find((x) => x.id === vId) || item.variants[0];
+      return {
+        ...item,
+        image: v.image,
+        alt: v.alt,
+        choice: v.choice,
+        categoryLabel: v.category,
+        title: v.title,
+        model: v.model,
+        priceLabel: v.priceLabel,
+        price: v.price,
+        priceKrw: v.priceKrw,
+        priceUsd: v.priceUsd,
+        original: v.original,
+        compare: v.compare,
+        reason: v.reason,
+        specs: v.specs,
+        watch: v.watch,
+        primary: v.primary,
+        secondary: v.secondary,
+        activeSaveId: v.saveId,
+        activeVariantId: v.id,
+      };
+    }
+    return { ...item, activeSaveId: item.saveId, activeVariantId: null };
+  }
+
+  function calculateKitchen() {
+    let selected = 0;
+    let total = 0;
+    for (const item of kitchenItems) {
+      if (!state.kitchen[item.id]) continue;
+      selected += 1;
+      if (finite(item.price)) total += item.price * (item.qty || 1);
+    }
+    return { selected, total };
+  }
+
+  function calculateWishlist() {
+    let selected = 0;
+    let krw = 0;
+    let usd = 0;
+    let sonyWithLens = false;
+    for (const item of wishlistItems) {
+      if (!state.wishlist.checked[item.id]) continue;
+      selected += 1;
+      const view = getActiveWishView(item);
+      if (typeof view.priceKrw === 'number') krw += view.priceKrw;
+      if (typeof view.priceUsd === 'number') usd += view.priceUsd;
+      if (item.bundle && state.wishlist.sonyLensIncluded) {
+        krw += item.bundle.priceKrw;
+        sonyWithLens = true;
+      }
+    }
+    return {
+      selected,
+      krw,
+      usd: Math.round(usd * 100) / 100,
+      savedCount: state.wishlist.saved.length,
+      sonyWithLens,
+    };
+  }
+
+  function calculateGrandSummary() {
+    const mv = calculateMoving(movingItems, state.moving);
+    const kt = calculateKitchen();
+    const wl = calculateWishlist();
+    const min = mv.totalMin + kt.total + wl.krw;
+    const max = mv.totalMax + kt.total + wl.krw;
+    const text = moneyRange(min, max) + (wl.usd > 0 ? ` + ${formatUsd(wl.usd)}` : '');
+    return { mv, kt, wl, totalCount: mv.selected + kt.selected + wl.selected, text };
+  }
+
+  // =========================================================================
+  // 6. Dynamic Single-Row Controls Configuration
+  // =========================================================================
+  const $controls = document.getElementById('controlsBar');
+  const $search = document.getElementById('searchInput');
+  const $primary = document.getElementById('filterPrimary');
+  const $secondary = document.getElementById('filterSecondary');
+  const $sort = document.getElementById('sortSelect');
+
+  function syncControlsForTab(tab) {
+    if (tab === 'printer') {
+      $controls.hidden = true;
+      return;
+    }
+    $controls.hidden = false;
+    const f = filtersByTab[tab];
+    $search.value = f.q;
+
+    if (tab === 'moving') {
+      $search.placeholder = '이사 품목, 모델, 구매처 검색';
+      const cats = [...new Set(movingItems.map((i) => i.category))];
+      $primary.innerHTML =
+        '<option value="all">전체 웨이브·카테고리</option>' +
+        '<optgroup label="구매 웨이브">' +
+        '<option value="wave:wave1">1차 구매 (큰 가구·핵심)</option>' +
+        '<option value="wave:wave2">2차 구매 (소품·생활)</option>' +
+        '<option value="wave:owned">보유 · 가족지원</option>' +
+        '</optgroup>' +
+        `<optgroup label="카테고리">${cats
+          .map((c) => `<option value="cat:${esc(c)}">${esc(c)}</option>`)
+          .join('')}</optgroup>`;
+      $secondary.innerHTML =
+        '<option value="all">전체 상태·구매처</option>' +
+        '<optgroup label="상태">' +
+        '<option value="st:selected">예산 담김</option>' +
+        '<option value="st:unselected">후보 (미선택)</option>' +
+        '<option value="st:owned">보유·가족</option>' +
+        '</optgroup>' +
+        '<optgroup label="구매처">' +
+        ['오늘의집', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
+        '</optgroup>';
+      $sort.innerHTML =
+        '<option value="default">웨이브순</option>' +
+        '<option value="price-asc">가격 낮은순</option>' +
+        '<option value="price-desc">가격 높은순</option>' +
+        '<option value="selected">담김 우선</option>';
+    } else if (tab === 'kitchen') {
+      $search.placeholder = '주방 품목, 브랜드, 규격 검색';
+      const cats = [...new Set(kitchenItems.map((i) => i.category))];
+      $primary.innerHTML =
+        '<option value="all">전체 카테고리</option>' +
+        cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      $secondary.innerHTML =
+        '<option value="all">전체 상태</option>' +
+        '<option value="checked">예산 담김</option>' +
+        '<option value="unchecked">예산 제외</option>' +
+        '<option value="st:selected">확정 선택</option>' +
+        '<option value="st:proposed">추천 후보</option>' +
+        '<option value="st:reserve">예비 후보</option>';
+      $sort.innerHTML =
+        '<option value="default">카테고리순</option>' +
+        '<option value="price-asc">가격 낮은순</option>' +
+        '<option value="price-desc">가격 높은순</option>' +
+        '<option value="selected">담김 우선</option>';
+    } else if (tab === 'wishlist') {
+      $search.placeholder = '위시 품목, 브랜드, 모델 검색';
+      const cats = (DATA.wishlist.categories || []).filter((c) => c.id !== 'all');
+      $primary.innerHTML =
+        '<option value="all">전체 카테고리</option>' +
+        cats.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+      $secondary.innerHTML =
+        '<option value="all">전체 상태</option>' +
+        '<option value="saved">★ 1순위 저장됨</option>' +
+        '<option value="checked">예산 담김</option>' +
+        '<option value="unchecked">미선택</option>';
+      $sort.innerHTML =
+        '<option value="default">순위순</option>' +
+        '<option value="price-asc">가격 낮은순</option>' +
+        '<option value="price-desc">가격 높은순</option>' +
+        '<option value="saved">★ 저장 우선</option>';
+    } else if (tab === 'camping') {
+      $search.placeholder = '장비명, 브랜드, 카테고리 검색';
+      const cats = [...new Set(allCampingGear().map((g) => g.category))].sort((a, b) => a.localeCompare(b));
+      $primary.innerHTML =
+        '<option value="all">전체 섹션·카테고리</option>' +
+        '<optgroup label="Section">' +
+        CAMPING.sections.map((s) => `<option value="sec:${esc(s)}">${esc(s)}</option>`).join('') +
+        '</optgroup>' +
+        `<optgroup label="Category">${cats
+          .map((c) => `<option value="cat:${esc(c)}">${esc(c)}</option>`)
+          .join('')}</optgroup>`;
+      $secondary.innerHTML =
+        '<option value="all">전체 상태</option>' +
+        '<option value="Owned">Owned (보유)</option>' +
+        '<option value="Wishlist">Wishlist (위시)</option>' +
+        '<option value="Dream Gear">Dream Gear (드림)</option>' +
+        '<option value="packed">Packed (패킹중)</option>';
+      $sort.innerHTML =
+        '<option value="default">섹션순</option>' +
+        '<option value="weight-asc">가벼운순</option>' +
+        '<option value="weight-desc">무거운순</option>' +
+        '<option value="price-asc">가격 낮은순</option>' +
+        '<option value="price-desc">가격 높은순</option>';
+    }
+
+    $primary.value = [...$primary.options].some((o) => o.value === f.primary) ? f.primary : 'all';
+    $secondary.value = [...$secondary.options].some((o) => o.value === f.secondary) ? f.secondary : 'all';
+    $sort.value = [...$sort.options].some((o) => o.value === f.sort) ? f.sort : 'default';
+  }
+
+  // =========================================================================
+  // 7. Strict 5-Element Compact Cards (Moving / Kitchen / Wishlist / Camping)
+  // =========================================================================
+  function renderMovingCard(item) {
+    const saved = state.moving[item.id];
+    const opt = optionFor(item, saved);
+    const canBuy = eligible(item);
+    const isSelected = canBuy && saved.selected;
+    const store = item.purchaseChannel || '기타';
+    const img = opt.imageUrl || item.imageUrl || '';
+
+    let statusText = '후보';
+    let statusVar = 'var(--wishlist)';
+    if (!canBuy) {
+      statusText = item.kind === 'owned' ? '보유' : '가족지원';
+      statusVar = 'var(--owned)';
+    } else if (isSelected) {
+      statusText = '예산 담김';
+      statusVar = 'var(--owned)';
+    } else if (item.purchaseWave === 'wave1') {
+      statusText = '1차 우선';
+      statusVar = 'var(--dream)';
+    }
+
+    const priceCompact = !canBuy
+      ? '보유'
+      : finite(opt.priceMin)
+        ? opt.priceMin === opt.priceMax
+          ? compactKrw(opt.priceMin)
+          : `${compactKrw(opt.priceMin)}~`
+        : '-';
+    const priceTitle = !canBuy ? '예산 제외' : moneyRange(opt.priceMin, opt.priceMax);
+    const waveRight =
+      item.purchaseWave === 'wave1'
+        ? `1차 · ${item.timingShort || '1주 전'}`
+        : item.purchaseWave === 'wave2'
+          ? `2차 · ${item.timingShort || '입주전후'}`
+          : '보유·가족';
+
+    return `<article class="gear-card${isSelected ? ' is-selected' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({ img, alt: item.label, category: item.category, badge: store })}
+      <div class="gear-body">
+        <div class="gear-title" data-open-domain="moving" data-open-id="${esc(item.id)}">
+          <span>${esc(item.category)}</span>
+          <strong title="${esc(item.label)}">${esc(item.label)}</strong>
+        </div>
+        <div class="status-row">
+          <span class="status">${esc(statusText)}</span>
+          ${item.options.length > 1 ? `<span class="qty">${item.options.length}옵션</span>` : ''}
+        </div>
+        <div class="gear-meta">
+          <div class="meta-box"><span>가격</span><strong title="${esc(priceTitle)}">${esc(priceCompact)}</strong></div>
+          <div class="meta-box"><span>일정</span><strong title="${esc(waveRight)}">${esc(waveRight)}</strong></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="card-action toggle${isSelected ? ' is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}" ${canBuy ? '' : 'disabled'}>${!canBuy ? '보유' : isSelected ? '담김 ✓' : '담기'}</button>
+          <button type="button" class="card-action detail" data-open-domain="moving" data-open-id="${esc(item.id)}">상세</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderKitchenCard(item) {
+    const checked = Boolean(state.kitchen[item.id]);
+    const qty = item.qty || 1;
+    const total = finite(item.price) ? item.price * qty : null;
+    const statusText = checked ? '예산 담김' : item.status === 'reserve' ? '예비 후보' : '후보';
+    const statusVar = checked ? 'var(--owned)' : item.floorplanAlert ? 'var(--dream)' : 'var(--wishlist)';
+    const fullPriceTitle = total != null ? (qty > 1 ? `${moneyOne(item.price)} × ${qty} = ${moneyOne(total)}` : moneyOne(total)) : '확인 필요';
+    const sizeText = shortSize(item.size);
+
+    return `<article class="gear-card${checked ? ' is-selected' : ''}" data-card-domain="kitchen" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({ img: item.image, alt: item.name, category: item.category, badge: brandMark(item.brand) })}
+      <div class="gear-body">
+        <div class="gear-title" data-open-domain="kitchen" data-open-id="${esc(item.id)}">
+          <span>${esc(item.category)}</span>
+          <strong title="${esc(item.name)}">${esc(item.name)}</strong>
+        </div>
+        <div class="status-row">
+          <span class="status">${esc(statusText)}</span>
+          ${qty > 1 ? `<span class="qty">×${qty}</span>` : ''}
+          ${item.floorplanAlert ? '<span class="qty is-warn">주의</span>' : ''}
+        </div>
+        <div class="gear-meta">
+          <div class="meta-box"><span>가격</span><strong title="${esc(fullPriceTitle)}">${esc(compactKrw(total))}</strong></div>
+          <div class="meta-box"><span>규격</span><strong title="${esc(item.size || '-')}">${esc(sizeText)}</strong></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="card-action toggle${checked ? ' is-on' : ''}" data-toggle-domain="kitchen" data-toggle-id="${esc(item.id)}">${checked ? '담김 ✓' : '담기'}</button>
+          <button type="button" class="card-action detail" data-open-domain="kitchen" data-open-id="${esc(item.id)}">상세</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderWishlistCard(item) {
+    const view = getActiveWishView(item);
+    const checked = Boolean(state.wishlist.checked[item.id]);
+    const isSaved = state.wishlist.saved.includes(view.activeSaveId);
+    const totalKrw =
+      typeof view.priceKrw === 'number'
+        ? view.priceKrw + (item.bundle && state.wishlist.sonyLensIncluded ? item.bundle.priceKrw : 0)
+        : null;
+
+    const statusText = checked ? '예산 담김' : isSaved ? '1순위' : '후보';
+    const statusVar = checked ? 'var(--owned)' : isSaved ? 'var(--dream)' : 'var(--wishlist)';
+
+    const priceShort = totalKrw != null ? compactKrw(totalKrw) : formatUsd(view.priceUsd) || view.price || '-';
+    const priceTitle = totalKrw != null ? moneyOne(totalKrw) : view.price || '-';
+
+    let metaRightLabel = '구성';
+    let metaRightVal = '단품';
+    if (item.variants && item.variants.length > 1) {
+      metaRightLabel = '후보';
+      metaRightVal = `${item.variants.length}종 전환`;
+    } else if (item.bundle) {
+      metaRightLabel = '렌즈';
+      metaRightVal = state.wishlist.sonyLensIncluded ? 'GM II 포함' : '바디만';
+    } else if (view.priceUsd) {
+      metaRightLabel = '구매';
+      metaRightVal = 'USD 직구';
+    } else if (view.original) {
+      metaRightLabel = '정가비교';
+      metaRightVal = '할인 확인';
+    } else if (item.hasPrinterGuideLink) {
+      metaRightLabel = '도면';
+      metaRightVal = 'A1 mini';
+    }
+
+    const rankShort = String(item.rank || '').split('·')[1]?.trim() || 'WISH';
+
+    return `<article class="gear-card${checked ? ' is-selected' : ''}" data-card-domain="wishlist" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({
+        img: view.image,
+        alt: view.alt || view.title,
+        category: view.categoryLabel,
+        badge: rankShort,
+        dark: Boolean(item.mediaDark),
+      })}
+      <div class="gear-body">
+        <div class="gear-title" data-open-domain="wishlist" data-open-id="${esc(item.id)}">
+          <span>${esc(view.categoryLabel)}</span>
+          <strong title="${esc(view.title)}">${esc(view.title)}</strong>
+        </div>
+        <div class="status-row">
+          <span class="status">${esc(statusText)}</span>
+          ${isSaved ? '<span class="qty is-star">★ 1순위</span>' : ''}
+          ${item.variants ? `<span class="qty">${item.variants.length}후보</span>` : ''}
+        </div>
+        <div class="gear-meta">
+          <div class="meta-box"><span>가격</span><strong title="${esc(priceTitle)}">${esc(priceShort)}</strong></div>
+          <div class="meta-box"><span>${esc(metaRightLabel)}</span><strong>${esc(metaRightVal)}</strong></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="card-action toggle${checked ? ' is-on' : ''}" data-toggle-domain="wishlist" data-toggle-id="${esc(item.id)}">${checked ? '담김 ✓' : '담기'}</button>
+          <button type="button" class="card-action detail" data-open-domain="wishlist" data-open-id="${esc(item.id)}">상세</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  const CAMPING_STATUS_COLOR = {
+    Owned: 'var(--owned)',
+    Wishlist: 'var(--wishlist)',
+    'Dream Gear': 'var(--dream)',
+  };
+
+  function renderCampingCard(gear) {
+    const canPack = gear.status === 'Owned' && isBackpackingCandidate(gear);
+    const isPacked = selectedPackIds.has(gear.id);
+    const statusVar = CAMPING_STATUS_COLOR[gear.status] || 'var(--muted)';
+    const qtyLabel = Number(gear.quantity || 1) > 1 ? `${gear.quantity}ea` : '';
+    const hasMemo = Boolean(campingNotes[gear.id]?.review || campingNotes[gear.id]?.purchaseDate);
+
+    return `<article class="gear-card${isPacked ? ' is-packed' : ''}" data-card-domain="camping" data-card-id="${esc(gear.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({
+        img: gear.image,
+        fallbackImg: gear.fallbackImage || CAMPING.localFallbackSvgByItem?.[gear.item] || '',
+        alt: gear.item,
+        category: gear.category,
+        badge: brandMark(gear.brand),
+      })}
+      <div class="gear-body">
+        <div class="gear-title" data-open-domain="camping" data-open-id="${esc(gear.id)}">
+          <span>${esc(gear.section)} · ${esc(gear.category)}</span>
+          <strong title="${esc(gear.item)}">${esc(gear.item)}</strong>
+        </div>
+        <div class="status-row">
+          <span class="status">${esc(gear.status)}</span>
+          ${qtyLabel ? `<span class="qty">${esc(qtyLabel)}</span>` : ''}
+          ${hasMemo ? '<span class="qty">메모</span>' : ''}
+        </div>
+        <div class="gear-meta">
+          <div class="meta-box"><span>가격</span><strong title="${esc(gear.price || '-')}">${esc(compactCampingPrice(gear.price))}</strong></div>
+          <div class="meta-box"><span>무게</span><strong>${esc(gear.weight || '-')}</strong></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="card-action toggle${isPacked ? ' is-on' : ''}" data-toggle-domain="camping" data-toggle-id="${esc(gear.id)}" ${canPack ? '' : 'disabled'}>${isPacked ? 'Packed ✓' : gear.status === 'Owned' ? 'Pack' : 'Owned only'}</button>
+          <button type="button" class="card-action detail" data-open-domain="camping" data-open-id="${esc(gear.id)}">상세</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  // =========================================================================
+  // 8. Main Content Renderers (Moving / Kitchen / Wishlist / Camping / Printer)
+  // =========================================================================
+  function renderMovingMain() {
+    const f = filtersByTab.moving;
+    const q = f.q.trim().toLowerCase();
+
+    let list = movingItems.filter((item) => {
+      const saved = state.moving[item.id];
+      const opt = optionFor(item, saved);
+      const canBuy = eligible(item);
+
+      if (f.primary.startsWith('wave:') && item.purchaseWave !== f.primary.slice(5)) return false;
+      if (f.primary.startsWith('cat:') && item.category !== f.primary.slice(4)) return false;
+
+      if (f.secondary === 'st:selected' && !(canBuy && saved.selected)) return false;
+      if (f.secondary === 'st:unselected' && !(canBuy && !saved.selected)) return false;
+      if (f.secondary === 'st:owned' && canBuy) return false;
+      if (f.secondary.startsWith('store:') && item.purchaseChannel !== f.secondary.slice(6)) return false;
+
+      if (!q) return true;
+      return [item.label, item.category, item.purchaseChannel, item.notes, opt.name, opt.dimensions]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return '<div class="empty-box"><strong>표시할 이사 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
+    }
+
+    const priceOf = (item) => {
+      if (!eligible(item)) return 0;
+      const opt = optionFor(item, state.moving[item.id]);
+      return (opt.priceMin || 0) + (opt.shippingMin || 0);
+    };
+
+    if (f.sort !== 'default') {
+      list = [...list].sort((a, b) => {
+        if (f.sort === 'price-asc') return priceOf(a) - priceOf(b);
+        if (f.sort === 'price-desc') return priceOf(b) - priceOf(a);
+        if (f.sort === 'selected') {
+          const sa = eligible(a) && state.moving[a.id].selected ? 1 : 0;
+          const sb = eligible(b) && state.moving[b.id].selected ? 1 : 0;
+          return sb - sa;
+        }
+        return 0;
+      });
+      return `<section class="section">
+        <div class="section-head"><h2>이사·가구·가전</h2><p>${list.length}종 표시</p></div>
+        <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
+      </section>`;
+    }
+
+    const waves = [
+      { id: 'wave1', title: '1차 구매 · 큰 가구 · 핵심 가전', sub: '입주 1~2주 전' },
+      { id: 'wave2', title: '2차 구매 · 소품 · 생활용품', sub: '입주 전후' },
+      { id: 'owned', title: '보유 · 가족 지원', sub: '예산 제외·확인' },
+    ];
+
+    return waves
+      .map((w) => {
+        const items = list.filter((i) => i.purchaseWave === w.id);
+        if (!items.length) return '';
+        const selectedCnt = items.filter((i) => eligible(i) && state.moving[i.id].selected).length;
+        return `<section class="section" id="moving-${w.id}">
+          <div class="section-head">
+            <h2>${esc(w.title)}</h2>
+            <p>${items.length}종 · ${selectedCnt}개 담김 · ${esc(w.sub)}</p>
+          </div>
+          <div class="gear-grid">${items.map(renderMovingCard).join('')}</div>
+        </section>`;
+      })
+      .join('');
+  }
+
+  function renderKitchenMain() {
+    const f = filtersByTab.kitchen;
+    const q = f.q.trim().toLowerCase();
+
+    let list = kitchenItems.filter((item) => {
+      const checked = Boolean(state.kitchen[item.id]);
+      if (f.primary !== 'all' && item.category !== f.primary) return false;
+      if (f.secondary === 'checked' && !checked) return false;
+      if (f.secondary === 'unchecked' && checked) return false;
+      if (f.secondary.startsWith('st:') && item.status !== f.secondary.slice(3)) return false;
+      if (!q) return true;
+      return [item.name, item.brand, item.category, item.size, item.role, item.reason, ...(item.specs || [])]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return '<div class="empty-box"><strong>표시할 주방 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
+    }
+
+    const totalOf = (item) => (finite(item.price) ? item.price * (item.qty || 1) : 0);
+
+    if (f.sort !== 'default') {
+      list = [...list].sort((a, b) => {
+        if (f.sort === 'price-asc') return totalOf(a) - totalOf(b);
+        if (f.sort === 'price-desc') return totalOf(b) - totalOf(a);
+        if (f.sort === 'selected') return Number(Boolean(state.kitchen[b.id])) - Number(Boolean(state.kitchen[a.id]));
+        return 0;
+      });
+      return `<section class="section">
+        <div class="section-head"><h2>자취방 주방</h2><p>${list.length}종 표시</p></div>
+        <div class="gear-grid">${list.map(renderKitchenCard).join('')}</div>
+      </section>`;
+    }
+
+    const cats = [...new Set(list.map((i) => i.category))];
+    return cats
+      .map((cat) => {
+        const items = list.filter((i) => i.category === cat);
+        const selSum = items
+          .filter((i) => state.kitchen[i.id])
+          .reduce((acc, i) => acc + totalOf(i), 0);
+        return `<section class="section">
+          <div class="section-head">
+            <h2>${esc(cat)}</h2>
+            <p>${items.length}종 · 선택 ${moneyOne(selSum)}</p>
+          </div>
+          <div class="gear-grid">${items.map(renderKitchenCard).join('')}</div>
+        </section>`;
+      })
+      .join('');
+  }
+
+  function renderWishlistMain() {
+    const f = filtersByTab.wishlist;
+    const q = f.q.trim().toLowerCase();
+
+    let list = wishlistItems.filter((item) => {
+      const view = getActiveWishView(item);
+      const checked = Boolean(state.wishlist.checked[item.id]);
+      const isSaved = state.wishlist.saved.includes(view.activeSaveId);
+      if (f.primary !== 'all' && !(item.categories || []).includes(f.primary)) return false;
+      if (f.secondary === 'saved' && !isSaved) return false;
+      if (f.secondary === 'checked' && !checked) return false;
+      if (f.secondary === 'unchecked' && checked) return false;
+      if (!q) return true;
+      return [
+        item.searchText,
+        view.title,
+        view.model,
+        view.categoryLabel,
+        view.reason,
+        ...(view.specs || []),
+        ...(item.variants || []).map((v) => `${v.title} ${v.model}`),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return '<div class="empty-box"><strong>표시할 위시리스트 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
+    }
+
+    const krwEst = (item) => {
+      const v = getActiveWishView(item);
+      if (typeof v.priceKrw === 'number') {
+        return v.priceKrw + (item.bundle && state.wishlist.sonyLensIncluded ? item.bundle.priceKrw : 0);
+      }
+      return (v.priceUsd || 0) * 1400;
+    };
+
+    if (f.sort !== 'default') {
+      list = [...list].sort((a, b) => {
+        if (f.sort === 'price-asc') return krwEst(a) - krwEst(b);
+        if (f.sort === 'price-desc') return krwEst(b) - krwEst(a);
+        if (f.sort === 'saved') {
+          const sa = state.wishlist.saved.includes(getActiveWishView(a).activeSaveId) ? 1 : 0;
+          const sb = state.wishlist.saved.includes(getActiveWishView(b).activeSaveId) ? 1 : 0;
+          return sb - sa;
+        }
+        return 0;
+      });
+    }
+
+    return `<section class="section">
+      <div class="section-head">
+        <h2>위시리스트 큐레이션</h2>
+        <p>${list.length}종</p>
+      </div>
+      <div class="gear-grid">${list.map(renderWishlistCard).join('')}</div>
+    </section>`;
+  }
+
+  function renderCampingMain() {
+    syncPackSelection();
+    const f = filtersByTab.camping;
+    const q = f.q.trim().toLowerCase();
+
+    let list = allCampingGear().filter((gear) => {
+      if (f.primary.startsWith('sec:') && gear.section !== f.primary.slice(4)) return false;
+      if (f.primary.startsWith('cat:') && gear.category !== f.primary.slice(4)) return false;
+      if (f.secondary === 'packed' && !selectedPackIds.has(gear.id)) return false;
+      if (['Owned', 'Wishlist', 'Dream Gear'].includes(f.secondary) && gear.status !== f.secondary) return false;
+      if (!q) return true;
+      return [gear.section, gear.category, gear.brand, gear.item, gear.weight, gear.price, gear.status]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return '<div class="empty-box"><strong>조건에 맞는 캠핑 장비가 없습니다</strong>필터를 초기화하거나 새 장비를 추가해 보세요.</div>';
+    }
+
+    if (f.sort !== 'default') {
+      list = [...list].sort((a, b) => {
+        if (f.sort === 'weight-asc') return (weightNumber(a.weight) || 999999) - (weightNumber(b.weight) || 999999);
+        if (f.sort === 'weight-desc') return weightNumber(b.weight) - weightNumber(a.weight);
+        if (f.sort === 'price-asc') return (priceNumber(a.price) || 999999999) - (priceNumber(b.price) || 999999999);
+        if (f.sort === 'price-desc') return priceNumber(b.price) - priceNumber(a.price);
+        return 0;
+      });
+      return `<section class="section">
+        <div class="section-head"><h2>Camping Inventory</h2><p>${list.length} items</p></div>
+        <div class="gear-grid">${list.map(renderCampingCard).join('')}</div>
+      </section>`;
+    }
+
+    return CAMPING.sections
+      .map((sec) => {
+        const items = list.filter((g) => g.section === sec);
+        if (!items.length) return '';
+        const ownedW = items.filter((g) => g.status === 'Owned').reduce((sum, g) => sum + weightNumber(g.weight), 0);
+        const secId = sec.toLowerCase().replace(/\s+/g, '-');
+        return `<section class="section" id="${esc(secId)}">
+          <div class="section-head">
+            <h2>${esc(sec)}</h2>
+            <p>${items.length} items · owned weight ${gram(ownedW)}</p>
+          </div>
+          <div class="gear-grid">${items.map(renderCampingCard).join('')}</div>
+        </section>`;
+      })
+      .join('');
+  }
+
+  function renderPrinterMain() {
+    const pg = printerGuide;
+    const totalChecks = (pg.checklist || []).length;
+    const doneChecks = (pg.checklist || []).filter((c) => state.printerChecklist[c.id]).length;
+
+    const plans = [
+      { src: './room-3d-isometric.jpg?v=20261208', alt: '큰방 375x350 3D 아이소메트릭 모델링', label: '큰방 3D' },
+      { src: './room-plan-whole.png?v=20261124v7', alt: '전체 집 실측 구조 평면도 + 멀티탭 배선', label: '전체 + 배선' },
+      { src: './room-plan-daily.png?v=20261124v7', alt: '평소 배치 (일자 데스크+듀블 의자)', label: '평소 배치' },
+      { src: './room-plan-cinema.png?v=20261124v7', alt: '빔프로젝터 관람 배치 (소파 매트리스 2장 펼침)', label: '빔 관람' },
+      { src: './room-plan-closet.png?v=20261124v7', alt: '드레스룸 왕자 4P 메인 + 미닉스 배치', label: '드레스룸' },
+    ];
+
+    return `<div class="printer-wrap">
+      <section class="printer-banner">
+        <img class="printer-thumb" src="${esc(pg.image || './assets/wishlist/bambu-a1-mini.png')}" alt="${esc(pg.model || 'Bambu Lab A1 mini')}" />
+        <div>
+          <span class="status" style="--status-color: var(--owned)">북향 창고 Layout A 확정 · ${esc(pg.updatedAt || '')}</span>
+          <h2 style="margin-top:6px;">${esc(pg.model || 'Bambu Lab A1 mini')} 설치 · 3D 도면</h2>
+          <p>안쪽 50×52×82cm 3단 수직 타워 · 2면 개방 텐트 + 창문 직결 배기 · 입구 18cm 신발장(통로 60cm+)</p>
+        </div>
+        <button type="button" data-open-domain="wishlist" data-open-id="bambu-a1-mini">위시 상세</button>
+      </section>
+
+      <div class="shortcut-grid">
+        <a class="shortcut-card" href="./storage-3d-viewer.html">
+          <span>3D Viewer</span>
+          <strong>창고 3D 뷰어 ↗</strong>
+          <small>북향 창고 수직 타워 · 배기 실측</small>
+        </a>
+        <a class="shortcut-card" href="./real-floorplan-layout.html?a1mini=1">
+          <span>2D Interactive</span>
+          <strong>실측 드래그 평면도 ↗</strong>
+          <small>A1 mini·가구 직접 배치</small>
+        </a>
+        <a class="shortcut-card" href="./room-3d-viewer.html">
+          <span>Room 3D</span>
+          <strong>3D 룸 뷰어 ↗</strong>
+          <small>큰방·드레스룸 아이소메트릭</small>
+        </a>
+        <a class="shortcut-card" href="./sofa-1p-vs-2p-compare.html">
+          <span>Compare</span>
+          <strong>소파 1.5P vs 2P ↗</strong>
+          <small>큰방 코듀로이 소파 실측 비교</small>
+        </a>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>핵심 제원 &amp; 배치 스냅샷</h2>
+          <p>6항목 요약</p>
+        </div>
+        <div class="spec-grid">
+          ${(pg.specsSnapshot || [])
+            .map(
+              (s) => `<div class="spec-card" title="${esc(s.note)}">
+                <span>${esc(s.label)}</span>
+                <strong>${esc(s.value)}</strong>
+              </div>`
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <details class="accordion">
+        <summary>✅ 필수 소모품 · 첫 세팅 체크리스트 (${doneChecks} / ${totalChecks} 완료)</summary>
+        <div class="accordion-body">
+          <div class="check-list">
+            ${(pg.checklist || [])
+              .map((c) => {
+                const done = Boolean(state.printerChecklist[c.id]);
+                return `<label class="check-row${done ? ' is-done' : ''}">
+                  <input type="checkbox" data-printer-check="${esc(c.id)}" ${done ? 'checked' : ''} />
+                  <span><strong>[${esc(c.category)}]</strong> ${esc(c.label)}</span>
+                </label>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>⚠️ 핵심 주의점 6가지 (설비 · 배기 · 동선 · 습도 · 후가공 · 화재)</summary>
+        <div class="accordion-body">
+          <div class="precaution-list">
+            ${(pg.precautions || [])
+              .map(
+                (p) => `<article class="precaution-item sev-${esc(p.severity)}">
+                  <h4>${esc(p.num)}. ${esc(p.title)}</h4>
+                  <p>${esc(p.body)}</p>
+                </article>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>🏠 이 집 공간별 배치 비교표 (창고 · 드레스룸 · 큰방 · 불가)</summary>
+        <div class="accordion-body">
+          <table class="room-table">
+            <thead>
+              <tr><th>순위</th><th>공간</th><th>장점</th><th>주의점</th></tr>
+            </thead>
+            <tbody>
+              ${(pg.roomComparison || [])
+                .map(
+                  (r) => `<tr>
+                    <td><strong>${esc(r.rank)}</strong></td>
+                    <td>${esc(r.room)}</td>
+                    <td>${r.pros?.length ? `<ul>${r.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '-'}</td>
+                    <td><ul>${(r.cons || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>📐 실측 도면 이미지 (5장 · 클릭 확대)</summary>
+        <div class="accordion-body">
+          <div class="plan-thumbs">
+            ${plans
+              .map(
+                (p) => `<div class="mini-plan-card" data-lightbox-src="${esc(p.src)}" data-lightbox-cap="${esc(p.alt)}">
+                  <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" />
+                  <span>${esc(p.label)}</span>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
+    </div>`;
+  }
+
+  // =========================================================================
+  // 9. Context-Aware Sticky Aside Renderer
+  // =========================================================================
+  function buildSelectedChecklistText(tab) {
+    if (tab === 'moving') {
+      const mv = calculateMoving(movingItems, state.moving);
+      const rows = movingItems
+        .filter((i) => eligible(i) && state.moving[i.id].selected)
+        .map((i) => {
+          const o = optionFor(i, state.moving[i.id]);
+          return `- [ ] [${i.purchaseChannel}] ${i.label} (${o.name}) | ${moneyRange(o.priceMin, o.priceMax)}`;
+        });
+      return [
+        '# ZZEE 이사 선택 체크리스트',
+        `선택: ${mv.selected}종 · 합계: ${moneyRange(mv.totalMin, mv.totalMax)} (상품 ${moneyRange(mv.goodsMin, mv.goodsMax)} + 배송 ${moneyRange(mv.shippingMin, mv.shippingMax)})`,
+        '',
+        ...rows,
+      ].join('\n');
+    }
+    if (tab === 'kitchen') {
+      const kt = calculateKitchen();
+      const rows = kitchenItems
+        .filter((i) => state.kitchen[i.id])
+        .map((i) => `- [ ] [${i.category}] ${i.brand} ${i.name} (${i.size}) | ${moneyOne(i.price * (i.qty || 1))}`);
+      return [
+        '# ZZEE 자취방 주방 선택 체크리스트',
+        `선택: ${kt.selected}종 · 상품가 합계: ${moneyOne(kt.total)}`,
+        '',
+        ...rows,
+      ].join('\n');
+    }
+    if (tab === 'wishlist') {
+      const wl = calculateWishlist();
+      const rows = wishlistItems
+        .filter((i) => state.wishlist.checked[i.id] || state.wishlist.saved.includes(getActiveWishView(i).activeSaveId))
+        .map((i) => {
+          const v = getActiveWishView(i);
+          const mark = state.wishlist.checked[i.id] ? 'x' : ' ';
+          const star = state.wishlist.saved.includes(v.activeSaveId) ? ' ★' : '';
+          return `- [${mark}] ${v.title}${star} (${v.model}) | ${v.price}`;
+        });
+      return [
+        '# ZZEE 위시리스트 체크리스트',
+        `예산 담김: ${wl.selected}종 (${moneyOne(wl.krw)}${wl.usd ? ' + ' + formatUsd(wl.usd) : ''}) · ★ 저장: ${wl.savedCount}개`,
+        '',
+        ...rows,
+      ].join('\n');
+    }
+    if (tab === 'printer') {
+      const items = printerGuide.checklist || [];
+      return [
+        '# Bambu Lab A1 mini 설치 체크리스트',
+        ...items.map((c) => `- [${state.printerChecklist[c.id] ? 'x' : ' '}] [${c.category}] ${c.label}`),
+      ].join('\n');
+    }
+    return '';
+  }
+
+  const requirementCovered = (req, items) =>
+    items.some((g) => req.match?.includes(g.category) || req.items?.includes(g.item));
+
+  function buildCampingChecklist(items) {
+    const totalWeight = items.reduce((sum, i) => sum + weightNumber(i.weight), 0);
+    const totalPrice = items.reduce((sum, i) => sum + priceNumber(i.price), 0);
+    const missing = requiredPackCategories.filter((r) => !requirementCovered(r, items));
+    return [
+      '# Backpacking Gear Checklist',
+      `Total Weight: ${gram(totalWeight)}`,
+      `Total Purchase Price: ${won(totalPrice)}`,
+      '',
+      '## Required Coverage',
+      ...requiredPackCategories.map((r) => `- [${requirementCovered(r, items) ? 'x' : ' '}] ${r.label}`),
+      '',
+      ...items.map((g) => `- [ ] ${g.category} | ${g.item} | ${g.weight || '-'} | ${g.status}`),
+      '',
+      missing.length ? `Missing: ${missing.map((r) => r.label).join(', ')}` : 'Missing: none',
+    ].join('\n');
+  }
+
+  function renderAside() {
+    const tab = state.activeTab;
+    const grand = calculateGrandSummary();
+    const $aside = document.getElementById('sidePanel');
+
+    if (tab === 'moving') {
+      const mv = grand.mv;
+      const sc = purchaseScenarios(movingItems, state.moving);
+      const stores = ['오늘의집', '쿠팡', '네이버', '기타'];
+      const curStore = filtersByTab.moving.secondary.startsWith('store:')
+        ? filtersByTab.moving.secondary.slice(6)
+        : '';
+
+      const storeRows = stores
+        .map((s) => {
+          const grp = movingItems.filter((i) => eligible(i) && i.purchaseChannel === s);
+          const sel = grp.filter((i) => state.moving[i.id].selected);
+          const sum = sel.reduce((acc, i) => {
+            const o = optionFor(i, state.moving[i.id]);
+            return acc + (o.priceMin || 0) + (o.shippingMin || 0);
+          }, 0);
+          return `<button type="button" class="stat-row is-btn${curStore === s ? ' is-active' : ''}" data-aside-store="${esc(s)}">
+            <b>${esc(s)}</b>
+            <span>${sel.length}/${grp.length} · ${compactKrw(sum)}</span>
+          </button>`;
+        })
+        .join('');
+
+      $aside.innerHTML = `
+        <section class="panel">
+          <div class="panel-head">
+            <h2>이사 예산 요약</h2>
+            <span class="panel-sub">${mv.selected} / ${movingItems.length}종</span>
+          </div>
+          <div class="aside-total">
+            <span>선택 합계 (배송 포함)</span>
+            <strong>${esc(moneyRange(mv.totalMin, mv.totalMax))}</strong>
+            <small>상품 ${esc(moneyRange(mv.goodsMin, mv.goodsMax))} · 배송 ${esc(moneyRange(mv.shippingMin, mv.shippingMax))}</small>
+          </div>
+          <div class="stat-list">${storeRows}</div>
+          <div class="grand-mini">
+            <span>전체 선택 (${grand.totalCount}종)</span>
+            <strong title="이사 전체 후보 시 ${esc(moneyRange(sc.all.totalMin, sc.all.totalMax))}">${esc(grand.text)}</strong>
+          </div>
+          <div class="panel-actions single">
+            <button type="button" class="dark-btn" data-copy-tab="moving">선택 체크리스트 복사</button>
+          </div>
+          <div class="copy-toast" id="asideToast" role="status"></div>
+        </section>
+
+        <details class="aside-details">
+          <summary>📐 실측 평면도 (5장) · 3D 뷰어</summary>
+          <div class="aside-details-body">
+            <div class="mini-plan-grid">
+              <div class="mini-plan-card" data-lightbox-src="./room-3d-isometric.jpg?v=20261208" data-lightbox-cap="큰방 375x350 3D 아이소메트릭">
+                <img src="./room-3d-isometric.jpg?v=20261208" alt="큰방 3D" loading="lazy" />
+                <span>큰방 3D</span>
+              </div>
+              <div class="mini-plan-card" data-lightbox-src="./room-plan-whole.png?v=20261124v7" data-lightbox-cap="전체 실측 구조 + 배선">
+                <img src="./room-plan-whole.png?v=20261124v7" alt="전체 실측" loading="lazy" />
+                <span>전체 실측</span>
+              </div>
+              <div class="mini-plan-card" data-lightbox-src="./room-plan-daily.png?v=20261124v7" data-lightbox-cap="평소 배치 (일자 데스크)">
+                <img src="./room-plan-daily.png?v=20261124v7" alt="평소 배치" loading="lazy" />
+                <span>평소 배치</span>
+              </div>
+              <div class="mini-plan-card" data-lightbox-src="./room-plan-cinema.png?v=20261124v7" data-lightbox-cap="빔 관람 배치">
+                <img src="./room-plan-cinema.png?v=20261124v7" alt="빔 관람" loading="lazy" />
+                <span>빔 관람</span>
+              </div>
+              <div class="mini-plan-card" data-lightbox-src="./room-plan-closet.png?v=20261124v7" data-lightbox-cap="드레스룸 (왕자 4P + 미닉스)">
+                <img src="./room-plan-closet.png?v=20261124v7" alt="드레스룸" loading="lazy" />
+                <span>드레스룸</span>
+              </div>
+            </div>
+            <div class="mini-link-row">
+              <a class="mini-link" href="./room-3d-viewer.html">룸 3D ↗</a>
+              <a class="mini-link" href="./storage-3d-viewer.html">창고 3D ↗</a>
+              <a class="mini-link" href="./real-floorplan-layout.html">드래그 평면도 ↗</a>
+              <a class="mini-link" href="./sofa-1p-vs-2p-compare.html">소파 비교 ↗</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="aside-details">
+          <summary>🎵 MR3 · LP · 빔 배선 3줄</summary>
+          <div class="aside-details-body">
+            <div class="wire-list">
+              <div class="wire-row-item"><strong>PC/모니터</strong> → MR3 후면 TRS (또는 전면 AUX)</div>
+              <div class="wire-row-item"><strong>LP 턴테이블</strong> → MR3 후면 RCA (스위치 LINE)</div>
+              <div class="wire-row-item"><strong>빔/폰</strong> → MR3 블루투스 5.4 무선</div>
+            </div>
+          </div>
+        </details>
+      `;
+      return;
+    }
+
+    if (tab === 'kitchen') {
+      const kt = grand.kt;
+      const rice = kitchenItems.find((i) => i.id === 'rice');
+      $aside.innerHTML = `
+        <section class="panel">
+          <div class="panel-head">
+            <h2>주방 예산 요약</h2>
+            <span class="panel-sub">${kt.selected} / ${kitchenItems.length}종</span>
+          </div>
+          <div class="aside-total">
+            <span>선택 상품가 합계</span>
+            <strong>${esc(moneyOne(kt.total))}</strong>
+            <small>배송비 별도 (가위 +2,500원 · 다이소 조건부)</small>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--owned)"></i> 기본 선택</b><span>${kt.selected}개 포함</span></div>
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--wishlist)"></i> 도자기 밥용기</b><span>총 ${rice ? (rice.qty || 1) * 4 : 12}개 (${rice ? compactKrw(rice.price * rice.qty) : ''})</span></div>
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--dream)"></i> 다이소 26+30cm</b><span>₩5천 (세일스텐레스)</span></div>
+          </div>
+          <div class="grand-mini">
+            <span>전체 선택 (${grand.totalCount}종)</span>
+            <strong>${esc(grand.text)}</strong>
+          </div>
+          <div class="panel-actions single">
+            <button type="button" class="dark-btn" data-copy-tab="kitchen">선택 체크리스트 복사</button>
+          </div>
+          <div class="copy-toast" id="asideToast" role="status"></div>
+        </section>
+
+        <details class="aside-details">
+          <summary>🧾 주방 예산·배송 메모 &amp; 아카이브</summary>
+          <div class="aside-details-body">
+            <div>${renderStrongText(DATA.kitchen.noticeHtml)}</div>
+            <ul>${(DATA.kitchen.budgetNotes || []).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+            ${(DATA.kitchen.guides || [])
+              .map(
+                (g) => `<div><strong>${esc(g.title)}</strong>${(g.paragraphsHtml || []).map((p) => `<p style="margin-top:4px;">${renderStrongText(p)}</p>`).join('')}</div>`
+              )
+              .join('')}
+            ${DATA.kitchen.ownedNote ? `<p><strong>보유·제외:</strong> ${esc(DATA.kitchen.ownedNote)}</p>` : ''}
+            ${DATA.kitchen.caveatNote ? `<p>${esc(DATA.kitchen.caveatNote)}</p>` : ''}
+            <div class="mini-link-row">
+              ${(DATA.kitchen.archiveLinks || [])
+                .map((a) => `<a class="mini-link" href="${esc(a.href)}" ${a.download ? 'download' : ''}>${esc(a.label)} ↗</a>`)
+                .join('')}
+            </div>
+            <button type="button" id="copyKitchenResume" style="min-height:32px;font-size:12px;">이어하기 문구 복사</button>
+          </div>
+        </details>
+      `;
+      return;
+    }
+
+    if (tab === 'wishlist') {
+      const wl = grand.wl;
+      let refKrw = 0;
+      for (const item of wishlistItems) {
+        const v = getActiveWishView(item);
+        if (typeof v.priceKrw === 'number') refKrw += v.priceKrw;
+        if (item.bundle && state.wishlist.sonyLensIncluded) refKrw += item.bundle.priceKrw;
+      }
+      const wlMain =
+        wl.selected === 0
+          ? '0원'
+          : wl.krw > 0 && wl.usd > 0
+            ? `${moneyOne(wl.krw)} + ${formatUsd(wl.usd)}`
+            : wl.usd > 0
+              ? formatUsd(wl.usd)
+              : moneyOne(wl.krw);
+
+      $aside.innerHTML = `
+        <section class="panel">
+          <div class="panel-head">
+            <h2>위시리스트 요약</h2>
+            <span class="panel-sub">${wl.selected} / ${wishlistItems.length}종 담김</span>
+          </div>
+          <div class="aside-total">
+            <span>예산 담김 합계</span>
+            <strong>${esc(wlMain)}</strong>
+            <small>전체 기준 KRW ${esc(moneyOne(refKrw))}${wl.sonyWithLens ? ' · GM II 포함' : ''}</small>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--dream)"></i> ★ 1순위 저장</b><span>${wl.savedCount}개</span></div>
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--owned)"></i> 예산 체크됨</b><span>${wl.selected}개</span></div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="wishCheckSaved">★ 1순위 담기</button>
+            <button type="button" id="wishUncheckAll">담김 해제</button>
+          </div>
+          <div class="grand-mini">
+            <span>전체 선택 (${grand.totalCount}종)</span>
+            <strong>${esc(grand.text)}</strong>
+          </div>
+          <div class="panel-actions single">
+            <button type="button" class="dark-btn" data-copy-tab="wishlist">위시 체크리스트 복사</button>
+          </div>
+          <div class="copy-toast" id="asideToast" role="status"></div>
+        </section>
+
+        <details class="aside-details">
+          <summary>📋 가격 보는 법 &amp; 3단계 구매 플랜</summary>
+          <div class="aside-details-body">
+            <p>${esc(DATA.wishlist.priceGuideText || '')}</p>
+            ${(DATA.wishlist.buyPlan?.steps || [])
+              .map((s) => `<div><strong>${esc(s.step)} · ${esc(s.title)}</strong><p style="margin-top:2px;">${esc(s.body)}</p></div>`)
+              .join('')}
+          </div>
+        </details>
+      `;
+      return;
+    }
+
+    if (tab === 'camping') {
+      const gear = allCampingGear();
+      const ownedItems = gear.filter((g) => g.status === 'Owned');
+      const wishCnt = gear.filter((g) => g.status === 'Wishlist').length;
+      const dreamCnt = gear.filter((g) => g.status === 'Dream Gear').length;
+      const ownedWeight = ownedItems.reduce((s, g) => s + weightNumber(g.weight), 0);
+      const ownedPrice = ownedItems.reduce((s, g) => s + priceNumber(g.price), 0);
+
+      const packedItems = gear
+        .filter((g) => selectedPackIds.has(g.id))
+        .sort((a, b) => a.section.localeCompare(b.section) || a.category.localeCompare(b.category));
+      const packWeight = packedItems.reduce((s, g) => s + weightNumber(g.weight), 0);
+      const packPrice = packedItems.reduce((s, g) => s + priceNumber(g.price), 0);
+
+      $aside.innerHTML = `
+        <section class="panel">
+          <div class="panel-head">
+            <h2>캠핑 인벤토리 요약</h2>
+            <span class="panel-sub">${gear.length} items</span>
+          </div>
+          <div class="aside-total">
+            <span>보유 장비 무게 · 추정가</span>
+            <strong>${esc(gram(ownedWeight))}</strong>
+            <small>보유 ${ownedItems.length}종 · 확인가 ${esc(won(ownedPrice))}</small>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--owned)"></i> Owned</b><span>${ownedItems.length}종</span></div>
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--wishlist)"></i> Wishlist</b><span>${wishCnt}종</span></div>
+            <div class="stat-row"><b><i class="dot" style="--dot: var(--dream)"></i> Dream Gear</b><span>${dreamCnt}종</span></div>
+          </div>
+          <div class="panel-actions single">
+            <button type="button" class="primary" id="openAddGearBtn">+ 내 캠핑 장비 추가</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Backpacking Preview</h2>
+            <span class="panel-sub">${packedItems.length} items · ${esc(gram(packWeight))}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700;">${packedItems.length} items · ${esc(gram(packWeight))} · ${esc(won(packPrice))}</div>
+          <div class="required-list">
+            ${requiredPackCategories
+              .map((req) => {
+                const ok = requirementCovered(req, packedItems);
+                return `<div class="required-item ${ok ? 'is-covered' : 'is-missing'}">
+                  <strong>${ok ? '✓' : '!'} ${esc(req.label)}</strong>
+                  <span>${ok ? 'covered' : 'missing'}</span>
+                </div>`;
+              })
+              .join('')}
+          </div>
+          ${
+            packedItems.length
+              ? `<div class="pack-table-wrap"><table class="pack-table">
+                  <thead><tr><th>Category</th><th>Item</th><th>Weight</th></tr></thead>
+                  <tbody>${packedItems
+                    .map((g) => `<tr><td>${esc(g.category)}</td><td>${esc(g.item)}</td><td>${esc(g.weight || '-')}</td></tr>`)
+                    .join('')}</tbody>
+                </table></div>`
+              : '<p style="font-size:12px;color:var(--muted);margin-top:8px;">Pack 버튼으로 백패킹 장비를 담아보세요.</p>'
+          }
+          <textarea class="checklist-area" id="campingChecklistOut" spellcheck="false" readonly>${esc(buildCampingChecklist(packedItems))}</textarea>
+          <div class="panel-actions">
+            <button type="button" id="copyCampingPack">Copy</button>
+            <button type="button" id="resetCampingPack">Reset</button>
+          </div>
+          <div class="copy-toast" id="asideToast" role="status"></div>
+        </section>
+
+        <details class="aside-details">
+          <summary>➕ 로컬 장비 추가 안내</summary>
+          <div class="aside-details-body">
+            <p>상단 <strong>+ 내 캠핑 장비 추가</strong>로 브라우저에 장비를 바로 기록할 수 있습니다. (저장 키: <code>zzee-camping-local-gear</code>)</p>
+          </div>
+        </details>
+      `;
+      return;
+    }
+
+    // Printer tab aside
+    const totalChecks = (printerGuide.checklist || []).length;
+    const doneChecks = (printerGuide.checklist || []).filter((c) => state.printerChecklist[c.id]).length;
+    const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+    $aside.innerHTML = `
+      <section class="panel">
+        <div class="panel-head">
+          <h2>A1 mini 준비 현황</h2>
+          <span class="panel-sub">${doneChecks} / ${totalChecks}</span>
+        </div>
+        <div class="aside-total">
+          <span>세팅 체크리스트 진척도</span>
+          <strong>${pct}%</strong>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="panel-actions single">
+          <button type="button" class="dark-btn" data-copy-tab="printer">체크리스트 복사</button>
+        </div>
+        <div class="copy-toast" id="asideToast" role="status"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>3D · 도면 바로가기</h2></div>
+        <div class="stat-list">
+          <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>창고 3D 뷰어</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./real-floorplan-layout.html?a1mini=1"><b>실측 드래그 평면도</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./room-3d-viewer.html"><b>3D 룸 뷰어</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./sofa-1p-vs-2p-compare.html"><b>소파 1.5P vs 2P</b><span>열기 ↗</span></a>
+        </div>
+      </section>
+    `;
+  }
+
+  // =========================================================================
+  // 10. Unified Rich Detail Modal (#itemModal — 0% Data Loss)
+  // =========================================================================
+  const $modal = document.getElementById('itemModal');
+  const $modalContent = document.getElementById('modalContent');
+
+  function modalMediaHtml(img, fallbackImg, alt, category, dark = false) {
+    const validImg = safeAssetUrl(img) ? img : safeAssetUrl(fallbackImg) ? fallbackImg : '';
+    const validFb = safeAssetUrl(fallbackImg) && fallbackImg !== validImg ? fallbackImg : '';
+    return `<div class="modal-media${dark ? ' is-dark' : ''}">
+      ${
+        validImg
+          ? `<img src="${esc(validImg)}" alt="${esc(alt)}" decoding="async" referrerpolicy="no-referrer" data-fallback-src="${esc(validFb)}" data-img-guard="1" />`
+          : ''
+      }
+      <div class="img-monogram"${validImg ? ' hidden' : ''}>
+        ${categoryIconSvg(category)}
+        <span>${esc(category || 'ITEM')}</span>
+      </div>
+    </div>`;
+  }
+
+  function openItemModal(domain, id) {
+    openModalCtx = { domain, id };
+    renderOpenModal();
+    $modal.classList.add('is-open');
+    $modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeItemModal() {
+    openModalCtx = null;
+    $modal.classList.remove('is-open');
+    $modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderOpenModal() {
+    if (!openModalCtx) return;
+    const { domain, id } = openModalCtx;
+
+    if (domain === 'moving') {
+      const item = movingItems.find((x) => x.id === id);
+      if (!item) return closeItemModal();
+      const saved = state.moving[item.id];
+      const opt = optionFor(item, saved);
+      const canBuy = eligible(item);
+      const isSelected = canBuy && saved.selected;
+      const buyUrl = [opt.buyUrl, opt.preferredUrl, opt.priceSourceUrl, ...(opt.links || []).map((l) => l.url)].find(
+        safeHttpUrl
+      );
+      const extraLinks = (opt.links || []).filter((l) => safeHttpUrl(l.url) && l.url !== buyUrl);
+      const noteVal = state.notes[`moving:${item.id}`] || '';
+      const statusVar = !canBuy || isSelected ? 'var(--owned)' : item.purchaseWave === 'wave1' ? 'var(--dream)' : 'var(--wishlist)';
+
+      $modalContent.innerHTML = `
+        ${modalMediaHtml(opt.imageUrl || item.imageUrl, '', item.label, item.category)}
+        <div class="modal-body">
+          <div class="modal-title">
+            <div>
+              <span class="status" style="--status-color: ${statusVar}">${esc(!canBuy ? (item.kind === 'owned' ? '보유' : '가족지원') : isSelected ? '예산 담김' : '후보')}</span>
+              <h2 id="modalTitle">${esc(item.label)}</h2>
+              <p class="modal-subtitle">${esc(item.purchaseChannel || '기타')} · ${esc(item.category)} · ${esc(opt.name)}</p>
+            </div>
+            <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+          </div>
+
+          <div class="modal-actions-bar">
+            ${
+              canBuy
+                ? `<button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}">${isSelected ? '✓ 예산 담김' : '+ 예산 담기'}</button>`
+                : ''
+            }
+            ${buyUrl ? `<a class="primary" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.purchaseChannel || '상품')} 링크 열기 ↗</a>` : ''}
+            ${extraLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}
+          </div>
+
+          ${
+            item.options.length > 1
+              ? `<div class="modal-block">
+                  <strong class="blk-label">옵션 / 후보 전환 (${item.options.length}개)</strong>
+                  <select data-modal-moving-opt="${esc(item.id)}" style="width:100%;margin-top:4px;">
+                    ${item.options
+                      .map((o) => `<option value="${esc(o.id)}" ${o.id === opt.id ? 'selected' : ''}>${esc(o.name)} (${esc(moneyRange(o.priceMin, o.priceMax))})</option>`)
+                      .join('')}
+                  </select>
+                </div>`
+              : ''
+          }
+
+          <div class="modal-kv-grid">
+            <div class="modal-kv">
+              <span>상품가 · 배송비</span>
+              <strong>${esc(canBuy ? moneyRange(opt.priceMin, opt.priceMax) : '예산 제외')}</strong>
+              <small>${canBuy ? (opt.shippingMin === 0 && opt.shippingMax === 0 ? '무료배송' : `배송 +${moneyRange(opt.shippingMin, opt.shippingMax)}`) : item.kind}</small>
+            </div>
+            <div class="modal-kv">
+              <span>주문 · 배송 · 수령</span>
+              <strong>${esc(item.timingShort || '입주 전후')} · ${esc(item.delivShort || '1~3일')}</strong>
+              <small>${esc(item.unattShort || opt.unattendedDelivery || '-')}</small>
+            </div>
+          </div>
+
+          ${opt.dimensions ? `<div class="modal-block"><strong class="blk-label">규격</strong>${esc(opt.dimensions)}</div>` : ''}
+          ${item.notes ? `<div class="modal-block"><strong class="blk-label">선택 이유 · 메모</strong>${esc(item.notes)}</div>` : ''}
+          ${opt.fitGuide ? `<div class="modal-block"><strong class="blk-label">배치 · 실측 가이드</strong>${esc(opt.fitGuide)}</div>` : ''}
+          ${opt.purchaseNote ? `<div class="modal-block is-caution"><strong class="blk-label">구매 참고 · 주의</strong>${esc(opt.purchaseNote)}</div>` : ''}
+          ${opt.priceNote ? `<div class="modal-block"><strong class="blk-label">가격 근거</strong>${esc(opt.priceNote)}</div>` : ''}
+          ${
+            (opt.checks || []).length
+              ? `<div class="modal-block"><strong class="blk-label">체크포인트 (${opt.checks.length}건)</strong><ul>${opt.checks
+                  .map((c) => `<li>${esc(c)}</li>`)
+                  .join('')}</ul></div>`
+              : ''
+          }
+          ${
+            (opt.offers || []).length
+              ? `<table class="offer-table"><thead><tr><th>판매처</th><th>도착가</th><th>조건</th></tr></thead><tbody>${opt.offers
+                  .map(
+                    (o) => `<tr>
+                      <td>${safeHttpUrl(o.url) ? `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.seller)} ↗</a>` : esc(o.seller)}</td>
+                      <td><strong>${esc(moneyRange(o.delivered, o.delivered))}</strong></td>
+                      <td>${esc(o.statusLabel || o.conditions || '')}</td>
+                    </tr>`
+                  )
+                  .join('')}</tbody></table>`
+              : ''
+          }
+
+          <form class="modal-form" data-board-note-form="moving:${esc(item.id)}">
+            <label>개인 메모 <textarea name="note" placeholder="직접 확인할 치수, 옵션 메모 등">${esc(noteVal)}</textarea></label>
+            <div class="modal-submit-row">
+              <span class="copy-toast" id="modalNoteToast"></span>
+              <button class="primary" type="submit">메모 저장</button>
+            </div>
+          </form>
+        </div>
+      `;
+      bindImageGuards($modalContent);
+      return;
+    }
+
+    if (domain === 'kitchen') {
+      const item = kitchenItems.find((x) => x.id === id);
+      if (!item) return closeItemModal();
+      const checked = Boolean(state.kitchen[item.id]);
+      const qty = item.qty || 1;
+      const lineSub = finite(item.price) ? item.price * qty : null;
+      const noteVal = state.notes[`kitchen:${item.id}`] || '';
+      const statusVar = checked ? 'var(--owned)' : item.floorplanAlert ? 'var(--dream)' : 'var(--wishlist)';
+
+      $modalContent.innerHTML = `
+        ${modalMediaHtml(item.image, '', item.name, item.category)}
+        <div class="modal-body">
+          <div class="modal-title">
+            <div>
+              <span class="status" style="--status-color: ${statusVar}">${checked ? '예산 담김' : '후보'}</span>
+              <h2 id="modalTitle">${esc(item.brand)} ${esc(item.name)}</h2>
+              <p class="modal-subtitle">${esc(item.category)} · ${esc(item.role)} · ${esc(item.size)} · ${esc(item.qtyLabel)}</p>
+            </div>
+            <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+          </div>
+
+          <div class="modal-actions-bar">
+            <button type="button" class="${checked ? 'is-on' : ''}" data-toggle-domain="kitchen" data-toggle-id="${esc(item.id)}">${checked ? '✓ 예산 담김' : '+ 예산 담기'}</button>
+            ${safeHttpUrl(item.url) ? `<a class="primary" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.shopLabel || '1순위 · 쿠팡')} ↗</a>` : ''}
+            ${item.secondary && safeHttpUrl(item.secondary.url) ? `<a href="${esc(item.secondary.url)}" target="_blank" rel="noopener noreferrer">${esc(item.secondary.label)} ↗</a>` : ''}
+          </div>
+
+          ${item.floorplanAlert ? `<div class="modal-block is-warn"><strong class="blk-label">⚠️ 실측·호환 주의</strong>${esc(item.floorplanAlert)}</div>` : ''}
+
+          <div class="modal-kv-grid">
+            <div class="modal-kv">
+              <span>${esc(item.priceLabel || '확인 상품가')}</span>
+              <strong>${esc(moneyOne(item.price))}${qty > 1 ? ` × ${qty} = ${esc(moneyOne(lineSub))}` : ''}</strong>
+              <small>${esc(item.priceNote || '')}</small>
+            </div>
+            <div class="modal-kv">
+              <span>배송 · 수량</span>
+              <strong>${esc(item.shipping || '-')}</strong>
+              <small>${esc(item.qtyLabel || '1개')}</small>
+            </div>
+          </div>
+
+          ${item.reason ? `<div class="modal-block"><strong class="blk-label">선택 이유</strong>${esc(item.reason)}</div>` : ''}
+          ${(item.specs || []).length ? `<div class="modal-chips">${item.specs.map((s) => `<span class="modal-chip">${esc(s)}</span>`).join('')}</div>` : ''}
+          ${item.watch ? `<div class="modal-block is-caution"><strong class="blk-label">주의사항</strong>${esc(item.watch)}</div>` : ''}
+          ${
+            item.verification
+              ? `<div class="modal-block"><strong class="blk-label">가격·규격 확인 근거</strong>${esc(item.verification)}
+                  ${
+                    (item.sources || []).length
+                      ? `<div class="mini-link-row" style="margin-top:8px;">${item.sources
+                          .filter((s) => safeHttpUrl(s.url))
+                          .map((s) => `<a class="mini-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`)
+                          .join('')}</div>`
+                      : ''
+                  }
+                </div>`
+              : ''
+          }
+
+          <form class="modal-form" data-board-note-form="kitchen:${esc(item.id)}">
+            <label>개인 메모 <textarea name="note" placeholder="구매 전 확인할 내용 메모">${esc(noteVal)}</textarea></label>
+            <div class="modal-submit-row">
+              <span class="copy-toast" id="modalNoteToast"></span>
+              <button class="primary" type="submit">메모 저장</button>
+            </div>
+          </form>
+        </div>
+      `;
+      bindImageGuards($modalContent);
+      return;
+    }
+
+    if (domain === 'wishlist') {
+      const item = wishlistItems.find((x) => x.id === id);
+      if (!item) return closeItemModal();
+      const view = getActiveWishView(item);
+      const checked = Boolean(state.wishlist.checked[item.id]);
+      const isSaved = state.wishlist.saved.includes(view.activeSaveId);
+      const noteVal = state.notes[`wishlist:${item.id}`] || '';
+      const statusVar = checked ? 'var(--owned)' : isSaved ? 'var(--dream)' : 'var(--wishlist)';
+
+      const variantBlock =
+        item.variantGroup && Array.isArray(item.variants)
+          ? `<div class="modal-block">
+              <strong class="blk-label">후보 전환 (${item.variants.length}종)</strong>
+              <div class="variant-row" style="margin-top:6px;">
+                ${item.variants
+                  .map(
+                    (v) => `<button type="button" class="variant-opt${v.id === view.activeVariantId ? ' is-active' : ''}" data-wish-variant-group="${esc(item.variantGroup)}" data-wish-variant-id="${esc(v.id)}">
+                      <span>${esc(v.buttonRank)}</span>
+                      <strong>${esc(v.buttonTitle)}</strong>
+                      <small>${esc(v.buttonPrice)}</small>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : '';
+
+      const bundleBlock = item.bundle
+        ? `<div class="bundle-inline">
+            <img src="${esc(item.bundle.image)}" alt="${esc(item.bundle.fullName)}" />
+            <div style="flex:1;min-width:0;">
+              <label>
+                <input type="checkbox" data-sony-lens="1" ${state.wishlist.sonyLensIncluded ? 'checked' : ''} />
+                <span>${esc(item.bundle.title)} 렌즈 포함 (+₩2,640,000)</span>
+              </label>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
+                합계 <strong>${esc(moneyOne(item.priceKrw + (state.wishlist.sonyLensIncluded ? item.bundle.priceKrw : 0)))}</strong> ·
+                <a href="${esc(item.bundle.href)}" target="_blank" rel="noopener noreferrer">렌즈 공식정보 ↗</a>
+              </div>
+            </div>
+          </div>`
+        : '';
+
+      $modalContent.innerHTML = `
+        ${modalMediaHtml(view.image, '', view.alt || view.title, view.categoryLabel, Boolean(item.mediaDark))}
+        <div class="modal-body">
+          <div class="modal-title">
+            <div>
+              <span class="status" style="--status-color: ${statusVar}">${checked ? '예산 담김' : isSaved ? '★ 1순위' : '후보'}</span>
+              <h2 id="modalTitle">${esc(view.title)}</h2>
+              <p class="modal-subtitle">${esc(item.rank)} · ${esc(view.categoryLabel)} · ${esc(view.model)}</p>
+            </div>
+            <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+          </div>
+
+          <div class="modal-actions-bar">
+            <button type="button" class="${checked ? 'is-on' : ''}" data-toggle-domain="wishlist" data-toggle-id="${esc(item.id)}">${checked ? '✓ 예산 담김' : '+ 예산 담기'}</button>
+            <button type="button" class="${isSaved ? 'is-star-on' : ''}" data-wish-save="${esc(view.activeSaveId)}">${isSaved ? '★ 1순위 저장됨' : '☆ 1순위 저장'}</button>
+            ${view.primary && safeHttpUrl(view.primary.href) ? `<a class="primary" href="${esc(view.primary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.primary.label)} ↗</a>` : ''}
+            ${view.secondary && safeHttpUrl(view.secondary.href) ? `<a href="${esc(view.secondary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.secondary.label)} ↗</a>` : ''}
+            ${item.hasPrinterGuideLink ? '<button type="button" data-jump-printer="1">🖨️ 설치·도면 탭 →</button>' : ''}
+          </div>
+
+          ${variantBlock}
+          ${bundleBlock}
+
+          <div class="modal-kv-grid">
+            <div class="modal-kv">
+              <span>${esc(view.priceLabel || '가격')}</span>
+              <strong>${esc(view.price)}</strong>
+              <small>${view.original ? `정가 ${esc(view.original)}` : ''}</small>
+            </div>
+            <div class="modal-kv">
+              <span>비교 · 참고</span>
+              <strong>${esc(view.choice || view.categoryLabel)}</strong>
+              <small>${esc(view.compare || '-')}</small>
+            </div>
+          </div>
+
+          ${view.reason ? `<div class="modal-block"><strong class="blk-label">선택 이유</strong>${esc(view.reason)}</div>` : ''}
+          ${(view.specs || []).length ? `<div class="modal-chips">${view.specs.map((s) => `<span class="modal-chip">${esc(s)}</span>`).join('')}</div>` : ''}
+          ${view.watch ? `<div class="modal-block is-caution"><strong class="blk-label">주의사항</strong>${esc(view.watch)}</div>` : ''}
+
+          <form class="modal-form" data-board-note-form="wishlist:${esc(item.id)}">
+            <label>개인 메모 <textarea name="note" placeholder="사이즈·할인·구매 타이밍 메모">${esc(noteVal)}</textarea></label>
+            <div class="modal-submit-row">
+              <span class="copy-toast" id="modalNoteToast"></span>
+              <button class="primary" type="submit">메모 저장</button>
+            </div>
+          </form>
+        </div>
+      `;
+      bindImageGuards($modalContent);
+      return;
+    }
+
+    if (domain === 'camping') {
+      const gear = allCampingGear().find((x) => x.id === id);
+      if (!gear) return closeItemModal();
+      const note = campingNotes[gear.id] || {};
+      const canPack = gear.status === 'Owned' && isBackpackingCandidate(gear);
+      const isPacked = selectedPackIds.has(gear.id);
+      const statusVar = CAMPING_STATUS_COLOR[gear.status] || 'var(--muted)';
+      const linkUrl = safeHttpUrl(note.purchaseLink) ? note.purchaseLink : safeHttpUrl(gear.purchaseLink) ? gear.purchaseLink : '';
+      const isLocal = localCampingGear.some((g) => g.id === gear.id);
+
+      $modalContent.innerHTML = `
+        ${modalMediaHtml(
+          gear.image,
+          gear.fallbackImage || CAMPING.localFallbackSvgByItem?.[gear.item] || '',
+          gear.item,
+          gear.category
+        )}
+        <div class="modal-body">
+          <div class="modal-title">
+            <div>
+              <span class="status" style="--status-color: ${statusVar}">${esc(gear.status)}</span>
+              <h2 id="modalTitle">${esc(gear.item)}</h2>
+              <p class="modal-subtitle">${esc(gear.brand)} · ${esc(gear.section)} · ${esc(gear.category)} · ${esc(gear.weight || '-')} · ${esc(gear.price || '-')}${Number(gear.quantity || 1) > 1 ? ` · ${gear.quantity}ea` : ''}</p>
+            </div>
+            <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+          </div>
+
+          <div class="modal-actions-bar">
+            ${
+              canPack
+                ? `<button type="button" class="${isPacked ? 'is-on' : ''}" data-toggle-domain="camping" data-toggle-id="${esc(gear.id)}">${isPacked ? '✓ Packed' : '+ Pack'}</button>`
+                : ''
+            }
+            ${linkUrl ? `<a class="primary" href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer">구매 링크 열기 ↗</a>` : ''}
+            ${isLocal ? `<button type="button" data-delete-local-gear="${esc(gear.id)}" style="color:var(--dream);border-color:color-mix(in srgb,var(--dream) 40%,var(--line));">로컬 장비 삭제</button>` : ''}
+          </div>
+
+          <form class="modal-form" id="campingNoteForm" data-camping-id="${esc(gear.id)}">
+            <label>Purchase Date <input name="purchaseDate" value="${esc(note.purchaseDate || '')}" placeholder="2026-07-06" /></label>
+            <label>Purchase Link <input name="purchaseLink" value="${esc(note.purchaseLink || gear.purchaseLink || '')}" placeholder="https://..." /></label>
+            <label>Satisfaction
+              <div class="rating-row">
+                <input name="satisfaction" type="range" min="0" max="5" step="0.5" value="${esc(note.satisfaction || 0)}" />
+                <output id="campingSatOut">${esc(note.satisfaction || 0)}/5</output>
+              </div>
+            </label>
+            <label>Use Review <textarea name="review" placeholder="사용 후기, 장단점, 다음 캠핑에서 확인할 점">${esc(note.review || '')}</textarea></label>
+            <div class="modal-submit-row">
+              <span class="copy-toast" id="modalNoteToast"></span>
+              <button class="primary" type="submit">Save Memo</button>
+            </div>
+          </form>
+        </div>
+      `;
+      bindImageGuards($modalContent);
+    }
+  }
+
+  // =========================================================================
+  // 11. Master Render & Tab Switching
+  // =========================================================================
+  function updateHeaderCounts() {
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    };
+    set('cnt-moving', movingItems.length);
+    set('cnt-kitchen', kitchenItems.length);
+    set('cnt-wishlist', wishlistItems.length);
+    set('cnt-camping', allCampingGear().length);
+  }
+
+  function renderAll() {
+    updateHeaderCounts();
+    document.querySelectorAll('.domain-tile[data-tab]').forEach((btn) => {
+      const active = btn.dataset.tab === state.activeTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    const $main = document.getElementById('mainContent');
+    if (state.activeTab === 'moving') $main.innerHTML = renderMovingMain();
+    else if (state.activeTab === 'kitchen') $main.innerHTML = renderKitchenMain();
+    else if (state.activeTab === 'wishlist') $main.innerHTML = renderWishlistMain();
+    else if (state.activeTab === 'camping') $main.innerHTML = renderCampingMain();
+    else if (state.activeTab === 'printer') $main.innerHTML = renderPrinterMain();
+
+    bindImageGuards($main);
+    renderAside();
+    if (openModalCtx) renderOpenModal();
+  }
+
+  function setActiveTab(tabId, { updateHash = true, scrollTop = false } = {}) {
+    if (!VALID_TABS.includes(tabId)) return;
+    state.activeTab = tabId;
+    persistBoard();
+    syncControlsForTab(tabId);
+    renderAll();
+    if (updateHash) {
+      try {
+        history.replaceState(null, '', `#${tabId}`);
+      } catch (_) {}
+    }
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function flashAsideToast(msg) {
+    const el = document.getElementById('asideToast');
+    if (!el) return;
+    el.textContent = msg;
+    setTimeout(() => {
+      if (el.textContent === msg) el.textContent = '';
+    }, 2200);
+  }
+
+  // =========================================================================
+  // 12. Event Handlers
+  // =========================================================================
+  $search.addEventListener('input', () => {
+    if (state.activeTab === 'printer') return;
+    filtersByTab[state.activeTab].q = $search.value;
+    renderAll();
+  });
+
+  $primary.addEventListener('change', () => {
+    if (state.activeTab === 'printer') return;
+    filtersByTab[state.activeTab].primary = $primary.value;
+    renderAll();
+  });
+
+  $secondary.addEventListener('change', () => {
+    if (state.activeTab === 'printer') return;
+    filtersByTab[state.activeTab].secondary = $secondary.value;
+    renderAll();
+  });
+
+  $sort.addEventListener('change', () => {
+    if (state.activeTab === 'printer') return;
+    filtersByTab[state.activeTab].sort = $sort.value;
+    renderAll();
+  });
+
+  document.getElementById('resetFilters').addEventListener('click', () => {
+    if (state.activeTab === 'printer') return;
+    filtersByTab[state.activeTab] = { q: '', primary: 'all', secondary: 'all', sort: 'default' };
+    syncControlsForTab(state.activeTab);
+    renderAll();
+  });
+
+  document.addEventListener('click', async (e) => {
+    // Domain tab switch
+    const tabBtn = e.target.closest('.domain-tile[data-tab]');
+    if (tabBtn) {
+      setActiveTab(tabBtn.dataset.tab);
+      return;
+    }
+
+    // Close modals
+    if (e.target.closest('[data-close-modal]')) {
+      closeItemModal();
+      return;
+    }
+    if (e.target.closest('[data-close-add-modal]')) {
+      const m = document.getElementById('addGearModal');
+      m.classList.remove('is-open');
+      m.setAttribute('aria-hidden', 'true');
+      return;
+    }
+
+    // Open Add Camping Gear Modal
+    if (e.target.id === 'openAddGearBtn') {
+      const m = document.getElementById('addGearModal');
+      m.classList.add('is-open');
+      m.setAttribute('aria-hidden', 'false');
+      return;
+    }
+
+    // Toggle select / pack (card or modal)
+    const toggleBtn = e.target.closest('[data-toggle-domain]');
+    if (toggleBtn) {
+      const dom = toggleBtn.dataset.toggleDomain;
+      const id = toggleBtn.dataset.toggleId;
+      if (dom === 'moving') {
+        const item = movingItems.find((x) => x.id === id);
+        if (item && eligible(item)) {
+          state.moving[id].selected = !state.moving[id].selected;
+          persistBoard();
+          renderAll();
+        }
+      } else if (dom === 'kitchen') {
+        state.kitchen[id] = !state.kitchen[id];
+        persistBoard();
+        renderAll();
+      } else if (dom === 'wishlist') {
+        state.wishlist.checked[id] = !state.wishlist.checked[id];
+        persistBoard();
+        renderAll();
+      } else if (dom === 'camping') {
+        if (selectedPackIds.has(id)) selectedPackIds.delete(id);
+        else selectedPackIds.add(id);
+        safeWriteJSON(CAMPING_PACK_KEY, [...selectedPackIds]);
+        renderAll();
+      }
+      return;
+    }
+
+    // Open detail modal (button, title, or card image)
+    const openBtn = e.target.closest('[data-open-domain]');
+    if (openBtn) {
+      openItemModal(openBtn.dataset.openDomain, openBtn.dataset.openId);
+      return;
+    }
+    const cardMedia = e.target.closest('.gear-card .gear-image');
+    if (cardMedia) {
+      const card = cardMedia.closest('.gear-card');
+      if (card) openItemModal(card.dataset.cardDomain, card.dataset.cardId);
+      return;
+    }
+
+    // Aside moving store filter button
+    const storeBtn = e.target.closest('[data-aside-store]');
+    if (storeBtn) {
+      const val = `store:${storeBtn.dataset.asideStore}`;
+      filtersByTab.moving.secondary = filtersByTab.moving.secondary === val ? 'all' : val;
+      syncControlsForTab('moving');
+      renderAll();
+      return;
+    }
+
+    // Wishlist quick actions (aside + modal)
+    if (e.target.id === 'wishCheckSaved') {
+      for (const item of wishlistItems) {
+        state.wishlist.checked[item.id] = state.wishlist.saved.includes(getActiveWishView(item).activeSaveId);
+      }
+      persistBoard();
+      renderAll();
+      return;
+    }
+    if (e.target.id === 'wishUncheckAll') {
+      for (const item of wishlistItems) state.wishlist.checked[item.id] = false;
+      persistBoard();
+      renderAll();
+      return;
+    }
+
+    const varBtn = e.target.closest('[data-wish-variant-group]');
+    if (varBtn) {
+      state.wishlist.variants[varBtn.dataset.wishVariantGroup] = varBtn.dataset.wishVariantId;
+      persistBoard();
+      renderAll();
+      return;
+    }
+
+    const saveBtn = e.target.closest('[data-wish-save]');
+    if (saveBtn) {
+      const sid = saveBtn.dataset.wishSave;
+      state.wishlist.saved = state.wishlist.saved.includes(sid)
+        ? state.wishlist.saved.filter((x) => x !== sid)
+        : [...state.wishlist.saved, sid];
+      persistBoard();
+      renderAll();
+      return;
+    }
+
+    if (e.target.closest('[data-jump-printer]')) {
+      closeItemModal();
+      setActiveTab('printer', { scrollTop: true });
+      return;
+    }
+
+    // Delete user-added local camping gear
+    const delBtn = e.target.closest('[data-delete-local-gear]');
+    if (delBtn) {
+      const gid = delBtn.dataset.deleteLocalGear;
+      localCampingGear = localCampingGear.filter((g) => g.id !== gid);
+      selectedPackIds.delete(gid);
+      safeWriteJSON(CAMPING_LOCAL_KEY, localCampingGear);
+      safeWriteJSON(CAMPING_PACK_KEY, [...selectedPackIds]);
+      closeItemModal();
+      syncControlsForTab('camping');
+      renderAll();
+      return;
+    }
+
+    // Copy checklist buttons
+    const copyTabBtn = e.target.closest('[data-copy-tab]');
+    if (copyTabBtn) {
+      const txt = buildSelectedChecklistText(copyTabBtn.dataset.copyTab);
+      try {
+        await navigator.clipboard.writeText(txt);
+        flashAsideToast('체크리스트를 복사했어요.');
+      } catch (_) {
+        flashAsideToast('복사 권한을 확인해 주세요.');
+      }
+      return;
+    }
+
+    if (e.target.id === 'copyKitchenResume') {
+      try {
+        await navigator.clipboard.writeText(DATA.kitchen.resumePrompt || '');
+        flashAsideToast('이어하기 문구를 복사했어요.');
+      } catch (_) {
+        flashAsideToast('복사에 실패했어요.');
+      }
+      return;
+    }
+
+    if (e.target.id === 'copyCampingPack') {
+      const out = document.getElementById('campingChecklistOut');
+      try {
+        await navigator.clipboard.writeText(out?.value || '');
+        flashAsideToast('백패킹 체크리스트 복사 완료');
+      } catch (_) {
+        flashAsideToast('복사에 실패했어요.');
+      }
+      return;
+    }
+
+    if (e.target.id === 'resetCampingPack') {
+      selectedPackIds = new Set();
+      ensureDefaultPack();
+      renderAll();
+      flashAsideToast('기본 보유 장비로 초기화했어요.');
+      return;
+    }
+
+    // Lightbox open / close
+    const lbCard = e.target.closest('[data-lightbox-src]');
+    if (lbCard) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = lbCard.dataset.lightboxSrc;
+      document.getElementById('lb-cap').textContent = lbCard.dataset.lightboxCap || '';
+      lb.hidden = false;
+      return;
+    }
+    if (e.target.id === 'lightbox' || e.target.id === 'lb-close') {
+      document.getElementById('lightbox').hidden = true;
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.modalMovingOpt) {
+      state.moving[t.dataset.modalMovingOpt].optionId = t.value;
+      persistBoard();
+      renderAll();
+      return;
+    }
+    if (t.dataset.sonyLens) {
+      state.wishlist.sonyLensIncluded = t.checked;
+      persistBoard();
+      renderAll();
+      return;
+    }
+    if (t.dataset.printerCheck) {
+      state.printerChecklist[t.dataset.printerCheck] = t.checked;
+      persistBoard();
+      renderAside();
+      const row = t.closest('.check-row');
+      if (row) row.classList.toggle('is-done', t.checked);
+      const sum = t.closest('details')?.querySelector('summary');
+      if (sum) {
+        const total = (printerGuide.checklist || []).length;
+        const done = (printerGuide.checklist || []).filter((c) => state.printerChecklist[c.id]).length;
+        sum.textContent = `✅ 필수 소모품 · 첫 세팅 체크리스트 (${done} / ${total} 완료)`;
+      }
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.name === 'satisfaction' && e.target.closest('#campingNoteForm')) {
+      const out = document.getElementById('campingSatOut');
+      if (out) out.textContent = `${e.target.value}/5`;
+    }
+  });
+
+  document.addEventListener('submit', (e) => {
+    // Save personal note for Moving / Kitchen / Wishlist
+    const noteForm = e.target.closest('[data-board-note-form]');
+    if (noteForm) {
+      e.preventDefault();
+      const key = noteForm.dataset.boardNoteForm;
+      const val = new FormData(noteForm).get('note');
+      state.notes[key] = String(val || '').trim();
+      persistBoard();
+      const toast = document.getElementById('modalNoteToast');
+      if (toast) toast.textContent = '저장 완료';
+      return;
+    }
+
+    // Save camping note to zzee-camping-gear-notes
+    if (e.target.id === 'campingNoteForm') {
+      e.preventDefault();
+      const gid = e.target.dataset.campingId;
+      campingNotes[gid] = Object.fromEntries(new FormData(e.target));
+      safeWriteJSON(CAMPING_NOTES_KEY, campingNotes);
+      renderAll();
+      const toast = document.getElementById('modalNoteToast');
+      if (toast) toast.textContent = '메모 저장 완료';
+      return;
+    }
+
+    // Add local camping gear to zzee-camping-local-gear
+    if (e.target.id === 'addGearForm') {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target));
+      const itemName = String(fd.item || '').trim();
+      if (!itemName) return;
+      const newGear = {
+        id: `local-${Date.now()}-${itemName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        section: String(fd.section || 'Shared Gear'),
+        category: String(fd.category || 'Gear').trim(),
+        brand: String(fd.brand || 'Local').trim(),
+        item: itemName,
+        weight: String(fd.weight || 'TBD').trim() || 'TBD',
+        price: String(fd.price || '-').trim() || '-',
+        status: String(fd.status || 'Owned'),
+        quantity: Math.max(1, Number(fd.quantity) || 1),
+        image: safeHttpUrl(fd.image) ? String(fd.image).trim() : '',
+        purchaseLink: safeHttpUrl(fd.purchaseLink) ? String(fd.purchaseLink).trim() : '',
+      };
+      localCampingGear = [...localCampingGear, newGear];
+      safeWriteJSON(CAMPING_LOCAL_KEY, localCampingGear);
+      e.target.reset();
+      const m = document.getElementById('addGearModal');
+      m.classList.remove('is-open');
+      m.setAttribute('aria-hidden', 'true');
+      syncControlsForTab('camping');
+      renderAll();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const lb = document.getElementById('lightbox');
+      if (lb && !lb.hidden) {
+        lb.hidden = true;
+        return;
+      }
+      const addM = document.getElementById('addGearModal');
+      if (addM?.classList.contains('is-open')) {
+        addM.classList.remove('is-open');
+        addM.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      if (openModalCtx) closeItemModal();
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const info = resolveTabFromHash();
+    if (info.tab && info.tab !== state.activeTab) {
+      setActiveTab(info.tab, { updateHash: false });
+    }
+    if (info.section) {
+      document.getElementById(info.section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // =========================================================================
+  // 13. Initial Mount
+  // =========================================================================
+  const initHash = resolveTabFromHash();
+  syncControlsForTab(state.activeTab);
+  renderAll();
+  if (initHash.section) {
+    document.getElementById(initHash.section)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }
+})();
