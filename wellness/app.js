@@ -1,0 +1,1164 @@
+(function () {
+  "use strict";
+
+  const DATA = window.ZZEE_WELLNESS_DATA;
+  if (!DATA) return;
+
+  const { SUPPLEMENTS, SUPPLEMENT_META, PREP_DATA } = DATA;
+  const { products: prepProducts, recipes: prepRecipes, nutritionPer100, categories: prepCategories } = PREP_DATA;
+
+  const SUPP_STORAGE_KEY = "zzee-wellness-supplements-v1";
+  const PREP_STORAGE_KEY = "prep-note-html-v3";
+  const PREP_FALLBACK_KEY = "prep-note-html-v2";
+
+  const supplementMap = new Map(SUPPLEMENTS.map((item) => [item.id, item]));
+  const productMap = new Map(prepProducts.map((item) => [item.id, item]));
+  const recipeMap = new Map(prepRecipes.map((item) => [item.id, item]));
+
+  const TIER_STYLE = {
+    essential: { color: "var(--owned)", ink: "var(--owned)", label: "필수" },
+    optional: { color: "var(--wishlist)", ink: "var(--wishlist-ink)", label: "선택" },
+    exclude: { color: "var(--dream)", ink: "var(--dream)", label: "제외" },
+  };
+
+  const RECIPE_ACCENT = {
+    curry: { color: "#d69820", ink: "#825800" },
+    pork: { color: "#c4472d", ink: "#8f2c18" },
+    miso: { color: "#8c6a36", ink: "#5f451d" },
+    kimchi: { color: "#b53b27", ink: "#7f2314" },
+  };
+
+  const TIMELINE_SLOTS = [
+    { key: "morning", label: "아침" },
+    { key: "lunch", label: "점심" },
+    { key: "evening", label: "저녁·운동전" },
+    { key: "bedtime", label: "취침전" },
+  ];
+
+  const $ = (selector) => document.querySelector(selector);
+
+  const escapeHTML = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[char]);
+
+  const safeURL = (value) => {
+    const url = String(value || "").trim();
+    return /^https?:\/\//i.test(url) ? url : "";
+  };
+
+  const money = (value) => Math.round(value).toLocaleString("ko-KR");
+  const rounded = (value) => money(Math.round(value / 100) * 100);
+
+  const quantity = (value, unit) => {
+    if (unit === "g" && value >= 1000) return `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}kg`;
+    if (unit === "ml" && value >= 1000) return `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}L`;
+    return `${Number.isInteger(value) ? value : Number(value.toFixed(1))}${unit}`;
+  };
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  };
+
+  // --- Persistent State: Supplements ---
+  const defaultSupplementIds = () => SUPPLEMENTS.filter((item) => item.tier === "essential").map((item) => item.id);
+
+  const loadSupplementState = () => {
+    try {
+      const raw = localStorage.getItem(SUPP_STORAGE_KEY);
+      if (raw === null) return { selectedIds: defaultSupplementIds() };
+      const parsed = JSON.parse(raw);
+      const ids = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.selectedIds)
+          ? parsed.selectedIds
+          : defaultSupplementIds();
+      return { selectedIds: ids.filter((id) => supplementMap.has(id)) };
+    } catch {
+      return { selectedIds: defaultSupplementIds() };
+    }
+  };
+
+  let suppState = loadSupplementState();
+
+  const saveSupplementState = () => {
+    try {
+      localStorage.setItem(SUPP_STORAGE_KEY, JSON.stringify(suppState));
+    } catch {
+      // Ignore storage quota / private mode failures
+    }
+  };
+
+  // --- Persistent State: Prep-Note (100% compatible with prep-note-html-v3 & v2 fallback) ---
+  const buildPrepDefaults = () => ({
+    plans: Object.fromEntries(prepRecipes.map((r) => [r.id, { included: true, batches: 1 }])),
+    buy: prepProducts.filter((p) => p.category !== "양념·건식").map((p) => p.id),
+    prices: Object.fromEntries(prepProducts.map((p) => [p.id, p.price])),
+    selections: Object.fromEntries(
+      prepRecipes
+        .flatMap((r) => r.ingredients)
+        .filter((i) => i.productOptions && i.productOptions.length && i.productId)
+        .map((i) => [i.id, i.productId])
+    ),
+  });
+
+  const loadPrepState = () => {
+    const defaults = buildPrepDefaults();
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(PREP_STORAGE_KEY) || localStorage.getItem(PREP_FALLBACK_KEY) || "null"
+      );
+      if (!saved) return defaults;
+      const mergedPlans = {};
+      prepRecipes.forEach((r) => {
+        const sp = saved.plans?.[r.id];
+        mergedPlans[r.id] = {
+          included: typeof sp?.included === "boolean" ? sp.included : true,
+          batches: Math.min(10, Math.max(1, Number(sp?.batches) || 1)),
+        };
+      });
+      return {
+        plans: mergedPlans,
+        buy: Array.isArray(saved.buy) ? saved.buy.filter((id) => productMap.has(id)) : defaults.buy,
+        prices: Object.assign({}, defaults.prices, saved.prices || {}),
+        selections: Object.assign({}, defaults.selections, saved.selections || {}),
+      };
+    } catch {
+      return defaults;
+    }
+  };
+
+  let prepState = loadPrepState();
+
+  const savePrepState = () => {
+    try {
+      localStorage.setItem(PREP_STORAGE_KEY, JSON.stringify(prepState));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  // In-memory cooking checklist state (ephemeral per session)
+  const completedSteps = new Map();
+  let activeTab = "supplements";
+  let activeModal = null; // { type: "supplement" | "recipe", id: string }
+
+  // --- Prep Calculations ---
+  const chosenProductId = (item) => prepState.selections[item.id] || item.productId;
+
+  const recipeCost = (recipe) =>
+    recipe.ingredients.reduce((sum, item) => {
+      const pid = chosenProductId(item);
+      if (!pid) return sum;
+      const product = productMap.get(pid);
+      if (!product) return sum;
+      const unitPrice = prepState.prices[product.id] ?? product.price;
+      return sum + (item.amount / product.packAmount) * unitPrice;
+    }, 0);
+
+  const recipeNutrition = (recipe) =>
+    recipe.ingredients.reduce(
+      (total, item) => {
+        if (item.group === "선택 킥" || (item.unit !== "g" && item.unit !== "ml")) return total;
+        const basis = nutritionPer100[chosenProductId(item)];
+        if (!basis) return total;
+        const scale = item.amount / 100;
+        return {
+          kcal: total.kcal + basis.kcal * scale,
+          protein: total.protein + basis.protein * scale,
+          carbs: total.carbs + basis.carbs * scale,
+          fat: total.fat + basis.fat * scale,
+        };
+      },
+      { kcal: 0, protein: 0, carbs: 0, fat: 0 }
+    );
+
+  const recipeMeatSummary = (recipe) => {
+    const optionItem = recipe.ingredients.find((item) => item.productOptions && item.productOptions.length);
+    if (optionItem) {
+      const pid = chosenProductId(optionItem);
+      const opt = optionItem.productOptions.find((o) => o.productId === pid) || optionItem.productOptions[0];
+      return { label: opt.label, switchable: true };
+    }
+    const primary = recipe.ingredients[0];
+    return { label: primary ? primary.name : "", switchable: false };
+  };
+
+  const buildPrepShoppingList = () => {
+    const merged = new Map();
+    prepRecipes.forEach((recipe) => {
+      const plan = prepState.plans[recipe.id];
+      if (!plan || !plan.included) return;
+      recipe.ingredients.forEach((item) => {
+        const pid = chosenProductId(item);
+        if (!pid) return;
+        const product = productMap.get(pid);
+        if (!product) return;
+        const needed = item.amount * plan.batches;
+        const current = merged.get(product.id);
+        if (current) {
+          current.needed += needed;
+          if (!current.sources.includes(recipe.name)) current.sources.push(recipe.name);
+        } else {
+          merged.set(product.id, Object.assign({}, product, { needed, sources: [recipe.name] }));
+        }
+      });
+    });
+    return Array.from(merged.values()).map((item) => {
+      item.purchasePacks = Math.ceil(item.needed / item.packAmount);
+      return item;
+    });
+  };
+
+  // --- Tab 1 Render: Supplements ---
+  const filteredSupplements = () => {
+    const query = $("#suppSearch").value.trim().toLowerCase();
+    const tier = $("#suppTierFilter").value;
+    const time = $("#suppTimeFilter").value;
+    return SUPPLEMENTS.filter((item) => {
+      const haystack = [
+        item.name,
+        item.shortName,
+        item.tierLabel,
+        item.timeLabel,
+        item.dose,
+        item.evidenceSummary,
+        item.labelCriteria,
+        ...item.products.map((p) => p.name),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return (
+        (!query || haystack.includes(query)) &&
+        (tier === "all" || item.tier === tier) &&
+        (time === "all" || item.timeSlot === time)
+      );
+    });
+  };
+
+  const renderSupplementCard = (item) => {
+    const picked = suppState.selectedIds.includes(item.id);
+    const tier = TIER_STYLE[item.tier];
+    return `
+      <article class="item-card ${picked ? "is-selected" : ""} ${item.tier === "exclude" && !picked ? "is-muted" : ""}"
+        style="--card-accent: ${tier.color}; --card-accent-ink: ${tier.ink}; --status-color: ${tier.color}; --status-ink: ${tier.ink};">
+        <div class="card-banner">
+          <span class="card-code">${escapeHTML(item.code)}</span>
+          <span class="card-tag">${escapeHTML(item.storeLabel)}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="item-title">
+              <span>${escapeHTML(item.shortTime)}</span>
+              <strong>${escapeHTML(item.name)}</strong>
+            </div>
+            <div class="status-row">
+              <span class="status">${escapeHTML(tier.label)}</span>
+            </div>
+          </div>
+          <div class="card-meta">
+            <div class="meta-box">
+              <span>1회 용량</span>
+              <strong title="${escapeHTML(item.dose)}">${escapeHTML(item.doseShort)}</strong>
+            </div>
+            <div class="meta-box">
+              <span>1일 비용</span>
+              <strong>${escapeHTML(item.dailyCostLabel)}</strong>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-action pick ${picked ? "is-picked" : ""}" type="button" data-supp-toggle="${escapeHTML(item.id)}">
+              ${picked ? "담김 ✓" : "담기"}
+            </button>
+            <button class="card-action detail" type="button" data-supp-detail="${escapeHTML(item.id)}">상세</button>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const renderSupplementsMain = () => {
+    const items = filteredSupplements();
+    $("#mainCol").innerHTML = `
+      <div class="section-head">
+        <div>
+          <h2>영양제 루틴 (${items.length}/${SUPPLEMENTS.length})</h2>
+          <p>임상 근거(NIH ODS·ISSN·USPSTF) 기준으로 필수 4 · 선택 1 · 제외 3 분류 · 카드 클릭으로 상세 확인</p>
+        </div>
+      </div>
+      ${
+        items.length
+          ? `<div class="card-grid">${items.map(renderSupplementCard).join("")}</div>`
+          : `<div class="empty-state">조건에 맞는 영양제가 없습니다. 필터를 초기화해보세요.</div>`
+      }
+    `;
+  };
+
+  const renderSupplementsAside = () => {
+    const selected = SUPPLEMENTS.filter((item) => suppState.selectedIds.includes(item.id));
+    const dailyTotal = selected.reduce((sum, item) => sum + item.dailyCost, 0);
+    const monthlyTotal = dailyTotal * 30;
+    const bottleTotal = selected.reduce((sum, item) => sum + item.bottlePrice, 0);
+    const customsBottles = selected.filter((item) => item.countsForCustoms).length;
+    const customsOver = customsBottles > SUPPLEMENT_META.customsLimitBottles;
+
+    const iherbItems = selected.filter((item) => item.store === "iherb");
+    const coupangItems = selected.filter((item) => item.store === "coupang");
+    const iherbTotal = iherbItems.reduce((sum, item) => sum + item.bottlePrice, 0);
+    const coupangTotal = coupangItems.reduce((sum, item) => sum + item.bottlePrice, 0);
+
+    const timelineHtml = TIMELINE_SLOTS.map((slot) => {
+      const slotItems = selected.filter((item) => item.timeSlot === slot.key);
+      // Put 공복 before 식후 in morning
+      slotItems.sort((a, b) => (a.timeSub === "공복" ? -1 : b.timeSub === "공복" ? 1 : 0));
+      return `
+        <div class="timeline-row">
+          <span class="timeline-slot">${escapeHTML(slot.label)}</span>
+          <div class="timeline-chips">
+            ${
+              slotItems.length
+                ? slotItems
+                    .map((item) => {
+                      const tier = TIER_STYLE[item.tier];
+                      const sub = slot.key === "morning" ? `<small>${escapeHTML(item.timeSub)}</small>` : "";
+                      return `<button class="timeline-chip" type="button" data-supp-detail="${escapeHTML(item.id)}" style="--chip-color: ${tier.color}">${escapeHTML(item.shortName)}${sub}</button>`;
+                    })
+                    .join("")
+                : `<span class="timeline-empty">—</span>`
+            }
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const storeParts = [];
+    if (iherbItems.length) storeParts.push(`아이허브 ${iherbItems.length}병 (${money(iherbTotal)}원)`);
+    if (coupangItems.length) storeParts.push(`쿠팡직구 ${coupangItems.length}병 (${money(coupangTotal)}원)`);
+
+    $("#sideCol").innerHTML = `
+      <section class="panel">
+        <div class="panel-head">
+          <h2>복용 타임라인</h2>
+          <span class="panel-sub">${selected.length}종 선택</span>
+        </div>
+        <div class="timeline">${timelineHtml}</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>장바구니 · 통관 한도</h2>
+          <span class="panel-sub">일 약 ${money(dailyTotal)}원</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box is-accent">
+            <span>월 환산 (30일)</span>
+            <strong>약 ${money(monthlyTotal)}원</strong>
+          </div>
+          <div class="stat-box">
+            <span>1회 구매 (${selected.length}병)</span>
+            <strong>${money(bottleTotal)}원</strong>
+          </div>
+        </div>
+        <div class="customs-badge ${customsOver ? "is-warn" : "is-safe"}">
+          <span>${customsOver ? "⚠ 6병 통관 한도 초과 · 분할 주문" : "✓ 해외직구 6병 통관 안전"}</span>
+          <strong>${customsBottles} / ${SUPPLEMENT_META.customsLimitBottles}병</strong>
+        </div>
+        ${storeParts.length ? `<div class="store-split">${escapeHTML(storeParts.join(" · "))}</div>` : ""}
+        ${
+          selected.length
+            ? `<div class="cart-mini-list">
+                ${selected
+                  .map(
+                    (item) => `
+                    <div class="cart-mini-row">
+                      <span class="cart-mini-name" data-supp-detail="${escapeHTML(item.id)}">${escapeHTML(item.shortName)}<small>${escapeHTML(item.storeLabel)}</small></span>
+                      <span class="cart-mini-price">${money(item.bottlePrice)}원</span>
+                      <button class="icon-btn" type="button" aria-label="${escapeHTML(item.name)} 제거" data-supp-toggle="${escapeHTML(item.id)}">×</button>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>`
+            : `<p class="panel-footnote">카드에서 [담기]를 눌러 루틴과 장바구니를 구성하세요.</p>`
+        }
+        <div class="panel-actions">
+          <button class="primary" type="button" id="copySuppList">목록 복사</button>
+          <button type="button" id="resetSuppList">필수 4종 기본</button>
+        </div>
+        <p class="panel-footnote">${escapeHTML(SUPPLEMENT_META.priceBasis)}</p>
+      </section>
+
+      <details class="common-checks">
+        <summary>복용·구매 공통 체크 & 출처 (${SUPPLEMENT_META.sources.length})</summary>
+        <div class="common-checks-body">
+          <div>
+            <h3>복용 전 체크</h3>
+            <ul>
+              ${SUPPLEMENT_META.beforeChecklist
+                .map((c) => `<li><strong>${escapeHTML(c.title)}</strong>: ${escapeHTML(c.body)}</li>`)
+                .join("")}
+            </ul>
+            <p class="panel-footnote">${escapeHTML(SUPPLEMENT_META.restCycleNote)}</p>
+          </div>
+          <div>
+            <h3>구매 공통 체크</h3>
+            <ul>
+              ${SUPPLEMENT_META.buyChecklist
+                .map((c) => `<li><strong>${escapeHTML(c.title)}</strong>: ${escapeHTML(c.body)}</li>`)
+                .join("")}
+            </ul>
+            <p class="panel-footnote">${escapeHTML(SUPPLEMENT_META.recommendedBundleNote)}</p>
+          </div>
+          <div>
+            <h3>임상 근거 출처</h3>
+            <div class="source-links">
+              ${SUPPLEMENT_META.sources
+                .map(
+                  (src) =>
+                    `<a href="${escapeHTML(safeURL(src.url))}" target="_blank" rel="noopener noreferrer">${escapeHTML(src.label)} ↗</a>`
+                )
+                .join("")}
+            </div>
+            <p class="panel-footnote">${escapeHTML(SUPPLEMENT_META.sourceFootnote)}</p>
+          </div>
+        </div>
+      </details>
+    `;
+  };
+
+  // --- Tab 2 Render: Prep-Note ---
+  const filteredRecipes = () => {
+    const query = $("#prepSearch").value.trim().toLowerCase();
+    const protein = $("#prepProteinFilter").value;
+    const include = $("#prepIncludeFilter").value;
+    return prepRecipes.filter((recipe) => {
+      const plan = prepState.plans[recipe.id];
+      const haystack = [
+        recipe.name,
+        recipe.label,
+        recipe.description,
+        ...recipe.ingredients.map((i) => i.name),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return (
+        (!query || haystack.includes(query)) &&
+        (protein === "all" || recipe.proteinType === protein) &&
+        (include === "all" || (include === "included" ? plan.included : !plan.included))
+      );
+    });
+  };
+
+  const renderRecipeCard = (recipe) => {
+    const plan = prepState.plans[recipe.id];
+    const accent = RECIPE_ACCENT[recipe.accent] || { color: "var(--owned)", ink: "var(--ink)" };
+    const cost = recipeCost(recipe);
+    const nut = recipeNutrition(recipe);
+    const per = recipe.mealsPerBatch;
+    const kcalPerPack = Math.round(nut.kcal / per);
+    const proteinPerPack = Math.round(nut.protein / per);
+    const meat = recipeMeatSummary(recipe);
+    const mealsLabel = plan.included
+      ? `${plan.batches}×${per}끼 (${plan.batches * per}끼)`
+      : `1×${per}끼 · 미포함`;
+
+    return `
+      <article class="item-card ${plan.included ? "is-selected" : "is-muted"}"
+        style="--card-accent: ${accent.color}; --card-accent-ink: ${accent.ink};">
+        <div class="card-banner">
+          <span class="card-code">${escapeHTML(recipe.no)} · ${escapeHTML(recipe.shortTag)}</span>
+          <label class="include-toggle ${plan.included ? "is-on" : ""}">
+            <input type="checkbox" data-prep-include="${escapeHTML(recipe.id)}" ${plan.included ? "checked" : ""} />
+            ${plan.included ? "✓ 포함" : "제외"}
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="item-title">
+              <span>${escapeHTML(mealsLabel)}</span>
+              <strong>${escapeHTML(recipe.name)}</strong>
+            </div>
+            <div class="status-row">
+              <button class="option-pill" type="button" data-prep-detail="${escapeHTML(recipe.id)}" title="클릭해 고기 옵션·조리법 보기">
+                ${escapeHTML(meat.label)}${meat.switchable ? " <small>⇄</small>" : ""}
+              </button>
+            </div>
+          </div>
+          <div class="card-meta is-prep">
+            <div class="meta-box">
+              <span>1팩 단백질·kcal</span>
+              <strong title="단백질 ${proteinPerPack}g · ${kcalPerPack}kcal · 탄 ${Math.round(nut.carbs / per)}g · 지 ${Math.round(nut.fat / per)}g">${proteinPerPack}g · ${kcalPerPack}kcal</strong>
+            </div>
+            <div class="meta-box">
+              <span>1팩 가격</span>
+              <strong title="1회(6끼) 약 ${rounded(cost)}원">약 ${rounded(cost / per)}원</strong>
+            </div>
+          </div>
+          <div class="recipe-actions">
+            <div class="stepper" aria-label="${escapeHTML(recipe.name)} 조리 횟수">
+              <button type="button" data-prep-minus="${escapeHTML(recipe.id)}" ${!plan.included ? "disabled" : ""} aria-label="조리 횟수 줄이기">−</button>
+              <span>${plan.included ? `${plan.batches}회` : "0회"}</span>
+              <button type="button" data-prep-plus="${escapeHTML(recipe.id)}" ${plan.included && plan.batches >= 10 ? "disabled" : ""} aria-label="조리 횟수 늘리기">+</button>
+            </div>
+            <button class="card-action detail" type="button" data-prep-detail="${escapeHTML(recipe.id)}">조리법·옵션</button>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const renderPrepMain = () => {
+    const items = filteredRecipes();
+    $("#mainCol").innerHTML = `
+      <div class="section-head">
+        <div>
+          <h2>프렙 레시피 (${items.length}/${prepRecipes.length})</h2>
+          <p>1회 조리 = 6팩 기준 · 횟수를 조절하면 우측 쿠팡 장바구니가 자동 합산됩니다</p>
+        </div>
+      </div>
+      ${
+        items.length
+          ? `<div class="card-grid">${items.map(renderRecipeCard).join("")}</div>`
+          : `<div class="empty-state">조건에 맞는 레시피가 없습니다.</div>`
+      }
+    `;
+  };
+
+  const renderPrepAside = () => {
+    const items = buildPrepShoppingList();
+    const selectedRecipes = prepRecipes.filter((r) => prepState.plans[r.id]?.included);
+    const totalMeals = selectedRecipes.reduce((sum, r) => sum + prepState.plans[r.id].batches * r.mealsPerBatch, 0);
+    const totalUsed = selectedRecipes.reduce((sum, r) => sum + recipeCost(r) * prepState.plans[r.id].batches, 0);
+    const totalPurchase = items.reduce(
+      (sum, item) =>
+        prepState.buy.includes(item.id)
+          ? sum + (prepState.prices[item.id] ?? item.price) * item.purchasePacks
+          : sum,
+      0
+    );
+    const checkedCount = items.filter((item) => prepState.buy.includes(item.id)).length;
+
+    const groupsHtml = prepCategories
+      .map((category) => {
+        const rows = items.filter((item) => item.category === category);
+        if (!rows.length) return "";
+        return `
+          <div class="prep-cart-group">
+            <h3><span>${escapeHTML(category)}</span><span>${rows.length}</span></h3>
+            <div class="prep-cart-list">
+              ${rows
+                .map((item) => {
+                  const buying = prepState.buy.includes(item.id);
+                  const unitPrice = prepState.prices[item.id] ?? item.price;
+                  const lineTotal = unitPrice * item.purchasePacks;
+                  const href = safeURL(item.url);
+                  return `
+                    <div class="prep-cart-row ${buying ? "" : "is-skipped"}">
+                      <div class="prep-cart-top">
+                        <input type="checkbox" data-prep-buy="${escapeHTML(item.id)}" ${buying ? "checked" : ""} aria-label="${escapeHTML(item.name)} 구매 체크" />
+                        <div class="prep-cart-title">
+                          <strong>${escapeHTML(item.name)}</strong>
+                          <small title="${escapeHTML(item.sources.join(" · "))}">${escapeHTML(item.sources.join("·"))} · 필요 ${escapeHTML(quantity(item.needed, item.unit))}</small>
+                        </div>
+                        ${href ? `<a class="coupang-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a>` : ""}
+                      </div>
+                      <div class="prep-cart-bottom">
+                        <span class="prep-unit">${escapeHTML(item.packLabel)}${item.purchasePacks > 1 ? `<span class="packs-pill">×${item.purchasePacks}개</span>` : ""}</span>
+                        <label class="price-edit">
+                          <input type="number" min="0" step="100" data-prep-price="${escapeHTML(item.id)}" value="${unitPrice}" aria-label="${escapeHTML(item.name)} 단가" />
+                          <span>원</span>
+                        </label>
+                        <span class="prep-line-total">${money(lineTotal)}원</span>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    $("#sideCol").innerHTML = `
+      <section class="panel">
+        <div class="panel-head">
+          <h2>쿠팡 장바구니</h2>
+          <span class="panel-sub">${checkedCount}/${items.length} 품목 체크</span>
+        </div>
+        <div class="stat-grid cols-3">
+          <div class="stat-box">
+            <span>생성 식사</span>
+            <strong>${totalMeals}끼</strong>
+          </div>
+          <div class="stat-box">
+            <span>사용분</span>
+            <strong>약 ${rounded(totalUsed)}원</strong>
+          </div>
+          <div class="stat-box is-accent">
+            <span>체크 구매가</span>
+            <strong>${money(totalPurchase)}원</strong>
+          </div>
+        </div>
+        <div class="panel-actions" style="margin-top: 0; margin-bottom: 10px;">
+          <button class="primary" type="button" id="copyPrepCart">장바구니 복사</button>
+          <button type="button" id="clearPrepBuy">체크 해제</button>
+        </div>
+        ${
+          items.length
+            ? `<div class="prep-cart-scroll">${groupsHtml}</div>`
+            : `<p class="panel-footnote">레시피를 1회 이상 선택하면 필요한 쿠팡 상품이 자동 합산됩니다.</p>`
+        }
+        <div class="panel-footnote" style="display:flex; justify-content:space-between; gap:8px; align-items:center; margin-top:10px;">
+          <span>고기·채소 기본 체크 · 단가 인라인 수정 가능</span>
+          <button class="link-btn" type="button" id="resetPrepAll">초기화</button>
+        </div>
+        <p class="panel-footnote">${escapeHTML(PREP_DATA.priceBasis)}</p>
+      </section>
+    `;
+  };
+
+  // --- Modals ---
+  const openSupplementModal = (id) => {
+    const item = supplementMap.get(id);
+    if (!item) return;
+    activeModal = { type: "supplement", id };
+    const picked = suppState.selectedIds.includes(item.id);
+    const tier = TIER_STYLE[item.tier];
+    const sourceHref = safeURL(item.source?.url);
+
+    $("#modalBody").innerHTML = `
+      <div class="modal-title">
+        <div>
+          <span class="status" style="--status-color: ${tier.color}; --status-ink: ${tier.ink};">${escapeHTML(item.tierBadge)}</span>
+          <h2 id="modalTitle">${escapeHTML(item.name)}</h2>
+          <p class="lead">${escapeHTML(item.timeLabel)} · 쉬는 달: ${escapeHTML(item.restCycle)}</p>
+        </div>
+        <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+      </div>
+
+      <div class="modal-metrics">
+        <div class="stat-box">
+          <span>1회 용량</span>
+          <strong>${escapeHTML(item.doseShort)}</strong>
+        </div>
+        <div class="stat-box">
+          <span>1일 비용</span>
+          <strong>${escapeHTML(item.dailyCostLabel)}</strong>
+        </div>
+        <div class="stat-box">
+          <span>병당 일수</span>
+          <strong>약 ${item.daysPerBottle}일치</strong>
+        </div>
+        <div class="stat-box is-accent">
+          <span>대표가 (${escapeHTML(item.storeLabel)})</span>
+          <strong>${money(item.bottlePrice)}원</strong>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>임상 근거 · 복용 팁</h3>
+        <div class="info-box">
+          <span>용량 기준: ${escapeHTML(item.dose)}</span>
+          <p>${escapeHTML(item.evidenceSummary)}</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span>라벨에서 찾을 표기</span>
+          <p>${escapeHTML(item.labelCriteria)}</p>
+        </div>
+        <div class="info-box is-avoid">
+          <span>피할 성분 · 형태</span>
+          <p>${escapeHTML(item.avoid)}</p>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>추천 제품 · 실구매가</h3>
+        <div class="product-list">
+          ${item.products
+            .map((prod) => {
+              const href = safeURL(prod.url);
+              const titleEl = href
+                ? `<a class="product-card-title" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(prod.name)} ↗</a>`
+                : `<span class="product-card-title">${escapeHTML(prod.name)}</span>`;
+              return `
+                <div class="product-card ${prod.primary ? "is-primary" : ""}">
+                  <div class="product-card-head">
+                    ${titleEl}
+                    <span class="product-card-price">${money(prod.price)}원</span>
+                  </div>
+                  <p class="product-card-note"><strong>${escapeHTML(prod.store)}</strong> · ${escapeHTML(prod.priceText)} · 약 ${prod.days}일치</p>
+                  <p class="product-card-note">${escapeHTML(prod.note)}</p>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="caution-bar"><strong>주의:</strong> ${escapeHTML(item.caution)}</div>
+
+      <div class="modal-foot">
+        <div>
+          ${
+            sourceHref
+              ? `근거: <a href="${escapeHTML(sourceHref)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.source.label)} ↗</a>`
+              : ""
+          }
+        </div>
+        <button class="${picked ? "" : "primary"}" type="button" data-modal-supp-toggle="${escapeHTML(item.id)}">
+          ${picked ? "루틴에서 빼기" : "루틴 · 장바구니에 담기"}
+        </button>
+      </div>
+    `;
+
+    $("#detailModal").classList.add("is-open");
+    $("#detailModal").setAttribute("aria-hidden", "false");
+  };
+
+  const openRecipeModal = (id) => {
+    const recipe = recipeMap.get(id);
+    if (!recipe) return;
+    activeModal = { type: "recipe", id };
+    const plan = prepState.plans[recipe.id];
+    const batches = plan.included ? plan.batches : 1;
+    const cost = recipeCost(recipe);
+    const nut = recipeNutrition(recipe);
+    const per = recipe.mealsPerBatch;
+    const accent = RECIPE_ACCENT[recipe.accent] || { color: "var(--owned)", ink: "var(--ink)" };
+    const optionItems = recipe.ingredients.filter((i) => i.productOptions && i.productOptions.length);
+    const groups = Array.from(new Set(recipe.ingredients.map((i) => i.group)));
+    const doneSet = completedSteps.get(recipe.id) || new Set();
+
+    $("#modalBody").innerHTML = `
+      <div class="modal-title">
+        <div>
+          <span class="status" style="--status-color: ${accent.color}; --status-ink: ${accent.ink};">${escapeHTML(recipe.no)} · ${escapeHTML(recipe.label)}</span>
+          <h2 id="modalTitle">${escapeHTML(recipe.name)}</h2>
+          <p class="lead">${escapeHTML(recipe.description)} (${escapeHTML(recipe.yieldNote)})</p>
+        </div>
+        <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+      </div>
+
+      <div class="modal-metrics">
+        <div class="stat-box">
+          <span>1회 (6끼) 예상</span>
+          <strong>약 ${rounded(cost)}원</strong>
+        </div>
+        <div class="stat-box is-accent">
+          <span>1팩 예상가</span>
+          <strong>약 ${rounded(cost / per)}원</strong>
+        </div>
+        <div class="stat-box">
+          <span>1팩 칼로리</span>
+          <strong>${Math.round(nut.kcal / per)} kcal</strong>
+        </div>
+        <div class="stat-box">
+          <span>1팩 단·탄·지</span>
+          <strong>${Math.round(nut.protein / per)}g · ${Math.round(nut.carbs / per)}g · ${Math.round(nut.fat / per)}g</strong>
+        </div>
+      </div>
+
+      ${
+        optionItems.length
+          ? `<div class="modal-section">
+              <h3>고기 · 재료 옵션 전환</h3>
+              ${optionItems
+                .map((item) => {
+                  const chosen = chosenProductId(item);
+                  return `
+                    <div class="radio-group" role="radiogroup" aria-label="${escapeHTML(item.name)}">
+                      ${item.productOptions
+                        .map((opt) => {
+                          const prod = productMap.get(opt.productId);
+                          const price = prod ? prepState.prices[prod.id] ?? prod.price : 0;
+                          const checked = chosen === opt.productId;
+                          return `
+                            <label class="radio-pill ${checked ? "is-checked" : ""}">
+                              <input type="radio" name="opt-${escapeHTML(item.id)}" value="${escapeHTML(opt.productId)}"
+                                data-prep-selection="${escapeHTML(item.id)}" ${checked ? "checked" : ""} />
+                              <span>${escapeHTML(opt.label)}</span>
+                              ${price ? `<small style="color:var(--muted)">(${money(price)}원/kg)</small>` : ""}
+                            </label>
+                          `;
+                        })
+                        .join("")}
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>`
+          : ""
+      }
+
+      <div class="modal-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <h3 style="margin:0;">필요 재료 분량 ${plan.included && batches > 1 ? `(현재 ${batches}회 · ${batches * per}끼 자동 배수 표시)` : "(1회 · 6끼 기준)"}</h3>
+          <div class="stepper" aria-label="${escapeHTML(recipe.name)} 배수 조절">
+            <button type="button" data-prep-minus="${escapeHTML(recipe.id)}" ${!plan.included ? "disabled" : ""} aria-label="조리 횟수 줄이기">−</button>
+            <span>${plan.included ? `${plan.batches}회` : "0회"}</span>
+            <button type="button" data-prep-plus="${escapeHTML(recipe.id)}" ${plan.included && plan.batches >= 10 ? "disabled" : ""} aria-label="조리 횟수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="ingredient-groups">
+          ${groups
+            .map((group) => {
+              const rows = recipe.ingredients.filter((i) => i.group === group);
+              return `
+                <div class="ingredient-group">
+                  <h4>${escapeHTML(group)}</h4>
+                  <ul>
+                    ${rows
+                      .map((item) => {
+                        const displayName =
+                          item.productOptions && item.productOptions.length
+                            ? (
+                                item.productOptions.find((o) => o.productId === chosenProductId(item)) ||
+                                item.productOptions[0]
+                              ).label
+                            : item.name;
+                        const multBadge =
+                          plan.included && batches > 1
+                            ? `<span class="mult-tag">×${batches}=${escapeHTML(quantity(item.amount * batches, item.unit))}</span>`
+                            : "";
+                        return `<li><span>${escapeHTML(displayName)}</span><b>${escapeHTML(item.displayAmount)}${multBadge}</b></li>`;
+                      })
+                      .join("")}
+                  </ul>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>조리법 체크리스트 (${recipe.steps.length}단계)</h3>
+          <span class="panel-sub">${doneSet.size}/${recipe.steps.length} 완료</span>
+        </div>
+        <ol class="step-checklist">
+          ${recipe.steps
+            .map((step, idx) => {
+              const done = doneSet.has(idx);
+              return `
+                <li>
+                  <label class="step-item ${done ? "is-done" : ""}">
+                    <input type="checkbox" data-step-recipe="${escapeHTML(recipe.id)}" data-step-index="${idx}" ${done ? "checked" : ""} />
+                    <div>
+                      <strong>${String(idx + 1).padStart(2, "0")}. ${escapeHTML(step.title)}</strong>
+                      <p>${escapeHTML(step.body)}</p>
+                    </div>
+                  </label>
+                </li>
+              `;
+            })
+            .join("")}
+        </ol>
+      </div>
+
+      <div class="caution-bar">
+        <strong>${escapeHTML(recipe.note.label)}:</strong> ${escapeHTML(recipe.note.body)}
+      </div>
+
+      <div class="modal-foot">
+        <span class="panel-footnote" style="margin:0;">${escapeHTML(PREP_DATA.nutritionDisclaimer)}</span>
+      </div>
+    `;
+
+    $("#detailModal").classList.add("is-open");
+    $("#detailModal").setAttribute("aria-hidden", "false");
+  };
+
+  const closeModal = () => {
+    activeModal = null;
+    $("#detailModal").classList.remove("is-open");
+    $("#detailModal").setAttribute("aria-hidden", "true");
+  };
+
+  // --- Copy Builders ---
+  const buildSupplementCopyText = () => {
+    const selected = SUPPLEMENTS.filter((item) => suppState.selectedIds.includes(item.id));
+    const dailyTotal = selected.reduce((sum, item) => sum + item.dailyCost, 0);
+    const bottleTotal = selected.reduce((sum, item) => sum + item.bottlePrice, 0);
+    const customsBottles = selected.filter((item) => item.countsForCustoms).length;
+    const lines = [
+      "ZZEE 영양제 루틴 · 장바구니",
+      `선택 ${selected.length}종 · 1회 구매 ${money(bottleTotal)}원 · 월 환산 약 ${money(dailyTotal * 30)}원`,
+      `통관 한도: ${customsBottles}/${SUPPLEMENT_META.customsLimitBottles}병 (${customsBottles > 6 ? "6병 초과 - 분할 주문 필요" : "안전"})`,
+      "",
+    ];
+    selected.forEach((item) => {
+      const p = item.products[0];
+      lines.push(
+        `- [${item.tierLabel}] ${item.name} (${item.shortTime}, ${item.dose}) | ${item.storeLabel} ${money(item.bottlePrice)}원 (${item.dailyCostLabel}/일)`
+      );
+      if (p?.url) lines.push(`  ${p.url}`);
+    });
+    return lines.join("\n").trim();
+  };
+
+  const buildPrepCartCopyText = () => {
+    const items = buildPrepShoppingList().filter((item) => prepState.buy.includes(item.id));
+    const total = items.reduce(
+      (sum, item) => sum + (prepState.prices[item.id] ?? item.price) * item.purchasePacks,
+      0
+    );
+    const lines = ["프렙 장바구니", `구매 예상 ${money(total)}원`, ""];
+    prepCategories.forEach((category) => {
+      const rows = items.filter((i) => i.category === category);
+      if (!rows.length) return;
+      lines.push(`[${category}]`);
+      rows.forEach((item) => {
+        const linePrice = (prepState.prices[item.id] ?? item.price) * item.purchasePacks;
+        lines.push(
+          `□ ${item.name} · ${item.packLabel}${item.purchasePacks > 1 ? ` × ${item.purchasePacks}` : ""} · ${money(linePrice)}원`
+        );
+      });
+      lines.push("");
+    });
+    return lines.join("\n").trim();
+  };
+
+  // --- Main Render & Routing ---
+  const resolveTabFromHash = () => {
+    const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+    return hash === "prep" ? "prep" : "supplements";
+  };
+
+  const syncTabUI = () => {
+    document.querySelectorAll("[data-tab-btn]").forEach((btn) => {
+      const isCurrent = btn.dataset.tabBtn === activeTab;
+      btn.classList.toggle("is-active", isCurrent);
+      btn.setAttribute("aria-current", isCurrent ? "page" : "false");
+    });
+    $("#suppControls").classList.toggle("is-hidden", activeTab !== "supplements");
+    $("#prepControls").classList.toggle("is-hidden", activeTab !== "prep");
+  };
+
+  const render = () => {
+    syncTabUI();
+    if (activeTab === "supplements") {
+      renderSupplementsMain();
+      renderSupplementsAside();
+      if (activeModal?.type === "supplement") openSupplementModal(activeModal.id);
+    } else {
+      renderPrepMain();
+      renderPrepAside();
+      if (activeModal?.type === "recipe") openRecipeModal(activeModal.id);
+    }
+  };
+
+  const switchTab = (nextTab, updateHash = true) => {
+    activeTab = nextTab === "prep" ? "prep" : "supplements";
+    closeModal();
+    if (updateHash && window.location.hash !== `#${activeTab}`) {
+      history.replaceState(null, "", `#${activeTab}`);
+    }
+    render();
+  };
+
+  // --- Event Delegation ---
+  document.querySelectorAll("[data-tab-btn]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      switchTab(btn.dataset.tabBtn, true);
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    const target = resolveTabFromHash();
+    if (target !== activeTab) switchTab(target, false);
+  });
+
+  ["#suppSearch", "#suppTierFilter", "#suppTimeFilter", "#prepSearch", "#prepProteinFilter", "#prepIncludeFilter"].forEach(
+    (selector) => {
+      $(selector).addEventListener("input", render);
+      $(selector).addEventListener("change", render);
+    }
+  );
+
+  document.addEventListener("click", async (event) => {
+    if (event.target.closest("[data-close-modal]")) {
+      closeModal();
+      return;
+    }
+
+    const suppToggle = event.target.closest("[data-supp-toggle], [data-modal-supp-toggle]");
+    if (suppToggle) {
+      const id = suppToggle.dataset.suppToggle || suppToggle.dataset.modalSuppToggle;
+      if (suppState.selectedIds.includes(id)) {
+        suppState.selectedIds = suppState.selectedIds.filter((x) => x !== id);
+      } else {
+        suppState.selectedIds = [...suppState.selectedIds, id];
+      }
+      saveSupplementState();
+      render();
+      return;
+    }
+
+    const suppDetail = event.target.closest("[data-supp-detail]");
+    if (suppDetail) {
+      openSupplementModal(suppDetail.dataset.suppDetail);
+      return;
+    }
+
+    const prepDetail = event.target.closest("[data-prep-detail]");
+    if (prepDetail) {
+      openRecipeModal(prepDetail.dataset.prepDetail);
+      return;
+    }
+
+    const prepMinus = event.target.closest("[data-prep-minus]");
+    if (prepMinus) {
+      const plan = prepState.plans[prepMinus.dataset.prepMinus];
+      if (!plan) return;
+      if (plan.included && plan.batches > 1) {
+        plan.batches -= 1;
+      } else {
+        plan.included = false;
+        plan.batches = 1;
+      }
+      savePrepState();
+      render();
+      return;
+    }
+
+    const prepPlus = event.target.closest("[data-prep-plus]");
+    if (prepPlus) {
+      const plan = prepState.plans[prepPlus.dataset.prepPlus];
+      if (!plan) return;
+      if (!plan.included) {
+        plan.included = true;
+        plan.batches = 1;
+      } else {
+        plan.batches = Math.min(10, plan.batches + 1);
+      }
+      savePrepState();
+      render();
+      return;
+    }
+
+    if (event.target.id === "copySuppList") {
+      const btn = event.target;
+      try {
+        await copyText(buildSupplementCopyText());
+        btn.textContent = "복사 완료 ✓";
+        setTimeout(() => {
+          if (btn.isConnected) btn.textContent = "목록 복사";
+        }, 1400);
+      } catch {
+        btn.textContent = "복사 실패";
+      }
+      return;
+    }
+
+    if (event.target.id === "resetSuppList") {
+      suppState = { selectedIds: defaultSupplementIds() };
+      saveSupplementState();
+      render();
+      return;
+    }
+
+    if (event.target.id === "copyPrepCart") {
+      const btn = event.target;
+      try {
+        await copyText(buildPrepCartCopyText());
+        btn.textContent = "복사 완료 ✓";
+        setTimeout(() => {
+          if (btn.isConnected) btn.textContent = "장바구니 복사";
+        }, 1400);
+      } catch {
+        btn.textContent = "복사 실패";
+      }
+      return;
+    }
+
+    if (event.target.id === "clearPrepBuy") {
+      prepState.buy = [];
+      savePrepState();
+      render();
+      return;
+    }
+
+    if (event.target.id === "resetPrepAll") {
+      prepState = buildPrepDefaults();
+      savePrepState();
+      render();
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+
+    if (target.dataset.prepInclude) {
+      const plan = prepState.plans[target.dataset.prepInclude];
+      if (plan) {
+        plan.included = target.checked;
+        savePrepState();
+        render();
+      }
+      return;
+    }
+
+    if (target.dataset.prepBuy) {
+      const id = target.dataset.prepBuy;
+      prepState.buy = target.checked
+        ? Array.from(new Set([...prepState.buy, id]))
+        : prepState.buy.filter((x) => x !== id);
+      savePrepState();
+      render();
+      return;
+    }
+
+    if (target.dataset.prepPrice) {
+      const id = target.dataset.prepPrice;
+      prepState.prices[id] = Math.max(0, Number(target.value) || 0);
+      savePrepState();
+      render();
+      return;
+    }
+
+    if (target.dataset.prepSelection) {
+      prepState.selections[target.dataset.prepSelection] = target.value;
+      savePrepState();
+      render();
+      return;
+    }
+
+    if (target.dataset.stepRecipe !== undefined) {
+      const recipeId = target.dataset.stepRecipe;
+      const idx = Number(target.dataset.stepIndex);
+      const set = completedSteps.get(recipeId) || new Set();
+      if (target.checked) set.add(idx);
+      else set.delete(idx);
+      completedSteps.set(recipeId, set);
+      if (activeModal?.type === "recipe") openRecipeModal(activeModal.id);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+  });
+
+  activeTab = resolveTabFromHash();
+  render();
+})();
