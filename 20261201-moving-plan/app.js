@@ -128,6 +128,19 @@
     return `₩${nf.format(val)}`;
   };
 
+  const formatManVal = (wonVal) => {
+    const m = wonVal / 10000;
+    const rounded = Math.round(m * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  };
+
+  const printerRangeMan = (min, max) => {
+    if (!finite(min) || !finite(max)) return '확인 필요';
+    if (min === 0 && max === 0) return '0원';
+    if (min < 10000 && max < 10000) return moneyRange(min, max);
+    return min === max ? `${formatManVal(min)}만원` : `${formatManVal(min)}~${formatManVal(max)}만원`;
+  };
+
   const weightNumber = (w) => Number(String(w || '').replace(/[^0-9.]/g, '')) || 0;
   const priceNumber = (p) => Number(String(p || '').replace(/[^0-9]/g, '')) || 0;
   const won = (v) => (v ? `₩${nf.format(v)}` : '-');
@@ -167,13 +180,22 @@
     if (/냄비|팬|주방|cook|kitchen|fire/.test(c)) {
       return '<svg viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"/><path d="M2 11h20M9 7v2M15 7v2"/></svg>';
     }
-    if (/칼|도마|tools/.test(c)) {
+    if (/칼|도마|tools|후가공|유지보수/.test(c)) {
       return '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+    }
+    if (/배기|방진|공기질/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>';
+    }
+    if (/필라멘트|온습도/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></svg>';
+    }
+    if (/전원|화재/.test(c)) {
+      return '<svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>';
     }
     if (/shelter|캠핑|tent/.test(c)) {
       return '<svg viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 12v8"/></svg>';
     }
-    if (/backpack|보관|드레스룸|수납|cooler|wagon/.test(c)) {
+    if (/backpack|보관|드레스룸|수납|작업대|cooler|wagon/.test(c)) {
       return '<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M4 11h16"/></svg>';
     }
     if (/카메라|camera/.test(c)) {
@@ -236,6 +258,7 @@
   const baseCampingItems = CAMPING.items || [];
   const requiredPackCategories = CAMPING.requiredPackCategories || [];
   const printerGuide = DATA.printerGuide || {};
+  const printerItems = printerGuide.items || [];
   const legacyAliases = DATA.wishlist.legacySaveAliases || {};
 
   const safeReadJSON = (key, fallback) => {
@@ -285,6 +308,7 @@
         variants: {},
         sonyLensIncluded: true,
       },
+      printerItems: {},
       printerChecklist: {},
       notes: {},
     };
@@ -326,6 +350,15 @@
         const valid = item.variants.some((v) => v.id === chosen);
         state.wishlist.variants[item.variantGroup] = valid ? chosen : item.defaultVariant || item.variants[0].id;
       }
+    }
+
+    const srcPrinterItems = unified?.printerItems || {};
+    for (const item of printerItems) {
+      state.printerItems[item.id] = item.owned
+        ? false
+        : typeof srcPrinterItems[item.id] === 'boolean'
+          ? srcPrinterItems[item.id]
+          : Boolean(item.defaultSelected);
     }
 
     const srcChecklist = unified?.printerChecklist || {};
@@ -395,6 +428,7 @@
     kitchen: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     wishlist: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     camping: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+    printer: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
   };
 
   let openModalCtx = null; // { domain, id } | null
@@ -468,14 +502,35 @@
     };
   }
 
+  function calculatePrinter() {
+    let selected = 0;
+    let min = 0;
+    let max = 0;
+    let ownedCount = 0;
+    for (const item of printerItems) {
+      if (item.owned) {
+        ownedCount += 1;
+        continue;
+      }
+      if (!state.printerItems[item.id]) continue;
+      selected += 1;
+      if (finite(item.priceMin) && finite(item.priceMax)) {
+        min += item.priceMin;
+        max += item.priceMax;
+      }
+    }
+    return { selected, min, max, ownedCount };
+  }
+
   function calculateGrandSummary() {
     const mv = calculateMoving(movingItems, state.moving);
     const kt = calculateKitchen();
     const wl = calculateWishlist();
+    const pr = calculatePrinter();
     const min = mv.totalMin + kt.total + wl.krw;
     const max = mv.totalMax + kt.total + wl.krw;
     const text = moneyRange(min, max) + (wl.usd > 0 ? ` + ${formatUsd(wl.usd)}` : '');
-    return { mv, kt, wl, totalCount: mv.selected + kt.selected + wl.selected, text };
+    return { mv, kt, wl, pr, min, max, totalCount: mv.selected + kt.selected + wl.selected, text };
   }
 
   // =========================================================================
@@ -488,10 +543,6 @@
   const $sort = document.getElementById('sortSelect');
 
   function syncControlsForTab(tab) {
-    if (tab === 'printer') {
-      $controls.hidden = true;
-      return;
-    }
     $controls.hidden = false;
     const f = filtersByTab[tab];
     $search.value = f.q;
@@ -581,6 +632,24 @@
         '<option value="weight-desc">무거운순</option>' +
         '<option value="price-asc">가격 낮은순</option>' +
         '<option value="price-desc">가격 높은순</option>';
+    } else if (tab === 'printer') {
+      $search.placeholder = 'A1 mini 창고 준비물, 규격, 역할 검색';
+      const cats = [...new Set(printerItems.map((i) => i.category))];
+      $primary.innerHTML =
+        '<option value="all">전체 카테고리</option>' +
+        cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      $secondary.innerHTML =
+        '<option value="all">전체 상태</option>' +
+        '<option value="pri:required">필수 신규</option>' +
+        '<option value="pri:recommended">권장 신규</option>' +
+        '<option value="pri:optional">선택 (추후)</option>' +
+        '<option value="pri:owned">보유 (₩0)</option>' +
+        '<option value="selected">예산 담김만</option>';
+      $sort.innerHTML =
+        '<option value="default">기본 순서</option>' +
+        '<option value="price-asc">예상가 낮은 순</option>' +
+        '<option value="price-desc">예상가 높은 순</option>' +
+        '<option value="priority">우선순위 순</option>';
     }
 
     $primary.value = [...$primary.options].some((o) => o.value === f.primary) ? f.primary : 'all';
@@ -787,6 +856,74 @@
         <div class="card-actions">
           <button type="button" class="card-action toggle${isPacked ? ' is-on' : ''}" data-toggle-domain="camping" data-toggle-id="${esc(gear.id)}" ${canPack ? '' : 'disabled'}>${isPacked ? 'Packed ✓' : gear.status === 'Owned' ? 'Pack' : 'Owned only'}</button>
           <button type="button" class="card-action detail" data-open-domain="camping" data-open-id="${esc(gear.id)}">상세</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  const PRINTER_PRIORITY_ORDER = ['required', 'recommended', 'optional', 'owned'];
+  const PRINTER_PRIORITY_META = {
+    required: {
+      label: '필수 신규',
+      badge: '필수',
+      color: 'var(--dream)',
+      sectionTitle: '필수 신규 구매',
+      sectionSub: 'Layout A 초기 필수 세팅',
+    },
+    recommended: {
+      label: '권장 신규',
+      badge: '권장',
+      color: 'var(--wishlist)',
+      sectionTitle: '권장 신규',
+      sectionSub: '편의·안전·바닥 보강',
+    },
+    optional: {
+      label: '선택 (추후)',
+      badge: '선택',
+      color: 'var(--muted)',
+      sectionTitle: '선택 · 추후 추가',
+      sectionSub: '운영 후 필요 시 추가',
+    },
+    owned: {
+      label: '보유 ₩0',
+      badge: '보유 ₩0',
+      color: 'var(--owned)',
+      sectionTitle: '보유 장비 활용',
+      sectionSub: '추가 지출 ₩0 · 기존 보유',
+    },
+  };
+
+  function renderPrinterCard(item) {
+    const isOwned = Boolean(item.owned);
+    const isSelected = !isOwned && Boolean(state.printerItems[item.id]);
+    const pMeta = PRINTER_PRIORITY_META[item.priority] || PRINTER_PRIORITY_META.optional;
+    const hasMemo = Boolean(state.notes[`printer:${item.id}`]);
+
+    const statusText = isOwned ? '보유 ₩0' : isSelected ? '예산 담김' : '후보';
+    const statusVar = isOwned || isSelected ? 'var(--owned)' : pMeta.color;
+    const priceCompact = isOwned ? '₩0 (보유)' : printerRangeMan(item.priceMin, item.priceMax);
+    const priceTitle = isOwned ? '보유 장비 활용 · 추가 비용 ₩0' : moneyRange(item.priceMin, item.priceMax);
+    const specShort = shortSize(item.spec);
+
+    return `<article class="gear-card${isSelected ? ' is-selected' : ''}" data-card-domain="printer" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({ img: item.image || '', alt: item.name, category: item.category, badge: pMeta.badge })}
+      <div class="gear-body">
+        <div class="gear-title" data-open-domain="printer" data-open-id="${esc(item.id)}">
+          <span>${esc(item.category)}</span>
+          <strong title="${esc(item.name)}">${esc(item.name)}</strong>
+        </div>
+        <div class="status-row">
+          <span class="status">${esc(statusText)}</span>
+          ${item.placement ? `<span class="qty" title="${esc(item.placement)}">${esc(item.placement)}</span>` : ''}
+          ${hasMemo ? '<span class="qty">메모</span>' : ''}
+        </div>
+        <div class="gear-meta">
+          <div class="meta-box"><span>예상가</span><strong title="${esc(priceTitle)}">${esc(priceCompact)}</strong></div>
+          <div class="meta-box"><span>규격</span><strong title="${esc(item.spec || '-')}">${esc(specShort)}</strong></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="card-action toggle${isSelected ? ' is-on' : ''}" data-toggle-domain="printer" data-toggle-id="${esc(item.id)}" ${isOwned ? 'disabled' : ''}>${isOwned ? '보유' : isSelected ? '담김 ✓' : '담기'}</button>
+          <button type="button" class="card-action detail" data-open-domain="printer" data-open-id="${esc(item.id)}">상세</button>
         </div>
       </div>
     </article>`;
@@ -1037,140 +1174,84 @@
 
   function renderPrinterMain() {
     const pg = printerGuide;
-    const totalChecks = (pg.checklist || []).length;
-    const doneChecks = (pg.checklist || []).filter((c) => state.printerChecklist[c.id]).length;
+    const f = filtersByTab.printer;
+    const q = f.q.trim().toLowerCase();
 
-    const plans = [
-      { src: './room-3d-isometric.jpg?v=20261208', alt: '큰방 375x350 3D 아이소메트릭 모델링', label: '큰방 3D' },
-      { src: './room-plan-whole.png?v=20261124v7', alt: '전체 집 실측 구조 평면도 + 멀티탭 배선', label: '전체 + 배선' },
-      { src: './room-plan-daily.png?v=20261124v7', alt: '평소 배치 (일자 데스크+듀블 의자)', label: '평소 배치' },
-      { src: './room-plan-cinema.png?v=20261124v7', alt: '빔프로젝터 관람 배치 (소파 매트리스 2장 펼침)', label: '빔 관람' },
-      { src: './room-plan-closet.png?v=20261124v7', alt: '드레스룸 왕자 4P 메인 + 미닉스 배치', label: '드레스룸' },
-    ];
-
-    return `<div class="printer-wrap">
-      <section class="printer-banner">
-        <img class="printer-thumb" src="${esc(pg.image || './assets/wishlist/bambu-a1-mini.png')}" alt="${esc(pg.model || 'Bambu Lab A1 mini')}" />
-        <div>
-          <span class="status" style="--status-color: var(--owned)">북향 창고 Layout A 확정 · ${esc(pg.updatedAt || '')}</span>
-          <h2 style="margin-top:6px;">${esc(pg.model || 'Bambu Lab A1 mini')} 설치 · 3D 도면</h2>
-          <p>안쪽 50×52×82cm 3단 수직 타워 · 2면 개방 텐트 + 창문 직결 배기 · 입구 18cm 신발장(통로 60cm+)</p>
+    const bannerHtml = `<section class="printer-banner">
+      <img class="printer-thumb" src="${esc(pg.image || './assets/wishlist/bambu-a1-mini.png')}" alt="${esc(pg.model || 'Bambu Lab A1 mini')}" />
+      <div>
+        <div class="printer-banner-head">
+          <span class="status" style="--status-color: var(--owned)">Layout A 확정</span>
+          <h2>Bambu Lab A1 mini</h2>
+          <span class="printer-banner-model">PF002-M · ₩309,000 (위시 별도)</span>
         </div>
-        <button type="button" data-open-domain="wishlist" data-open-id="bambu-a1-mini">위시 상세</button>
-      </section>
-
-      <div class="shortcut-grid">
-        <a class="shortcut-card" href="./storage-3d-viewer.html">
-          <span>3D Viewer</span>
-          <strong>창고 3D 뷰어 ↗</strong>
-          <small>북향 창고 수직 타워 · 배기 실측</small>
-        </a>
-        <a class="shortcut-card" href="./real-floorplan-layout.html?a1mini=1">
-          <span>2D Interactive</span>
-          <strong>실측 드래그 평면도 ↗</strong>
-          <small>A1 mini·가구 직접 배치</small>
-        </a>
-        <a class="shortcut-card" href="./room-3d-viewer.html">
-          <span>Room 3D</span>
-          <strong>3D 룸 뷰어 ↗</strong>
-          <small>큰방·드레스룸 아이소메트릭</small>
-        </a>
-        <a class="shortcut-card" href="./sofa-1p-vs-2p-compare.html">
-          <span>Compare</span>
-          <strong>소파 1.5P vs 2P ↗</strong>
-          <small>큰방 코듀로이 소파 실측 비교</small>
-        </a>
+        <p>북향 창고(92×240×235cm) 50×52×82cm 3단 타워 · 보유 2종 ₩0 우선 활용 · Wi-Fi 2.4GHz 원격 출력</p>
       </div>
+      <div class="printer-banner-actions">
+        <a class="primary" href="./storage-3d-viewer.html">창고 3D 뷰어 ↗</a>
+        <a href="./real-floorplan-layout.html?a1mini=1">드래그 평면도 ↗</a>
+        <button type="button" data-open-domain="wishlist" data-open-id="bambu-a1-mini">위시 상세</button>
+      </div>
+    </section>`;
 
-      <section class="section">
+    let list = printerItems.filter((item) => {
+      const isSelected = !item.owned && Boolean(state.printerItems[item.id]);
+      if (f.primary !== 'all' && item.category !== f.primary) return false;
+      if (f.secondary === 'selected' && !isSelected) return false;
+      if (f.secondary.startsWith('pri:') && item.priority !== f.secondary.slice(4)) return false;
+      if (!q) return true;
+      const pLabel = PRINTER_PRIORITY_META[item.priority]?.label || '';
+      return [item.name, item.category, item.spec, item.placement, item.reason, item.watch, pLabel]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return `${bannerHtml}<div class="empty-box"><strong>표시할 A1 mini 준비물이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
+    }
+
+    if (f.sort === 'price-asc' || f.sort === 'price-desc') {
+      list = [...list].sort((a, b) => {
+        const diff = f.sort === 'price-asc' ? a.priceMin - b.priceMin : b.priceMin - a.priceMin;
+        if (diff !== 0) return diff;
+        return f.sort === 'price-asc' ? a.priceMax - b.priceMax : b.priceMax - a.priceMax;
+      });
+      return `${bannerHtml}<section class="section">
+        <div class="section-head"><h2>A1 mini 창고 준비물</h2><p>${list.length}종 표시</p></div>
+        <div class="gear-grid">${list.map(renderPrinterCard).join('')}</div>
+      </section>`;
+    }
+
+    const sectionsHtml = PRINTER_PRIORITY_ORDER.map((pri) => {
+      let items = list.filter((i) => i.priority === pri);
+      if (!items.length) return '';
+      if (f.sort === 'priority') {
+        items = [...items].sort((a, b) => {
+          const sa = !a.owned && state.printerItems[a.id] ? 1 : 0;
+          const sb = !b.owned && state.printerItems[b.id] ? 1 : 0;
+          return sb - sa || b.priceMax - a.priceMax;
+        });
+      }
+      const pMeta = PRINTER_PRIORITY_META[pri];
+      const grpMin = items.reduce((s, i) => s + (i.priceMin || 0), 0);
+      const grpMax = items.reduce((s, i) => s + (i.priceMax || 0), 0);
+      const selCnt = items.filter((i) => !i.owned && state.printerItems[i.id]).length;
+      const metaSub =
+        pri === 'owned'
+          ? `${items.length}종 · ₩0 활용`
+          : `${items.length}종 · ${selCnt}개 담김 · ${printerRangeMan(grpMin, grpMax)}`;
+
+      return `<section class="section" id="printer-${esc(pri)}">
         <div class="section-head">
-          <h2>핵심 제원 &amp; 배치 스냅샷</h2>
-          <p>6항목 요약</p>
+          <h2>${esc(pMeta.sectionTitle)}</h2>
+          <p>${esc(metaSub)}</p>
         </div>
-        <div class="spec-grid">
-          ${(pg.specsSnapshot || [])
-            .map(
-              (s) => `<div class="spec-card" title="${esc(s.note)}">
-                <span>${esc(s.label)}</span>
-                <strong>${esc(s.value)}</strong>
-              </div>`
-            )
-            .join('')}
-        </div>
-      </section>
+        <div class="gear-grid">${items.map(renderPrinterCard).join('')}</div>
+      </section>`;
+    }).join('');
 
-      <details class="accordion">
-        <summary>✅ 필수 소모품 · 첫 세팅 체크리스트 (${doneChecks} / ${totalChecks} 완료)</summary>
-        <div class="accordion-body">
-          <div class="check-list">
-            ${(pg.checklist || [])
-              .map((c) => {
-                const done = Boolean(state.printerChecklist[c.id]);
-                return `<label class="check-row${done ? ' is-done' : ''}">
-                  <input type="checkbox" data-printer-check="${esc(c.id)}" ${done ? 'checked' : ''} />
-                  <span><strong>[${esc(c.category)}]</strong> ${esc(c.label)}</span>
-                </label>`;
-              })
-              .join('')}
-          </div>
-        </div>
-      </details>
-
-      <details class="accordion">
-        <summary>⚠️ 핵심 주의점 6가지 (설비 · 배기 · 동선 · 습도 · 후가공 · 화재)</summary>
-        <div class="accordion-body">
-          <div class="precaution-list">
-            ${(pg.precautions || [])
-              .map(
-                (p) => `<article class="precaution-item sev-${esc(p.severity)}">
-                  <h4>${esc(p.num)}. ${esc(p.title)}</h4>
-                  <p>${esc(p.body)}</p>
-                </article>`
-              )
-              .join('')}
-          </div>
-        </div>
-      </details>
-
-      <details class="accordion">
-        <summary>🏠 이 집 공간별 배치 비교표 (창고 · 드레스룸 · 큰방 · 불가)</summary>
-        <div class="accordion-body">
-          <table class="room-table">
-            <thead>
-              <tr><th>순위</th><th>공간</th><th>장점</th><th>주의점</th></tr>
-            </thead>
-            <tbody>
-              ${(pg.roomComparison || [])
-                .map(
-                  (r) => `<tr>
-                    <td><strong>${esc(r.rank)}</strong></td>
-                    <td>${esc(r.room)}</td>
-                    <td>${r.pros?.length ? `<ul>${r.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '-'}</td>
-                    <td><ul>${(r.cons || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></td>
-                  </tr>`
-                )
-                .join('')}
-            </tbody>
-          </table>
-        </div>
-      </details>
-
-      <details class="accordion">
-        <summary>📐 실측 도면 이미지 (5장 · 클릭 확대)</summary>
-        <div class="accordion-body">
-          <div class="plan-thumbs">
-            ${plans
-              .map(
-                (p) => `<div class="mini-plan-card" data-lightbox-src="${esc(p.src)}" data-lightbox-cap="${esc(p.alt)}">
-                  <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" />
-                  <span>${esc(p.label)}</span>
-                </div>`
-              )
-              .join('')}
-          </div>
-        </div>
-      </details>
-    </div>`;
+    return `${bannerHtml}${sectionsHtml}`;
   }
 
   // =========================================================================
@@ -1222,10 +1303,24 @@
       ].join('\n');
     }
     if (tab === 'printer') {
-      const items = printerGuide.checklist || [];
+      const pr = calculatePrinter();
+      const selectedNew = printerItems.filter((i) => !i.owned && state.printerItems[i.id]);
+      const ownedList = printerItems.filter((i) => i.owned);
       return [
-        '# Bambu Lab A1 mini 설치 체크리스트',
-        ...items.map((c) => `- [${state.printerChecklist[c.id] ? 'x' : ' '}] [${c.category}] ${c.label}`),
+        '# Bambu Lab A1 mini 북향 창고 준비물 체크리스트',
+        `선택 신규: ${pr.selected}종 · 예상가: ${moneyRange(pr.min, pr.max)} (${printerRangeMan(pr.min, pr.max)})`,
+        `보유 장비 활용: ${ownedList.length}종 (₩0 절감) · A1 mini 본체 ₩309,000 별도`,
+        '',
+        '## 신규 구매 선택',
+        ...(selectedNew.length
+          ? selectedNew.map(
+              (i) =>
+                `- [ ] [${PRINTER_PRIORITY_META[i.priority]?.badge || i.priority}] ${i.name} (${i.spec} · ${i.placement}) | ${moneyRange(i.priceMin, i.priceMax)}`
+            )
+          : ['- (선택된 신규 항목 없음)']),
+        '',
+        '## 보유 장비 활용 (₩0)',
+        ...ownedList.map((i) => `- [x] [보유 ₩0] ${i.name} (${i.spec} · ${i.placement})`),
       ].join('\n');
     }
     return '';
@@ -1543,23 +1638,69 @@
     }
 
     // Printer tab aside
-    const totalChecks = (printerGuide.checklist || []).length;
-    const doneChecks = (printerGuide.checklist || []).filter((c) => state.printerChecklist[c.id]).length;
-    const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+    const pr = grand.pr;
+    const curPri = filtersByTab.printer.secondary.startsWith('pri:')
+      ? filtersByTab.printer.secondary.slice(4)
+      : '';
+
+    const priDefs = [
+      { key: 'required', label: '필수 신규', dot: 'var(--dream)' },
+      { key: 'recommended', label: '권장 신규', dot: 'var(--wishlist)' },
+      { key: 'optional', label: '선택 추가', dot: 'var(--muted)' },
+      { key: 'owned', label: '보유 중 ₩0', dot: 'var(--owned)' },
+    ];
+
+    const priRows = priDefs
+      .map((p) => {
+        const grp = printerItems.filter((i) => i.priority === p.key);
+        const grpMin = grp.reduce((s, i) => s + (i.priceMin || 0), 0);
+        const grpMax = grp.reduce((s, i) => s + (i.priceMax || 0), 0);
+        if (p.key === 'owned') {
+          return `<button type="button" class="stat-row is-btn${curPri === p.key ? ' is-active' : ''}" data-aside-printer-pri="${esc(p.key)}" title="기존 보유 장비 활용 (추가 비용 ₩0)">
+            <b><i class="dot" style="--dot: ${p.dot}"></i> ${esc(p.label)}</b>
+            <span>${grp.length}종 · ₩0</span>
+          </button>`;
+        }
+        const sel = grp.filter((i) => state.printerItems[i.id]);
+        const selMin = sel.reduce((s, i) => s + (i.priceMin || 0), 0);
+        const selMax = sel.reduce((s, i) => s + (i.priceMax || 0), 0);
+        const rightTxt = sel.length ? `${sel.length}/${grp.length} · ${printerRangeMan(selMin, selMax)}` : `0/${grp.length} · 0원`;
+        return `<button type="button" class="stat-row is-btn${curPri === p.key ? ' is-active' : ''}" data-aside-printer-pri="${esc(p.key)}" title="${esc(p.label)} 전체 시 ${esc(moneyRange(grpMin, grpMax))}">
+          <b><i class="dot" style="--dot: ${p.dot}"></i> ${esc(p.label)}</b>
+          <span>${esc(rightTxt)}</span>
+        </button>`;
+      })
+      .join('');
+
+    const specs = printerGuide.specsSnapshot || [];
+    const precautions = printerGuide.precautions || [];
+    const rooms = printerGuide.roomComparison || [];
+    const plans = [
+      { src: './room-3d-isometric.jpg?v=20261208', alt: '큰방 375x350 3D 아이소메트릭', label: '큰방 3D' },
+      { src: './room-plan-whole.png?v=20261124v7', alt: '전체 실측 구조 + 배선', label: '전체 실측' },
+      { src: './room-plan-daily.png?v=20261124v7', alt: '평소 배치 (일자 데스크)', label: '평소 배치' },
+      { src: './room-plan-cinema.png?v=20261124v7', alt: '빔 관람 배치', label: '빔 관람' },
+      { src: './room-plan-closet.png?v=20261124v7', alt: '드레스룸 (왕자 4P + 미닉스)', label: '드레스룸' },
+    ];
 
     $aside.innerHTML = `
       <section class="panel">
         <div class="panel-head">
-          <h2>A1 mini 준비 현황</h2>
-          <span class="panel-sub">${doneChecks} / ${totalChecks}</span>
+          <h2>A1 mini 창고 예산 요약</h2>
+          <span class="panel-sub">${pr.selected} / ${printerItems.length}종</span>
         </div>
         <div class="aside-total">
-          <span>세팅 체크리스트 진척도</span>
-          <strong>${pct}%</strong>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span>선택 신규 예상가</span>
+          <strong title="${esc(moneyRange(pr.min, pr.max))}">${esc(printerRangeMan(pr.min, pr.max))}</strong>
+          <small>보유 ${pr.ownedCount}종 ₩0 절감 · A1 mini 본체 ₩309,000 별도</small>
+        </div>
+        <div class="stat-list">${priRows}</div>
+        <div class="grand-mini">
+          <span>이사·주방·위시 (${grand.totalCount}종)</span>
+          <strong title="창고 선택 포함 시 ${esc(moneyRange(grand.min + pr.min, grand.max + pr.max))}">${esc(grand.text)}</strong>
         </div>
         <div class="panel-actions single">
-          <button type="button" class="dark-btn" data-copy-tab="printer">체크리스트 복사</button>
+          <button type="button" class="dark-btn" data-copy-tab="printer">선택 체크리스트 복사</button>
         </div>
         <div class="copy-toast" id="asideToast" role="status"></div>
       </section>
@@ -1568,11 +1709,78 @@
         <div class="panel-head"><h2>3D · 도면 바로가기</h2></div>
         <div class="stat-list">
           <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>창고 3D 뷰어</b><span>열기 ↗</span></a>
-          <a class="stat-row" style="text-decoration:none;" href="./real-floorplan-layout.html?a1mini=1"><b>실측 드래그 평면도</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./real-floorplan-layout.html?a1mini=1"><b>드래그 평면도</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./room-3d-viewer.html"><b>3D 룸 뷰어</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./sofa-1p-vs-2p-compare.html"><b>소파 1.5P vs 2P</b><span>열기 ↗</span></a>
         </div>
       </section>
+
+      <details class="aside-details">
+        <summary>📏 창고 사진 역산 실측 &amp; 제원 (${specs.length}항목)</summary>
+        <div class="aside-details-body">
+          <div class="aside-spec-list">
+            ${specs
+              .map(
+                (s) => `<div class="aside-spec-item">
+                  <span>${esc(s.label)}</span>
+                  <strong>${esc(s.value)}</strong>
+                  ${s.note ? `<small>${esc(s.note)}</small>` : ''}
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
+
+      <details class="aside-details">
+        <summary>⚠️ 핵심 주의점 ${precautions.length}가지 (배기·습도·Wi-Fi·화재)</summary>
+        <div class="aside-details-body">
+          <div class="aside-precaution-list">
+            ${precautions
+              .map(
+                (p) => `<div class="aside-precaution sev-${esc(p.severity)}">
+                  <strong>${esc(p.num)}. ${esc(p.title)}</strong>
+                  <p>${esc(p.body)}</p>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
+
+      <details class="aside-details">
+        <summary>🏠 공간별 배치 비교 (창고 · 드레스룸 · 큰방)</summary>
+        <div class="aside-details-body">
+          <div class="aside-room-list">
+            ${rooms
+              .map(
+                (r) => `<div class="aside-room-card${r.verdict === 'recommended' ? ' is-rec' : ''}">
+                  <span class="room-rank">${esc(r.rank)}</span>
+                  <strong>${esc(r.room)}</strong>
+                  ${r.pros?.length ? `<ul>${r.pros.map((x) => `<li>✓ ${esc(x)}</li>`).join('')}</ul>` : ''}
+                  ${r.cons?.length ? `<ul>${r.cons.map((x) => `<li>· ${esc(x)}</li>`).join('')}</ul>` : ''}
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
+
+      <details class="aside-details">
+        <summary>📐 실측 평면도 (${plans.length}장 · 클릭 확대)</summary>
+        <div class="aside-details-body">
+          <div class="mini-plan-grid">
+            ${plans
+              .map(
+                (p) => `<div class="mini-plan-card" data-lightbox-src="${esc(p.src)}" data-lightbox-cap="${esc(p.alt)}">
+                  <img src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy" />
+                  <span>${esc(p.label)}</span>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
     `;
   }
 
@@ -1940,6 +2148,66 @@
         </div>
       `;
       bindImageGuards($modalContent);
+      return;
+    }
+
+    if (domain === 'printer') {
+      const item = printerItems.find((x) => x.id === id);
+      if (!item) return closeItemModal();
+      const isOwned = Boolean(item.owned);
+      const isSelected = !isOwned && Boolean(state.printerItems[item.id]);
+      const pMeta = PRINTER_PRIORITY_META[item.priority] || PRINTER_PRIORITY_META.optional;
+      const noteVal = state.notes[`printer:${item.id}`] || '';
+      const statusVar = isOwned || isSelected ? 'var(--owned)' : pMeta.color;
+      const statusText = isOwned ? '보유 ₩0' : isSelected ? '예산 담김' : pMeta.label;
+      const viewerHref = item.viewerItemId
+        ? `./storage-3d-viewer.html#focus=${encodeURIComponent(item.viewerItemId)}`
+        : './storage-3d-viewer.html';
+
+      $modalContent.innerHTML = `
+        ${modalMediaHtml(item.image || '', '', item.name, item.category)}
+        <div class="modal-body">
+          <div class="modal-title">
+            <div>
+              <span class="status" style="--status-color: ${statusVar}">${esc(statusText)}</span>
+              <h2 id="modalTitle">${esc(item.name)}</h2>
+              <p class="modal-subtitle">${esc(item.category)} · ${esc(pMeta.label)} · ${esc(item.placement)}</p>
+            </div>
+            <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+          </div>
+
+          <div class="modal-actions-bar">
+            <button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="printer" data-toggle-id="${esc(item.id)}" ${isOwned ? 'disabled' : ''}>${isOwned ? '✓ 보유 중 (₩0)' : isSelected ? '✓ 예산 담김' : '+ 예산 담기'}</button>
+            <a class="primary" href="${esc(viewerHref)}">창고 3D에서 위치 보기 ↗</a>
+            ${safeHttpUrl(item.buyUrl) ? `<a href="${esc(item.buyUrl)}" target="_blank" rel="noopener noreferrer">상품 정보 열기 ↗</a>` : ''}
+          </div>
+
+          <div class="modal-kv-grid">
+            <div class="modal-kv">
+              <span>예상가 · 우선순위</span>
+              <strong>${esc(isOwned ? '₩0 (보유 활용)' : moneyRange(item.priceMin, item.priceMax))}</strong>
+              <small>${esc(isOwned ? '기존 보유 장비 활용 · 신규 지출 없음' : `${pMeta.label} · ${printerRangeMan(item.priceMin, item.priceMax)}`)}</small>
+            </div>
+            <div class="modal-kv">
+              <span>규격 · 배치 위치</span>
+              <strong>${esc(item.placement || '-')}</strong>
+              <small>${esc(item.spec || '-')}</small>
+            </div>
+          </div>
+
+          ${item.reason ? `<div class="modal-block"><strong class="blk-label">선정 이유 · 역할</strong>${esc(item.reason)}</div>` : ''}
+          ${item.watch ? `<div class="modal-block is-caution"><strong class="blk-label">주의사항 · 체크포인트</strong>${esc(item.watch)}</div>` : ''}
+
+          <form class="modal-form" data-board-note-form="printer:${esc(item.id)}">
+            <label>개인 메모 <textarea name="note" placeholder="실측 치수, 후보 제품 링크, 구매 타이밍 메모">${esc(noteVal)}</textarea></label>
+            <div class="modal-submit-row">
+              <span class="copy-toast" id="modalNoteToast"></span>
+              <button class="primary" type="submit">메모 저장</button>
+            </div>
+          </form>
+        </div>
+      `;
+      bindImageGuards($modalContent);
     }
   }
 
@@ -1955,6 +2223,7 @@
     set('cnt-kitchen', kitchenItems.length);
     set('cnt-wishlist', wishlistItems.length);
     set('cnt-camping', allCampingGear().length);
+    set('cnt-printer', printerItems.length);
   }
 
   function renderAll() {
@@ -2004,31 +2273,26 @@
   // 12. Event Handlers
   // =========================================================================
   $search.addEventListener('input', () => {
-    if (state.activeTab === 'printer') return;
     filtersByTab[state.activeTab].q = $search.value;
     renderAll();
   });
 
   $primary.addEventListener('change', () => {
-    if (state.activeTab === 'printer') return;
     filtersByTab[state.activeTab].primary = $primary.value;
     renderAll();
   });
 
   $secondary.addEventListener('change', () => {
-    if (state.activeTab === 'printer') return;
     filtersByTab[state.activeTab].secondary = $secondary.value;
     renderAll();
   });
 
   $sort.addEventListener('change', () => {
-    if (state.activeTab === 'printer') return;
     filtersByTab[state.activeTab].sort = $sort.value;
     renderAll();
   });
 
   document.getElementById('resetFilters').addEventListener('click', () => {
-    if (state.activeTab === 'printer') return;
     filtersByTab[state.activeTab] = { q: '', primary: 'all', secondary: 'all', sort: 'default' };
     syncControlsForTab(state.activeTab);
     renderAll();
@@ -2087,6 +2351,13 @@
         else selectedPackIds.add(id);
         safeWriteJSON(CAMPING_PACK_KEY, [...selectedPackIds]);
         renderAll();
+      } else if (dom === 'printer') {
+        const item = printerItems.find((x) => x.id === id);
+        if (item && !item.owned) {
+          state.printerItems[id] = !state.printerItems[id];
+          persistBoard();
+          renderAll();
+        }
       }
       return;
     }
@@ -2110,6 +2381,16 @@
       const val = `store:${storeBtn.dataset.asideStore}`;
       filtersByTab.moving.secondary = filtersByTab.moving.secondary === val ? 'all' : val;
       syncControlsForTab('moving');
+      renderAll();
+      return;
+    }
+
+    // Aside printer priority filter button
+    const priBtn = e.target.closest('[data-aside-printer-pri]');
+    if (priBtn) {
+      const val = `pri:${priBtn.dataset.asidePrinterPri}`;
+      filtersByTab.printer.secondary = filtersByTab.printer.secondary === val ? 'all' : val;
+      syncControlsForTab('printer');
       renderAll();
       return;
     }

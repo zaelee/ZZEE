@@ -961,34 +961,189 @@ aside {
 
 .printer-banner {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto;
-  gap: 14px;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: center;
-  padding: 16px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--paper);
+  background: linear-gradient(135deg, #fffefa 0%, #f3f7ef 70%, #fff4ee 100%);
   box-shadow: var(--shadow-sm);
 }
 
 .printer-thumb {
-  width: 92px;
-  height: 92px;
+  width: 64px;
+  height: 64px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: #fff;
-  padding: 6px;
+  padding: 5px;
   object-fit: contain;
 }
 
+.printer-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .printer-banner h2 {
-  font-size: 19px;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.printer-banner-model {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .printer-banner p {
-  margin-top: 5px;
+  margin-top: 4px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.printer-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.printer-banner-actions a,
+.printer-banner-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.printer-banner-actions a:hover,
+.printer-banner-actions button:hover {
+  border-color: var(--accent);
+}
+
+.printer-banner-actions a.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Compact reference drawers inside Printer Aside */
+.aside-spec-list,
+.aside-precaution-list,
+.aside-room-list {
+  display: grid;
+  gap: 7px;
+}
+
+.aside-spec-item {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fafbf7;
+}
+
+.aside-spec-item span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.aside-spec-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.aside-spec-item small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.aside-precaution {
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--dream);
+  border-radius: 6px;
+  background: #fafbf7;
+}
+
+.aside-precaution.sev-warn {
+  border-left-color: var(--wishlist);
+}
+
+.aside-precaution strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.aside-precaution p {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.aside-room-card {
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fafbf7;
+  display: grid;
+  gap: 4px;
+}
+
+.aside-room-card.is-rec {
+  border-color: color-mix(in srgb, var(--owned) 45%, var(--line));
+  background: color-mix(in srgb, var(--owned) 6%, white);
+}
+
+.aside-room-card .room-rank {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.aside-room-card.is-rec .room-rank {
+  color: var(--owned);
+}
+
+.aside-room-card strong {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.aside-room-card ul {
+  margin: 0;
+  padding-left: 15px;
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .shortcut-grid {
@@ -1707,5 +1862,9 @@ aside {
 
   .printer-banner {
     grid-template-columns: 1fr;
+  }
+
+  .printer-banner-actions {
+    justify-content: flex-start;
   }
 }
