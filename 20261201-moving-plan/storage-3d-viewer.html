@@ -3117,6 +3117,22 @@ controls.target.set(0.42, 0.90, 0.92);
 controls.update();
 updateLegend();
 
+function applyFocusFromHash() {
+  const m = /^#focus=([a-zA-Z0-9_-]+)$/.exec(window.location.hash.trim());
+  if (!m) return;
+  const targetId = m[1];
+  if (!CHECKLIST_ITEMS.some((i) => i.id === targetId)) return;
+  setSidePanelOpen(true);
+  selectChecklistItem(targetId, true);
+}
+window.focusItem = (id) => {
+  if (!CHECKLIST_ITEMS.some((i) => i.id === id)) return;
+  setSidePanelOpen(true);
+  selectChecklistItem(id, true);
+};
+applyFocusFromHash();
+window.addEventListener('hashchange', applyFocusFromHash);
+
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
