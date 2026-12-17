@@ -2,7 +2,7 @@
 // Sources: 20261201-moving-plan, kitchen-setup, 20260728-zzee-wishlist
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-17",
     "title": "이사 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
@@ -5885,7 +5885,7 @@ window.ZZEE_HOME_DATA = {
         "priceLabel": "공식 판매가",
         "price": "$65",
         "priceKrw": null,
-        "priceUsd": 65.0,
+        "priceUsd": 65,
         "original": "",
         "compare": "국내 비교 ₩85K~",
         "reason": "더블언더를 배우고 기록까지 가져갈 대표 스피드로프. 듀얼 베어링과 케이블 비틀림을 줄이는 2축 회전이 손목 부담과 회전 손실을 줄여준다.",
@@ -6033,7 +6033,7 @@ window.ZZEE_HOME_DATA = {
   },
   "printerGuide": {
     "model": "Bambu Lab A1 mini (PF002-M)",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-17",
     "image": "./assets/wishlist/bambu-a1-mini.png",
     "storageViewerUrl": "./storage-3d-viewer.html",
     "summary": "사진 역산 추정 치수(대표 92×240×235cm · 전체 폭 85~95cm / 배관 제외 70~78cm / 길이 235~245cm / 천장 225~235cm / 창틀 하단 92~95cm) 기반 북향 창고 Layout A(개방형 정면 수직 타워 + 보유 장비 2종 ₩0 우선 활용 + Wi-Fi 2.4GHz 원격 출력 + 고수납 수직 벽면 신발장 18~27켤레 + 170cm 개방 동선) 세팅 가이드입니다. 안쪽 왼쪽 50×52×82cm 3단 강체 수직 스틸 타워(문쪽 정면 · 바닥 15cm↑)에 A1 mini·2면 개방 방진 텐트·건조기·밀폐함 2개를 수직 집약하고, 공기질·청소는 보유 중인 삼성 소형 화이트 공기청정기(블루스카이 3100급 33~34㎡·약 35×35×54cm·프리+활성탄+H13급 3중 · 출력 중 약풍/취침·종료 후 15~30분 강풍) + 창문 환기 + 방진 텐트와 보유 홈플래닛 무선 핸디 청소기 WL05(화이트·6,000Pa·E11 2중 물세척)로 먼저 시작합니다(자바라 덕트·인라인 배기팬·창문 배기 키트는 냄새가 거슬릴 때 추후 추가하는 선택 항목). 모델링·슬라이싱은 큰방 PC·LG 게이밍 노트북(창고 배치 금지)에서 3Z HIVE + Bambu Studio로 처리해 2.4GHz Wi-Fi로 원격 전송하고 내장 카메라/Bambu Handy로 모니터링합니다.",
@@ -6047,11 +6047,35 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "50×52×82cm · 바닥 15cm↑",
         "placement": "안쪽 왼쪽 정면",
-        "priceMin": 60000,
-        "priceMax": 110000,
+        "priceMin": 65700,
+        "priceMax": 65700,
         "viewerItemId": "tower",
         "reason": "224cm 긴 작업대 대신 콤팩트 3단 수직 적층으로 비용을 줄이고 170cm 개방 통로와 보일러 앞 41cm 이격을 확보합니다.",
-        "watch": "바퀴 달린 트롤리는 흔들림으로 출력 품질이 떨어지므로 무바퀴 수평조절발 강체 스틸 프레임을 고르고, 하단 선반을 바닥에서 15cm 이상 띄워 생콘크리트 습기를 차단하세요."
+        "watch": "바퀴 달린 트롤리는 흔들림으로 출력 품질이 떨어지므로 무바퀴 수평조절발 강체 스틸 프레임을 고르고, 하단 선반을 바닥에서 15cm 이상 띄워 생콘크리트 습기를 차단하세요.",
+        "budgetEstimate": "6~11만원",
+        "buyChannel": "네이버",
+        "buyLabel": "네이버 가성비 1픽",
+        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=61943533438&cat_id=50005260&query=%EC%8A%A4%ED%94%BC%EB%93%9C%EB%9E%99%20500x500x900%203%EB%8B%A8&t=mxr4b8y8&h=8be6e7b05981b60092e004284b68762d52d08485&frm=NVSCPRO",
+        "pickSummary": "[네이버] 스피드랙 무볼트 철제앵글선반 500×500×900 3단 · 65,700원 (무료배송 (롯데ON/네이버페이 · 최저가 62,400원))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "네이버",
+            "name": "스피드랙 무볼트 철제앵글선반 500×500×900 3단",
+            "priceText": "65,700원",
+            "note": "무료배송 (롯데ON/네이버페이 · 최저가 62,400원) · 무바퀴 강체 · 깊이 50cm 확보",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=61943533438&cat_id=50005260&query=%EC%8A%A4%ED%94%BC%EB%93%9C%EB%9E%99%20500x500x900%203%EB%8B%A8&t=mxr4b8y8&h=8be6e7b05981b60092e004284b68762d52d08485&frm=NVSCPRO"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "스피드랙 무볼트 선반 3단 500×500×600 화이트 (저상형)",
+            "priceText": "64,370원",
+            "note": "무료배송 · 리뷰 4,082 (뉴파워랙 500×500×600은 50,100원) · 창틀 <90cm일 때 안전",
+            "url": "https://www.coupang.com/vp/products/8760968779?itemId=8072370019&vendorItemId=80286064293"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-shoe",
@@ -6062,11 +6086,59 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "54×18×195cm + 2×4 슈케이스",
         "placement": "입구 벽면 · 우측 상단",
-        "priceMin": 90000,
-        "priceMax": 160000,
+        "priceMin": 59150,
+        "priceMax": 59150,
         "viewerItemId": "shoeCabinet",
         "reason": "미닫이 창문을 1mm도 가리지 않고 입구 벽면(10~15켤레)과 우측 수도꼭지 상부 유휴공간(+8~12켤레)에 총 18~27켤레를 통로 손실 없이 수납합니다.",
-        "watch": "입주 직후 입구 왼쪽 벽 폭(추정 55~60cm)을 실측해 54cm 이하 제품을 선택하고, 전도 방지 벽면 고정 및 우측 슈케이스의 보일러 이격을 확인하세요."
+        "watch": "입주 직후 입구 왼쪽 벽 폭(추정 55~60cm)을 실측해 54cm 이하 제품을 선택하고, 전도 방지 벽면 고정 및 우측 슈케이스의 보일러 이격을 확인하세요.",
+        "budgetEstimate": "9~16만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9750477635?itemId=29195909686&vendorItemId=96116538333",
+        "pickSummary": "[쿠팡] Yellwell 초슬림 틸팅 4단(폭50×깊이15) + 키루에 자석 투명 슈케이스 6개 · 59,150원 (둘 다 무료배송 (슈케이스 12개 시 +28,000원 = 87,150원))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "Yellwell 초슬림 틸팅 4단(폭50×깊이15) + 키루에 자석 투명 슈케이스 6개",
+            "priceText": "59,150원",
+            "note": "둘 다 무료배송 (슈케이스 12개 시 +28,000원 = 87,150원) · 신발장 31,150 + 슈케이스6p 28,000(리뷰 1,671)",
+            "url": "https://www.coupang.com/vp/products/9750477635?itemId=29195909686&vendorItemId=96116538333"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "이케아 TRONES(52×18×39cm) 2세트(4단 156cm) + 쿠팡 키루에 6p",
+            "priceText": "95,800원",
+            "note": "이케아 29,900×2 + 배송 8,000 + 슈케이스 28,000 (별점 4.79 · 리뷰 308) · 규격 52×18cm 100% 일치 (5단 시 1개 추가)",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=58442129880&cat_id=50001326&query=%EC%9D%B4%EC%BC%80%EC%95%84%20%ED%8A%B8%EB%A1%9C%EB%84%A4%EC%8A%A4%20%EC%8B%A0%EB%B0%9C%EC%9E%A5&t=mxr4bejn&h=ba4855a128704ea6f799dedeca3b6eca9ecfe2dc&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "신발장 (초가성비 4단 50×15cm)",
+            "priceText": "31,150원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 4 · 12/30 도착",
+            "url": "https://www.coupang.com/vp/products/9750477635?itemId=29195909686&vendorItemId=96116538333"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "신발장 (철제 5단 대안 · 폭 실측 확인)",
+            "priceText": "34,500원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 25 · 상세폭 ≤54cm 확인 필요",
+            "url": "https://www.coupang.com/vp/products/9846753668?itemId=29495550884&vendorItemId=96161347489"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "자석 투명 슈케이스 화이트 6개 (키루에)",
+            "priceText": "28,000원",
+            "note": "무료/합배송 · 무료배송 · 개당 4,667원 · 리뷰 1,671",
+            "url": "https://www.coupang.com/vp/products/8192588207?itemId=26740422449&vendorItemId=96305304751"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-tent",
@@ -6077,11 +6149,51 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "50×50×52cm · 앞+우측 개방",
         "placement": "타워 상단",
-        "priceMin": 40000,
-        "priceMax": 70000,
+        "priceMin": 16620,
+        "priceMax": 16620,
         "viewerItemId": "tent",
         "reason": "출력 중 창문·공기청정기 직풍으로 인한 워핑과 겨울 외풍을 막고, 미사용 시에는 밀폐해 북향 창고 먼지 유입을 차단합니다.",
-        "watch": "A1 mini 메인보드는 패시브 쿨링이므로 여름·장시간 출력 시 앞+우측 2면을 열어 내부 온도를 35~40°C 미만으로 유지하세요."
+        "watch": "A1 mini 메인보드는 패시브 쿨링이므로 여름·장시간 출력 시 앞+우측 2면을 열어 내부 온도를 35~40°C 미만으로 유지하세요.",
+        "budgetEstimate": "4~7만원",
+        "buyChannel": "네이버",
+        "buyLabel": "네이버 가성비 1픽",
+        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=89120473322&cat_id=50005482&query=3D%ED%94%84%EB%A6%B0%ED%84%B0%20%EC%9D%B8%ED%81%B4%EB%A1%9C%EC%A0%80%20%ED%85%90%ED%8A%B8%2055x55&t=mxr4a4xh&h=6296e2261ea4be764002aa43547ed62f14728716&frm=NVSCPRO",
+        "pickSummary": "[네이버] 3D 프린터 방진·보온 인클로저 텐트 55×55×55cm · 16,620원 (무료배송 (Chillbuy3 네이버페이플러스))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "네이버",
+            "name": "3D 프린터 방진·보온 인클로저 텐트 55×55×55cm",
+            "priceText": "16,620원",
+            "note": "무료배송 (Chillbuy3 네이버페이플러스) · 가성비 최강 · A1 mini 베드 이동 여유",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=89120473322&cat_id=50005482&query=3D%ED%94%84%EB%A6%B0%ED%84%B0%20%EC%9D%B8%ED%81%B4%EB%A1%9C%EC%A0%80%20%ED%85%90%ED%8A%B8%2055x55&t=mxr4a4xh&h=6296e2261ea4be764002aa43547ed62f14728716&frm=NVSCPRO"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "55×55×55cm 텐트 (18,800원) / YOOPAI A1 mini 전용+LED (51,060원)",
+            "priceText": "18,800원",
+            "note": "무료배송 (YOOPAI A1 mini 전용 51,060원 리뷰 5) · 전용 핏·LED 원하면 YOOPAI 선택",
+            "url": "https://www.coupang.com/vp/products/8870235588?itemId=25877650771&vendorItemId=94661966866"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "YOOPAI Bambu A1 mini 전용 인클로저 (LED·난연)",
+            "priceText": "51,060원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 5 · A1 mini 전용 설계",
+            "url": "https://www.coupang.com/vp/products/8782667050?itemId=25554638797&vendorItemId=92802076769"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "50×50×55cm 콤팩트 인클로저 텐트",
+            "priceText": "21,900원",
+            "note": "무료/합배송 · 무료배송 · 타워 상판 50×50 딱맞춤",
+            "url": "https://www.coupang.com/vp/products/9051851094?itemId=26567572186&vendorItemId=96380518572"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-pad",
@@ -6092,11 +6204,51 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "40×40×3cm + EVA 2cm",
         "placement": "프린터 하부",
-        "priceMin": 20000,
-        "priceMax": 40000,
+        "priceMin": 27300,
+        "priceMax": 27300,
         "viewerItemId": "paver",
         "reason": "질량(석재)과 감쇠(고밀도 EVA) 조합으로 A1 mini 고속 출력 시 스틸 타워 공진 소음과 진동 전달을 크게 줄입니다.",
-        "watch": "타워 상판 하중 여유를 확인하고, EVA 패드가 석재보다 약간 작거나 동일하게 맞물려 미끄러지지 않도록 수평을 맞추세요."
+        "watch": "타워 상판 하중 여유를 확인하고, EVA 패드가 석재보다 약간 작거나 동일하게 맞물려 미끄러지지 않도록 수평을 맞추세요.",
+        "budgetEstimate": "2~4만원",
+        "buyChannel": "쿠팡+네이버",
+        "buyLabel": "쿠팡+네이버 가성비 1픽",
+        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=60056426856&cat_id=50001798&query=%ED%99%94%EA%B0%95%EC%84%9D%20%EB%94%94%EB%94%A4%EC%84%9D%20400x400%2030T%201%EA%B0%9C&t=mxr4cl0a&h=900d2fcfd9d85b97b3e36e3ec356378f79263887&frm=NVSCPRO",
+        "pickSummary": "[쿠팡+네이버] 화강석 판석 400×400×30T(네이버) + 홈앤툴즈 방진매트 2개(쿠팡) · 27,300원 (화강석 10,000+배송 5,000 + 매트 12,300(로켓 합배송))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡+네이버",
+            "name": "화강석 판석 400×400×30T(네이버) + 홈앤툴즈 방진매트 2개(쿠팡)",
+            "priceText": "27,300원",
+            "note": "화강석 10,000+배송 5,000 + 매트 12,300(로켓 합배송) · 총 27,300원 · 쿠팡 화강석 단품 27,000원 대비 1.2만원 절감",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=60056426856&cat_id=50001798&query=%ED%99%94%EA%B0%95%EC%84%9D%20%EB%94%94%EB%94%A4%EC%84%9D%20400x400%2030T%201%EA%B0%9C&t=mxr4cl0a&h=900d2fcfd9d85b97b3e36e3ec356378f79263887&frm=NVSCPRO"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "화강암 판석 400×400×30T(27,000) + 홈앤툴즈 방진매트 2p(12,300)",
+            "priceText": "39,300원",
+            "note": "둘 다 무료/로켓 합배송 (근처 건재상 보도블록 픽업 시 ~5,000원) · 쿠팡 원스톱 구매용",
+            "url": "https://www.coupang.com/vp/products/9863352314?itemId=29541687750&vendorItemId=96459279374"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "네이버",
+            "name": "화강석 판석 디딤석 400×400×30T 1개",
+            "priceText": "15,000원",
+            "note": "배송 5,000원 · 별점 4.5 · 네이버 최저가",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=60056426856&cat_id=50001798&query=%ED%99%94%EA%B0%95%EC%84%9D%20%EB%94%94%EB%94%A4%EC%84%9D%20400x400%2030T%201%EA%B0%9C&t=mxr4cl0a&h=900d2fcfd9d85b97b3e36e3ec356378f79263887&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "홈앤툴즈 소음 방지 방진 매트 2개",
+            "priceText": "12,300원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 232",
+            "url": "https://www.coupang.com/vp/products/8414069121?itemId=24330523033&vendorItemId=91344012078"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-dryer",
@@ -6107,11 +6259,43 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "PTFE 튜브 상단 직결",
         "placement": "타워 중단",
-        "priceMin": 50000,
-        "priceMax": 90000,
+        "priceMin": 68090,
+        "priceMax": 68090,
         "viewerItemId": "dryer",
         "reason": "북향 창고 여름 장마철(70~90%) 필라멘트 흡습을 막고, 타워 중단에서 건조하면서 상단 A1 mini로 PTFE 튜브 직결 급송합니다.",
-        "watch": "PLA(45~50°C)·PETG(55°C) 온도 설정과 튜브 꺾임 반경을 확인하고, 배기구가 막히지 않게 좌우 여유를 두세요."
+        "watch": "PLA(45~50°C)·PETG(55°C) 온도 설정과 튜브 꺾임 반경을 확인하고, 배기구가 막히지 않게 좌우 여유를 두세요.",
+        "budgetEstimate": "5~9만원",
+        "buyChannel": "네이버",
+        "buyLabel": "네이버 가성비 1픽",
+        "buyUrl": "https://smartstore.naver.com/main/products/10717634964",
+        "pickSummary": "[네이버] Creality 크리얼리티 Space Pi V2 (1롤 직결 · 70°C PTC) · 68,090원 (프린트보드 우수셀러 · N내일배송 · 배송비 4,090원)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "네이버",
+            "name": "Creality 크리얼리티 Space Pi V2 (1롤 직결 · 70°C PTC)",
+            "priceText": "68,090원",
+            "note": "프린트보드 우수셀러 · N내일배송 · 배송비 4,090원 · 별점 4.93 · 리뷰 148 · 국내 정품 압승",
+            "url": "https://smartstore.naver.com/main/products/10717634964"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "Creality Space Pi DB-03S (1롤 · 해외직구)",
+            "priceText": "77,200원",
+            "note": "무료배송 · 리뷰 12 · 1/11 도착 예정 (SUNLU S2는 90,510원↑) · 네이버 국내배송이 더 싸고 빠름",
+            "url": "https://www.coupang.com/vp/products/9542698221?itemId=28466111081&vendorItemId=93095140654"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "네이버",
+            "name": "(업그레이드) Creality Space Pi V2 Plus 2롤",
+            "priceText": "93,090원",
+            "note": "배송 4,090원 · 프린트보드 N내일배송 · 별점 4.83 · 리뷰 157",
+            "url": "https://smartstore.naver.com/main/products/10791777115"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-drybox",
@@ -6122,11 +6306,59 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "밀폐 리빙박스 · 실리카겔",
         "placement": "타워 하단/중단",
-        "priceMin": 30000,
-        "priceMax": 60000,
+        "priceMin": 34350,
+        "priceMax": 34350,
         "viewerItemId": "dryBoxes",
         "reason": "미사용 필라멘트 스풀을 습도 20~30% 이하로 방습 보관하고, 타워 중단 온습도계로 창고 내부 습도를 상시 확인합니다.",
-        "watch": "타워 1단(바닥 15cm 이격)에 적재하고, 실리콘 패킹이 확실한 밀폐함을 선택해 장마철 실리카겔 재생 주기를 챙기세요."
+        "watch": "타워 1단(바닥 15cm 이격)에 적재하고, 실리콘 패킹이 확실한 밀폐함을 선택해 장마철 실리카겔 재생 주기를 챙기세요.",
+        "budgetEstimate": "3~6만원",
+        "buyChannel": "쿠팡+네이버",
+        "buyLabel": "쿠팡+네이버 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9845292974?itemId=29491081446&vendorItemId=96398877220",
+        "pickSummary": "[쿠팡+네이버] 필라멘트 밀폐 드라이박스 4개 + 오렌지 실리카겔 1kg + 미니 온습도계 4개 · 34,350원 (드라이박스4p 20,900(무배) + 실리카겔 4,200+2,500 + 온습도계4p 3,750+3,000)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡+네이버",
+            "name": "필라멘트 밀폐 드라이박스 4개 + 오렌지 실리카겔 1kg + 미니 온습도계 4개",
+            "priceText": "34,350원",
+            "note": "드라이박스4p 20,900(무배) + 실리카겔 4,200+2,500 + 온습도계4p 3,750+3,000 · 총 34,350원 · 1롤 개별 밀폐로 꺼낼 때 습기 유입 최소화",
+            "url": "https://www.coupang.com/vp/products/9845292974?itemId=29491081446&vendorItemId=96398877220"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "락앤락 투핸들 김치통 16L×2(32,100) + 실리카겔(6,700) + 온습도계4p(6,750)",
+            "priceText": "45,550원",
+            "note": "총 45,550원 · 락앤락 4면 실리콘 패킹 대용량 보관 · 다수 스풀 일괄 보관용 (내경 20cm+ 확인)",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=57536885326&cat_id=50004564&query=%EB%9D%BD%EC%95%A4%EB%9D%BD%2016L%20%EA%B9%80%EC%B9%98%ED%86%B5%20%EB%B0%80%ED%8F%90%EC%9A%A9%EA%B8%B0%202%EA%B0%9C&t=mxr4bhi6&h=72095bbfa972ad031f84e89f01bb8d933d445b7d&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "3D 프린트 필라멘트 밀폐 드라이박스 4개 (블랙)",
+            "priceText": "20,900원",
+            "note": "무료/합배송 · 무료배송 · 오늘출발 · 개당 5,225원",
+            "url": "https://www.coupang.com/vp/products/9845292974?itemId=29491081446&vendorItemId=96398877220"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "네이버",
+            "name": "오렌지 지시형 실리카겔 1kg (재사용 가능)",
+            "priceText": "6,700원",
+            "note": "배송 2,500원 · 별점 4.89 · 리뷰 2,626 (쿠팡 에코블라썸 4,400+2,800)",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=61555197873&cat_id=50002686&query=%EC%98%A4%EB%A0%8C%EC%A7%80%20%EC%A7%80%EC%8B%9C%ED%98%95%20%EC%8B%A4%EB%A6%AC%EC%B9%B4%EA%B2%94%201kg&t=mxr48js5&h=afed17c0d0910138143881973a803ee610519b4d&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "미니 디지털 온습도계 4개 세트",
+            "priceText": "6,750원",
+            "note": "배송 3,000원 · 리뷰 28 (로켓 원이네 4개 14,450원 리뷰 7,314)",
+            "url": "https://www.coupang.com/vp/products/8901993099?itemId=27595442065&vendorItemId=94558840147"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-power",
@@ -6137,11 +6369,51 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "16A 3500W 접지 · 천장 우회",
         "placement": "보일러 옆 → 타워",
-        "priceMin": 25000,
-        "priceMax": 40000,
+        "priceMin": 23460,
+        "priceMax": 23460,
         "viewerItemId": "powerStrip",
         "reason": "보일러·노란 가스관·롤스크린을 피해 천장 상단 PVC 몰딩으로 안전 우회 배선해 타워 측면에 깔끔하게 전원을 공급합니다.",
-        "watch": "입주 시 보일러 옆 벽 콘센트(높이 115~125cm) 구 수와 접지 여부를 먼저 확인하고, 바닥에 전선이 늘어지지 않게 고정하세요."
+        "watch": "입주 시 보일러 옆 벽 콘센트(높이 115~125cm) 구 수와 접지 여부를 먼저 확인하고, 바닥에 전선이 늘어지지 않게 고정하세요.",
+        "budgetEstimate": "2.5~4만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/8915745853?itemId=26049495500&vendorItemId=93030927541",
+        "pickSummary": "[쿠팡] 4000W 과부하차단 개별스위치 5구 5m + 비츠온 사각 몰딩 1호 12개 · 23,460원 (멀티탭 18,420(무배) + 몰딩 12개 5,040(로켓 합배송 무료))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "4000W 과부하차단 개별스위치 5구 5m + 비츠온 사각 몰딩 1호 12개",
+            "priceText": "23,460원",
+            "note": "멀티탭 18,420(무배) + 몰딩 12개 5,040(로켓 합배송 무료) · 멀티탭 리뷰 1,102 · 몰딩 리뷰 1,066",
+            "url": "https://www.coupang.com/vp/products/8915745853?itemId=26049495500&vendorItemId=93030927541"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "위시전기 국산 4000W 접지 개별 4구 5m(19,800) + PVC 몰딩 6m(6,600)",
+            "priceText": "26,400원",
+            "note": "총 26,400원 (멀티탭 별점 4.87 · 리뷰 1,889) · 국내생산 선호 시 네이버 위시전기 추천",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=90887410628&cat_id=50003455&query=KS%2016A%204000W%20%EA%B0%9C%EB%B3%84%EC%8A%A4%EC%9C%84%EC%B9%98%20%EB%A9%80%ED%8B%B0%ED%83%AD%205m&t=mxr48n57&h=8040fbd6d4d002af9c577949d0a9f8a209173f2b&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "고용량 과부하차단 5구 개별스위치 멀티탭 4000W 5m",
+            "priceText": "18,420원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 1,102",
+            "url": "https://www.coupang.com/vp/products/8915745853?itemId=26049495500&vendorItemId=93030927541"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "비츠온 사각 전선몰딩 1호 (15mm×1m) 12개",
+            "priceText": "5,040원",
+            "note": "무료/합배송 · 로켓 합배송 무료(단독 +3,000) · 리뷰 1,066",
+            "url": "https://www.coupang.com/vp/products/8491556991?itemId=28303700778&vendorItemId=95256433556"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-smoke",
@@ -6152,11 +6424,35 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "배터리식 천장 부착",
         "placement": "창고 천장 중앙",
-        "priceMin": 10000,
-        "priceMax": 20000,
+        "priceMin": 9040,
+        "priceMax": 9040,
         "viewerItemId": "smokeDetector",
         "reason": "원격 출력 및 가스보일러 인접 소형 창고에서 초기 연기를 감지해 즉시 경보를 울리는 필수 화재 안전 장치입니다.",
-        "watch": "KS/KC 인증 10년 배터리 광전식 제품을 타워와 보일러 사이 천장 중앙에 부착하고 월 1회 테스트 버튼을 점검하세요."
+        "watch": "KS/KC 인증 10년 배터리 광전식 제품을 타워와 보일러 사이 천장 중앙에 부착하고 월 1회 테스트 버튼을 점검하세요.",
+        "budgetEstimate": "1~2만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/129567415?itemId=432486483&vendorItemId=95329187253",
+        "pickSummary": "[쿠팡] 현대방재산업 단독경보형 광전식 연기감지기 1개 · 9,040원 (무료배송 · 오늘출발)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "현대방재산업 단독경보형 광전식 연기감지기 1개",
+            "priceText": "9,040원",
+            "note": "무료배송 · 오늘출발 · 리뷰 3,324 · 1만원 미만 최고 가성비",
+            "url": "https://www.coupang.com/vp/products/129567415?itemId=432486483&vendorItemId=95329187253"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "현대방재 단독경보형 광전식 연기 감지기 1개",
+            "priceText": "9,690원",
+            "note": "총 9,690원 (별점 4.85 · 리뷰 2,717) · 쿠팡 무료배송이 650원 더 저렴",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=59491265586&cat_id=50003446&query=KFI%20%EB%8B%A8%EB%8F%85%EA%B2%BD%EB%B3%B4%ED%98%95%20%EC%97%B0%EA%B8%B0%20%EA%B0%90%EC%A7%80%EA%B8%B0%2010%EB%85%84%20%EB%B0%B0%ED%84%B0%EB%A6%AC&t=mxr48qoo&h=c87b4a123e7e4ef894d055636c87ea8c8b68991f&frm=NVSCPRO"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-sanding",
@@ -6167,11 +6463,59 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "습식 샌딩 95% 분진 차단",
         "placement": "접이선반/싱크대",
-        "priceMin": 25000,
-        "priceMax": 45000,
+        "priceMin": 17590,
+        "priceMax": 17590,
         "viewerItemId": "wetSanding",
         "reason": "건식 연마 대신 습식 물사포질로 미세 플라스틱 분진 비산을 95% 이상 줄여 호흡기와 실내 오염을 방지합니다.",
-        "watch": "장시간 물사포질은 큰방·싱크대로 분리하고, 연마 슬러리는 배수구에 흘리지 말고 키친타월로 닦아 일반 쓰레기로 버리세요."
+        "watch": "장시간 물사포질은 큰방·싱크대로 분리하고, 연마 슬러리는 배수구에 흘리지 말고 키친타월로 닦아 일반 쓰레기로 버리세요.",
+        "budgetEstimate": "2.5~4.5만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/6035258136?itemId=196068479&vendorItemId=3467096139",
+        "pickSummary": "[쿠팡] 습식 물사포 18장(400~3000방) + 딥그린 실리콘 작업매트 + 접이식 소형 대야 · 17,590원 (물사포 3,500+3,000 + 매트 7,500(로켓) + 대야 3,590(로켓 합배송))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "습식 물사포 18장(400~3000방) + 딥그린 실리콘 작업매트 + 접이식 소형 대야",
+            "priceText": "17,590원",
+            "note": "물사포 3,500+3,000 + 매트 7,500(로켓) + 대야 3,590(로켓 합배송) · 총 17,590원 · 딥그린 매트로 방 톤온톤 매치",
+            "url": "https://www.coupang.com/vp/products/6035258136?itemId=196068479&vendorItemId=3467096139"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "디어포스 물사포 10장(6,800) + 실리콘매트(13,000) + 접이식대야(5,230)",
+            "priceText": "25,030원",
+            "note": "총 25,030원 (쿠팡 로켓 합배송이 7,440원 더 저렴) · 낱장 방수 선택 시 디어포스/마타도르 추천",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=61322558268&cat_id=50003283&query=%EB%AC%BC%EC%82%AC%ED%8F%AC%20400%202000%EB%B0%A9%20%EC%84%B8%ED%8A%B8%20%EB%82%B4%EC%88%98%EC%97%B0%EB%A7%88%EC%A7%80&t=mxr491cr&h=07ee68b64bc612cb98a22ee495a5430c759a45d2&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "습식/건식 물사포 18장 세트 (400~3000방)",
+            "priceText": "6,500원",
+            "note": "배송 3,000원 · 리뷰 14 · 장당 194원",
+            "url": "https://www.coupang.com/vp/products/8739159104?itemId=25399339463&vendorItemId=92392929452"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "이홈베이킹 실리콘 작업판 딥그린",
+            "priceText": "7,500원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 517",
+            "url": "https://www.coupang.com/vp/products/6035258136?itemId=196068479&vendorItemId=3467096139"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "접이식 실리콘 소형 대야 (그레이)",
+            "priceText": "3,590원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 34",
+            "url": "https://www.coupang.com/vp/products/8725763102?itemId=25349002820&vendorItemId=95582110123"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-ppe",
@@ -6182,11 +6526,59 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "KF94/방진 + 보안경",
         "placement": "창문 아래 벽",
-        "priceMin": 15000,
-        "priceMax": 25000,
+        "priceMin": 17990,
+        "priceMax": 17990,
         "viewerItemId": "ppe",
         "reason": "서포트 제거 시 튀는 플라스틱 파편과 후가공 분진으로부터 눈·호흡기를 보호하고, 창문 아래 벽에 걸어 바로 착용합니다.",
-        "watch": "통로 폭을 침범하지 않도록 창문 하단 슬림 레일에 WL05 청소기와 함께 세로 거치하세요."
+        "watch": "통로 폭을 침범하지 않도록 창문 하단 슬림 레일에 WL05 청소기와 함께 세로 거치하세요.",
+        "budgetEstimate": "1.5~2.5만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/2028399?itemId=8551539009&vendorItemId=93562342605",
+        "pickSummary": "[쿠팡] 3M 8812K 방진2급 10매 + 3M 334AF 김서림방지 보안경 + 벽걸이 홀더 4개 · 17,990원 (8812K 10,800(무배) + 334AF 3,090(로켓) + 홀더4p 4,100(로켓 합배송))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "3M 8812K 방진2급 10매 + 3M 334AF 김서림방지 보안경 + 벽걸이 홀더 4개",
+            "priceText": "17,990원",
+            "note": "8812K 10,800(무배) + 334AF 3,090(로켓) + 홀더4p 4,100(로켓 합배송) · 총 17,990원 · 보안경 리뷰 3,481 · 밸브형 마스크",
+            "url": "https://www.coupang.com/vp/products/2028399?itemId=8551539009&vendorItemId=93562342605"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "3M 8710L 2급 10매(3,800) + 3M 334AF(4,950) + 무타공 홀더(4,950)",
+            "priceText": "13,700원",
+            "note": "총 13,700원 (무밸브 초저가 마스크 기준 · 배송비 별도 주의) · 초저가 마스크 8710L(리뷰 2,806)로 추가 절감 가능",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=52505509112&cat_id=50003445&query=3M%20%EB%B0%A9%EC%A7%84%EB%A7%88%EC%8A%A4%ED%81%AC%202%EA%B8%89%208812%208822&t=mxr49654&h=e4cb2c4627b4ca557c7c1c0c63187483a1254ac0&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "3M 방진 2급 밸브형 마스크 8812K 1박스(10매)",
+            "priceText": "10,800원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 312",
+            "url": "https://www.coupang.com/vp/products/2028399?itemId=8551539009&vendorItemId=93562342605"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "3M 김서림방지 투명 고글 보안경 334AF",
+            "priceText": "3,090원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 3,481 (안경 위 1621AF 4,810원)",
+            "url": "https://www.coupang.com/vp/products/8891891349?itemId=6424531&vendorItemId=93297209640"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "무타공 벽걸이 청소도구 후크 홀더 4개 (화이트)",
+            "priceText": "4,100원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 48",
+            "url": "https://www.coupang.com/vp/products/8793799750?itemId=25598263696&vendorItemId=95212543981"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-tools",
@@ -6197,11 +6589,83 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": true,
         "spec": "피규어 노즐 + 방청 윤활",
         "placement": "타워 중단 트레이",
-        "priceMin": 40000,
-        "priceMax": 60000,
+        "priceMin": 51730,
+        "priceMax": 51730,
         "viewerItemId": "toolsAndNozzle",
         "reason": "초정밀 피규어 출력용 0.2mm 노즐, 서포트 마감 공구, 베드 탈지(IPA), 북향 습기 대비 리니어 레일 방청 윤활 필수 세트입니다.",
-        "watch": "장마 전후 리니어 레일 방청 윤활을 정기 수행하고, 첫 출력물로 타워 상단 좌측 풒(Poop) 바스켓을 바로 출력해 두세요."
+        "watch": "장마 전후 리니어 레일 방청 윤활을 정기 수행하고, 첫 출력물로 타워 상단 좌측 풒(Poop) 바스켓을 바로 출력해 두세요.",
+        "budgetEstimate": "4~6만원",
+        "buyChannel": "쿠팡+네이버",
+        "buyLabel": "쿠팡+네이버 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9526067920?itemId=28402912482&vendorItemId=95012200218",
+        "pickSummary": "[쿠팡+네이버] Lay1 0.2mm + 이안툴 니퍼3p + 노가 NB1100 + IPA 1L + 슈퍼루브 그리스&오일 · 51,730원 (쿠팡 로켓/무배 42,380 + 네이버 슈퍼루브 51004 오일 6,450+2,900)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡+네이버",
+            "name": "Lay1 0.2mm + 이안툴 니퍼3p + 노가 NB1100 + IPA 1L + 슈퍼루브 그리스&오일",
+            "priceText": "51,730원",
+            "note": "쿠팡 로켓/무배 42,380 + 네이버 슈퍼루브 51004 오일 6,450+2,900 · 총 51,730원 (윤활제 1종만 시 42,380원)",
+            "url": "https://www.coupang.com/vp/products/9526067920?itemId=28402912482&vendorItemId=95012200218"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "0.2mm 호환(12,990) + 플라토170S(9,400) + NB1100(14,000) + IPA(6,900) + 슈퍼루브 오일(9,350)",
+            "priceText": "52,630원",
+            "note": "총 52,630원 (개별 배송비 누적으로 쿠팡 합배송이 유리) · 슈퍼루브 51004 오일(118ml)만 네이버 병행 추천",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=57954261504&cat_id=50003463&query=%EC%8A%88%ED%8D%BC%EB%A3%A8%EB%B8%8C%20%EB%8B%A4%EB%AA%A9%EC%A0%81%20%ED%95%A9%EC%84%B1%20%EC%98%A4%EC%9D%BC%20%EA%B5%AC%EB%A6%AC%EC%8A%A4&t=mxr49hge&h=cee11b1603d8e82ed34ea5cba26d987a50c775c9&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "Lay1 뱀부랩 A1/A1 mini 호환 0.2mm 핫엔드 노즐",
+            "priceText": "13,110원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 110",
+            "url": "https://www.coupang.com/vp/products/9526067920?itemId=28402912482&vendorItemId=95012200218"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "이안툴 170 정밀 니퍼 3개 묶음 (또는 미국정품 플라토 170)",
+            "priceText": "8,820원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 215 · 개당 2,940원",
+            "url": "https://www.coupang.com/vp/products/8694508223?itemId=25244990098&vendorItemId=94165675790"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "노가(NOGA) 노가버 NB1100 디버링 툴 세트",
+            "priceText": "9,180원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 5",
+            "url": "https://www.coupang.com/vp/products/6137491116?itemId=25148628818&vendorItemId=92974307013"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "그린제약 이소프로필알콜(IPA) 1L",
+            "priceText": "5,870원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 713 (초고순도 99.9%는 6,740원)",
+            "url": "https://www.coupang.com/vp/products/1276670734?itemId=3107309995&vendorItemId=77610751645"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "Super Lube 슈퍼루브 다목적 합성 그리스 (Z축용)",
+            "priceText": "5,400원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 1,456",
+            "url": "https://www.coupang.com/vp/products/331024337?itemId=15899456793&vendorItemId=95937722875"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "네이버",
+            "name": "슈퍼루브 테프론 합성오일 51004 118ml (X/Y 레일 방청용)",
+            "priceText": "9,350원",
+            "note": "배송 2,900원 · 별점 4.85 · 리뷰 185 (소량 10ml은 쿠팡 5,900원)",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=57954261504&cat_id=50003463&query=%EC%8A%88%ED%8D%BC%EB%A3%A8%EB%B8%8C%20%EB%8B%A4%EB%AA%A9%EC%A0%81%20%ED%95%A9%EC%84%B1%20%EC%98%A4%EC%9D%BC%20%EA%B5%AC%EB%A6%AC%EC%8A%A4&t=mxr49hge&h=cee11b1603d8e82ed34ea5cba26d987a50c775c9&frm=NVSCPRO"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-stool",
@@ -6212,11 +6676,43 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": false,
         "spec": "길이 방향 착석 · 무릎 34cm",
         "placement": "중앙 개방 통로",
-        "priceMin": 20000,
-        "priceMax": 40000,
+        "priceMin": 17730,
+        "priceMax": 17730,
         "viewerItemId": "stool",
         "reason": "타워 정면을 향해 무릎 34cm·등뒤 120cm 여유로 편안하게 앉아 첫 레이어 확인과 간단 정비를 할 수 있습니다.",
-        "watch": "미사용 시 7cm 이내로 납작하게 접혀 좌측 벽에 세울 수 있는 X프레임 슬림형(좌고 약 45~47cm)을 선택하세요."
+        "watch": "미사용 시 7cm 이내로 납작하게 접혀 좌측 벽에 세울 수 있는 X프레임 슬림형(좌고 약 45~47cm)을 선택하세요.",
+        "budgetEstimate": "2~4만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9779814098?itemId=29278231676&vendorItemId=96204327719",
+        "pickSummary": "[쿠팡] ZUNELVO 무조립 쿠션 접이식 스툴 의자 (화이트) · 17,730원 (로켓 합배송 무료 · 내일 도착)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "ZUNELVO 무조립 쿠션 접이식 스툴 의자 (화이트)",
+            "priceText": "17,730원",
+            "note": "로켓 합배송 무료 · 내일 도착 · 리뷰 79 · 쿠션+슬림 접힘 (초저가 코멧 XL 7,820원)",
+            "url": "https://www.coupang.com/vp/products/9779814098?itemId=29278231676&vendorItemId=96204327719"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "자바라 휴대용 높이조절 접이식 스툴 (최대 45cm)",
+            "priceText": "7,290원",
+            "note": "총 7,290원 (별점 4.64 · 리뷰 221) · 공간 극소화용 초가성비 대안 (쿠팡 코멧 XL 7,820원)",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=60003753772&cat_id=50003294&query=%EC%A0%91%EC%9D%B4%EC%8B%9D%20%EA%B0%84%EC%9D%B4%20%EC%8A%A4%ED%88%B4%20%EC%9D%98%EC%9E%90%20%EB%86%92%EC%9D%B445&t=mxr49j68&h=cb41ebc941f40507a185e7696c7e1ba4bad5e6d4&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "(초저가) 코멧 홈 휴대용 폴딩 체어 XL",
+            "priceText": "7,820원",
+            "note": "무료/합배송 · 로켓 합배송 무료 · 리뷰 5,755",
+            "url": "https://www.coupang.com/vp/products/8464686752?itemId=24490375522&vendorItemId=91503635225"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-blind",
@@ -6227,11 +6723,43 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": false,
         "spec": "폭 ~100cm · 고정 가벽 대체",
         "placement": "오른쪽 보일러 앞",
-        "priceMin": 40000,
-        "priceMax": 70000,
+        "priceMin": 20000,
+        "priceMax": 20000,
         "viewerItemId": "blind",
         "reason": "우측 보일러·노란 가스관·분배기 구역만 깔끔하게 가리면서 통풍과 1초 점검 여유를 동시에 확보합니다.",
-        "watch": "밀폐형 고정 가벽은 절대 금지하며, 보일러 전면 9~15cm 이상 이격된 방염 인증 원단으로 설치하세요."
+        "watch": "밀폐형 고정 가벽은 절대 금지하며, 보일러 전면 9~15cm 이상 이격된 방염 인증 원단으로 설치하세요.",
+        "budgetEstimate": "4~7만원",
+        "buyChannel": "네이버",
+        "buyLabel": "네이버 가성비 1픽",
+        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=10669020629&cat_id=50000861&query=%EB%B0%A9%EC%97%BC%20%EC%95%94%EB%A7%89%20%EB%A1%A4%EC%8A%A4%ED%81%AC%EB%A6%B0%20100x200&t=mxr4cjir&h=82b8fbbad9ffda69c594571dbf3e356eea5725d8&frm=NVSCPRO",
+        "pickSummary": "[네이버] 블라인드공장 방염 암막 무지 롤스크린 100×200cm · 20,000원 (무료배송 (방염 원단/천장 브라켓 옵션 확인 필수))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "네이버",
+            "name": "블라인드공장 방염 암막 무지 롤스크린 100×200cm",
+            "priceText": "20,000원",
+            "note": "무료배송 (방염 원단/천장 브라켓 옵션 확인 필수) · 별점 4.86 · 리뷰 220",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=10669020629&cat_id=50000861&query=%EB%B0%A9%EC%97%BC%20%EC%95%94%EB%A7%89%20%EB%A1%A4%EC%8A%A4%ED%81%AC%EB%A6%B0%20100x200&t=mxr4cjir&h=82b8fbbad9ffda69c594571dbf3e356eea5725d8&frm=NVSCPRO"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "까사프렌즈 방염 암막 롤스크린 (32,400원) / nuguna 방염 (33,000원)",
+            "priceText": "32,400원",
+            "note": "무료배송 · 로켓 내일도착 (nuguna 리뷰 600) · 빠른 로켓배송·반품 편의 시 쿠팡 추천",
+            "url": "https://www.coupang.com/vp/products/9194479068?itemId=27165540588&vendorItemId=94133230556"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "nuguna 암막 방염 롤 블라인드 (리뷰 600)",
+            "priceText": "33,000원",
+            "note": "무료/합배송 · 무료배송 · 로켓 내일도착",
+            "url": "https://www.coupang.com/vp/products/8120884003?itemId=23035066400&vendorItemId=90068816961"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-floor",
@@ -6242,11 +6770,35 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": false,
         "spec": "생콘크리트 먼지·냉기 차단",
         "placement": "창고 바닥",
-        "priceMin": 40000,
-        "priceMax": 70000,
+        "priceMin": 44800,
+        "priceMax": 44800,
         "viewerItemId": "floorTiles",
         "reason": "생콘크리트 바닥 분진과 겨울 냉기를 줄이고 170cm 개방 통로를 쾌적하게 밟으며 물걸레 청소를 쉽게 만듭니다.",
-        "watch": "약 2.2㎡ 분량에 수도 배관 코너 재단 여유를 두고, 물이 고이지 않는 방수·배수형 데크 또는 밀폐 셀 EVA를 고르세요."
+        "watch": "약 2.2㎡ 분량에 수도 배관 코너 재단 여유를 두고, 물이 고이지 않는 방수·배수형 데크 또는 밀폐 셀 EVA를 고르세요.",
+        "budgetEstimate": "4~7만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9442014365?itemId=28087295187&vendorItemId=95300464123",
+        "pickSummary": "[쿠팡] 온빛 베란다 조립식 방수 데크타일 30×30cm 32개 세트 (브라운) · 44,800원 (총 44,800원 · 장당 1,306원 · 리뷰 580)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "온빛 베란다 조립식 방수 데크타일 30×30cm 32개 세트 (브라운)",
+            "priceText": "44,800원",
+            "note": "총 44,800원 · 장당 1,306원 · 리뷰 580 · 32장 = 2.88㎡ (창고 2.2㎡ + 배관 코너 재단 여유 충분)",
+            "url": "https://www.coupang.com/vp/products/9442014365?itemId=28087295187&vendorItemId=95300464123"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "OSTB 조립식 데크타일 30×30cm 22개 세트 (로켓 내일도착)",
+            "priceText": "42,800원",
+            "note": "무료배송 · 리뷰 22 (22장 = 1.98㎡ · 통로 위주 시공 시 적합) · 빠른 배송 원할 때 대안 (네이버 낱장보다 세트 압승)",
+            "url": "https://www.coupang.com/vp/products/9485930143?itemId=28247712224&vendorItemId=95201154674"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-plug",
@@ -6257,11 +6809,51 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": false,
         "spec": "원격 전원 차단 · 전력 감시",
         "placement": "타워 멀티탭",
-        "priceMin": 15000,
-        "priceMax": 25000,
+        "priceMin": 15400,
+        "priceMax": 15400,
         "viewerItemId": "smartPlug",
         "reason": "큰방 PC·스마트폰 Bambu Handy 카메라로 출력 이상을 발견했을 때 원격으로 즉시 전원을 차단하고 소비전력을 모니터링합니다.",
-        "watch": "2.4GHz Wi-Fi 연결이 필수이므로 입주 직후 창고 문을 닫은 상태에서 신호 세기를 먼저 확인하세요."
+        "watch": "2.4GHz Wi-Fi 연결이 필수이므로 입주 직후 창고 문을 닫은 상태에서 신호 세기를 먼저 확인하세요.",
+        "budgetEstimate": "1.5~2.5만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/8631768754?itemId=23017519990&vendorItemId=88448006462",
+        "pickSummary": "[쿠팡] 티피링크 Tapo P110M 16A 에너지 모니터링 스마트 플러그 (1개) · 15,400원 (로켓 합배송 무료 · 내일 도착)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "티피링크 Tapo P110M 16A 에너지 모니터링 스마트 플러그 (1개)",
+            "priceText": "15,400원",
+            "note": "로켓 합배송 무료 · 내일 도착 · 리뷰 5,068 · 16A/전력측정/Matter 표준",
+            "url": "https://www.coupang.com/vp/products/8631768754?itemId=23017519990&vendorItemId=88448006462"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "티피링크 Tapo P110M 1개 (13,200+3,000) / 2팩 (29,200+2,500)",
+            "priceText": "16,200원",
+            "note": "1개 총 16,200원 · 2팩 총 31,700원(별점 4.9 · 리뷰 3,243) · 1개 구매는 쿠팡 로켓(15,400) 승",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=59163700571&cat_id=50002713&query=KS%2016A%20%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%ED%94%8C%EB%9F%AC%EA%B7%B8%20%EC%A0%84%EB%A0%A5%EB%9F%89%20%EC%B8%A1%EC%A0%95%20Tapo%20P110&t=mxr47ie9&h=dd7e3e73277d12623ecf3c3380f8239aff602433&frm=NVSCPRO"
+          },
+          {
+            "tag": "조건부 Wi-Fi",
+            "seller": "쿠팡",
+            "name": "ipTIME Extender-A6T 무선확장기 (쿠팡·네이버 동가) (신호 약할 때만)",
+            "priceText": "24,210원",
+            "note": "무료배송 · 쿠팡 로켓 내일도착 (리뷰 1,954) / 네이버 동가 (리뷰 1,788)",
+            "url": "https://www.coupang.com/vp/products/8954937036?itemId=26197544342&vendorItemId=93229256202"
+          },
+          {
+            "tag": "조건부 Wi-Fi",
+            "seller": "네이버",
+            "name": "ipTIME Extender-A6T 최저가 (24,210원 무료배송)",
+            "priceText": "24,210원",
+            "note": "무료배송 · 별점 4.82 · 리뷰 1,788",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=56001523309&cat_id=50003151&query=ipTIME%20%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4%20%EC%A6%9D%ED%8F%AD%EA%B8%B0%202.4GHz&t=mxr47xe1&h=ff6593eb58b6a83586dc2508e5725a80d7b5b330&frm=NVSCPRO"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-shelf",
@@ -6272,11 +6864,43 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": false,
         "spec": "60×26cm · 접힘 4cm",
         "placement": "왼쪽 창문 아래",
-        "priceMin": 25000,
-        "priceMax": 45000,
+        "priceMin": 30600,
+        "priceMax": 30600,
         "viewerItemId": "foldShelf",
         "reason": "평소엔 4cm로 접어 85cm 통로를 비워두고, 간단한 니퍼 작업이나 서포트 제거 시에만 펼쳐 간이 작업대로 씁니다.",
-        "watch": "임대 주택 벽면 타공 가능 여부를 먼저 확인하고, 불가 시 타워 중단 트레이만 활용해 초기 지출을 아끼세요."
+        "watch": "임대 주택 벽면 타공 가능 여부를 먼저 확인하고, 불가 시 타워 중단 트레이만 활용해 초기 지출을 아끼세요.",
+        "budgetEstimate": "2.5~4.5만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9088888969?itemId=26707850400&vendorItemId=93679597618",
+        "pickSummary": "[쿠팡] 벽부착 접이식 선반 테이블 60×30cm (화이트) · 30,600원 (무료배송 (스텐 60×25cm는 31,100원 / 로켓 스텐 35,000원))",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "벽부착 접이식 선반 테이블 60×30cm (화이트)",
+            "priceText": "30,600원",
+            "note": "무료배송 (스텐 60×25cm는 31,100원 / 로켓 스텐 35,000원) · 접힘 슬림형 · 창문 아래 간이 작업대",
+            "url": "https://www.coupang.com/vp/products/9088888969?itemId=26707850400&vendorItemId=93679597618"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "네이버",
+            "name": "Happy퍼니처 접이식 벽선반 (23,540원~ · 40×30 기준)",
+            "priceText": "23,540원",
+            "note": "무료배송 (60×30 옵션 선택 시 가격 확인 · 스텐 브라켓만 16,310원) · 임대 벽면 타공 불가 시 구매 생략",
+            "url": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=91284691003&cat_id=50001321&query=%EB%B2%BD%EB%B6%80%EC%B0%A9%20%EC%A0%91%EC%9D%B4%EC%8B%9D%20%EC%84%A0%EB%B0%98%2060x25%2060x30&t=mxr47lvs&h=9526dd560642464c9912f7986026fcac7883b3f7&frm=NVSCPRO"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "스테인리스 벽부착 접이식 선반 60×25cm",
+            "priceText": "31,100원",
+            "note": "무료/합배송 · 무료배송 · 방습·내구 우수",
+            "url": "https://www.coupang.com/vp/products/6980896450?itemId=24760349050&vendorItemId=93876170085"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-duct",
@@ -6287,11 +6911,51 @@ window.ZZEE_HOME_DATA = {
         "defaultSelected": false,
         "spec": "Ø80mm · 냄새 시 추후 추가",
         "placement": "텐트 → 왼쪽 창문",
-        "priceMin": 50000,
-        "priceMax": 90000,
+        "priceMin": 35440,
+        "priceMax": 35440,
         "viewerItemId": "duct",
         "reason": "보유 삼성 공기청정기 + 창문 환기 + 방진 텐트로 먼저 운영해 본 뒤, PETG 등 냄새가 거슬릴 때만 추후 추가해 초기 비용 5~9만 원을 절감합니다.",
-        "watch": "추가 설치 시 텐트에서 창문까지 약 50cm 단거리 직선 배관으로 압손을 줄이고, 창문 씰 패널의 빗물·결로 유입을 막으세요."
+        "watch": "추가 설치 시 텐트에서 창문까지 약 50cm 단거리 직선 배관으로 압손을 줄이고, 창문 씰 패널의 빗물·결로 유입을 막으세요.",
+        "budgetEstimate": "5~9만원",
+        "buyChannel": "쿠팡",
+        "buyLabel": "쿠팡 가성비 1픽",
+        "buyUrl": "https://www.coupang.com/vp/products/9310382663?itemId=27587384233&vendorItemId=89520017465",
+        "pickSummary": "[쿠팡] 동우 고풍량 덕트팬 100mm(DWV-100DRB) + 슬라이딩 창문 배기호스 키트 1m · 35,440원 (덕트팬 16,810(무배) + 창문키트 15,630+3,000)",
+        "offers": [
+          {
+            "tag": "★ 1픽",
+            "seller": "쿠팡",
+            "name": "동우 고풍량 덕트팬 100mm(DWV-100DRB) + 슬라이딩 창문 배기호스 키트 1m",
+            "priceText": "35,440원",
+            "note": "덕트팬 16,810(무배) + 창문키트 15,630+3,000 · 총 35,440원 · 기존 예산 5~9만원 대비 대폭 절감",
+            "url": "https://www.coupang.com/vp/products/9310382663?itemId=27587384233&vendorItemId=89520017465"
+          },
+          {
+            "tag": "비교 대안",
+            "seller": "쿠팡",
+            "name": "동우 덕트팬(16,810) + 3초쿨 3단 창문 칸막이·자바라 세트(30,900)",
+            "priceText": "47,710원",
+            "note": "총 47,710원 무료배송 (3초쿨 리뷰 446 · 네이버 3초쿨은 38,000원) · 창문 틈새 밀폐 완성도 높일 때 추천",
+            "url": "https://www.coupang.com/vp/products/6335192085?itemId=13264947513&vendorItemId=94995721554"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "동우 인테리어 고풍량 덕트팬 100mm (DWV-100DRB)",
+            "priceText": "16,810원",
+            "note": "무료/합배송 · 무료배송 · 리뷰 48 (속도조절형은 19,680원)",
+            "url": "https://www.coupang.com/vp/products/9310382663?itemId=27587384233&vendorItemId=89520017465"
+          },
+          {
+            "tag": "세부/옵션",
+            "seller": "쿠팡",
+            "name": "슬라이딩 창문 배기호스 연결 키트 1m",
+            "priceText": "18,630원",
+            "note": "배송 3,000원 · 리뷰 58 (3초쿨 3단 고급형은 30,900원 무료배송)",
+            "url": "https://www.coupang.com/vp/products/6055320744?itemId=23055295242&vendorItemId=92905888522"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "p-purifier",
@@ -6541,6 +7205,7 @@ window.ZZEE_HOME_DATA = {
         "label": "PEI 빌드플레이트 세척용 중성세제/IPA 및 스크래퍼 구비",
         "category": "소모품"
       }
-    ]
+    ],
+    "priceAsOf": "2026-12-17 쿠팡·네이버 가성비 실판매가 반영 (필수 11종 391,020원 · 권장 4종 97,930원 · 선택 2종 66,040원)"
   }
 };

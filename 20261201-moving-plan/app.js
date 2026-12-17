@@ -137,8 +137,9 @@
   const printerRangeMan = (min, max) => {
     if (!finite(min) || !finite(max)) return '확인 필요';
     if (min === 0 && max === 0) return '0원';
+    if (min === max) return moneyOne(min);
     if (min < 10000 && max < 10000) return moneyRange(min, max);
-    return min === max ? `${formatManVal(min)}만원` : `${formatManVal(min)}~${formatManVal(max)}만원`;
+    return `${formatManVal(min)}~${formatManVal(max)}만원`;
   };
 
   const weightNumber = (w) => Number(String(w || '').replace(/[^0-9.]/g, '')) || 0;
@@ -902,7 +903,12 @@
     const statusText = isOwned ? '보유 ₩0' : isSelected ? '예산 담김' : '후보';
     const statusVar = isOwned || isSelected ? 'var(--owned)' : pMeta.color;
     const priceCompact = isOwned ? '₩0 (보유)' : printerRangeMan(item.priceMin, item.priceMax);
-    const priceTitle = isOwned ? '보유 장비 활용 · 추가 비용 ₩0' : moneyRange(item.priceMin, item.priceMax);
+    const priceTitle = isOwned
+      ? '보유 장비 활용 · 추가 비용 ₩0'
+      : item.budgetEstimate
+        ? `${moneyRange(item.priceMin, item.priceMax)} (기존 예상 ${item.budgetEstimate})`
+        : moneyRange(item.priceMin, item.priceMax);
+    const priceFieldLabel = !isOwned && safeHttpUrl(item.buyUrl) ? '가성비 실가' : '예상가';
     const specShort = shortSize(item.spec);
 
     return `<article class="gear-card${isSelected ? ' is-selected' : ''}" data-card-domain="printer" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
@@ -914,11 +920,12 @@
         </div>
         <div class="status-row">
           <span class="status">${esc(statusText)}</span>
+          ${item.buyChannel ? `<span class="qty">${esc(item.buyChannel)}</span>` : ''}
           ${item.placement ? `<span class="qty" title="${esc(item.placement)}">${esc(item.placement)}</span>` : ''}
           ${hasMemo ? '<span class="qty">메모</span>' : ''}
         </div>
         <div class="gear-meta">
-          <div class="meta-box"><span>예상가</span><strong title="${esc(priceTitle)}">${esc(priceCompact)}</strong></div>
+          <div class="meta-box"><span>${esc(priceFieldLabel)}</span><strong title="${esc(priceTitle)}">${esc(priceCompact)}</strong></div>
           <div class="meta-box"><span>규격</span><strong title="${esc(item.spec || '-')}">${esc(specShort)}</strong></div>
         </div>
         <div class="card-actions">
@@ -1201,7 +1208,18 @@
       if (f.secondary.startsWith('pri:') && item.priority !== f.secondary.slice(4)) return false;
       if (!q) return true;
       const pLabel = PRINTER_PRIORITY_META[item.priority]?.label || '';
-      return [item.name, item.category, item.spec, item.placement, item.reason, item.watch, pLabel]
+      return [
+        item.name,
+        item.category,
+        item.spec,
+        item.placement,
+        item.reason,
+        item.watch,
+        item.buyChannel,
+        item.pickSummary,
+        ...(item.offers || []).map((o) => `${o.seller} ${o.name}`),
+        pLabel,
+      ]
         .join(' ')
         .toLowerCase()
         .includes(q);
@@ -1315,7 +1333,7 @@
         ...(selectedNew.length
           ? selectedNew.map(
               (i) =>
-                `- [ ] [${PRINTER_PRIORITY_META[i.priority]?.badge || i.priority}] ${i.name} (${i.spec} · ${i.placement}) | ${moneyRange(i.priceMin, i.priceMax)}`
+                `- [ ] [${PRINTER_PRIORITY_META[i.priority]?.badge || i.priority}${i.buyChannel ? ' · ' + i.buyChannel : ''}] ${i.name} (${i.spec} · ${i.placement}) | ${moneyRange(i.priceMin, i.priceMax)}${safeHttpUrl(i.buyUrl) ? ' | ' + i.buyUrl : ''}`
             )
           : ['- (선택된 신규 항목 없음)']),
         '',
@@ -2178,15 +2196,15 @@
 
           <div class="modal-actions-bar">
             <button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="printer" data-toggle-id="${esc(item.id)}" ${isOwned ? 'disabled' : ''}>${isOwned ? '✓ 보유 중 (₩0)' : isSelected ? '✓ 예산 담김' : '+ 예산 담기'}</button>
-            <a class="primary" href="${esc(viewerHref)}">창고 3D에서 위치 보기 ↗</a>
-            ${safeHttpUrl(item.buyUrl) ? `<a href="${esc(item.buyUrl)}" target="_blank" rel="noopener noreferrer">상품 정보 열기 ↗</a>` : ''}
+            ${safeHttpUrl(item.buyUrl) ? `<a class="primary" href="${esc(item.buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.buyLabel || '상품 정보 열기')} ↗</a>` : ''}
+            <a class="${safeHttpUrl(item.buyUrl) ? '' : 'primary'}" href="${esc(viewerHref)}">창고 3D에서 위치 보기 ↗</a>
           </div>
 
           <div class="modal-kv-grid">
             <div class="modal-kv">
-              <span>예상가 · 우선순위</span>
+              <span>${esc(isOwned ? '예상가 · 우선순위' : item.verifiedAt ? '실판매가 (배송 포함)' : '예상가 · 우선순위')}</span>
               <strong>${esc(isOwned ? '₩0 (보유 활용)' : moneyRange(item.priceMin, item.priceMax))}</strong>
-              <small>${esc(isOwned ? '기존 보유 장비 활용 · 신규 지출 없음' : `${pMeta.label} · ${printerRangeMan(item.priceMin, item.priceMax)}`)}</small>
+              <small>${esc(isOwned ? '기존 보유 장비 활용 · 신규 지출 없음' : item.budgetEstimate ? `${pMeta.label} · 기존 예상 ${item.budgetEstimate}${item.verifiedAt ? ` (${item.verifiedAt} 확인)` : ''}` : `${pMeta.label} · ${printerRangeMan(item.priceMin, item.priceMax)}`)}</small>
             </div>
             <div class="modal-kv">
               <span>규격 · 배치 위치</span>
@@ -2195,6 +2213,20 @@
             </div>
           </div>
 
+          ${item.pickSummary ? `<div class="modal-block"><strong class="blk-label">가성비 1픽${item.verifiedAt ? ` (${esc(item.verifiedAt)} 쿠팡·네이버 확인)` : ''}</strong>${esc(item.pickSummary)}</div>` : ''}
+          ${
+            (item.offers || []).length
+              ? `<div class="modal-block"><strong class="blk-label">쿠팡 · 네이버 가성비 실판매 비교 (${item.offers.length}건)</strong><table class="offer-table" style="margin-top:6px;"><thead><tr><th>구분 · 채널</th><th>상품 · 조건</th><th>도착가</th></tr></thead><tbody>${item.offers
+                  .map(
+                    (o) => `<tr>
+                      <td><strong>${esc(o.tag || '')}</strong><br><small>${esc(o.seller || '')}</small></td>
+                      <td>${safeHttpUrl(o.url) ? `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>` : esc(o.name)}${o.note ? `<br><small>${esc(o.note)}</small>` : ''}</td>
+                      <td style="white-space:nowrap;"><strong>${esc(o.priceText || '')}</strong></td>
+                    </tr>`
+                  )
+                  .join('')}</tbody></table></div>`
+              : ''
+          }
           ${item.reason ? `<div class="modal-block"><strong class="blk-label">선정 이유 · 역할</strong>${esc(item.reason)}</div>` : ''}
           ${item.watch ? `<div class="modal-block is-caution"><strong class="blk-label">주의사항 · 체크포인트</strong>${esc(item.watch)}</div>` : ''}
 
