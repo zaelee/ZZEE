@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f3eb" />
+    <title>3Z Creator — Bambu Lab A1 mini 워크벤치</title>
+    <meta
+      name="description"
+      content="Bambu Lab A1 mini(180×180×180mm · Non-AMS)용 베드 크기·브림 검사기, 공차 계산·실측 기록기, 비-AMS 플레이트 준비표, 기초 세팅 및 문제 해결 허브."
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261218" />
+  </head>
+  <body>
+    <a class="skip" href="#bed">본문으로 바로가기</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand-group">
+          <a class="back-link" href="../index.html">← ZZEE</a>
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">3Z</span>
+            <span>3Z Creator</span>
+          </a>
+        </div>
+        <nav class="header-nav" aria-label="주요 도구">
+          <a href="#bed">01 베드</a>
+          <a href="#tolerance">02 공차·실측</a>
+          <a href="#prep">03 출력 준비</a>
+          <a class="desktop-only" href="#guides">기초 세팅 · 도구 · 해결</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <!-- HERO + HARDWARE SWITCHER -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">BAMBU LAB A1 MINI · STANDALONE (NO AMS)</div>
+            <h1 id="hero-title">프린터 앞에서 <em>30초</em>,<br />3Z Creator 워크벤치.</h1>
+            <p class="lead">
+              180mm 베드·브림 검사, 공차 계산과 내 필라멘트 실측 기록, 비-AMS 색상별 플레이트 계획과
+              작업 명세(<code>print-spec.md</code>)까지 한 화면에서 끝냅니다.
+            </p>
+          </div>
+          <div class="hero-badges">
+            <span class="pill dark">180 × 180 × 180 mm</span>
+            <span class="pill accent">권장 안전 172 mm</span>
+            <span class="pill">PLA · PETG · TPU</span>
+          </div>
+        </div>
+
+        <div class="hw-bar" role="region" aria-label="현재 노즐 및 소재 선택">
+          <div class="hw-group">
+            <span class="hw-label">노즐</span>
+            <div class="seg" role="group" aria-label="노즐 직경">
+              <button type="button" data-nozzle="0.4" aria-pressed="true">0.4 mm 기본</button>
+              <button type="button" data-nozzle="0.2" aria-pressed="false">0.2 mm 디테일</button>
+            </div>
+
+            <span class="hw-label">소재</span>
+            <div class="seg" role="group" aria-label="필라멘트 소재">
+              <button type="button" data-material="PLA" aria-pressed="true">PLA</button>
+              <button type="button" data-material="PETG" aria-pressed="false">PETG</button>
+              <button type="button" data-material="TPU" aria-pressed="false">TPU</button>
+            </div>
+          </div>
+
+          <div class="hw-metrics" id="hw-metrics">
+            <span>최소 벽 <strong id="m-min-wall">1.2 mm</strong></span>
+            <span>표준 레이어 <strong id="m-layer">0.20 mm</strong></span>
+            <span>권장 월 생성 <strong id="m-wallgen">Classic</strong></span>
+          </div>
+        </div>
+        <div id="hw-alert" class="hw-alert" role="status" aria-live="polite"></div>
+      </section>
+
+      <nav class="route" aria-label="바로가기">
+        <a href="#bed"><span>01</span>베드에 들어갈까?</a>
+        <a href="#tolerance"><span>02</span>얼마나 띄울까?</a>
+        <a href="#prep"><span>03</span>비-AMS 출력 준비</a>
+        <a href="#guides"><span>04</span>세팅 · 도구 · 문제 해결</a>
+      </nav>
+
+      <!-- 01 BED CHECKER -->
+      <section id="bed" class="section" aria-labelledby="bed-title">
+        <div class="section-head">
+          <span class="sec-num">01</span>
+          <div>
+            <h2 id="bed-title">베드에 들어갈까?</h2>
+            <p>
+              물리 한계 <strong>180 mm</strong>와 권장 영역 <strong>172 mm</strong>에
+              <strong>브림(양쪽 2×폭)</strong>을 더해 배치 가능 여부와 대각 회전 추정치를 확인합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="panel">
+            <h3>모델 치수 · 브림 입력</h3>
+            <div class="field-grid-4">
+              <div class="field">
+                <label for="bed-w">가로 W (mm)</label>
+                <input id="bed-w" type="number" min="1" max="500" step="0.5" value="110" />
+              </div>
+              <div class="field">
+                <label for="bed-d">깊이 D (mm)</label>
+                <input id="bed-d" type="number" min="1" max="500" step="0.5" value="70" />
+              </div>
+              <div class="field">
+                <label for="bed-h">높이 H (mm)</label>
+                <input id="bed-h" type="number" min="1" max="500" step="0.5" value="45" />
+              </div>
+              <div class="field">
+                <label for="bed-brim">브림 폭 (mm)</label>
+                <select id="bed-brim">
+                  <option value="0">0 mm (브림 없음)</option>
+                  <option value="5" selected>5 mm (표준 외곽)</option>
+                  <option value="8">8 mm (키 큰 파츠)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="presets-row" aria-label="치수 예시">
+              <button class="chip" type="button" data-sample="84,42,16,0">공차 키트 v2 (84×42×16)</button>
+              <button class="chip" type="button" data-sample="110,70,45,0">풒 바스켓 (110×70×45)</button>
+              <button class="chip" type="button" data-sample="172,90,40,5">172mm + 브림5 함정</button>
+              <button class="chip" type="button" data-sample="195,36,24,0">긴 막대 45° 대각</button>
+              <button class="chip" type="button" data-sample="210,190,140,5">초과 돔 (분할 필요)</button>
+            </div>
+
+            <div id="bed-verdict" class="verdict-box ok" role="status" aria-live="polite">
+              <div class="verdict-title" id="bed-verdict-title">안전 영역 내 배치 가능</div>
+              <div id="bed-verdict-sub"></div>
+              <ul class="verdict-notes" id="bed-verdict-notes"></ul>
+            </div>
+          </div>
+
+          <div class="panel bed-stage">
+            <h3 style="align-self: flex-start">180×180 mm 플레이트 미리보기</h3>
+            <svg
+              id="bed-svg"
+              class="bed-svg"
+              viewBox="0 0 220 225"
+              role="img"
+              aria-label="A1 mini 180mm 빌드 플레이트 치수 미리보기"
+            >
+              <!-- Outer frame -->
+              <rect x="20" y="18" width="180" height="180" rx="6" fill="#f4f3eb" stroke="#173b32" stroke-width="2" />
+              <!-- Safe 172mm zone -->
+              <rect
+                x="24"
+                y="22"
+                width="172"
+                height="172"
+                rx="3"
+                fill="#fffefa"
+                stroke="#78ae77"
+                stroke-width="1.2"
+                stroke-dasharray="4 3"
+              />
+              <!-- Grid centerlines -->
+              <line x1="110" y1="18" x2="110" y2="198" stroke="#e4e8dc" stroke-width="1" />
+              <line x1="20" y1="108" x2="200" y2="108" stroke="#e4e8dc" stroke-width="1" />
+              <!-- Y-axis bed-slinger hint -->
+              <text x="110" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#53645d">
+                ↑ Y축 (베드 슬링어 이동 방향) ↓
+              </text>
+              <text x="110" y="214" text-anchor="middle" font-size="8.5" font-weight="700" fill="#53645d">
+                X축 · 물리 180mm / 점선 안전 172mm
+              </text>
+              <!-- Dynamic brim + part group -->
+              <g id="svg-part-group" transform="translate(110,108)">
+                <rect id="svg-brim" x="-60" y="-40" width="120" height="80" rx="4" fill="#dce9b8" fill-opacity="0.7" stroke="#6f9756" stroke-width="1" />
+                <rect id="svg-part" x="-55" y="-35" width="110" height="70" rx="2" fill="#173b32" fill-opacity="0.86" stroke="#fffefa" stroke-width="1.2" />
+                <text id="svg-part-label" x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fffefa">
+                  110×70
+                </text>
+              </g>
+            </svg>
+            <div class="bed-legend">
+              <span><i class="legend-dot" style="background: #173b32"></i>모델 외곽</span>
+              <span><i class="legend-dot" style="background: #dce9b8; border: 1px solid #6f9756"></i>브림 영역</span>
+              <span><i class="legend-dot" style="background: #fffefa; border: 1px dashed #78ae77"></i>안전 172 mm</span>
+            </div>
+            <p class="panel-sub" style="margin: 0; text-align: center">
+              직육면체 외곽(Bounding Box) 기준 추정치입니다. 최종 배치와 절단은 Bambu Studio에서 확정하세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 TOLERANCE CALCULATOR + CALIBRATION KIT -->
+      <section id="tolerance" class="section" aria-labelledby="tol-title">
+        <div class="section-head">
+          <span class="sec-num">02</span>
+          <div>
+            <h2 id="tol-title">얼마나 띄울까? (공차 계산 · 실측 기록)</h2>
+            <p>
+              미검증 초기 시작값과 내 프린터의 <strong>공차 키트 v2 실측값</strong>을 구분해 관리합니다.
+              실측값을 저장하면 계산기와 <code>print-spec.md</code>에 즉시 반영됩니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Calculator -->
+          <div class="panel">
+            <h3>구멍 · 틈새 치수 계산기</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="tol-fit">결합 방식</label>
+                <select id="tol-fit">
+                  <option value="press">압입 (Press · 힘줘서 고정)</option>
+                  <option value="snug" selected>끼움 고정 (Snug · 간판·벽등·타일)</option>
+                  <option value="slip">탈착 슬립 (Slip · 뚜껑·소품·핀)</option>
+                  <option value="dovetail">도브테일 · 분할 핀</option>
+                  <option value="hinge">가동 힌지 (Print-in-Place)</option>
+                  <option value="magnet">자석 포켓 (원형 자석)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tol-pin">핀 / 축 / 자석 지름 (mm)</label>
+                <input id="tol-pin" type="number" min="1.5" max="80" step="0.1" value="8.0" />
+              </div>
+            </div>
+
+            <div class="calc-result" aria-live="polite">
+              <div class="calc-result-top">
+                <span style="font-size: 12px; font-weight: 700; color: #c7d9d2" id="tol-combo-label">
+                  0.4 mm · PLA · 끼움 고정
+                </span>
+                <span class="calc-source-badge unverified" id="tol-source-badge">미측정 · 초기 시작값</span>
+              </div>
+              <div class="calc-big" id="tol-hole-out">구멍 지름 8.30 mm</div>
+              <div class="calc-formula" id="tol-formula-out">8.00 + 2 × 0.15 mm (편측 간극)</div>
+
+              <div class="calc-meta-grid">
+                <div>
+                  <span>입구 모따기 (코끼리발 회피)</span>
+                  <strong id="tol-chamfer">0.50 mm × 45°</strong>
+                </div>
+                <div>
+                  <span>핀 끝단 모따기</span>
+                  <strong>0.40 mm × 45°</strong>
+                </div>
+                <div>
+                  <span>축방향 / 깊이 여유</span>
+                  <strong id="tol-axial">+0.80 mm</strong>
+                </div>
+              </div>
+            </div>
+
+            <p class="panel-sub" style="margin: 12px 0 0" id="tol-fit-tip">
+              소켓이 베드 첫 레이어에 닿으면 코끼리발로 0.1~0.2mm 좁아집니다. 구멍 입구에 0.5mm×45° 모따기를 넣으세요.
+            </p>
+          </div>
+
+          <!-- Calibration Logger -->
+          <div class="panel">
+            <h3>공차 키트 v2 실측값 기록</h3>
+            <p class="panel-sub">
+              Ø8.0 mm 핀을 6개 구멍에 꽂아 보고, 현재 선택된 <strong id="cal-target-combo">0.4mm · PLA</strong>의
+              실제 맞춤 칸을 선택해 저장하세요.
+            </p>
+
+            <div class="kit-diagram" aria-label="공차 키트 v2 구멍 순서 (노치 쪽 0.10mm부터 오른쪽으로)">
+              <div class="kit-hole tight"><span>◀ 노치·점</span><strong>0.10</strong><span>Ø8.20</span></div>
+              <div class="kit-hole"><span>#2</span><strong>0.15</strong><span>Ø8.30</span></div>
+              <div class="kit-hole"><span>#3</span><strong>0.20</strong><span>Ø8.40</span></div>
+              <div class="kit-hole"><span>#4</span><strong>0.22</strong><span>Ø8.44</span></div>
+              <div class="kit-hole"><span>#5</span><strong>0.25</strong><span>Ø8.50</span></div>
+              <div class="kit-hole"><span>#6</span><strong>0.30</strong><span>Ø8.60</span></div>
+            </div>
+
+            <div class="field" style="margin-bottom: 10px">
+              <label for="cal-filament">필라멘트 메모 (브랜드 · 색상 · 레이어)</label>
+              <input id="cal-filament" type="text" placeholder="예: PLA Basic 화이트 · 0.20mm" />
+            </div>
+
+            <div class="kit-grid">
+              <div class="field">
+                <label for="cal-press">압입 (Press)</label>
+                <select id="cal-press">
+                  <option value="">미선택</option>
+                  <option value="0.10">0.10 mm (Ø8.20)</option>
+                  <option value="0.15">0.15 mm (Ø8.30)</option>
+                  <option value="0.20">0.20 mm (Ø8.40)</option>
+                  <option value="0.22">0.22 mm (Ø8.44)</option>
+                  <option value="0.25">0.25 mm (Ø8.50)</option>
+                  <option value="0.30">0.30 mm (Ø8.60)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cal-snug">끼움 (Snug)</label>
+                <select id="cal-snug">
+                  <option value="">미선택</option>
+                  <option value="0.10">0.10 mm (Ø8.20)</option>
+                  <option value="0.15">0.15 mm (Ø8.30)</option>
+                  <option value="0.20">0.20 mm (Ø8.40)</option>
+                  <option value="0.22">0.22 mm (Ø8.44)</option>
+                  <option value="0.25">0.25 mm (Ø8.50)</option>
+                  <option value="0.30">0.30 mm (Ø8.60)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cal-slip">슬립 (Slip)</label>
+                <select id="cal-slip">
+                  <option value="">미선택</option>
+                  <option value="0.10">0.10 mm (Ø8.20)</option>
+                  <option value="0.15">0.15 mm (Ø8.30)</option>
+                  <option value="0.20">0.20 mm (Ø8.40)</option>
+                  <option value="0.22">0.22 mm (Ø8.44)</option>
+                  <option value="0.25">0.25 mm (Ø8.50)</option>
+                  <option value="0.30">0.30 mm (Ø8.60)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn" type="button" id="btn-save-cal">이 조합 실측 저장</button>
+              <button class="btn light sm" type="button" id="btn-export-cal">JSON 내보내기 ↓</button>
+              <button class="btn light sm" type="button" id="btn-import-cal">JSON 불러오기 ↑</button>
+              <input id="file-import-cal" type="file" accept="application/json,.json" hidden />
+            </div>
+
+            <div class="saved-cal-list" id="saved-cal-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 NON-AMS PLATE PLANNER + CHECKLIST + PRINT-SPEC -->
+      <section id="prep" class="section" aria-labelledby="prep-title">
+        <div class="section-head">
+          <span class="sec-num">03</span>
+          <div>
+            <h2 id="prep-title">비-AMS 출력 준비표 · 체크리스트 · 작업 명세</h2>
+            <p>
+              AMS 없이 다색 디오라마·부품을 뽑을 때 <strong>노즐 → 소재 → 색상</strong> 순으로 플레이트를 묶어
+              필라멘트 낭비(풒)를 없앱니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2-wide">
+          <!-- Plate Planner -->
+          <div class="panel">
+            <div class="check-meta">
+              <h3 style="margin: 0">부품별 플레이트 묶음</h3>
+              <div class="btn-row">
+                <button class="btn light sm" type="button" id="btn-load-demo">디오라마 예시</button>
+                <button class="btn light sm" type="button" id="btn-clear-parts">목록 비우기</button>
+              </div>
+            </div>
+
+            <form id="part-form" class="part-form">
+              <div class="field">
+                <label for="p-name">부품명</label>
+                <input id="p-name" type="text" placeholder="예: 돔 본체" required />
+              </div>
+              <div class="field">
+                <label for="p-nozzle">노즐</label>
+                <select id="p-nozzle">
+                  <option value="0.4">0.4</option>
+                  <option value="0.2">0.2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-mat">소재</label>
+                <select id="p-mat">
+                  <option value="PLA">PLA</option>
+                  <option value="PETG">PETG</option>
+                  <option value="TPU">TPU</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-color">색상</label>
+                <input id="p-color" type="text" placeholder="예: 브라운" required />
+              </div>
+              <div class="field">
+                <label for="p-size">치수(mm)</label>
+                <input id="p-size" type="text" placeholder="140×140×120" />
+              </div>
+              <button class="btn" type="submit">추가</button>
+            </form>
+
+            <div class="part-table-wrap">
+              <table>
+                <caption class="sr-only">출력 부품 목록</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">부품</th>
+                    <th scope="col">노즐</th>
+                    <th scope="col">소재</th>
+                    <th scope="col">색상</th>
+                    <th scope="col">치수</th>
+                    <th scope="col"><span class="sr-only">삭제</span></th>
+                  </tr>
+                </thead>
+                <tbody id="parts-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="plate-summary" id="plate-summary"></div>
+            <div class="plate-groups" id="plate-groups"></div>
+          </div>
+
+          <!-- Mobile Pre-print Checklist -->
+          <div class="panel">
+            <div class="check-meta">
+              <h3 style="margin: 0">출력 전 6항목 체크</h3>
+              <button class="btn light sm" type="button" id="btn-reset-checks">이번 출력 초기화</button>
+            </div>
+            <p class="panel-sub">모바일에서 프린터 앞에 서서 탭하며 확인하세요. 진행률: <strong id="check-progress">0 / 6</strong></p>
+            <div class="checklist" id="preprint-checklist">
+              <label>
+                <input type="checkbox" data-check="nozzle" />
+                <span><strong>노즐 직경 일치</strong> — 프린터 화면과 Bambu Studio 노즐(0.4/0.2)이 같은가?</span>
+              </label>
+              <label>
+                <input type="checkbox" data-check="dry" />
+                <span><strong>필라멘트 건조</strong> — 습기 의심 시 건조기(4~8h) 사용 · PETG/TPU는 건조기 직결</span>
+              </label>
+              <label>
+                <input type="checkbox" data-check="plate" />
+                <span><strong>베드 판 세척</strong> — 텍스처 PEI 판을 주방세제+미온수로 세척 (매끈한 판 PETG 시 풀 도포)</span>
+              </label>
+              <label>
+                <input type="checkbox" data-check="preview" />
+                <span><strong>슬라이스 미리보기</strong> — 브림 포함 180mm 내 · 오버행·트리 서포트·심(Seam) 위치 확인</span>
+              </label>
+              <label>
+                <input type="checkbox" data-check="tent" />
+                <span><strong>계절 환경 대응</strong> — 여름 PLA는 텐트 개방(&lt;35°C) · 겨울엔 외풍 차단 후 베드 예열</span>
+              </label>
+              <label>
+                <input type="checkbox" data-check="firstlayer" />
+                <span><strong>첫 레이어 확인</strong> — 출력 시작 직후 첫 레이어 안착을 카메라/육안으로 확인 (초기 밤샘 무인 금지)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated print-spec.md Generator -->
+        <div class="spec-box">
+          <div class="spec-head">
+            <div>
+              <strong>자동 생성 작업 명세 (<code>print-spec.md</code>)</strong>
+              <small>01 베드 치수 · 02 공차(초기/실측) · 03 플레이트 묶음이 자동 반영됩니다. AI 에이전트 인계용으로 그대로 복사하세요.</small>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" id="btn-copy-spec">명세 복사</button>
+              <button class="btn light" type="button" id="btn-download-spec">.md 저장 ↓</button>
+            </div>
+          </div>
+          <textarea id="spec-output" readonly aria-label="자동 생성 print-spec.md"></textarea>
+        </div>
+      </section>
+
+      <!-- 04 COLLAPSIBLE REFERENCE GUIDES -->
+      <section id="guides" class="guides" aria-label="기초 세팅, 모델링 도구 선택, 문제 해결 안내">
+        <!-- Drawer 1: Foundation Setup -->
+        <details class="drawer" open>
+          <summary>01. 처음 설치하기 — Windows 기초 세팅 4단계 · CLI 명령어</summary>
+          <div class="drawer-body">
+            <p class="panel-sub" style="margin-top: 0">
+              유료 AI 구독이나 클라우드 MCP 없이도 로컬 무료 도구만으로 100% 시작할 수 있습니다.
+            </p>
+            <div class="checklist" id="setup-checklist">
+              <label>
+                <input type="checkbox" data-setup="stage1" />
+                <span><strong>1단계 · 로컬 도구 준비</strong> — Portable Blender 4.5 LTS + Build123d(CAD venv 분리) + 로컬 <code>a1mini.ps1</code> 툴킷</span>
+              </label>
+              <label>
+                <input type="checkbox" data-setup="stage2" />
+                <span><strong>2단계 · 회귀 검수 통과</strong> — 10×20×30mm 박스(종료 0), 열린 메쉬 FAIL(종료 2), 미지원 입력 오류(종료 1) 확인</span>
+              </label>
+              <label>
+                <input type="checkbox" data-setup="stage3" />
+                <span><strong>3단계 · Bambu Studio 연동</strong> — A1 mini 2.4GHz Wi-Fi 연결, 노즐 직경 일치, 진동·베드·유량 보정(Flow Dynamics) 완료</span>
+              </label>
+              <label>
+                <input type="checkbox" data-setup="stage4" />
+                <span><strong>4단계 · 첫 3회 실물 출력</strong> — ① 공식 테스트(≤1h) → ② 공차 키트 v2 출력·실측 입력 → ③ 풒 바스켓 또는 2분할 샘플</span>
+              </label>
+            </div>
+
+            <div class="cmd-list">
+              <div class="cmd-card">
+                <div>
+                  <strong>출력 가능성 필수 검수 (종료코드 0 통과 · 1 오류 · 2 FAIL)</strong>
+                  <pre id="cmd-preflight">&amp; $A1 preflight .\print-ready\part.stl --nozzle 0.4 --strict</pre>
+                </div>
+                <button class="btn light sm" type="button" data-copy-target="cmd-preflight">복사</button>
+              </div>
+              <div class="cmd-card">
+                <div>
+                  <strong>실치수 스케일 → 선택 정리 → STL/3MF 내보내기 &amp; 재검수</strong>
+                  <pre id="cmd-prepare">&amp; $A1 prepare .\raw\mesh.glb .\print-ready --name part_white --nozzle 0.4 --target-height-mm 100 --drop-fragments --strict</pre>
+                </div>
+                <button class="btn light sm" type="button" data-copy-target="cmd-prepare">복사</button>
+              </div>
+              <div class="cmd-card">
+                <div>
+                  <strong>공차 키트 v2 재생성 (모따기 Ø8 핀 + 6홀 0.10~0.30mm + 방향 노치)</strong>
+                  <pre id="cmd-kit">&amp; $A1 make-tolerance-test .\jobs\a1mini-tolerance-test\print-ready</pre>
+                </div>
+                <button class="btn light sm" type="button" data-copy-target="cmd-kit">복사</button>
+              </div>
+            </div>
+            <p class="panel-sub" style="margin: 12px 0 0">
+              <code>$A1</code>에는 본인 PC의 <code>&lt;3Z_ROOT&gt;\tools\a1mini.ps1</code> 경로를 넣어 사용합니다.
+              파괴적 정리 옵션(<code>--drop-fragments</code>, <code>--fill-holes</code>, <code>--remesh-mm</code>)은 원본 보존을 위해 기본 꺼짐(opt-in)입니다.
+            </p>
+          </div>
+        </details>
+
+        <!-- Drawer 2: Engine Routing -->
+        <details class="drawer">
+          <summary>02. 모델링 도구 선택 — Gate 0부터 4갈래 라우팅 · 크레딧/라이선스 가드</summary>
+          <div class="drawer-body">
+            <div class="gate-grid">
+              <article class="gate-card gate0">
+                <div class="eyebrow">GATE 0 · 최우선</div>
+                <h4>MakerWorld / Printables</h4>
+                <p>이미 A1 mini 프로필이 검증된 모델이 있는지 먼저 검색합니다. 시간과 크레딧을 가장 크게 아낍니다.</p>
+              </article>
+              <article class="gate-card">
+                <div class="eyebrow">ROUTE 1 · SLICER</div>
+                <h4>Bambu Studio 내장</h4>
+                <p>단순 절단·도브테일·커넥터 핀(<code>C</code>), 양각 글자, 음수 구멍, 자동 배치(<code>A</code>)는 스크립트 없이 슬라이서에서 바로 끝냅니다.</p>
+              </article>
+              <article class="gate-card">
+                <div class="eyebrow">ROUTE 2 · CAD</div>
+                <h4>Build123d (파라메트릭)</h4>
+                <p>힌지·슬롯·핀·자석 포켓·브래킷·함체처럼 ±0.3mm 정밀 조립이 필요한 파츠는 코드 CAD로 <code>.step</code> + <code>.stl</code>을 함께 생성합니다.</p>
+              </article>
+              <article class="gate-card">
+                <div class="eyebrow">ROUTE 3 · ORGANIC / AI</div>
+                <h4>Blender · 로컬 · 승인된 AI</h4>
+                <p>캐릭터·소품 등 자유곡면은 Blender·로컬 TripoSG·Meshy Agent Desktop·Tripo 중 선택합니다. 클라우드 유료 생성 전 반드시 비용과 약관을 확인합니다.</p>
+              </article>
+              <article class="gate-card">
+                <div class="eyebrow">ROUTE 4 · HYBRID</div>
+                <h4>유기 몸체 + CAD 접합부</h4>
+                <p>자유 형상을 수밀 정리한 뒤 <strong>최종 출력 크기에서</strong> CAD 연결부를 불리언 합성합니다. 공차 추가 후 비율 재스케일은 금지입니다.</p>
+              </article>
+            </div>
+
+            <div class="callout">
+              <strong>비용·라이선스 필수 가드레일:</strong>
+              ① 비-AMS FDM 출력에는 컬러 텍스처(PBR)가 필요 없으므로 AI 생성 시 <strong>형상(Geometry)만 생성</strong>해 크레딧을 절약합니다.
+              ② 무료 등급(예: Meshy Free의 <code>CC BY 4.0</code>)은 모델이 공개되고 출처 표시 의무가 생기므로 상업·업무 작업에 사용하지 않습니다.
+              ③ 공식 링크:
+              <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer">MakerWorld ↗</a> ·
+              <a href="https://www.meshy.ai/ko/agent-desktop" target="_blank" rel="noopener noreferrer">Meshy Agent Desktop ↗</a> ·
+              <a href="https://wiki.bambulab.com/en/a1-mini" target="_blank" rel="noopener noreferrer">Bambu Lab A1 mini Wiki ↗</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- Drawer 3: Troubleshooting & Humidity Maintenance -->
+        <details class="drawer">
+          <summary>03. 문제 해결 &amp; 고습 환경 관리 — 습기 · 코끼리발 · 0.2 노즐 · 월간 정비</summary>
+          <div class="drawer-body">
+            <div class="part-table-wrap">
+              <table>
+                <caption class="sr-only">A1 mini 증상별 문제 해결 표</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">증상</th>
+                    <th scope="col">먼저 확인할 원인</th>
+                    <th scope="col">바로 쓰는 해결책</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>부품이 안 들어감 / 구멍 좁음</strong></td>
+                    <td>① 베드 면 코끼리발 ② 구멍 내부 심(Seam) 돌출 ③ 습기 먹은 필라멘트 ④ 미측정 공차</td>
+                    <td>구멍 입구 <code>0.5mm×45°</code> 모따기 · 심 페인팅으로 구멍 회피 · 공차 키트 v2 재측정 후 CAD 반영 (무작정 XY 보정 금지)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>실밥(Stringing) · 툭 부러짐</strong></td>
+                    <td>고습 환경 필라멘트 흡습 (PLA 1~3일, PETG/TPU는 더 빠름)</td>
+                    <td>건조기 4~8h 선행 (시작 참고값: PLA 45~55°C · PETG 60~65°C · TPU 50~55°C, 스풀 라벨 확인). PETG/TPU는 건조기 직결 출력</td>
+                  </tr>
+                  <tr>
+                    <td><strong>키 크고 얇은 모델 흔들림·탈락</strong></td>
+                    <td>베드 슬링어 Y축 왕복 가속도</td>
+                    <td>긴 바닥면을 <strong>Y축과 평행</strong>하게 배치 · 높이/밑면 &gt; 3이면 5mm 외곽 브림 + Y 가속도 하향</td>
+                  </tr>
+                  <tr>
+                    <td><strong>0.2mm 노즐 막힘</strong></td>
+                    <td>습한 필라멘트 · 노즐 설정 불일치 · 금지 소재(TPU/CF/GF/야광)</td>
+                    <td>프린터+Studio 양쪽 0.2mm 확인 → 유량 보정 재실행 · 50mm 이하 파츠에만 사용 · TPU/강화 소재 금지</td>
+                  </tr>
+                  <tr>
+                    <td><strong>여름 PLA 노즐 막힘 · 보드 과열</strong></td>
+                    <td>닫힌 방진 텐트 내부 온도 &gt; 35°C (열전달 막힘 + 패시브 보드)</td>
+                    <td>여름 출력 중 텐트 전면 개방 · 겨울 저온(&lt;15°C)에서만 외풍 차단용으로 닫기</td>
+                  </tr>
+                  <tr>
+                    <td><strong>다중 STL 드롭 시 "단일 객체?" 팝업</strong></td>
+                    <td>Bambu Studio 기본 멀티파트 가져오기 질문</td>
+                    <td>비-AMS 환경에서는 <strong>"아니오(No)"</strong> 선택 → 색상별 플레이트로 독립 이동 가능</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout" style="margin-top: 16px">
+              <strong>월간 정기 정비 (고습 환경 녹 방지):</strong>
+              반드시 전원 차단 후 X/Y 리니어 레일에는 <strong>방청 윤활유(Oil)</strong>, Z 리드스크류에는 <strong>윤활 그리스(Grease)</strong>를 얇게 도포하고 여분은 닦아냅니다.
+              <div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+                <label for="maint-date" style="font-weight: 700">마지막 레일 정비일:</label>
+                <input id="maint-date" type="date" style="min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--white)" />
+                <span id="maint-status" style="font-weight: 700"></span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <div class="footer-row">
+        <span>3Z Creator · Bambu Lab A1 mini Standalone Workbench · Static Offline-First (Zero CDN)</span>
+        <span>브라우저 저장 키: <code>3z-creator:v1:*</code> · Updated 2026-12-18</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js?v=20261218"></script>
+  </body>
+</html>
