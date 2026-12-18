@@ -55,10 +55,9 @@
     <div class="btns">
       <button onclick="applyPreset('daily')">☀️ 평소 배치</button>
       <button onclick="applyPreset('cinema')">🎬 시네마 배치</button>
-      <button id="btnA1Mini" onclick="toggleA1Mini()">🖨️ A1 mini 숨기기</button>
       <button id="btnCables" onclick="toggleCables()">🔌 배선 보기</button>
       <button onclick="resetLayout()">↩️ 초기화</button>
-      <a class="btn primary" href="./index.html">🛒 통합 보드 ↗</a>
+      <a class="btn primary" href="./index.html">🛒 구매 리스트 ↗</a>
     </div>
   </header>
 
@@ -219,7 +218,6 @@
         <span><i class="dot" style="background:#b45309;"></i>100형 빔스크린</span>
         <span><i class="dot" style="background:#1f4d3a;"></i>8자 레일 + 딥그린 커튼</span>
         <span><i class="dot" style="background:#dc2626;"></i>실측 콘센트</span>
-        <span><i class="dot" style="background:#0f766e;"></i>A1 mini (50×50 스탠드)</span>
       </div>
     </div>
 
@@ -236,8 +234,8 @@
             <p><b>시네마 배치</b> 클릭 시 코듀로이 소파를 <b>매트리스 2장(100×160 × 2 = 200×160cm)</b>으로 넓게 펼쳐 눕는 구조로 전환됩니다. 중앙 테이블(낮은 카페형 vs 소파 옆 높은형)도 드래그로 비교해 보세요.</p>
           </div>
           <div class="kpi">
-            <h3>3. 드레스룸 · 왕자 4P 메인 + 미닉스 <span class="tag ok">확정 반영</span></h3>
-            <p><b>왕자 트윈 타공선반 4P 메인(200×40)</b>을 상단 벽 일자로 배치해 문 반경과 동선을 넓게 확보. 우측 창문(150×120) 앞에 <b>미닉스 건조기 + 환기타임 S 배기구</b> 배치.</p>
+            <h3>3. 드레스룸 · 이케아 OMAR 2대(186×50) + 미닉스 <span class="tag ok">2026-12-18 확정</span></h3>
+            <p><b>이케아 OMAR 오마르 2대 일자(186×50×201 · 앞 커튼 먼지 차단)</b>를 상단 벽에 배치해 우측 창문 쪽 <b>54cm 여유</b> 확보(좌 2단 상의/바지 · 우 1단 긴 아우터+선반). 우측 창문(150×120) 앞에 <b>미닉스 건조기 + 환기타임 S 배기구</b> 배치.</p>
           </div>
           <div class="kpi">
             <h3>4. 주방 23L 블랙 오븐 &amp; 타일카펫 제외 <span class="tag save">예산 절약</span></h3>
@@ -252,14 +250,6 @@
               • <b>드레스룸 건조기 · 주방 오븐/냉동고</b>: 열가전이라 <b>벽 콘센트 직결</b> 권장
             </p>
           </div>
-          <div class="kpi">
-            <h3>6. Bambu Lab A1 mini (50×50 스탠드) <span class="tag ok">창고 설치 예정</span></h3>
-            <p>
-              <b>사용자 선택: 창고(약 240×77~80cm)</b> 배치 기준 블럭입니다(본체 34.7×31.5cm + 베드 왕복·후면 케이블·좌측 풒 여유 포함 <b>50×50cm 무바퀴 강체 스탠드</b> · 전면 27~30cm 작업 공간).
-              <b>벽 콘센트(없으면 KS 16A 접지선) · H13 HEPA+활성탄 공청기 · 소프트 텐트(40°C+ 밀폐 금지) · 연기 감지기</b>를 함께 세팅하세요. 다른 방으로도 자유 드래그 가능합니다.
-              <a href="./index.html#printer" style="font-weight:700;color:var(--green);">창고 세팅·주의점 6가지 보기 ↗</a>
-            </p>
-          </div>
         </div>
       </div>
     </div>
@@ -270,25 +260,7 @@
 const SCALE = 1.25; // 1cm = 1.25px unified
 const MAIN = { x: 215, y: 500, w: 469, h: 438 }; // 375x350cm
 const DRESS = { x: 368, y: 140, w: 292, h: 220 }; // 240x210cm
-const ALL_FLOOR = { x: 116, y: 42, w: 566, h: 894 }; // 자유 배치(드레스룸·큰방·창고)
-const STORE_KEY = 'moving-layout-drag-20261124-v9';
-const A1_STORE_KEY = 'moving-layout-a1mini-20261216-v1';
-
-const A1_DEFAULT = {
-  id: 'a1mini',
-  label: 'A1 mini',
-  sub: '50×50',
-  wCm: 50,
-  hCm: 50,
-  x: 591,
-  y: 42,
-  rot: 0,
-  fill: '#0f766e',
-  stroke: '#115e59',
-  text: '#ffffff',
-  bounds: ALL_FLOOR,
-  isA1Mini: true
-};
+const STORE_KEY = 'moving-layout-drag-20261218-v10';
 
 const PRESETS = {
   daily: [
@@ -301,8 +273,8 @@ const PRESETS = {
     { id:'chair',   label:'듀블 회전의자',     sub:'65×83',   wCm:65,  hCm:83,  x:274, y:666, rot:0, fill:'#ea580c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
     { id:'stool',   label:'듀블 스툴',         sub:'56×45',   wCm:56,  hCm:45,  x:278, y:784, rot:0, fill:'#fb923c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
     { id:'beam',    label:'제레노 빔',         sub:'프로젝터', wCm:32,  hCm:20,  x:436, y:692, rot:0, fill:'#18181b', stroke:'#facc15', text:'#fde047', bounds:MAIN },
-    // 드레스룸 (240x210): 왕자 트윈 4P 메인 + 매트릭 트롤리(53x35) + 미닉스 건조기
-    { id:'hanger1', label:'왕자 4P 메인봉',    sub:'200×40',  wCm:200, hCm:40,  x:372, y:142, rot:0, fill:'#27272a', stroke:'#111',    text:'#fff',    bounds:DRESS },
+    // 드레스룸 (240x210): 이케아 OMAR 2대 일자(186x50) + 매트릭 트롤리(53x35) + 미닉스 건조기
+    { id:'hanger1', label:'이케아 OMAR 2대',   sub:'186×50',  wCm:186, hCm:50,  x:372, y:142, rot:0, fill:'#475569', stroke:'#1e293b', text:'#fff',    bounds:DRESS },
     { id:'trolley', label:'매트릭 트롤리',     sub:'53×35',   wCm:53,  hCm:35,  x:510, y:304, rot:0, fill:'#64748b', stroke:'#334155', text:'#fff',    bounds:DRESS },
     { id:'dryer',   label:'미닉스 건조기',     sub:'+배기구S', wCm:54,  hCm:42,  x:590, y:296, rot:0, fill:'#fef3c7', stroke:'#d97706', text:'#92400e', bounds:DRESS }
   ],
@@ -317,15 +289,13 @@ const PRESETS = {
     { id:'chair',   label:'듀블 회전의자',     sub:'65×83',   wCm:65,  hCm:83,  x:274, y:666, rot:0, fill:'#ea580c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
     { id:'stool',   label:'듀블 스툴',         sub:'56×45',   wCm:56,  hCm:45,  x:274, y:780, rot:0, fill:'#fb923c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
     { id:'beam',    label:'제레노 빔',         sub:'투사위치', wCm:32,  hCm:20,  x:534, y:678, rot:0, fill:'#18181b', stroke:'#facc15', text:'#fde047', bounds:MAIN },
-    { id:'hanger1', label:'왕자 4P 메인봉',    sub:'200×40',  wCm:200, hCm:40,  x:372, y:142, rot:0, fill:'#27272a', stroke:'#111',    text:'#fff',    bounds:DRESS },
+    { id:'hanger1', label:'이케아 OMAR 2대',   sub:'186×50',  wCm:186, hCm:50,  x:372, y:142, rot:0, fill:'#475569', stroke:'#1e293b', text:'#fff',    bounds:DRESS },
     { id:'trolley', label:'매트릭 트롤리',     sub:'53×35',   wCm:53,  hCm:35,  x:510, y:304, rot:0, fill:'#64748b', stroke:'#334155', text:'#fff',    bounds:DRESS },
     { id:'dryer',   label:'미닉스 건조기',     sub:'+배기구S', wCm:54,  hCm:42,  x:590, y:296, rot:0, fill:'#fef3c7', stroke:'#d97706', text:'#92400e', bounds:DRESS }
   ]
 };
 
 let items = [];
-let a1Item = JSON.parse(JSON.stringify(A1_DEFAULT));
-let a1Visible = true;
 let selectedId = null;
 let dragState = null;
 let cinemaMode = false;
@@ -333,15 +303,6 @@ let cinemaMode = false;
 const svg = document.getElementById('planSvg');
 const layer = document.getElementById('furnitureLayer');
 const beamCone = document.getElementById('beamCone');
-
-function getRenderItems() {
-  return a1Visible ? [...items, a1Item] : items;
-}
-
-function findItem(id) {
-  if (a1Visible && id === a1Item.id) return a1Item;
-  return items.find(i => i.id === id);
-}
 
 function getDimPx(it) {
   const w = (it.rot % 180 === 0 ? it.wCm : it.hCm) * SCALE;
@@ -356,27 +317,8 @@ function clampItem(it) {
   it.y = Math.max(b.y, Math.min(b.y + b.h - h, it.y));
 }
 
-function saveA1State() {
-  try {
-    localStorage.setItem(A1_STORE_KEY, JSON.stringify({
-      visible: a1Visible,
-      x: a1Item.x,
-      y: a1Item.y,
-      rot: a1Item.rot
-    }));
-  } catch (e) {}
-}
-
 function saveState() {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ cinemaMode, items }));
-  } catch (e) {}
-  saveA1State();
-}
-
-function syncA1Button() {
-  const btn = document.getElementById('btnA1Mini');
-  if (btn) btn.textContent = a1Visible ? '🖨️ A1 mini 숨기기' : '🖨️ A1 mini 배치 보기';
+  localStorage.setItem(STORE_KEY, JSON.stringify({ cinemaMode, items }));
 }
 
 function loadState() {
@@ -387,42 +329,17 @@ function loadState() {
       if (Array.isArray(parsed.items) && parsed.items.length) {
         items = parsed.items;
         cinemaMode = !!parsed.cinemaMode;
-      } else {
-        items = JSON.parse(JSON.stringify(PRESETS.daily));
+        return;
       }
-    } else {
-      items = JSON.parse(JSON.stringify(PRESETS.daily));
-    }
-  } catch (e) {
-    items = JSON.parse(JSON.stringify(PRESETS.daily));
-  }
-
-  a1Item = JSON.parse(JSON.stringify(A1_DEFAULT));
-  a1Visible = true;
-  try {
-    const rawA1 = localStorage.getItem(A1_STORE_KEY);
-    if (rawA1) {
-      const parsedA1 = JSON.parse(rawA1);
-      if (typeof parsedA1.visible === 'boolean') a1Visible = parsedA1.visible;
-      if (typeof parsedA1.x === 'number') a1Item.x = parsedA1.x;
-      if (typeof parsedA1.y === 'number') a1Item.y = parsedA1.y;
-      if (typeof parsedA1.rot === 'number') a1Item.rot = parsedA1.rot;
-      clampItem(a1Item);
     }
   } catch (e) {}
-
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('a1mini') === '1') {
-    a1Visible = true;
-    selectedId = a1Item.id;
-  }
-  syncA1Button();
+  items = JSON.parse(JSON.stringify(PRESETS.daily));
 }
 
 function updateInfoBar() {
   const info = document.getElementById('selInfo');
   const btn = document.getElementById('btnRotate');
-  const it = findItem(selectedId);
+  const it = items.find(i => i.id === selectedId);
   if (!it) {
     info.innerHTML = '👆 가구 블럭을 클릭하거나 드래그해 보세요 <span>(1cm = 1.25px · 더블클릭/R키 90° 회전)</span>';
     btn.disabled = true;
@@ -430,23 +347,6 @@ function updateInfoBar() {
   }
   btn.disabled = false;
   const { w, h } = getDimPx(it);
-  if (it.isA1Mini) {
-    const cx = it.x + w / 2;
-    const cy = it.y + h / 2;
-    if (cx >= 364 && cx <= 664 && cy >= 40 && cy <= 136) {
-      info.innerHTML = `🖨️ 선택: A1 mini + 50×50 스탠드 <span>✅ 최우선 설치 예정(창고 ~240×77~80cm · 창문 있음) · 전면 27~30cm 확보 · 창문 덕트 배기+방진텐트(40°C 미만)/콘센트/연기 감지기 권장</span>`;
-    } else if (cx >= DRESS.x && cx <= DRESS.x + DRESS.w && cy >= DRESS.y && cy <= DRESS.y + DRESS.h) {
-      info.innerHTML = `🖨️ 선택: A1 mini + 50×50 스탠드 <span>참고 대안 1(드레스룸) · 창문 환기 유리 · 행거 50cm 이격 &amp; 건조기 동시가동 회피</span>`;
-    } else if (cx >= MAIN.x && cx <= MAIN.x + MAIN.w && cy >= MAIN.y && cy <= MAIN.y + MAIN.h) {
-      const leftCm = Math.round((it.x - MAIN.x) / SCALE);
-      const rightCm = Math.round((MAIN.x + MAIN.w - (it.x + w)) / SCALE);
-      const botCm = Math.round((MAIN.y + MAIN.h - (it.y + h)) / SCALE);
-      info.innerHTML = `🖨️ 선택: A1 mini + 50×50 스탠드 <span>참고 대안 2(큰방 · 왼벽 ${leftCm}cm · 오른벽 ${rightCm}cm · 창문벽 ${botCm}cm · 40cm 책상 위 불가)</span>`;
-    } else {
-      info.innerHTML = `🖨️ 선택: A1 mini + 50×50 스탠드 <span>⚠️ 주방·화장실은 유증기·습기로 설치 불가 — 창고(설치 예정)나 참고 대안 방으로 이동하세요</span>`;
-    }
-    return;
-  }
   if (it.bounds.x === MAIN.x) {
     const leftCm = Math.round((it.x - MAIN.x) / SCALE);
     const rightCm = Math.round((MAIN.x + MAIN.w - (it.x + w)) / SCALE);
@@ -470,7 +370,7 @@ function render() {
     beamCone.style.display = 'none';
   }
 
-  getRenderItems().forEach(it => {
+  items.forEach(it => {
     const { w, h } = getDimPx(it);
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'furn' + (it.id === selectedId ? ' selected' : ''));
@@ -486,23 +386,6 @@ function render() {
     rect.setAttribute('stroke', it.stroke);
     rect.setAttribute('stroke-width', 2);
     g.appendChild(rect);
-
-    if (it.isA1Mini) {
-      // Inner dashed outline showing actual A1 mini chassis (34.7×31.5cm) inside 50×50cm stand clearance
-      const cw = (it.rot % 180 === 0 ? 34.7 : 31.5) * SCALE;
-      const ch = (it.rot % 180 === 0 ? 31.5 : 34.7) * SCALE;
-      const inner = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      inner.setAttribute('x', (w - cw) / 2);
-      inner.setAttribute('y', (h - ch) / 2);
-      inner.setAttribute('width', cw);
-      inner.setAttribute('height', ch);
-      inner.setAttribute('rx', 3);
-      inner.setAttribute('fill', 'none');
-      inner.setAttribute('stroke', '#99f6e4');
-      inner.setAttribute('stroke-width', '1.3');
-      inner.setAttribute('stroke-dasharray', '3 2');
-      g.appendChild(inner);
-    }
 
     const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     t1.setAttribute('x', w / 2);
@@ -544,8 +427,7 @@ function onPointerDown(e) {
   e.stopPropagation();
   const id = e.currentTarget.dataset.id;
   selectedId = id;
-  const it = findItem(id);
-  if (!it) return;
+  const it = items.find(i => i.id === id);
   const p = svgPoint(e);
   dragState = { id, offsetX: p.x - it.x, offsetY: p.y - it.y };
   e.currentTarget.setPointerCapture(e.pointerId);
@@ -554,8 +436,7 @@ function onPointerDown(e) {
 
 svg.addEventListener('pointermove', (e) => {
   if (!dragState) return;
-  const it = findItem(dragState.id);
-  if (!it) return;
+  const it = items.find(i => i.id === dragState.id);
   const p = svgPoint(e);
   let nx = p.x - dragState.offsetX;
   let ny = p.y - dragState.offsetY;
@@ -579,7 +460,7 @@ svg.addEventListener('pointerdown', () => {
 });
 
 function rotateSelected() {
-  const it = findItem(selectedId);
+  const it = items.find(i => i.id === selectedId);
   if (!it) return;
   it.rot = (it.rot + 90) % 360;
   clampItem(it);
@@ -595,15 +476,6 @@ function applyPreset(name) {
   render();
 }
 
-function toggleA1Mini() {
-  a1Visible = !a1Visible;
-  if (!a1Visible && selectedId === a1Item.id) selectedId = null;
-  if (a1Visible) selectedId = a1Item.id;
-  syncA1Button();
-  saveA1State();
-  render();
-}
-
 function toggleCables() {
   const cl = document.getElementById('cableLayer');
   const btn = document.getElementById('btnCables');
@@ -614,10 +486,6 @@ function toggleCables() {
 
 function resetLayout() {
   localStorage.removeItem(STORE_KEY);
-  localStorage.removeItem(A1_STORE_KEY);
-  a1Item = JSON.parse(JSON.stringify(A1_DEFAULT));
-  a1Visible = true;
-  syncA1Button();
   applyPreset('daily');
 }
 

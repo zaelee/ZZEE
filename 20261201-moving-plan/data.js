@@ -2,12 +2,12 @@
 // Sources: 20261201-moving-plan, kitchen-setup, 20260728-zzee-wishlist
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-18",
     "title": "이사 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
     "asOf": "2026-11-20",
-    "priceAsOf": "2026-11-24 최신화: 에이비퍼니쳐 듀블(데스크용) 추가 · ㄱ자→일자 데스크 전환 · 타일카펫/트롤리/문걸이 제외 · 콘센트별 멀티탭 길이 반영",
+    "priceAsOf": "2026-12-18 최신화: 드레스룸 행거 이케아 OMAR 2대(186×50×201 · 공식몰 287,000원) 확정 반영",
     "items": [
       {
         "id": "desk-drawer-bundle",
@@ -2144,10 +2144,71 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "corner-clothes-rack",
         "category": "드레스룸",
-        "label": "드레스룸 메인 행거 · 왕자 트윈 타공선반 4P (ㄱ자 코너형)",
+        "label": "드레스룸 메인 행거 · 이케아 OMAR 오마르 2대 (186×50×201cm)",
         "kind": "candidate",
         "selected": true,
         "options": [
+          {
+            "id": "ikea-omar-186x50x201-double",
+            "name": "이케아 OMAR 오마르 선반유닛+옷걸이봉 × 2대 (186×50×201cm · 아연도금 · 공식몰)",
+            "priceMin": 258000,
+            "priceMax": 258000,
+            "shippingMin": 29000,
+            "shippingMax": 29000,
+            "priceCheckedAt": "2026-12-18",
+            "researchCheckedAt": "2026-12-18",
+            "priceNote": "이케아 공식몰 129,000원×2=258,000원 + IKEA Family 가구 알뜰배송(문앞 비대면, 2박스 38.5kg) 29,000원 = 총 287,000원. 차량 매장 픽업 시 258,000원(배송 0원), 1개씩 분할 택배 허용 시 274,000원. 앞면 먼지 차단 커튼(약 1.5~3만 원) 별도.",
+            "dimensions": "1860×500×2010mm (92×50×201 × 2대 · 옷걸이봉 4개 + 선반 8장 · 선반당 46kg / 옷봉 35kg · 커튼 포함 실깊이 ~58cm)",
+            "preferredStore": "이케아 공식몰",
+            "preferredUrl": "https://www.ikea.com/kr/ko/p/omar-shelving-unit-with-clothes-rail-galvanised-s39487689/",
+            "buyUrl": "https://www.ikea.com/kr/ko/p/omar-shelving-unit-with-clothes-rail-galvanised-s39487689/",
+            "buyLinkLabel": "이케아 공식몰 OMAR 2세트 (258,000원)",
+            "urlKind": "product",
+            "imageUrl": "https://www.ikea.com/kr/ko/images/products/omar-shelving-unit-with-clothes-rail-galvanised__1137679_pe879663_s5.jpg",
+            "imageSourceUrl": "https://www.ikea.com/kr/ko/p/omar-shelving-unit-with-clothes-rail-galvanised-s39487689/",
+            "imageLabel": "이케아 OMAR 오마르 선반유닛+옷걸이봉 186x50x201cm 아연도금",
+            "imageExact": true,
+            "fitGuide": "드레스룸 윗벽(240cm) 좌측 일자 배치(186×50cm) → 우측 창문 쪽 54cm 여유(매트릭 트롤리 53×35 배치·창문 간섭 0). 앞면 가리개 커튼으로 건조기 보풀·먼지 차단. 3구역 의류 배치: 좌측 위(상의)·아래(바지) 2단 + 우측(긴 롱코트·두꺼운 패딩 1단 + 하단 선반 2단).",
+            "comparisonStatus": "이케아 공식몰 확정 (쿠팡·네이버 리셀러 34~39만 대비 8~10만 원 절약)",
+            "purchaseNote": "반드시 이케아 공식몰(IKEA Family 무료 가입 필수: 배송비 1만 원 절약 + 2% 적립)에서 구매. 1세트(19.24kg)씩 분할 택배(8,000원×2) 가능 여부 결제창 확인.",
+            "checks": [
+              "의류 3구역 구성: 좌측 92cm 상·하 2단(위: 상의 / 아래: 바지) + 우측 92cm 1단(길고 두꺼운 아우터·코트 + 하단 선반 2단) + 최상단(201cm 위) 신발박스/카고박스.",
+              "건조기 보풀·먼지 차단용 앞면 린넨/코튼 커튼(가로 200~220 × 세로 195~200cm) + S고리/압축봉 추가 권장.",
+              "높이 201cm·벽 타공 불가 시 무거운 박스·가방을 맨 아래 선반에 배치해 무게중심을 낮춰 흔들림 방지."
+            ],
+            "links": [
+              {
+                "label": "이케아 공식몰 OMAR 2세트 186cm (258,000원)",
+                "url": "https://www.ikea.com/kr/ko/p/omar-shelving-unit-with-clothes-rail-galvanised-s39487689/"
+              },
+              {
+                "label": "이케아 공식몰 OMAR 단품 92cm (129,000원)",
+                "url": "https://www.ikea.com/kr/ko/p/omar-shelving-unit-with-clothes-rail-galvanised-80530977/"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "이케아 코리아 공식몰 (IKEA Family)",
+                "url": "https://www.ikea.com/kr/ko/p/omar-shelving-unit-with-clothes-rail-galvanised-s39487689/",
+                "price": 258000,
+                "shipping": 29000,
+                "delivered": 287000,
+                "verified": true,
+                "conditions": "129,000원×2 + 가구 알뜰배송(문앞 비대면, 25~300kg) 29,000원. 매장 픽업 시 258,000원.",
+                "evidence": "2026-12-18 Aside 이케아 공식몰 라이브 확인",
+                "checkedAt": "2026-12-18",
+                "statusLabel": "공식몰 최저가 확인"
+              }
+            ],
+            "deliveryTime": "3~7영업일 (이케아 희망일 가구 알뜰배송 · 문앞 비대면)",
+            "unattendedDelivery": "문앞 비대면 수령 가능 (IKEA Family 알뜰배송 29,000원 · 2박스 38.5kg)",
+            "unattendedType": "parcel",
+            "orderTiming": "d7",
+            "orderTimingLabel": "입주 1주 전 주문 (D-7)",
+            "timingShort": "1주 전",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O"
+          },
           {
             "id": "wangja-twin-pegboard-4p-1632502",
             "name": "왕자 트윈 타공선반 4P행거 (wnj0330 · 오늘의집 141,000원 / 쿠폰가 126,900원)",
@@ -2532,13 +2593,13 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "문앞 수령 O"
           }
         ],
-        "defaultOption": "wangja-twin-pegboard-4p-1632502",
-        "notes": "사용자 확정(탕탕탕): 왕자 트윈 타공선반 4P행거(1632502) 메인으로 ㄱ자 코너형 설치(윗벽 240cm + 왼쪽벽 상단 100~120cm). 추후 수납 부족 시 아랫벽에 왕자 2단 조절행거(100~170cm) 또는 소호(81cm) 추가.",
+        "defaultOption": "ikea-omar-186x50x201-double",
+        "notes": "2026-12-18 확정: 240×210 드레스룸 윗벽에 이케아 OMAR 2대 일자(186×50×201cm, 우측 54cm 여유). 좌측 2단(상의/바지) + 우측 1단(긴 아우터·패딩 + 하단 선반) 3구역 배치 + 앞면 커튼으로 건조기 먼지 차단.",
         "budgetRole": "main",
         "budgetCeilingDelivered": 150000,
         "purchaseChannel": "오늘의집",
-        "deliveryTime": "2~4영업일 (화물택배 출고)",
-        "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (수령 후 직접 조립)",
+        "deliveryTime": "3~7영업일 (이케아 희망일 가구 알뜰배송 · 문앞 비대면)",
+        "unattendedDelivery": "문앞 비대면 수령 가능 (IKEA Family 알뜰배송 29,000원 · 2박스 38.5kg)",
         "unattendedType": "parcel",
         "orderTiming": "d7",
         "orderTimingLabel": "입주 1주 전 주문 (D-5)",
