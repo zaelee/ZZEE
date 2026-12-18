@@ -48,6 +48,7 @@
             <span class="pill dark">180 × 180 × 180 mm</span>
             <span class="pill accent">권장 안전 172 mm</span>
             <span class="pill">PLA · PETG · TPU</span>
+            <a class="btn sm" href="./3z-creator-starter-kit.zip" download="3z-creator-starter-kit.zip">집 PC용 스타터 키트 ZIP ↓</a>
           </div>
         </div>
 
@@ -513,6 +514,25 @@
               <code>$A1</code>에는 본인 PC의 <code>&lt;3Z_ROOT&gt;\tools\a1mini.ps1</code> 경로를 넣어 사용합니다.
               파괴적 정리 옵션(<code>--drop-fragments</code>, <code>--fill-holes</code>, <code>--remesh-mm</code>)은 원본 보존을 위해 기본 꺼짐(opt-in)입니다.
             </p>
+
+            <div class="spec-box" style="margin-top: 16px">
+              <div class="spec-head">
+                <div>
+                  <strong>집 / 다른 PC에서 1분 만에 이어서 세팅하기 (AI 복사용 요청문)</strong>
+                  <small>위 <code>3z-creator-starter-kit.zip</code>을 받은 뒤, 새 PC의 Antigravity/Codex 대화창에 그대로 붙여 넣으세요.</small>
+                </div>
+                <div class="btn-row">
+                  <a class="btn light sm" href="./3z-creator-starter-kit.zip" download="3z-creator-starter-kit.zip">ZIP 받기 ↓</a>
+                  <button class="btn sm" type="button" data-copy-target="home-handoff-prompt">요청문 복사</button>
+                </div>
+              </div>
+              <textarea id="home-handoff-prompt" readonly aria-label="집 PC 이어서 세팅하기 AI 요청문" style="min-height: 175px">다운로드한 3z-creator-starter-kit.zip으로 이 PC에 Bambu Lab A1 mini(180mm · No AMS)용 3Z Creator 환경을 그대로 세팅해 줘.
+
+1. tools/(a1mini.ps1, print_prep.py, a1mini_presets.json, a1mini_calibration.local.json)을 내 3Z 작업 폴더에 배치하고, 이 PC의 Portable Blender 4.5 경로를 A1MINI_BLENDER 또는 래퍼에 연결해 줘.
+2. skill/a1mini-3dprint-modeling/(SKILL.md + references 3종)을 내 글로벌 스킬 폴더에 등록하고, 파일 안의 &lt;3Z_ROOT&gt;·&lt;SKILLS_DIR&gt; 경로를 이 PC 실제 경로로 맞춰 줘.
+3. starter-prints/(공차 키트 v2 .3mf, 풒 바스켓 .3mf/.step)를 jobs 폴더에 넣고, a1mini.ps1 preflight --strict 회귀 검수(종료코드 0/1/2)까지 통과 확인해 줘.
+4. CAD &amp; Simulation(Build123d) 오픈소스 venv 설치 여부와 Bambu Studio 설치 상태를 점검해서 남은 단계만 알려 줘.</textarea>
+            </div>
           </div>
         </details>
 
@@ -632,6 +652,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js?v=20261218"></script>
+    <script src="./app.js?v=20261218b"></script>
   </body>
 </html>

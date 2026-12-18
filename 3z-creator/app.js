@@ -749,7 +749,7 @@
     document.querySelectorAll("[data-copy-target]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const el = $(btn.dataset.copyTarget);
-        if (el) copyText(el.textContent.trim(), "명령어를");
+        if (el) copyText(String(el.value ?? el.textContent ?? "").trim(), "내용을");
       });
     });
 
