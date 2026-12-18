@@ -4,6 +4,7 @@
 
 ## Projects
 
+- `3z-creator/`: **3Z Creator** — Bambu Lab A1 mini(180mm · Non-AMS)용 베드·브림 SVG 검사기, 공차 계산·실측 기록, 비-AMS 색상별 플레이트 준비표, `print-spec.md` 생성기 및 기초 세팅 가이드
 - [사고멍치 2D 최신 작업본](20261026-pupsters-2d/README.md): 강아지 6종·몹 9종·UI 10개 화면·선 두께 기준과 이어서 작업할 메모
 
 - `20261217-crossfit-makers-proposal/`: 건대 크로스핏 메이커스 운영·시설·브랜딩 7대 발전 제안서 및 공유용 카드뉴스 갤러리 (`cardnews/gallery.html`)
