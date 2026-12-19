@@ -9,32 +9,32 @@
     <meta name="description" content="ZZEE workspace project index." />
     <style>
       :root {
-        /* 70% Achromatic Dark Hierarchy (Canvas < Surface < Elevated, Recessed Pure-Black Thumb) */
-        --bg: #0c0d10;
-        --surface: #14171d;
-        --surface-elevated: #1b1f27;
-        --surface-soft: #1f242e;
+        /* 70% Achromatic Dark Hierarchy — barely-perceptible cool undertone (R/G/B delta ~2) */
+        --bg: #0d0e10;
+        --surface: #15171a;
+        --surface-elevated: #1c1e22;
+        --surface-soft: #222429;
         --thumb-bg: #000000;
-        --ink: #eceef2;
-        --muted: #848b97;
+        --ink: #ededef;
+        --muted: #84878e;
         --line: rgba(255, 255, 255, 0.075);
-        --line-strong: rgba(255, 255, 255, 0.15);
+        --line-strong: rgba(255, 255, 255, 0.14);
 
-        /* 25% Desaturated Slate Blue (Structural & Interactive Tone) */
-        --blue: #6e8fb2;
-        --blue-soft: #97b4d3;
-        --blue-bg: rgba(110, 143, 178, 0.13);
-        --blue-line: rgba(110, 143, 178, 0.3);
+        /* 25% Desaturated Blue — clean intentional UI accent (not washed over neutrals) */
+        --blue: #56779b;
+        --blue-soft: #85a6c9;
+        --blue-bg: rgba(86, 119, 155, 0.17);
+        --blue-line: rgba(86, 119, 155, 0.38);
 
-        /* 5% Desaturated Warm Ochre Yellow (Precision Focal Accent) */
-        --accent: #d4b46a;
-        --accent-bg: rgba(212, 180, 106, 0.13);
-        --accent-line: rgba(212, 180, 106, 0.36);
+        /* 5% Desaturated Muted Yellow — restrained focal spark */
+        --accent: #cfb26b;
+        --accent-bg: rgba(207, 178, 107, 0.14);
+        --accent-line: rgba(207, 178, 107, 0.36);
 
         --radius: 16px;
         --cols: 4;
-        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.045) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
-        --shadow-hover: 0 1px 0 rgba(151, 180, 211, 0.14) inset, 0 18px 40px rgba(0, 0, 0, 0.5);
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 22px rgba(0, 0, 0, 0.32);
+        --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 18px 38px rgba(0, 0, 0, 0.52);
         font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         color: var(--ink);
         background: var(--bg);
@@ -43,24 +43,24 @@
       }
 
       html[data-theme="obsidian"] {
-        --bg: #08090b;
-        --surface: #111317;
-        --surface-elevated: #171a20;
-        --surface-soft: #1d2129;
+        --bg: #08090a;
+        --surface: #111214;
+        --surface-elevated: #18191c;
+        --surface-soft: #1f2125;
       }
 
       html[data-theme="deepblue"] {
-        --bg: #090d14;
-        --surface: #111722;
-        --surface-elevated: #172030;
-        --surface-soft: #1d2738;
+        --bg: #0c0e12;
+        --surface: #14171d;
+        --surface-elevated: #1b1f27;
+        --surface-soft: #222731;
       }
 
       html[data-theme="charcoal"] {
-        --bg: #111214;
-        --surface: #191b1f;
-        --surface-elevated: #21242a;
-        --surface-soft: #272b33;
+        --bg: #121315;
+        --surface: #1a1b1e;
+        --surface-elevated: #222428;
+        --surface-soft: #282b30;
       }
 
       html[data-radius="sm"] { --radius: 8px; }
@@ -77,9 +77,6 @@
         min-height: 100vh;
         margin: 0;
         background-color: var(--bg);
-        background-image:
-          radial-gradient(ellipse 68% 36% at 14% 0%, rgba(110, 143, 178, 0.12), transparent 72%),
-          radial-gradient(ellipse 40% 28% at 88% 4%, rgba(212, 180, 106, 0.045), transparent 68%);
         color: var(--ink);
         transition: background-color 220ms ease, color 220ms ease;
       }
@@ -138,7 +135,7 @@
       .index-date {
         display: inline-block;
         margin-top: 8px;
-        color: var(--blue-soft);
+        color: var(--muted);
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.08em;
@@ -183,7 +180,7 @@
         position: absolute;
         left: 12px;
         font-size: 13px;
-        color: var(--blue-soft);
+        color: var(--muted);
         pointer-events: none;
       }
 
@@ -275,9 +272,9 @@
       }
 
       .filter-pill[aria-pressed="true"] {
-        background: var(--blue-bg);
-        border-color: var(--blue-line);
-        color: var(--blue-soft);
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #f4f6f9;
       }
 
       /* Customizer Dock */
@@ -373,23 +370,33 @@
         align-items: center;
         margin-bottom: 14px;
         padding-bottom: 10px;
-        border-bottom: 1px solid rgba(110, 143, 178, 0.14);
+        border-bottom: 1px solid var(--line);
       }
 
       .section-head h2 {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         margin: 0;
         font-size: 16px;
         font-weight: 700;
         letter-spacing: -0.01em;
       }
 
+      .section-head h2::before {
+        content: "";
+        width: 3px;
+        height: 14px;
+        border-radius: 2px;
+        background: var(--blue);
+      }
+
       .section-head .section-sub {
-        color: var(--blue-soft);
+        color: var(--muted);
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        opacity: 0.85;
       }
 
       .section-count {
@@ -1408,6 +1415,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./assets/index-editor.js?v=20261219slate" defer></script>
+    <script src="./assets/index-editor.js?v=20261219cool" defer></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "zzee:index-studio:v3-slate";
+  const STORAGE_KEY = "zzee:index-studio:v4-coolneutral";
   const SECTIONS = ["projects", "information", "travel", "entertainment"];
   const DARK_THEMES = new Set(["slate", "obsidian", "deepblue", "charcoal"]);
   const SIZE_CYCLE = ["normal", "wide", "compact"];
