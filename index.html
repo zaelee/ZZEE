@@ -1,28 +1,40 @@
 <!doctype html>
-<html lang="ko" data-theme="obsidian" data-radius="md" data-cols="3">
+<html lang="ko" data-theme="slate" data-radius="md" data-cols="4">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#050507" />
+    <meta name="theme-color" content="#0c0d10" />
     <title>ZZEE Project Index</title>
     <meta name="description" content="ZZEE workspace project index." />
     <style>
       :root {
-        --bg: #050507;
-        --surface: #0b0c0f;
-        --surface-soft: #13151a;
-        --ink: #f4f5f7;
-        --muted: #828691;
-        --line: rgba(255, 255, 255, 0.08);
-        --line-strong: rgba(255, 255, 255, 0.17);
-        --accent: #ff6b35;
-        --green: #69c287;
-        --blue: #6fb8e0;
+        /* 70% Achromatic Dark Hierarchy (Canvas < Surface < Elevated, Recessed Pure-Black Thumb) */
+        --bg: #0c0d10;
+        --surface: #14171d;
+        --surface-elevated: #1b1f27;
+        --surface-soft: #1f242e;
+        --thumb-bg: #000000;
+        --ink: #eceef2;
+        --muted: #848b97;
+        --line: rgba(255, 255, 255, 0.075);
+        --line-strong: rgba(255, 255, 255, 0.15);
+
+        /* 25% Desaturated Slate Blue (Structural & Interactive Tone) */
+        --blue: #6e8fb2;
+        --blue-soft: #97b4d3;
+        --blue-bg: rgba(110, 143, 178, 0.13);
+        --blue-line: rgba(110, 143, 178, 0.3);
+
+        /* 5% Desaturated Warm Ochre Yellow (Precision Focal Accent) */
+        --accent: #d4b46a;
+        --accent-bg: rgba(212, 180, 106, 0.13);
+        --accent-line: rgba(212, 180, 106, 0.36);
+
         --radius: 16px;
-        --cols: 3;
-        --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
-        --shadow-md: 0 22px 48px rgba(0, 0, 0, 0.65);
+        --cols: 4;
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.045) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+        --shadow-hover: 0 1px 0 rgba(151, 180, 211, 0.14) inset, 0 18px 40px rgba(0, 0, 0, 0.5);
         font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         color: var(--ink);
         background: var(--bg);
@@ -30,33 +42,30 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      html[data-theme="graphite"] {
-        --bg: #0e1014;
-        --surface: #15181e;
-        --surface-soft: #1e222b;
-        --ink: #f3f4f6;
-        --muted: #8e94a0;
+      html[data-theme="obsidian"] {
+        --bg: #08090b;
+        --surface: #111317;
+        --surface-elevated: #171a20;
+        --surface-soft: #1d2129;
       }
 
-      html[data-theme="midnight"] {
-        --bg: #060912;
-        --surface: #0c1220;
-        --surface-soft: #141d31;
-        --ink: #eef3fb;
-        --muted: #7f8ea8;
+      html[data-theme="deepblue"] {
+        --bg: #090d14;
+        --surface: #111722;
+        --surface-elevated: #172030;
+        --surface-soft: #1d2738;
       }
 
-      html[data-theme="espresso"] {
-        --bg: #0a0807;
-        --surface: #13100e;
-        --surface-soft: #1d1916;
-        --ink: #f5f1ec;
-        --muted: #938a80;
+      html[data-theme="charcoal"] {
+        --bg: #111214;
+        --surface: #191b1f;
+        --surface-elevated: #21242a;
+        --surface-soft: #272b33;
       }
 
       html[data-radius="sm"] { --radius: 8px; }
       html[data-radius="md"] { --radius: 16px; }
-      html[data-radius="lg"] { --radius: 24px; }
+      html[data-radius="lg"] { --radius: 22px; }
 
       html[data-cols="2"] { --cols: 2; }
       html[data-cols="3"] { --cols: 3; }
@@ -67,18 +76,21 @@
       body {
         min-height: 100vh;
         margin: 0;
-        background: var(--bg);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 68% 36% at 14% 0%, rgba(110, 143, 178, 0.12), transparent 72%),
+          radial-gradient(ellipse 40% 28% at 88% 4%, rgba(212, 180, 106, 0.045), transparent 68%);
         color: var(--ink);
-        transition: background 220ms ease, color 220ms ease;
+        transition: background-color 220ms ease, color 220ms ease;
       }
 
       a { color: inherit; }
       button, input, select, textarea { font: inherit; color: inherit; }
 
       .shell {
-        width: min(1160px, calc(100% - 40px));
+        width: min(1200px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 36px 0 84px;
+        padding: 36px 0 88px;
       }
 
       /* Topbar & Header */
@@ -92,9 +104,24 @@
         border-bottom: 1px solid var(--line);
       }
 
+      .brand-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+        flex-shrink: 0;
+      }
+
       .brand-col h1 {
         margin: 0;
-        font-size: clamp(32px, 4.6vw, 52px);
+        font-size: clamp(30px, 4.4vw, 48px);
         font-weight: 800;
         letter-spacing: -0.045em;
         line-height: 0.96;
@@ -111,7 +138,7 @@
       .index-date {
         display: inline-block;
         margin-top: 8px;
-        color: var(--muted);
+        color: var(--blue-soft);
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.08em;
@@ -132,7 +159,7 @@
       }
 
       .search-input {
-        width: 205px;
+        width: 210px;
         height: 36px;
         padding: 0 12px 0 34px;
         border: 1px solid var(--line-strong);
@@ -140,22 +167,23 @@
         background: var(--surface);
         font-size: 13px;
         outline: none;
-        transition: border-color 160ms ease, width 180ms ease, box-shadow 160ms ease;
+        transition: border-color 160ms ease, width 180ms ease, box-shadow 160ms ease, background 160ms ease;
       }
 
       .search-input::placeholder { color: var(--muted); }
 
       .search-input:focus {
-        width: 240px;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+        width: 245px;
+        border-color: var(--blue);
+        background: var(--surface-elevated);
+        box-shadow: 0 0 0 3px rgba(110, 143, 178, 0.18);
       }
 
       .search-icon {
         position: absolute;
         left: 12px;
         font-size: 13px;
-        color: var(--muted);
+        color: var(--blue-soft);
         pointer-events: none;
       }
 
@@ -176,26 +204,34 @@
       }
 
       .pill-btn:hover {
-        border-color: rgba(255, 255, 255, 0.38);
+        border-color: var(--blue-line);
+        background: var(--surface-elevated);
         transform: translateY(-1px);
       }
 
+      /* 5% Yellow Focal CTA */
       .pill-btn.primary {
-        border-color: var(--ink);
-        background: var(--ink);
-        color: var(--bg);
+        border-color: var(--accent-line);
+        background: var(--accent-bg);
+        color: var(--accent);
       }
 
       .pill-btn.primary:hover {
         border-color: var(--accent);
         background: var(--accent);
-        color: #fff;
+        color: #101114;
       }
 
       .pill-btn.active {
+        border-color: var(--blue);
+        background: var(--blue-bg);
+        color: var(--blue-soft);
+      }
+
+      .pill-btn.primary.active {
         border-color: var(--accent);
         background: var(--accent);
-        color: #fff;
+        color: #101114;
       }
 
       .pill-btn.sm {
@@ -222,7 +258,7 @@
 
       .filter-pill {
         height: 30px;
-        padding: 0 12px;
+        padding: 0 13px;
         border: 1px solid transparent;
         border-radius: 999px;
         background: transparent;
@@ -234,14 +270,14 @@
       }
 
       .filter-pill:hover {
-        background: var(--surface-soft);
+        background: var(--surface);
         color: var(--ink);
       }
 
       .filter-pill[aria-pressed="true"] {
-        background: var(--surface-soft);
-        border-color: var(--line-strong);
-        color: var(--ink);
+        background: var(--blue-bg);
+        border-color: var(--blue-line);
+        color: var(--blue-soft);
       }
 
       /* Customizer Dock */
@@ -249,10 +285,10 @@
         display: none;
         margin-top: 16px;
         padding: 16px 18px;
-        border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+        border: 1px solid var(--blue-line);
         border-radius: 16px;
-        background: var(--surface);
-        box-shadow: var(--shadow-md);
+        background: var(--surface-elevated);
+        box-shadow: var(--shadow-hover);
         gap: 14px;
       }
 
@@ -279,7 +315,7 @@
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--muted);
+        color: var(--blue-soft);
         margin-right: 2px;
       }
 
@@ -295,8 +331,8 @@
 
       .swatch:hover { transform: scale(1.12); }
       .swatch.is-active {
-        border-color: #fff;
-        box-shadow: 0 0 0 2px var(--surface) inset;
+        border-color: var(--ink);
+        box-shadow: 0 0 0 2px var(--surface-elevated) inset;
       }
 
       .toggle-chip {
@@ -307,14 +343,14 @@
         padding: 0 10px;
         border: 1px solid var(--line-strong);
         border-radius: 999px;
-        background: var(--surface-soft);
+        background: var(--surface);
         font-size: 12px;
         font-weight: 600;
         cursor: pointer;
         user-select: none;
       }
 
-      .toggle-chip input { margin: 0; accent-color: var(--accent); }
+      .toggle-chip input { margin: 0; accent-color: var(--blue); }
 
       .dock-hint {
         font-size: 12px;
@@ -336,6 +372,8 @@
         gap: 10px;
         align-items: center;
         margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(110, 143, 178, 0.14);
       }
 
       .section-head h2 {
@@ -346,11 +384,12 @@
       }
 
       .section-head .section-sub {
-        color: var(--muted);
+        color: var(--blue-soft);
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+        opacity: 0.85;
       }
 
       .section-count {
@@ -365,24 +404,24 @@
         min-height: 22px;
         align-items: center;
         justify-content: center;
-        padding: 0 8px;
-        border: 1px solid var(--line-strong);
+        padding: 0 9px;
+        border: 1px solid var(--blue-line);
         border-radius: 999px;
-        background: var(--surface-soft);
-        color: var(--ink);
+        background: var(--blue-bg);
+        color: var(--blue-soft);
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: lowercase;
         cursor: pointer;
-        transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+        transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, color 140ms ease;
       }
 
       .section-shortcut:hover,
       .section-shortcut:focus-visible {
         background: var(--accent);
         border-color: var(--accent);
-        color: #fff;
+        color: #101114;
         outline: none;
         transform: translateY(-1px);
       }
@@ -396,40 +435,52 @@
       }
 
       body.edit-mode .grid.drag-over {
-        outline: 2px dashed var(--accent);
+        outline: 2px dashed var(--blue);
         outline-offset: 6px;
         border-radius: var(--radius);
       }
 
+      /* Card — Distinct Luminance Elevation Over Canvas */
       .project {
         position: relative;
         display: flex;
         flex-direction: column;
         height: 100%;
-        padding: 0;
+        padding: 10px;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: var(--radius);
         background: var(--surface);
         text-decoration: none;
-        box-shadow: var(--shadow-sm);
-        transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 220ms ease;
+        box-shadow: var(--shadow-card);
+        transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
       }
 
       .project:hover {
-        border-color: rgba(255, 255, 255, 0.24);
-        box-shadow: var(--shadow-md);
+        background: var(--surface-elevated);
+        border-color: var(--blue-line);
+        box-shadow: var(--shadow-hover);
         transform: translateY(-3px);
       }
 
       .project:focus-visible {
         border-color: var(--accent);
-        outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+        outline: 2px solid var(--accent-line);
         outline-offset: 2px;
       }
 
-      .project.featured {
-        border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
+      /* Subtle 5% yellow featured indicator pip on top-left of card body */
+      .project.featured .title-row::before {
+        content: "";
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        margin-right: 7px;
+        border-radius: 999px;
+        background: var(--accent);
+        vertical-align: middle;
+        flex-shrink: 0;
+        opacity: 0.9;
       }
 
       .project.is-hidden-card {
@@ -453,70 +504,64 @@
 
       body.edit-mode .project.drop-target {
         border-color: var(--accent);
-        box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
+        box-shadow: 0 0 0 2px var(--accent-line);
       }
 
-      /* Widget Sizes */
-      .project[data-size="wide"] {
-        grid-column: span 2;
-        flex-direction: row;
-      }
-
-      .project[data-size="wide"] .project-thumb {
-        width: 48%;
-        flex-shrink: 0;
-        aspect-ratio: auto;
-        min-height: 184px;
-        border-bottom: none;
-        border-right: 1px solid var(--line);
-      }
-
-      .project[data-size="compact"] {
-        flex-direction: row;
-        align-items: center;
-      }
-
-      .project[data-size="compact"] .project-thumb {
-        width: 92px;
-        height: 92px;
-        flex-shrink: 0;
-        aspect-ratio: 1 / 1;
-        margin: 12px 0 12px 12px;
-        border: 1px solid var(--line);
-        border-radius: calc(var(--radius) * 0.65);
-      }
-
-      .project[data-size="compact"] .project-body {
-        padding: 12px 14px;
-      }
-
-      .project[data-size="compact"] p {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-
-      /* Thumbnail — pure obsidian void studio frame */
+      /* Square 1:1 Recessed Pure-Black Thumbnail Pedestal */
       .project-thumb {
         position: relative;
         width: 100%;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 1 / 1;
         overflow: hidden;
-        border-bottom: 1px solid var(--line);
-        background: #050507;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        border-radius: calc(var(--radius) - 5px);
+        background: var(--thumb-bg);
       }
 
       .project-thumb img {
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
+        object-position: center;
         transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
       .project:hover .project-thumb img {
-        transform: scale(1.05);
+        transform: scale(1.06);
+      }
+
+      /* Widget Sizes — All Keep 1:1 Square Thumbnail */
+      .project[data-size="wide"] {
+        grid-column: span 2;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .project[data-size="wide"] .project-thumb {
+        width: 196px;
+        height: 196px;
+        flex-shrink: 0;
+        align-self: center;
+      }
+
+      .project[data-size="compact"] {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+
+      .project[data-size="compact"] .project-thumb {
+        width: 78px;
+        height: 78px;
+        flex-shrink: 0;
+        border-radius: calc(var(--radius) - 6px);
+      }
+
+      .project[data-size="compact"] .project-body {
+        padding: 2px 2px;
       }
 
       body.hide-thumbs .project-thumb { display: none; }
@@ -529,32 +574,46 @@
         flex-direction: column;
         flex: 1;
         min-width: 0;
-        padding: 15px 17px 17px;
+        padding: 13px 6px 6px;
+      }
+
+      .project[data-size="wide"] .project-body {
+        padding: 8px 8px 8px 2px;
+      }
+
+      .title-row {
+        display: flex;
+        align-items: baseline;
       }
 
       .project strong {
         display: block;
         margin-bottom: 4px;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 700;
         letter-spacing: -0.02em;
-        line-height: 1.3;
+        line-height: 1.32;
+        transition: color 180ms ease;
+      }
+
+      .project:hover strong {
+        color: var(--blue-soft);
       }
 
       .updated-date {
         display: block;
-        margin-bottom: 8px;
+        margin-bottom: 7px;
         color: var(--muted);
         font-size: 11px;
         font-weight: 600;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.03em;
       }
 
       .project p {
         margin: 0;
         color: var(--muted);
-        font-size: 13px;
-        line-height: 1.58;
+        font-size: 12.5px;
+        line-height: 1.56;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -566,45 +625,46 @@
         flex-wrap: wrap;
         gap: 5px;
         margin-top: auto;
-        padding-top: 13px;
+        padding-top: 12px;
       }
 
+      /* 25% Blue tags + Neutral tags + rare 5% yellow tag */
       .tag {
         display: inline-flex;
-        min-height: 22px;
+        min-height: 21px;
         align-items: center;
         padding: 0 8px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.06);
-        color: color-mix(in srgb, var(--accent) 88%, #fff);
-        font-size: 11px;
+        background: var(--blue-bg);
+        color: var(--blue-soft);
+        font-size: 10.5px;
         font-weight: 700;
       }
 
-      .tag.green {
-        background: rgba(105, 194, 135, 0.12);
-        color: var(--green);
+      .tag.neutral {
+        background: rgba(255, 255, 255, 0.055);
+        color: #b4bac5;
       }
 
-      .tag.blue {
-        background: rgba(111, 184, 224, 0.12);
-        color: var(--blue);
+      .tag.yellow {
+        background: var(--accent-bg);
+        color: var(--accent);
       }
 
       /* Card Floating Controls in Edit Mode */
       .card-controls {
         display: none;
         position: absolute;
-        top: 8px;
-        right: 8px;
+        top: 16px;
+        right: 16px;
         z-index: 5;
-        gap: 4px;
+        gap: 3px;
         padding: 4px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--blue-line);
         border-radius: 999px;
-        background: rgba(8, 8, 10, 0.85);
+        background: rgba(12, 14, 19, 0.88);
         backdrop-filter: blur(10px);
-        color: #fff;
+        color: var(--ink);
       }
 
       body.edit-mode .card-controls {
@@ -612,34 +672,35 @@
       }
 
       .card-ctrl-btn {
-        height: 24px;
-        padding: 0 8px;
+        height: 23px;
+        padding: 0 7px;
         border: none;
         border-radius: 999px;
         background: transparent;
-        color: #fff;
+        color: var(--ink);
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
       }
 
       .card-ctrl-btn:hover {
-        background: rgba(255, 255, 255, 0.16);
+        background: var(--blue-bg);
+        color: var(--blue-soft);
       }
 
       /* Modal Editor */
       dialog.editor-modal {
         width: min(560px, calc(100% - 28px));
         padding: 0;
-        border: 1px solid var(--line-strong);
+        border: 1px solid var(--blue-line);
         border-radius: 20px;
-        background: var(--surface);
+        background: var(--surface-elevated);
         color: var(--ink);
         box-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
       }
 
       dialog.editor-modal::backdrop {
-        background: rgba(0, 0, 0, 0.65);
+        background: rgba(6, 7, 10, 0.7);
         backdrop-filter: blur(6px);
       }
 
@@ -673,7 +734,7 @@
       .field label {
         font-size: 12px;
         font-weight: 700;
-        color: var(--muted);
+        color: var(--blue-soft);
       }
 
       .field input[type="text"],
@@ -684,7 +745,7 @@
         padding: 9px 11px;
         border: 1px solid var(--line-strong);
         border-radius: 10px;
-        background: var(--surface-soft);
+        background: var(--surface);
         font-size: 14px;
         outline: none;
       }
@@ -692,7 +753,7 @@
       .field input:focus,
       .field select:focus,
       .field textarea:focus {
-        border-color: var(--accent);
+        border-color: var(--blue);
         background: var(--bg);
       }
 
@@ -705,16 +766,18 @@
       .thumb-preview-row {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
       }
 
       .thumb-preview {
-        width: 128px;
-        aspect-ratio: 16 / 9;
-        border-radius: 10px;
-        object-fit: cover;
+        width: 92px;
+        height: 92px;
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+        object-fit: contain;
+        object-position: center;
         border: 1px solid var(--line-strong);
-        background: #050507;
+        background: var(--thumb-bg);
       }
 
       .preset-thumbs {
@@ -727,11 +790,11 @@
       .preset-thumb-btn {
         padding: 0;
         border: 2px solid transparent;
-        border-radius: 6px;
+        border-radius: 8px;
         overflow: hidden;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 1 / 1;
         cursor: pointer;
-        background: #050507;
+        background: var(--thumb-bg);
       }
 
       .preset-thumb-btn.is-selected {
@@ -742,7 +805,8 @@
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
+        object-position: center;
       }
 
       .modal-foot {
@@ -760,9 +824,9 @@
         bottom: 22px;
         transform: translateX(-50%) translateY(16px);
         padding: 10px 16px;
-        border: 1px solid var(--line-strong);
+        border: 1px solid var(--blue-line);
         border-radius: 999px;
-        background: var(--surface-soft);
+        background: var(--surface-elevated);
         color: var(--ink);
         font-size: 13px;
         font-weight: 700;
@@ -789,16 +853,22 @@
         font-size: 12px;
       }
 
-      @media (max-width: 960px) {
+      @media (max-width: 1040px) {
+        .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 780px) {
         .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .project[data-size="wide"] { grid-column: span 2; }
       }
 
-      @media (max-width: 640px) {
-        .shell { width: calc(100% - 28px); padding-top: 24px; }
-        .grid { grid-template-columns: 1fr; }
-        .project[data-size="wide"] { grid-column: span 1; flex-direction: column; }
-        .project[data-size="wide"] .project-thumb { width: 100%; aspect-ratio: 16 / 9; min-height: 0; border-right: none; border-bottom: 1px solid var(--line); }
+      @media (max-width: 560px) {
+        .shell { width: calc(100% - 24px); padding-top: 24px; }
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .project { padding: 8px; }
+        .project strong { font-size: 13.5px; }
+        .project[data-size="wide"] { grid-column: span 2; flex-direction: row; }
+        .project[data-size="wide"] .project-thumb { width: 112px; height: 112px; }
         .search-input, .search-input:focus { width: 100%; }
         .top-actions { width: 100%; }
         .search-wrap { flex: 1; }
@@ -811,7 +881,10 @@
     <main class="shell">
       <header class="topbar">
         <div class="brand-col">
-          <h1 id="site-title">ZZEE</h1>
+          <div class="brand-row">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <h1 id="site-title">ZZEE</h1>
+          </div>
           <p class="lead" id="site-lead">웹 프로젝트와 정보 도구를 한 번에 여는 미니멀 다크 인덱스.</p>
           <time class="index-date" datetime="2026-12-19">Updated 2026-12-19</time>
         </div>
@@ -840,19 +913,19 @@
         <div class="dock-row">
           <div class="dock-group">
             <span class="dock-label">다크 톤</span>
+            <button class="pill-btn sm" type="button" data-set-theme="slate">Slate</button>
             <button class="pill-btn sm" type="button" data-set-theme="obsidian">Obsidian</button>
-            <button class="pill-btn sm" type="button" data-set-theme="graphite">Graphite</button>
-            <button class="pill-btn sm" type="button" data-set-theme="midnight">Midnight</button>
-            <button class="pill-btn sm" type="button" data-set-theme="espresso">Espresso</button>
+            <button class="pill-btn sm" type="button" data-set-theme="deepblue">Deep Blue</button>
+            <button class="pill-btn sm" type="button" data-set-theme="charcoal">Charcoal</button>
           </div>
           <div class="dock-group">
-            <span class="dock-label">포인트</span>
-            <button class="swatch" type="button" data-set-accent="#ff6b35" style="background:#ff6b35" aria-label="코랄 오렌지"></button>
-            <button class="swatch" type="button" data-set-accent="#6fb8e0" style="background:#6fb8e0" aria-label="아이스 블루"></button>
-            <button class="swatch" type="button" data-set-accent="#69c287" style="background:#69c287" aria-label="세이지 그린"></button>
-            <button class="swatch" type="button" data-set-accent="#a78bfa" style="background:#a78bfa" aria-label="라벤더"></button>
-            <button class="swatch" type="button" data-set-accent="#e5e7eb" style="background:#e5e7eb" aria-label="모노 실버"></button>
-            <input type="color" id="custom-accent-picker" value="#ff6b35" aria-label="직접 색상 선택" style="width:24px;height:24px;border:none;background:none;cursor:pointer;padding:0" />
+            <span class="dock-label">포인트 (5%)</span>
+            <button class="swatch" type="button" data-set-accent="#d4b46a" style="background:#d4b46a" aria-label="저채도 오커 옐로우"></button>
+            <button class="swatch" type="button" data-set-accent="#c8be82" style="background:#c8be82" aria-label="뮤트 버터 옐로우"></button>
+            <button class="swatch" type="button" data-set-accent="#86a7c8" style="background:#86a7c8" aria-label="스틸 블루"></button>
+            <button class="swatch" type="button" data-set-accent="#d4936a" style="background:#d4936a" aria-label="소프트 앰버"></button>
+            <button class="swatch" type="button" data-set-accent="#d2d6de" style="background:#d2d6de" aria-label="모노 실버"></button>
+            <input type="color" id="custom-accent-picker" value="#d4b46a" aria-label="직접 색상 선택" style="width:24px;height:24px;border:none;background:none;cursor:pointer;padding:0" />
           </div>
           <div class="dock-group">
             <span class="dock-label">열</span>
@@ -896,73 +969,65 @@
         <div class="grid" data-grid-section="projects">
           <a class="project featured" data-id="3z-creator" data-size="normal" href="./3z-creator/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="3Z Creator 3D 프린터 노즐 미니멀 오브젝트" width="800" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="3Z Creator 3D 프린터 노즐 미니멀 오브젝트" width="450" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>3Z Creator</strong>
-                <time class="updated-date" datetime="2026-12-18">Updated 2026-12-18</time>
-                <p>Bambu Lab A1 mini(180mm · No AMS)용 30초 워크벤치. 베드·브림 SVG 검사, 공차 계산·실측 저장, 비-AMS 색상별 플레이트 계획과 기초 세팅을 한곳에서 관리한다.</p>
-              </div>
+              <div class="title-row"><strong>3Z Creator</strong></div>
+              <time class="updated-date" datetime="2026-12-18">Updated 2026-12-18</time>
+              <p>Bambu Lab A1 mini(180mm · No AMS)용 30초 워크벤치. 베드·브림 SVG 검사, 공차 계산·실측 저장, 비-AMS 플레이트 계획과 기초 세팅.</p>
               <div class="meta">
-                <span class="tag green">A1 mini</span>
-                <span class="tag blue">3D Print</span>
-                <span class="tag">Workbench</span>
+                <span class="tag">A1 mini</span>
+                <span class="tag neutral">3D Print</span>
+                <span class="tag yellow">Workbench</span>
               </div>
             </div>
           </a>
 
           <a class="project featured" data-id="zerune-studio" data-size="normal" href="./zerune-studio/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/zerune-studio.jpg?v=20261219dark" alt="Zerune Studio 옵시디언 바이닐 오브젝트" width="800" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/zerune-studio.jpg?v=20261219dark" alt="Zerune Studio 옵시디언 바이닐 오브젝트" width="450" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>Zerune Studio</strong>
-                <time class="updated-date" datetime="2026-07-16">Updated 2026-07-16</time>
-                <p>콘셉트부터 Mureka 음악·이미지 프롬프트, 전체보기와 YouTube 복붙 입력까지 01–05 흐름으로 연결하는 제작 스튜디오.</p>
-              </div>
+              <div class="title-row"><strong>Zerune Studio</strong></div>
+              <time class="updated-date" datetime="2026-07-16">Updated 2026-07-16</time>
+              <p>콘셉트부터 Mureka 음악·이미지 프롬프트, 전체보기와 YouTube 복붙 입력까지 01–05 흐름으로 연결하는 제작 스튜디오.</p>
               <div class="meta">
                 <span class="tag">Music</span>
-                <span class="tag">YouTube</span>
-                <span class="tag">Remote</span>
+                <span class="tag neutral">YouTube</span>
+                <span class="tag neutral">Remote</span>
               </div>
             </div>
           </a>
 
           <a class="project featured" data-id="pupsters-hub" data-size="normal" href="./pupsters-hub/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark" alt="사고멍치 로블록스 허브 세라믹 강아지 오브젝트" width="800" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark" alt="사고멍치 로블록스 허브 세라믹 강아지 오브젝트" width="450" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>사고멍치 (Pupsters) · Roblox 게임 허브</strong>
-                <time class="updated-date" datetime="2026-12-19">Updated 2026-12-19</time>
-                <p>복구된 로블록스 강아지 타워디펜스 기획·브랜딩, 게임·UI 인수인계, SNS·브랜드, 수익화 리서치와 2D 작업본을 한곳에서 여는 통합 허브.</p>
-              </div>
+              <div class="title-row"><strong>사고멍치 · Roblox 허브</strong></div>
+              <time class="updated-date" datetime="2026-12-19">Updated 2026-12-19</time>
+              <p>복구된 로블록스 강아지 타워디펜스 기획·브랜딩, 게임·UI 인수인계, SNS·브랜드, 수익화 리서치와 2D 작업본 통합 허브.</p>
               <div class="meta">
-                <span class="tag green">Roblox</span>
-                <span class="tag">Pupsters Hub</span>
-                <span class="tag blue">Blueprint + Handoff</span>
+                <span class="tag">Roblox</span>
+                <span class="tag neutral">Pupsters</span>
+                <span class="tag neutral">Handoff</span>
               </div>
             </div>
           </a>
 
           <!-- CODEX:DATED-PROJECTS:START -->
 
-          <a class="project featured" data-id="pupsters-2d" data-size="normal" href="./20261026-pupsters-2d/index.html">
+          <a class="project" data-id="pupsters-2d" data-size="normal" href="./20261026-pupsters-2d/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark" alt="사고멍치 2D 최신 작업본 포슬린 발바닥 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark" alt="사고멍치 2D 최신 작업본 포슬린 발바닥 오브젝트" width="450" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>사고멍치 · 2D 최신 작업본</strong>
-                <time class="updated-date" datetime="2026-10-26">Updated 2026-10-26</time>
-                <p>작은 코의 강아지 6종, 몹 9종, 거실 배경과 UI 10개 화면. 선 두께 비교 기준과 다른 PC에서 이어서 작업할 파일을 정리한 최신본.</p>
-              </div>
+              <div class="title-row"><strong>사고멍치 · 2D 최신 작업본</strong></div>
+              <time class="updated-date" datetime="2026-10-26">Updated 2026-10-26</time>
+              <p>작은 코의 강아지 6종, 몹 9종, 거실 배경과 UI 10개 화면. 선 두께 비교 기준과 이어서 작업할 파일을 정리한 최신본.</p>
               <div class="meta">
-                <span class="tag blue">2D Assets</span>
-                <span class="tag">UI + Handoff</span>
+                <span class="tag">2D Assets</span>
+                <span class="tag neutral">UI Prototype</span>
               </div>
             </div>
           </a>
@@ -981,145 +1046,124 @@
         <div class="grid" data-grid-section="information">
           <a class="project featured" data-id="crossfit-makers" data-size="normal" href="./20261217-crossfit-makers-proposal/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark" alt="크로스핏 메이커스 옵시디언 케틀벨 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark" alt="크로스핏 메이커스 옵시디언 케틀벨 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>크로스핏 메이커스 발전 제안서</strong>
-                <time class="updated-date" datetime="2026-12-17">Updated 2026-12-17</time>
-                <p>건대 크로스핏 메이커스 운영·시설·브랜딩 7대 발전 제안서. 80분 통일 시간표·코치 분담, 굿즈 2트랙, 장비 5종, 텀블러 존, 위생·예산 로드맵과 카드뉴스 3장을 정리한다.</p>
-              </div>
+              <div class="title-row"><strong>크로스핏 메이커스 발전 제안서</strong></div>
+              <time class="updated-date" datetime="2026-12-17">Updated 2026-12-17</time>
+              <p>건대 크로스핏 메이커스 운영·시설·브랜딩 7대 발전 제안서. 시간표·코치 분담, 굿즈·장비·텀블러 존, 위생·예산 로드맵과 카드뉴스 3장.</p>
               <div class="meta">
-                <span class="tag">CrossFit Makers</span>
-                <span class="tag green">제안서 · 예산</span>
-                <span class="tag blue">카드뉴스 3장</span>
+                <span class="tag">CrossFit</span>
+                <span class="tag neutral">제안서 · 예산</span>
+                <span class="tag yellow">카드뉴스 3장</span>
               </div>
             </div>
           </a>
 
           <a class="project featured" data-id="moving-plan" data-size="normal" href="./20261201-moving-plan/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/moving-plan.jpg?v=20261219dark" alt="ZZEE 생활 장비 인벤토리 건축 큐브 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/moving-plan.jpg?v=20261219dark" alt="ZZEE 생활 장비 인벤토리 건축 큐브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>ZZEE 생활 · 장비 인벤토리</strong>
-                <time class="updated-date" datetime="2026-12-16">Updated 2026-12-16</time>
-                <p>이사 36·주방 25·위시 9·캠핑 33(총 103종) 통합 인벤토리. 패킹·예산 계산, 3D·실측 평면도와 A1 mini 설치 가이드까지 한곳에서 관리한다.</p>
-              </div>
+              <div class="title-row"><strong>ZZEE 생활 · 장비 인벤토리</strong></div>
+              <time class="updated-date" datetime="2026-12-16">Updated 2026-12-16</time>
+              <p>이사 36·주방 25·위시 9·캠핑 33(총 103종) 통합 인벤토리. 패킹·예산 계산, 3D·실측 평면도와 A1 mini 설치 가이드.</p>
               <div class="meta">
-                <span class="tag green">이사 · 주방 · 위시</span>
-                <span class="tag">캠핑 33</span>
-                <span class="tag blue">A1 mini · 평면도</span>
+                <span class="tag">이사 · 주방</span>
+                <span class="tag neutral">캠핑 33</span>
+                <span class="tag neutral">3D 평면도</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="wellness" data-size="normal" href="./wellness/index.html">
+          <a class="project" data-id="wellness" data-size="normal" href="./wellness/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/wellness.jpg?v=20261219dark" alt="ZZEE 영양제 프렙노트 앰버 글라스 보틀 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/wellness.jpg?v=20261219dark" alt="ZZEE 영양제 프렙노트 앰버 글라스 보틀 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>ZZEE 영양제 · 프렙노트</strong>
-                <time class="updated-date" datetime="2026-12-16">Updated 2026-12-16</time>
-                <p>영양제 루틴 8종(필수·선택·제외·통관 계산)과 1회 6끼 밀프렙 4레시피·쿠팡 장바구니를 한 화면에서 관리한다.</p>
-              </div>
+              <div class="title-row"><strong>ZZEE 영양제 · 프렙노트</strong></div>
+              <time class="updated-date" datetime="2026-12-16">Updated 2026-12-16</time>
+              <p>영양제 루틴 8종(필수·선택·제외·통관 계산)과 1회 6끼 밀프렙 4레시피·쿠팡 장바구니를 한 화면에서 관리한다.</p>
               <div class="meta">
-                <span class="tag green">영양제 8종</span>
-                <span class="tag">밀프렙 4종</span>
-                <span class="tag blue">쿠팡 장바구니</span>
+                <span class="tag">영양제 8종</span>
+                <span class="tag neutral">밀프렙 4종</span>
               </div>
             </div>
           </a>
 
           <a class="project" data-id="jireno-cube4" data-size="normal" href="./20261126-jireno-cube4/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/jireno-cube4.jpg?v=20261219dark" alt="제레노 CUBE4 미니 프로젝터 큐브 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/jireno-cube4.jpg?v=20261219dark" alt="제레노 CUBE4 미니 프로젝터 큐브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>제레노 CUBE4 크롬캐스트 자동 시작</strong>
-                <time class="updated-date" datetime="2026-11-26">Updated 2026-11-26</time>
-                <p>제레노 본체에 Projectivy를 설치하고 HDMI를 부팅 입력으로 여는 방법. USB가 안 보이거나 재부팅 후 홈으로 돌아올 때의 해결 순서.</p>
-              </div>
+              <div class="title-row"><strong>제레노 CUBE4 자동 시작</strong></div>
+              <time class="updated-date" datetime="2026-11-26">Updated 2026-11-26</time>
+              <p>제레노 본체에 Projectivy를 설치하고 HDMI를 부팅 입력으로 여는 방법과 문제 해결 순서.</p>
               <div class="meta">
-                <span class="tag blue">프로젝터</span>
-                <span class="tag">Chromecast</span>
+                <span class="tag">프로젝터</span>
+                <span class="tag neutral">Chromecast</span>
               </div>
             </div>
           </a>
 
           <!-- ZAE:MIGRATION:2026-11-24 -->
-          <a class="project featured" data-id="ai-migration" data-size="normal" href="./20261124-ai-migration/index.html">
+          <a class="project" data-id="ai-migration" data-size="normal" href="./20261124-ai-migration/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ai-migration.jpg?v=20261219dark" alt="AI 작업환경 마이그레이션 글라스 링 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ai-migration.jpg?v=20261219dark" alt="AI 작업환경 마이그레이션 글라스 링 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>AI 작업환경 마이그레이션 — 2026.11.24</strong>
-                <time class="updated-date" datetime="2026-11-24">Updated 2026-11-24</time>
-                <p>새 Windows PC로 옮기는 개인 스킬 15개·작업 규칙·설정 참고값. 설치 ZIP, 복원 요청문, 119개 스킬 도감과 플러그인 재연결 안내.</p>
-              </div>
+              <div class="title-row"><strong>AI 작업환경 마이그레이션</strong></div>
+              <time class="updated-date" datetime="2026-11-24">Updated 2026-11-24</time>
+              <p>새 Windows PC로 옮기는 개인 스킬 15개·작업 규칙·설치 ZIP·119개 스킬 도감과 복원 안내.</p>
               <div class="meta">
                 <span class="tag">Migration</span>
-                <span class="tag green">Skills · Memory</span>
-                <span class="tag blue">Windows</span>
+                <span class="tag neutral">Skills · Windows</span>
               </div>
             </div>
           </a>
           <!-- /ZAE:MIGRATION:2026-11-24 -->
 
-          <a class="project featured" data-id="ai-first-steps" data-size="normal" href="./ai-first-steps/index.html">
+          <a class="project" data-id="ai-first-steps" data-size="normal" href="./ai-first-steps/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ai-first-steps.jpg?v=20261219dark" alt="AI 첫걸음 크리스탈 스타 프리즘 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ai-first-steps.jpg?v=20261219dark" alt="AI 첫걸음 크리스탈 스타 프리즘 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>AI 첫걸음 — ChatGPT·Codex 입문 가이드</strong>
-                <time class="updated-date" datetime="2026-10-12">Updated 2026-10-12</time>
-                <p>앱 설치와 기본 설정부터 Ponytail·Graphify, 휴대폰 연결, 선택 플러그인과 스킬·메모리 활용까지. 복사용 요청문과 설정 파일을 함께 제공한다.</p>
-              </div>
+              <div class="title-row"><strong>AI 첫걸음 입문 가이드</strong></div>
+              <time class="updated-date" datetime="2026-10-12">Updated 2026-10-12</time>
+              <p>ChatGPT·Codex 설치와 기본 설정, Ponytail·Graphify, 휴대폰 연결과 스킬·메모리 활용 가이드.</p>
               <div class="meta">
                 <span class="tag">AI Guide</span>
-                <span class="tag green">ChatGPT · Codex</span>
-                <span class="tag blue">Setup</span>
+                <span class="tag neutral">Setup</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="design-effects" data-size="normal" href="./design-effects/index.html">
+          <a class="project" data-id="design-effects" data-size="normal" href="./design-effects/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/design-effects.jpg?v=20261219dark" alt="Design Effects Library 리퀴드 토러스 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/design-effects.jpg?v=20261219dark" alt="Design Effects Library 리퀴드 토러스 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>Design Effects Library</strong>
-                <time class="updated-date" datetime="2026-08-03">Updated 2026-08-03</time>
-                <p>GSAP·Motion·Lenis부터 Three.js·Rive·Liquid Glass·Liquid Logo까지 13개 디자인 효과를 직접 실행하고 사용법을 확인하는 인터랙티브 갤러리.</p>
-              </div>
+              <div class="title-row"><strong>Design Effects Library</strong></div>
+              <time class="updated-date" datetime="2026-08-03">Updated 2026-08-03</time>
+              <p>GSAP·Motion·Lenis부터 Three.js·Rive·Liquid Glass·Liquid Logo까지 13개 인터랙티브 효과 갤러리.</p>
               <div class="meta">
-                <span class="tag">Design</span>
-                <span class="tag blue">Motion</span>
-                <span class="tag green">WebGL</span>
+                <span class="tag">Motion</span>
+                <span class="tag neutral">WebGL</span>
               </div>
             </div>
           </a>
 
           <a class="project" data-id="haidilao" data-size="normal" href="./haidilao/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/haidilao.jpg?v=20261219dark" alt="하이디라오 세라믹 음양 그릇 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/haidilao.jpg?v=20261219dark" alt="하이디라오 세라믹 음양 그릇 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>Haidilao</strong>
-                <time class="updated-date" datetime="2026-07-07">Updated 2026-07-07</time>
-                <p>하이디라오 200% 즐기는 방법. 탕 조합, 소스바, 추천 재료, 수타면과 VIP 팁까지 정리한다.</p>
-              </div>
+              <div class="title-row"><strong>Haidilao</strong></div>
+              <time class="updated-date" datetime="2026-07-07">Updated 2026-07-07</time>
+              <p>하이디라오 200% 즐기는 방법. 탕 조합, 소스바, 추천 재료, 수타면과 VIP 팁까지 정리한다.</p>
               <div class="meta">
-                <span class="tag">Hot Pot</span>
                 <span class="tag">Guide</span>
-                <span class="tag">Food</span>
+                <span class="tag neutral">Hot Pot</span>
               </div>
             </div>
           </a>
@@ -1133,56 +1177,47 @@
           <span class="section-count"></span>
         </div>
         <div class="grid" data-grid-section="travel">
-          <a class="project featured" data-id="travel-sapporo" data-size="normal" href="./travel/sapporo-april-3n4d/index.html">
+          <a class="project" data-id="travel-sapporo" data-size="normal" href="./travel/sapporo-april-3n4d/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/travel-sapporo.jpg?v=20261219dark" alt="삿포로 크리스탈 눈꽃 프리즘 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/travel-sapporo.jpg?v=20261219dark" alt="삿포로 크리스탈 눈꽃 프리즘 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>삿포로·비에이·오타루 3박 4일</strong>
-                <time class="updated-date" datetime="2026-08-31">Updated 2026-08-31</time>
-                <p>4월 22–25일 항공·JR·맛집·비에이 투어·오타루 일직선 산책을 이미지와 함께 정리한 홋카이도 일정.</p>
-              </div>
+              <div class="title-row"><strong>삿포로·비에이·오타루 3박 4일</strong></div>
+              <time class="updated-date" datetime="2026-08-31">Updated 2026-08-31</time>
+              <p>4월 22–25일 항공·JR·맛집·비에이 투어·오타루 일직선 산책을 이미지와 함께 정리한 홋카이도 일정.</p>
               <div class="meta">
-                <span class="tag blue">Travel</span>
                 <span class="tag">Sapporo</span>
-                <span class="tag green">Itinerary</span>
+                <span class="tag neutral">Itinerary</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="travel-gangneung" data-size="normal" href="./travel/gangneung-2026-08-29-30/index.html">
+          <a class="project" data-id="travel-gangneung" data-size="normal" href="./travel/gangneung-2026-08-29-30/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/travel-gangneung.jpg?v=20261219dark" alt="강릉 딥틸 글라스 파도 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/travel-gangneung.jpg?v=20261219dark" alt="강릉 딥틸 글라스 파도 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>강릉 1박 2일 여행 가이드</strong>
-                <time class="updated-date" datetime="2026-08-20">Updated 2026-08-20</time>
-                <p>컨피네스 오션 스위트를 기준으로 바다·식사·시장 회 야식·바다뷰 카페와 준비물을 시간대별로 정리한 4인 여행 계획.</p>
-              </div>
+              <div class="title-row"><strong>강릉 1박 2일 여행 가이드</strong></div>
+              <time class="updated-date" datetime="2026-08-20">Updated 2026-08-20</time>
+              <p>컨피네스 오션 스위트를 기준으로 바다·식사·시장 회 야식·바다뷰 카페와 준비물을 정리한 4인 일정.</p>
               <div class="meta">
-                <span class="tag blue">Travel</span>
                 <span class="tag">Gangneung</span>
-                <span class="tag green">Itinerary</span>
+                <span class="tag neutral">Itinerary</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="travel-chungju" data-size="normal" href="./travel/chungju-1-night-trip/index.html">
+          <a class="project" data-id="travel-chungju" data-size="normal" href="./travel/chungju-1-night-trip/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/travel-chungju.jpg?v=20261219dark" alt="충주 로우폴리 산봉우리 랜턴 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/travel-chungju.jpg?v=20261219dark" alt="충주 로우폴리 산봉우리 랜턴 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>충주 1박 여행 선택지</strong>
-                <time class="updated-date" datetime="2026-08-20">Updated 2026-08-20</time>
-                <p>계곡·수안보 온천·차박 후보와 충주 맛집·호수뷰 카페를 비교하고, 수주팔봉 중심의 다음 여행 피드백까지 담은 2인 일정.</p>
-              </div>
+              <div class="title-row"><strong>충주 1박 여행 선택지</strong></div>
+              <time class="updated-date" datetime="2026-08-20">Updated 2026-08-20</time>
+              <p>계곡·수안보 온천·차박 후보와 충주 맛집·호수뷰 카페, 수주팔봉 중심의 2인 일정.</p>
               <div class="meta">
-                <span class="tag blue">Travel</span>
                 <span class="tag">Chungju</span>
-                <span class="tag green">Camping</span>
+                <span class="tag neutral">Camping</span>
               </div>
             </div>
           </a>
@@ -1198,108 +1233,90 @@
         <div class="grid" data-grid-section="entertainment">
           <a class="project featured" data-id="ossescape" data-size="normal" href="./20260915-ossescape/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ossescape.jpg?v=20261219dark" alt="OSSE Escape 옵시디언 황동 열쇠 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ossescape.jpg?v=20261219dark" alt="OSSE Escape 옵시디언 황동 열쇠 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>OSSE Inc. · Escape from OSSE</strong>
-                <time class="updated-date" datetime="2026-09-15">Updated 2026-09-15</time>
-                <p>야근 후 돌아온 회사에서 단서를 조사하고 퍼즐과 보스전을 해결하는 포인트 앤 클릭 호러 어드벤처. 저장·이어하기와 터치 조작을 지원한다.</p>
-              </div>
+              <div class="title-row"><strong>Escape from OSSE</strong></div>
+              <time class="updated-date" datetime="2026-09-15">Updated 2026-09-15</time>
+              <p>야근 후 돌아온 회사에서 단서를 조사하고 퍼즐과 보스전을 해결하는 포인트 앤 클릭 호러 어드벤처.</p>
               <div class="meta">
-                <span class="tag blue">Horror Game</span>
-                <span class="tag">Point &amp; Click</span>
-                <span class="tag green">OSSE</span>
+                <span class="tag">Horror Game</span>
+                <span class="tag neutral">Point &amp; Click</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="cyberpunk2077" data-size="normal" href="./20260728-cyberpunk2077-build-tier/index.html">
+          <a class="project" data-id="cyberpunk2077" data-size="normal" href="./20260728-cyberpunk2077-build-tier/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/cyberpunk2077.jpg?v=20261219dark" alt="사이버펑크 2077 써멀 카타나 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/cyberpunk2077.jpg?v=20261219dark" alt="사이버펑크 2077 써멀 카타나 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>사이버펑크 2077 빌드 티어 연구소</strong>
-                <time class="updated-date" datetime="2026-07-28">Updated 2026-07-28</time>
-                <p>38개 빌드를 A–F 티어·가로 난이도로 비교하고, 공략별 최종 특성·사이버웨어 화면과 무기·장비 썸네일·획득처까지 정리한 전투 지도.</p>
-              </div>
+              <div class="title-row"><strong>사이버펑크 2077 빌드 티어</strong></div>
+              <time class="updated-date" datetime="2026-07-28">Updated 2026-07-28</time>
+              <p>38개 빌드를 A–F 티어·난이도로 비교하고 최종 특성·사이버웨어·무기 획득처까지 정리한 전투 지도.</p>
               <div class="meta">
-                <span class="tag blue">Cyberpunk 2077</span>
-                <span class="tag">Build Guide</span>
-                <span class="tag green">Tier List</span>
+                <span class="tag">Cyberpunk</span>
+                <span class="tag neutral">Tier List</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="pokemon-entry-book" data-size="normal" href="./pokemon-entry-book/index.html">
+          <a class="project" data-id="pokemon-entry-book" data-size="normal" href="./pokemon-entry-book/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pokemon-entry-book.jpg?v=20261219dark" alt="POKÉMON ENTRY BOOK 메탈릭 캡처 스피어 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pokemon-entry-book.jpg?v=20261219dark" alt="POKÉMON ENTRY BOOK 메탈릭 캡처 스피어 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>POKÉMON ENTRY BOOK</strong>
-                <time class="updated-date" datetime="2026-08-13">Updated 2026-08-13</time>
-                <p>세대와 버전별 6마리 엔트리, 종족값·성격·특성·기술 습득법과 운용 팁을 한눈에 보는 포켓몬 팀 가이드.</p>
-              </div>
+              <div class="title-row"><strong>POKÉMON ENTRY BOOK</strong></div>
+              <time class="updated-date" datetime="2026-08-13">Updated 2026-08-13</time>
+              <p>세대와 버전별 6마리 엔트리, 종족값·성격·특성·기술 습득법과 운용 팁을 한눈에 보는 팀 가이드.</p>
               <div class="meta">
-                <span class="tag blue">Pokemon</span>
-                <span class="tag">Team Guide</span>
-                <span class="tag green">Move Plan</span>
+                <span class="tag">Pokemon</span>
+                <span class="tag neutral">Team Guide</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="ikkimanbo-guide" data-size="normal" href="./ikkimanbo-guide/index.html">
+          <a class="project" data-id="ikkimanbo-guide" data-size="normal" href="./ikkimanbo-guide/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ikkimanbo-guide.jpg?v=20261219dark" alt="이끼만보 유리 테라리움 오브 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ikkimanbo-guide.jpg?v=20261219dark" alt="이끼만보 유리 테라리움 오브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>이끼만보 제작·구매 가이드</strong>
-                <time class="updated-date" datetime="2026-08-15">Updated 2026-08-15</time>
-                <p>잠만보 저금통으로 이끼 테라리움을 만드는 재료·가격·네이버쇼핑 링크와 동굴형 수조 제작 순서를 한눈에 정리한 가이드.</p>
-              </div>
+              <div class="title-row"><strong>이끼만보 제작·구매 가이드</strong></div>
+              <time class="updated-date" datetime="2026-08-15">Updated 2026-08-15</time>
+              <p>잠만보 저금통으로 이끼 테라리움을 만드는 재료·가격·쇼핑 링크와 동굴형 수조 제작 순서.</p>
               <div class="meta">
-                <span class="tag blue">Pokemon</span>
-                <span class="tag green">Terrarium</span>
-                <span class="tag">DIY Guide</span>
+                <span class="tag">Terrarium</span>
+                <span class="tag neutral">DIY Guide</span>
               </div>
             </div>
           </a>
 
-          <a class="project featured" data-id="pokemon-pocket-meta" data-size="normal" href="./pokemon-pocket-meta/index.html">
+          <a class="project" data-id="pokemon-pocket-meta" data-size="normal" href="./pokemon-pocket-meta/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pokemon-pocket-meta.jpg?v=20261219dark" alt="Pokémon TCG Pocket 홀로그래픽 카드 슬랩 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pokemon-pocket-meta.jpg?v=20261219dark" alt="Pokémon TCG Pocket 홀로그래픽 카드 슬랩 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>Pokémon TCG Pocket 타입별 BEST 8</strong>
-                <time class="updated-date" datetime="2026-08-15">Updated 2026-08-15</time>
-                <p>B4 Standard 승률로 고른 타입별 추천 덱, 한·영 20장 리스트와 A시리즈 복귀 유저용 팩 우선순위 가이드.</p>
-              </div>
+              <div class="title-row"><strong>Pokémon TCG Pocket BEST 8</strong></div>
+              <time class="updated-date" datetime="2026-08-15">Updated 2026-08-15</time>
+              <p>B4 Standard 승률로 고른 타입별 추천 덱, 한·영 20장 리스트와 A시리즈 복귀 유저용 팩 우선순위.</p>
               <div class="meta">
-                <span class="tag blue">Pokemon Pocket</span>
-                <span class="tag">Deck Guide</span>
-                <span class="tag green">Meta</span>
+                <span class="tag">Pocket</span>
+                <span class="tag neutral">Deck Meta</span>
               </div>
             </div>
           </a>
 
           <a class="project" data-id="pokemon-raid-summary" data-size="normal" href="./pokemon-raid-type-summary.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pokemon-raid-summary.jpg?v=20261219dark" alt="Pokemon Raid Type Summary 크리스탈 팔면체 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pokemon-raid-summary.jpg?v=20261219dark" alt="Pokemon Raid Type Summary 크리스탈 팔면체 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div>
-                <strong>Pokemon Raid Type Summary</strong>
-                <time class="updated-date" datetime="2026-07-16">Updated 2026-07-16</time>
-                <p>포켓몬 GO 타입별 레이드 상위 후보. 메가/특수, 레이드, 일반, 비레거시 추천을 이미지와 종합 점수로 비교한다.</p>
-              </div>
+              <div class="title-row"><strong>Pokemon Raid Type Summary</strong></div>
+              <time class="updated-date" datetime="2026-07-16">Updated 2026-07-16</time>
+              <p>포켓몬 GO 타입별 레이드 상위 후보. 메가/특수, 레이드, 일반, 비레거시 추천 종합 비교.</p>
               <div class="meta">
-                <span class="tag blue">Pokemon</span>
-                <span class="tag blue">Raid</span>
-                <span class="tag blue">Type</span>
+                <span class="tag">Pokemon GO</span>
+                <span class="tag neutral">Raid Type</span>
               </div>
             </div>
           </a>
@@ -1352,7 +1369,7 @@
             <div class="field">
               <label for="edit-size">위젯 크기</label>
               <select id="edit-size">
-                <option value="normal">1×1 기본</option>
+                <option value="normal">1×1 정사각 기본</option>
                 <option value="wide">2×1 와이드</option>
                 <option value="compact">미니 컴팩트</option>
               </select>
@@ -1363,7 +1380,7 @@
             <input type="text" id="edit-tags" placeholder="예: Roblox, Design, Guide" />
           </div>
           <div class="field">
-            <label for="edit-thumb">썸네일 이미지 (경로/URL 또는 파일 업로드 / 아래 프리셋 선택)</label>
+            <label for="edit-thumb">정사각 썸네일 (경로/URL 또는 파일 업로드 / 아래 프리셋 선택)</label>
             <div class="thumb-preview-row">
               <img class="thumb-preview" id="edit-thumb-preview" src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="썸네일 미리보기" />
               <div style="flex:1;display:grid;gap:6px">
@@ -1371,7 +1388,7 @@
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button class="pill-btn sm" type="button" id="btn-upload-thumb">내 이미지 업로드</button>
                   <input type="file" id="upload-thumb-input" accept="image/*" hidden />
-                  <label class="toggle-chip"><input type="checkbox" id="edit-featured" /> 강조 테두리</label>
+                  <label class="toggle-chip"><input type="checkbox" id="edit-featured" /> 노랑 포인트 점</label>
                   <label class="toggle-chip"><input type="checkbox" id="edit-hidden" /> 숨기기</label>
                 </div>
               </div>
@@ -1391,6 +1408,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./assets/index-editor.js?v=20261219dark" defer></script>
+    <script src="./assets/index-editor.js?v=20261219slate" defer></script>
   </body>
 </html>

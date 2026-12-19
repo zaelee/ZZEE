@@ -1,10 +1,10 @@
 (() => {
-  const STORAGE_KEY = "zzee:index-studio:v2-dark";
+  const STORAGE_KEY = "zzee:index-studio:v3-slate";
   const SECTIONS = ["projects", "information", "travel", "entertainment"];
-  const DARK_THEMES = new Set(["obsidian", "graphite", "midnight", "espresso"]);
+  const DARK_THEMES = new Set(["slate", "obsidian", "deepblue", "charcoal"]);
   const SIZE_CYCLE = ["normal", "wide", "compact"];
   const SIZE_LABEL = { normal: "1×1", wide: "2×1", compact: "미니" };
-  const TAG_COLORS = ["", "blue", "green"];
+  const TAG_COLORS = ["", "neutral", "neutral"];
 
   const PRESET_THUMBS = [
     "./assets/index-thumbs/3z-creator.jpg?v=20261219dark",
@@ -62,7 +62,7 @@
         const timeEl = el.querySelector("time.updated-date");
         const tags = Array.from(el.querySelectorAll(".meta .tag")).map((t) => ({
           label: t.textContent.trim(),
-          tone: t.classList.contains("green") ? "green" : t.classList.contains("blue") ? "blue" : "",
+          tone: t.classList.contains("yellow") ? "yellow" : t.classList.contains("neutral") ? "neutral" : "",
         }));
         cards.push({
           id: el.dataset.id || `${section}-${idx}`,
@@ -83,9 +83,9 @@
     return {
       siteTitle: document.getElementById("site-title")?.textContent.trim() || "ZZEE",
       siteLead: document.getElementById("site-lead")?.textContent.trim() || "",
-      theme: "obsidian",
-      accent: "#ff6b35",
-      cols: "3",
+      theme: "slate",
+      accent: "#d4b46a",
+      cols: "4",
       radius: "md",
       showThumbs: true,
       showDesc: true,
@@ -135,11 +135,11 @@
 
   const applyThemeSettings = () => {
     const html = document.documentElement;
-    if (!DARK_THEMES.has(state.theme)) state.theme = "obsidian";
+    if (!DARK_THEMES.has(state.theme)) state.theme = "slate";
     html.dataset.theme = state.theme;
     html.dataset.radius = state.radius || "md";
-    html.dataset.cols = String(state.cols || "3");
-    html.style.setProperty("--accent", state.accent || "#ff6b35");
+    html.dataset.cols = String(state.cols || "4");
+    html.style.setProperty("--accent", state.accent || "#d4b46a");
 
     document.body.classList.toggle("hide-thumbs", !state.showThumbs);
     document.body.classList.toggle("hide-desc", !state.showDesc);
@@ -204,19 +204,16 @@
         <button class="card-ctrl-btn" type="button" data-action="hide" title="숨김 전환">${card.hidden ? "보임" : "숨김"}</button>
       </div>
       <div class="project-thumb">
-        <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(card.title)} 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+        <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(card.title)} 썸네일" width="450" height="450" loading="lazy" decoding="async" />
       </div>
       <div class="project-body">
-        <div>
-          <strong>${escapeHtml(card.title)}</strong>
-          ${dateHtml}
-          <p>${escapeHtml(card.description)}</p>
-        </div>
+        <div class="title-row"><strong>${escapeHtml(card.title)}</strong></div>
+        ${dateHtml}
+        <p>${escapeHtml(card.description)}</p>
         <div class="meta">${tagsHtml}</div>
       </div>
     `;
 
-    // Prevent navigation in edit mode & handle control buttons
     a.addEventListener("click", (e) => {
       const ctrl = e.target.closest("[data-action]");
       if (ctrl) {
@@ -231,7 +228,6 @@
       }
     });
 
-    // Drag & Drop
     a.addEventListener("dragstart", (e) => {
       if (!editMode) return;
       draggedCardId = card.id;
@@ -348,7 +344,6 @@
     }
   };
 
-  // Drop on empty section grid
   document.querySelectorAll("[data-grid-section]").forEach((grid) => {
     grid.addEventListener("dragover", (e) => {
       if (!editMode || !draggedCardId) return;
@@ -402,7 +397,7 @@
           thumb: PRESET_THUMBS[0],
           tags: [{ label: "Custom", tone: "" }],
           size: "normal",
-          featured: true,
+          featured: false,
           hidden: false,
         }
       : state.cards.find((c) => c.id === cardId);
@@ -432,7 +427,7 @@
     if (thumbInput.value.trim()) thumbPreview.src = thumbInput.value.trim();
   });
 
-  // Local image upload -> downscale to 800x450 JPEG for clean localStorage storage
+  // Local image upload -> center-crop to crisp 600x600 square JPEG
   const uploadBtn = document.getElementById("btn-upload-thumb");
   const uploadInput = document.getElementById("upload-thumb-input");
   uploadBtn?.addEventListener("click", () => uploadInput?.click());
@@ -444,19 +439,18 @@
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement("canvas");
-        const w = 800;
-        const h = 450;
-        canvas.width = w;
-        canvas.height = h;
+        const side = 600;
+        canvas.width = side;
+        canvas.height = side;
         const ctx = canvas.getContext("2d");
-        const scale = Math.max(w / img.width, h / img.height);
+        const scale = Math.max(side / img.width, side / img.height);
         const sw = img.width * scale;
         const sh = img.height * scale;
-        ctx.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        ctx.drawImage(img, (side - sw) / 2, (side - sh) / 2, sw, sh);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
         thumbInput.value = dataUrl;
         thumbPreview.src = dataUrl;
-        showToast("이미지를 800×450 썸네일로 최적화했습니다.");
+        showToast("이미지를 600×600 정사각 썸네일로 최적화했습니다.");
       };
       img.src = String(reader.result);
     };
@@ -513,7 +507,6 @@
   document.getElementById("modal-close-btn")?.addEventListener("click", () => modal.close());
   document.getElementById("modal-cancel-btn")?.addEventListener("click", () => modal.close());
 
-  // Edit mode toggle & inline title/lead editing
   const toggleBtn = document.getElementById("toggle-edit-btn");
   const titleEl = document.getElementById("site-title");
   const leadEl = document.getElementById("site-lead");
@@ -545,7 +538,6 @@
     saveState();
   });
 
-  // Search & Section Filters
   document.getElementById("index-search")?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";
     renderCards();
@@ -559,7 +551,6 @@
     });
   });
 
-  // Dock theme & layout controls
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.theme = btn.dataset.setTheme;
@@ -613,7 +604,6 @@
 
   document.getElementById("btn-add-widget")?.addEventListener("click", () => openCardModal(null));
 
-  // Export / Import JSON
   document.getElementById("btn-export-json")?.addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -648,7 +638,6 @@
     importInput.value = "";
   });
 
-  // Export clean standalone HTML with current edits baked in
   document.getElementById("btn-export-html")?.addEventListener("click", () => {
     const prevEdit = editMode;
     if (prevEdit) setEditMode(false);
@@ -682,7 +671,6 @@
     showToast("기본 인덱스 상태로 복원했습니다.");
   });
 
-  // Initial render
   applyThemeSettings();
   renderCards();
 })();
