@@ -1,32 +1,33 @@
 (() => {
-  const STORAGE_KEY = "zzee:index-studio:v1";
+  const STORAGE_KEY = "zzee:index-studio:v2-dark";
   const SECTIONS = ["projects", "information", "travel", "entertainment"];
+  const DARK_THEMES = new Set(["obsidian", "graphite", "midnight", "espresso"]);
   const SIZE_CYCLE = ["normal", "wide", "compact"];
   const SIZE_LABEL = { normal: "1×1", wide: "2×1", compact: "미니" };
   const TAG_COLORS = ["", "blue", "green"];
 
   const PRESET_THUMBS = [
-    "./assets/index-thumbs/3z-creator.jpg",
-    "./assets/index-thumbs/zerune-studio.jpg",
-    "./assets/index-thumbs/pupsters-hub.jpg",
-    "./assets/index-thumbs/pupsters-2d.jpg",
-    "./assets/index-thumbs/crossfit-makers.jpg",
-    "./assets/index-thumbs/moving-plan.jpg",
-    "./assets/index-thumbs/wellness.jpg",
-    "./assets/index-thumbs/jireno-cube4.jpg",
-    "./assets/index-thumbs/ai-migration.jpg",
-    "./assets/index-thumbs/ai-first-steps.jpg",
-    "./assets/index-thumbs/design-effects.jpg",
-    "./assets/index-thumbs/haidilao.jpg",
-    "./assets/index-thumbs/travel-sapporo.jpg",
-    "./assets/index-thumbs/travel-gangneung.jpg",
-    "./assets/index-thumbs/travel-chungju.jpg",
-    "./assets/index-thumbs/ossescape.jpg",
-    "./assets/index-thumbs/cyberpunk2077.jpg",
-    "./assets/index-thumbs/pokemon-entry-book.jpg",
-    "./assets/index-thumbs/ikkimanbo-guide.jpg",
-    "./assets/index-thumbs/pokemon-pocket-meta.jpg",
-    "./assets/index-thumbs/pokemon-raid-summary.jpg",
+    "./assets/index-thumbs/3z-creator.jpg?v=20261219dark",
+    "./assets/index-thumbs/zerune-studio.jpg?v=20261219dark",
+    "./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark",
+    "./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark",
+    "./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark",
+    "./assets/index-thumbs/moving-plan.jpg?v=20261219dark",
+    "./assets/index-thumbs/wellness.jpg?v=20261219dark",
+    "./assets/index-thumbs/jireno-cube4.jpg?v=20261219dark",
+    "./assets/index-thumbs/ai-migration.jpg?v=20261219dark",
+    "./assets/index-thumbs/ai-first-steps.jpg?v=20261219dark",
+    "./assets/index-thumbs/design-effects.jpg?v=20261219dark",
+    "./assets/index-thumbs/haidilao.jpg?v=20261219dark",
+    "./assets/index-thumbs/travel-sapporo.jpg?v=20261219dark",
+    "./assets/index-thumbs/travel-gangneung.jpg?v=20261219dark",
+    "./assets/index-thumbs/travel-chungju.jpg?v=20261219dark",
+    "./assets/index-thumbs/ossescape.jpg?v=20261219dark",
+    "./assets/index-thumbs/cyberpunk2077.jpg?v=20261219dark",
+    "./assets/index-thumbs/pokemon-entry-book.jpg?v=20261219dark",
+    "./assets/index-thumbs/ikkimanbo-guide.jpg?v=20261219dark",
+    "./assets/index-thumbs/pokemon-pocket-meta.jpg?v=20261219dark",
+    "./assets/index-thumbs/pokemon-raid-summary.jpg?v=20261219dark",
   ];
 
   // Protected shortcut (zoney)
@@ -82,7 +83,7 @@
     return {
       siteTitle: document.getElementById("site-title")?.textContent.trim() || "ZZEE",
       siteLead: document.getElementById("site-lead")?.textContent.trim() || "",
-      theme: "paper",
+      theme: "obsidian",
       accent: "#ff6b35",
       cols: "3",
       radius: "md",
@@ -134,7 +135,8 @@
 
   const applyThemeSettings = () => {
     const html = document.documentElement;
-    html.dataset.theme = state.theme || "paper";
+    if (!DARK_THEMES.has(state.theme)) state.theme = "obsidian";
+    html.dataset.theme = state.theme;
     html.dataset.radius = state.radius || "md";
     html.dataset.cols = String(state.cols || "3");
     html.style.setProperty("--accent", state.accent || "#ff6b35");

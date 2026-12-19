@@ -1,72 +1,57 @@
 <!doctype html>
-<html lang="ko" data-theme="paper" data-radius="md" data-cols="3">
+<html lang="ko" data-theme="obsidian" data-radius="md" data-cols="3">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050507" />
     <title>ZZEE Project Index</title>
     <meta name="description" content="ZZEE workspace project index." />
     <style>
       :root {
-        --bg: #f6f6f1;
-        --surface: #ffffff;
-        --surface-soft: #faf9f5;
-        --ink: #171715;
-        --muted: #6c7068;
-        --line: rgba(23, 23, 21, 0.09);
-        --line-strong: rgba(23, 23, 21, 0.18);
+        --bg: #050507;
+        --surface: #0b0c0f;
+        --surface-soft: #13151a;
+        --ink: #f4f5f7;
+        --muted: #828691;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.17);
         --accent: #ff6b35;
-        --green: #3f7a4c;
-        --blue: #2d6c8c;
+        --green: #69c287;
+        --blue: #6fb8e0;
         --radius: 16px;
         --cols: 3;
-        --shadow-sm: 0 1px 2px rgba(17, 17, 15, 0.04);
-        --shadow-md: 0 14px 34px rgba(17, 17, 15, 0.08);
+        --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+        --shadow-md: 0 22px 48px rgba(0, 0, 0, 0.65);
         font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         color: var(--ink);
         background: var(--bg);
+        color-scheme: dark;
         -webkit-font-smoothing: antialiased;
       }
 
-      html[data-theme="pure"] {
-        --bg: #fafafa;
-        --surface: #ffffff;
-        --surface-soft: #f4f4f5;
-        --ink: #111113;
-        --muted: #696972;
-        --line: rgba(17, 17, 19, 0.08);
-        --line-strong: rgba(17, 17, 19, 0.16);
-      }
-
-      html[data-theme="sand"] {
-        --bg: #f2ede3;
-        --surface: #fbf9f4;
-        --surface-soft: #ece5d8;
-        --ink: #1e1b18;
-        --muted: #70675c;
-        --line: rgba(30, 27, 24, 0.09);
-        --line-strong: rgba(30, 27, 24, 0.18);
-      }
-
-      html[data-theme="mist"] {
-        --bg: #eff3f6;
-        --surface: #ffffff;
-        --surface-soft: #e6ecf1;
-        --ink: #141a21;
-        --muted: #5d6a78;
-        --line: rgba(20, 26, 33, 0.08);
-        --line-strong: rgba(20, 26, 33, 0.16);
-      }
-
-      html[data-theme="night"] {
-        --bg: #121316;
-        --surface: #1b1d22;
-        --surface-soft: #23262d;
+      html[data-theme="graphite"] {
+        --bg: #0e1014;
+        --surface: #15181e;
+        --surface-soft: #1e222b;
         --ink: #f3f4f6;
-        --muted: #98a0ad;
-        --line: rgba(255, 255, 255, 0.09);
-        --line-strong: rgba(255, 255, 255, 0.2);
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.45);
+        --muted: #8e94a0;
+      }
+
+      html[data-theme="midnight"] {
+        --bg: #060912;
+        --surface: #0c1220;
+        --surface-soft: #141d31;
+        --ink: #eef3fb;
+        --muted: #7f8ea8;
+      }
+
+      html[data-theme="espresso"] {
+        --bg: #0a0807;
+        --surface: #13100e;
+        --surface-soft: #1d1916;
+        --ink: #f5f1ec;
+        --muted: #938a80;
       }
 
       html[data-radius="sm"] { --radius: 8px; }
@@ -93,7 +78,7 @@
       .shell {
         width: min(1160px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 32px 0 80px;
+        padding: 36px 0 84px;
       }
 
       /* Topbar & Header */
@@ -109,18 +94,18 @@
 
       .brand-col h1 {
         margin: 0;
-        font-size: clamp(34px, 5vw, 56px);
+        font-size: clamp(32px, 4.6vw, 52px);
         font-weight: 800;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.045em;
         line-height: 0.96;
       }
 
       .brand-col .lead {
         margin: 10px 0 0;
-        max-width: 560px;
+        max-width: 520px;
         color: var(--muted);
-        font-size: 15px;
-        line-height: 1.6;
+        font-size: 14px;
+        line-height: 1.65;
       }
 
       .index-date {
@@ -128,8 +113,8 @@
         margin-top: 8px;
         color: var(--muted);
         font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
+        font-weight: 600;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
       }
 
@@ -147,7 +132,7 @@
       }
 
       .search-input {
-        width: 210px;
+        width: 205px;
         height: 36px;
         padding: 0 12px 0 34px;
         border: 1px solid var(--line-strong);
@@ -158,10 +143,12 @@
         transition: border-color 160ms ease, width 180ms ease, box-shadow 160ms ease;
       }
 
+      .search-input::placeholder { color: var(--muted); }
+
       .search-input:focus {
-        width: 245px;
+        width: 240px;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
       }
 
       .search-icon {
@@ -189,7 +176,7 @@
       }
 
       .pill-btn:hover {
-        border-color: var(--accent);
+        border-color: rgba(255, 255, 255, 0.38);
         transform: translateY(-1px);
       }
 
@@ -241,9 +228,9 @@
         background: transparent;
         color: var(--muted);
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
-        transition: background 140ms ease, color 140ms ease;
+        transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
       }
 
       .filter-pill:hover {
@@ -252,18 +239,17 @@
       }
 
       .filter-pill[aria-pressed="true"] {
-        background: var(--surface);
+        background: var(--surface-soft);
         border-color: var(--line-strong);
         color: var(--ink);
-        box-shadow: var(--shadow-sm);
       }
 
-      /* Customizer Dock (Visible only in Edit Mode) */
+      /* Customizer Dock */
       .editor-dock {
         display: none;
         margin-top: 16px;
         padding: 16px 18px;
-        border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
         border-radius: 16px;
         background: var(--surface);
         box-shadow: var(--shadow-md);
@@ -290,8 +276,8 @@
 
       .dock-label {
         font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.05em;
+        font-weight: 700;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--muted);
         margin-right: 2px;
@@ -309,7 +295,7 @@
 
       .swatch:hover { transform: scale(1.12); }
       .swatch.is-active {
-        border-color: var(--ink);
+        border-color: #fff;
         box-shadow: 0 0 0 2px var(--surface) inset;
       }
 
@@ -323,7 +309,7 @@
         border-radius: 999px;
         background: var(--surface-soft);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
         user-select: none;
       }
@@ -337,7 +323,7 @@
 
       /* Sections */
       .section {
-        margin-top: 34px;
+        margin-top: 38px;
       }
 
       .section.is-hidden {
@@ -354,23 +340,23 @@
 
       .section-head h2 {
         margin: 0;
-        font-size: 18px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
       }
 
       .section-head .section-sub {
         color: var(--muted);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
       }
 
       .section-count {
         margin-left: auto;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--muted);
       }
 
@@ -380,16 +366,16 @@
         align-items: center;
         justify-content: center;
         padding: 0 8px;
-        border: 1px solid var(--ink);
+        border: 1px solid var(--line-strong);
         border-radius: 999px;
-        background: var(--ink);
-        color: var(--bg);
+        background: var(--surface-soft);
+        color: var(--ink);
         font-size: 10px;
-        font-weight: 900;
+        font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: lowercase;
         cursor: pointer;
-        transition: transform 140ms ease, background 140ms ease;
+        transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
       }
 
       .section-shortcut:hover,
@@ -427,23 +413,23 @@
         background: var(--surface);
         text-decoration: none;
         box-shadow: var(--shadow-sm);
-        transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+        transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 220ms ease;
       }
 
       .project:hover {
-        border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+        border-color: rgba(255, 255, 255, 0.24);
         box-shadow: var(--shadow-md);
         transform: translateY(-3px);
       }
 
       .project:focus-visible {
         border-color: var(--accent);
-        outline: 3px solid color-mix(in srgb, var(--accent) 25%, transparent);
+        outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
         outline-offset: 2px;
       }
 
       .project.featured {
-        border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+        border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
       }
 
       .project.is-hidden-card {
@@ -452,8 +438,8 @@
 
       body.edit-mode .project.is-hidden-card {
         display: flex;
-        opacity: 0.45;
-        filter: grayscale(0.6);
+        opacity: 0.4;
+        filter: grayscale(0.8);
       }
 
       body.edit-mode .project {
@@ -467,7 +453,7 @@
 
       body.edit-mode .project.drop-target {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
       }
 
       /* Widget Sizes */
@@ -480,7 +466,7 @@
         width: 48%;
         flex-shrink: 0;
         aspect-ratio: auto;
-        min-height: 190px;
+        min-height: 184px;
         border-bottom: none;
         border-right: 1px solid var(--line);
       }
@@ -491,8 +477,8 @@
       }
 
       .project[data-size="compact"] .project-thumb {
-        width: 96px;
-        height: 96px;
+        width: 92px;
+        height: 92px;
         flex-shrink: 0;
         aspect-ratio: 1 / 1;
         margin: 12px 0 12px 12px;
@@ -511,14 +497,14 @@
         overflow: hidden;
       }
 
-      /* Thumbnail */
+      /* Thumbnail — pure obsidian void studio frame */
       .project-thumb {
         position: relative;
         width: 100%;
         aspect-ratio: 16 / 9;
         overflow: hidden;
         border-bottom: 1px solid var(--line);
-        background: var(--surface-soft);
+        background: #050507;
       }
 
       .project-thumb img {
@@ -526,11 +512,11 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
       .project:hover .project-thumb img {
-        transform: scale(1.045);
+        transform: scale(1.05);
       }
 
       body.hide-thumbs .project-thumb { display: none; }
@@ -543,16 +529,16 @@
         flex-direction: column;
         flex: 1;
         min-width: 0;
-        padding: 15px 16px 16px;
+        padding: 15px 17px 17px;
       }
 
       .project strong {
         display: block;
-        margin-bottom: 5px;
-        font-size: 17px;
-        font-weight: 800;
+        margin-bottom: 4px;
+        font-size: 16px;
+        font-weight: 700;
         letter-spacing: -0.02em;
-        line-height: 1.28;
+        line-height: 1.3;
       }
 
       .updated-date {
@@ -560,8 +546,8 @@
         margin-bottom: 8px;
         color: var(--muted);
         font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.03em;
+        font-weight: 600;
+        letter-spacing: 0.04em;
       }
 
       .project p {
@@ -570,7 +556,7 @@
         font-size: 13px;
         line-height: 1.58;
         display: -webkit-box;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
@@ -589,19 +575,19 @@
         align-items: center;
         padding: 0 8px;
         border-radius: 999px;
-        background: color-mix(in srgb, var(--accent) 11%, transparent);
-        color: var(--accent);
+        background: rgba(255, 255, 255, 0.06);
+        color: color-mix(in srgb, var(--accent) 88%, #fff);
         font-size: 11px;
-        font-weight: 800;
+        font-weight: 700;
       }
 
       .tag.green {
-        background: color-mix(in srgb, var(--green) 13%, transparent);
+        background: rgba(105, 194, 135, 0.12);
         color: var(--green);
       }
 
       .tag.blue {
-        background: color-mix(in srgb, var(--blue) 13%, transparent);
+        background: rgba(111, 184, 224, 0.12);
         color: var(--blue);
       }
 
@@ -614,9 +600,10 @@
         z-index: 5;
         gap: 4px;
         padding: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 999px;
-        background: rgba(20, 20, 22, 0.82);
-        backdrop-filter: blur(8px);
+        background: rgba(8, 8, 10, 0.85);
+        backdrop-filter: blur(10px);
         color: #fff;
       }
 
@@ -637,11 +624,7 @@
       }
 
       .card-ctrl-btn:hover {
-        background: rgba(255, 255, 255, 0.18);
-      }
-
-      .card-ctrl-btn.danger:hover {
-        background: #dc2626;
+        background: rgba(255, 255, 255, 0.16);
       }
 
       /* Modal Editor */
@@ -652,12 +635,12 @@
         border-radius: 20px;
         background: var(--surface);
         color: var(--ink);
-        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+        box-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
       }
 
       dialog.editor-modal::backdrop {
-        background: rgba(15, 16, 18, 0.45);
-        backdrop-filter: blur(4px);
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(6px);
       }
 
       .modal-head {
@@ -670,8 +653,8 @@
 
       .modal-head h3 {
         margin: 0;
-        font-size: 17px;
-        font-weight: 800;
+        font-size: 16px;
+        font-weight: 700;
       }
 
       .modal-body {
@@ -689,7 +672,7 @@
 
       .field label {
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
         color: var(--muted);
       }
 
@@ -710,7 +693,7 @@
       .field select:focus,
       .field textarea:focus {
         border-color: var(--accent);
-        background: var(--surface);
+        background: var(--bg);
       }
 
       .field-row {
@@ -731,7 +714,7 @@
         border-radius: 10px;
         object-fit: cover;
         border: 1px solid var(--line-strong);
-        background: var(--surface-soft);
+        background: #050507;
       }
 
       .preset-thumbs {
@@ -748,7 +731,7 @@
         overflow: hidden;
         aspect-ratio: 16 / 9;
         cursor: pointer;
-        background: var(--surface-soft);
+        background: #050507;
       }
 
       .preset-thumb-btn.is-selected {
@@ -777,9 +760,10 @@
         bottom: 22px;
         transform: translateX(-50%) translateY(16px);
         padding: 10px 16px;
+        border: 1px solid var(--line-strong);
         border-radius: 999px;
-        background: var(--ink);
-        color: var(--bg);
+        background: var(--surface-soft);
+        color: var(--ink);
         font-size: 13px;
         font-weight: 700;
         opacity: 0;
@@ -798,7 +782,7 @@
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 10px;
-        margin-top: 48px;
+        margin-top: 56px;
         padding-top: 20px;
         border-top: 1px solid var(--line);
         color: var(--muted);
@@ -828,13 +812,13 @@
       <header class="topbar">
         <div class="brand-col">
           <h1 id="site-title">ZZEE</h1>
-          <p class="lead" id="site-lead">웹 프로젝트와 정보 도구를 한 번에 여는 미니멀 개인 목차.</p>
+          <p class="lead" id="site-lead">웹 프로젝트와 정보 도구를 한 번에 여는 미니멀 다크 인덱스.</p>
           <time class="index-date" datetime="2026-12-19">Updated 2026-12-19</time>
         </div>
         <div class="top-actions">
           <label class="search-wrap" aria-label="프로젝트 검색">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input class="search-input" id="index-search" type="search" placeholder="검색 (제목·태그)..." />
+            <input class="search-input" id="index-search" type="search" placeholder="검색..." />
           </label>
           <button class="pill-btn primary" type="button" id="toggle-edit-btn" aria-pressed="false">✦ 꾸미기</button>
         </div>
@@ -851,24 +835,23 @@
         <span class="dock-hint" id="visible-count-label"></span>
       </nav>
 
-      <!-- Widget Customizer Dock -->
+      <!-- Always-Dark Widget Customizer Dock -->
       <section class="editor-dock" id="editor-dock" aria-label="인덱스 위젯 꾸미기 도구">
         <div class="dock-row">
           <div class="dock-group">
-            <span class="dock-label">테마</span>
-            <button class="pill-btn sm" type="button" data-set-theme="paper">Paper</button>
-            <button class="pill-btn sm" type="button" data-set-theme="pure">Pure</button>
-            <button class="pill-btn sm" type="button" data-set-theme="sand">Sand</button>
-            <button class="pill-btn sm" type="button" data-set-theme="mist">Mist</button>
-            <button class="pill-btn sm" type="button" data-set-theme="night">Night</button>
+            <span class="dock-label">다크 톤</span>
+            <button class="pill-btn sm" type="button" data-set-theme="obsidian">Obsidian</button>
+            <button class="pill-btn sm" type="button" data-set-theme="graphite">Graphite</button>
+            <button class="pill-btn sm" type="button" data-set-theme="midnight">Midnight</button>
+            <button class="pill-btn sm" type="button" data-set-theme="espresso">Espresso</button>
           </div>
           <div class="dock-group">
             <span class="dock-label">포인트</span>
             <button class="swatch" type="button" data-set-accent="#ff6b35" style="background:#ff6b35" aria-label="코랄 오렌지"></button>
-            <button class="swatch" type="button" data-set-accent="#2f6f8f" style="background:#2f6f8f" aria-label="슬레이트 블루"></button>
-            <button class="swatch" type="button" data-set-accent="#3f7a4c" style="background:#3f7a4c" aria-label="세이지 그린"></button>
-            <button class="swatch" type="button" data-set-accent="#7c3aed" style="background:#7c3aed" aria-label="바이올렛"></button>
-            <button class="swatch" type="button" data-set-accent="#171715" style="background:#171715" aria-label="모노 블랙"></button>
+            <button class="swatch" type="button" data-set-accent="#6fb8e0" style="background:#6fb8e0" aria-label="아이스 블루"></button>
+            <button class="swatch" type="button" data-set-accent="#69c287" style="background:#69c287" aria-label="세이지 그린"></button>
+            <button class="swatch" type="button" data-set-accent="#a78bfa" style="background:#a78bfa" aria-label="라벤더"></button>
+            <button class="swatch" type="button" data-set-accent="#e5e7eb" style="background:#e5e7eb" aria-label="모노 실버"></button>
             <input type="color" id="custom-accent-picker" value="#ff6b35" aria-label="직접 색상 선택" style="width:24px;height:24px;border:none;background:none;cursor:pointer;padding:0" />
           </div>
           <div class="dock-group">
@@ -901,7 +884,7 @@
             <button class="pill-btn sm" type="button" id="btn-reset-all">초기화</button>
           </div>
         </div>
-        <div class="dock-hint">카드를 드래그해 순서를 바꾸거나 다른 섹션으로 옮기고, 우측 상단 버튼으로 크기(`1×1`/`2×1`/`미니`)·정보·썸네일을 바로 편집하세요. 제목과 소개글도 클릭해 수정할 수 있으며 변경사항은 브라우저에 자동 저장됩니다.</div>
+        <div class="dock-hint">카드를 드래그해 순서·섹션을 옮기고 우측 상단 버튼으로 크기(`1×1`/`2×1`/`미니`)·정보·썸네일을 바로 편집하세요. 변경사항은 자동 저장됩니다.</div>
       </section>
 
       <section class="section" data-section-id="projects" aria-labelledby="projects-title">
@@ -913,13 +896,13 @@
         <div class="grid" data-grid-section="projects">
           <a class="project featured" data-id="3z-creator" data-size="normal" href="./3z-creator/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/3z-creator.jpg" alt="3Z Creator 3D 프린터 워크벤치 썸네일" width="800" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="3Z Creator 3D 프린터 노즐 미니멀 오브젝트" width="800" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
               <div>
                 <strong>3Z Creator</strong>
                 <time class="updated-date" datetime="2026-12-18">Updated 2026-12-18</time>
-                <p>Bambu Lab A1 mini(180mm · No AMS)용 30초 워크벤치. 베드·브림 SVG 검사, 공차 계산·실측 저장, 비-AMS 색상별 플레이트 계획과 print-spec.md·기초 세팅을 한곳에서 관리한다.</p>
+                <p>Bambu Lab A1 mini(180mm · No AMS)용 30초 워크벤치. 베드·브림 SVG 검사, 공차 계산·실측 저장, 비-AMS 색상별 플레이트 계획과 기초 세팅을 한곳에서 관리한다.</p>
               </div>
               <div class="meta">
                 <span class="tag green">A1 mini</span>
@@ -931,7 +914,7 @@
 
           <a class="project featured" data-id="zerune-studio" data-size="normal" href="./zerune-studio/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/zerune-studio.jpg" alt="Zerune Studio 음악 제작 스튜디오 썸네일" width="800" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/zerune-studio.jpg?v=20261219dark" alt="Zerune Studio 옵시디언 바이닐 오브젝트" width="800" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -949,7 +932,7 @@
 
           <a class="project featured" data-id="pupsters-hub" data-size="normal" href="./pupsters-hub/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pupsters-hub.jpg" alt="사고멍치 Pupsters 로블록스 게임 허브 썸네일" width="800" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark" alt="사고멍치 로블록스 허브 세라믹 강아지 오브젝트" width="800" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -969,7 +952,7 @@
 
           <a class="project featured" data-id="pupsters-2d" data-size="normal" href="./20261026-pupsters-2d/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pupsters-2d.jpg" alt="사고멍치 2D 최신 작업본 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark" alt="사고멍치 2D 최신 작업본 포슬린 발바닥 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -998,7 +981,7 @@
         <div class="grid" data-grid-section="information">
           <a class="project featured" data-id="crossfit-makers" data-size="normal" href="./20261217-crossfit-makers-proposal/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/crossfit-makers.jpg" alt="크로스핏 메이커스 발전 제안서 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark" alt="크로스핏 메이커스 옵시디언 케틀벨 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1016,7 +999,7 @@
 
           <a class="project featured" data-id="moving-plan" data-size="normal" href="./20261201-moving-plan/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/moving-plan.jpg" alt="ZZEE 생활 장비 인벤토리 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/moving-plan.jpg?v=20261219dark" alt="ZZEE 생활 장비 인벤토리 건축 큐브 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1034,7 +1017,7 @@
 
           <a class="project featured" data-id="wellness" data-size="normal" href="./wellness/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/wellness.jpg" alt="ZZEE 영양제 프렙노트 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/wellness.jpg?v=20261219dark" alt="ZZEE 영양제 프렙노트 앰버 글라스 보틀 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1052,7 +1035,7 @@
 
           <a class="project" data-id="jireno-cube4" data-size="normal" href="./20261126-jireno-cube4/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/jireno-cube4.jpg" alt="제레노 CUBE4 프로젝터 가이드 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/jireno-cube4.jpg?v=20261219dark" alt="제레노 CUBE4 미니 프로젝터 큐브 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1070,7 +1053,7 @@
           <!-- ZAE:MIGRATION:2026-11-24 -->
           <a class="project featured" data-id="ai-migration" data-size="normal" href="./20261124-ai-migration/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ai-migration.jpg" alt="AI 작업환경 마이그레이션 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ai-migration.jpg?v=20261219dark" alt="AI 작업환경 마이그레이션 글라스 링 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1089,7 +1072,7 @@
 
           <a class="project featured" data-id="ai-first-steps" data-size="normal" href="./ai-first-steps/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ai-first-steps.jpg" alt="AI 첫걸음 입문 가이드 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ai-first-steps.jpg?v=20261219dark" alt="AI 첫걸음 크리스탈 스타 프리즘 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1107,7 +1090,7 @@
 
           <a class="project featured" data-id="design-effects" data-size="normal" href="./design-effects/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/design-effects.jpg" alt="Design Effects Library 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/design-effects.jpg?v=20261219dark" alt="Design Effects Library 리퀴드 토러스 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1125,7 +1108,7 @@
 
           <a class="project" data-id="haidilao" data-size="normal" href="./haidilao/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/haidilao.jpg" alt="하이디라오 가이드 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/haidilao.jpg?v=20261219dark" alt="하이디라오 세라믹 음양 그릇 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1152,7 +1135,7 @@
         <div class="grid" data-grid-section="travel">
           <a class="project featured" data-id="travel-sapporo" data-size="normal" href="./travel/sapporo-april-3n4d/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/travel-sapporo.jpg" alt="삿포로 비에이 오타루 3박 4일 여행 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/travel-sapporo.jpg?v=20261219dark" alt="삿포로 크리스탈 눈꽃 프리즘 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1170,7 +1153,7 @@
 
           <a class="project featured" data-id="travel-gangneung" data-size="normal" href="./travel/gangneung-2026-08-29-30/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/travel-gangneung.jpg" alt="강릉 1박 2일 여행 가이드 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/travel-gangneung.jpg?v=20261219dark" alt="강릉 딥틸 글라스 파도 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1188,7 +1171,7 @@
 
           <a class="project featured" data-id="travel-chungju" data-size="normal" href="./travel/chungju-1-night-trip/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/travel-chungju.jpg" alt="충주 1박 여행 선택지 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/travel-chungju.jpg?v=20261219dark" alt="충주 로우폴리 산봉우리 랜턴 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1215,7 +1198,7 @@
         <div class="grid" data-grid-section="entertainment">
           <a class="project featured" data-id="ossescape" data-size="normal" href="./20260915-ossescape/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ossescape.jpg" alt="OSSE Inc. Escape from OSSE 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ossescape.jpg?v=20261219dark" alt="OSSE Escape 옵시디언 황동 열쇠 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1233,7 +1216,7 @@
 
           <a class="project featured" data-id="cyberpunk2077" data-size="normal" href="./20260728-cyberpunk2077-build-tier/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/cyberpunk2077.jpg" alt="사이버펑크 2077 빌드 티어 연구소 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/cyberpunk2077.jpg?v=20261219dark" alt="사이버펑크 2077 써멀 카타나 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1251,7 +1234,7 @@
 
           <a class="project featured" data-id="pokemon-entry-book" data-size="normal" href="./pokemon-entry-book/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pokemon-entry-book.jpg" alt="POKÉMON ENTRY BOOK 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pokemon-entry-book.jpg?v=20261219dark" alt="POKÉMON ENTRY BOOK 메탈릭 캡처 스피어 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1269,7 +1252,7 @@
 
           <a class="project featured" data-id="ikkimanbo-guide" data-size="normal" href="./ikkimanbo-guide/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ikkimanbo-guide.jpg" alt="이끼만보 제작 구매 가이드 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ikkimanbo-guide.jpg?v=20261219dark" alt="이끼만보 유리 테라리움 오브 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1287,7 +1270,7 @@
 
           <a class="project featured" data-id="pokemon-pocket-meta" data-size="normal" href="./pokemon-pocket-meta/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pokemon-pocket-meta.jpg" alt="Pokémon TCG Pocket 타입별 BEST 8 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pokemon-pocket-meta.jpg?v=20261219dark" alt="Pokémon TCG Pocket 홀로그래픽 카드 슬랩 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1305,7 +1288,7 @@
 
           <a class="project" data-id="pokemon-raid-summary" data-size="normal" href="./pokemon-raid-type-summary.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pokemon-raid-summary.jpg" alt="Pokemon Raid Type Summary 썸네일" width="800" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/pokemon-raid-summary.jpg?v=20261219dark" alt="Pokemon Raid Type Summary 크리스탈 팔면체 오브젝트" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div>
@@ -1324,8 +1307,8 @@
       </section>
 
       <footer>
-        <span>ZZEE · Personal Project Index</span>
-        <span>우측 상단 <strong>✦ 꾸미기</strong>에서 위젯 크기·순서·정보·썸네일·테마를 직접 편집할 수 있습니다.</span>
+        <span>ZZEE · Dark Minimal Index</span>
+        <span>우측 상단 <strong>✦ 꾸미기</strong>에서 위젯 크기·순서·정보·썸네일·다크 톤을 직접 편집할 수 있습니다.</span>
       </footer>
     </main>
 
@@ -1382,9 +1365,9 @@
           <div class="field">
             <label for="edit-thumb">썸네일 이미지 (경로/URL 또는 파일 업로드 / 아래 프리셋 선택)</label>
             <div class="thumb-preview-row">
-              <img class="thumb-preview" id="edit-thumb-preview" src="./assets/index-thumbs/3z-creator.jpg" alt="썸네일 미리보기" />
+              <img class="thumb-preview" id="edit-thumb-preview" src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="썸네일 미리보기" />
               <div style="flex:1;display:grid;gap:6px">
-                <input type="text" id="edit-thumb" placeholder="./assets/index-thumbs/3z-creator.jpg" />
+                <input type="text" id="edit-thumb" placeholder="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" />
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button class="pill-btn sm" type="button" id="btn-upload-thumb">내 이미지 업로드</button>
                   <input type="file" id="upload-thumb-input" accept="image/*" hidden />
@@ -1397,7 +1380,7 @@
           </div>
         </div>
         <div class="modal-foot">
-          <button class="pill-btn sm" type="button" id="modal-delete-btn" style="color:#dc2626">삭제</button>
+          <button class="pill-btn sm" type="button" id="modal-delete-btn" style="color:#f87171">삭제</button>
           <div style="display:flex;gap:8px">
             <button class="pill-btn sm" type="button" id="modal-cancel-btn">취소</button>
             <button class="pill-btn sm primary" type="submit">적용</button>
@@ -1408,6 +1391,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./assets/index-editor.js?v=20261219" defer></script>
+    <script src="./assets/index-editor.js?v=20261219dark" defer></script>
   </body>
 </html>
