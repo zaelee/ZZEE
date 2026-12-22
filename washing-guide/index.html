@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0e10" />
     <title>빈티지 의류 워싱 가이드 | ZZEE</title>
     <meta
       name="description"
@@ -11,29 +12,30 @@
     />
     <style>
       :root {
-        --bg: #f4f6f0;
-        --surface: #eaefe5;
-        --paper: #fffefa;
-        --ink: #171f18;
-        --muted: #5d6659;
-        --hairline: rgba(23, 31, 24, 0.08);
-        --green: #3f8f55;
-        --green-bg: rgba(63, 143, 85, 0.13);
-        --green-ink: #1f5c31;
-        --accent: #ff6b35;
-        --accent-bg: rgba(255, 107, 53, 0.13);
-        --accent-ink: #b54015;
-        --danger: #d94b43;
-        --danger-bg: rgba(217, 75, 67, 0.1);
-        --danger-ink: #8f221d;
-        --amber-bg: rgba(228, 183, 51, 0.16);
-        --amber-ink: #755603;
-        --shadow: 0 12px 32px rgba(23, 31, 24, 0.06);
-        --shadow-sm: 0 4px 14px rgba(23, 31, 24, 0.045);
+        --bg: #0d0e10;
+        --surface: #15171a;
+        --surface-elevated: #1c1e22;
+        --surface-soft: #222429;
+        --ink: #ededef;
+        --muted: #9397a0;
+        --line: rgba(255, 255, 255, 0.075);
+        --blue: #56779b;
+        --blue-soft: #85a6c9;
+        --blue-bg: rgba(86, 119, 155, 0.18);
+        --accent: #cfb26b;
+        --accent-bg: rgba(207, 178, 107, 0.14);
+        --green: #63b97b;
+        --green-bg: rgba(99, 185, 123, 0.16);
+        --green-ink: #86da9c;
+        --danger: #e27870;
+        --danger-bg: rgba(226, 120, 112, 0.14);
+        --danger-ink: #f3a19b;
+        --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 26px rgba(0, 0, 0, 0.36);
         --radius: 16px;
         font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         color: var(--ink);
         background: var(--bg);
+        color-scheme: dark;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -67,17 +69,16 @@
       .shell {
         width: min(980px, calc(100% - 32px));
         margin: 0 auto;
-        padding: 24px 0 72px;
+        padding: 28px 0 72px;
       }
 
-      /* Topbar */
       .topbar {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .nav-group {
@@ -94,36 +95,37 @@
         padding: 0 14px;
         border: 0;
         border-radius: 999px;
-        background: var(--paper);
-        color: var(--ink);
+        background: var(--surface);
+        color: var(--muted);
         font-size: 13px;
-        font-weight: 800;
+        font-weight: 700;
         text-decoration: none;
-        box-shadow: var(--shadow-sm);
+        box-shadow: var(--shadow);
         transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
       }
 
       .nav-pill:hover {
         transform: translateY(-1px);
-        background: #20231f;
-        color: #fff;
+        background: var(--surface-elevated);
+        color: var(--ink);
       }
 
       .nav-pill.is-accent {
-        background: #20231f;
-        color: #fff;
+        background: var(--accent);
+        color: #101114;
+        font-weight: 800;
       }
 
       .nav-pill.is-accent:hover {
-        background: var(--accent);
+        background: #dec380;
+        color: #101114;
       }
 
-      /* Hero */
       .hero {
         padding: 28px 30px;
         border: 0;
         border-radius: var(--radius);
-        background: linear-gradient(135deg, #fffefa 0%, #edf4e9 65%, #fff2eb 100%);
+        background: linear-gradient(180deg, rgba(207, 178, 107, 0.06) 0%, var(--surface) 60%);
         box-shadow: var(--shadow);
       }
 
@@ -141,16 +143,21 @@
         padding: 0 10px;
         border: 0;
         border-radius: 999px;
-        background: rgba(23, 31, 24, 0.065);
-        color: var(--ink);
+        background: rgba(255, 255, 255, 0.06);
+        color: #c5c9d1;
         font-size: 11px;
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: 0.02em;
       }
 
       .pill.is-accent {
         background: var(--accent-bg);
-        color: var(--accent-ink);
+        color: var(--accent);
+      }
+
+      .pill.is-blue {
+        background: var(--blue-bg);
+        color: var(--blue-soft);
       }
 
       .pill.is-green {
@@ -163,23 +170,35 @@
         color: var(--danger-ink);
       }
 
-      .pill.is-amber {
-        background: var(--amber-bg);
-        color: var(--amber-ink);
+      .hero h1 {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(25px, 4vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
       }
 
-      .hero h1 {
-        font-size: clamp(26px, 4vw, 38px);
-        font-weight: 900;
-        letter-spacing: -0.03em;
-        line-height: 1.15;
+      .hero h1::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgba(207, 178, 107, 0.55);
+        flex-shrink: 0;
       }
 
       .hero-lead {
         margin-top: 10px;
         max-width: 680px;
         color: var(--muted);
-        font-size: 14.5px;
+        font-size: 14px;
+      }
+
+      .hero-lead strong {
+        color: var(--ink);
       }
 
       .jump-bar {
@@ -196,36 +215,30 @@
         padding: 0 12px;
         border: 0;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.85);
-        color: var(--ink);
+        background: var(--surface-elevated);
+        color: var(--blue-soft);
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
         text-decoration: none;
-        box-shadow: var(--shadow-sm);
         transition: background-color 140ms ease, color 140ms ease;
       }
 
       .jump-chip:hover {
         background: var(--accent);
-        color: #fff;
+        color: #101114;
       }
 
-      /* Section spacing (24px+ separation, zero horizontal rules) */
       .section {
-        margin-top: 28px;
+        margin-top: 26px;
         padding: 24px 26px;
         border: 0;
         border-radius: var(--radius);
-        background: var(--paper);
-        box-shadow: var(--shadow-sm);
-      }
-
-      .section.is-tinted {
         background: var(--surface);
+        box-shadow: var(--shadow);
       }
 
       .section.is-danger {
-        background: #fdf3f2;
+        background: linear-gradient(180deg, rgba(226, 120, 112, 0.08) 0%, var(--surface) 70%);
       }
 
       .section-head {
@@ -238,29 +251,35 @@
       }
 
       .section-head h2 {
-        margin-top: 6px;
-        font-size: clamp(19px, 2.4vw, 24px);
-        font-weight: 900;
-        letter-spacing: -0.025em;
-        line-height: 1.2;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        font-size: clamp(18px, 2.3vw, 22px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.22;
+      }
+
+      .section-head h2::before {
+        content: "";
+        width: 3px;
+        height: 15px;
+        border-radius: 2px;
+        background: var(--blue);
       }
 
       .section-desc {
         margin-top: 6px;
         color: var(--muted);
-        font-size: 13.5px;
+        font-size: 13px;
       }
 
-      /* Borderless Comparison & Dilution Tables (Rule 5: no outer/vertical borders, 1 faint header line) */
       .table-wrap {
         overflow-x: auto;
         border-radius: 12px;
-        background: var(--bg);
+        background: var(--surface-elevated);
         padding: 6px 12px;
-      }
-
-      .section.is-tinted .table-wrap {
-        background: var(--paper);
       }
 
       table {
@@ -275,56 +294,51 @@
         text-align: left;
         vertical-align: top;
         border: 0;
+        color: #cfd3db;
       }
 
       thead th {
-        color: var(--muted);
+        color: var(--blue-soft);
         font-size: 11.5px;
-        font-weight: 900;
+        font-weight: 800;
         letter-spacing: 0.02em;
-        border-bottom: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--line);
       }
 
       tbody tr + tr td {
-        border-top: 1px solid var(--hairline);
+        border-top: 1px solid var(--line);
       }
 
       td strong {
         color: var(--ink);
       }
 
-      /* Key facts strip */
       .facts-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
 
       .fact-tile {
         padding: 14px 16px;
-        border: 0;
         border-radius: 12px;
-        background: var(--bg);
-      }
-
-      .section.is-tinted .fact-tile {
-        background: var(--paper);
+        background: var(--surface-elevated);
       }
 
       .fact-tile span {
         display: block;
         color: var(--muted);
         font-size: 11px;
-        font-weight: 800;
+        font-weight: 700;
       }
 
       .fact-tile strong {
         display: block;
         margin-top: 4px;
         font-size: 14px;
-        font-weight: 900;
-        line-height: 1.35;
+        font-weight: 800;
+        color: var(--ink);
       }
 
       .fact-tile small {
@@ -335,7 +349,6 @@
         line-height: 1.45;
       }
 
-      /* 4-Step Cards */
       .steps-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -347,13 +360,8 @@
         gap: 8px;
         align-content: start;
         padding: 18px;
-        border: 0;
         border-radius: 14px;
-        background: var(--bg);
-      }
-
-      .section.is-tinted .step-card {
-        background: var(--paper);
+        background: var(--surface-elevated);
       }
 
       .step-num {
@@ -366,34 +374,38 @@
         background: var(--green-bg);
         color: var(--green-ink);
         font-size: 10.5px;
-        font-weight: 900;
+        font-weight: 800;
         letter-spacing: 0.04em;
       }
 
       .step-num.is-bleach {
         background: var(--accent-bg);
-        color: var(--accent-ink);
+        color: var(--accent);
       }
 
       .step-card h3 {
-        font-size: 15.5px;
-        font-weight: 900;
-        letter-spacing: -0.015em;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--ink);
       }
 
       .step-card p {
-        color: var(--muted);
+        color: #bfc4ce;
         font-size: 13px;
         line-height: 1.58;
+      }
+
+      .step-card p strong {
+        color: var(--ink);
       }
 
       .step-tip {
         padding: 9px 11px;
         border-radius: 10px;
-        background: rgba(23, 31, 24, 0.045);
-        color: var(--ink);
+        background: var(--surface-soft);
+        color: #d6dae2;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
         line-height: 1.5;
       }
 
@@ -402,7 +414,6 @@
         color: var(--danger-ink);
       }
 
-      /* Safety Rules List */
       .safety-list {
         display: grid;
         gap: 10px;
@@ -414,9 +425,8 @@
         gap: 12px;
         align-items: start;
         padding: 14px 16px;
-        border: 0;
         border-radius: 12px;
-        background: var(--paper);
+        background: var(--surface-elevated);
       }
 
       .safety-badge {
@@ -428,13 +438,13 @@
         background: var(--danger-bg);
         color: var(--danger-ink);
         font-size: 13px;
-        font-weight: 900;
+        font-weight: 800;
       }
 
       .safety-item strong {
         display: block;
         font-size: 14px;
-        font-weight: 900;
+        font-weight: 800;
         color: var(--danger-ink);
       }
 
@@ -445,14 +455,12 @@
         line-height: 1.55;
       }
 
-      /* Collapsible Original Poster */
       .poster-drawer {
         padding: 20px 24px;
-        border: 0;
         border-radius: var(--radius);
-        background: var(--paper);
-        box-shadow: var(--shadow-sm);
-        margin-top: 28px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        margin-top: 26px;
       }
 
       .poster-drawer summary {
@@ -464,7 +472,8 @@
         cursor: pointer;
         list-style: none;
         font-size: 15px;
-        font-weight: 900;
+        font-weight: 800;
+        color: var(--ink);
       }
 
       .poster-drawer summary::-webkit-details-marker {
@@ -477,10 +486,10 @@
         min-height: 28px;
         padding: 0 11px;
         border-radius: 999px;
-        background: var(--bg);
-        color: var(--muted);
+        background: var(--surface-elevated);
+        color: var(--blue-soft);
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
       }
 
       .poster-body {
@@ -495,28 +504,34 @@
         gap: 8px;
       }
 
+      .poster-frame {
+        padding: 10px;
+        border-radius: 14px;
+        background: #ffffff;
+      }
+
       .poster-preview {
+        display: block;
         width: 100%;
-        border-radius: 12px;
-        background: var(--bg);
-        box-shadow: var(--shadow);
+        border-radius: 8px;
       }
 
       footer {
-        margin-top: 32px;
+        margin-top: 36px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 8px;
         color: var(--muted);
         font-size: 12px;
-        font-weight: 600;
       }
 
       @media (max-width: 760px) {
         .shell {
           width: calc(100% - 24px);
-          padding-top: 16px;
+          padding-top: 18px;
         }
 
         .hero,
@@ -536,7 +551,7 @@
     <main class="shell">
       <nav class="topbar" aria-label="상단 탐색">
         <div class="nav-group">
-          <a class="nav-pill" href="../20261201-moving-plan/index.html#wishlist-apparel">← ZZAE Inventory 의류</a>
+          <a class="nav-pill" href="../20261201-moving-plan/index.html#wishlist">← ZZAE Inventory 위시·의류</a>
           <a class="nav-pill" href="../index.html">ZZEE Index</a>
         </div>
         <a
@@ -552,7 +567,7 @@
         <div class="pill-row">
           <span class="pill is-accent">APPAREL CARE GUIDE</span>
           <span class="pill is-green">면 100% 헤비 코튼 전용</span>
-          <span class="pill is-amber">소금물 선페이딩 · 락스 초저농도 워싱</span>
+          <span class="pill is-blue">소금물 선페이딩 · 락스 초저농도 워싱</span>
         </div>
         <h1>집에서 하는 빈티지 의류 워싱 가이드</h1>
         <p class="hero-lead">
@@ -572,7 +587,7 @@
       <section class="section" id="compare">
         <div class="section-head">
           <div>
-            <span class="pill">QUICK COMPARISON</span>
+            <span class="pill is-blue">QUICK COMPARISON</span>
             <h2>한눈에 고르기: 내 옷엔 어떤 방법?</h2>
           </div>
           <span class="pill is-green">초보자 입문 = Method 01 권장</span>
@@ -617,7 +632,7 @@
         </div>
       </section>
 
-      <section class="section is-tinted" id="method-salt">
+      <section class="section" id="method-salt">
         <div class="section-head">
           <div>
             <span class="pill is-green">METHOD 01 · SALT-WATER SUN FADING</span>
@@ -626,7 +641,7 @@
               소금 결정이 햇빛 자외선(UV)을 굴절·증폭시켜 바닷가에서 오래 입은 것처럼 어깨·칼라·봉제선 위주로 자연스럽게 바랩니다.
             </p>
           </div>
-          <span class="pill is-amber">난이도 ★☆☆ · 2~3일</span>
+          <span class="pill is-accent">난이도 ★☆☆ · 2~3일</span>
         </div>
 
         <div class="facts-grid">
@@ -747,8 +762,8 @@
         <div id="dilution-table" style="margin-top: 22px;">
           <div class="section-head" style="margin-bottom: 12px;">
             <div>
-              <span class="pill is-amber">DILUTION &amp; CAP GUIDE</span>
-              <h3 style="margin-top: 6px; font-size: 17px; font-weight: 900;">물 양별 유한락스(4%) 희석량 &amp; 뚜껑 계량표</h3>
+              <span class="pill is-accent">DILUTION &amp; CAP GUIDE</span>
+              <h3 style="margin-top: 6px; font-size: 16.5px; font-weight: 800;">물 양별 유한락스(4%) 희석량 &amp; 뚜껑 계량표</h3>
             </div>
           </div>
           <div class="table-wrap">
@@ -864,13 +879,15 @@
               >PNG 다운로드 ↓</a
             >
           </div>
-          <img
-            class="poster-preview"
-            src="../20261201-moving-plan/assets/wishlist/vintage-washing-tutorial.png"
-            alt="집에서 하는 빈티지 의류 워싱 가이드 일러스트 포스터"
-            loading="lazy"
-            decoding="async"
-          />
+          <div class="poster-frame">
+            <img
+              class="poster-preview"
+              src="../20261201-moving-plan/assets/wishlist/vintage-washing-tutorial.png"
+              alt="집에서 하는 빈티지 의류 워싱 가이드 일러스트 포스터"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </details>
 
