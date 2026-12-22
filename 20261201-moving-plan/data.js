@@ -5063,71 +5063,6 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "boardTab": "interior"
-      },
-      {
-        "id": "black-cargo-box",
-        "category": "생활용품",
-        "label": "올블랙 무로고 캠핑 카고박스 · 아이리스코리아 (52L/64L)",
-        "kind": "cart",
-        "selected": true,
-        "defaultOption": "iris-allblack-cargo-52l",
-        "notes": "손잡이·버클까지 100% 올블랙 + 로고 ZERO 국내제조 캠핑 카고박스. 드레스룸·창고 정리 및 다단 적재용 (필요 개수만큼 주문).",
-        "budgetRole": "main",
-        "purchaseChannel": "오늘의집",
-        "deliveryTime": "2~4영업일 (무료배송)",
-        "unattendedDelivery": "택배 문앞 수령 가능",
-        "unattendedType": "parcel",
-        "orderTiming": "d7",
-        "orderTimingLabel": "입주 1주 전 주문 (D-7)",
-        "purchaseWave": "wave2",
-        "timingShort": "1~2일 전",
-        "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O",
-        "options": [
-          {
-            "id": "iris-allblack-cargo-52l",
-            "name": "아이리스코리아 국내제조 캠핑 카고박스 올블랙 (52L/64L · 1개 기준)",
-            "priceMin": 19900,
-            "priceMax": 24900,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceNote": "오늘의집 52L 기준 19,900원 무료배송 (64L 옵션 및 필요 개수에 따라 합산). 2026-11-25 실물 사진 올블랙·무로고 확인.",
-            "dimensions": "52L / 64L (국내제조 올블랙 · 양쪽 블랙 버클 뚜껑)",
-            "checks": [
-              "결제 전 52L vs 64L 용량과 필요 개수(2~3개 등) 선택 확인"
-            ],
-            "links": [
-              {
-                "label": "오늘의집 상품 (19,900원~ 무배)",
-                "url": "https://store.ohou.se/goods/3788153"
-              }
-            ],
-            "offers": [],
-            "fitGuide": "로고 없는 100% 올블랙 카고박스로 드레스룸·창고 어디에 쌓아도 깔끔함.",
-            "comparisonStatus": "100% 올블랙·무로고 국내제조 가성비 1픽",
-            "researchCheckedAt": "2026-11-25",
-            "priceCheckedAt": "2026-11-25",
-            "purchaseNote": "1개 기준 19,900원 무료배송 (필요 수량만큼 조정).",
-            "buyLinkLabel": "오늘의집 상품 보기",
-            "buyUrl": "https://store.ohou.se/goods/3788153",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/3788153",
-            "urlKind": "product",
-            "imageUrl": "https://prs.ohouse.com/apne2/any/uploads/productions/v1-548063869939712.jpg?c=c&w=640&h=640",
-            "imageSourceUrl": "https://store.ohou.se/goods/3788153",
-            "imageLabel": "아이리스코리아 올블랙 캠핑 카고박스",
-            "imageExact": true,
-            "deliveryTime": "2~4영업일 (무료배송)",
-            "unattendedDelivery": "택배 문앞 수령 가능",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-7)",
-            "timingShort": "1~2일 전",
-            "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
-          }
-        ],
-        "boardTab": "moving"
       }
     ],
     "priceVerification": "판매 페이지 표시가; 결제창·전시장 최저 보장 없음",
@@ -6605,6 +6540,35 @@ window.ZZEE_HOME_DATA = {
         "excludeReason": "리본제이 1.1L과 택1 비교 후보 (중복 합산 제외)"
       },
       {
+        "id": "daiso-mallang-600",
+        "category": "보관·전자레인지",
+        "brand": "다이소",
+        "name": "휘어지는 말랑핏 저장 용기 600ml × 10개 (품번 1051098)",
+        "size": "16 × 11 × 5.3 cm · 600ml",
+        "role": "고기 200g 비다짐육 소분 · 전자레인지 해동",
+        "price": 1000,
+        "qty": 10,
+        "qtyLabel": "10개 (개당 1,000원)",
+        "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1051098",
+        "shopLabel": "지정 구매처 · 다이소몰",
+        "image": "./assets/kitchen/daiso-mallang-600.jpg",
+        "status": "selected",
+        "include": true,
+        "specs": [
+          "16 × 11 × 5.3 cm",
+          "(주)프라피아 유연 PP+엘라스토머 (-30~100℃)",
+          "그레이 무날개 캡",
+          "고기 200g 소분 최적화",
+          "평점 4.8★ (2,799건)"
+        ],
+        "priceLabel": "다이소몰 상품가",
+        "priceNote": "1,000원 × 10개 = 10,000원",
+        "shipping": "다이소 배송 3,000원 · 합계 30,000원 이상 무료 (매장 픽업 무료)",
+        "verification": "2026-12-22 다이소몰 품번 1051098 직접 확인 (1,000원 · 600ml · 16×11×5.3cm · (주)프라피아 PP+엘라스토머 · 평점 4.8★ 2,799건).",
+        "reason": "16 × 11 × 5.3 cm · (주)프라피아 유연 PP+엘라스토머(-30~100℃) · 그레이 무날개 캡 · 고기 200g 비다짐육 소분 및 전자레인지 해동(뚜껑 열고 단시간) 최적화 · 평점 4.8★(2,799건). 10개 일괄 구매 기준으로 반영했습니다.",
+        "watch": "전자레인지 해동 시 반드시 뚜껑을 열고 단시간만 사용하세요(내열 100℃ · 기름기 많은 고온 조리·오븐·식기세척기 고온 세척은 변형 주의)."
+      },
+      {
         "id": "ss-rollup-dish-mat",
         "category": "좁은주방·스텐추천",
         "brand": "그래다다",
@@ -7054,7 +7018,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 18"
+        "label": "전체 19"
       },
       {
         "id": "wear",
@@ -7290,6 +7254,61 @@ window.ZZEE_HOME_DATA = {
           {
             "label": "대안 · 소니 WH-CH720N 블랙 (₩129,000 · 192g 오버이어)",
             "href": "https://prod.danawa.com/info/?pcode=19160999"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
+      },
+      {
+        "id": "thor-cargo-53l-black-x2",
+        "saveId": "thor-cargo-53l-black-x2",
+        "saveLabel": "",
+        "rank": "19 · STORAGE",
+        "choice": "BLACK × 2 SET",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "gear"
+        ],
+        "searchText": "trust thor 토르 카고박스 53l 블랙 black nordisk 노르디스크 oua23a04z1 캠핑 수납박스 리빙박스 트러스트메이드 2개",
+        "image": "./assets/wishlist/thor-53l-black.jpg",
+        "alt": "TRUST THOR 토르 카고박스 53L 블랙",
+        "width": 750,
+        "height": 750,
+        "categoryLabel": "캠핑·홈 수납 카고박스 (×2개)",
+        "title": "TRUST THOR 카고박스 53L 블랙 (×2개)",
+        "model": "노르디스크 × 토르 53L 블랙 SET (OUA23A04Z1 · TRUST 정품 동일) · 70.8×43.4×27.2cm",
+        "priceLabel": "현대Hmall 2개 합계 (배송 포함)",
+        "price": "₩105,705",
+        "priceKrw": 105705,
+        "priceUsd": null,
+        "original": "₩138,000",
+        "compare": "2개 합계 ₩105,705 (현대Hmall 경유 · 개당 ₩51,353 + 배송 ₩3,000) · 순정 단독 ₩138,000 무배",
+        "reason": "기존 아이리스코리아 올블랙 카고박스를 대체하는 TRUST 정품 토르(THOR) 53L 블랙 2개 구성. 노르디스크 협업 모델(OUA23A04Z1)은 TRUST 정품 본체와 동일 규격(70.8×43.4×27.2cm)이면서 현대Hmall 경유 시 2개 합계 ₩105,705로 순정 단독(₩138,000 무배) 대비 ₩32,295 저렴합니다.",
+        "specs": [
+          "53L × 2개 세트",
+          "70.8 × 43.4 × 27.2 cm",
+          "TRUST 정품 동일 (OUA23A04Z1)",
+          "개당 ₩51,353 + 배송 ₩3,000",
+          "다단 적재 · 블랙"
+        ],
+        "watch": "체크: 현대Hmall ₩105,705(개당 ₩51,353 × 2 + 배송 ₩3,000)는 노르디스크 × 토르 협업 모델(OUA23A04Z1) 기준이며 재고·할인 조건을 결제 전 재확인하세요. 품절 또는 순정 단독 모델 선호 시 아래 롯데홈쇼핑(₩108,620) · 트러스트메이드 순정 단독(₩138,000 무배) 링크로 바로 비교할 수 있습니다.",
+        "primary": {
+          "label": "현대Hmall 2개 ₩105,705 (최저가)",
+          "href": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2258640037"
+        },
+        "secondary": {
+          "label": "롯데홈쇼핑 2개 ₩108,620",
+          "href": "https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=5002369963301"
+        },
+        "extraLinks": [
+          {
+            "label": "트러스트메이드 순정 단독 53L 블랙 (2개 ₩138,000 무배)",
+            "href": "https://smartstore.naver.com/trustmade/products/5252055384"
           }
         ],
         "variantGroup": null,
