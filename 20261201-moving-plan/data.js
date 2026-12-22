@@ -2403,15 +2403,369 @@ window.ZZEE_HOME_DATA = {
         "boardTab": "moving"
       },
       {
-        "id": "corner-clothes-rack",
+        "id": "dressroom-allblack-plan-b",
+        "boardTab": "interior",
         "category": "드레스룸",
-        "label": "드레스룸 메인 행거 · 이케아 OMAR 오마르 2대 (186×50×201cm)",
+        "label": "드레스룸 올블랙 풀타워 · Plan B (입주 후 15초 실측 → 선택지 확정)",
         "kind": "candidate",
         "selected": true,
+        "defaultOption": "tier2a-homedant-coupon",
+        "compareSheetImage": "./assets/moving/dressroom-black-tiers-sheet.png",
+        "compareSheetTitle": "드레스룸 올블랙 4단계 예산 티어 & 입주 15초 실측 체크시트",
+        "layoutCompareImage": "./assets/moving/dressroom-plan-b-compare.png",
+        "notes": "입주 후 미닉스 먼저 설치 → 15초 실측 뒤 아래 선택지 중 주문. 블랙 프레임 OK · 스피드랙 합판은 우드/화이트 고정(리얼 올블랙은 몬스터랙·피피랙 또는 상판 무광 블랙 PVC 매트). Plan B(800×500 짧은옷 2층 + 800×500 긴옷 1단 + 600×500 미닉스 하단오픈 풀타워 · 총 행거봉 300cm · 개방 바닥 2.92㎡).",
+        "budgetRole": "main",
+        "purchaseChannel": "오늘의집",
+        "addedAt": "2026-12-22",
+        "deliveryTime": "2~5영업일 (전 티어 무료배송)",
+        "unattendedDelivery": "문앞 비대면 화물택배 수령 후 자가조립",
+        "unattendedType": "parcel",
+        "orderTiming": "movein",
+        "orderTimingLabel": "입주 후 실측 즉시 주문",
+        "purchaseWave": "wave1",
+        "timingShort": "실측 후",
+        "delivShort": "2~5일",
+        "unattShort": "문앞 수령 O",
         "options": [
           {
+            "id": "tier2a-homedant-coupon",
+            "name": "⭐ Tier 2A · 홈던트 800×2 오늘의집 20% 쿠폰 + 하단오픈 (BEST · 혼합 26.7만)",
+            "priceMin": 267360,
+            "priceMax": 284720,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-22",
+            "researchCheckedAt": "2026-12-22",
+            "priceNote": "홈던트하우스 800×500×1800 2단(518192) 20% 쿠폰가 79,760×2=159,520원 + 800봉(18,600원) + 600봉(14,600원) + 하단오픈 600×500×1800 [홀리스 p140 92,000원 → 총 284,720원 / 일반랙 1987038 쿠폰가 74,640원 혼합 → 총 267,360원]. 모두 무료배송!",
+            "dimensions": "Plan B 240cm 일자: 800×500×H1800 × 2대(외경 815×515) + 600×500×H1800 하단오픈(외경 615×515 · 내경 538×438) · 총 행거봉 300cm",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/518192",
+            "buyUrl": "https://store.ohou.se/goods/518192",
+            "buyLinkLabel": "오늘의집 홈던트 800×500 (20% 쿠폰)",
+            "urlKind": "product",
+            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-554358570336256.jpg?w=640&h=640&c=c",
+            "imageExact": true,
+            "fitGuide": "Tier 1과 동일한 무타공 홀리스 블랙 마감 + 공식 내경 538×438mm(미닉스 490×418 좌우 2.4cm 초밀착) 검증 완료. H1950 선택 시 302,980원. 상판 합판은 우드/화이트 양면 고정이므로 우드면을 위로 놓아 미닉스 그레이지/화이트와 톤매칭하거나 블랙 PVC 매트 1장을 얹으세요.",
+            "purchaseNote": "입주 후 미닉스 먼저 설치 → 15초 실측 뒤 주문! 블랙 프레임 OK · 합판은 우드/화이트 고정(리얼 올블랙은 몬스터랙/피피랙 또는 PVC 매트).",
+            "checks": [
+              "입주 당일 미닉스 본체(49×41.8×63.1cm)+환기타임 S를 상단 우측(Case 1)에 먼저 가배치 후 15초 줄자 실측",
+              "① 상단 벽 실폭 238cm+ → 800+800+600 그대로 주문 / 230~237cm → 중앙만 700으로 줄여 800+700+600 주문",
+              "② 천장고 220cm+이면 H2100 강추(+2,100원 차이로 긴옷·2단 여유 대폭↑) / 210cm 미만이면 H1800~1950",
+              "③ 하단 ㄷ자 안전바(받침세트)는 반드시 바닥 최하단(5~10cm) 체결 (중간 체결 시 미닉스 후면 Ø100 배기구 정면 차단)",
+              "④ 블랙 프레임은 4개 브랜드 모두 OK · 스피드랙 합판은 [우드/화이트] 고정(리얼 올블랙은 몬스터랙·피피랙 또는 블랙 PVC 매트 1장)"
+            ],
+            "links": [
+              {
+                "label": "홈던트 800×500×1800 2단 (20% 쿠폰 79,760×2)",
+                "url": "https://store.ohou.se/goods/518192"
+              },
+              {
+                "label": "홈던트 하단오픈 600×500 홀리스 (p140 · 92,000원)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=140"
+              },
+              {
+                "label": "스피드랙 일반랙 하단오픈 쿠폰 혼합 (1987038 · 74,640원)",
+                "url": "https://store.ohou.se/goods/1987038"
+              },
+              {
+                "label": "홈던트 행거봉세트 800·600 검정 (p167)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=167"
+              },
+              {
+                "label": "4티어 비교·실측 체크시트 PNG ↗",
+                "url": "./assets/moving/dressroom-black-tiers-sheet.png"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 홈던트 + 공식몰 p140 (홀리스 풀통일)",
+                "url": "https://store.ohou.se/goods/518192",
+                "price": 284720,
+                "shipping": 0,
+                "delivered": 284720,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "★ BEST · 홀리스 무타공 풀통일 (H1800)"
+              },
+              {
+                "seller": "오늘의집 홈던트 + 일반랙 1987038 (혼합)",
+                "url": "https://store.ohou.se/goods/1987038",
+                "price": 267360,
+                "shipping": 0,
+                "delivered": 267360,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "일반랙 혼합 쿠폰 최저 (H1800)"
+              }
+            ],
+            "timingShort": "실측 후",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O",
+            "unattendedType": "parcel"
+          },
+          {
+            "id": "tier1-homedant-holess-3tier",
+            "name": "💎 Tier 1 · 스피드랙 홈던트하우스 홀리스 3단 풀세트 (무배)",
+            "priceMin": 354900,
+            "priceMax": 357000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-22",
+            "researchCheckedAt": "2026-12-22",
+            "priceNote": "3단 2행거 800×500×1950(122,400) + 3단 1행거 800×500×1950(119,000) + 하단오픈 2.5단 600×500×1950(98,900) + 600봉(14,600) = 354,900원 무배 (H2100은 357,000원 · 기존 OMAR+랙 371,700원보다 1.7만 절감).",
+            "dimensions": "800×500×H1950(또는 H2100) 3단×2 + 600×500 하단오픈 2.5단 · 단당 120kg · 내경 538×438mm",
+            "preferredStore": "스피드랙 공식몰",
+            "preferredUrl": "https://speedrack.kr/product/detail.html?product_no=257",
+            "buyUrl": "https://speedrack.kr/product/detail.html?product_no=257",
+            "buyLinkLabel": "스피드랙 공식몰 홀리스 3단 (p257)",
+            "urlKind": "product",
+            "imageUrl": "https://speedrack.kr/web/product/big/202502/bd4b24cba4e4b696a1e1ee1f6981fb02.jpg",
+            "imageExact": true,
+            "fitGuide": "기둥 타공 구멍이 전혀 보이지 않는 홀리스 무광 블랙 최상 마감 + 3단 선반 넉넉 수납. 천장고 220cm 이상이면 +2,100원 차이인 H2100(357,000원) 강력 추천.",
+            "purchaseNote": "블랙 프레임·행거봉·ㄷ자 안전바까지 무광 블랙이나 9T 합판은 [우드/화이트] 양면 고정(블랙 합판 옵션 없음).",
+            "checks": [
+              "입주 당일 미닉스 본체(49×41.8×63.1cm)+환기타임 S를 상단 우측(Case 1)에 먼저 가배치 후 15초 줄자 실측",
+              "① 상단 벽 실폭 238cm+ → 800+800+600 그대로 주문 / 230~237cm → 중앙만 700으로 줄여 800+700+600 주문",
+              "② 천장고 220cm+이면 H2100 강추(+2,100원 차이로 긴옷·2단 여유 대폭↑) / 210cm 미만이면 H1800~1950",
+              "③ 하단 ㄷ자 안전바(받침세트)는 반드시 바닥 최하단(5~10cm) 체결 (중간 체결 시 미닉스 후면 Ø100 배기구 정면 차단)",
+              "④ 블랙 프레임은 4개 브랜드 모두 OK · 스피드랙 합판은 [우드/화이트] 고정(리얼 올블랙은 몬스터랙·피피랙 또는 블랙 PVC 매트 1장)"
+            ],
+            "links": [
+              {
+                "label": "스피드랙 공식몰 3단 행거 (p257)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=257"
+              },
+              {
+                "label": "오늘의집 3단 2행거 (4008755)",
+                "url": "https://store.ohou.se/goods/4008755"
+              },
+              {
+                "label": "오늘의집 3단 1행거 (4023056)",
+                "url": "https://store.ohou.se/goods/4023056"
+              },
+              {
+                "label": "하단오픈 600×500 (p140 · 98,900원)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=140"
+              },
+              {
+                "label": "600 행거봉 검정 (p167 · 14,600원)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=167"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "스피드랙 공식몰 (H1950 풀세트)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=257",
+                "price": 354900,
+                "shipping": 0,
+                "delivered": 354900,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "홀리스 3단 완성형 · 무배 (H2100 357,000원)"
+              }
+            ],
+            "timingShort": "실측 후",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O",
+            "unattendedType": "parcel"
+          },
+          {
+            "id": "tier2b-monsterrack-black",
+            "name": "Tier 2B · 상도가구 몬스터랙 블랙 풀세트 (블랙/월넛 상판 · 무배)",
+            "priceMin": 235000,
+            "priceMax": 248000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-22",
+            "researchCheckedAt": "2026-12-22",
+            "priceNote": "몬스터랙행거 800×500×1800 블랙_FD 2대 쿠폰가(74,336×2=148,672원) + 몬스터랙플러스 600×500×1800 블랙(61,776원) + 하단 강화바(6,200원) + 추가 봉(약 1.8~2.5만) = 총 ~235,000~248,000원 무배.",
+            "dimensions": "800×500×H1800(H1950/2100 선택) × 2 + 600×500 플러스(외경 ~610~615 / 내경 ~540) · 100mm 맞춤제작",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3826412",
+            "buyUrl": "https://store.ohou.se/goods/3826412",
+            "buyLinkLabel": "오늘의집 몬스터랙행거 블랙 (3826412)",
+            "urlKind": "product",
+            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-447118301761600.jpg?w=640&h=640&c=c",
+            "imageExact": true,
+            "fitGuide": "프레임뿐 아니라 LPM 코팅 상판까지 블랙 또는 월넛 선택이 가능해 리얼 올블랙/월넛 통일에 유리. 100mm 단위 맞춤 제작 지원.",
+            "purchaseNote": "몬스터랙플러스 600 하단 강화바(6,200원 별매)는 반드시 최하단 5~10cm에 배치해 미닉스 후면 배기구 간섭을 피하세요.",
+            "checks": [
+              "입주 당일 미닉스 본체(49×41.8×63.1cm)+환기타임 S를 상단 우측(Case 1)에 먼저 가배치 후 15초 줄자 실측",
+              "① 상단 벽 실폭 238cm+ → 800+800+600 그대로 주문 / 230~237cm → 중앙만 700으로 줄여 800+700+600 주문",
+              "② 천장고 220cm+이면 H2100 강추(+2,100원 차이로 긴옷·2단 여유 대폭↑) / 210cm 미만이면 H1800~1950",
+              "③ 하단 ㄷ자 안전바(받침세트)는 반드시 바닥 최하단(5~10cm) 체결 (중간 체결 시 미닉스 후면 Ø100 배기구 정면 차단)",
+              "④ 블랙 프레임은 4개 브랜드 모두 OK · 스피드랙 합판은 [우드/화이트] 고정(리얼 올블랙은 몬스터랙·피피랙 또는 블랙 PVC 매트 1장)"
+            ],
+            "links": [
+              {
+                "label": "몬스터랙행거 800×500 블랙 (3826412)",
+                "url": "https://store.ohou.se/goods/3826412"
+              },
+              {
+                "label": "몬스터랙플러스 600×500 블랙 (1352934)",
+                "url": "https://store.ohou.se/goods/1352934"
+              },
+              {
+                "label": "상도가구 공식몰 몬스터랙",
+                "url": "https://www.sangdogagu.co.kr/shop/shopbrand.html?search=%EB%AA%AC%EC%8A%A4%ED%84%B0%EB%9E%99+%ED%96%89%EA%B1%B0"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 상도가구 몬스터랙 조합",
+                "url": "https://store.ohou.se/goods/3826412",
+                "price": 235000,
+                "shipping": 0,
+                "delivered": 235000,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "리얼 올블랙/월넛 상판 · ~23.5~24.8만"
+              }
+            ],
+            "timingShort": "실측 후",
+            "delivShort": "2~5일",
+            "unattShort": "문앞 수령 O",
+            "unattendedType": "parcel"
+          },
+          {
+            "id": "tier3-pprack-gonggan-black",
+            "name": "🔥 Tier 3 · 피피랙+공간맞춤 무광블랙 초가성비 (메모 '블랙' 필수! · 무배)",
+            "priceMin": 212188,
+            "priceMax": 232688,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-22",
+            "researchCheckedAt": "2026-12-22",
+            "priceNote": "피피랙 800×500×1800 블랙 2대 쿠폰(73,644×2=147,288원) + 800봉(8,800원) + 공간맞춤 600×500 하단오픈 [H1800 68,900+600봉 7,700 → 총 232,688원 / H900 낮은랙 56,100(봉 제외) → 총 212,188원]. Tier 1 대비 최대 -14.3만 절감!",
+            "dimensions": "포스코 1.6T 무광 블랙 앵글 · 800×500×H1800 × 2 + 600×500(추정 내경 ~540×440 · 타공 홀 노출)",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/2286151",
+            "buyUrl": "https://store.ohou.se/goods/2286151",
+            "buyLinkLabel": "오늘의집 피피랙 800×500 블랙 (2286151)",
+            "urlKind": "product",
+            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-557523980767360.jpg?w=640&h=640&c=c",
+            "imageExact": true,
+            "fitGuide": "행거봉 부속 단가(7,700~8,800원)가 스피드랙의 절반 수준인 최강 초가성비 무광 블랙 앵글 조합. 기둥 타공 구멍이 보이는 전통 앵글 외관입니다.",
+            "purchaseNote": "⚠️ 공간맞춤(3152510) 주문 시 배송/주문 메모에 반드시 '블랙' 기재 필수! (미기재 시 기본 아이보리 출고). 주문 전 문의란에 '600×500 기둥 안쪽 순수 내경 500×430mm 이상 여부' 1줄 확인 권장.",
+            "checks": [
+              "입주 당일 미닉스 본체(49×41.8×63.1cm)+환기타임 S를 상단 우측(Case 1)에 먼저 가배치 후 15초 줄자 실측",
+              "① 상단 벽 실폭 238cm+ → 800+800+600 그대로 주문 / 230~237cm → 중앙만 700으로 줄여 800+700+600 주문",
+              "② 천장고 220cm+이면 H2100 강추(+2,100원 차이로 긴옷·2단 여유 대폭↑) / 210cm 미만이면 H1800~1950",
+              "③ 하단 ㄷ자 안전바(받침세트)는 반드시 바닥 최하단(5~10cm) 체결 (중간 체결 시 미닉스 후면 Ø100 배기구 정면 차단)",
+              "④ 블랙 프레임은 4개 브랜드 모두 OK · 스피드랙 합판은 [우드/화이트] 고정(리얼 올블랙은 몬스터랙·피피랙 또는 블랙 PVC 매트 1장)"
+            ],
+            "links": [
+              {
+                "label": "피피랙 800×500×1800 블랙 (2286151)",
+                "url": "https://store.ohou.se/goods/2286151"
+              },
+              {
+                "label": "공간맞춤 600×500 하단오픈 (3152510 · 메모 '블랙' 필수!)",
+                "url": "https://store.ohou.se/goods/3152510"
+              },
+              {
+                "label": "4티어 비교·실측 체크시트 PNG ↗",
+                "url": "./assets/moving/dressroom-black-tiers-sheet.png"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "피피랙(2286151) + 공간맞춤 H1800(3152510)",
+                "url": "https://store.ohou.se/goods/2286151",
+                "price": 232688,
+                "shipping": 0,
+                "delivered": 232688,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "H1800 풀타워 무광블랙 · 무배"
+              },
+              {
+                "seller": "피피랙(2286151) + 공간맞춤 H900 낮은랙(3152510)",
+                "url": "https://store.ohou.se/goods/3152510",
+                "price": 212188,
+                "shipping": 0,
+                "delivered": 212188,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "초저가 H900 변형 · 최대 -14.3만 절감"
+              }
+            ],
+            "timingShort": "실측 후",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O",
+            "unattendedType": "parcel"
+          },
+          {
+            "id": "tier4-owned-wangja-plus-dryer-rack",
+            "name": "💰 Tier 4 · 보유 왕자행거(0원) + 건조기 하단오픈랙 1개만 선구매 (무배)",
+            "priceMin": 56100,
+            "priceMax": 113500,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-22",
+            "researchCheckedAt": "2026-12-22",
+            "priceNote": "기존 보유 왕자행거 재활용(0원) + 건조기 하단오픈랙 600×500 1개만 선구매: 공간맞춤(3152510 · 메모 블랙) H900 56,100원 / H1800 68,900원(+봉 7,700원) 또는 홈던트 홀리스(p140) H1050 77,000원 / H1950 98,900원(+봉 14,600원=113,500원). 당장 25만원 절약!",
+            "dimensions": "건조기 하단오픈랙 600×500 (외경 610~615×510~515 · 내경 538~540×438~440) + 기존 보유 왕자행거",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3152510",
+            "buyUrl": "https://store.ohou.se/goods/3152510",
+            "buyLinkLabel": "공간맞춤 하단오픈 블랙 (3152510 · 메모 '블랙')",
+            "urlKind": "product",
+            "imageUrl": "./assets/moving/dressroom-gonggan-black.jpg",
+            "imageExact": true,
+            "fitGuide": "입주 초기 자금 부담을 최소화하는 2단계 전략! 미닉스+배기구 설치 뒤 실제 남는 벽 폭을 눈으로 보고, 추후 여유 생길 때 Tier 1~3의 800×500 2대만 추가 교체합니다.",
+            "purchaseNote": "공간맞춤(3152510)은 메모 '블랙' 필수 기재. 만약 왕자행거를 새로 사야 한다면 4P(최소 175~204cm)는 Case 1 불가이므로 바로 Tier 2~3 선택 권장.",
+            "checks": [
+              "입주 당일 미닉스 본체(49×41.8×63.1cm)+환기타임 S를 상단 우측(Case 1)에 먼저 가배치 후 15초 줄자 실측",
+              "① 상단 벽 실폭 238cm+ → 800+800+600 그대로 주문 / 230~237cm → 중앙만 700으로 줄여 800+700+600 주문",
+              "② 천장고 220cm+이면 H2100 강추(+2,100원 차이로 긴옷·2단 여유 대폭↑) / 210cm 미만이면 H1800~1950",
+              "③ 하단 ㄷ자 안전바(받침세트)는 반드시 바닥 최하단(5~10cm) 체결 (중간 체결 시 미닉스 후면 Ø100 배기구 정면 차단)",
+              "④ 블랙 프레임은 4개 브랜드 모두 OK · 스피드랙 합판은 [우드/화이트] 고정(리얼 올블랙은 몬스터랙·피피랙 또는 블랙 PVC 매트 1장)"
+            ],
+            "links": [
+              {
+                "label": "공간맞춤 600×500 (56,100~68,900원 · 메모 '블랙')",
+                "url": "https://store.ohou.se/goods/3152510"
+              },
+              {
+                "label": "홈던트 홀리스 600×500 (p140 · 77,000~98,900원)",
+                "url": "https://speedrack.kr/product/detail.html?product_no=140"
+              },
+              {
+                "label": "오늘의집 홈던트 하단오픈 (4003563)",
+                "url": "https://store.ohou.se/goods/4003563"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "공간맞춤 600×500 H900 무광블랙 (초저가)",
+                "url": "https://store.ohou.se/goods/3152510",
+                "price": 56100,
+                "shipping": 0,
+                "delivered": 56100,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "최소비용 진입 · 56,100원 무배"
+              },
+              {
+                "seller": "홈던트 홀리스 600×500 H1950 + 600봉",
+                "url": "https://speedrack.kr/product/detail.html?product_no=140",
+                "price": 113500,
+                "shipping": 0,
+                "delivered": 113500,
+                "verified": true,
+                "checkedAt": "2026-12-22",
+                "statusLabel": "추후 홈던트 확장 대비 · 113,500원 무배"
+              }
+            ],
+            "timingShort": "실측 후",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O",
+            "unattendedType": "parcel"
+          },
+          {
             "id": "ikea-omar-186x50x201-double",
-            "name": "이케아 OMAR 오마르 선반유닛+옷걸이봉 × 2대 (186×50×201cm · 아연도금 · 공식몰)",
+            "name": "(참고) 기존 이케아 OMAR 2대 (186×50×201cm · 아연도금 실버 · 배송 2.9만)",
             "priceMin": 258000,
             "priceMax": 258000,
             "shippingMin": 29000,
@@ -2469,406 +2823,8 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1주 전",
             "delivShort": "2~4일",
             "unattShort": "문앞 수령 O"
-          },
-          {
-            "id": "wangja-twin-pegboard-4p-1632502",
-            "name": "왕자 트윈 타공선반 4P행거 (wnj0330 · 오늘의집 141,000원 / 쿠폰가 126,900원)",
-            "priceMin": 126900,
-            "priceMax": 141000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceCheckedAt": "2026-11-24",
-            "dimensions": "ㄱ자 코너형: 긴쪽 175~247cm × 짧은쪽 100~170cm × 깊이 32cm × 높이 170~250cm",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/1632502",
-            "buyUrl": "https://store.ohou.se/goods/1632502",
-            "imageUrl": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/openapi/532304/1665534965294.jpg?w=640&h=640&c=c",
-            "purchaseNote": "오늘의집 141,000원(쿠폰 할인가 126,900원) · 무료배송. 드레스룸 240×210cm에 ㄱ자 코너형으로 완벽 적합(일직선 설치 불가).",
-            "checks": [
-              "긴쪽은 윗벽(240cm)에 210~235cm로, 짧은쪽은 왼쪽벽(문 제외 130cm)에 100~120cm로 조절 설치.",
-              "천장 높이 170~250cm 확인 및 석고보드 천장 보강 여부 체크."
-            ],
-            "links": [
-              {
-                "label": "오늘의집 왕자 트윈 타공선반 4P (쿠폰가 126,900원 무배)",
-                "url": "https://store.ohou.se/goods/1632502"
-              }
-            ],
-            "offers": [],
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O",
-            "unattendedType": "parcel"
-          },
-          {
-            "id": "modernheim-800-double-independent",
-            "name": "모던하임800 독립형 2대 · 블랙+월넛 / 2단 옷봉·선반",
-            "priceMin": 170000,
-            "priceMax": 170000,
-            "shippingMin": 16000,
-            "shippingMax": 17600,
-            "priceNote": "제조사800/블랙프레임+월넛85,000원×2대. 서울 배송표8,000원×2(묶음배송 불가). 자가조립 배송 부가세 별도 안내 반영: 총186,000~187,600원. 추가 설치비 미포함.",
-            "dimensions": "1대 외경 약855×300×2100mm. 각각 옷봉2개·선반3개. 독립형2대를 ㄱ자로 배치.",
-            "checks": [
-              "800형은 옷봉2개와 선반3개가 기본 구성. 선반 추가는 선택 사항.",
-              "외경은 약855mm로 명칭800mm와 다름. 두 대를 물리적으로 연결하는 구성 아님.",
-              "25mm 스틸프레임·X보강이 있으나 공식 하중시험 수치는 없어 강도1위라고 단정하지 않음.",
-              "실측 전 확정 구매하지 않음. 블랙 프레임+월넛 조합은 현재 콘셉트와 잘 맞음."
-            ],
-            "links": [
-              {
-                "label": "오늘의집800/1200 상품",
-                "url": "https://store.ohou.se/goods/452998"
-              },
-              {
-                "label": "제조사 정확 옵션 가격",
-                "url": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793"
-              },
-              {
-                "label": "800 구성품·외경 안내",
-                "url": "https://wiki.sangdogagu.kr/a/19903"
-              },
-              {
-                "label": "연결형 단독 조립 불가 안내",
-                "url": "https://wiki.sangdogagu.kr/a/9428"
-              },
-              {
-                "label": "공식 하중시험 안내",
-                "url": "https://wiki.sangdogagu.kr/a/27962"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "상도가구 공식몰 · 800 독립형2대",
-                "url": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793",
-                "price": 170000,
-                "shipping": 16000,
-                "delivered": 186000,
-                "verified": true,
-                "conditions": "85,000원×2+서울배송8,000원×2. 자가조립 배송 부가세 별도 시187,600원. 설치비 별도.",
-                "evidence": "제조사 공개 옵션과 배송표 대조",
-                "checkedAt": "2026-11-16",
-                "statusLabel": "공식 옵션·배송표 확인"
-              }
-            ],
-            "fitGuide": "추정 드레스룸260×220cm에서는 문쪽855mm 1대, 긴 벽에 다른1대를 띄워 놓는 안이2200코너보다 유리. 옷 돌출깊이 약55cm와 창 개폐·건조기 여유를 실측해야 함.",
-            "comparisonStatus": "배송 포함186,000~187,600원 · 예산36,000원 이상 초과",
-            "purchaseNote": "디자인 우선 비교안. 예산 상향·구매 확정 아님. 연결형만2개 사면 기둥이 부족하므로 독립형2개 기준.",
-            "researchCheckedAt": "2026-11-16",
-            "priceCheckedAt": "2026-11-16",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/452998",
-            "buyUrl": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793",
-            "urlKind": "product",
-            "priceSourceUrl": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793",
-            "priceSourceLabel": "제조사 정확 옵션·서울 배송표",
-            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-410754822340608.jpg?c=c&h=640&w=640",
-            "imageSourceUrl": "https://store.ohou.se/goods/602874",
-            "imageLabel": "모던하임 시리즈 참고사진 · 아래 가격은800 독립형2대 구성",
-            "imageExact": false,
-            "deliveryTime": "2~4영업일 (화물택배 출고)",
-            "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (수령 후 직접 조립)",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O"
-          },
-          {
-            "id": "modernheim-2200-black-walnut",
-            "name": "모던하임2200 · 블랙프레임+월넛 · 예산초과 디자인 비교",
-            "priceMin": 265000,
-            "priceMax": 265000,
-            "shippingMin": 20000,
-            "shippingMax": 22000,
-            "priceNote": "2026-11-16 제조사 공개 옵션: 코너형2200/블랙프레임+월넛 265,000원. 서울 배송표20,000원. 자가조립 배송 부가세 별도 안내가 있어 배송20,000~22,000원으로 잡음. 설치비·최종 주문 조건은 별도 확인.",
-            "dimensions": "특정2200 구성 공식FAQ:양쪽147cm. 프레임D300×H2100mm. 다른 구성107+187cm와 혼합 금지.",
-            "checks": [
-              "두 가구형 중 디자인 우선 추천:검정프레임+월넛판이 방 콘셉트와 맞음.",
-              "25mm 프레임·21mm 옷봉·X보강 구조. 공식 하중시험 없음. 왕자보다 강하다는 비교 근거 없음.",
-              "147cm 다리는 기존 추정도 문쪽 유효125cm와 간섭 예상. 실제 문/창/미닉스 자리 실측 후 선택.",
-              "프레임 깊이30cm는 옷의 점유 깊이가 아님. 배송 포함15만원 예산을 올린 것으로 처리하지 않음."
-            ],
-            "links": [
-              {
-                "label": "오늘의집2200 상품",
-                "url": "https://store.ohou.se/goods/602874"
-              },
-              {
-                "label": "제조사 하중시험 안내",
-                "url": "https://wiki.sangdogagu.kr/a/27962"
-              },
-              {
-                "label": "특정2200 구성 양쪽147cm 안내",
-                "url": "https://wiki.sangdogagu.kr/a/11118"
-              },
-              {
-                "label": "공식몰 전체 모듈군 · 시작가와2200 가격 구분",
-                "url": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "상도가구 공식몰",
-                "url": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793",
-                "price": 265000,
-                "shipping": 20000,
-                "delivered": 285000,
-                "verified": true,
-                "conditions": "서울 기본 배송표 기준. 자가조립 배송 부가세 별도 가능(최대287,000원 산정), 설치비 별도. 최종 주문서 미확인.",
-                "evidence": "공개 옵션 opt_values/sto_price + 제조사 배송표 대조",
-                "checkedAt": "2026-11-16",
-                "statusLabel": "정확 옵션 공개가 확인"
-              }
-            ],
-            "fitGuide": "147×147cm 특정 구성은 현재 추정도에 그대로 넣지 못할 가능성이 높다. 가격·실측이 맞으면 디자인상 선호하지만2200세트 주문 추천은 보류.",
-            "comparisonStatus": "배송 포함285,000~287,000원 · 15만원 초과",
-            "purchaseNote": "선호 디자인 참고. 양쪽147cm 세트는 문쪽 유효길이 실측 전 주문 보류.",
-            "researchCheckedAt": "2026-11-16",
-            "priceCheckedAt": "2026-11-16",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/602874",
-            "buyUrl": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793",
-            "urlKind": "product",
-            "priceSourceUrl": "https://www.sangdogagu.co.kr/shop/shopdetail.html?branduid=971793",
-            "priceSourceLabel": "제조사 정확 옵션·서울 배송표",
-            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-410754822340608.jpg?c=c&h=640&w=640",
-            "imageSourceUrl": "https://store.ohou.se/goods/602874",
-            "imageLabel": "모던하임2200 상품 대표사진 · 정확 색상/선택 모듈은 옵션 도면 확인",
-            "imageExact": false,
-            "deliveryTime": "2~4영업일 (화물택배 출고)",
-            "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (수령 후 직접 조립)",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O"
-          },
-          {
-            "id": "wangja-twin-991-1-black",
-            "name": "왕자 트윈 타공선반 4P · 블랙 991-1",
-            "priceMin": 132000,
-            "priceMax": 132000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceNote": "2026-11-16 공식몰 원문 132,000원·기본 배송 무료, 블랙(991-1) 옵션 추가금0원 확인. 쿠폰·카드·적립 차감 없음. 결제창·실제 재고 수량은 미검증이며 전국 최저가 보장은 아님.",
-            "dimensions": "ㄱ자 외곽: 긴쪽204~276 × 짧은쪽115~185cm(액세서리 포함). 가로봉 기준: 긴쪽175~247 × 짧은쪽100~170cm. 높이170~250cm.",
-            "checks": [
-              "한 세트로 일자·ㄱ자 설치 가능. 블랙 옵션 실재 확인. 커튼은 포함되지 않음.",
-              "세로기둥 4세트: 위32/아래38mm. 824-2의 3기둥·32/28mm 구성보다 기둥 수와 관경이 크다. 이것만으로 비교 내구성이나 허용하중을 확정하지 않는다.",
-              "공식 상세에 하중 80kg 설명과 시험표120kg가 함께 있어 불일치한다. 시험 폭·적재 조건·안전사용하중 미확인이므로 어느 수치도 실제 허용하중으로 채택하지 않는다.",
-              "기본 높이170~250cm. 250cm 초과 천장은 별도 연결봉과 추가 비용을 확인한다.",
-              "기둥 상판16cm·하판12cm, 돌출 부속품 및 옷걸이 깊이까지 포함해 설치 여유를 확인. 건조기는 행거 선반 위가 아닌 별도 바닥 배치안 유지.",
-              "넓은 타공선반2개 + 소품 원형선반1개. 타공선반은 금속판이 아니라 PP판에 13mm 파이프를 보강한 구조다.",
-              "옷걸이 가로봉은 조절봉32/28mm 4세트 + 고정봉32mm 1세트. 6단형보다 걸이 한 칸을 줄이고 선반 수납을 얻는 구성.",
-              "선반 외경 그림75×30cm, 정보표70×30cm가 불일치한다. 수납함 주문 전에 실제 유효 폭을 확인한다."
-            ],
-            "links": [
-              {
-                "label": "공식몰 · 블랙 옵션 확인",
-                "url": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=569"
-              },
-              {
-                "label": "공식 ㄱ자 치수 도면",
-                "url": "https://wjnhc.hgodo.com/html_img/900-1000/991/991_info.jpg"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "왕자행거 공식몰",
-                "url": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=569",
-                "price": 132000,
-                "shipping": 0,
-                "delivered": 132000,
-                "verified": true,
-                "conditions": "블랙 옵션 추가금0원·기본 배송 무료. 천장 연장봉·제주/도서산간 추가금 제외. 카드·쿠폰·회원 적립 미반영.",
-                "evidence": "현재 공개 상품 HTML의 가격·색상 옵션값·무료배송 원문 확인; 결제창 검증 아님.",
-                "checkedAt": "2026-11-16",
-                "statusLabel": "블랙 옵션 표시가 확인 · 결제 전"
-              }
-            ],
-            "fitGuide": "991 최소외곽204×115cm·벽여유5cm·옷깊이55cm로 가정도에 대입: 문쪽5cm, 창쪽51cm 계산. 실제 문/창 위치·천장·기둥 좌표 미확인으로 주문 규격 확정 아님. 미닉스는 창 옆 바닥 별도 배치.",
-            "comparisonStatus": "천장압착형 비교용 · 현재 가구형 요청과 구분",
-            "researchCheckedAt": "2026-11-16",
-            "priceCheckedAt": "2026-11-16",
-            "purchaseNote": "추천 후보이며 사용자 구매 확정 아님. 실측 전 주문하지 않음.",
-            "preferredStore": "왕자행거 공식몰",
-            "preferredUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=569",
-            "buyUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=569",
-            "urlKind": "product",
-            "storePriceStatus": "정확 블랙 옵션 132,000원 + 기본 배송0원. 오늘의집은 검색 목록만 확인되어 정확 옵션 가격으로 대체하지 않음.",
-            "priceSourceUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=569",
-            "priceSourceLabel": "왕자행거 공식몰 · 블랙 옵션 2026-11-16",
-            "imageUrl": "https://wjnhc.hgodo.com/html_img/900-1000/991/991_style.jpg",
-            "imageSourceUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=569",
-            "imageLabel": "공식 설치 예시 · 화이트와 블랙을 함께 표시, 선택 후보는 블랙",
-            "imageExact": false,
-            "deliveryTime": "2~4영업일 (화물택배 출고)",
-            "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (수령 후 직접 조립)",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O"
-          },
-          {
-            "id": "wangja-twin-992-1-black",
-            "name": "왕자 트윈 6단 · 블랙 992-1",
-            "priceMin": 110000,
-            "priceMax": 110000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceNote": "2026-11-16 공식몰 원문 110,000원·기본 배송 무료, 블랙(992-1) 옵션 추가금0원 확인. 쿠폰·카드·적립 차감 없음. 결제창·실제 재고 수량은 미검증이며 전국 최저가 보장은 아님.",
-            "dimensions": "ㄱ자 외곽: 긴쪽214~359 × 짧은쪽115~185cm(액세서리 포함). 가로봉 기준: 긴쪽185~330 × 짧은쪽100~170cm. 높이170~250cm.",
-            "checks": [
-              "한 세트로 일자·ㄱ자 설치 가능. 블랙 옵션 실재 확인. 커튼은 포함되지 않음.",
-              "세로기둥 4세트: 위32/아래38mm. 824-2의 3기둥·32/28mm 구성보다 기둥 수와 관경이 크다. 이것만으로 비교 내구성이나 허용하중을 확정하지 않는다.",
-              "공식 상세에 하중 80kg 설명과 시험표120kg가 함께 있어 불일치한다. 시험 폭·적재 조건·안전사용하중 미확인이므로 어느 수치도 실제 허용하중으로 채택하지 않는다.",
-              "기본 높이170~250cm. 250cm 초과 천장은 별도 연결봉과 추가 비용을 확인한다.",
-              "기둥 상판16cm·하판12cm, 돌출 부속품 및 옷걸이 깊이까지 포함해 설치 여유를 확인. 건조기는 행거 선반 위가 아닌 별도 바닥 배치안 유지.",
-              "옷걸이 조절봉32/28mm 6세트. 소품용 원형선반1개만 포함되며 넓은 수납선반은 없다.",
-              "991-1보다22,000원 저렴하고 옷을 거는 양 우선에 적합. 공통 골격이 비슷하므로 가격차이를 내구성 등급 차이로 해석하지 않는다.",
-              "정품 선반 후추가 호환 근거 미확인. WJT001/002/003(1만원)은 독립형 타공선반의 마감캡·하단파이프·연결링크이며,992용 선반 추가 세트가 아님. 선반을 원하면991 완제품과 비교."
-            ],
-            "links": [
-              {
-                "label": "공식몰 · 블랙 옵션 확인",
-                "url": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=570"
-              },
-              {
-                "label": "공식 ㄱ자 치수 도면",
-                "url": "https://wjnhc.hgodo.com/html_img/900-1000/992/992_info.jpg"
-              },
-              {
-                "label": "별매 연결부품 · 992용 선반키트 아님",
-                "url": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=585"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "왕자행거 공식몰",
-                "url": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=570",
-                "price": 110000,
-                "shipping": 0,
-                "delivered": 110000,
-                "verified": true,
-                "conditions": "블랙 옵션 추가금0원·기본 배송 무료. 천장 연장봉·제주/도서산간 추가금 제외. 카드·쿠폰·회원 적립 미반영.",
-                "evidence": "현재 공개 상품 HTML의 가격·색상 옵션값·무료배송 원문 확인; 결제창 검증 아님.",
-                "checkedAt": "2026-11-16",
-                "statusLabel": "블랙 옵션 표시가 확인 · 결제 전"
-              }
-            ],
-            "fitGuide": "992 최소외곽214×115cm·벽여유5cm·옷깊이55cm를 가정도에 대입: 문쪽5cm, 창쪽41cm. 창가50cm 점선은 배치 검토용 가정이며 제조사 최소통로 기준이 아님. 실제 문/창 위치·천장·기둥 좌표 미확인으로 주문 규격 확정 아님.",
-            "comparisonStatus": "천장압착형 비교용 · 현재 가구형 요청과 구분",
-            "researchCheckedAt": "2026-11-16",
-            "priceCheckedAt": "2026-11-16",
-            "purchaseNote": "추천 후보이며 사용자 구매 확정 아님. 실측 전 주문하지 않음.",
-            "preferredStore": "왕자행거 공식몰",
-            "preferredUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=570",
-            "buyUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=570",
-            "urlKind": "product",
-            "storePriceStatus": "정확 블랙 옵션 110,000원 + 기본 배송0원. 오늘의집은 검색 목록만 확인되어 정확 옵션 가격으로 대체하지 않음.",
-            "priceSourceUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=570",
-            "priceSourceLabel": "왕자행거 공식몰 · 블랙 옵션 2026-11-16",
-            "imageUrl": "https://wjnhc.hgodo.com/html_img/900-1000/992/992_style.jpg",
-            "imageSourceUrl": "https://www.wangjahanger.com/goods/goods_view.php?goodsNo=570",
-            "imageLabel": "공식 설치 예시 · 화이트와 블랙을 함께 표시, 선택 후보는 블랙",
-            "imageExact": false,
-            "deliveryTime": "2~4영업일 (화물택배 출고)",
-            "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (수령 후 직접 조립)",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O"
-          },
-          {
-            "id": "homeandheal-moodrack-black-800-corner",
-            "name": "무드랙 블랙판·은색프레임 · 800+코너 구성 예시 / 예산초과",
-            "priceMin": 248000,
-            "priceMax": 248000,
-            "shippingMin": 50000,
-            "shippingMax": 50000,
-            "priceNote": "11/16 공식몰800블랙99,000+코너블랙149,000=248,000원. 서울 개별배송20,000+30,000=50,000원. 합298,000원; 쿠폰/카드/현장추가비 제외. 사진 전체99,000원 아님.",
-            "dimensions": "800형800×430×2000mm. 코너825의 벽별 점유길이는 미확정. 1200선반 추가시1200×430×2000mm.",
-            "checks": [
-              "블랙은 판 색이고 프레임은 은색 도금금속. 검정 프레임 조건과 다름.",
-              "은색 금속 레트로 디자인 대안. 허용하중/관벽두께/비교시험 미확인이라 가격을 강도 우위로 평가하지 않음.",
-              "800+코너+1200선반까지 사진처럼 넓히면 공식몰387,000+서울배송80,000=467,000원.",
-              "800블랙12월초 순차출고 표기. 오늘의집 배송표와 공식몰 개별배송을 혼합하지 않음. 실측·재고·현장추가비 재확인."
-            ],
-            "links": [
-              {
-                "label": "오늘의집 무드랙",
-                "url": "https://store.ohou.se/goods/3659844"
-              },
-              {
-                "label": "공식몰 모듈별 옵션",
-                "url": "https://homeandheal.co.kr/product/detail.html?product_no=54"
-              },
-              {
-                "label": "공식 옵션별 배송표",
-                "url": "https://homeandheal.speedgabia.com/00_new/07_delivery_charge/moodrack_hanger_delivery_charge.jpg"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "홈앤힐 공식몰 / 800블랙+코너블랙 예시",
-                "url": "https://homeandheal.co.kr/product/detail.html?product_no=54",
-                "price": 248000,
-                "shipping": 50000,
-                "delivered": 298000,
-                "verified": true,
-                "conditions": "옵션표와 서울 개별배송표 합산. 쿠폰/카드/현장추가비 제외. 결제창 검증·사용자 구성확정 아님.",
-                "evidence": "공개 옵션 원문과 제조사 배송 이미지 대조",
-                "checkedAt": "2026-11-16",
-                "statusLabel": "공식 옵션/배송표 합산 · 구성 예시"
-              }
-            ],
-            "fitGuide": "코너 모듈 평면도와 벽별 연결 길이를 확인하기 전 드레스룸 설치 확정 아님. 프레임D43cm 외에 옷 돌출/통로/창/미닉스 여유가 필요.",
-            "comparisonStatus": "은색프레임 디자인 대안 · 기존15만원 예산초과",
-            "purchaseNote": "후보 비교용. 사용자 예산 증액·구매 선택 아님.",
-            "researchCheckedAt": "2026-11-16",
-            "priceCheckedAt": "2026-11-16",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/3659844",
-            "buyUrl": "https://homeandheal.co.kr/product/detail.html?product_no=54",
-            "urlKind": "product",
-            "priceSourceUrl": "https://homeandheal.co.kr/product/detail.html?product_no=54",
-            "priceSourceLabel": "공식몰800+코너/서울배송 · 2026-11-16",
-            "imageUrl": "https://homeandheal.speedgabia.com/00_new/03_web/hanger/moodrack_hanger/24.jpg",
-            "imageSourceUrl": "https://homeandheal.co.kr/product/detail.html?product_no=54",
-            "imageLabel": "공식 블랙판+은색프레임 사진 · 사진 전체가800+코너 예시금액에 포함되는 것은 아님",
-            "imageExact": false,
-            "deliveryTime": "2~4영업일 (화물택배 출고)",
-            "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (수령 후 직접 조립)",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O"
           }
-        ],
-        "defaultOption": "ikea-omar-186x50x201-double",
-        "notes": "2026-12-18 확정: 240×210 드레스룸 윗벽에 이케아 OMAR 2대 일자(186×50×201cm, 우측 54cm 여유). 좌측 2단(상의/바지) + 우측 1단(긴 아우터·패딩 + 하단 선반) 3구역 배치 + 앞면 커튼으로 건조기 먼지 차단.",
-        "budgetRole": "main",
-        "budgetCeilingDelivered": 150000,
-        "purchaseChannel": "오늘의집",
-        "deliveryTime": "3~7영업일 (이케아 희망일 가구 알뜰배송 · 문앞 비대면)",
-        "unattendedDelivery": "문앞 비대면 수령 가능 (IKEA Family 알뜰배송 29,000원 · 2박스 38.5kg)",
-        "unattendedType": "parcel",
-        "orderTiming": "d7",
-        "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-        "purchaseWave": "wave1",
-        "timingShort": "1주 전",
-        "delivShort": "2~4일",
-        "unattShort": "문앞 수령 O",
-        "boardTab": "moving"
+        ]
       },
       {
         "id": "dryer-exhaust-hose",
@@ -6075,308 +6031,6 @@ window.ZZEE_HOME_DATA = {
         "watch": "리뉴얼 후 제품의 304 등급은 확인되지 않아 SUS304로 표기하지 않았습니다."
       },
       {
-        "id": "container500",
-        "category": "보관·전자레인지",
-        "brand": "리빙글로리",
-        "name": "올스텐 찬통 정사각 500mL (뚜껑까지 100% 스텐)",
-        "size": "500mL × 2개입",
-        "role": "뚜껑까지 100% 올스텐 소형 보관용기",
-        "price": 31600,
-        "qty": 1,
-        "qtyLabel": "1세트 · 2개입 (개당 15,800원)",
-        "url": "https://www.coupang.com/vp/products/6953557122?itemId=22729562867&vendorItemId=89764904760",
-        "shopLabel": "쿠팡 로켓배송",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/251710169728810-db9a3595-5548-47a2-92e2-9917ac37eda6.jpg",
-        "status": "reserve",
-        "include": false,
-        "excludeReason": "올품락 시그니처 POSCO 304 6종 조합 확정으로 중복 합산 제외 (비교 예비 후보)",
-        "defaultOption": "livingglory-500-x2",
-        "specs": [
-          "본체·뚜껑·클립 100% 올스텐",
-          "500mL × 2개입",
-          "쿠팡 로켓배송",
-          "리뷰 42개"
-        ],
-        "priceLabel": "쿠팡 로켓 표시가",
-        "priceNote": "2세트(총 4개) 구매 시 63,200원 · 아래에서 아베라 POSCO 304 라인으로 1클릭 전환 가능",
-        "shipping": "쿠팡 로켓배송 무료배송 (와우 기준)",
-        "reason": "기존 락앤락(PP 플라스틱 뚜껑)을 폐기하고 본체·뚜껑·잠금클립까지 외부 플라스틱 0% 올스텐 찬통으로 업그레이드. 기존 7·8호와 100% 동일 국산 POSCO 304 통일을 원하면 아베라 옵션으로 전환하세요.",
-        "verification": "2026-12-22 Aside 라이브 상품·사진 육안 검증 완료 (뚜껑·잠금클립 100% 올스텐 확인).",
-        "watch": "리빙글로리는 상세페이지 STS304 세부 표기를 결제 전 재확인 권장. POSCO STS304 확정 국산은 아베라 옵션 선택.",
-        "options": [
-          {
-            "id": "livingglory-500-x2",
-            "optionTag": "추천 · 가성비 100% 올스텐",
-            "optionTitle": "리빙글로리 500mL ×2",
-            "optionPrice": "31,600원 (로켓)",
-            "brand": "리빙글로리",
-            "name": "올스텐 찬통 정사각 500mL (2개입)",
-            "size": "500mL × 2개입",
-            "price": 31600,
-            "qty": 1,
-            "qtyLabel": "1세트 · 2개입",
-            "url": "https://www.coupang.com/vp/products/6953557122?itemId=22729562867&vendorItemId=89764904760",
-            "shopLabel": "쿠팡 로켓배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/251710169728810-db9a3595-5548-47a2-92e2-9917ac37eda6.jpg",
-            "specs": [
-              "본체·뚜껑·클립 100% 올스텐",
-              "500mL × 2개입",
-              "쿠팡 로켓배송",
-              "리뷰 42개"
-            ],
-            "priceLabel": "쿠팡 로켓 표시가",
-            "priceNote": "개당 15,800원 · 2세트(4개) 필요 시 수량 ×2 주문",
-            "shipping": "쿠팡 로켓배송 무료배송",
-            "reason": "본체·뚜껑·양옆 잠금클립까지 외부 플라스틱 0% 완전 올스텐 + 로켓배송 가성비 1위.",
-            "watch": "결제 전 상세페이지의 STS304 표기 여부 재확인 권장."
-          },
-          {
-            "id": "avera-no1-410-x2",
-            "optionTag": "국산 POSCO 304 · 1호",
-            "optionTitle": "아베라 1호 410mL ×2",
-            "optionPrice": "43,800원 (네이버)",
-            "brand": "아베라",
-            "name": "포스코304 올스텐 사각 1호 (410mL ×2)",
-            "size": "410mL × 2개",
-            "price": 21900,
-            "qty": 2,
-            "qtyLabel": "2개 (개당 21,900원)",
-            "url": "https://smartstore.naver.com/avera/products/8457206285",
-            "secondary": {
-              "label": "쿠팡 1호 2개입 (44,000원)",
-              "url": "https://www.coupang.com/vp/products/8300322965?itemId=23992681996&vendorItemId=90994439942"
-            },
-            "shopLabel": "네이버 아베라 공식몰",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/6e3b5eca-25af-4b52-bce7-ce973aa7bf31_fixing_v2.png",
-            "specs": [
-              "국산 POSCO STS304",
-              "뚜껑까지 올스텐",
-              "7·8호 동일 라인",
-              "평점 4.79 · 리뷰 1,420"
-            ],
-            "priceLabel": "네이버 공식몰 표시가",
-            "priceNote": "개당 21,900원 × 2 = 43,800원 (5만원 이상 무료배송 · 오늘출발)",
-            "shipping": "네이버 오늘출발 · 5만원↑ 무배 (미만 3,000원)",
-            "reason": "기존 container2(7호)·container3(8호)와 완전히 같은 정광산업 국산 POSCO STS304 사각 라인 통일.",
-            "watch": "측면 잠금 클립은 블랙 고정형, 뚜껑 외피와 본체는 100% POSCO STS304."
-          },
-          {
-            "id": "avera-no2-600-x2",
-            "optionTag": "국산 POSCO 304 · 2호",
-            "optionTitle": "아베라 2호 600mL ×2",
-            "optionPrice": "45,800원 (네이버)",
-            "brand": "아베라",
-            "name": "포스코304 올스텐 사각 2호 (600mL ×2)",
-            "size": "600mL × 2개",
-            "price": 22900,
-            "qty": 2,
-            "qtyLabel": "2개 (개당 22,900원)",
-            "url": "https://smartstore.naver.com/avera/products/8457206285",
-            "shopLabel": "네이버 아베라 공식몰",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/6e3b5eca-25af-4b52-bce7-ce973aa7bf31_fixing_v2.png",
-            "specs": [
-              "국산 POSCO STS304",
-              "600mL 넉넉한 반찬통",
-              "7·8호 동일 라인",
-              "리뷰 1,420"
-            ],
-            "priceLabel": "네이버 공식몰 표시가",
-            "priceNote": "개당 22,900원 × 2 = 45,800원 (5만원↑ 무배)",
-            "shipping": "네이버 오늘출발 · 5만원↑ 무배",
-            "reason": "500mL보다 약간 여유 있는 600mL 국산 POSCO 304 올스텐 규격.",
-            "watch": "네이버 공식몰 옵션에서 2호(600ml) 선택."
-          },
-          {
-            "id": "avera-no3-850-x2",
-            "optionTag": "국산 POSCO 304 · 3호",
-            "optionTitle": "아베라 3호 850mL ×2",
-            "optionPrice": "42,070원 (로켓)",
-            "brand": "아베라",
-            "name": "포스코304 올스텐 사각 3호 (850mL 2개입)",
-            "size": "850mL × 2개입",
-            "price": 42070,
-            "qty": 1,
-            "qtyLabel": "1세트 · 2개입",
-            "url": "https://www.coupang.com/vp/products/8298084061?itemId=23992684444&vendorItemId=91013662688",
-            "shopLabel": "쿠팡 로켓배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/27424c86-e66c-48b8-8f22-272984a30e15681472916488662115.png",
-            "specs": [
-              "국산 POSCO STS304",
-              "850mL × 2개입",
-              "쿠팡 로켓배송",
-              "개당 21,035원"
-            ],
-            "priceLabel": "쿠팡 로켓 표시가",
-            "priceNote": "2개입 42,070원 무료배송 (소·중 중간 사이즈)",
-            "shipping": "쿠팡 로켓배송 무료배송",
-            "reason": "소형과 중형 사이 만능 850mL 용량을 쿠팡 로켓 최저가로 통일.",
-            "watch": "850mL 규격으로 소형 반찬통보다 다소 넉넉합니다."
-          },
-          {
-            "id": "avera-5pc-set",
-            "optionTag": "일괄 입문 · 5종 세트",
-            "optionTitle": "아베라 POSCO 5종 세트",
-            "optionPrice": "100,900원 (무배)",
-            "brand": "아베라",
-            "name": "포스코304 올스텐 밀폐용기 실속 5종 기획세트",
-            "size": "소·중·대 5종 일괄 구성",
-            "price": 100900,
-            "qty": 1,
-            "qtyLabel": "5종 1세트",
-            "url": "https://www.coupang.com/vp/products/8000113146?itemId=22275922311&vendorItemId=90994444745",
-            "shopLabel": "쿠팡 무료배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/15f800aa-c1e6-46a2-a13d-dd244053594d_fixing_v2.png",
-            "specs": [
-              "국산 POSCO STS304",
-              "전 구성 올스텐 뚜껑",
-              "소·중·대 일괄",
-              "오늘출발"
-            ],
-            "priceLabel": "쿠팡 표시가",
-            "priceNote": "소·중·대 일괄 입문 시 container1 중복 여부 체크 후 선택",
-            "shipping": "쿠팡 무료배송 · 오늘출발",
-            "reason": "개별 조합 대신 아베라 국산 POSCO 304 올스텐 5종을 한 번에 맞추는 실속 세트.",
-            "watch": "5종 세트 선택 시 container1 단품 중복 포함 여부를 확인하세요."
-          }
-        ]
-      },
-      {
-        "id": "container1",
-        "category": "보관·전자레인지",
-        "brand": "리빙글로리",
-        "name": "올스텐 찬통 직사각 1L (뚜껑까지 100% 스텐)",
-        "size": "1L × 2개입",
-        "role": "뚜껑까지 100% 올스텐 중형 보관용기",
-        "price": 35160,
-        "qty": 1,
-        "qtyLabel": "1세트 · 2개입 (개당 17,580원)",
-        "url": "https://www.coupang.com/vp/products/6942523614?itemId=22729562598&vendorItemId=89764904558",
-        "shopLabel": "쿠팡 로켓배송",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/15494256255622-13c5a679-6e84-4d8b-8a2b-3c94cc4b1cce.jpg",
-        "status": "reserve",
-        "include": false,
-        "excludeReason": "올품락 시그니처 POSCO 304 6종 조합 확정으로 중복 합산 제외 (비교 예비 후보)",
-        "defaultOption": "livingglory-1l-x2",
-        "specs": [
-          "본체·뚜껑·클립 100% 올스텐",
-          "1L × 2개입",
-          "쿠팡 로켓배송",
-          "리뷰 146개"
-        ],
-        "priceLabel": "쿠팡 로켓 표시가",
-        "priceNote": "개당 17,580원 · 아래에서 아베라 4호 1L(POSCO 304) / 1.7L / 쿡에버 원형으로 전환 가능",
-        "shipping": "쿠팡 로켓배송 무료배송 (와우 기준)",
-        "reason": "기존 락앤락 1L(PP 뚜껑) 대체. 본체·뚜껑·클립 100% 올스텐 직사각 1L 2개입 로켓 최저가.",
-        "verification": "2026-12-22 Aside 라이브 상품·사진 육안 검증 완료 (리뷰 146건 · 100% 올스텐).",
-        "watch": "결제 전 상세페이지 STS304 표기 재확인 권장. 국산 POSCO 304 통일은 아베라 4호 옵션 선택.",
-        "options": [
-          {
-            "id": "livingglory-1l-x2",
-            "optionTag": "추천 · 가성비 100% 올스텐",
-            "optionTitle": "리빙글로리 1L ×2",
-            "optionPrice": "35,160원 (로켓)",
-            "brand": "리빙글로리",
-            "name": "올스텐 찬통 직사각 1L (2개입)",
-            "size": "1L × 2개입",
-            "price": 35160,
-            "qty": 1,
-            "qtyLabel": "1세트 · 2개입",
-            "url": "https://www.coupang.com/vp/products/6942523614?itemId=22729562598&vendorItemId=89764904558",
-            "shopLabel": "쿠팡 로켓배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/15494256255622-13c5a679-6e84-4d8b-8a2b-3c94cc4b1cce.jpg",
-            "specs": [
-              "본체·뚜껑·클립 100% 올스텐",
-              "1L × 2개입",
-              "쿠팡 로켓배송",
-              "리뷰 146개"
-            ],
-            "priceLabel": "쿠팡 로켓 표시가",
-            "priceNote": "개당 17,580원 · 무료배송",
-            "shipping": "쿠팡 로켓배송 무료배송",
-            "reason": "기존 락앤락 1L(PP 뚜껑)을 본체·뚜껑·클립 완전 올스텐으로 교체.",
-            "watch": "결제 전 상세페이지 STS304 세부 표기 확인 권장."
-          },
-          {
-            "id": "avera-no4-1l-x2",
-            "optionTag": "국산 POSCO 304 · 4호",
-            "optionTitle": "아베라 4호 1L ×2",
-            "optionPrice": "50,820원 (로켓)",
-            "brand": "아베라",
-            "name": "포스코304 올스텐 사각 4호 (1L ×2)",
-            "size": "1L × 2개",
-            "price": 25410,
-            "qty": 2,
-            "qtyLabel": "2개 (개당 25,410원)",
-            "url": "https://www.coupang.com/vp/products/8300300040?itemId=23944104962&vendorItemId=90965904530",
-            "shopLabel": "쿠팡 로켓배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2024/08/21/17/9/9c53cd06-eb92-4d34-8610-ba31985518d4.jpg",
-            "specs": [
-              "국산 POSCO STS304",
-              "뚜껑까지 올스텐",
-              "7·8호 동일 라인",
-              "쿠팡 로켓배송"
-            ],
-            "priceLabel": "쿠팡 로켓 표시가",
-            "priceNote": "단품 25,410원 × 2개 = 50,820원 (로켓 무료배송)",
-            "shipping": "쿠팡 로켓배송 무료배송",
-            "reason": "기존 7호(2.4L)·8호(3L)와 100% 같은 국산 POSCO 304 사각 라인 통일.",
-            "watch": "단품 링크이므로 장바구니에서 수량 2개로 담아 주문."
-          },
-          {
-            "id": "livingglory-17l-x2",
-            "optionTag": "대용량 대안 · 1.7L",
-            "optionTitle": "리빙글로리 1.7L ×2",
-            "optionPrice": "39,120원 (로켓)",
-            "brand": "리빙글로리",
-            "name": "올스텐 찬통 직사각 1.7L (2개입)",
-            "size": "1.7L × 2개입",
-            "price": 39120,
-            "qty": 1,
-            "qtyLabel": "1세트 · 2개입",
-            "url": "https://www.coupang.com/vp/products/8609100497?itemId=22930958964&vendorItemId=89965329175",
-            "shopLabel": "쿠팡 로켓배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/53666038883835-438dab0c-8158-4355-9de3-e2726096ca40.jpg",
-            "specs": [
-              "본체·뚜껑·클립 100% 올스텐",
-              "1.7L × 2개입",
-              "쿠팡 로켓배송",
-              "리뷰 98개"
-            ],
-            "priceLabel": "쿠팡 로켓 표시가",
-            "priceNote": "개당 19,560원 · 넉넉한 밀프렙·채소 소분용",
-            "shipping": "쿠팡 로켓배송 무료배송",
-            "reason": "1L보다 넉넉한 1.7L 올스텐 대용량 2개입.",
-            "watch": "냉장고 선반 깊이·높이 여유 확인."
-          },
-          {
-            "id": "cookever-304-canister-l3",
-            "optionTag": "클립리스 원형 · POSCO 304",
-            "optionTitle": "쿡에버 304 원형 3개입",
-            "optionPrice": "42,150원 (로켓)",
-            "brand": "쿡에버",
-            "name": "올스텐 304 이지 캐니스터 L (원형 3개입)",
-            "size": "원형 L × 3개입",
-            "price": 42150,
-            "qty": 1,
-            "qtyLabel": "1세트 · 3개입",
-            "url": "https://www.coupang.com/vp/products/9570665515?itemId=29202895053&vendorItemId=96123161004",
-            "shopLabel": "쿠팡 로켓배송",
-            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2026/05/27/15/1/379a0253-ffbb-4f01-832a-beb5b9907d73.jpg",
-            "specs": [
-              "브러시드 올스텐 304",
-              "돌출 클립 없음",
-              "개당 14,050원",
-              "쿠팡 로켓"
-            ],
-            "priceLabel": "쿠팡 로켓 표시가",
-            "priceNote": "3개입 42,150원 (개당 14,050원 · 단품 14,100원)",
-            "shipping": "쿠팡 로켓배송 무료배송",
-            "reason": "돌출 클립 없이 깔끔한 브러시드 올스텐 304 미니멀 원형 캐니스터 대안.",
-            "watch": "원형이라 사각 용기 대비 냉장고 적재 공간 효율은 소폭 낮음."
-          }
-        ]
-      },
-      {
         "id": "allpoomlock-sig-posco304-set",
         "category": "보관·전자레인지",
         "brand": "올품락",
@@ -6424,60 +6078,6 @@ window.ZZEE_HOME_DATA = {
         "watch": "주문 시 교체용 실리콘 패킹(2·4·6·8호 사이즈별 1,000~1,900원)을 1세트 함께 담아두면 무료배송 합배송으로 3~5년 뒤 패킹 교체 걱정까지 완전히 해결됩니다."
       },
       {
-        "id": "daiso-sts304-small",
-        "category": "보관·전자레인지",
-        "brand": "다이소",
-        "name": "다이소 스텐304 다크스모크 소형 보완 (자잘한 반찬용)",
-        "size": "570ml × 3개 (품번 1062988)",
-        "role": "자잘한 반찬·소스·소량 식재료 소형 스텐 보완",
-        "price": 3000,
-        "qty": 3,
-        "qtyLabel": "3개 (개당 3,000원 · 합계 9,000원)",
-        "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1062988",
-        "shopLabel": "지정 구매처 · 다이소몰",
-        "image": "./assets/kitchen/daiso-sts304-570.jpg",
-        "status": "selected",
-        "include": true,
-        "specs": [
-          "570ml · 품번 1062988",
-          "SUS304 스텐 본체",
-          "반투명 다크스모크 뚜껑",
-          "개당 3,000원 × 3 = 9,000원",
-          "자잘한 반찬·소스 보완"
-        ],
-        "priceLabel": "다이소몰 상품가",
-        "priceNote": "3,000원 × 3개 = 9,000원 (매장 픽업 또는 타 다이소 품목과 합배송)",
-        "shipping": "다이소 배송 3,000원 · 합계 30,000원 이상 무료 (매장 픽업 무료)",
-        "verification": "2026-12-22 다이소몰 품번 1062988 직접 확인 (3,000원 · 570ml · SUS304 스테인리스 본체 + 다크스모크 반투명 뚜껑).",
-        "reason": "메인 용기 7종은 올품락 시그니처 POSCO 304로 통일하고, 장아찌·마늘·자투리 반찬 등 자잘한 소분은 반투명 뚜껑으로 내용물 확인이 편한 다이소 스텐304 570ml(개당 3,000원)로 가성비 보완합니다.",
-        "watch": "스텐 본체라 전자레인지 사용 불가. 반투명 PP 뚜껑은 고온 식기세척기·열탕 시 변형에 주의하세요."
-      },
-      {
-        "id": "steam",
-        "category": "보관·전자레인지",
-        "brand": "글라스락",
-        "name": "렌지쿡 찜잇 L",
-        "size": "1.25L · 코코넛 밀크",
-        "role": "전자레인지 찜기",
-        "price": 14260,
-        "qty": 1,
-        "qtyLabel": "1개",
-        "url": "https://www.coupang.com/vp/products/9438174089?itemId=28069224953&vendorItemId=95025848641",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/03/16/15/8/9e32a2af-5123-4c07-b3df-6dba5f21b161.jpg",
-        "status": "selected",
-        "specs": [
-          "유리 본체",
-          "찜기용 구성",
-          "리뷰 99개"
-        ],
-        "priceLabel": "WOW 쿠폰 적용가",
-        "priceNote": "쿠폰 3,690원 표시",
-        "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
-        "verification": "2026.10.06 상품 화면 직접 확인. 회원·쿠폰·배송 혜택은 결제 조건에 따라 달라질 수 있습니다.",
-        "reason": "사용자가 보낸 바로 그 제품·옵션. 전자레인지 채소·간단 찜 요리용으로 추가했습니다.",
-        "watch": "전자레인지 사용 시 뚜껑·스팀 배출 방식은 제품 사용 설명을 따릅니다."
-      },
-      {
         "id": "rice",
         "category": "보관·전자레인지",
         "brand": "락앤락",
@@ -6503,65 +6103,6 @@ window.ZZEE_HOME_DATA = {
         "reason": "요청한 총 12개로 확정했습니다. 기존에 확인한 355mL 아이보리 4개 세트를 3세트로 계산했습니다.",
         "watch": "계획액 58,890원은 세 세트 모두 같은 쿠폰가를 적용할 때입니다. 다중 수량 쿠폰 적용과 더 저렴한 12개 묶음 옵션은 미확인입니다. 기존 단가에서 쿠폰 1,500원을 모두 빼지 않으면 63,390원으로 계산됩니다.",
         "include": true
-      },
-      {
-        "id": "ribbonj-mooi-1100",
-        "category": "보관·전자레인지",
-        "brand": "리본제이",
-        "name": "프리미엄 비커 내열유리 물병 (1+1)",
-        "size": "1.1L × 2개 · 폭80×H250mm · MOOI",
-        "role": "냉장고 문짝 슬림 내열유리 물병",
-        "price": 18900,
-        "qty": 1,
-        "qtyLabel": "1+1 (2개입)",
-        "url": "https://store.ohou.se/goods/189434",
-        "shopLabel": "오늘의집 상품",
-        "image": "./assets/kitchen/ribbonj-mooi-1.1l.jpg",
-        "status": "selected",
-        "specs": [
-          "붕규산 내열유리",
-          "1.1L × 2개",
-          "눈금 있음",
-          "304 스텐뚜껑",
-          "리뷰 6,479개"
-        ],
-        "priceLabel": "오늘의집 표시가",
-        "priceNote": "1+1 2개 세트 18,900원 · 표시 쿠폰가 17,010원",
-        "shipping": "무료배송 (2026.12.16 오늘의집 화면 기준)",
-        "verification": "2026.12.16 오늘의집 상품 화면 직접 확인. 붕규산(-20~120℃)·본체 열탕소독·손세척·냉장고 문짝 2개 수납 후기 확인.",
-        "reason": "폭 80mm 초슬림으로 냉장고 문짝에 2개 나란히 들어가고 눈금·손잡이·패킹 분리 세척까지 갖춘 1.1L 붕규산 물병. 네오플램 1.6L과 비교 후 택1용으로 기본 예산에 반영했습니다.",
-        "watch": "뚜껑·패킹 단품 별매 불가라 세척 시 실리콘 패킹을 분리해 완전 건조 필수. 뒤로 기울이면 패킹 사이 누수 가능(세워 보관 전용), 유리 두께(mm)는 미기재.",
-        "include": true
-      },
-      {
-        "id": "neoflam-pitcher-1600",
-        "category": "보관·전자레인지",
-        "brand": "네오플램",
-        "name": "내열유리 냉장고 물병",
-        "size": "1.6L · 160×Ø100×H270mm · 660g",
-        "role": "묵직한 1.6L 내열유리 물병 (택1 예비 후보)",
-        "price": 12900,
-        "qty": 1,
-        "qtyLabel": "1개",
-        "url": "https://store.ohou.se/goods/4082503",
-        "shopLabel": "오늘의집 상품",
-        "image": "./assets/kitchen/neoflam-pitcher-1.6l.jpg",
-        "status": "reserve",
-        "specs": [
-          "붕규산 내열유리",
-          "660g 묵직함",
-          "입구 100mm 초광구",
-          "식세기·열탕",
-          "리뷰 85개"
-        ],
-        "priceLabel": "오늘의집 표시가",
-        "priceNote": "단품 12,900원 · 1~3점 전수 파손 불만 0건",
-        "shipping": "무료배송 (2026.12.16 오늘의집 화면 기준)",
-        "verification": "2026.12.16 오늘의집 상품 화면 직접 확인. 붕규산(-20~120℃)·660g·입구 100mm·1~3점 전수 확인에서 파손·얇음 불만 0건.",
-        "reason": "1.5L급 대용량 중 660g으로 가장 묵직하고 입구 100mm 초광구라 세척이 쉬운 붕규산 물병. 리본제이 1.1L과 중복 합산을 막기 위해 예비 후보로 등록했습니다.",
-        "watch": "몸통 지름 100mm라 냉장고 문짝 깊이 사전 실측 필수. 눈금 없음·세워 보관 전용. 수령 직후 바닥 수평 덜거덕 불량(1건 보고) 확인 권장.",
-        "include": false,
-        "excludeReason": "리본제이 1.1L과 택1 비교 후보 (중복 합산 제외)"
       },
       {
         "id": "daiso-mallang-600",
@@ -7022,7 +6563,7 @@ window.ZZEE_HOME_DATA = {
       "대형 용기는 요청 2L 대신 2.4L 근사 대안 + 3L를 추천 예산에 포함했습니다. 정확히 2L가 필요하면 2.4L 31,580원을 빼고 다시 선택해야 합니다.",
       "기본 상품가 391,570원 + 확인된 가위 배송 2,500원 = 394,070원. 다이소 택배 이용 시 추가 3,000원, IKEA·비WOW 배송비는 별도 미확정. 밥 용기 12개는 포함하고 뚝배기는 제외한 조건부 계획액입니다."
     ],
-    "noticeHtml": "<strong>2026-12-22 올스텐·내열유리 보관용기 확정:</strong> 주력 스텐 용기를 올품락 시그니처 POSCO 304 6종 조합(600ml×2·1L×2·1.75L×2·3L×1 = 180,300원 무배) + 다이소 스텐304 570ml×3 소형 보완으로 확정하고, 전자레인지용 글라스락 훈맹정음 900ml×5 + 말랑핏 600ml×10을 추가했습니다(기존 리빙글로리는 예비 후보로 전환).",
+    "noticeHtml": "<strong>2026-12-22 주방 정리 완료:</strong> 주력 스텐 용기는 올품락 시그니처 POSCO 304 6종 조합(180,300원 무배), 전자레인지·소분은 글라스락 훈맹정음 900ml×5 + 말랑핏 600ml×10 + 도자기 밥용기 12개로 정리하고 기존 리빙글로리·다이소 스텐·물병 2종·찜잇 L 6개 품목을 제거했습니다.",
     "ownedNote": "작은 스텐 냄비와 큰 스텐 냄비는 보유 중이며 중복 구매하지 않습니다. 이전 과도·빵칼·식사용 실리콘 젓가락·세라믹 도마·별도 30cm 채망은 이번 구매 합계에 넣지 않았습니다. 기존 기록은 아래에 보존했습니다.",
     "caveatNote": "핸디 24cm 프라이팬의 소비자원 시험 결과를 28cm 웍의 시험 결과로 확대하지 않습니다. ‘선택’은 구매 완료가 아니라 사용자가 고른 조건입니다.",
     "guides": [
@@ -8446,23 +7987,11 @@ window.ZZEE_HOME_DATA = {
       "id": "wishlist-washing-guide",
       "badge": "APPAREL CARE GUIDE · 면 100% 전용",
       "title": "집에서 하는 빈티지 의류 워싱 가이드 (소금물 선페이딩 · 락스 희석 워싱)",
-      "subtitle": "포스터 클릭 시 원본 해상도(1800×2521)로 크게 보거나 새 탭에서 확대할 수 있습니다.",
+      "summary": "소금물 1L+천일염 2~3큰술 UV 2~3일 · 찬물 30~50L+유한락스 50~150mL 선희석 15~30분 · 물 양별 희석표·5대 안전 수칙 수록",
+      "href": "../washing-guide/index.html",
+      "ctaLabel": "새 창으로 가이드 보기 ↗",
       "image": "./assets/wishlist/vintage-washing-tutorial.png",
-      "caption": "집에서 하는 빈티지 의류 워싱 가이드 — 소금물 선페이딩 & 락스 희석 세탁기 워싱 (면 100% 전용)",
-      "searchText": "빈티지 의류 워싱 가이드 튜토리얼 소금물 선페이딩 햇빛 천일염 uv 락스 유한락스 희석 세탁기 탈색 페이딩 vintage washing tutorial",
-      "methods": [
-        {
-          "pill": "METHOD 01 · 자연 바램 (난이도 ★☆☆)",
-          "title": "소금물 선페이딩",
-          "summary": "소금물 1L + 천일염 2~3큰술(30~50g) · 직사광선 UV 2~3일 (하루 4~8시간 뒤집기) → 찬물 2회+ 꼼꼼 헹굼"
-        },
-        {
-          "pill": "METHOD 02 · 빠른 균일 톤다운 (난이도 ★★★)",
-          "title": "락스 희석 워싱",
-          "summary": "옷 100% 먼저 적시기 → 찬물 30~50L + 유한락스 50~150mL 선희석 · 15~30분 실시간 체크 → 중성세제 재세탁"
-        }
-      ],
-      "safety": "⚠️ 락스 + 식초·구연산·산성세제 혼합 절대 금지 (유독 염소가스 발생) · 반드시 찬물·환기·고무장갑 착용 · 안쪽 시접 사전 테스트 필수"
+      "searchText": "빈티지 의류 워싱 가이드 튜토리얼 소금물 선페이딩 햇빛 천일염 uv 락스 유한락스 희석 세탁기 탈색 페이딩 vintage washing tutorial"
     },
     "brandGuide": {
       "title": "내 취향 브랜드 리스트",

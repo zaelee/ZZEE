@@ -1913,74 +1913,32 @@ aside {
   margin-top: 4px;
 }
 
-/* Apparel Care / Vintage Washing Guide Card (Borderless Surface System — 테두리 7규칙) */
-.apparel-guide-card {
-  display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
+/* Apparel Care / Vintage Washing Guide Slim Link Bar (Borderless Surface — 테두리 7규칙) */
+.apparel-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin-top: 14px;
-  padding: 18px;
+  padding: 16px 20px;
   border: 0;
   border-radius: 14px;
   background: #eaefe5;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
-.apparel-guide-thumb {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  min-height: auto;
-  overflow: hidden;
-  border: 0;
-  border-radius: 10px;
-  background: var(--paper);
-  box-shadow: 0 8px 20px rgba(23, 31, 24, 0.08);
-  cursor: zoom-in;
-  transition: transform 170ms ease, box-shadow 170ms ease;
-}
-
-.apparel-guide-thumb:hover {
+.apparel-guide-bar:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(23, 31, 24, 0.14);
+  background: #e2e9dc;
+  box-shadow: var(--shadow-sm);
 }
 
-.apparel-guide-thumb img {
-  display: block;
-  width: 100%;
-  height: 234px;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.guide-zoom-pill {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  min-height: 22px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(23, 31, 24, 0.84);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.apparel-guide-body {
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-}
-
-.apparel-guide-head {
+.apparel-guide-bar-copy {
   display: grid;
   gap: 5px;
+  min-width: 0;
 }
 
 .guide-pill {
@@ -1998,94 +1956,38 @@ aside {
   letter-spacing: 0.03em;
 }
 
-.apparel-guide-head h3 {
-  font-size: 16.5px;
+.apparel-guide-bar-copy strong {
+  font-size: 15px;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--ink);
+  line-height: 1.3;
 }
 
-.apparel-guide-head p {
+.apparel-guide-bar-copy p {
   font-size: 12px;
   color: var(--muted);
-  line-height: 1.45;
-}
-
-.apparel-guide-methods {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.guide-method-tile {
-  display: grid;
-  gap: 4px;
-  padding: 12px 13px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--paper);
-  box-shadow: 0 4px 12px rgba(23, 31, 24, 0.04);
-}
-
-.guide-method-tile span {
-  font-size: 10px;
-  font-weight: 900;
-  color: var(--owned);
-  letter-spacing: 0.02em;
-}
-
-.guide-method-tile strong {
-  font-size: 13.5px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.guide-method-tile p {
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.guide-safety-note {
-  padding: 9px 12px;
-  border: 0;
-  border-radius: 10px;
-  background: rgba(217, 75, 67, 0.1);
-  color: #8f221d;
-  font-size: 12px;
-  font-weight: 800;
   line-height: 1.48;
 }
 
-.apparel-guide-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.apparel-guide-actions button,
-.apparel-guide-actions a {
+.apparel-guide-cta {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 0 13px;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 15px;
   border: 0;
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(23, 31, 24, 0.05);
-}
-
-.apparel-guide-actions button.primary {
+  border-radius: 999px;
   background: #20231f;
   color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
 }
 
-.apparel-guide-actions button.primary:hover {
+.apparel-guide-bar:hover .apparel-guide-cta {
   background: var(--accent);
 }
 
@@ -2433,13 +2335,13 @@ a.brand-row:hover .brand-row-arrow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .apparel-guide-card,
-  .apparel-guide-methods {
-    grid-template-columns: 1fr;
+  .apparel-guide-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .apparel-guide-thumb img {
-    height: 200px;
+  .apparel-guide-cta {
+    width: 100%;
   }
 
   .printer-banner {

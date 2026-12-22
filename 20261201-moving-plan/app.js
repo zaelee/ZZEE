@@ -90,7 +90,7 @@
   const safeHttpUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url.trim());
   const safeAssetUrl = (url) =>
     typeof url === 'string' &&
-    (/^https?:\/\//i.test(url.trim()) || /^\.\/[a-zA-Z0-9._/\-?=&%]+$/.test(url.trim()));
+    (/^https?:\/\//i.test(url.trim()) || /^(?:\.\/|\.\.\/)[a-zA-Z0-9._/\-?=&%#]+$/.test(url.trim()));
 
   const renderStrongText = (raw) =>
     String(raw ?? '')
@@ -1192,6 +1192,7 @@
 
     const categoryOrder = [
       { key: '생활가구', title: '생활가구 · 데스크 · 소파 · 테이블', sub: '공간 핵심 가구' },
+      { key: '드레스룸', title: '드레스룸 · 올블랙 행거 · 건조기 타워', sub: '입주 후 15초 실측 → 확정' },
       { key: '침실', title: '침실 · 프레임 · 패브릭 무드', sub: '월넛 & 그린 톤' },
       { key: '창문·바닥', title: '창문 · 커튼 · 러그 · 마감', sub: '빛·바닥 톤 정리' },
       { key: '오브제·소품', title: '인테리어 오브제 · 향', sub: '디테일 소품' },
@@ -1291,12 +1292,13 @@
 
   function renderWishlistWashingGuide(query) {
     const g = DATA.wishlist.washingGuide;
-    if (!g || !safeAssetUrl(g.image)) return '';
+    if (!g || !safeAssetUrl(g.href || g.image)) return '';
     const q = (query || '').trim().toLowerCase();
     if (q) {
       const hay = [
         g.badge,
         g.title,
+        g.summary,
         g.subtitle,
         g.searchText,
         g.safety,
@@ -1306,35 +1308,15 @@
         .toLowerCase();
       if (!hay.includes(q)) return '';
     }
-    return `<article class="apparel-guide-card" id="${esc(g.id || 'wishlist-washing-guide')}" aria-labelledby="washing-guide-title">
-      <button type="button" class="apparel-guide-thumb" data-lightbox-src="${esc(g.image)}" data-lightbox-cap="${esc(g.caption || g.title)}" aria-label="${esc(g.title)} 포스터 크게 보기">
-        <img src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy" decoding="async" />
-        <span class="guide-zoom-pill">클릭 크게 보기</span>
-      </button>
-      <div class="apparel-guide-body">
-        <div class="apparel-guide-head">
-          <span class="guide-pill">${esc(g.badge || 'APPAREL GUIDE')}</span>
-          <h3 id="washing-guide-title">${esc(g.title)}</h3>
-          ${g.subtitle ? `<p>${esc(g.subtitle)}</p>` : ''}
-        </div>
-        <div class="apparel-guide-methods">
-          ${(g.methods || [])
-            .map(
-              (m) => `<div class="guide-method-tile">
-                <span>${esc(m.pill)}</span>
-                <strong>${esc(m.title)}</strong>
-                <p>${esc(m.summary)}</p>
-              </div>`
-            )
-            .join('')}
-        </div>
-        ${g.safety ? `<p class="guide-safety-note">${esc(g.safety)}</p>` : ''}
-        <div class="apparel-guide-actions">
-          <button type="button" class="primary" data-lightbox-src="${esc(g.image)}" data-lightbox-cap="${esc(g.caption || g.title)}">포스터 크게 보기</button>
-          <a href="${esc(g.image)}" target="_blank" rel="noopener noreferrer">원본 새 탭 ↗</a>
-        </div>
+    const targetHref = g.href || g.image;
+    return `<a class="apparel-guide-bar" id="${esc(g.id || 'wishlist-washing-guide')}" href="${esc(targetHref)}" target="_blank" rel="noopener noreferrer" aria-labelledby="washing-guide-title">
+      <div class="apparel-guide-bar-copy">
+        <span class="guide-pill">${esc(g.badge || 'APPAREL CARE GUIDE · 면 100% 전용')}</span>
+        <strong id="washing-guide-title">${esc(g.title)}</strong>
+        <p>${esc(g.summary || g.subtitle || '')}</p>
       </div>
-    </article>`;
+      <span class="apparel-guide-cta">${esc(g.ctaLabel || '새 창으로 가이드 보기 ↗')}</span>
+    </a>`;
   }
 
   function renderWishlistBrandGuide(query) {
@@ -1982,7 +1964,7 @@
           ${
             DATA.wishlist.washingGuide || DATA.wishlist.brandGuide
               ? `<div class="mini-link-row" style="margin-top:10px;">
-                  ${DATA.wishlist.washingGuide ? '<a class="mini-link" href="#wishlist-washing-guide">🧺 빈티지 워싱 가이드 ↓</a>' : ''}
+                  ${DATA.wishlist.washingGuide ? `<a class="mini-link" href="${esc(DATA.wishlist.washingGuide.href || '../washing-guide/index.html')}" target="_blank" rel="noopener noreferrer">🧺 빈티지 워싱 가이드 ↗</a>` : ''}
                   ${DATA.wishlist.brandGuide ? '<a class="mini-link" href="#wishlist-brands">🏷️ 내 취향 브랜드 18선 ↓</a>' : ''}
                 </div>`
               : ''
@@ -2281,7 +2263,7 @@
       const buyUrl = [opt.buyUrl, opt.preferredUrl, opt.priceSourceUrl, ...(opt.links || []).map((l) => l.url)].find(
         safeHttpUrl
       );
-      const extraLinks = (opt.links || []).filter((l) => safeHttpUrl(l.url) && l.url !== buyUrl);
+      const extraLinks = (opt.links || []).filter((l) => safeAssetUrl(l.url) && l.url !== buyUrl);
       const noteVal = state.notes[`moving:${item.id}`] || '';
       const statusVar = !canBuy || isSelected ? 'var(--owned)' : item.purchaseWave === 'wave1' ? 'var(--dream)' : 'var(--wishlist)';
 
@@ -2336,6 +2318,22 @@
           ${opt.dimensions ? `<div class="modal-block"><strong class="blk-label">규격</strong>${esc(opt.dimensions)}</div>` : ''}
           ${item.notes ? `<div class="modal-block"><strong class="blk-label">선택 이유 · 메모</strong>${esc(item.notes)}</div>` : ''}
           ${opt.fitGuide ? `<div class="modal-block"><strong class="blk-label">배치 · 실측 가이드</strong>${esc(opt.fitGuide)}</div>` : ''}
+          ${
+            item.compareSheetImage && safeAssetUrl(item.compareSheetImage)
+              ? `<div class="modal-block">
+                  <strong class="blk-label">${esc(item.compareSheetTitle || '비교 · 실측 체크시트')}</strong>
+                  <div class="mini-link-row" style="margin-top:6px;">
+                    <button type="button" class="mini-link" data-lightbox-src="${esc(item.compareSheetImage)}" data-lightbox-cap="${esc(item.compareSheetTitle || item.label)}">📊 4티어 비교·실측 시트 크게 보기</button>
+                    <a class="mini-link" href="${esc(item.compareSheetImage)}" target="_blank" rel="noopener noreferrer">시트 새 탭 ↗</a>
+                    ${
+                      item.layoutCompareImage && safeAssetUrl(item.layoutCompareImage)
+                        ? `<button type="button" class="mini-link" data-lightbox-src="${esc(item.layoutCompareImage)}" data-lightbox-cap="드레스룸 Plan B 정면 입면도 · 3안 비교">📐 Plan B 도면 크게 보기</button>`
+                        : ''
+                    }
+                  </div>
+                </div>`
+              : ''
+          }
           ${opt.purchaseNote ? `<div class="modal-block is-caution"><strong class="blk-label">구매 참고 · 주의</strong>${esc(opt.purchaseNote)}</div>` : ''}
           ${opt.priceNote ? `<div class="modal-block"><strong class="blk-label">가격 근거</strong>${esc(opt.priceNote)}</div>` : ''}
           ${
