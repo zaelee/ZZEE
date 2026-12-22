@@ -14,6 +14,7 @@
     "./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark",
     "./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark",
     "./assets/index-thumbs/moving-plan.jpg?v=20261219dark",
+    "./assets/index-thumbs/interior-hub.jpg?v=20261222dark",
     "./assets/index-thumbs/wellness.jpg?v=20261219dark",
     "./assets/index-thumbs/jireno-cube4.jpg?v=20261219dark",
     "./assets/index-thumbs/ai-migration.jpg?v=20261219dark",

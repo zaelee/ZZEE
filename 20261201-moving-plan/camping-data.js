@@ -24,7 +24,7 @@
     'Gregory Focal 48':
       'https://cdn11.bigcommerce.com/s-xhsipki9fu/images/stencil/640x711/products/867/51185/gregory-focal-48-rucksack__14871.1655337262.jpg?c=1',
     'Yamatomichi MINI2':
-      'https://baseec-img-mng.akamaized.net/images/item/origin/f2f4d17b2c226c3d089e2cb144290ce6.jpg?im=Resize%2Cwidth%3D1280%2Ctype%3Dnormal&imformat=generic&q=90',
+      './assets/yamatomichi-mini2-fir-green.jpg',
     'Naturehike Mongar UL 1P':
       'https://www.naturehike.com/cdn/shop/files/naturehike_mongar_ul_1_person_tent_main_moon_sand.jpg?v=1761817287',
     'Naturehike LD350 Sleeping Bag':
@@ -186,7 +186,7 @@
       "Gregory Focal 48",
       "1270g",
       "₩343,200",
-      "Wishlist",
+      "Dream Gear",
       1,
       "https://smartstore.naver.com/camping4rest/products/13099737220"
     ],
@@ -197,7 +197,7 @@
       "Yamatomichi MINI2",
       "470g",
       "₩296,200",
-      "Dream Gear",
+      "Wishlist",
       1,
       "https://www.yamatomichi.com/en/products/mini2"
     ],
@@ -537,6 +537,8 @@
       "verifiedAt": "2026-12-22"
     },
     "base-9-gregory-focal-48": {
+      "displayName": "Gregory Focal 48 (예비 · 백업 배낭)",
+      "roleBadge": "예비",
       "purchaseLinks": [
         {
           "label": "네이버 직링크 (₩343,200)",
@@ -547,8 +549,9 @@
           "url": "https://smartstore.naver.com/kcroutdoor/products/13157501411"
         }
       ],
-      "shippingNote": "무료배송 · 국내발송 (모레 12/24 도착 확률 95%, 캠핑포레스트 프리미엄 스토어)",
-      "sourcingNote": "정가 429,000원 대비 20% 할인(343,200원 무료배송), 프리미엄 아웃도어 전문점 캠핑포레스트에서 오존 블랙(Ozone Black) 옵션 재고 확인. 백업: KOUTDOOR 빅파워 350,100원 무배. ※해외 색상 확인 결과 미국(REI)·유럽(Gregory UK)·일본(Gregory JP) 모두 'Ozone Black' 단일 컬러만 출시(해외 전용 색상 없음, 상세는 extraResearch 참조). 쿠팡은 Access Denied 차단으로 네이버 2순위 적용.",
+      "shippingNote": "[예비 · 백업 배낭] 무료배송 · 국내발송 (모레 도착 확률 95%, 캠핑포레스트 프리미엄 스토어)",
+      "sourcingNote": "[예비 배낭 전환] 주력 백패킹 배낭을 Yamatomichi MINI2 (Fir Green)으로 고정함에 따라, 대용량·프레임 배낭이 필요한 경우를 대비한 예비(백업) 후보로 유지하며 Wishlist 예산 중복 합산에서 제외했습니다. 정가 429,000원 대비 20% 할인(343,200원 무료배송), 캠핑포레스트 오존 블랙(Ozone Black) 옵션 재고 확인. 백업: KOUTDOOR 빅파워 350,100원 무배. ※미국(REI)·유럽(Gregory UK)·일본(Gregory JP) 모두 'Ozone Black' 단일 컬러만 출시.",
+      "extraResearch": "주력 배낭(Yamatomichi MINI2 Fir Green · 470g · 프레임리스 UL) 대비 48L FreeFloat 통기 프레임 구조(1,270g). 동계 장거리·고하중(10kg+) 패킹 시 예비 백업 옵션으로만 보관.",
       "verifiedAt": "2026-12-22"
     },
     "base-13-naturehike-280-down-sleeping-bag": {
@@ -691,13 +694,17 @@
       "verifiedAt": "2026-12-22"
     },
     "base-10-yamatomichi-mini2": {
+      "displayName": "Yamatomichi MINI2 (Fir Green)",
+      "roleBadge": "주력 · Fir Green 고정",
+      "image": "./assets/yamatomichi-mini2-fir-green.jpg",
+      "fallbackImage": "https://cdn.shopify.com/s/files/1/1655/3085/files/2026_MINI2_FirGreen.jpg?v=1774491853",
       "purchaseLinks": [
         {
-          "label": "야마토미치 MINI2 공식몰 (¥36,000 · 한국 EMS 직배송)",
+          "label": "야마토미치 MINI2 공식몰 · Fir Green (¥36,000 · 한국 EMS 직배송)",
           "url": "https://www.yamatomichi.com/en/products/mini2"
         },
         {
-          "label": "야마토미치 MINI 공식몰 (¥36,000 · TS White 포함)",
+          "label": "야마토미치 MINI 공식몰 (¥36,000 · 비교 참고)",
           "url": "https://www.yamatomichi.com/en/products/mini"
         },
         {
@@ -705,8 +712,9 @@
           "url": "https://smartstore.naver.com/tokyobay/products/12461094090"
         }
       ],
-      "shippingNote": "일본 공식몰 한국 EMS 해외 직배송 지원 (평일 15:00 JST 이전 당일 출고, EMS 배송비·관부가세 별도 — 총 체감 약 36~39만 원대)",
-      "sourcingNote": "2026-12-22 실시간 확인 결과 공식 글로벌 스토어(¥36,000 ≒ 296,237원, 100엔=822.88원 기준)에서 Black·Cinnamon·Fir Green M/L 사이즈 모두 즉시 주문 가능(ADD TO CART), Blue Spruce만 M/L 품절! 한국 EMS 직배송 공식 지원. 네이버 결제 편의가 필요하면 백업 TOKYOBAY(303,000원+배송비 40,000원=343,000원, 관부가세 별도, 리뷰 2건 5.0) 이용. ※11번가/옥션/쿠팡의 14~16만 원대 초저가 상품은 정가 절반 이하로 가품 위험이 높아 배제. MINI/MINI2 전체 라인업·색상·재고 비교는 extraResearch 참조.",
+      "shippingNote": "Fir Green 주력 고정 · 일본 공식몰 한국 EMS 직배송 지원 (평일 15:00 JST 이전 당일 출고, EMS 배송비·관부가세 별도 — 총 체감 약 36~39만 원대)",
+      "sourcingNote": "주력 백패킹 배낭 확정: MINI2 Fir Green (¥36,000 ≒ ₩296,200 · 공식 글로벌몰 M/L 재고 확인 · 한국 EMS 직배송). Gregory Focal 48은 예비(백업) 배낭으로 전환해 Wishlist 중복 합산을 방지했습니다. 네이버 결제 편의가 필요하면 백업 TOKYOBAY(303,000원+배송비 40,000원=343,000원, 관부가세 별도, 리뷰 2건 5.0) 이용. ※11번가/옥션/쿠팡의 14~16만 원대 초저가 상품은 정가 절반 이하로 가품 위험이 높아 배제.",
+      "extraResearch": "확정 컬러: Fir Green (2026 공식 4색 Black / Blue Spruce / Cinnamon / Fir Green 중 Fir Green 고정). 용량 25~35L · 무게 약 470g(M 기준). 공식 글로벌몰에서 M(등판 45~50cm)·L(50~55cm) 사이즈 모두 즉시 주문 가능(ADD TO CART) 및 한국 EMS 직배송 확인 완료.",
       "verifiedAt": "2026-12-22"
     },
     "base-23-snow-peak-entry-igt": {
@@ -770,17 +778,19 @@
         section,
         category,
         brand,
-        item,
+        item: meta.displayName || item,
+        roleBadge: meta.roleBadge || '',
         weight,
         price,
         status,
         quantity,
-        image: productImageByItem[item] || localFallbackSvgByItem[item] || '',
-        fallbackImage: localFallbackSvgByItem[item] || '',
+        image: meta.image || productImageByItem[item] || localFallbackSvgByItem[item] || '',
+        fallbackImage: meta.fallbackImage || localFallbackSvgByItem[item] || '',
         purchaseLink,
         purchaseLinks: meta.purchaseLinks || [],
         shippingNote: meta.shippingNote || '',
         sourcingNote: meta.sourcingNote || '',
+        extraResearch: meta.extraResearch || '',
         verifiedAt: meta.verifiedAt || '',
       };
     }

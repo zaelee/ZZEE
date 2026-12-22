@@ -253,7 +253,9 @@
   const CAMPING_NOTES_KEY = 'zzee-camping-gear-notes';
   const CAMPING_PACK_KEY = 'zzee-camping-pack-preview';
 
-  const movingItems = DATA.moving.items || [];
+  const allMovingItems = DATA.moving.items || [];
+  const movingItems = allMovingItems.filter((i) => i.boardTab !== 'interior');
+  const interiorItems = allMovingItems.filter((i) => i.boardTab === 'interior');
   const kitchenItems = DATA.kitchen.items || [];
   const wishlistItems = DATA.wishlist.items || [];
   const baseCampingItems = CAMPING.items || [];
@@ -284,7 +286,7 @@
     return [...new Set(arr.map((id) => legacyAliases[id] || id).filter((id) => typeof id === 'string' && id))];
   }
 
-  const VALID_TABS = ['moving', 'kitchen', 'wishlist', 'camping', 'printer'];
+  const VALID_TABS = ['moving', 'interior', 'kitchen', 'wishlist', 'camping', 'printer'];
   const CAMPING_SECTION_HASHES = {
     'shared-gear': 'Shared Gear',
     backpacking: 'Backpacking',
@@ -326,7 +328,7 @@
     }
 
     const srcMoving = unified?.moving || legacyMoving;
-    for (const item of movingItems) {
+    for (const item of allMovingItems) {
       const saved = srcMoving[item.id];
       state.moving[item.id] = {
         selected: eligible(item) && (typeof saved?.selected === 'boolean' ? saved.selected : Boolean(item.selected)),
@@ -433,6 +435,7 @@
   // =========================================================================
   const filtersByTab = {
     moving: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+    interior: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     kitchen: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     wishlist: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     camping: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
@@ -549,13 +552,24 @@
 
   function calculateGrandSummary() {
     const mv = calculateMoving(movingItems, state.moving);
+    const inr = calculateMoving(interiorItems, state.moving);
     const kt = calculateKitchen();
     const wl = calculateWishlist();
     const pr = calculatePrinter();
-    const min = mv.totalMin + kt.total + wl.krw;
-    const max = mv.totalMax + kt.total + wl.krw;
+    const min = mv.totalMin + inr.totalMin + kt.total + wl.krw;
+    const max = mv.totalMax + inr.totalMax + kt.total + wl.krw;
     const text = moneyRange(min, max) + (wl.usd > 0 ? ` + ${formatUsd(wl.usd)}` : '');
-    return { mv, kt, wl, pr, min, max, totalCount: mv.selected + kt.selected + wl.selected, text };
+    return {
+      mv,
+      inr,
+      kt,
+      wl,
+      pr,
+      min,
+      max,
+      totalCount: mv.selected + inr.selected + kt.selected + wl.selected,
+      text,
+    };
   }
 
   // =========================================================================
@@ -573,13 +587,13 @@
     $search.value = f.q;
 
     if (tab === 'moving') {
-      $search.placeholder = '이사 품목, 모델, 구매처 검색';
+      $search.placeholder = '이사 품목, 가전, 모델, 구매처 검색';
       const cats = [...new Set(movingItems.map((i) => i.category))];
       $primary.innerHTML =
         '<option value="all">전체 웨이브·카테고리</option>' +
         '<optgroup label="구매 웨이브">' +
-        '<option value="wave:wave1">1차 구매 (큰 가구·핵심)</option>' +
-        '<option value="wave:wave2">2차 구매 (소품·생활)</option>' +
+        '<option value="wave:wave1">1차 구매 (핵심 가전·수납)</option>' +
+        '<option value="wave:wave2">2차 구매 (생활용품·정리)</option>' +
         '<option value="wave:owned">보유 · 가족지원</option>' +
         '</optgroup>' +
         `<optgroup label="카테고리">${cats
@@ -597,6 +611,32 @@
         '</optgroup>';
       $sort.innerHTML =
         '<option value="default">웨이브순</option>' +
+        '<option value="price-asc">가격 낮은순</option>' +
+        '<option value="price-desc">가격 높은순</option>' +
+        '<option value="selected">담김 우선</option>';
+    } else if (tab === 'interior') {
+      $search.placeholder = '가구, 커튼, 러그, 휴도 테이블, 브랜드 검색';
+      const cats = [...new Set(interiorItems.map((i) => i.category))];
+      $primary.innerHTML =
+        '<option value="all">전체 카테고리·웨이브</option>' +
+        `<optgroup label="카테고리">${cats
+          .map((c) => `<option value="cat:${esc(c)}">${esc(c)}</option>`)
+          .join('')}</optgroup>` +
+        '<optgroup label="구매 웨이브">' +
+        '<option value="wave:wave1">1차 구매 (큰 가구)</option>' +
+        '<option value="wave:wave2">2차 구매 (패브릭·소품)</option>' +
+        '</optgroup>';
+      $secondary.innerHTML =
+        '<option value="all">전체 상태·구매처</option>' +
+        '<optgroup label="상태">' +
+        '<option value="st:selected">예산 담김</option>' +
+        '<option value="st:unselected">후보 (미선택)</option>' +
+        '</optgroup>' +
+        '<optgroup label="구매처">' +
+        ['오늘의집', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
+        '</optgroup>';
+      $sort.innerHTML =
+        '<option value="default">카테고리순</option>' +
         '<option value="price-asc">가격 낮은순</option>' +
         '<option value="price-desc">가격 높은순</option>' +
         '<option value="selected">담김 우선</option>';
@@ -882,6 +922,7 @@
         </div>
         <div class="status-row">
           <span class="status">${esc(gear.status)}</span>
+          ${gear.roleBadge ? `<span class="qty ${gear.roleBadge.includes('예비') ? 'is-backup' : 'is-primary-pick'}">${esc(gear.roleBadge)}</span>` : ''}
           ${qtyLabel ? `<span class="qty">${esc(qtyLabel)}</span>` : ''}
           ${hasMemo ? '<span class="qty">메모</span>' : ''}
         </div>
@@ -1020,14 +1061,14 @@
         return 0;
       });
       return `<section class="section">
-        <div class="section-head"><h2>이사·가구·가전</h2><p>${list.length}종 표시</p></div>
+        <div class="section-head"><h2>이사 · 가전 · 생활</h2><p>${list.length}종 표시</p></div>
         <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
       </section>`;
     }
 
     const waves = [
-      { id: 'wave1', title: '1차 구매 · 큰 가구 · 핵심 가전', sub: '입주 1~2주 전' },
-      { id: 'wave2', title: '2차 구매 · 소품 · 생활용품', sub: '입주 전후' },
+      { id: 'wave1', title: '1차 구매 · 핵심 가전 · 드레스룸', sub: '입주 1~2주 전' },
+      { id: 'wave2', title: '2차 구매 · 생활용품 · 수납', sub: '입주 전후' },
       { id: 'owned', title: '보유 · 가족 지원', sub: '예산 제외·확인' },
     ];
 
@@ -1045,6 +1086,137 @@
         </section>`;
       })
       .join('');
+  }
+
+  function renderInteriorMain() {
+    const f = filtersByTab.interior;
+    const q = f.q.trim().toLowerCase();
+
+    const hubHtml = `<section class="interior-hub" aria-label="공간 도면 및 3D 뷰어 바로가기">
+      <div class="interior-hub-head">
+        <h2>공간 도면 · 3D 뷰어 바로가기</h2>
+        <p>큰방 375×350cm 실측 · Three.js 3D · 소파 시뮬레이션</p>
+      </div>
+      <div class="interior-hub-grid">
+        <a class="interior-hub-card" href="./real-floorplan-layout.html">
+          <div class="interior-hub-thumb">
+            <img src="./room-plan-whole.png?v=20261124v7" alt="실측 평면도" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill">2D 드래그</span>
+            <strong>실측 평면도 ↗</strong>
+            <small>가구 드래그 배치 · 동선 체크</small>
+          </div>
+        </a>
+        <a class="interior-hub-card" href="./room-3d-viewer.html">
+          <div class="interior-hub-thumb">
+            <img src="./room-3d-isometric.jpg?v=20261208" alt="큰방 3D 모델링 뷰어" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill is-3d">Three.js 3D</span>
+            <strong>큰방 3D 모델링 뷰어 ↗</strong>
+            <small>침대·소파·일자 데스크 3D</small>
+          </div>
+        </a>
+        <a class="interior-hub-card" href="./storage-3d-viewer.html">
+          <div class="interior-hub-thumb">
+            <img src="./room-plan-closet.png?v=20261124v7" alt="수납장 3D 뷰어" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill is-3d">Storage 3D</span>
+            <strong>수납장 3D 뷰어 ↗</strong>
+            <small>북향 창고 92×240cm · 3단 선반</small>
+          </div>
+        </a>
+        <a class="interior-hub-card" href="./sofa-1p-vs-2p-compare.html">
+          <div class="interior-hub-thumb">
+            <img src="./render-sofa-2p-160cm.jpg" alt="소파 1인 vs 2인 비교" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill">치수 비교</span>
+            <strong>소파 1인 vs 2인 비교 ↗</strong>
+            <small>120cm vs 160cm 공간·시야</small>
+          </div>
+        </a>
+      </div>
+    </section>`;
+
+    let list = interiorItems.filter((item) => {
+      const saved = state.moving[item.id];
+      const opt = optionFor(item, saved);
+      const canBuy = eligible(item);
+
+      if (f.primary.startsWith('wave:') && item.purchaseWave !== f.primary.slice(5)) return false;
+      if (f.primary.startsWith('cat:') && item.category !== f.primary.slice(4)) return false;
+
+      if (f.secondary === 'st:selected' && !(canBuy && saved.selected)) return false;
+      if (f.secondary === 'st:unselected' && !(canBuy && !saved.selected)) return false;
+      if (f.secondary.startsWith('store:') && item.purchaseChannel !== f.secondary.slice(6)) return false;
+
+      if (!q) return true;
+      return [item.label, item.category, item.purchaseChannel, item.notes, opt.name, opt.dimensions]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return `${hubHtml}<div class="empty-box"><strong>표시할 인테리어 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
+    }
+
+    const priceOf = (item) => {
+      if (!eligible(item)) return 0;
+      const opt = optionFor(item, state.moving[item.id]);
+      return (opt.priceMin || 0) + (opt.shippingMin || 0);
+    };
+
+    if (f.sort !== 'default') {
+      list = [...list].sort((a, b) => {
+        if (f.sort === 'price-asc') return priceOf(a) - priceOf(b);
+        if (f.sort === 'price-desc') return priceOf(b) - priceOf(a);
+        if (f.sort === 'selected') {
+          const sa = eligible(a) && state.moving[a.id].selected ? 1 : 0;
+          const sb = eligible(b) && state.moving[b.id].selected ? 1 : 0;
+          return sb - sa;
+        }
+        return 0;
+      });
+      return `${hubHtml}<section class="section">
+        <div class="section-head"><h2>인테리어 큐레이션</h2><p>${list.length}종 표시</p></div>
+        <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
+      </section>`;
+    }
+
+    const categoryOrder = [
+      { key: '생활가구', title: '생활가구 · 데스크 · 소파 · 테이블', sub: '공간 핵심 가구' },
+      { key: '침실', title: '침실 · 프레임 · 패브릭 무드', sub: '월넛 & 그린 톤' },
+      { key: '창문·바닥', title: '창문 · 커튼 · 러그 · 마감', sub: '빛·바닥 톤 정리' },
+      { key: '오브제·소품', title: '인테리어 오브제 · 향', sub: '디테일 소품' },
+    ];
+    const extras = [...new Set(list.map((i) => i.category))].filter(
+      (c) => !categoryOrder.some((def) => def.key === c)
+    );
+    const groups = [
+      ...categoryOrder,
+      ...extras.map((c) => ({ key: c, title: c, sub: '인테리어' })),
+    ];
+
+    const sectionsHtml = groups
+      .map((g) => {
+        const items = list.filter((i) => i.category === g.key);
+        if (!items.length) return '';
+        const selectedCnt = items.filter((i) => eligible(i) && state.moving[i.id].selected).length;
+        return `<section class="section">
+          <div class="section-head">
+            <h2>${esc(g.title)}</h2>
+            <p>${items.length}종 · ${selectedCnt}개 담김 · ${esc(g.sub)}</p>
+          </div>
+          <div class="gear-grid">${items.map(renderMovingCard).join('')}</div>
+        </section>`;
+      })
+      .join('');
+
+    return `${hubHtml}${sectionsHtml}`;
   }
 
   function renderKitchenMain() {
@@ -1205,7 +1377,7 @@
       if (f.secondary === 'packed' && !selectedPackIds.has(gear.id)) return false;
       if (['Owned', 'Wishlist', 'Dream Gear'].includes(f.secondary) && gear.status !== f.secondary) return false;
       if (!q) return true;
-      return [gear.section, gear.category, gear.brand, gear.item, gear.weight, gear.price, gear.status]
+      return [gear.section, gear.category, gear.brand, gear.item, gear.roleBadge, gear.weight, gear.price, gear.status, gear.sourcingNote]
         .join(' ')
         .toLowerCase()
         .includes(q);
@@ -1358,6 +1530,21 @@
         ...rows,
       ].join('\n');
     }
+    if (tab === 'interior') {
+      const inr = calculateMoving(interiorItems, state.moving);
+      const rows = interiorItems
+        .filter((i) => eligible(i) && state.moving[i.id].selected)
+        .map((i) => {
+          const o = optionFor(i, state.moving[i.id]);
+          return `- [ ] [${i.category} · ${i.purchaseChannel}] ${i.label} (${o.name}) | ${moneyRange(o.priceMin, o.priceMax)}`;
+        });
+      return [
+        '# ZZEE 자취방 인테리어 선택 체크리스트',
+        `선택: ${inr.selected}종 · 합계: ${moneyRange(inr.totalMin, inr.totalMax)} (상품 ${moneyRange(inr.goodsMin, inr.goodsMax)} + 배송 ${moneyRange(inr.shippingMin, inr.shippingMax)})`,
+        '',
+        ...rows,
+      ].join('\n');
+    }
     if (tab === 'kitchen') {
       const kt = calculateKitchen();
       const rows = kitchenItems
@@ -1440,17 +1627,20 @@
     const grand = calculateGrandSummary();
     const $aside = document.getElementById('sidePanel');
 
-    if (tab === 'moving') {
-      const mv = grand.mv;
-      const sc = purchaseScenarios(movingItems, state.moving);
+    if (tab === 'moving' || tab === 'interior') {
+      const isInterior = tab === 'interior';
+      const activeItems = isInterior ? interiorItems : movingItems;
+      const summary = isInterior ? grand.inr : grand.mv;
+      const sc = purchaseScenarios(activeItems, state.moving);
       const stores = ['오늘의집', '쿠팡', '네이버', '기타'];
-      const curStore = filtersByTab.moving.secondary.startsWith('store:')
-        ? filtersByTab.moving.secondary.slice(6)
+      const curStore = filtersByTab[tab].secondary.startsWith('store:')
+        ? filtersByTab[tab].secondary.slice(6)
         : '';
 
       const storeRows = stores
         .map((s) => {
-          const grp = movingItems.filter((i) => eligible(i) && i.purchaseChannel === s);
+          const grp = activeItems.filter((i) => eligible(i) && i.purchaseChannel === s);
+          if (!grp.length) return '';
           const sel = grp.filter((i) => state.moving[i.id].selected);
           const sum = sel.reduce((acc, i) => {
             const o = optionFor(i, state.moving[i.id]);
@@ -1466,26 +1656,26 @@
       $aside.innerHTML = `
         <section class="panel">
           <div class="panel-head">
-            <h2>이사 예산 요약</h2>
-            <span class="panel-sub">${mv.selected} / ${movingItems.length}종</span>
+            <h2>${isInterior ? '인테리어 예산 요약' : '이사 예산 요약'}</h2>
+            <span class="panel-sub">${summary.selected} / ${activeItems.length}종</span>
           </div>
           <div class="aside-total">
             <span>선택 합계 (배송 포함)</span>
-            <strong>${esc(moneyRange(mv.totalMin, mv.totalMax))}</strong>
-            <small>상품 ${esc(moneyRange(mv.goodsMin, mv.goodsMax))} · 배송 ${esc(moneyRange(mv.shippingMin, mv.shippingMax))}</small>
+            <strong>${esc(moneyRange(summary.totalMin, summary.totalMax))}</strong>
+            <small>상품 ${esc(moneyRange(summary.goodsMin, summary.goodsMax))} · 배송 ${esc(moneyRange(summary.shippingMin, summary.shippingMax))}</small>
           </div>
           <div class="stat-list">${storeRows}</div>
           <div class="grand-mini">
             <span>전체 선택 (${grand.totalCount}종)</span>
-            <strong title="이사 전체 후보 시 ${esc(moneyRange(sc.all.totalMin, sc.all.totalMax))}">${esc(grand.text)}</strong>
+            <strong title="${isInterior ? '인테리어' : '이사'} 전체 후보 시 ${esc(moneyRange(sc.all.totalMin, sc.all.totalMax))}">${esc(grand.text)}</strong>
           </div>
           <div class="panel-actions single">
-            <button type="button" class="dark-btn" data-copy-tab="moving">선택 체크리스트 복사</button>
+            <button type="button" class="dark-btn" data-copy-tab="${esc(tab)}">선택 체크리스트 복사</button>
           </div>
           <div class="copy-toast" id="asideToast" role="status"></div>
         </section>
 
-        <details class="aside-details">
+        <details class="aside-details"${isInterior ? ' open' : ''}>
           <summary>📐 실측 평면도 (5장) · 3D 뷰어</summary>
           <div class="aside-details-body">
             <div class="mini-plan-grid">
@@ -1519,7 +1709,9 @@
           </div>
         </details>
 
-        <details class="aside-details">
+        ${
+          !isInterior
+            ? `<details class="aside-details">
           <summary>🎵 MR3 · LP · 빔 배선 3줄</summary>
           <div class="aside-details-body">
             <div class="wire-list">
@@ -1528,7 +1720,9 @@
               <div class="wire-row-item"><strong>빔/폰</strong> → MR3 블루투스 5.4 무선</div>
             </div>
           </div>
-        </details>
+        </details>`
+            : ''
+        }
       `;
       return;
     }
@@ -1667,10 +1861,12 @@
     if (tab === 'camping') {
       const gear = allCampingGear();
       const ownedItems = gear.filter((g) => g.status === 'Owned');
-      const wishCnt = gear.filter((g) => g.status === 'Wishlist').length;
-      const dreamCnt = gear.filter((g) => g.status === 'Dream Gear').length;
+      const wishItems = gear.filter((g) => g.status === 'Wishlist');
+      const dreamItems = gear.filter((g) => g.status === 'Dream Gear');
       const ownedWeight = ownedItems.reduce((s, g) => s + weightNumber(g.weight), 0);
       const ownedPrice = ownedItems.reduce((s, g) => s + priceNumber(g.price), 0);
+      const wishPrice = wishItems.reduce((s, g) => s + priceNumber(g.price), 0);
+      const dreamPrice = dreamItems.reduce((s, g) => s + priceNumber(g.price), 0);
 
       const packedItems = gear
         .filter((g) => selectedPackIds.has(g.id))
@@ -1691,8 +1887,8 @@
           </div>
           <div class="stat-list">
             <div class="stat-row"><b><i class="dot" style="--dot: var(--owned)"></i> Owned</b><span>${ownedItems.length}종</span></div>
-            <div class="stat-row"><b><i class="dot" style="--dot: var(--wishlist)"></i> Wishlist</b><span>${wishCnt}종</span></div>
-            <div class="stat-row"><b><i class="dot" style="--dot: var(--dream)"></i> Dream Gear</b><span>${dreamCnt}종</span></div>
+            <div class="stat-row" title="Wishlist 합계 ${esc(won(wishPrice))} (배낭은 MINI2 Fir Green 단일 반영)"><b><i class="dot" style="--dot: var(--wishlist)"></i> Wishlist</b><span>${wishItems.length}종 · ${esc(compactKrw(wishPrice))}</span></div>
+            <div class="stat-row" title="Dream/예비 합계 ${esc(won(dreamPrice))} (Focal 48 예비 포함)"><b><i class="dot" style="--dot: var(--dream)"></i> Dream · 예비</b><span>${dreamItems.length}종 · ${esc(compactKrw(dreamPrice))}</span></div>
           </div>
           <div class="panel-actions single">
             <button type="button" class="primary" id="openAddGearBtn">+ 내 캠핑 장비 추가</button>
@@ -1803,7 +1999,7 @@
         </div>
         <div class="stat-list">${priRows}</div>
         <div class="grand-mini">
-          <span>이사·주방·위시 (${grand.totalCount}종)</span>
+          <span>이사·인테리어·주방·위시 (${grand.totalCount}종)</span>
           <strong title="창고 선택 포함 시 ${esc(moneyRange(grand.min + pr.min, grand.max + pr.max))}">${esc(grand.text)}</strong>
         </div>
         <div class="panel-actions single">
@@ -1930,8 +2126,8 @@
     if (!openModalCtx) return;
     const { domain, id } = openModalCtx;
 
-    if (domain === 'moving') {
-      const item = movingItems.find((x) => x.id === id);
+    if (domain === 'moving' || domain === 'interior') {
+      const item = allMovingItems.find((x) => x.id === id);
       if (!item) return closeItemModal();
       const saved = state.moving[item.id];
       const opt = optionFor(item, saved);
@@ -2249,7 +2445,10 @@
         <div class="modal-body">
           <div class="modal-title">
             <div>
-              <span class="status" style="--status-color: ${statusVar}">${esc(gear.status)}</span>
+              <div class="status-row">
+                <span class="status" style="--status-color: ${statusVar}">${esc(gear.status)}</span>
+                ${gear.roleBadge ? `<span class="qty ${gear.roleBadge.includes('예비') ? 'is-backup' : 'is-primary-pick'}">${esc(gear.roleBadge)}</span>` : ''}
+              </div>
               <h2 id="modalTitle">${esc(gear.item)}</h2>
               <p class="modal-subtitle">${esc(gear.brand)} · ${esc(gear.section)} · ${esc(gear.category)} · ${esc(gear.weight || '-')} · ${esc(gear.price || '-')}${Number(gear.quantity || 1) > 1 ? ` · ${gear.quantity}ea` : ''}</p>
             </div>
@@ -2269,6 +2468,7 @@
 
           ${gear.shippingNote ? `<div class="modal-block"><strong class="blk-label">배송 · 판매 조건${gear.verifiedAt ? ` (${esc(gear.verifiedAt)} 확인)` : ''}</strong>${esc(gear.shippingNote)}</div>` : ''}
           ${gear.sourcingNote ? `<div class="modal-block is-caution"><strong class="blk-label">소싱 메모 · 대안 참고</strong>${esc(gear.sourcingNote)}</div>` : ''}
+          ${gear.extraResearch ? `<div class="modal-block"><strong class="blk-label">선정 메모 · 비교</strong>${esc(gear.extraResearch)}</div>` : ''}
 
           <form class="modal-form" id="campingNoteForm" data-camping-id="${esc(gear.id)}">
             <label>Purchase Date <input name="purchaseDate" value="${esc(note.purchaseDate || '')}" placeholder="2026-07-06" /></label>
@@ -2374,6 +2574,7 @@
       if (el) el.textContent = String(val);
     };
     set('cnt-moving', movingItems.length);
+    set('cnt-interior', interiorItems.length);
     set('cnt-kitchen', kitchenItems.length);
     set('cnt-wishlist', wishlistItems.length);
     set('cnt-camping', allCampingGear().length);
@@ -2390,6 +2591,7 @@
 
     const $main = document.getElementById('mainContent');
     if (state.activeTab === 'moving') $main.innerHTML = renderMovingMain();
+    else if (state.activeTab === 'interior') $main.innerHTML = renderInteriorMain();
     else if (state.activeTab === 'kitchen') $main.innerHTML = renderKitchenMain();
     else if (state.activeTab === 'wishlist') $main.innerHTML = renderWishlistMain();
     else if (state.activeTab === 'camping') $main.innerHTML = renderCampingMain();
@@ -2485,8 +2687,8 @@
     if (toggleBtn) {
       const dom = toggleBtn.dataset.toggleDomain;
       const id = toggleBtn.dataset.toggleId;
-      if (dom === 'moving') {
-        const item = movingItems.find((x) => x.id === id);
+      if (dom === 'moving' || dom === 'interior') {
+        const item = allMovingItems.find((x) => x.id === id);
         if (item && eligible(item)) {
           state.moving[id].selected = !state.moving[id].selected;
           persistBoard();
@@ -2529,12 +2731,13 @@
       return;
     }
 
-    // Aside moving store filter button
+    // Aside moving / interior store filter button
     const storeBtn = e.target.closest('[data-aside-store]');
     if (storeBtn) {
       const val = `store:${storeBtn.dataset.asideStore}`;
-      filtersByTab.moving.secondary = filtersByTab.moving.secondary === val ? 'all' : val;
-      syncControlsForTab('moving');
+      const tab = state.activeTab === 'interior' ? 'interior' : 'moving';
+      filtersByTab[tab].secondary = filtersByTab[tab].secondary === val ? 'all' : val;
+      syncControlsForTab(tab);
       renderAll();
       return;
     }

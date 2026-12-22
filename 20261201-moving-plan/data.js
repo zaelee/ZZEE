@@ -3,7 +3,7 @@
 window.ZZEE_HOME_DATA = {
   "meta": {
     "updatedAt": "2026-12-22",
-    "title": "이사 · 자취방 주방 · 위시리스트 통합 보드"
+    "title": "이사 · 인테리어 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
     "asOf": "2026-11-20",
@@ -103,7 +103,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "2주 전",
         "delivShort": "5~10영업일",
-        "unattShort": "완조립·부재중 O"
+        "unattShort": "완조립·부재중 O",
+        "boardTab": "interior"
       },
       {
         "id": "desk-chair",
@@ -182,7 +183,8 @@ window.ZZEE_HOME_DATA = {
             "delivShort": "1~3일",
             "unattShort": "문앞 수령 O"
           }
-        ]
+        ],
+        "boardTab": "interior"
       },
       {
         "id": "bed-frame",
@@ -269,7 +271,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "2주 전",
         "delivShort": "7~10영업일",
-        "unattShort": "비번공유 설치 O"
+        "unattShort": "비번공유 설치 O",
+        "boardTab": "interior"
       },
       {
         "id": "floor-sofa-bed",
@@ -369,7 +372,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1주 전",
         "delivShort": "2~4일",
-        "unattShort": "압축박스 문앞 O"
+        "unattShort": "압축박스 문앞 O",
+        "boardTab": "interior"
       },
       {
         "id": "storage-bench",
@@ -459,7 +463,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "hyudo-nodeul-dual-table",
@@ -638,7 +643,8 @@ window.ZZEE_HOME_DATA = {
             "delivShort": "5~10영업일",
             "unattShort": "기사 무료설치"
           }
-        ]
+        ],
+        "boardTab": "interior"
       },
       {
         "id": "convection-oven",
@@ -747,7 +753,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1주 전",
         "delivShort": "2~4일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "duvet-cover",
@@ -855,7 +862,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "2~4일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "mattress-protection-set",
@@ -1009,7 +1017,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "2~4일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "bidet",
@@ -1237,7 +1246,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "monitor",
@@ -1466,7 +1476,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "monitor-arm",
@@ -1712,7 +1723,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "pc-room-speaker",
@@ -2025,7 +2037,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "lp-turntable",
@@ -2331,7 +2344,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~2일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "projector-readiness",
@@ -2385,7 +2399,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "owned",
         "timingShort": "보유",
         "delivShort": "직접운반",
-        "unattShort": "보유품"
+        "unattShort": "보유품",
+        "boardTab": "moving"
       },
       {
         "id": "corner-clothes-rack",
@@ -2852,7 +2867,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1주 전",
         "delivShort": "2~4일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "dryer-exhaust-hose",
@@ -2917,7 +2933,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~2일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "blackout-roller-screen",
@@ -3062,7 +3079,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1주 전",
         "delivShort": "3~5일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "fabric-curtain",
@@ -3146,7 +3164,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1주 전",
         "delivShort": "3~5일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "no-drill-window-hardware",
@@ -3294,7 +3313,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "removable-baseboard",
@@ -3392,7 +3412,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~2일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "owned-minix-dryer",
@@ -3447,7 +3468,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "owned",
         "timingShort": "보유",
         "delivShort": "직접운반",
-        "unattShort": "보유품"
+        "unattShort": "보유품",
+        "boardTab": "moving"
       },
       {
         "id": "owned-mini-freezer",
@@ -3498,7 +3520,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "owned",
         "timingShort": "보유",
         "delivShort": "직접운반",
-        "unattShort": "보유품"
+        "unattShort": "보유품",
+        "boardTab": "moving"
       },
       {
         "id": "family-mattress",
@@ -3709,7 +3732,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "owned",
         "timingShort": "1주 전",
         "delivShort": "2~4일",
-        "unattShort": "지누스 문앞 O"
+        "unattShort": "지누스 문앞 O",
+        "boardTab": "moving"
       },
       {
         "id": "family-duvet-insert",
@@ -3759,7 +3783,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "owned",
         "timingShort": "본가",
         "delivShort": "직접운반",
-        "unattShort": "가족지원"
+        "unattShort": "가족지원",
+        "boardTab": "moving"
       },
       {
         "id": "oven-support-shelf",
@@ -3874,7 +3899,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "songwol-towels-10",
@@ -4018,7 +4044,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "cafflano-klassic",
@@ -4190,11 +4217,12 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~2일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "fabbit-incense-holder",
-        "category": "생활용품",
+        "category": "오브제·소품",
         "label": "패빗 커버형 스테인레스 인센스 홀더",
         "kind": "candidate",
         "selected": true,
@@ -4256,11 +4284,12 @@ window.ZZEE_HOME_DATA = {
               }
             ]
           }
-        ]
+        ],
+        "boardTab": "interior"
       },
       {
         "id": "muji-offline-item",
-        "category": "생활용품",
+        "category": "오브제·소품",
         "label": "무인양품 인센스 스틱 (매장 구매)",
         "kind": "candidate",
         "selected": true,
@@ -4322,7 +4351,8 @@ window.ZZEE_HOME_DATA = {
             ],
             "imageExact": true
           }
-        ]
+        ],
+        "boardTab": "interior"
       },
       {
         "id": "qfold-folding-cart",
@@ -4533,7 +4563,8 @@ window.ZZEE_HOME_DATA = {
             "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/5af1/34d99d9d20fde7c0706916b8a9d7daf62eab684fb594bce5bc1512962361.png",
             "imageExact": true
           }
-        ]
+        ],
+        "boardTab": "moving"
       },
       {
         "id": "black-desk-pegboard",
@@ -4602,7 +4633,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "interior"
       },
       {
         "id": "compact-carpet-vacuum",
@@ -4773,7 +4805,8 @@ window.ZZEE_HOME_DATA = {
         "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "unattShort": "문앞 수령 O",
+        "boardTab": "moving"
       },
       {
         "id": "power-strip-cable-set",
@@ -4897,7 +4930,8 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "문앞 수령 O",
             "priceSourceUrl": "https://www.coupang.com/vp/products/7046278942?itemId=17438348815&vendorItemId=3061670973"
           }
-        ]
+        ],
+        "boardTab": "moving"
       },
       {
         "id": "laundry-kitchen-trolley",
@@ -4962,7 +4996,8 @@ window.ZZEE_HOME_DATA = {
             "delivShort": "1~3일",
             "unattShort": "문앞 수령 O"
           }
-        ]
+        ],
+        "boardTab": "moving"
       },
       {
         "id": "dark-green-washable-rug",
@@ -5026,7 +5061,8 @@ window.ZZEE_HOME_DATA = {
             "imageSourceUrl": "https://store.ohou.se/goods/3829451",
             "imageLabel": "바이빔 하운드투스 빈티지 워셔블 단모 러그"
           }
-        ]
+        ],
+        "boardTab": "interior"
       },
       {
         "id": "black-cargo-box",
@@ -5090,7 +5126,8 @@ window.ZZEE_HOME_DATA = {
             "delivShort": "1~3일",
             "unattShort": "문앞 수령 O"
           }
-        ]
+        ],
+        "boardTab": "moving"
       }
     ],
     "priceVerification": "판매 페이지 표시가; 결제창·전시장 최저 보장 없음",
