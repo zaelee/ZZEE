@@ -509,10 +509,18 @@
                 </div>
                 <button class="btn light sm" type="button" data-copy-target="cmd-kit">복사</button>
               </div>
+              <div class="cmd-card">
+                <div>
+                  <strong>(선택) Sculta AI 3D 엔진 MCP 1줄 연결 (Claude Code · Node 18+ · 1.7MB GPL-3.0 무료)</strong>
+                  <pre id="cmd-sculta-mcp">claude mcp add sculta -- npx -y -p sculta-3d sculta-mcp</pre>
+                </div>
+                <button class="btn light sm" type="button" data-copy-target="cmd-sculta-mcp">복사</button>
+              </div>
             </div>
             <p class="panel-sub" style="margin: 12px 0 0">
               <code>$A1</code>에는 본인 PC의 <code>&lt;3Z_ROOT&gt;\tools\a1mini.ps1</code> 경로를 넣어 사용합니다.
               파괴적 정리 옵션(<code>--drop-fragments</code>, <code>--fill-holes</code>, <code>--remesh-mm</code>)은 원본 보존을 위해 기본 꺼짐(opt-in)입니다.
+              공통 MCP 설정 JSON에는 <code>command: "npx"</code>, <code>args: ["-y", "-p", "sculta-3d", "sculta-mcp"]</code>(Node 18+ · <code>sculta-3d@0.4.7</code>)로 연결합니다.
             </p>
 
             <div class="spec-box" style="margin-top: 16px">
@@ -531,7 +539,8 @@
 1. tools/(a1mini.ps1, print_prep.py, a1mini_presets.json, a1mini_calibration.local.json)을 내 3Z 작업 폴더에 배치하고, 이 PC의 Portable Blender 4.5 경로를 A1MINI_BLENDER 또는 래퍼에 연결해 줘.
 2. skill/a1mini-3dprint-modeling/(SKILL.md + references 3종)을 내 글로벌 스킬 폴더에 등록하고, 파일 안의 &lt;3Z_ROOT&gt;·&lt;SKILLS_DIR&gt; 경로를 이 PC 실제 경로로 맞춰 줘.
 3. starter-prints/(공차 키트 v2 .3mf, 풒 바스켓 .3mf/.step)를 jobs 폴더에 넣고, a1mini.ps1 preflight --strict 회귀 검수(종료코드 0/1/2)까지 통과 확인해 줘.
-4. CAD &amp; Simulation(Build123d) 오픈소스 venv 설치 여부와 Bambu Studio 설치 상태를 점검해서 남은 단계만 알려 줘.</textarea>
+4. CAD &amp; Simulation(Build123d) 오픈소스 venv 설치 여부와 Bambu Studio 설치 상태를 점검해서 남은 단계만 알려 줘.
+5. (선택) 대화형 빠른 3D 모델링이 필요하면 Node 18+ 환경에서 Sculta MCP(npx -y -p sculta-3d sculta-mcp) 연결 가능 여부도 함께 확인해 줘.</textarea>
             </div>
           </div>
         </details>
@@ -557,6 +566,11 @@
                 <p>힌지·슬롯·핀·자석 포켓·브래킷·함체처럼 ±0.3mm 정밀 조립이 필요한 파츠는 코드 CAD로 <code>.step</code> + <code>.stl</code>을 함께 생성합니다.</p>
               </article>
               <article class="gate-card">
+                <div class="eyebrow">ROUTE 2B · AI-NATIVE MCP</div>
+                <h4>Sculta (초경량 AI 3D 엔진)</h4>
+                <p>1.7MB(WASM 0.8MB) 순수 Rust 무료(<code>GPL-3.0</code> · <code>sculta-3d@0.4.7</code>) 헤드리스 엔진. Claude Code·MCP 자연어 생성, <code>tx</code> 깨짐 자동 롤백, GPU 없는 4방향 렌더 검수 후 <code>3MF</code>/<code>STL</code>/<code>STEP</code>/<code>GLB</code>를 출력합니다. 복잡한 다부품 공차는 Build123d를 유지하고, 출력 전 <code>a1mini.ps1 preflight --strict</code>를 동일 적용합니다.</p>
+              </article>
+              <article class="gate-card">
                 <div class="eyebrow">ROUTE 3 · ORGANIC / AI</div>
                 <h4>Blender · 로컬 · 승인된 AI</h4>
                 <p>캐릭터·소품 등 자유곡면은 Blender·로컬 TripoSG·Meshy Agent Desktop·Tripo 중 선택합니다. 클라우드 유료 생성 전 반드시 비용과 약관을 확인합니다.</p>
@@ -574,6 +588,7 @@
               ② 무료 등급(예: Meshy Free의 <code>CC BY 4.0</code>)은 모델이 공개되고 출처 표시 의무가 생기므로 상업·업무 작업에 사용하지 않습니다.
               ③ 공식 링크:
               <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer">MakerWorld ↗</a> ·
+              <a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">Sculta GitHub ↗</a> ·
               <a href="https://www.meshy.ai/ko/agent-desktop" target="_blank" rel="noopener noreferrer">Meshy Agent Desktop ↗</a> ·
               <a href="https://wiki.bambulab.com/en/a1-mini" target="_blank" rel="noopener noreferrer">Bambu Lab A1 mini Wiki ↗</a>
             </div>
@@ -646,7 +661,7 @@
     <footer class="wrap">
       <div class="footer-row">
         <span>3Z Creator · Bambu Lab A1 mini Standalone Workbench · Static Offline-First (Zero CDN)</span>
-        <span>브라우저 저장 키: <code>3z-creator:v1:*</code> · Updated 2026-12-18</span>
+        <span>브라우저 저장 키: <code>3z-creator:v1:*</code> · Updated 2026-12-22</span>
       </div>
     </footer>
 
