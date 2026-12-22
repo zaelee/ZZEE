@@ -772,6 +772,51 @@
           ? `2차 · ${item.timingShort || '입주전후'}`
           : '보유·가족';
 
+    if (item.wideGuideHref && safeAssetUrl(item.wideGuideHref)) {
+      const optPriceText = canBuy ? moneyRange(opt.priceMin, opt.priceMax) : '보유';
+      const optShipText =
+        !canBuy
+          ? ''
+          : opt.shippingMin === 0 && opt.shippingMax === 0
+            ? '무료배송'
+            : `배송 +${moneyRange(opt.shippingMin, opt.shippingMax)}`;
+      return `<article class="gear-card is-wide-guide${isSelected ? ' is-selected' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+        ${mediaTileHtml({ img, alt: item.label, category: item.category, badge: store })}
+        <div class="wide-guide-main">
+          <div class="wide-guide-pills">
+            <span class="guide-pill">${esc(item.wideGuideBadge || `${item.category} · 리서치 아카이브`)}</span>
+            <span class="status">${esc(statusText)}</span>
+            ${item.options.length > 1 ? `<span class="qty">${item.options.length}개 예산 선택지</span>` : ''}
+            <span class="qty">${esc(waveRight)}</span>
+          </div>
+          <div class="gear-title" data-open-domain="moving" data-open-id="${esc(item.id)}">
+            <strong title="${esc(item.label)}">${esc(item.label)}</strong>
+          </div>
+          <p class="wide-guide-summary">${esc(item.wideGuideSummary || item.notes || '')}</p>
+          <div class="wide-guide-active-row">
+            <span class="wide-active-price" title="${esc(priceTitle)}">${esc(optPriceText)}${optShipText ? ` · ${esc(optShipText)}` : ''}</span>
+            <span class="wide-active-opt" title="${esc(opt.name)}">${esc(opt.name)}</span>
+          </div>
+        </div>
+        <div class="wide-guide-controls">
+          ${
+            item.options.length > 1
+              ? `<select class="wide-guide-select" data-modal-moving-opt="${esc(item.id)}" aria-label="${esc(item.label)} 옵션 선택">
+                  ${item.options
+                    .map((o) => `<option value="${esc(o.id)}" ${o.id === opt.id ? 'selected' : ''}>${esc(o.name)} (${esc(moneyRange(o.priceMin, o.priceMax))})</option>`)
+                    .join('')}
+                </select>`
+              : ''
+          }
+          <div class="wide-guide-actions">
+            <button type="button" class="card-action toggle${isSelected ? ' is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}" ${canBuy ? '' : 'disabled'}>${!canBuy ? '보유' : isSelected ? '담김 ✓' : '담기'}</button>
+            <button type="button" class="card-action detail" data-open-domain="moving" data-open-id="${esc(item.id)}">상세</button>
+            <a class="wide-guide-cta" href="${esc(item.wideGuideHref)}" target="_blank" rel="noopener noreferrer">${esc(item.wideGuideCta || '새 창으로 리서치 가이드 보기 ↗')}</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
     return `<article class="gear-card${isSelected ? ' is-selected' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
       ${mediaTileHtml({ img, alt: item.label, category: item.category, badge: store })}
       <div class="gear-body">
@@ -1420,19 +1465,11 @@
     const showBrands = f.primary === 'all' || f.primary === 'grp:의류' || f.primary === 'wear';
     const washingGuideHtml = showBrands && f.secondary === 'all' ? renderWishlistWashingGuide(q) : '';
     const brandGuideHtml = showBrands && f.secondary === 'all' ? renderWishlistBrandGuide(q) : '';
+    const washingSectionHtml = washingGuideHtml ? `<div class="wishlist-guide-wrap">${washingGuideHtml}</div>` : '';
 
     if (!list.length) {
-      if (washingGuideHtml || brandGuideHtml) {
-        const guideSec = washingGuideHtml
-          ? `<section class="section" id="wishlist-apparel">
-              <div class="section-head">
-                <h2>의류</h2>
-                <p>워싱 가이드</p>
-              </div>
-              ${washingGuideHtml}
-            </section>`
-          : '';
-        return `${guideSec}${brandGuideHtml}`;
+      if (washingSectionHtml || brandGuideHtml) {
+        return `${washingSectionHtml}${brandGuideHtml}`;
       }
       return '<div class="empty-box"><strong>표시할 위시리스트 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
     }
@@ -1467,21 +1504,19 @@
     const sectionsHtml = groups
       .map((g) => {
         const items = sortItems(list.filter((i) => (i.wishlistGroup || '위시리스트') === g.key));
-        const extraGuide = g.id === 'wishlist-apparel' ? washingGuideHtml : '';
-        if (!items.length && !extraGuide) return '';
+        if (!items.length) return '';
         const checkedCnt = items.filter((i) => state.wishlist.checked[i.id]).length;
         return `<section class="section" id="${esc(g.id)}">
           <div class="section-head">
             <h2>${esc(g.title)}</h2>
-            <p>${items.length ? `${items.length}종${checkedCnt ? ` · ${checkedCnt}개 담김` : ''} · ` : ''}${esc(g.sub)}</p>
+            <p>${items.length}종${checkedCnt ? ` · ${checkedCnt}개 담김` : ''} · ${esc(g.sub)}</p>
           </div>
-          ${items.length ? `<div class="gear-grid">${items.map(renderWishlistCard).join('')}</div>` : ''}
-          ${extraGuide}
+          <div class="gear-grid">${items.map(renderWishlistCard).join('')}</div>
         </section>`;
       })
       .join('');
 
-    return `${sectionsHtml}${brandGuideHtml}`;
+    return `${sectionsHtml}${washingSectionHtml}${brandGuideHtml}`;
   }
 
   function renderCampingMain() {
@@ -2285,7 +2320,12 @@
                 ? `<button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}">${isSelected ? '✓ 예산 담김' : '+ 예산 담기'}</button>`
                 : ''
             }
-            ${buyUrl ? `<a class="primary" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.purchaseChannel || '상품')} 링크 열기 ↗</a>` : ''}
+            ${
+              item.wideGuideHref && safeAssetUrl(item.wideGuideHref)
+                ? `<a class="primary" href="${esc(item.wideGuideHref)}" target="_blank" rel="noopener noreferrer">${esc(item.wideGuideCta || '새 창으로 리서치 가이드 보기 ↗')}</a>`
+                : ''
+            }
+            ${buyUrl ? `<a class="${item.wideGuideHref ? '' : 'primary'}" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.purchaseChannel || '상품')} 링크 열기 ↗</a>` : ''}
             ${extraLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}
           </div>
 

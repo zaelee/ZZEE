@@ -2410,6 +2410,10 @@ window.ZZEE_HOME_DATA = {
         "kind": "candidate",
         "selected": true,
         "defaultOption": "tier2a-homedant-coupon",
+        "wideGuideHref": "../dressroom-guide/index.html",
+        "wideGuideBadge": "DRESSROOM PLAN B · 4단계 예산 아카이브",
+        "wideGuideSummary": "입주 후 미닉스 먼저 설치 → 15초 실측 뒤 6개 선택지(5.6만~35.5만 · 무배) 중 주문. 블랙 프레임 OK · 스피드랙 합판은 우드/화이트 고정 · 행거봉 300cm · 개방 바닥 2.92㎡.",
+        "wideGuideCta": "새 창으로 리서치 가이드 보기 ↗",
         "compareSheetImage": "./assets/moving/dressroom-black-tiers-sheet.png",
         "compareSheetTitle": "드레스룸 올블랙 4단계 예산 티어 & 입주 15초 실측 체크시트",
         "layoutCompareImage": "./assets/moving/dressroom-plan-b-compare.png",
@@ -2472,7 +2476,7 @@ window.ZZEE_HOME_DATA = {
                 "url": "https://speedrack.kr/product/detail.html?product_no=167"
               },
               {
-                "label": "4티어 비교·실측 체크시트 PNG ↗",
+                "label": "4티어 비교·실측 체크시트 PNG",
                 "url": "./assets/moving/dressroom-black-tiers-sheet.png"
               }
             ],
@@ -2664,7 +2668,7 @@ window.ZZEE_HOME_DATA = {
                 "url": "https://store.ohou.se/goods/3152510"
               },
               {
-                "label": "4티어 비교·실측 체크시트 PNG ↗",
+                "label": "4티어 비교·실측 체크시트 PNG",
                 "url": "./assets/moving/dressroom-black-tiers-sheet.png"
               }
             ],
