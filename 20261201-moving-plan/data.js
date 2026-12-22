@@ -7054,7 +7054,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 10"
+        "label": "전체 11"
       },
       {
         "id": "wear",
@@ -7231,6 +7231,55 @@ window.ZZEE_HOME_DATA = {
         "secondary": {
           "label": "다나와 검색",
           "href": "https://search.danawa.com/dsearch.php?query=%EB%B6%80%EB%9D%BC%EB%8D%94ja1400"
+        },
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
+      },
+      {
+        "id": "anker-soundcore-c50i",
+        "saveId": "anker-soundcore-c50i",
+        "saveLabel": "",
+        "rank": "11 · AUDIO",
+        "choice": "OFFICE 1PICK",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "gear"
+        ],
+        "searchText": "anker soundcore c50i d1101 앤커 사운드코어 오픈이어 이어클립 사무실 이어폰 블루투스",
+        "image": "./assets/wishlist/anker-soundcore-c50i.jpg",
+        "alt": "앤커 사운드코어 C50i 오픈이어 이어클립 (블랙)",
+        "width": 1000,
+        "height": 1000,
+        "categoryLabel": "오픈이어 이어클립 · 사무실 1픽",
+        "title": "앤커 사운드코어 C50i",
+        "model": "국내 정품 D1101 · 사무실 오픈이어 이어클립 (블랙)",
+        "priceLabel": "쿠팡·네이버 정품가",
+        "price": "₩55,900",
+        "priceKrw": 55900,
+        "priceUsd": null,
+        "original": "",
+        "compare": "쿠팡 로켓 · 네이버 공식 N오늘배송 동일 ₩55,900",
+        "reason": "사무실 장시간 착용 1픽 · 단독 7h(총 28h) · 5.5g 티타늄 브리지(안경 편함) · 물리 버튼(오터치 없음) · 동가격대 누음 억제 최상위 (리뷰 2,821건 4.82)",
+        "specs": [
+          "단독 7h · 총 28h",
+          "5.5g 티타늄 브리지",
+          "안경 착용 편함",
+          "물리 버튼 (오터치 無)",
+          "누음 억제 최상위"
+        ],
+        "watch": "체크: 쿠팡 로켓배송(블랙)과 네이버 앤커 공식스토어 N오늘배송 모두 국내 정품 D1101 동일 55,900원이므로 적립·배송 조건에 맞춰 선택하세요.",
+        "primary": {
+          "label": "쿠팡 로켓배송 (블랙)",
+          "href": "https://www.coupang.com/vp/products/9232580055?itemId=27292914516&vendorItemId=94259510432"
+        },
+        "secondary": {
+          "label": "네이버 앤커 공식스토어",
+          "href": "https://brand.naver.com/anker/products/12814037724"
         },
         "variantGroup": null,
         "defaultVariant": null,
