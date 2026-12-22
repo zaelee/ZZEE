@@ -7,6 +7,7 @@
   const TAG_COLORS = ["", "neutral", "neutral"];
 
   const PRESET_THUMBS = [
+    "./assets/index-thumbs/kbeauty-glow-pop.jpg?v=20261222dark",
     "./assets/index-thumbs/3z-creator.jpg?v=20261219dark",
     "./assets/index-thumbs/zerune-studio.jpg?v=20261219dark",
     "./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark",
@@ -103,7 +104,11 @@
       if (!raw) return structuredClone(defaultState);
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.cards)) return structuredClone(defaultState);
-      return { ...structuredClone(defaultState), ...parsed };
+      const existingIds = new Set(parsed.cards.map((c) => c.id));
+      const deletedIds = new Set(Array.isArray(parsed.deletedIds) ? parsed.deletedIds : []);
+      const newDomCards = defaultState.cards.filter((c) => !existingIds.has(c.id) && !deletedIds.has(c.id));
+      const cards = newDomCards.length ? [...newDomCards, ...parsed.cards] : parsed.cards;
+      return { ...structuredClone(defaultState), ...parsed, cards, deletedIds: [...deletedIds] };
     } catch {
       return structuredClone(defaultState);
     }
@@ -498,6 +503,9 @@
     const id = document.getElementById("edit-card-id").value;
     if (!id || !window.confirm("이 위젯을 목록에서 삭제할까요? (초기화 버튼으로 언제든 기본 목록을 복원할 수 있습니다.)")) return;
     state.cards = state.cards.filter((c) => c.id !== id);
+    const deleted = new Set(Array.isArray(state.deletedIds) ? state.deletedIds : []);
+    deleted.add(id);
+    state.deletedIds = [...deleted];
     saveState();
     renderCards();
     modal.close();

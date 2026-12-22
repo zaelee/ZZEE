@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K-Beauty Glow Pop! — ZZEE Roblox Handoff</title>
+    <meta
+      name="description"
+      content="K-Beauty Glow Pop! Roblox 시뮬레이터 최신 작업본, 집/다른 PC 이어하기 프롬프트, 소스 ZIP 및 Studio 빌드(.rbxl)."
+    />
+    <style>
+      :root {
+        --bg: #f7f7f2;
+        --paper: #fffefa;
+        --ink: #191917;
+        --muted: #676b61;
+        --line: #deded2;
+        --accent: #ff3d8b;
+        --accent-soft: rgba(255, 61, 139, 0.1);
+        --mint: #169c78;
+        --mint-soft: rgba(22, 156, 120, 0.12);
+        --blue: #2f6f8f;
+        --blue-soft: rgba(47, 111, 143, 0.12);
+        --dark: #1d1226;
+        --shadow: 0 18px 44px rgba(25, 25, 23, 0.08);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 28px 0 72px;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--paper);
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--mint-soft);
+        color: var(--mint);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 22px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: linear-gradient(135deg, #fffefa 0%, #fff3f8 100%);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .hero-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        flex-shrink: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.05;
+      }
+
+      .subtitle {
+        margin: 12px 0 18px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 0 15px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--accent);
+      }
+
+      .btn.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn.mint {
+        border-color: var(--mint);
+        background: var(--mint);
+        color: #fff;
+      }
+
+      .hero-media {
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--dark);
+      }
+
+      .hero-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .ids-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .stat-card {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+      }
+
+      .stat-card small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .stat-card strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 15px;
+        word-break: break-all;
+      }
+
+      section {
+        margin-top: 32px;
+      }
+
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .sec-head h2 {
+        margin: 0;
+        font-size: 21px;
+      }
+
+      .sec-head span {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .prompt-box {
+        padding: 18px;
+        border: 1px solid rgba(255, 61, 139, 0.35);
+        border-radius: 12px;
+        background: var(--dark);
+        color: #f6edf8;
+      }
+
+      .prompt-box pre {
+        margin: 12px 0 0;
+        padding: 14px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        line-height: 1.65;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .prompt-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .prompt-top strong {
+        font-size: 15px;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .shot {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+        overflow: hidden;
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #14101a;
+      }
+
+      .shot.square img {
+        aspect-ratio: 16 / 10;
+        object-fit: contain;
+        background: #23192b;
+      }
+
+      .shot figcaption {
+        padding: 12px 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .shot figcaption strong {
+        display: block;
+        color: var(--ink);
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .panel {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+      }
+
+      .panel h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .panel ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .panel li + li {
+        margin-top: 6px;
+      }
+
+      .panel code {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: #efefe7;
+        color: var(--ink);
+        font-size: 12.5px;
+      }
+
+      footer {
+        margin-top: 44px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .ids-grid,
+        .gallery,
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="상단 탐색">
+        <a class="back-link" href="../index.html">← ZZEE Index</a>
+        <span class="status-pill">GitHub main(87c965e) · Cloud v7 · Lune 27/27 PASS · 2026-12-22</span>
+      </nav>
+
+      <header class="hero">
+        <div>
+          <div class="hero-head">
+            <img class="hero-icon" src="./assets/game-icon.png" alt="K-Beauty Glow Pop! 아이콘" />
+            <div>
+              <h1>K-Beauty Glow Pop!</h1>
+              <div style="font-size: 13px; color: var(--muted); font-weight: 700">
+                Roblox 5-Floor Clinic Simulator · 집 / 다른 PC 이어하기 허브
+              </div>
+            </div>
+          </div>
+          <p class="subtitle">
+            5층 클리닉 타워(55개 방 · 5대 고정 보스 · 10분 쿨다운), 독립 3D 특수 긴급 수술실 레이드(보스 5종),
+            48종 생성 UI 아이콘 아틀라스, 4버튼 미니멀 HUD와 노스크롤 2×3 원터치 일괄(<code>x1 / x5 / MAX</code>)
+            스탯 업그레이드까지 정리된 최신 작업본.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="https://github.com/zaelee/KBeautyGlowPop" target="_blank" rel="noopener noreferrer">
+              GitHub 저장소 열기
+            </a>
+            <a class="btn mint" href="https://www.roblox.com/games/120642351564851" target="_blank" rel="noopener noreferrer">
+              Roblox 체험 열기
+            </a>
+            <a class="btn" href="./downloads/kbeauty-glow-pop-source.zip" download>
+              소스 ZIP
+            </a>
+            <a class="btn" href="./downloads/KBeautyGlowPop.rbxl" download>
+              Studio 빌드 (.rbxl)
+            </a>
+            <a class="btn" href="./HANDOFF.md">HANDOFF.md</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="./assets/thumb-raid.jpg" alt="K-Beauty Glow Pop! 5층 레이드 썸네일" />
+        </figure>
+      </header>
+
+      <div class="ids-grid" aria-label="핵심 식별자">
+        <div class="stat-card">
+          <small>GitHub Repository</small>
+          <strong>zaelee/KBeautyGlowPop (main · 87c965e)</strong>
+        </div>
+        <div class="stat-card">
+          <small>Roblox Place / Universe</small>
+          <strong>120642351564851 / 10789227292 (Cloud v7)</strong>
+        </div>
+        <div class="stat-card">
+          <small>48-Icon Atlas 1 / 2</small>
+          <strong>114758800348915 · 74072678864807</strong>
+        </div>
+        <div class="stat-card">
+          <small>Guardrail (절대 보호)</small>
+          <strong>PUPSTERS 72494850046303 건드리지 않음</strong>
+        </div>
+      </div>
+
+      <section aria-labelledby="prompt-title">
+        <div class="sec-head">
+          <h2 id="prompt-title">집 PC / Mac AI에게 그대로 붙여넣기</h2>
+          <span>GitHub 클론(`zaelee/KBeautyGlowPop`) 또는 iCloud 폴더에서 바로 이어서 작업</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-top">
+            <strong>이어하기 요청문 (Antigravity / Codex / Claude Code 공용)</strong>
+            <button class="btn primary" id="copy-prompt" type="button">프롬프트 복사</button>
+          </div>
+          <pre id="handoff-prompt">K-Beauty Glow Pop! 로블록스 게임 작업을 이어서 진행할게.
+- GitHub 저장소: https://github.com/zaelee/KBeautyGlowPop (main @ 87c965e) — 로컬에 없으면 git clone으로 받아서 시작해 줘. (iCloud 미러: iCloudDrive/Documents/ChatGPT/KBeautyGlowPop)
+- 먼저 폴더 안의 HANDOFF.md와 README.md를 읽고 현재 구조와 제약사항을 파악해 줘.
+- 대상 Roblox 체험: Place ID 120642351564851 / Universe ID 10789227292 (Cloud v7 저장 기준)
+- 주의: 기존 게임 사고멍치(PUPSTERS, Place 72494850046303 / iCloudDrive/Documents/ChatGPT/Robrox)는 절대 건드리지 마.
+- UI 아이콘 아틀라스: Atlas 1 = rbxassetid://114758800348915, Atlas 2 = rbxassetid://74072678864807 (raster ImageLabel에 UIStroke 금지).
+- 코드 수정 후에는 stylua --check, selene, lune run tests/run.luau (27/27 PASS), rojo build -o build/KBeautyGlowPop.rbxl 및 Roblox Studio 동기화/플레이테스트 검증까지 완료해 줘.
+- 참고: HUDController.luau는 200KB 초과라 Studio 동기화 시 직접 .Source 할당 대신 multi_edit 또는 ScriptEditorService:UpdateSourceAsync를 사용해.</pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="gallery-title">
+        <div class="sec-head">
+          <h2 id="gallery-title">라이브 Roblox Studio 플레이테스트 &amp; 아이콘 QA</h2>
+          <span>네온 · 클로드 · 코덱스 교차 검증 + 미니멀 4버튼 HUD 개편 실측</span>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="./assets/hud-minimal-4btn.jpg" alt="미니멀 4버튼 좌측 레일 HUD" />
+            <figcaption>
+              <strong>1. 최신 미니멀 4버튼 HUD (Cloud v7)</strong>
+              좌측 8버튼 벽을 <code>UPGRADE · ZONES · SHOP · MORE</code> 1열 4버튼으로 축소하고, 6슬롯 핫바(<code>1 Swab ~ 6 Laser</code>) 절단 0건 달성.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="./assets/hud-minimal-upgrade.jpg" alt="노스크롤 2x3 원터치 스탯 모달" />
+            <figcaption>
+              <strong>2. 노스크롤 2×3 원터치 SKIN LAB UPGRADES</strong>
+              카드 전체 터치 + 꾹 누르기 연속 업글 + 서버 권위 <code>x1 / x5 / MAX</code> 일괄 구매 + 상단 <code>[STATS | TOOLS]</code> 1탭 전환.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="./assets/hud-minimal-more.jpg" alt="MORE 팝오버 메뉴" />
+            <figcaption>
+              <strong>3. MORE 팝오버 수납</strong>
+              저빈도 4종(<code>REBIRTH READY · INDEX 0/6 · ODDS · INVITE</code>)을 깔끔한 글래스 팝오버로 분리해 평소 화면 시야 확보.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="./assets/hud-r2-3d-raid.jpg" alt="독립 3D 특수 긴급 수술실 레이드 실측" />
+            <figcaption>
+              <strong>4. 3D 특수 긴급 수술실 레이드 &amp; 10T 스트레스 실측</strong>
+              유리 스카이라이트 수술실 + 귤껍질 인간(Orange-Peel Titan) + <code>JOIN</code> 전고 CTA + <code>row1Overlap = 0.0px</code> 검증.
+            </figcaption>
+          </figure>
+          <figure class="shot square">
+            <img src="./assets/atlas1-qa.png" alt="48종 아이콘 Atlas 1 QA 시트" />
+            <figcaption>
+              <strong>5. 생성 아이콘 Atlas 1 (24종 · 114758800348915)</strong>
+              좌측 레일 8종 + 재화/VIP 4종 + K-뷰티 도구 6종 + 스탯 업그레이드 6종.
+            </figcaption>
+          </figure>
+          <figure class="shot square">
+            <img src="./assets/atlas2-qa.png" alt="48종 아이콘 Atlas 2 QA 시트" />
+            <figcaption>
+              <strong>6. 생성 아이콘 Atlas 2 (24종 · 74072678864807)</strong>
+              스팟 6종 + HUD/레이드 6종 + 1~5층 테마 5종 + 상점 패스/상품 7종.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="two-col" aria-label="구성 및 다음 작업">
+        <div class="panel">
+          <h3>현재 구현 완료 범위 (Cloud v7)</h3>
+          <ul>
+            <li><strong>5층 55방 + 1:1 고정 층 보스</strong>: 인간·귀신·괴물·그리스로마 신·외계인 + 보스 10분 쿨다운 &amp; 2.5× 보상.</li>
+            <li><strong>독립 3D 특수 긴급 수술실</strong>: 매일 KST 12/18/21시 + 동접 4인+ 급증 자동 발동 (5대 보스).</li>
+            <li><strong>조작 &amp; 경제</strong>: 연타(<code>0.62s</code>) vs 꾹 누르기(<code>1.48×</code> 느림), 근접 사거리(<code>7.5~11.5</code>), 5초 자동 입금, 벌크 스탯 구매(<code>x1 / x5 / MAX</code>).</li>
+            <li><strong>자동 검증</strong>: <code>stylua</code> · <code>selene</code> 0 경고 · <code>lune run tests/run.luau</code> 27/27 PASS · 라이브 Studio 콘솔 오류 0건.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>집에서 바로 이어할 체크리스트</h3>
+          <ul>
+            <li>Roblox Studio에서 <strong>Place 120642351564851</strong> 열어 <code>Alt + P</code>(Mac: <code>Option + P</code>)로 Cloud v7 모바일 즉시 게시.</li>
+            <li>실제 스마트폰으로 <code>UPGRADE</code> 2×3 모달의 <code>x1 / x5 / MAX</code>, 꾹 누르기, 조이스틱/점프 간섭 체감 확인.</li>
+            <li><code>ZONES · SHOP · TOOLS · REBIRTH</code> 모달도 <code>UPGRADE</code>와 같은 다크 벨벳-플럼 글래스 톤으로 통일.</li>
+            <li>특수 수술실 보스별 고유 타격감·ASMR 사운드 폴리싱 진행.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        ZZEE · K-Beauty Glow Pop! Handoff Hub · <a href="./README.md">README.md</a> ·
+        <a href="./HANDOFF.md">HANDOFF.md</a> · <a href="./assets/hud-before.jpg">Before 캡처 비교</a>
+      </footer>
+    </main>
+
+    <script>
+      const copyButton = document.getElementById("copy-prompt");
+      const promptEl = document.getElementById("handoff-prompt");
+      if (copyButton && promptEl) {
+        copyButton.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(promptEl.textContent || "");
+            const prev = copyButton.textContent;
+            copyButton.textContent = "복사 완료!";
+            window.setTimeout(() => {
+              copyButton.textContent = prev;
+            }, 1800);
+          } catch {
+            copyButton.textContent = "직접 선택해 복사하세요";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

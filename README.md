@@ -4,6 +4,7 @@
 
 ## Projects
 
+- `20261218-kbeauty-glow-pop/`: **K-Beauty Glow Pop! (Roblox)** — 5층 55방 클리닉 타워·3D 특수 수술실 레이드·48종 아이콘·4버튼 HUD·2×3 일괄 스탯(Cloud v7), GitHub(`zaelee/KBeautyGlowPop`) 연동 및 집 이어하기 허브
 - `3z-creator/`: **3Z Creator** — Bambu Lab A1 mini(180mm · Non-AMS)용 베드·브림 SVG 검사기, 공차 계산·실측 기록, 비-AMS 색상별 플레이트 준비표, `print-spec.md` 생성기 및 기초 세팅 가이드
 - [사고멍치 2D 최신 작업본](20261026-pupsters-2d/README.md): 강아지 6종·몹 9종·UI 10개 화면·선 두께 기준과 이어서 작업할 메모
 
