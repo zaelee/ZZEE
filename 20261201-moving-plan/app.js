@@ -296,7 +296,9 @@
   function resolveTabFromHash() {
     const raw = window.location.hash.replace(/^#/, '').trim();
     if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
-    if (raw === 'wishlist-brands') return { tab: 'wishlist', section: raw };
+    if (['wishlist-brands', 'wishlist-apparel', 'wishlist-general', 'wishlist-washing-guide'].includes(raw)) {
+      return { tab: 'wishlist', section: raw };
+    }
     if (CAMPING_SECTION_HASHES[raw]) return { tab: 'camping', section: raw };
     return { tab: null, section: null };
   }
@@ -1287,6 +1289,54 @@
       .join('');
   }
 
+  function renderWishlistWashingGuide(query) {
+    const g = DATA.wishlist.washingGuide;
+    if (!g || !safeAssetUrl(g.image)) return '';
+    const q = (query || '').trim().toLowerCase();
+    if (q) {
+      const hay = [
+        g.badge,
+        g.title,
+        g.subtitle,
+        g.searchText,
+        g.safety,
+        ...(g.methods || []).map((m) => `${m.pill} ${m.title} ${m.summary}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return '';
+    }
+    return `<article class="apparel-guide-card" id="${esc(g.id || 'wishlist-washing-guide')}" aria-labelledby="washing-guide-title">
+      <button type="button" class="apparel-guide-thumb" data-lightbox-src="${esc(g.image)}" data-lightbox-cap="${esc(g.caption || g.title)}" aria-label="${esc(g.title)} 포스터 크게 보기">
+        <img src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy" decoding="async" />
+        <span class="guide-zoom-pill">클릭 크게 보기</span>
+      </button>
+      <div class="apparel-guide-body">
+        <div class="apparel-guide-head">
+          <span class="guide-pill">${esc(g.badge || 'APPAREL GUIDE')}</span>
+          <h3 id="washing-guide-title">${esc(g.title)}</h3>
+          ${g.subtitle ? `<p>${esc(g.subtitle)}</p>` : ''}
+        </div>
+        <div class="apparel-guide-methods">
+          ${(g.methods || [])
+            .map(
+              (m) => `<div class="guide-method-tile">
+                <span>${esc(m.pill)}</span>
+                <strong>${esc(m.title)}</strong>
+                <p>${esc(m.summary)}</p>
+              </div>`
+            )
+            .join('')}
+        </div>
+        ${g.safety ? `<p class="guide-safety-note">${esc(g.safety)}</p>` : ''}
+        <div class="apparel-guide-actions">
+          <button type="button" class="primary" data-lightbox-src="${esc(g.image)}" data-lightbox-cap="${esc(g.caption || g.title)}">포스터 크게 보기</button>
+          <a href="${esc(g.image)}" target="_blank" rel="noopener noreferrer">원본 새 탭 ↗</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
   function renderWishlistBrandGuide(query) {
     const guide = DATA.wishlist.brandGuide;
     if (!guide || !Array.isArray(guide.groups) || !guide.groups.length) return '';
@@ -1386,10 +1436,22 @@
     });
 
     const showBrands = f.primary === 'all' || f.primary === 'grp:의류' || f.primary === 'wear';
+    const washingGuideHtml = showBrands && f.secondary === 'all' ? renderWishlistWashingGuide(q) : '';
     const brandGuideHtml = showBrands && f.secondary === 'all' ? renderWishlistBrandGuide(q) : '';
 
     if (!list.length) {
-      if (brandGuideHtml) return brandGuideHtml;
+      if (washingGuideHtml || brandGuideHtml) {
+        const guideSec = washingGuideHtml
+          ? `<section class="section" id="wishlist-apparel">
+              <div class="section-head">
+                <h2>의류</h2>
+                <p>워싱 가이드</p>
+              </div>
+              ${washingGuideHtml}
+            </section>`
+          : '';
+        return `${guideSec}${brandGuideHtml}`;
+      }
       return '<div class="empty-box"><strong>표시할 위시리스트 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
     }
 
@@ -1423,14 +1485,16 @@
     const sectionsHtml = groups
       .map((g) => {
         const items = sortItems(list.filter((i) => (i.wishlistGroup || '위시리스트') === g.key));
-        if (!items.length) return '';
+        const extraGuide = g.id === 'wishlist-apparel' ? washingGuideHtml : '';
+        if (!items.length && !extraGuide) return '';
         const checkedCnt = items.filter((i) => state.wishlist.checked[i.id]).length;
         return `<section class="section" id="${esc(g.id)}">
           <div class="section-head">
             <h2>${esc(g.title)}</h2>
-            <p>${items.length}종${checkedCnt ? ` · ${checkedCnt}개 담김` : ''} · ${esc(g.sub)}</p>
+            <p>${items.length ? `${items.length}종${checkedCnt ? ` · ${checkedCnt}개 담김` : ''} · ` : ''}${esc(g.sub)}</p>
           </div>
-          <div class="gear-grid">${items.map(renderWishlistCard).join('')}</div>
+          ${items.length ? `<div class="gear-grid">${items.map(renderWishlistCard).join('')}</div>` : ''}
+          ${extraGuide}
         </section>`;
       })
       .join('');
@@ -1623,7 +1687,8 @@
         .filter((i) => state.kitchen[i.id])
         .map((i) => {
           const v = getActiveKitchenView(i);
-          return `- [ ] [${i.category}] ${v.brand} ${v.name} (${v.size}) | ${moneyOne(v.price * (v.qty || 1))}`;
+          const fullName = v.brand && String(v.name || '').startsWith(v.brand) ? v.name : `${v.brand || ''} ${v.name || ''}`.trim();
+          return `- [ ] [${i.category}] ${fullName} (${v.size}) | ${moneyOne(v.price * (v.qty || 1))}`;
         });
       return [
         '# ZZEE 자취방 주방 선택 체크리스트',
@@ -1915,8 +1980,11 @@
             <button type="button" class="dark-btn" data-copy-tab="wishlist">위시 체크리스트 복사</button>
           </div>
           ${
-            DATA.wishlist.brandGuide
-              ? `<div class="mini-link-row" style="margin-top:10px;"><a class="mini-link" href="#wishlist-brands">🏷️ 내 취향 브랜드 18선 ↓</a></div>`
+            DATA.wishlist.washingGuide || DATA.wishlist.brandGuide
+              ? `<div class="mini-link-row" style="margin-top:10px;">
+                  ${DATA.wishlist.washingGuide ? '<a class="mini-link" href="#wishlist-washing-guide">🧺 빈티지 워싱 가이드 ↓</a>' : ''}
+                  ${DATA.wishlist.brandGuide ? '<a class="mini-link" href="#wishlist-brands">🏷️ 내 취향 브랜드 18선 ↓</a>' : ''}
+                </div>`
               : ''
           }
           <div class="copy-toast" id="asideToast" role="status"></div>
@@ -2341,7 +2409,7 @@
           <div class="modal-title">
             <div>
               <span class="status" style="--status-color: ${statusVar}">${checked ? '예산 담김' : '후보'}</span>
-              <h2 id="modalTitle">${esc(view.brand)} ${esc(view.name)}</h2>
+              <h2 id="modalTitle">${esc(view.brand && String(view.name || '').startsWith(view.brand) ? view.name : `${view.brand || ''} ${view.name || ''}`.trim())}</h2>
               <p class="modal-subtitle">${esc(item.category)} · ${esc(view.role || item.role)} · ${esc(view.size)} · ${esc(view.qtyLabel)}</p>
             </div>
             <button class="close" type="button" data-close-modal aria-label="닫기">×</button>

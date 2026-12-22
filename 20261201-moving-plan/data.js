@@ -6087,8 +6087,9 @@ window.ZZEE_HOME_DATA = {
         "url": "https://www.coupang.com/vp/products/6953557122?itemId=22729562867&vendorItemId=89764904760",
         "shopLabel": "쿠팡 로켓배송",
         "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/251710169728810-db9a3595-5548-47a2-92e2-9917ac37eda6.jpg",
-        "status": "selected",
-        "include": true,
+        "status": "reserve",
+        "include": false,
+        "excludeReason": "올품락 시그니처 POSCO 304 6종 조합 확정으로 중복 합산 제외 (비교 예비 후보)",
         "defaultOption": "livingglory-500-x2",
         "specs": [
           "본체·뚜껑·클립 100% 올스텐",
@@ -6252,8 +6253,9 @@ window.ZZEE_HOME_DATA = {
         "url": "https://www.coupang.com/vp/products/6942523614?itemId=22729562598&vendorItemId=89764904558",
         "shopLabel": "쿠팡 로켓배송",
         "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/15494256255622-13c5a679-6e84-4d8b-8a2b-3c94cc4b1cce.jpg",
-        "status": "selected",
-        "include": true,
+        "status": "reserve",
+        "include": false,
+        "excludeReason": "올품락 시그니처 POSCO 304 6종 조합 확정으로 중복 합산 제외 (비교 예비 후보)",
         "defaultOption": "livingglory-1l-x2",
         "specs": [
           "본체·뚜껑·클립 100% 올스텐",
@@ -6375,58 +6377,80 @@ window.ZZEE_HOME_DATA = {
         ]
       },
       {
-        "id": "container2",
+        "id": "allpoomlock-sig-posco304-set",
         "category": "보관·전자레인지",
-        "brand": "아베라",
-        "name": "포스코304 올스텐 사각 · 7호",
-        "size": "2.4L × 1개",
-        "role": "스텐 보관용기",
-        "price": 31580,
+        "brand": "올품락",
+        "name": "올품락 시그니처 POSCO 304 올스텐 6종 조합 (600ml×2 · 1L×2 · 1.75L×1~2 · 3L×1)",
+        "size": "600ml×2 · 1L×2 · 1.75L×2 · 3L×1 (총 7개)",
+        "role": "주력 국산 POSCO 304 올스텐 밀폐용기·김치통 풀세트",
+        "price": 180300,
         "qty": 1,
-        "qtyLabel": "1개",
-        "url": "https://www.coupang.com/vp/products/8301460582?itemId=23948745953&vendorItemId=90970482044",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/08/21/18/2/4093354d-db1a-401c-8db5-d5cd41ecaa1e.jpg",
-        "status": "proposed",
+        "qtyLabel": "6종세트(6개) + 8호 3L(1개) · 총 7개",
+        "url": "https://smartstore.naver.com/jgcup/products/13578222039",
+        "shopLabel": "올품락 공식몰 · 시그니처 6종세트 (138,000원)",
+        "secondary": {
+          "label": "8호 3L 단품 (42,300원)",
+          "url": "https://smartstore.naver.com/jgcup/products/13326950554"
+        },
+        "image": "./assets/kitchen/allpoomlock-sig-posco304.jpg",
+        "status": "selected",
+        "include": true,
         "specs": [
-          "뚜껑까지 POSCO 304 올스텐",
-          "2L의 근사 대안",
-          "정광산업 제조",
-          "국산",
-          "리뷰 15개"
+          "본체·뚜껑·클립 100% POSCO STS304",
+          "2·4·6호 각 2개(138,000원) + 8호 3L(42,300원)",
+          "(주)정광산업 국산 (1990년 설립)",
+          "교체용 패킹 1,000~1,900원 단품 판매",
+          "공식몰 무료배송"
         ],
-        "priceLabel": "쿠팡 표시가",
-        "priceNote": "가격에 WOW 전용 표기 없음 · 무료배송은 회원 조건",
-        "shipping": "화면상 무료배송 · 비회원 조건 재확인",
-        "reason": "3L와 같은 제조사·올스텐 라인으로 맞추려면 확인한 근사 규격은 2.4L입니다. 요청한 2L보다 400mL 큰 대안 후보입니다.",
-        "verification": "2026-12-22 육안+스펙 재검증 완료: 본체·뚜껑 모두 국산 POSCO STS304 올스텐(내부 실리콘 패킹). 쿠팡 로켓배송 유지.",
-        "watch": "본체·뚜껑 외피 모두 POSCO STS304 올스텐 확인(내부 밀폐용 실리콘 패킹·측면 블랙 클립)."
+        "priceLabel": "올품락 네이버 공식몰 합계",
+        "priceNote": "시그니처 6종세트 138,000원 + 8호 3L 42,300원 = 180,300원 (개별 6개 ~190,300원 대비 1만원 절감 + 1.75L 1개 추가 확보)",
+        "shipping": "네이버 공식몰 무료배송",
+        "verification": "2026-12-22 올품락 공식 스마트스토어(smartstore.naver.com/jgcup) 직접 확인. 제조사 (주)정광산업은 1990년 설립된 36년 업력의 국내 스테인리스 전문 제조사(아베라 동일 제조)이며 교체용 실리콘 패킹을 1,000~1,900원 단품으로 상시 판매합니다.",
+        "sources": [
+          {
+            "label": "시그니처 6종세트 (138,000원)",
+            "url": "https://smartstore.naver.com/jgcup/products/13578222039"
+          },
+          {
+            "label": "시그니처 8호 3L (42,300원)",
+            "url": "https://smartstore.naver.com/jgcup/products/13326950554"
+          },
+          {
+            "label": "교체용 실리콘 패킹 (1,000~1,900원)",
+            "url": "https://smartstore.naver.com/jgcup/products/10301324712"
+          }
+        ],
+        "reason": "개별 구매(2호 1+1 51,000 + 4호 1+1 59,000 + 6호 단품 ~38,000 + 8호 3L 42,300 = ~190,300원)보다 ★시그니처 6종세트(2·4·6호 각2개 = 138,000원 무배) + 8호 3L(42,300원) = 총 180,300원 무배가 1만 원 더 싸면서 1.75L 통 1개 추가 확보! (교체용 패킹 1,000~1,900원 공식몰 단품 판매)",
+        "watch": "주문 시 교체용 실리콘 패킹(2·4·6·8호 사이즈별 1,000~1,900원)을 1세트 함께 담아두면 무료배송 합배송으로 3~5년 뒤 패킹 교체 걱정까지 완전히 해결됩니다."
       },
       {
-        "id": "container3",
+        "id": "daiso-sts304-small",
         "category": "보관·전자레인지",
-        "brand": "아베라",
-        "name": "포스코304 올스텐 사각 · 8호",
-        "size": "3L × 1개",
-        "role": "스텐 보관용기",
-        "price": 34550,
-        "qty": 1,
-        "qtyLabel": "1개",
-        "url": "https://www.coupang.com/vp/products/8431692624?itemId=23944030415&vendorItemId=90965832895",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/08/21/17/3/982e0fe4-a2c7-40d4-adc1-7fba9ae124da.jpg",
-        "status": "proposed",
+        "brand": "다이소",
+        "name": "다이소 스텐304 다크스모크 소형 보완 (자잘한 반찬용)",
+        "size": "570ml × 3개 (품번 1062988)",
+        "role": "자잘한 반찬·소스·소량 식재료 소형 스텐 보완",
+        "price": 3000,
+        "qty": 3,
+        "qtyLabel": "3개 (개당 3,000원 · 합계 9,000원)",
+        "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1062988",
+        "shopLabel": "지정 구매처 · 다이소몰",
+        "image": "./assets/kitchen/daiso-sts304-570.jpg",
+        "status": "selected",
+        "include": true,
         "specs": [
-          "뚜껑까지 POSCO 304 올스텐",
-          "3L",
-          "정광산업 제조",
-          "국산",
-          "리뷰 19개"
+          "570ml · 품번 1062988",
+          "SUS304 스텐 본체",
+          "반투명 다크스모크 뚜껑",
+          "개당 3,000원 × 3 = 9,000원",
+          "자잘한 반찬·소스 보완"
         ],
-        "priceLabel": "쿠팡 표시가",
-        "priceNote": "가격에 WOW 전용 표기 없음 · 무료배송은 회원 조건",
-        "shipping": "화면상 무료배송 · 비회원 조건 재확인",
-        "reason": "큰 식재료·김치 보관용 3L 한 개. 2.4L와 같은 아베라 사각 라인으로 구성했습니다.",
-        "verification": "2026-12-22 육안+스펙 재검증 완료: 본체·뚜껑 모두 국산 POSCO STS304 올스텐(내부 실리콘 패킹). 쿠팡 로켓배송 유지.",
-        "watch": "본체·뚜껑 외피 모두 POSCO STS304 올스텐 확인(내부 밀폐용 실리콘 패킹·측면 블랙 클립)."
+        "priceLabel": "다이소몰 상품가",
+        "priceNote": "3,000원 × 3개 = 9,000원 (매장 픽업 또는 타 다이소 품목과 합배송)",
+        "shipping": "다이소 배송 3,000원 · 합계 30,000원 이상 무료 (매장 픽업 무료)",
+        "verification": "2026-12-22 다이소몰 품번 1062988 직접 확인 (3,000원 · 570ml · SUS304 스테인리스 본체 + 다크스모크 반투명 뚜껑).",
+        "reason": "메인 용기 7종은 올품락 시그니처 POSCO 304로 통일하고, 장아찌·마늘·자투리 반찬 등 자잘한 소분은 반투명 뚜껑으로 내용물 확인이 편한 다이소 스텐304 570ml(개당 3,000원)로 가성비 보완합니다.",
+        "watch": "스텐 본체라 전자레인지 사용 불가. 반투명 PP 뚜껑은 고온 식기세척기·열탕 시 변형에 주의하세요."
       },
       {
         "id": "steam",
@@ -6567,6 +6591,35 @@ window.ZZEE_HOME_DATA = {
         "verification": "2026-12-22 다이소몰 품번 1051098 직접 확인 (1,000원 · 600ml · 16×11×5.3cm · (주)프라피아 PP+엘라스토머 · 평점 4.8★ 2,799건).",
         "reason": "16 × 11 × 5.3 cm · (주)프라피아 유연 PP+엘라스토머(-30~100℃) · 그레이 무날개 캡 · 고기 200g 비다짐육 소분 및 전자레인지 해동(뚜껑 열고 단시간) 최적화 · 평점 4.8★(2,799건). 10개 일괄 구매 기준으로 반영했습니다.",
         "watch": "전자레인지 해동 시 반드시 뚜껑을 열고 단시간만 사용하세요(내열 100℃ · 기름기 많은 고온 조리·오븐·식기세척기 고온 세척은 변형 주의)."
+      },
+      {
+        "id": "glasslock-hunmaeng-900",
+        "category": "보관·전자레인지",
+        "brand": "글라스락",
+        "name": "글라스락 렌지쿡 훈맹정음 햇밥용기 직사각 900ml × 5개 (오이스터 그레이)",
+        "size": "17.0 × 12.0 × 7.6 cm · 900ml",
+        "role": "내열강화유리 + 100% 올실리콘 전자레인지·밀프렙 용기",
+        "price": 8750,
+        "qty": 5,
+        "qtyLabel": "5개 (개당 8,750원 · 합계 43,750원)",
+        "url": "https://brand.naver.com/glasslock/products/13728984624",
+        "shopLabel": "글라스락 네이버 공식몰",
+        "image": "./assets/kitchen/glasslock-hunmaeng-900.jpg",
+        "status": "selected",
+        "include": true,
+        "specs": [
+          "17.0 × 12.0 × 7.6 cm",
+          "국산 내열강화유리",
+          "100% 올실리콘(파란색 0%)",
+          "스팀홀 오픈 레인지 OK",
+          "오이스터 그레이"
+        ],
+        "priceLabel": "글라스락 공식몰 2조 단가 기준",
+        "priceNote": "8,750원 × 5개 = 43,750원 (공식몰 2조 17,500원 무배 단위 판매)",
+        "shipping": "글라스락 공식몰 무료배송 (2조 17,500원 단위)",
+        "verification": "2026-12-22 글라스락 네이버 공식몰 직접 확인 (렌지쿡 훈맹정음 햇밥용기 직사각 900ml · 오이스터 그레이 · 2조 17,500원 무배).",
+        "reason": "17.0 × 12.0 × 7.6 cm · 국산 내열강화유리 + 100% 올실리콘(파란색 0%) · 뚜껑 덮고 스팀홀 오픈 레인지 OK · 공식몰 2조 17,500원 무배 단위 판매(4개 35,000원 / 900×2+700×3=5개 39,400원 / 6개 52,500원 선택 가능)",
+        "watch": "공식몰은 2조(17,500원 무배) 단위 판매이므로 실주문 시 4개(35,000원) · 900×2+700×3=5개(39,400원) · 6개(52,500원) 중 선택하세요. 전자레인지 가열 시 반드시 뚜껑 스팀홀을 열어 사용하세요."
       },
       {
         "id": "ss-rollup-dish-mat",
@@ -6969,7 +7022,7 @@ window.ZZEE_HOME_DATA = {
       "대형 용기는 요청 2L 대신 2.4L 근사 대안 + 3L를 추천 예산에 포함했습니다. 정확히 2L가 필요하면 2.4L 31,580원을 빼고 다시 선택해야 합니다.",
       "기본 상품가 391,570원 + 확인된 가위 배송 2,500원 = 394,070원. 다이소 택배 이용 시 추가 3,000원, IKEA·비WOW 배송비는 별도 미확정. 밥 용기 12개는 포함하고 뚝배기는 제외한 조건부 계획액입니다."
     ],
-    "noticeHtml": "<strong>2026-12-22 올스텐 미니멀 주방 업그레이드:</strong> 보관용기 뚜껑까지 100% 올스텐 전환(리빙글로리/아베라 선택), 품절 국자→스텐304 일체형 교체, 칼 100% 비노출 숨김 칼꽂이·KCA 2023 연계 팬 5종 비교 옵션·좁은 주방 스텐 공간절약 추천템 8종(미체크 후보) 반영.",
+    "noticeHtml": "<strong>2026-12-22 올스텐·내열유리 보관용기 확정:</strong> 주력 스텐 용기를 올품락 시그니처 POSCO 304 6종 조합(600ml×2·1L×2·1.75L×2·3L×1 = 180,300원 무배) + 다이소 스텐304 570ml×3 소형 보완으로 확정하고, 전자레인지용 글라스락 훈맹정음 900ml×5 + 말랑핏 600ml×10을 추가했습니다(기존 리빙글로리는 예비 후보로 전환).",
     "ownedNote": "작은 스텐 냄비와 큰 스텐 냄비는 보유 중이며 중복 구매하지 않습니다. 이전 과도·빵칼·식사용 실리콘 젓가락·세라믹 도마·별도 30cm 채망은 이번 구매 합계에 넣지 않았습니다. 기존 기록은 아래에 보존했습니다.",
     "caveatNote": "핸디 24cm 프라이팬의 소비자원 시험 결과를 28cm 웍의 시험 결과로 확대하지 않습니다. ‘선택’은 구매 완료가 아니라 사용자가 고른 조건입니다.",
     "guides": [
@@ -7018,7 +7071,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 19"
+        "label": "전체 21"
       },
       {
         "id": "wear",
@@ -7268,33 +7321,33 @@ window.ZZEE_HOME_DATA = {
         "saveId": "thor-cargo-53l-black-x2",
         "saveLabel": "",
         "rank": "19 · STORAGE",
-        "choice": "BLACK × 2 SET",
+        "choice": "53L × 2 · H27.2cm",
         "featured": true,
         "mediaDark": false,
         "categories": [
           "gear"
         ],
-        "searchText": "trust thor 토르 카고박스 53l 블랙 black nordisk 노르디스크 oua23a04z1 캠핑 수납박스 리빙박스 트러스트메이드 2개",
+        "searchText": "trust thor 토르 카고박스 53l 블랙 black nordisk 노르디스크 oua23a04z1 캠핑 수납박스 리빙박스 트러스트메이드 2개 높이 27.2cm 54.4cm 스피드랙",
         "image": "./assets/wishlist/thor-53l-black.jpg",
         "alt": "TRUST THOR 토르 카고박스 53L 블랙",
         "width": 750,
         "height": 750,
         "categoryLabel": "캠핑·홈 수납 카고박스 (×2개)",
-        "title": "TRUST THOR 카고박스 53L 블랙 (×2개)",
-        "model": "노르디스크 × 토르 53L 블랙 SET (OUA23A04Z1 · TRUST 정품 동일) · 70.8×43.4×27.2cm",
+        "title": "TRUST THOR 카고박스 53L 블랙 (×2개 · 높이 27.2cm)",
+        "model": "노르디스크 × 토르 53L 블랙 SET (OUA23A04Z1 · TRUST 정품 동일) · 70.8×43.4×H27.2cm",
         "priceLabel": "현대Hmall 2개 합계 (배송 포함)",
         "price": "₩105,705",
         "priceKrw": 105705,
         "priceUsd": null,
         "original": "₩138,000",
-        "compare": "2개 합계 ₩105,705 (현대Hmall 경유 · 개당 ₩51,353 + 배송 ₩3,000) · 순정 단독 ₩138,000 무배",
-        "reason": "기존 아이리스코리아 올블랙 카고박스를 대체하는 TRUST 정품 토르(THOR) 53L 블랙 2개 구성. 노르디스크 협업 모델(OUA23A04Z1)은 TRUST 정품 본체와 동일 규격(70.8×43.4×27.2cm)이면서 현대Hmall 경유 시 2개 합계 ₩105,705로 순정 단독(₩138,000 무배) 대비 ₩32,295 저렴합니다.",
+        "compare": "높이 27.2cm (2단 적재 H54.4cm · 800×500 선반 OK) · 현대Hmall 2개 ₩105,705 (순정 ₩138,000 무배)",
+        "reason": "높이 27.2cm (70.8×43.4×H27.2cm · 2단 적재 H54.4cm · 800×500 스피드랙 선반 OK) · TRUST 정품 토르(THOR) 53L 블랙 2개 구성. 노르디스크 협업 모델(OUA23A04Z1)은 TRUST 정품 본체와 동일 규격이면서 현대Hmall 경유 시 순정 단독(₩138,000 무배) 대비 ₩32,295 저렴합니다. 랙 설치 후 75L(H38.4cm)과 높이 비교 뒤 배치 확정!",
         "specs": [
-          "53L × 2개 세트",
-          "70.8 × 43.4 × 27.2 cm",
-          "TRUST 정품 동일 (OUA23A04Z1)",
-          "개당 ₩51,353 + 배송 ₩3,000",
-          "다단 적재 · 블랙"
+          "높이 27.2cm (2단 H54.4cm)",
+          "70.8 × 43.4 × H27.2 cm",
+          "800×500 스피드랙 선반 OK",
+          "75L과 호환 적층 (믹스 H65.6cm)",
+          "53L × 2개 세트 (OUA23A04Z1)"
         ],
         "watch": "체크: 현대Hmall ₩105,705(개당 ₩51,353 × 2 + 배송 ₩3,000)는 노르디스크 × 토르 협업 모델(OUA23A04Z1) 기준이며 재고·할인 조건을 결제 전 재확인하세요. 품절 또는 순정 단독 모델 선호 시 아래 롯데홈쇼핑(₩108,620) · 트러스트메이드 순정 단독(₩138,000 무배) 링크로 바로 비교할 수 있습니다.",
         "primary": {
@@ -7311,6 +7364,104 @@ window.ZZEE_HOME_DATA = {
             "href": "https://smartstore.naver.com/trustmade/products/5252055384"
           }
         ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
+      },
+      {
+        "id": "thor-cargo-75l-black-x2",
+        "saveId": "thor-cargo-75l-black-x2",
+        "saveLabel": "",
+        "rank": "20 · STORAGE",
+        "choice": "75L × 2 · H38.4cm",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "gear"
+        ],
+        "searchText": "trust thor 토르 카고박스 75l 블랙 black 미드나잇 블랙 캠핑 수납박스 리빙박스 트러스트메이드 2개 높이 38.4cm 76.8cm 스피드랙",
+        "image": "./assets/wishlist/thor-75l-black.jpg",
+        "alt": "TRUST THOR 토르 카고박스 75L 블랙",
+        "width": 750,
+        "height": 750,
+        "categoryLabel": "캠핑·홈 대용량 카고박스 (×2개)",
+        "title": "TRUST THOR 카고박스 75L 블랙 (×2개 · 높이 38.4cm)",
+        "model": "TRUST THOR 75L 미드나잇 블랙 · 70.8×43.4×H38.4cm (53L과 호환 적층)",
+        "priceLabel": "공식몰 2개 합계 (무료배송)",
+        "price": "₩158,000",
+        "priceKrw": 158000,
+        "priceUsd": null,
+        "original": "",
+        "compare": "79,000원 × 2 무료배송 · 높이 38.4cm (2단 H76.8cm / 75L+53L 믹스 H65.6cm)",
+        "reason": "높이 38.4cm (2단 H76.8cm / 하단 75L+상단 53L 믹스 시 H65.6cm) · 800×500 스피드랙 선반 OK · 캠핑/겨울이불·패딩 대용량 1위(리뷰 3,393건 ★4.9). 랙 설치 후 53L·75L 중 최종 선택!",
+        "specs": [
+          "높이 38.4cm (2단 H76.8cm)",
+          "70.8 × 43.4 × H38.4 cm",
+          "53L과 호환 적층 (믹스 H65.6cm)",
+          "800×500 스피드랙 선반 OK",
+          "리뷰 3,393건 ★4.9 · 무배"
+        ],
+        "watch": "체크: 53L(H27.2cm)과 바닥 면적(70.8×43.4cm)은 완전 동일하고 높이만 +11.2cm 높습니다. 스피드랙 선반 간격 실측 후 53L·75L 단독 또는 하단 75L+상단 53L 믹스 배치를 결정하세요.",
+        "primary": {
+          "label": "토르 공식몰 (79,000원 무배)",
+          "href": "https://thor-container.com/46/?idx=5"
+        },
+        "secondary": {
+          "label": "트러스트메이드 공식 스토어",
+          "href": "https://smartstore.naver.com/trustmade"
+        },
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
+      },
+      {
+        "id": "kokuyo-hakoake-2way",
+        "saveId": "kokuyo-hakoake-2way",
+        "saveLabel": "",
+        "rank": "21 · TOOL",
+        "choice": "2-WAY 1PICK",
+        "featured": false,
+        "mediaDark": false,
+        "categories": [
+          "gear"
+        ],
+        "searchText": "kokuyo 코쿠요 하코아케 hako-ake 2way 택배 가위 커터 박스커터 t420dg 스모크 블랙 클리어 화이트 티타늄",
+        "image": "./assets/wishlist/kokuyo-hakoake.jpg",
+        "alt": "코쿠요(KOKUYO) 하코아케 2-WAY 택배 가위·커터",
+        "width": 640,
+        "height": 640,
+        "categoryLabel": "택배 커터 · 2-WAY 가위",
+        "title": "코쿠요(KOKUYO) 하코아케 2-WAY 택배 가위·커터",
+        "model": "HAKO-AKE 2-WAY (스모크 블랙 / 클리어 화이트 / 티타늄 T420DG)",
+        "priceLabel": "티타늄 실판매가 (배송 포함 기준)",
+        "price": "₩15,800",
+        "priceKrw": 15800,
+        "priceUsd": null,
+        "original": "",
+        "compare": "14,390~19,500원 (배송 포함 · ★4.86)",
+        "reason": "슬라이드 스위치 하나로 3mm 안전 택배 커터 ↔ 가위 원터치 전환. 칼·가위 따로 찾을 필요 없는 미니멀 범용성 1위 (★4.86).",
+        "specs": [
+          "3mm 안전 커터 ↔ 가위 전환",
+          "원터치 슬라이드 스위치",
+          "티타늄(T420DG) · 글루리스",
+          "스모크 블랙 · 클리어 화이트",
+          "평점 ★4.86"
+        ],
+        "watch": "체크: 스탠다드(스모크 블랙/클리어 화이트)와 테이프 끈적임 방지에 유리한 티타늄(T420DG) 옵션 가격·배송비를 구매 전 비교하세요.",
+        "primary": {
+          "label": "네이버 가격비교",
+          "href": "https://search.shopping.naver.com/catalog/56670937050"
+        },
+        "secondary": {
+          "label": "바이탑 티타늄 (15,800원)",
+          "href": "https://www.buytop.co.kr/goods/goods_view.php?goodsNo=33525"
+        },
         "variantGroup": null,
         "defaultVariant": null,
         "variants": null,
@@ -8291,6 +8442,28 @@ window.ZZEE_HOME_DATA = {
         "wishlistGroup": "위시리스트"
       }
     ],
+    "washingGuide": {
+      "id": "wishlist-washing-guide",
+      "badge": "APPAREL CARE GUIDE · 면 100% 전용",
+      "title": "집에서 하는 빈티지 의류 워싱 가이드 (소금물 선페이딩 · 락스 희석 워싱)",
+      "subtitle": "포스터 클릭 시 원본 해상도(1800×2521)로 크게 보거나 새 탭에서 확대할 수 있습니다.",
+      "image": "./assets/wishlist/vintage-washing-tutorial.png",
+      "caption": "집에서 하는 빈티지 의류 워싱 가이드 — 소금물 선페이딩 & 락스 희석 세탁기 워싱 (면 100% 전용)",
+      "searchText": "빈티지 의류 워싱 가이드 튜토리얼 소금물 선페이딩 햇빛 천일염 uv 락스 유한락스 희석 세탁기 탈색 페이딩 vintage washing tutorial",
+      "methods": [
+        {
+          "pill": "METHOD 01 · 자연 바램 (난이도 ★☆☆)",
+          "title": "소금물 선페이딩",
+          "summary": "소금물 1L + 천일염 2~3큰술(30~50g) · 직사광선 UV 2~3일 (하루 4~8시간 뒤집기) → 찬물 2회+ 꼼꼼 헹굼"
+        },
+        {
+          "pill": "METHOD 02 · 빠른 균일 톤다운 (난이도 ★★★)",
+          "title": "락스 희석 워싱",
+          "summary": "옷 100% 먼저 적시기 → 찬물 30~50L + 유한락스 50~150mL 선희석 · 15~30분 실시간 체크 → 중성세제 재세탁"
+        }
+      ],
+      "safety": "⚠️ 락스 + 식초·구연산·산성세제 혼합 절대 금지 (유독 염소가스 발생) · 반드시 찬물·환기·고무장갑 착용 · 안쪽 시접 사전 테스트 필수"
+    },
     "brandGuide": {
       "title": "내 취향 브랜드 리스트",
       "subtitle": "빈티지 · 워크웨어 · 스포티 — 너무 깊지 않고 대중적으로 실패 없는 18개 대표 브랜드",
