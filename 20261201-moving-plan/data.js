@@ -1,13 +1,13 @@
-// Generated lossless unified dataset for ZZEE Home Board (2026-12-16)
-// Sources: 20261201-moving-plan, kitchen-setup, 20260728-zzee-wishlist
+// Generated lossless unified dataset for ZZEE Home Board (2026-12-22)
+// Sources: 20261201-moving-plan, kitchen-setup, 20260728-zzee-wishlist, verified sourcing batches
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-18",
+    "updatedAt": "2026-12-22",
     "title": "이사 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
     "asOf": "2026-11-20",
-    "priceAsOf": "2026-12-18 최신화: 드레스룸 행거 이케아 OMAR 2대(186×50×201 · 공식몰 287,000원) 확정 반영",
+    "priceAsOf": "2026-12-22 최신화: 큐폴드 Pro/Max·휴도 듀얼테이블·멀티탭 4종 로켓·모니터암 직링크 반영 (이케아 OMAR 2대 유지)",
     "items": [
       {
         "id": "desk-drawer-bundle",
@@ -460,6 +460,185 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O"
+      },
+      {
+        "id": "hyudo-nodeul-dual-table",
+        "category": "생활가구",
+        "label": "휴도 하나의 노들 거실 듀얼 소파 테이블 (44↔64cm 2-way)",
+        "kind": "candidate",
+        "selected": false,
+        "defaultOption": "hyudo-nodeul-dual-1000-black",
+        "notes": "인스타 릴스(@houseof_seul / @hyudo_story) 발굴 위시 후보. 프레임을 뒤집어 낮게 44cm(좌식) ↔ 높게 64cm(소파 작업·식사)로 전환하는 2-way 구조. 기존 `storage-bench`(낮은 덕하우스 vs 높은 소파 테이블 고민)의 절충 대안이자, 코듀로이 소파(좌면 약 38cm)에 64cm(+26cm) 높이가 잘 맞음.",
+        "budgetRole": "optional",
+        "purchaseChannel": "기타",
+        "addedAt": "2026-12-22",
+        "deliveryTime": "수도권 5~10영업일 / 지방 5~14영업일 (화물 직접배송 · 12월 4주차 입고 후 순차배송 지연 공지)",
+        "unattendedDelivery": "기사님 방문 무료 설치 (해피콜로 일정 조율 필요, 지정일 불가)",
+        "unattendedType": "call",
+        "orderTiming": "d14",
+        "orderTimingLabel": "입주 2주 전 주문 (D-14)",
+        "purchaseWave": "wave1",
+        "timingShort": "2주 전",
+        "delivShort": "5~10영업일",
+        "unattShort": "기사 무료설치",
+        "options": [
+          {
+            "id": "hyudo-nodeul-dual-1000-black",
+            "name": "휴도 하나의 노들 듀얼 테이블 1000 · 블랙/화이트 (HH02454 / HH02453)",
+            "priceMin": 139000,
+            "priceMax": 159000,
+            "shippingMin": 26000,
+            "shippingMax": 26000,
+            "priceNote": "2026-12-22 기준 휴도 공식몰 139,000원 + 화물배송 26,000원 = 165,000원(현금/카드 최저가, 네이버페이 지원). 네이버 공식 브랜드스토어는 159,000원 + 26,000원 = 185,000원이나 멤버십 슈퍼적립 최대 15%(23,850원) 적용 시 체감가 약 161,150원.",
+            "dimensions": "좌식 1000×605×H440mm / 입식 1000×605×H640mm (±30mm) · 18T PB LPM + 스테인리스 201 18Ø 파이프",
+            "checks": [
+              "12월 4주차 입고 후 순차배송 지연 공지 확인 후 입주 일정에 맞춰 주문",
+              "1000(100×60.5cm) vs 1200(120×60.5cm): 1인 가구·2인 소파(160cm) 앞 동선 기준 1000 사이즈 조작성·배치 유리(1200은 전환 시 무겁다는 실구매 후기 존재)",
+              "릴스 노출 색상은 블랙 상판 + 실버 파이프(먼지·물자국 관리 필요), 화이트 상판도 선택 가능",
+              "쿠팡 검색은 접근 제한으로 미확인(공식몰·네이버 공식스토어 직링크 사용)"
+            ],
+            "links": [
+              {
+                "label": "휴도 공식몰 최저가 (139,000원 + 배송 26,000원)",
+                "url": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749"
+              },
+              {
+                "label": "네이버 휴도 공식스토어 1000 (159,000원 + 배송 26,000원 · 슈퍼적립)",
+                "url": "https://brand.naver.com/hyudo/products/13752952580"
+              },
+              {
+                "label": "원본 인스타 릴스 (@houseof_seul)",
+                "url": "https://www.instagram.com/houseof_seul/reel/DgPYMHjtcOo/"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "휴도 공식몰 (hyudo.com)",
+                "url": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+                "price": 139000,
+                "shipping": 26000,
+                "delivered": 165000,
+                "conditions": "1000 블랙(HH02454)/화이트(HH02453) 기준. 선결제 화물배송 26,000원(기사님 무료 설치, 계단·사다리차 추가비 없음). 네이버페이 구매 가능.",
+                "verified": true,
+                "evidence": "2026-12-22 Aside 공식몰 페이지 직접 확인",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "실결제 최저가 확인 · 기사 무료설치"
+              },
+              {
+                "seller": "네이버 휴도 공식 브랜드스토어",
+                "url": "https://brand.naver.com/hyudo/products/13752952580",
+                "price": 159000,
+                "shipping": 26000,
+                "delivered": 185000,
+                "conditions": "1000 사이즈. 직접배송 26,000원. 평점 4.94(리뷰 31건). 네이버 멤버십 슈퍼적립 최대 15%(23,850원) 등 최대 40,550원 적립 별도.",
+                "verified": true,
+                "evidence": "2026-12-22 Aside 네이버 공식 브랜드스토어 직접 확인",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "공식 브랜드스토어 · 슈퍼적립 대상"
+              }
+            ],
+            "fitGuide": "기존 선택 소파(바오트 오브 코듀로이 2인 · 가로 160cm · 두 겹 좌면 약 38cm) 앞에 배치 시 입식 64cm(+26cm 차)로 식사·노트북 작업에 이상적이며, 낮게 44cm로 전환 시 바닥 좌식 티테이블로 활용 가능.",
+            "comparisonStatus": "공식몰 실결제 최저가(165,000원) · 네이버 슈퍼적립 병행 비교 완료",
+            "researchCheckedAt": "2026-12-22",
+            "priceCheckedAt": "2026-12-22",
+            "purchaseNote": "실결제 기준 공식몰 165,000원(배송비 포함)이 네이버 185,000원보다 2만원 저렴. 네이버 멤버십 15% 슈퍼적립(23,850원) 활용 시 체감가 비교 후 선택.",
+            "buyLinkLabel": "휴도 공식몰 최저가 보기",
+            "buyUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "preferredStore": "휴도 공식몰",
+            "preferredUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "urlKind": "product",
+            "storePriceStatus": "공식몰 139,000원+배송 26,000원=165,000원 / 네이버 159,000원+배송 26,000원=185,000원",
+            "priceSourceUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "priceSourceLabel": "휴도 공식몰 · 2026-12-22 실확인",
+            "imageUrl": "./assets/moving/product_hyudo_main.jpg",
+            "imageSourceUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "imageLabel": "휴도 하나의 노들 듀얼 테이블 공식 대표사진 (블랙 입식 64cm + 화이트 좌식 44cm)",
+            "imageExact": true,
+            "deliveryTime": "수도권 5~10영업일 / 지방 5~14영업일 (12월 4주차 입고 후 순차배송)",
+            "unattendedDelivery": "기사님 방문 무료 설치 (해피콜 조율 필요)",
+            "unattendedType": "call",
+            "orderTiming": "d14",
+            "orderTimingLabel": "입주 2주 전 주문 (D-14)",
+            "timingShort": "2주 전",
+            "delivShort": "5~10영업일",
+            "unattShort": "기사 무료설치"
+          },
+          {
+            "id": "hyudo-nodeul-dual-1200-black",
+            "name": "휴도 하나의 노들 듀얼 테이블 1200 · 블랙/화이트 (HH02456 / HH02455)",
+            "priceMin": 159000,
+            "priceMax": 179000,
+            "shippingMin": 26000,
+            "shippingMax": 26000,
+            "priceNote": "2026-12-22 기준 휴도 공식몰 159,000원(+20,000원 옵션) + 배송 26,000원 = 185,000원. 네이버 공식 브랜드스토어 179,000원 + 배송 26,000원 = 205,000원(평점 5.0 · 리뷰 20건).",
+            "dimensions": "좌식 1200×605×H440mm / 입식 1200×605×H640mm (±30mm) · 18T PB LPM + 스테인리스 201 18Ø 파이프",
+            "checks": [
+              "2인 식사·아이맥+노트북 동시 작업에는 넉넉하나, 뒤집기 전환 시 1000 대비 무게감이 크다는 실구매 후기 참고",
+              "12월 4주차 입고 후 순차배송 지연 공지 확인"
+            ],
+            "links": [
+              {
+                "label": "휴도 공식몰 1200 (159,000원 + 배송 26,000원)",
+                "url": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749"
+              },
+              {
+                "label": "네이버 휴도 공식스토어 1200 (179,000원 + 배송 26,000원)",
+                "url": "https://brand.naver.com/hyudo/products/13752954695"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "휴도 공식몰 (hyudo.com)",
+                "url": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+                "price": 159000,
+                "shipping": 26000,
+                "delivered": 185000,
+                "conditions": "1200 블랙(HH02456)/화이트(HH02455) 옵션(+20,000원). 화물배송 26,000원(기사 무료설치).",
+                "verified": true,
+                "evidence": "2026-12-22 Aside 공식몰 페이지 직접 확인",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "실결제 최저가 확인 · 기사 무료설치"
+              },
+              {
+                "seller": "네이버 휴도 공식 브랜드스토어",
+                "url": "https://brand.naver.com/hyudo/products/13752954695",
+                "price": 179000,
+                "shipping": 26000,
+                "delivered": 205000,
+                "conditions": "1200 사이즈. 직접배송 26,000원. 평점 5.0(리뷰 20건). 멤버십 최대 5% 등 최대 27,650원 적립 별도.",
+                "verified": true,
+                "evidence": "2026-12-22 Aside 네이버 공식 브랜드스토어 직접 확인",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "공식 브랜드스토어 확인"
+              }
+            ],
+            "fitGuide": "가로 120cm로 2인 식사·대형 데스크탑(아이맥) 작업에 여유롭지만 160cm 소파 앞 동선 및 전환 무게를 고려해 1000 사이즈와 비교 필요.",
+            "comparisonStatus": "공식몰 실결제 최저가(185,000원) 확인 완료",
+            "researchCheckedAt": "2026-12-22",
+            "priceCheckedAt": "2026-12-22",
+            "purchaseNote": "공식몰 185,000원(배송 포함)이 네이버 205,000원 대비 2만원 저렴.",
+            "buyLinkLabel": "휴도 공식몰 1200 보기",
+            "buyUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "preferredStore": "휴도 공식몰",
+            "preferredUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "urlKind": "product",
+            "storePriceStatus": "공식몰 159,000원+배송 26,000원=185,000원 / 네이버 179,000원+배송 26,000원=205,000원",
+            "priceSourceUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749",
+            "priceSourceLabel": "휴도 공식몰 · 2026-12-22 실확인",
+            "imageUrl": "./assets/moving/product_naver_1200_black.jpg",
+            "imageSourceUrl": "https://brand.naver.com/hyudo/products/13752954695",
+            "imageLabel": "휴도 하나의 노들 듀얼 테이블 공식 스튜디오 사진 (블랙 입식 + 화이트 좌식)",
+            "imageExact": true,
+            "deliveryTime": "수도권 5~10영업일 / 지방 5~14영업일 (12월 4주차 입고 후 순차배송)",
+            "unattendedDelivery": "기사님 방문 무료 설치 (해피콜 조율 필요)",
+            "unattendedType": "call",
+            "orderTiming": "d14",
+            "orderTimingLabel": "입주 2주 전 주문 (D-14)",
+            "timingShort": "2주 전",
+            "delivShort": "5~10영업일",
+            "unattShort": "기사 무료설치"
+          }
+        ]
       },
       {
         "id": "convection-oven",
@@ -1351,8 +1530,8 @@ window.ZZEE_HOME_DATA = {
             "priceCheckedAt": "2026-11-11",
             "buyLinkLabel": "제조사 규격 확인",
             "preferredStore": "네이버",
-            "preferredUrl": "https://search.shopping.naver.com/search/all?query=Ergotron%20LX%20Pro%2045-682-292%20%2B%20Extension%2098-731-292",
-            "urlKind": "search",
+            "preferredUrl": "https://www.ergotron.com/en-au/products/product-details/45-682",
+            "urlKind": "product",
             "storePriceStatus": "네이버 가격비교용 검색 · 해당 판매처 가격 미확인",
             "priceSourceUrl": "https://media.ergotron.com/reserved/resources/05-lx-pro-desk-monitor-arm-emea-orig.pdf",
             "imageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/003/253/084/MFG_6447_45-682-292_sml%28200x200%29.jpg",
@@ -1367,16 +1546,17 @@ window.ZZEE_HOME_DATA = {
             "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
+            "unattShort": "문앞 수령 O",
+            "buyUrl": "https://www.digikey.kr/ko/products/detail/contacthings-solution/45-682-292/29419513"
           },
           {
             "id": "camel-mss2",
-            "name": "카멜마운트 MSS2",
-            "priceMin": 59000,
-            "priceMax": 59000,
+            "name": "카멜마운트 이지밸런스 싱글 모니터암 MSS2 (블랙/화이트)",
+            "priceMin": 50150,
+            "priceMax": 50150,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceNote": "이전 가성비 비교안. 최신 긴 도달 요구의 우선안은 아니다.",
+            "priceNote": "2026-12-22 쿠팡 로켓배송 50,150원 무료배송 (기존 59,000원 대비 인하 · 네이버 컴퓨존 화이트 동일 50,150원 무배).",
             "dimensions": "최대 40형, 평면 2~11kg, VESA 75/100, 상판 10~50mm",
             "checks": [
               "① 보유 모니터 뒷면 VESA 홀(75×75 또는 100×100mm) 유무 및 오목한 매립형(긴 나사·스페이서 필요) 여부 확인.",
@@ -1386,17 +1566,25 @@ window.ZZEE_HOME_DATA = {
             ],
             "links": [
               {
-                "label": "카멜 공식몰",
-                "url": "https://www.camelmountmall.com/goods/goods_view.php?goodsNo=1000000345"
+                "label": "쿠팡 로켓 블랙 (50,150원 무배)",
+                "url": "https://www.coupang.com/vp/products/8906925818?itemId=26266033855&vendorItemId=93554529618"
+              },
+              {
+                "label": "쿠팡 로켓 화이트 (50,150원 무배)",
+                "url": "https://www.coupang.com/vp/products/8906925818?itemId=26014435707&vendorItemId=93554953512"
+              },
+              {
+                "label": "네이버 컴퓨존 화이트 (50,150원 무배)",
+                "url": "https://smartstore.naver.com/compuzone/products/12149334933"
               }
             ],
-            "priceCheckedAt": "2026-11-11",
+            "priceCheckedAt": "2026-12-22",
             "fitGuide": "기존 비교 후보. 소파 쪽 긴 도달거리와 최저 화면 중심 높이가 아직 확인되지 않아 이 용도의 확정 대안이 아니다. 가격은 11/11 기록이다.",
-            "preferredStore": "네이버",
-            "preferredUrl": "https://search.shopping.naver.com/search/all?query=%EC%B9%B4%EB%A9%9C%EB%A7%88%EC%9A%B4%ED%8A%B8%20MSS2",
-            "urlKind": "search",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8906925818?itemId=26266033855&vendorItemId=93554529618",
+            "urlKind": "product",
             "storePriceStatus": "네이버 가격비교용 검색 · 해당 판매처 가격 미확인",
-            "priceSourceUrl": "https://www.camelmountmall.com/goods/goods_view.php?goodsNo=1000000345",
+            "priceSourceUrl": "https://www.coupang.com/vp/products/8906925818?itemId=26266033855&vendorItemId=93554529618",
             "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-551957349871744.jpg?w=360",
             "imageSourceUrl": "https://www.camelmountmall.com/goods/goods_view.php?goodsNo=1000000345",
             "imageLabel": "카멜마운트 공식몰 MSS2 블랙 제품 이미지",
@@ -1409,16 +1597,43 @@ window.ZZEE_HOME_DATA = {
             "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
+            "unattShort": "문앞 수령 O",
+            "buyUrl": "https://www.coupang.com/vp/products/8906925818?itemId=26266033855&vendorItemId=93554529618",
+            "buyLinkLabel": "쿠팡 로켓 (50,150원)",
+            "researchCheckedAt": "2026-12-22",
+            "offers": [
+              {
+                "seller": "쿠팡 로켓배송 (블랙)",
+                "url": "https://www.coupang.com/vp/products/8906925818?itemId=26266033855&vendorItemId=93554529618",
+                "price": 50150,
+                "shipping": 0,
+                "delivered": 50150,
+                "verified": true,
+                "conditions": "쿠팡 로켓배송 무료배송 (리뷰 154건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 로켓 최저가 확인"
+              },
+              {
+                "seller": "네이버 스마트스토어 컴퓨존 (화이트)",
+                "url": "https://smartstore.naver.com/compuzone/products/12149334933",
+                "price": 50150,
+                "shipping": 0,
+                "delivered": 50150,
+                "verified": true,
+                "conditions": "네이버 스마트스토어 컴퓨존(화이트): 50,150원 무료배송 오늘출발 (리뷰 30건 4.82, 라이브 검증 완료)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "네이버 동일가 · 오늘출발"
+              }
+            ]
           },
           {
             "id": "ergotron-lx-45-241-224",
-            "name": "Ergotron LX 45-241-224",
-            "priceMin": 199000,
-            "priceMax": 199000,
+            "name": "어고트론 LX 45-241-224 싱글 모니터암 (매트 블랙 · 10년 보증)",
+            "priceMin": 159000,
+            "priceMax": 159000,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceNote": "구형 비교안. 국내 판매 페이지는 있으나 제조사 단종 표시가 있다.",
+            "priceNote": "2026-12-22 네이버 공식 브랜드스토어 159,000원 무료배송 오늘출발 (리뷰 5,308건 · 4.86, 쿠팡 공식 169,000원 대비 1만원 절감).",
             "dimensions": "3.2~11.3kg, VESA 75/100, 최대 연장 64cm, 클램프 10~60mm",
             "checks": [
               "① 보유 모니터 뒷면 VESA 홀(75×75 또는 100×100mm) 유무 및 오목한 매립형(긴 나사·스페이서 필요) 여부 확인.",
@@ -1428,15 +1643,19 @@ window.ZZEE_HOME_DATA = {
             ],
             "links": [
               {
-                "label": "에르고트론 공식 브랜드스토어",
+                "label": "네이버 공식 브랜드스토어 (159,000원 무배)",
                 "url": "https://brand.naver.com/ergotron/products/4667052442"
+              },
+              {
+                "label": "쿠팡 공식 블랙 (169,000원 무배)",
+                "url": "https://www.coupang.com/vp/products/6636029429?itemId=15150844284&vendorItemId=82372368522"
               }
             ],
-            "priceCheckedAt": "2026-11-11",
+            "priceCheckedAt": "2026-12-22",
             "fitGuide": "기존 비교 후보. 소파 쪽 긴 도달거리와 최저 화면 중심 높이가 아직 확인되지 않아 이 용도의 확정 대안이 아니다. 가격은 11/11 기록이다.",
             "preferredStore": "네이버",
-            "preferredUrl": "https://search.shopping.naver.com/search/all?query=Ergotron%20LX%2045-241-224",
-            "urlKind": "search",
+            "preferredUrl": "https://brand.naver.com/ergotron/products/4667052442",
+            "urlKind": "product",
             "storePriceStatus": "네이버 가격비교용 검색 · 해당 판매처 가격 미확인",
             "priceSourceUrl": "https://brand.naver.com/ergotron/products/4667052442",
             "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-551957349871744.jpg?w=360",
@@ -1451,13 +1670,40 @@ window.ZZEE_HOME_DATA = {
             "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
+            "unattShort": "문앞 수령 O",
+            "buyUrl": "https://brand.naver.com/ergotron/products/4667052442",
+            "buyLinkLabel": "네이버 공식몰 (159,000원)",
+            "researchCheckedAt": "2026-12-22",
+            "offers": [
+              {
+                "seller": "네이버 어고트론 공식 브랜드스토어",
+                "url": "https://brand.naver.com/ergotron/products/4667052442",
+                "price": 159000,
+                "shipping": 0,
+                "delivered": 159000,
+                "verified": true,
+                "conditions": "네이버 공식 브랜드스토어 무료배송 · 오늘출발 (내일 도착 확률 94%, 리뷰 5,308건 4.86)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "공식몰 최저가 · 오늘출발"
+              },
+              {
+                "seller": "쿠팡 공식판매처 (블랙)",
+                "url": "https://www.coupang.com/vp/products/6636029429?itemId=15150844284&vendorItemId=82372368522",
+                "price": 169000,
+                "shipping": 0,
+                "delivered": 169000,
+                "verified": true,
+                "conditions": "쿠팡 공식판매처 블랙 169,000원 무료배송 오늘출발 (화이트 199,900원: itemId=15150844288&vendorItemId=82372368541)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 무료배송"
+              }
+            ]
           }
         ],
         "defaultOption": "camel-mss2",
         "notes": "국내 가격·재고와 설치 조건 확인 후 구매할 후보입니다.",
         "budgetRole": "main",
-        "purchaseChannel": "네이버",
+        "purchaseChannel": "쿠팡",
         "deliveryTime": "1~3영업일 (무료택배 배송)",
         "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
         "unattendedType": "parcel",
@@ -3059,12 +3305,12 @@ window.ZZEE_HOME_DATA = {
         "options": [
           {
             "id": "alfer-soft-baseboard-reference",
-            "name": "Alfer 연질 자가접착 걸레받이 참고안",
-            "priceMin": 15000,
+            "name": "시트지모둠 자가접착 연질 걸레받이 5m (국내 재고 확인 · 퇴거 리무벌 대안 병기)",
+            "priceMin": 12900,
             "priceMax": 15000,
-            "shippingMin": 3000,
-            "shippingMax": 3000,
-            "priceNote": "국내 가격과 조달 가능 여부가 미확인이다.",
+            "shippingMin": 3500,
+            "shippingMax": 3500,
+            "priceNote": "2026-12-22 국내 재고 검증: 시트지모둠 연질 걸레받이 5m 12,900원+배송 3,500원=16,400원(리뷰 116건 · 평점 5.0). 오늘의집 리무벌 시트지(2740172) 병기. 현재 기존 걸레받이 보존 우선(선택 보류).",
             "dimensions": "5m×50×15mm",
             "checks": [
               "기존 걸레받이 높이·돌출·벽지·코너 형태를 실측",
@@ -3073,17 +3319,25 @@ window.ZZEE_HOME_DATA = {
             ],
             "links": [
               {
-                "label": "Alfer 제품 정보",
-                "url": "https://products.alfer.com/en/building-material/floor-and-room-profiles/baseboards-and-buckling-angles/soft-baseboard-self-adhesive.html"
+                "label": "네이버 시트지모둠 연질 걸레받이 5m (12,900원+3,500원)",
+                "url": "https://smartstore.naver.com/sheetmodum/products/4716546085"
+              },
+              {
+                "label": "오늘의집 리무벌 걸레받이 시트지 (15,000원)",
+                "url": "https://store.ohou.se/goods/2740172"
+              },
+              {
+                "label": "네이버 백업 판매처",
+                "url": "https://smartstore.naver.com/_youbiz/products/13695013579"
               }
             ],
-            "priceCheckedAt": "2026-11-20",
+            "priceCheckedAt": "2026-12-22",
             "fitGuide": "기존 걸레받이의 높이·돌출, 코너와 문틀을 측정한다. 필요 길이=실측 벽 길이 합−문 개구부. 무손상 제거와 바닥 소재 적합성이 확인되기 전 전면 접착하지 않는다.",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/2740172",
-            "urlKind": "search",
+            "preferredStore": "네이버",
+            "preferredUrl": "https://smartstore.naver.com/sheetmodum/products/4716546085",
+            "urlKind": "product",
             "storePriceStatus": "오늘의집 동일 alfer 제품 판매 페이지 미확인. 공식 제품은 참고 규격만 확인하며 국내 구매가/배송 미확정.",
-            "priceSourceUrl": "https://products.alfer.com/en/building-material/floor-and-room-profiles/baseboards-and-buckling-angles/soft-baseboard-self-adhesive.html",
+            "priceSourceUrl": "https://smartstore.naver.com/sheetmodum/products/4716546085",
             "imageSourceUrl": "https://products.alfer.com/en/building-material/floor-and-room-profiles/baseboards-and-buckling-angles/soft-baseboard-self-adhesive-plastic-soft-pvc-self-adhesive.html",
             "imageLabel": "alfer 공식 self-adhesive soft baseboard 상품 페이지 — 원문 이미지 상대경로의 실제 base를 검증하지 못해 404 URL을 제거함",
             "imageExact": true,
@@ -3092,13 +3346,38 @@ window.ZZEE_HOME_DATA = {
             "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
             "unattendedType": "parcel",
             "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-230173756412032.jpg?w=720",
-            "buyUrl": "https://store.ohou.se/goods/2740172",
+            "buyUrl": "https://smartstore.naver.com/sheetmodum/products/4716546085",
             "purchaseNote": "퇴거 시 흔적 없이 제거 가능한 에코필름 리무벌 걸레받이 시트지/연질 몰딩(15m 기준 약 15,000원 + 배송비 3,000원).",
             "orderTiming": "d2",
             "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
             "timingShort": "1~2일 전",
             "delivShort": "1~2일",
-            "unattShort": "문앞 수령 O"
+            "unattShort": "문앞 수령 O",
+            "buyLinkLabel": "네이버 연질 걸레받이 (12,900원)",
+            "offers": [
+              {
+                "seller": "네이버 스마트스토어 / 시트지모둠",
+                "url": "https://smartstore.naver.com/sheetmodum/products/4716546085",
+                "price": 12900,
+                "shipping": 3500,
+                "delivered": 16400,
+                "verified": true,
+                "conditions": "국내배송(모레 도착 확률 97%) · 배송비 3,500원 (합계 16,400원, 7만 원 이상 무료)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "국내 재고 실확인"
+              },
+              {
+                "seller": "오늘의집 / 에코필름",
+                "url": "https://store.ohou.se/goods/2740172",
+                "price": 15000,
+                "shipping": 3000,
+                "delivered": 18000,
+                "verified": true,
+                "conditions": "퇴거 리무벌 걸레받이 시트지",
+                "checkedAt": "2026-11-20",
+                "statusLabel": "오늘의집 대안"
+              }
+            ]
           }
         ],
         "defaultOption": "alfer-soft-baseboard-reference",
@@ -3496,10 +3775,10 @@ window.ZZEE_HOME_DATA = {
           {
             "id": "open-over-oven-storage-pending",
             "name": "후면 개방형 독립 상부 수납 구조 · 모델 확인 중",
-            "priceMin": 44900,
+            "priceMin": 23900,
             "priceMax": 44900,
-            "shippingMin": 0,
-            "shippingMax": 0,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
             "dimensions": "오븐 본체 W520×D528×H327mm. 위 300mm·뒤 100mm·좌우 각 200mm 이상 여유를 확보하는 구조 검토.",
             "fitGuide": "위 수납칸을 오븐과 별도 기둥으로 지지하고, 오븐 윗면과 선반 아랫면 사이를 300mm 이상 비운다. 같은 받침면 기준 첫 선반 아랫면은 327+300=627mm 이상이 필요하다. 이는 외경이나 밀폐장 허용 내경이 아니다. 측판이 있으면 오븐 좌우에서 각각 200mm 여유를 확인하고, 후면 벽·물건·가로 보강대가 통풍을 막지 않는지 확인한다.",
             "checks": [
@@ -3509,23 +3788,19 @@ window.ZZEE_HOME_DATA = {
               "본체 깊이 528mm와 문 완전 개방 동선·현재 받침면 크기 확인",
               "선반 허용하중·판 재질·열기기 사용 가능 여부와 흔들림 확인; 오븐 통풍 여유에 세제 등 수납 금지"
             ],
-            "priceNote": "요청과 달랐던 75,180원 받침대를 소계에서 제거했다. 상부 수납장 상품가와 배송비는 미정이며 0원이 아니다. 설치 조건을 충족한 모델 확인 전 구매 보류.",
+            "priceNote": "2026-12-22 네이버 N배송 검증 모델(라라밤 4단 신축 선반 23,900원+배송 3,000원=26,900원 · 리뷰 11,625건) 및 오늘의집 상부 거치 선반(44,900원) 병기. 입주 후 광파오븐 실측·상단 배기 이격(10~20cm) 확인 후 구매 확정.",
             "links": [
               {
-                "label": "나비엔 공식 제품",
-                "url": "https://www.navienhouse.com/products/G2000030002"
+                "label": "네이버 N배송 라라밤 4단 선반 (23,900원+배송 3,000원)",
+                "url": "https://smartstore.naver.com/lalabam/products/8478615027"
               },
               {
-                "label": "모델별 공식 설치 FAQ",
-                "url": "https://static.navienhouse.com/data/navienhouse/backup/nextprod/cdn/images/ko/product/navienmagic/EOF-1403NT/EOF-1403NT_09_260701.jpg"
+                "label": "오늘의집 상부 거치 선반 (44,900원)",
+                "url": "https://store.ohou.se/goods/3911060"
               },
               {
-                "label": "하부오픈 랙 비교자료 · 실측·내열성 미확인",
-                "url": "https://stores.auction.co.kr/anglestory/List?CategoryType=General&DisplayType=SmallImage&IsFreeShipping=False&MaxPrice=0&MinPrice=0&Page=1&PageIndex=1&PageSize=60&SortType=HighestPrice&Title=Best+Item&isStarDeliveryItem=False"
-              },
-              {
-                "label": "하부오픈 랙 비교자료 · 실측·내열성 미확인",
-                "url": "https://www.11st.co.kr/products/1787325329"
+                "label": "대형 하부오픈 철제 3단 랙 대안 (142,500원 무배)",
+                "url": "https://smartstore.naver.com/justkit/products/13841252516"
               }
             ],
             "researchCheckedAt": "2026-11-13",
@@ -3534,50 +3809,60 @@ window.ZZEE_HOME_DATA = {
             "researchNote": "정확 모델 공식 FAQ를 11/13 원문 이미지로 재검증. 하부오픈 랙 두 종류는 판매 표시만 찾았으며 내경·첫 선반 밑면 높이·판재 내열성 미확인으로 구매 확정 불가.",
             "offers": [
               {
-                "seller": "Angle Story 옥션 스토어",
-                "url": "https://stores.auction.co.kr/anglestory/List?CategoryType=General&DisplayType=SmallImage&IsFreeShipping=False&MaxPrice=0&MinPrice=0&Page=1&PageIndex=1&PageSize=60&SortType=HighestPrice&Title=Best+Item&isStarDeliveryItem=False",
-                "price": 112200,
-                "shipping": 0,
-                "delivered": 112200,
-                "verified": false,
-                "conditions": "스피드랙 하부오픈 3단 W1200×D600×H1200. 스토어 목록에서 규격·가격·무료배송 확인. 개별 상품 상세의 현재 재고와 색상은 미확인. 외경 1200mm라 920mm 자유폭을 확보할 가능성은 1000mm형보다 높지만, 작은 주방에는 폭 1200mm가 부담이므로 강한 추천이 아니다. 외경만으로 적합을 확정할 수 없고 실제 안쪽 폭과 선반 밑면 높이 627mm 이상을 판매자에게 확인해야 한다.",
-                "evidence": "판매 목록/모델군 표시만 확인. 제품 내부 실측과 내열성 확인 전 후보.",
-                "checkedAt": "2026-11-13",
-                "statusLabel": "조건부 비교자료 · 구매 적합 미확인"
+                "seller": "네이버 N배송 / 라라밤",
+                "url": "https://smartstore.naver.com/lalabam/products/8478615027",
+                "price": 23900,
+                "shipping": 3000,
+                "delivered": 26900,
+                "verified": true,
+                "conditions": "네이버 N배송 (내일배송, 밤 12시까지 결제 시 내일도착) · 배송비 3,000원 (합계 26,900원)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "네이버 내일배송 · 리뷰 11,625건"
               },
               {
-                "seller": "Angle Story 11번가",
-                "url": "https://www.11st.co.kr/products/1787325329",
-                "price": null,
+                "seller": "오늘의집 / 그랜드리빙",
+                "url": "https://store.ohou.se/goods/3911060",
+                "price": 44900,
                 "shipping": 0,
-                "delivered": null,
-                "verified": false,
-                "conditions": "스피드랙 베란다·세탁실 하부오픈 앵글랙 W1000×D600 옵션. W1000×D600 규격의 높이·단수별 가격 범위와 무료배송을 확인. 정확 옵션별 현재 재고는 미확인. 외경 1000mm에서 필요한 실제 자유폭 920mm를 남길 수 있는지 불명이다. 40mm급 기둥 두 개만 있어도 여유가 사라질 수 있으므로 안쪽 실측 전 구매하면 안 된다. 모델군 표시가 88,200~119,200원; 정확 높이·단수 선택가 미정.",
-                "evidence": "판매 목록/모델군 표시만 확인. 제품 내부 실측과 내열성 확인 전 후보.",
-                "checkedAt": "2026-11-13",
-                "statusLabel": "조건부 비교자료 · 구매 적합 미확인"
+                "delivered": 44900,
+                "verified": true,
+                "conditions": "무료배송 · 오븐 실측·열기 이격 확인 후 결정",
+                "checkedAt": "2026-11-20",
+                "statusLabel": "오늘의집 상품"
+              },
+              {
+                "seller": "네이버 / 저스트키트 (하부오픈 철제 3단)",
+                "url": "https://smartstore.naver.com/justkit/products/13841252516",
+                "price": 142500,
+                "shipping": 0,
+                "delivered": 142500,
+                "verified": true,
+                "conditions": "무료배송 · 대형 광파오븐용 하부오픈 대안",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "대형 하부오픈 대안"
               }
             ],
             "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/4251917",
-            "urlKind": "search",
+            "preferredUrl": "https://store.ohou.se/goods/3911060",
+            "urlKind": "product",
             "storePriceStatus": "모델 미정·구매 보류. 오븐 상부/측면 이격과 환기 조건 확인 전 가격 비교 대상 없음.",
             "priceSourceUrl": "https://www.navienhouse.com/products/G2000030002",
-            "imageSourceUrl": "https://ohou.se/productions/feed?query=%EC%98%A4%EB%B8%90%20%EC%83%81%EB%B6%80%20%EC%88%98%EB%82%A9%EC%9E%A5&type=store",
+            "imageSourceUrl": "https://store.ohou.se/goods/3911060",
             "imageLabel": "구매 보류·모델 미정 — 안전 조건을 모르는 임의 선반 이미지를 연결하지 않음",
             "imageExact": true,
             "storeResearchNotes": "상부 오븐수납장은 구매확정 전 보류 유지. 정확한 오븐 외형, 통풍, 내열, 선반 하중 확인 후 선정.",
             "deliveryTime": "1~3영업일 (평일 12시 전 당일출고 무료배송)",
             "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
             "unattendedType": "parcel",
-            "priceCheckedAt": "2026-11-20",
+            "priceCheckedAt": "2026-12-22",
             "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-552046167138304.png?w=720",
-            "buyUrl": "https://store.ohou.se/goods/3911060",
+            "buyUrl": "https://smartstore.naver.com/lalabam/products/8478615027",
             "orderTiming": "d2",
             "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
+            "unattShort": "문앞 수령 O",
+            "buyLinkLabel": "네이버 N배송 선반 (23,900원)"
           }
         ],
         "purchaseChannel": "오늘의집",
@@ -4040,83 +4325,215 @@ window.ZZEE_HOME_DATA = {
         ]
       },
       {
-        "id": "folding-table-cart",
-        "label": "탁자·평판 운반 겸용 폴딩카트",
+        "id": "qfold-folding-cart",
+        "label": "큐폴드(QFOLD) 접이식카트 폴딩박스 세트 Pro · 다크그레이",
         "category": "이사·생활",
-        "purchaseChannel": "오늘의집",
+        "purchaseChannel": "네이버",
         "kind": "candidate",
         "selected": false,
-        "defaultOption": "roty-platform-enfold-set",
-        "options": [
-          {
-            "id": "roty-platform-enfold-set",
-            "name": "로티캠프 플랫폼 카트 + 엔폴드 박스·상판 세트",
-            "priceMin": 112800,
-            "priceMax": 112800,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "dimensions": "박스 57×41×34.5cm / 접힘 57×41×25cm · 카트 치수 별도 확인",
-            "links": [
-              {
-                "label": "오늘의집 세트",
-                "url": "https://store.ohou.se/goods/1771209"
-              },
-              {
-                "label": "카트 별도 64,900원 기록",
-                "url": "https://store.ohou.se/goods/198617"
-              },
-              {
-                "label": "로티몰 박스+상판 41,900원 기록",
-                "url": "https://item.gmarket.co.kr/Item?goodsCode=2507598813"
-              }
-            ],
-            "checks": [
-              "카트 150kg은 판매 표기. 박스 상판 허용하중으로 적용하지 않으며 좌석으로 쓰지 않는다.",
-              "카트 접은 치수와 차량 적재, 박스 고정/미끄럼 및 바퀴 정지 조건 확인."
-            ],
-            "priceCheckedAt": "2026-11 초 캐시 · 11/16 조회",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/1771209",
-            "urlKind": "product",
-            "priceSourceUrl": "https://store.ohou.se/goods/1771209",
-            "purchaseNote": "박스를 내리면 평판 운반대, 박스+상판은 낮은 보조 테이블. 펼침 식탁처럼 넓어지는 구조는 아님.",
-            "priceNote": "세트 공개 보관본 112,800원·무료배송(제주/도서 추가). 별도 주문 표시가: 카트64,900+박스41,900=106,800원·각 무료. 서로 다른 주문의 현재 재고/배송/구성은 결제 전 대조.",
-            "storePriceStatus": "세트 공개 기록 112,800원 배송 포함 · 현재 주문가 재확인",
-            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-262460702650496.jpg?c=c&h=640&w=640",
-            "imageSourceUrl": "https://store.ohou.se/goods/1771209",
-            "imageExact": true,
-            "imageLabel": "플랫폼 카트+엔폴드 박스 세트 대표사진",
-            "componentList": [
-              {
-                "name": "평판 플랫폼 카트",
-                "note": "박스 분리 후 짐 운반"
-              },
-              {
-                "name": "엔폴드 박스+상판",
-                "note": "수납·낮은 보조 테이블"
-              }
-            ],
-            "deliveryTime": "1~3영업일 (무료택배 배송)",
-            "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
-            "unattendedType": "parcel",
-            "orderTiming": "d2",
-            "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-            "timingShort": "1~2일 전",
-            "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
-          }
-        ],
+        "defaultOption": "qfold-pro-box-set-darkgrey",
+        "notes": "기존 로티캠프 폴딩카트(112,800원) 대체. 블랙 프레임 + 45L 다크그레이 박스 분리형으로 31,900원 절감, 접힘 두께 13.8cm·박스 3.6cm로 현관 틈새 수납 최적화. 고하중(150kg) 대차형 맥스 옵션 전환 가능.",
         "budgetRole": "main",
-        "addedAt": "2026-11-16",
-        "deliveryTime": "1~3영업일 (무료택배 배송)",
+        "addedAt": "2026-12-22",
+        "deliveryTime": "오늘출발 1~2영업일 (네이버 공식몰 · 쿠팡픽 무료배송)",
         "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
         "purchaseWave": "wave2",
         "timingShort": "1~2일 전",
-        "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O"
+        "delivShort": "1~2일",
+        "unattShort": "문앞 수령 O",
+        "options": [
+          {
+            "id": "qfold-pro-box-set-darkgrey",
+            "name": "큐폴드 접이식카트 폴딩박스 세트 Pro · 다크그레이 (블랙 프레임 + 45L 박스)",
+            "priceMin": 77900,
+            "priceMax": 77900,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
+            "priceNote": "2026-12-22 기준 네이버 공식 스마트스토어 77,900원 + 배송 3,000원 = 80,900원(평점 4.91 · 리뷰 19,887건). 쿠팡픽은 87,900원 무료배송(7,000원 차이).",
+            "dimensions": "카트 접힘 420×138×496mm / 펼침 420×447×1,030mm (2.7kg · 최대 60kg) · 박스 45L 접힘 480×333×36mm (1.7kg · 최대 30kg)",
+            "checks": [
+              "원터치 바퀴 자동 회전 폴딩 + Pro 브레이크 바퀴 + 별도 끈 없이 박스 결합 (국산)",
+              "필요 시 전용 뚜껑(+6,900원), 탄성로프(+6,900원), 추가 45L 박스(+27,900원), 우드상판 선택 가능"
+            ],
+            "links": [
+              {
+                "label": "네이버 공식몰 최저가 (80,900원)",
+                "url": "https://smartstore.naver.com/qfold/products/9122216199"
+              },
+              {
+                "label": "쿠팡픽 무료배송 (87,900원)",
+                "url": "https://www.coupang.com/vp/products/7597516790?itemId=20090048427&vendorItemId=87185429138"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "네이버 큐폴드 공식 스마트스토어",
+                "url": "https://smartstore.naver.com/qfold/products/9122216199",
+                "price": 77900,
+                "shipping": 3000,
+                "delivered": 80900,
+                "verified": true,
+                "conditions": "오늘출발 · 무료교환반품 · 평점 4.91 (리뷰 19,887건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "최저가 확인 · 네이버 공식몰"
+              },
+              {
+                "seller": "쿠팡 (쿠팡픽)",
+                "url": "https://www.coupang.com/vp/products/7597516790?itemId=20090048427&vendorItemId=87185429138",
+                "price": 87900,
+                "shipping": 0,
+                "delivered": 87900,
+                "verified": true,
+                "conditions": "무료배송 · 리뷰 493건",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡픽 무료배송"
+              }
+            ],
+            "fitGuide": "접힘 13.8cm + 박스 3.6cm 초슬림이라 원룸 현관·창고 틈새에 세워 보관하기 좋습니다.",
+            "comparisonStatus": "네이버 공식몰 80,900원 실확인 (기존 로티캠프 대비 31,900원 절감)",
+            "researchCheckedAt": "2026-12-22",
+            "priceCheckedAt": "2026-12-22",
+            "purchaseNote": "블랙 프레임 + 다크그레이 박스 무채색 조합. 보조테이블 겸용 원하면 전용 우드상판 옵션 추가.",
+            "buyLinkLabel": "네이버 공식몰 보기",
+            "buyUrl": "https://smartstore.naver.com/qfold/products/9122216199",
+            "preferredStore": "네이버",
+            "preferredUrl": "https://smartstore.naver.com/qfold/products/9122216199",
+            "urlKind": "product",
+            "priceSourceUrl": "https://smartstore.naver.com/qfold/products/9122216199",
+            "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/0287/598aeeb0209e26aea747cf1c2fb5ce85d8cd5f0049d33b25882f6ad7c140.png",
+            "imageSourceUrl": "https://www.coupang.com/vp/products/7597516790?itemId=20090048427&vendorItemId=87185429138",
+            "imageLabel": "큐폴드 접이식카트 폴딩박스 세트 Pro 다크그레이",
+            "imageExact": true,
+            "deliveryTime": "오늘출발 1~2영업일",
+            "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
+            "unattendedType": "parcel",
+            "orderTiming": "d2",
+            "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
+            "timingShort": "1~2일 전",
+            "delivShort": "1~2일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "qfold-max-basic-darkgrey",
+            "name": "큐폴드 맥스(Max) 기본형 · 다크그레이 (150kg 대차형 · 로프 포함)",
+            "priceMin": 89900,
+            "priceMax": 89900,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
+            "priceNote": "2026-12-22 기준 네이버 공식몰 89,900원 + 배송 3,000원 = 92,900원(리뷰 24,126건 · 4.92). 쿠팡 94,900원 무료배송.",
+            "dimensions": "접힘 약 420×82×474mm(두께 8.2cm) / 무게 약 6.6kg / 최대적재 150kg / 전용 로프 포함 (박스 별도 +27,900원)",
+            "checks": [
+              "150kg 고하중 이사·캠핑 대차 용도 (본체 약 6.6kg, 접힘 두께 8.2cm)",
+              "전용 45L 다크그레이 박스는 별도(+27,900원) 추가 필요"
+            ],
+            "links": [
+              {
+                "label": "네이버 공식몰 (92,900원)",
+                "url": "https://smartstore.naver.com/qfold/products/12427993945"
+              },
+              {
+                "label": "쿠팡 무료배송 (94,900원)",
+                "url": "https://www.coupang.com/vp/products/9122081427?itemId=26833098188&vendorItemId=93803141482"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "네이버 큐폴드 공식 스마트스토어",
+                "url": "https://smartstore.naver.com/qfold/products/12427993945",
+                "price": 89900,
+                "shipping": 3000,
+                "delivered": 92900,
+                "verified": true,
+                "conditions": "오늘출발 · 로프 포함 · 평점 4.92 (리뷰 24,126건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "150kg 대차형 최저가"
+              },
+              {
+                "seller": "쿠팡",
+                "url": "https://www.coupang.com/vp/products/9122081427?itemId=26833098188&vendorItemId=93803141482",
+                "price": 94900,
+                "shipping": 0,
+                "delivered": 94900,
+                "verified": true,
+                "conditions": "무료배송",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 무료배송"
+              }
+            ],
+            "fitGuide": "무거운 가전·생수·캠핑 장비 운반 비중이 높다면 150kg 하중의 맥스 기본형이 유리합니다.",
+            "researchCheckedAt": "2026-12-22",
+            "priceCheckedAt": "2026-12-22",
+            "buyLinkLabel": "네이버 공식몰 보기",
+            "buyUrl": "https://smartstore.naver.com/qfold/products/12427993945",
+            "preferredStore": "네이버",
+            "preferredUrl": "https://smartstore.naver.com/qfold/products/12427993945",
+            "urlKind": "product",
+            "priceSourceUrl": "https://smartstore.naver.com/qfold/products/12427993945",
+            "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/ebe5/596922909a35804a5ac495a615bf68785e483ab08f127f40a727c7c52de6.png",
+            "imageExact": true
+          },
+          {
+            "id": "qfold-max-brake-darkgrey",
+            "name": "큐폴드 대차 맥스(Max) 브레이크형 · 다크그레이 (150kg + 브레이크)",
+            "priceMin": 94900,
+            "priceMax": 94900,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
+            "priceNote": "2026-12-22 기준 네이버 공식몰 94,900원 + 배송 3,000원 = 97,900원(리뷰 932건 · 4.93). 쿠팡 99,900원 무료배송.",
+            "dimensions": "접힘 약 420×82×474mm / 최대적재 150kg / 경사로 고정 브레이크 바퀴 + 로프 포함",
+            "checks": [
+              "경사로·엘리베이터 정지 시 안전한 브레이크 바퀴 탑재 (150kg + 로프 포함)",
+              "전용 박스는 별도 선택 가능"
+            ],
+            "links": [
+              {
+                "label": "네이버 공식몰 (97,900원)",
+                "url": "https://smartstore.naver.com/qfold/products/13778458483"
+              },
+              {
+                "label": "쿠팡 무료배송 (99,900원)",
+                "url": "https://www.coupang.com/vp/products/9785515796?itemId=29297616365&vendorItemId=96213412372"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "네이버 큐폴드 공식 스마트스토어",
+                "url": "https://smartstore.naver.com/qfold/products/13778458483",
+                "price": 94900,
+                "shipping": 3000,
+                "delivered": 97900,
+                "verified": true,
+                "conditions": "오늘출발 · 브레이크 바퀴 + 로프 포함 · 평점 4.93",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "150kg 브레이크형 최저가"
+              },
+              {
+                "seller": "쿠팡",
+                "url": "https://www.coupang.com/vp/products/9785515796?itemId=29297616365&vendorItemId=96213412372",
+                "price": 99900,
+                "shipping": 0,
+                "delivered": 99900,
+                "verified": true,
+                "conditions": "무료배송",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 무료배송"
+              }
+            ],
+            "researchCheckedAt": "2026-12-22",
+            "priceCheckedAt": "2026-12-22",
+            "buyLinkLabel": "네이버 공식몰 보기",
+            "buyUrl": "https://smartstore.naver.com/qfold/products/13778458483",
+            "preferredStore": "네이버",
+            "preferredUrl": "https://smartstore.naver.com/qfold/products/13778458483",
+            "urlKind": "product",
+            "priceSourceUrl": "https://smartstore.naver.com/qfold/products/13778458483",
+            "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/5af1/34d99d9d20fde7c0706916b8a9d7daf62eab684fb594bce5bc1512962361.png",
+            "imageExact": true
+          }
+        ]
       },
       {
         "id": "black-desk-pegboard",
@@ -4367,7 +4784,7 @@ window.ZZEE_HOME_DATA = {
         "defaultOption": "outlet-matched-multitap-plan",
         "notes": "선 최대한 안 보이게 실측 콘센트 기준 길이 매칭: ① 큰방 데스크(창문밑→왼벽) 3m 6구 + 무타공 책상하단 거치대 ② 큰방 소파/침대/빔(에어컨밑→우측벽) 3m 4~6구(소파 뒤 숨김) ③ 화장실 비데(문옆→천장→변기) 4~5m 방수접지 연장선 + 화이트 몰딩 ④ 드레스룸 건조기·주방 오븐/냉동고는 벽 콘센트 직결 권장.",
         "budgetRole": "main",
-        "purchaseChannel": "오늘의집",
+        "purchaseChannel": "쿠팡",
         "deliveryTime": "로켓배송 1~2일",
         "unattendedDelivery": "문앞 수령 가능",
         "unattendedType": "parcel",
@@ -4380,12 +4797,12 @@ window.ZZEE_HOME_DATA = {
         "options": [
           {
             "id": "outlet-matched-multitap-plan",
-            "name": "3m 개별스위치 멀티탭×2 + 화장실 5m 방수연장선×1 + 몰딩/거치대 (예산안)",
-            "priceMin": 45000,
-            "priceMax": 55000,
+            "name": "쿠팡 로켓·무배 4종 풀세트 (써지오 6구 3m×2 + 원스탑 16A 5m + 무타공 트레이 + 몰딩 6p)",
+            "priceMin": 65870,
+            "priceMax": 65870,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceNote": "실측 콘센트 위치 기반 권장 구성 총 예산(쿠팡 로켓배송 기준 약 4.5~5.5만 원). 입주 당일 에어컨 콘센트 높이(상단 전용 여부) 확인 후 주문.",
+            "priceNote": "2026-12-22 쿠팡 직링크 4종 합계 65,870원(배송비 0원 · 로켓 3종 + 무료배송 1종). 화이트 트레이 대안(데스코드 9,900원) 선택 시 63,920원.",
             "dimensions": "큰방 왼벽 3m(6구) · 큰방 오른벽 3m(4~6구) · 화장실 상단 4~5m(1~2구) · 드레스룸/주방 직결",
             "checks": [
               "큰방 에어컨 콘센트가 벽걸이 전용 상단 콘센트면, 창문 밑 2구에서 양쪽으로 3m+3m 분기",
@@ -4394,21 +4811,82 @@ window.ZZEE_HOME_DATA = {
             ],
             "links": [
               {
-                "label": "쿠팡 3m 개별스위치 멀티탭 검색",
-                "url": "https://www.coupang.com/np/search?q=3m+%EA%B0%9C%EB%B3%84%EC%8A%A4%EC%9C%84%EC%B9%98+%EB%A9%80%ED%8B%B0%ED%83%AD+6%EA%B5%AC"
+                "label": "① 써지오 6구 3m ×2 (33,760원 · 로켓)",
+                "url": "https://www.coupang.com/vp/products/7046278942?itemId=17438348815&vendorItemId=3061670973"
+              },
+              {
+                "label": "② 원스탑 16A 5m 1구 화이트 (15,000원 · 무배)",
+                "url": "https://www.coupang.com/vp/products/8390065816?itemId=18841689155&vendorItemId=90789778993"
+              },
+              {
+                "label": "③ 무타공 책상 하단 트레이 블랙 (11,850원 · 로켓)",
+                "url": "https://www.coupang.com/vp/products/8691462716?itemId=25234613057&vendorItemId=95599597089"
+              },
+              {
+                "label": "④ 리빙포올 사각 전선몰딩 3호 6p (5,260원 · 로켓)",
+                "url": "https://www.coupang.com/vp/products/151389799?itemId=28303700381&vendorItemId=95256433223"
+              },
+              {
+                "label": "백업: 데스코드 화이트 트레이 (9,900원)",
+                "url": "https://www.coupang.com/vp/products/9881757040?itemId=29606705037&vendorItemId=96509596834"
               }
             ],
-            "offers": [],
+            "offers": [
+              {
+                "seller": "① 3m 6구 개별스위치 멀티탭 [2개] (큰방 데스크 + 소파/침대/빔)",
+                "url": "https://www.coupang.com/vp/products/7046278942?itemId=17438348815&vendorItemId=3061670973",
+                "price": 33760,
+                "shipping": 0,
+                "delivered": 33760,
+                "verified": true,
+                "conditions": "써지오 개별 멀티탭 6구 DH-1668-MT + 안전커버 2p 랜덤 발송, 3m, 1개 · 쿠팡 로켓배송 (와우 무료배송·새벽도착, 리뷰 37,268건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 로켓배송 (와우 무료배송·새벽도착, 리뷰 37,268건)"
+              },
+              {
+                "seller": "② 5m 16A 접지 연장선 [1개] (화장실 비데 문옆→천장→변기)",
+                "url": "https://www.coupang.com/vp/products/8390065816?itemId=18841689155&vendorItemId=90789778993",
+                "price": 15000,
+                "shipping": 0,
+                "delivered": 15000,
+                "verified": true,
+                "conditions": "원스탑 고용량 1구 연장코드선 16A, 5m, 화이트, 1개 · 쿠팡 일반배송 무료배송·오늘출발 (리뷰 15,555건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 일반배송 무료배송·오늘출발 (리뷰 15,555건)"
+              },
+              {
+                "seller": "③ 무타공 책상 하단 선정리 거치대 트레이 [1개]",
+                "url": "https://www.coupang.com/vp/products/8691462716?itemId=25234613057&vendorItemId=95599597089",
+                "price": 11850,
+                "shipping": 0,
+                "delivered": 11850,
+                "verified": true,
+                "conditions": "길이 조절 무타공 멀티탭 거치 전선 정리함, 1개, 블랙 · 쿠팡 로켓배송 (와우 무료배송, 리뷰 921건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 로켓배송 (와우 무료배송, 리뷰 921건)"
+              },
+              {
+                "seller": "④ 배선 정리 쫄대/몰딩 화이트 [1세트 6개입]",
+                "url": "https://www.coupang.com/vp/products/151389799?itemId=28303700381&vendorItemId=95256433223",
+                "price": 5260,
+                "shipping": 0,
+                "delivered": 5260,
+                "verified": true,
+                "conditions": "리빙포올 사각 전선몰딩 3호, 백색, 6개 · 쿠팡 로켓배송 (와우 무료배송·새벽도착, 리뷰 7,497건)",
+                "checkedAt": "2026-12-22",
+                "statusLabel": "쿠팡 로켓배송 (와우 무료배송·새벽도착, 리뷰 7,497건)"
+              }
+            ],
             "fitGuide": "선을 숨기는 핵심은 '딱 맞는 길이 + 걸레받이 몰딩 + 책상 하단/소파 뒤 숨김'입니다.",
-            "comparisonStatus": "콘센트 실측 기반 길이 설계 완료",
-            "researchCheckedAt": "2026-11-24",
-            "priceCheckedAt": "2026-11-24",
-            "purchaseNote": "입주 직전 에어컨 콘센트 위치만 최종 확인 후 쿠팡 로켓 일괄 구매 권장.",
-            "buyLinkLabel": "쿠팡 멀티탭 검색",
-            "buyUrl": "https://www.coupang.com/np/search?q=3m+%EA%B0%9C%EB%B3%84%EC%8A%A4%EC%9C%84%EC%B9%98+%EB%A9%80%ED%8B%B0%ED%83%AD+6%EA%B5%AC",
+            "comparisonStatus": "4종 전 품목 쿠팡 로켓/무료배송 직링크 확정 (합계 65,870원)",
+            "researchCheckedAt": "2026-12-22",
+            "priceCheckedAt": "2026-12-22",
+            "purchaseNote": "입주 당일 에어컨 콘센트 높이만 확인 후 위 4개 직링크로 한 번에 주문. 화장실 습기 구역 직접 노출 시 방수커버 추가 권장.",
+            "buyLinkLabel": "써지오 6구 3m 쿠팡 로켓 보기",
+            "buyUrl": "https://www.coupang.com/vp/products/7046278942?itemId=17438348815&vendorItemId=3061670973",
             "preferredStore": "쿠팡",
-            "preferredUrl": "https://www.coupang.com/np/search?q=3m+%EA%B0%9C%EB%B3%84%EC%8A%A4%EC%9C%84%EC%B9%98+%EB%A9%80%ED%8B%B0%ED%83%AD+6%EA%B5%AC",
-            "urlKind": "search",
+            "preferredUrl": "https://www.coupang.com/vp/products/7046278942?itemId=17438348815&vendorItemId=3061670973",
+            "urlKind": "product",
             "deliveryTime": "로켓배송 1~2일",
             "unattendedDelivery": "문앞 수령 가능",
             "unattendedType": "parcel",
@@ -4416,7 +4894,8 @@ window.ZZEE_HOME_DATA = {
             "orderTimingLabel": "입주 3일 전 주문 (D-3)",
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O"
+            "unattShort": "문앞 수령 O",
+            "priceSourceUrl": "https://www.coupang.com/vp/products/7046278942?itemId=17438348815&vendorItemId=3061670973"
           }
         ]
       },
@@ -4491,7 +4970,7 @@ window.ZZEE_HOME_DATA = {
         "label": "빈티지 하운드투스 워셔블 러그 · 바이빔 포레스트그린 (150×200)",
         "kind": "cart",
         "selected": true,
-        "defaultOption": "rugroom-leo-forestgreen-150x200",
+        "defaultOption": "bybeam-houndstooth-forestgreen-150x200",
         "notes": "채도 낮은 빈티지 하운드투스 단모 워셔블(포레스트그린 150×200cm). 월넛 가구·코듀로이 소파와 톤온톤 매칭, 소파로 밟아 고정하고 듀블 회전의자와 60cm+ 이격.",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
@@ -4643,53 +5122,370 @@ window.ZZEE_HOME_DATA = {
         "id": "handy24",
         "category": "냄비·팬",
         "brand": "락앤락",
-        "name": "핸디 IH 프라이팬",
-        "size": "24cm · CAF2410",
-        "role": "매일 쓰는 코팅팬",
-        "price": 15120,
+        "name": "슈트 IH 스텐 프라이팬 24cm (KCA 우수 브랜드 · 6후보 비교)",
+        "size": "24cm · CSF2420",
+        "role": "매일 쓰는 논스틱 코팅팬 (KCA 2023 연계 6종 비교)",
+        "price": 46900,
         "qty": 1,
         "qtyLabel": "1개",
-        "url": "https://www.coupang.com/vp/products/9439992274?itemId=28076546174&vendorItemId=93720099838",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/09/30/17/8/93e1a6d0-3f34-40fa-82c2-2caa11f4a837.jpg",
+        "url": "https://brand.naver.com/locknlock/products/10452671596",
+        "shopLabel": "네이버 락앤락 공식몰",
+        "image": "./assets/kitchen/locknlock_suit_sten_24.jpg",
         "status": "selected",
+        "include": true,
+        "defaultOption": "locknlock-suit-sten-24",
         "specs": [
-          "알루미늄",
-          "논스틱",
-          "IH 가능",
-          "리뷰 520개"
+          "외부 304 브러시드 스텐",
+          "올스텐 손잡이 · 리벳리스",
+          "IH·가스·하이라이트",
+          "KCA ★★★ 브랜드"
         ],
-        "priceLabel": "WOW 쿠폰 적용가",
-        "priceNote": "쿠폰 1,680원 · 쿠폰 전 역산 16,800원",
-        "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
-        "verification": "2026.10.06 상품 화면 직접 확인. 회원·쿠폰·배송 혜택은 결제 조건에 따라 달라질 수 있습니다.",
-        "reason": "기존에 고른 24cm 핸디 프라이팬을 유지. 계란·소량 볶음·구이용.",
-        "watch": "쿠폰 전 역산액은 비회원 결제 확인가가 아닙니다. 24cm 시험 결과를 웍에 확대하지 않습니다."
+        "priceLabel": "네이버 공식몰 표시가",
+        "priceNote": "기본값: 락앤락 슈트 IH 스텐(외부 304 스텐 0티어) · 모달에서 도루코/ELO/모던하우스/즈윌링/핸디 1클릭 전환!",
+        "shipping": "무료배송 (3만원↑ 무료 · 락앤락 공식몰)",
+        "verification": "2026-12-22 한국소비자원 2023 철수세미 10kg 3,000회 시험(PDF 검증) 기반 5종 디자인 후보 + 기존 핸디 실가격 검증 완료.",
+        "reason": "외부 304 브러시드 스테인리스 바디 + 원통형 올스텐 손잡이 + 내부 리벳리스 논스틱으로 올스텐 주방과 이질감 0%. 가성비·N배송을 원하면 도루코 웨이브온(31,900원)이나 KCA 직접 시험 ★★★ ELO(26,800원)로 1클릭 전환하세요.",
+        "watch": "KCA ★★★ 직접 시험 모델은 ELO 뉴웨이브·즈윌링 마르퀴나·락앤락 핸디이며, 슈트/웨이브온/써모가드는 동일 우수 브랜드의 디자인 라인입니다.",
+        "sources": [
+          {
+            "label": "한국소비자원 2023 프라이팬 시험 카드뉴스",
+            "url": "https://www.kca.go.kr/home/sub.do?menukey=4004&mode=view&no=1003438730"
+          },
+          {
+            "label": "한국소비자원 공식 보도자료",
+            "url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1003437619"
+          }
+        ],
+        "options": [
+          {
+            "id": "locknlock-suit-sten-24",
+            "optionTag": "추천 1 · 스텐주방 0티어",
+            "optionTitle": "락앤락 슈트 스텐 24",
+            "optionPrice": "46,900원 (무배)",
+            "brand": "락앤락",
+            "name": "슈트 IH 스텐 프라이팬 24cm",
+            "size": "24cm · CSF2420",
+            "price": 46900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://brand.naver.com/locknlock/products/10452671596",
+            "shopLabel": "네이버 락앤락 공식몰",
+            "image": "./assets/kitchen/locknlock_suit_sten_24.jpg",
+            "specs": [
+              "외부 304 브러시드 스텐",
+              "올스텐 손잡이 · 리벳리스",
+              "IH·가스·하이라이트",
+              "평점 4.71"
+            ],
+            "priceLabel": "네이버 공식몰 표시가",
+            "priceNote": "28cm 웍(55,100원)과 세트 102,000원 · 무료배송",
+            "shipping": "무료배송 (락앤락 공식 브랜드스토어)",
+            "reason": "외부 304 브러시드 스테인리스 바디 + 원통형 올스텐 손잡이 + 내부 리벳 없는 더블 스팟 웰딩 + 매트 차콜 오일락킹 논스틱 내면. 스테인리스 위주 주방과 이질감 0%.",
+            "watch": "KCA ★★★ 브랜드(락앤락) 상위 라인이나 직접 시험 모델은 아님. 스텐 바디 특성상 무게감 있음, 식세기 미권장."
+          },
+          {
+            "id": "dorco-waveon-sandblack-24",
+            "optionTag": "추천 2 · N배송 베스트",
+            "optionTitle": "도루코 웨이브온 24",
+            "optionPrice": "31,900원 (오늘배송)",
+            "brand": "도루코",
+            "name": "웨이브온 IH 프라이팬 24cm · 샌드블랙",
+            "size": "24cm · 샌드블랙",
+            "price": 31900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://brand.naver.com/dorco/products/13633817495",
+            "shopLabel": "네이버 도루코 N배송",
+            "image": "./assets/kitchen/dorco_waveon_sandblack_24.jpg",
+            "specs": [
+              "무광 샌드블랙 + 실버 림",
+              "리벳리스",
+              "네이버 오늘배송 무배",
+              "리뷰 587 · 4.75"
+            ],
+            "priceLabel": "네이버 N배송 표시가",
+            "priceNote": "28cm 궁중팬(35,900원)과 세트 67,800원 · 무료배송",
+            "shipping": "무료배송 · 네이버 오늘배송 (본사 직영)",
+            "reason": "무광 샌드블랙(실리뷰상 딥 차콜/네이비 기운) 바디 + 얇은 실버 메탈 림 라인 + 곡선형 일체감 매트블랙 손잡이 + 내부 리벳 없는 스폿 몰딩.",
+            "watch": "KCA ★★★ 브랜드(도루코) 최신 디자인 라인(직접 시험 모델은 퓨어 라이트). 가볍고 리뷰 587건으로 검증 풍부."
+          },
+          {
+            "id": "elo-newwave-24",
+            "optionTag": "KCA 직접 ★★★ · 올블랙",
+            "optionTitle": "ELO 뉴웨이브 24 웍",
+            "optionPrice": "26,800원 (쿠팡)",
+            "brand": "ELO",
+            "name": "뉴웨이브 IH 24cm 웍 (KCA 직접 ★★★)",
+            "size": "24cm 웍 · 리벳리스",
+            "price": 26800,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/8389647376?itemId=24250526385&vendorItemId=91267451714",
+            "secondary": {
+              "label": "다나와 최저가 19,890원~",
+              "url": "https://prod.danawa.com/info/?pcode=99130550"
+            },
+            "shopLabel": "쿠팡 직링크",
+            "image": "./assets/kitchen/elo_newwave_pan.jpg",
+            "specs": [
+              "KCA 직접 시험 ★★★",
+              "10kg 철수세미 3천회 통과",
+              "올매트 블랙 · 리벳리스",
+              "만수용량 2위"
+            ],
+            "priceLabel": "쿠팡 확인가 (다나와 19,890원~)",
+            "priceNote": "24cm 평면팬 단품 품귀로 현재 24cm 웍 유통 중심 · 28cm 웍과 합계 56,700원",
+            "shipping": "판매처별 배송비 결제창 확인",
+            "reason": "장식·우드·컬러 일절 없는 무광 올블랙 일체형 바디 + 브러시드 실버 칼라 포인트의 직선형 매트 블랙 핸들 + 내부 리벳 없음(스위스 ILAG 논스틱). (KCA 2023 직접 ★★★ 검증 모델!)",
+            "watch": "현재 24cm 평면 프라이팬 단품 재고가 드물어 24cm 웍 링크로 연결됨."
+          },
+          {
+            "id": "mh-thermoguard-24",
+            "optionTag": "가성비 · 미니멀 차콜",
+            "optionTitle": "모던하우스 써모가드 24",
+            "optionPrice": "19,900원 (공식)",
+            "brand": "모던하우스",
+            "name": "써모가드 넌스틱 IH 프라이팬 24cm · 차콜",
+            "size": "24cm · 무광 차콜",
+            "price": 19900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://brand.naver.com/modernhouse/products/13268681706",
+            "shopLabel": "네이버 모던하우스 공식몰",
+            "image": "./assets/kitchen/mh_thermoguard_24.jpg",
+            "specs": [
+              "무광 차콜 원톤",
+              "리벳리스 · 플랫핸들",
+              "24+28 합 45,800원 무배",
+              "KCA ★★★ 브랜드"
+            ],
+            "priceLabel": "네이버 공식몰 표시가",
+            "priceNote": "28cm 웍(25,900원)과 합구매 시 45,800원으로 4만원↑ 무료배송 충족!",
+            "shipping": "3,000원 (4만원↑ 무료배송)",
+            "reason": "점박이 패턴·유채색·내부 리벳이 전혀 없는 무광 다크 차콜/그래파이트 원톤 + 직선형 플랫 핸들. 스텐 상판과 완벽히 어우러지는 북유럽 미니멀 무드.",
+            "watch": "신제품군이라 리뷰 수(2건) 적음. KCA 직접 시험 모델(레인포레스트)과 별도 라인."
+          },
+          {
+            "id": "zwilling-marquina-24",
+            "optionTag": "KCA 직접 ★★★ · 이탈리아",
+            "optionTitle": "즈윌링 마르퀴나 24",
+            "optionPrice": "56,440원 (다나와)",
+            "brand": "즈윌링",
+            "name": "마르퀴나 플러스 프라이팬 24cm (KCA 직접 ★★★)",
+            "size": "24cm · HK66319-246 · 1,009g",
+            "price": 56440,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://prod.danawa.com/info/?pcode=101673056",
+            "shopLabel": "다나와 최저가 (53,620~59,000원)",
+            "image": "./assets/kitchen/zwilling_marquina_24.jpg",
+            "specs": [
+              "KCA 직접 시험 ★★★",
+              "이탈리아 제조",
+              "마테오 툰 디자인",
+              "4겹 그라니트 코팅"
+            ],
+            "priceLabel": "다나와 확인가 (현대Hmall 59,000원 무배)",
+            "priceNote": "롯데홈쇼핑 53,620~56,440원 / 현대Hmall 59,000원 무료배송",
+            "shipping": "무료배송 (현대Hmall 59,000원 기준)",
+            "reason": "이탈리아 산업디자이너 마테오 툰 & 안토니오 로드리게즈 협업. 매트 블랙+미세 그라니트 4겹 코팅 + 실버 메탈 캡 포인트의 인체공학적 매트 블랙 쿨핸들 + 리벳리스 내면. (KCA 2023 직접 ★★★ 검증)",
+            "watch": "1,009g으로 13종 중 가장 무겁고, 28cm 웍 정상가 국내 재고가 드물어 24cm 단품 추천."
+          },
+          {
+            "id": "locknlock-handy-24",
+            "optionTag": "기존 기준 · KCA 직접 ★★★",
+            "optionTitle": "락앤락 핸디 24 (기존)",
+            "optionPrice": "15,120원 (쿠팡)",
+            "brand": "락앤락",
+            "name": "핸디 IH 프라이팬 24cm (기존 · KCA 직접 ★★★)",
+            "size": "24cm · CAF2410",
+            "price": 15120,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/9439992274?itemId=28076546174&vendorItemId=93720099838",
+            "shopLabel": "쿠팡 직링크",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/09/30/17/8/93e1a6d0-3f34-40fa-82c2-2caa11f4a837.jpg",
+            "specs": [
+              "KCA 직접 시험 ★★★",
+              "알루미늄",
+              "논스틱",
+              "IH 가능",
+              "리뷰 520개"
+            ],
+            "priceLabel": "WOW 쿠폰 적용가",
+            "priceNote": "쿠폰 1,680원 · 쿠폰 전 역산 16,800원",
+            "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
+            "reason": "기존 선택 모델(가성비 15,120원 · KCA 직접 ★★★). 디자인 업그레이드 전 가격 비교 기준선으로 유지.",
+            "watch": "쿠폰 전 역산액은 비회원 결제 확인가가 아닙니다. 24cm 시험 결과를 웍에 확대하지 않습니다."
+          }
+        ]
       },
       {
         "id": "handy28",
         "category": "냄비·팬",
         "brand": "락앤락",
-        "name": "핸디 IH 웍·궁중팬",
-        "size": "28cm · CAW2810",
-        "role": "넉넉한 볶음팬",
-        "price": 18000,
+        "name": "슈트 IH 스텐 웍 28cm (KCA 우수 브랜드 · 5후보 비교)",
+        "size": "28cm · CSW2820",
+        "role": "넉넉한 볶음팬·궁중팬 (5종 디자인 비교)",
+        "price": 55100,
         "qty": 1,
         "qtyLabel": "1개",
-        "url": "https://www.coupang.com/vp/products/2116918474?itemId=2381986983&vendorItemId=93720099753",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/09/30/17/3/5ff867ae-1cd8-498b-b076-90a040cbada4.jpg",
+        "url": "https://brand.naver.com/locknlock/products/10452671863",
+        "shopLabel": "네이버 락앤락 공식몰",
+        "image": "./assets/kitchen/locknlock_suit_sten_wok28.jpg",
         "status": "selected",
+        "include": true,
+        "defaultOption": "locknlock-suit-sten-28",
         "specs": [
-          "28cm",
-          "IH 가능",
-          "논스틱",
-          "리뷰 71개"
+          "외부 304 브러시드 스텐",
+          "올스텐 손잡이 · 리벳리스",
+          "IH·가스·하이라이트",
+          "평점 4.89 · 리뷰 54"
         ],
-        "priceLabel": "WOW 쿠폰 적용가",
-        "priceNote": "쿠폰 900원 · 쿠폰 전 역산 18,900원",
-        "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
-        "verification": "2026.10.06 상품 화면 직접 확인. 회원·쿠폰·배송 혜택은 결제 조건에 따라 달라질 수 있습니다.",
-        "reason": "쿠팡에서 정확한 핸디 IH 28cm 웍을 확인. 2–3인분 볶음과 양념 조리용으로 유지.",
-        "watch": "식기세척기 사용 불가로 표시됩니다."
+        "priceLabel": "네이버 공식몰 표시가",
+        "priceNote": "기본값: 락앤락 슈트 IH 스텐 웍 28cm · 모달에서 도루코/ELO/모던하우스/기존 핸디 1클릭 전환!",
+        "shipping": "무료배송 (3만원↑ 무료 · 락앤락 공식몰)",
+        "verification": "2026-12-22 네이버 공식 브랜드스토어·다나와 실가격·사진 검증 완료.",
+        "reason": "24cm 슈트 스텐 팬과 완벽한 세트를 이루는 28cm 외부 304 스텐 웍(리뷰 54건 · 평점 4.89). 가성비·N배송을 원하면 도루코 웨이브온(35,900원)이나 모던하우스 써모가드(25,900원)로 전환하세요.",
+        "watch": "KCA 2023 시험은 24cm 프라이팬 기준이므로 28cm 웍에 직접 시험 결과를 확대 해석하지 않고 브랜드·동일 라인 참고로 활용합니다.",
+        "sources": [
+          {
+            "label": "한국소비자원 2023 프라이팬 시험 카드뉴스",
+            "url": "https://www.kca.go.kr/home/sub.do?menukey=4004&mode=view&no=1003438730"
+          }
+        ],
+        "options": [
+          {
+            "id": "locknlock-suit-sten-28",
+            "optionTag": "추천 1 · 스텐주방 0티어",
+            "optionTitle": "락앤락 슈트 스텐 웍28",
+            "optionPrice": "55,100원 (무배)",
+            "brand": "락앤락",
+            "name": "슈트 IH 스텐 웍 28cm",
+            "size": "28cm · CSW2820",
+            "price": 55100,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://brand.naver.com/locknlock/products/10452671863",
+            "shopLabel": "네이버 락앤락 공식몰",
+            "image": "./assets/kitchen/locknlock_suit_sten_wok28.jpg",
+            "specs": [
+              "외부 304 브러시드 스텐",
+              "리벳리스 · 오일락킹",
+              "IH·가스·하이라이트",
+              "평점 4.89 · 리뷰 54"
+            ],
+            "priceLabel": "네이버 공식몰 표시가",
+            "priceNote": "24cm(46,900원)와 세트 102,000원 · 무료배송",
+            "shipping": "무료배송 (락앤락 공식 브랜드스토어)",
+            "reason": "외부 304 브러시드 스테인리스 바디 + 원통형 올스텐 손잡이 + 내부 리벳 없는 더블 스팟 웰딩 + 매트 차콜 오일락킹 논스틱 내면. 스테인리스 위주 주방과 이질감 0%.",
+            "watch": "스텐 바디 특성상 무게감 있음, 식세기 미권장."
+          },
+          {
+            "id": "dorco-waveon-sandblack-28",
+            "optionTag": "추천 2 · N배송 베스트",
+            "optionTitle": "도루코 웨이브온 웍28",
+            "optionPrice": "35,900원 (오늘배송)",
+            "brand": "도루코",
+            "name": "웨이브온 IH 궁중팬 28cm · 샌드블랙",
+            "size": "28cm · 샌드블랙",
+            "price": 35900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://brand.naver.com/dorco/products/13633880603",
+            "shopLabel": "네이버 도루코 N배송",
+            "image": "./assets/kitchen/dorco_waveon_sandblack_wok28.jpg",
+            "specs": [
+              "무광 샌드블랙 + 실버 림",
+              "리벳리스",
+              "네이버 오늘배송 무배",
+              "리뷰 211 · 4.81"
+            ],
+            "priceLabel": "네이버 N배송 표시가",
+            "priceNote": "24cm(31,900원)와 세트 67,800원 · 무료배송",
+            "shipping": "무료배송 · 네이버 오늘배송 (본사 직영)",
+            "reason": "무광 샌드블랙(실리뷰상 딥 차콜/네이비 기운) 바디 + 얇은 실버 메탈 림 라인 + 곡선형 일체감 매트블랙 손잡이 + 내부 리벳 없는 스폿 몰딩.",
+            "watch": "28cm 궁중팬은 다소 묵직한 편, 리뷰 211건 4.81 검증."
+          },
+          {
+            "id": "elo-newwave-28",
+            "optionTag": "KCA ★★★ 라인 · 올블랙",
+            "optionTitle": "ELO 뉴웨이브 웍28",
+            "optionPrice": "29,900원 (다나와)",
+            "brand": "ELO",
+            "name": "뉴웨이브 IH 웍 28cm",
+            "size": "28cm · 리벳리스",
+            "price": 29900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://prod.danawa.com/info/?pcode=101681792",
+            "shopLabel": "다나와 (쿠팡 29,900 · 옥션 27,560)",
+            "image": "./assets/kitchen/elo_newwave_wok.jpg",
+            "specs": [
+              "KCA ★★★ 동일 라인",
+              "올매트 블랙 · 리벳리스",
+              "스위스 ILAG 논스틱",
+              "2~3만원대 가성비"
+            ],
+            "priceLabel": "쿠팡/다나와 확인가",
+            "priceNote": "옥션 27,560원 / G마켓 29,570원 / 쿠팡 29,900원",
+            "shipping": "판매처별 배송비 결제창 확인",
+            "reason": "장식·우드·컬러 일절 없는 무광 올블랙 일체형 바디 + 브러시드 실버 칼라 포인트의 직선형 매트 블랙 핸들 + 내부 리벳 없음(스위스 ILAG 논스틱).",
+            "watch": "판매처별 배송 조건 결제 전 확인."
+          },
+          {
+            "id": "mh-thermoguard-28",
+            "optionTag": "가성비 · 미니멀 차콜",
+            "optionTitle": "모던하우스 써모가드 웍28",
+            "optionPrice": "25,900원 (공식)",
+            "brand": "모던하우스",
+            "name": "써모가드 넌스틱 IH 깊은 웍팬 28cm · 차콜",
+            "size": "28cm · 무광 차콜",
+            "price": 25900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://brand.naver.com/modernhouse/products/13268680688",
+            "shopLabel": "네이버 모던하우스 공식몰",
+            "image": "./assets/kitchen/mh_thermoguard_wok28.jpg",
+            "specs": [
+              "무광 차콜 원톤",
+              "리벳리스 · 플랫핸들",
+              "24+28 합 45,800원 무배",
+              "평점 5.0"
+            ],
+            "priceLabel": "네이버 공식몰 표시가",
+            "priceNote": "24cm(19,900원)와 합구매 시 45,800원 무료배송!",
+            "shipping": "3,000원 (4만원↑ 무료배송)",
+            "reason": "점박이 패턴·유채색·내부 리벳이 전혀 없는 무광 다크 차콜/그래파이트 원톤 + 직선형 플랫 핸들. 스텐 상판과 완벽히 어우러지는 북유럽 미니멀 무드.",
+            "watch": "신제품군(리뷰 5건). 하이라이트 호환 여부는 상세 추가 확인 권장."
+          },
+          {
+            "id": "locknlock-handy-28",
+            "optionTag": "기존 기준 · 최저가",
+            "optionTitle": "락앤락 핸디 웍28 (기존)",
+            "optionPrice": "18,000원 (쿠팡)",
+            "brand": "락앤락",
+            "name": "핸디 IH 웍·궁중팬 28cm (기존 기준)",
+            "size": "28cm · CAW2810",
+            "price": 18000,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/2116918474?itemId=2381986983&vendorItemId=93720099753",
+            "shopLabel": "쿠팡 직링크",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/09/30/17/3/5ff867ae-1cd8-498b-b076-90a040cbada4.jpg",
+            "specs": [
+              "28cm",
+              "IH 가능",
+              "논스틱",
+              "리뷰 71개"
+            ],
+            "priceLabel": "WOW 쿠폰 적용가",
+            "priceNote": "쿠폰 900원 · 쿠폰 전 역산 18,900원",
+            "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
+            "reason": "기존 선택 모델(18,000원 최저가 기준선).",
+            "watch": "식기세척기 사용 불가로 표시됩니다."
+          }
+        ]
       },
       {
         "id": "sukiyaki26",
@@ -4921,28 +5717,30 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "ladle",
         "category": "조리도구",
-        "brand": "네오플램",
-        "name": "실리콘 국자",
-        "size": "약 29cm · 1059786",
-        "role": "국·찌개 덜기",
-        "price": 2000,
+        "brand": "키친블루밍",
+        "name": "스텐304 일체형 유광 국자",
+        "size": "올스텐 304 일체형",
+        "role": "국·찌개 덜기 (스텐 냄비·스키야키팬 전용)",
+        "price": 13400,
         "qty": 1,
         "qtyLabel": "1개",
-        "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1059786",
-        "image": "https://cdn.daisomall.co.kr/file/resize/PD/20241016/thumbnail/850/FC3ViAHUqUYLMUYEQNAA1059786_00_00FC3ViAHUqUYLMUYEQNAA.jpg",
+        "url": "https://www.coupang.com/vp/products/7591962401?itemId=20023951178&vendorItemId=87305363986",
+        "shopLabel": "쿠팡픽 · 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2023/09/27/11/5/9e1da115-ddea-49d9-b4fb-bcce8c27a673.jpg",
         "status": "selected",
+        "include": true,
         "specs": [
-          "외부 실리콘·내부 나일론",
-          "내열 220°C",
-          "리뷰 1,140개"
+          "SUS304 일체형",
+          "이음새 0% 위생",
+          "쿠팡픽 · 로켓배송",
+          "리뷰 620개"
         ],
-        "priceLabel": "다이소몰 상품가",
-        "priceNote": "",
-        "shipping": "다이소 묶음배송 조건 적용",
-        "verification": "다이소몰 직접 확인. 길이 약29cm±3mm, 내냉-20°C/내열220°C. 열탕소독·식기세척기 사용 가능 표기.",
-        "shopLabel": "지정 구매처 · 다이소몰",
-        "reason": "뒤집개와 같은 네오플램 조리도구로 맞춥니다.",
-        "watch": "택배 일시품절. 매장픽업·오늘배송 표시는 있으나 지역별 재고 확인 필요."
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "기존 다이소 네오플램 실리콘 국자(2,000원 택배 품절) 대체",
+        "shipping": "쿠팡 로켓배송 (와우 무료배송)",
+        "verification": "2026-12-22 쿠팡 라이브 확인 (리뷰 620건 · 쿠팡픽 로켓배송).",
+        "reason": "기존 다이소 국자 택배 일시품절 + 보유 냄비(스키야키팬·하로로 편수냄비)가 전부 스텐이라 이음새 없는 304 올스텐 일체형 국자가 위생·미니멀 톤에 완벽합니다.",
+        "watch": "논스틱 코팅팬(24·28cm) 내부를 강하게 긁지 말고 스텐 냄비·국물용으로 사용하세요."
       },
       {
         "id": "scraper",
@@ -5078,6 +5876,157 @@ window.ZZEE_HOME_DATA = {
         "watch": "쿠팡에서 동일 품번의 검증된 현재 판매가를 확보하지 못해 공식가로 계산했습니다."
       },
       {
+        "id": "hidden-knife-rack",
+        "category": "칼·도마",
+        "brand": "바겐슈타이거",
+        "name": "무타공 습기차단 스텐304 나이프 랙 (문안쪽 숨김)",
+        "size": "하부장 문안쪽 · 무타공",
+        "role": "주방 진입 시 칼 100% 비노출 숨김 칼꽂이",
+        "price": 15600,
+        "qty": 1,
+        "qtyLabel": "1개",
+        "url": "https://www.coupang.com/vp/products/9251286530?itemId=27363929362&vendorItemId=94329959766",
+        "secondary": {
+          "label": "네이버 공식몰 (29,900원 참고)",
+          "url": "https://brand.naver.com/wagensteiger/products/12793433881"
+        },
+        "shopLabel": "쿠팡 로켓 · BEST AWARDS",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/136244099576495-1a09ece3-81ef-4035-9e5d-703bd20624ca.jpg",
+        "status": "proposed",
+        "include": true,
+        "defaultOption": "wagensteiger-door-rack",
+        "specs": [
+          "노출 0% · 조리대 0%",
+          "SUS304 스텐",
+          "무타공 · 분리세척",
+          "쿠팡 BEST AWARDS"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "네이버 공식몰 33,400원(배송 포함) 대비 쿠팡 로켓 15,600원으로 17,800원 절감 · 아래 4종 후보 전환 가능",
+        "shipping": "쿠팡 로켓배송 (와우 무료배송)",
+        "verification": "2026-12-22 쿠팡 로켓 BEST AWARDS 실확인 (리뷰 101개). 오픈 와이어 칼블럭은 칼날 노출로 제외.",
+        "reason": "현관문을 열고 주방에 들어왔을 때 칼이 아예 보이지 않는 하부장 문 안쪽 무타공 스텐304 랙. 기존 바겐슈타이거 스키야키팬과 스텐 톤까지 통일됩니다.",
+        "watch": "문 안쪽 부착 전 알코올 탈지 + 3M 강력 양면테이프 보강 권장. 문 닫을 때 내부 선반 간섭 및 IKEA 365+(총장 34cm)·잘라 가위 폭 사전 확인.",
+        "options": [
+          {
+            "id": "wagensteiger-door-rack",
+            "optionTag": "1순위 A · BEST AWARDS",
+            "optionTitle": "바겐슈타이거 문안쪽",
+            "optionPrice": "15,600원 (로켓)",
+            "brand": "바겐슈타이거",
+            "name": "무타공 습기차단 스텐304 나이프 랙",
+            "size": "하부장 문안쪽 · 무타공",
+            "price": 15600,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/9251286530?itemId=27363929362&vendorItemId=94329959766",
+            "secondary": {
+              "label": "네이버 공식몰 참고",
+              "url": "https://brand.naver.com/wagensteiger/products/12793433881"
+            },
+            "shopLabel": "쿠팡 로켓 · BEST AWARDS",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/136244099576495-1a09ece3-81ef-4035-9e5d-703bd20624ca.jpg",
+            "specs": [
+              "노출 0% · 조리대 0%",
+              "SUS304 스텐",
+              "분리세척 · 통풍슬롯",
+              "리뷰 101개"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "공식몰 33,400원 대비 17,800원 저렴",
+            "shipping": "쿠팡 로켓배송 (와우 무료배송)",
+            "reason": "주방 진입 시 칼 노출 0% + 조리대 점유 0% + SUS304 분리 세척 구조.",
+            "watch": "3M 양면테이프 보강 및 문 닫힘 시 내부 선반 간섭 체크."
+          },
+          {
+            "id": "semele-slim-door-rack",
+            "optionTag": "1순위 A 대안 · 초슬림",
+            "optionTitle": "SEMELE 초슬림 실버",
+            "optionPrice": "17,200원 (로켓)",
+            "brand": "SEMELE",
+            "name": "초슬림 무타공 싱크대문 부착형 칼거치대 · 실버",
+            "size": "초슬림 · 문안쪽 무타공",
+            "price": 17200,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/9742380022?itemId=29161208958&vendorItemId=96086292172",
+            "shopLabel": "쿠팡픽 · 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/5b4f/0a5d89cdef69512e3bd58541ef40cbd3d1a1fdd1148514f69046c809bc3f.png",
+            "specs": [
+              "노출 0% · 조리대 0%",
+              "초슬림 두께",
+              "헤어라인 실버",
+              "리뷰 63개"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "쿠팡픽 · 얇은 두께로 하부장 선반 간섭 최소화",
+            "shipping": "쿠팡 로켓배송",
+            "reason": "하부장 문 안쪽과 내부 선반 간격이 좁을 때 유리한 초슬림 헤어라인 실버.",
+            "watch": "부착 전 문 안쪽 유분 제거 필수."
+          },
+          {
+            "id": "monacoolive-drawer-tray",
+            "optionTag": "1순위 B · 서랍 내부",
+            "optionTitle": "모나코올리브 서랍형",
+            "optionPrice": "4,920원 (로켓)",
+            "brand": "모나코올리브",
+            "name": "뉴얼 서랍형 칼꽂이 · 그레이 (2단 슬림)",
+            "size": "서랍 내부 · 설치 0초",
+            "price": 4920,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/4867188839?itemId=6319530245&vendorItemId=73614984289",
+            "secondary": {
+              "label": "초저가 대안 스토리빙 (3,400원)",
+              "url": "https://www.coupang.com/vp/products/7925189865?itemId=21785664746&vendorItemId=94200374173"
+            },
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/724386317611562-b5b28b3d-3211-4606-808f-6460a407ac88.jpg",
+            "specs": [
+              "노출 0% · 조리대 0%",
+              "부착 불필요",
+              "2단 안전 수납",
+              "리뷰 519개"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "싱크대 서랍이 있다면 부착·타공 없이 0초 설치 (4,920원)",
+            "shipping": "쿠팡 로켓배송 (와우 무료배송)",
+            "reason": "접착 부담 0%로 서랍 안에 칼날을 아래로 눕혀 안전하게 완전 은닉.",
+            "watch": "싱크대 서랍 내부 앞뒤 길이 ≥ 36cm(IKEA 365+ 총장 34cm) 실측 필수."
+          },
+          {
+            "id": "ilan-opaque-counter-box",
+            "optionTag": "2순위 · 상판 불투명 올스텐",
+            "optionTitle": "일안 불투명 스텐 칼보관함",
+            "optionPrice": "10,920원 (배송포함)",
+            "brand": "일안",
+            "name": "불투명 사각 올스텐 칼보관함 (칼날 100% 차폐)",
+            "size": "약 11×11cm · 상판 거치",
+            "price": 10920,
+            "qty": 1,
+            "qtyLabel": "1개 (배송비 3,000원 포함)",
+            "url": "https://smartstore.naver.com/dlfdks_recommend/products/13118768920",
+            "secondary": {
+              "label": "네이버 가격비교 카탈로그",
+              "url": "https://search.shopping.naver.com/catalog/62307777100"
+            },
+            "shopLabel": "네이버 스마트스토어",
+            "image": "https://shopping-phinf.pstatic.net/main_6230777/62307777100.20261121150041.jpg?type=f640",
+            "specs": [
+              "칼날 노출 0%",
+              "사면 밀폐 헤어라인 스텐",
+              "무설치 상판형",
+              "오늘출발"
+            ],
+            "priceLabel": "네이버 배송 포함가",
+            "priceNote": "상품 7,920원 + 배송 3,000원 = 10,920원",
+            "shipping": "네이버 오늘출발 (배송비 3,000원 포함 계산)",
+            "reason": "문 안쪽 부착이나 서랍 수납이 불가할 때 선택하는 불투명 사각 올스텐 케이스.",
+            "watch": "칼날은 100% 가려지나 손잡이 상단이 보이고 90×50 상판 구석을 소폭 점유합니다."
+          }
+        ]
+      },
+      {
         "id": "acacia",
         "category": "칼·도마",
         "brand": "IKEA",
@@ -5156,52 +6105,302 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "container500",
         "category": "보관·전자레인지",
-        "brand": "락앤락",
-        "name": "스텐 스테커블 · 소",
-        "size": "500mL × 4개",
-        "role": "스텐 보관용기",
-        "price": 25440,
+        "brand": "리빙글로리",
+        "name": "올스텐 찬통 정사각 500mL (뚜껑까지 100% 스텐)",
+        "size": "500mL × 2개입",
+        "role": "뚜껑까지 100% 올스텐 소형 보관용기",
+        "price": 31600,
         "qty": 1,
-        "qtyLabel": "1세트 · 총 4개",
-        "url": "https://www.coupang.com/vp/products/8062346305?itemId=22930195480&vendorItemId=89964572874",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/05/07/15/9/22eb205c-2f46-4a2a-a6b4-c963ad6fea16.png",
-        "status": "proposed",
+        "qtyLabel": "1세트 · 2개입 (개당 15,800원)",
+        "url": "https://www.coupang.com/vp/products/6953557122?itemId=22729562867&vendorItemId=89764904760",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/251710169728810-db9a3595-5548-47a2-92e2-9917ac37eda6.jpg",
+        "status": "selected",
+        "include": true,
+        "defaultOption": "livingglory-500-x2",
         "specs": [
-          "SUS304 본체",
-          "500mL",
-          "리뷰 2,288개"
+          "본체·뚜껑·클립 100% 올스텐",
+          "500mL × 2개입",
+          "쿠팡 로켓배송",
+          "리뷰 42개"
         ],
-        "priceLabel": "쿠팡 쿠폰 적용 표시가",
-        "priceNote": "쿠폰·회원 조건은 결제 전 확인",
-        "shipping": "화면상 무료배송 · 비회원 조건 재확인",
-        "reason": "반찬 소분용 500mL 네 개. 1L와 같은 락앤락 스테커블 라인으로 맞추는 추천 구성입니다.",
-        "verification": "2026.10.06 쿠팡 실제 상품·옵션 직접 확인.",
-        "watch": "SUS304 본체와 밀폐 패킹을 확인했습니다. 이 소형 라인의 뚜껑 전체를 올스텐으로 검증한 것은 아닙니다."
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "2세트(총 4개) 구매 시 63,200원 · 아래에서 아베라 POSCO 304 라인으로 1클릭 전환 가능",
+        "shipping": "쿠팡 로켓배송 무료배송 (와우 기준)",
+        "reason": "기존 락앤락(PP 플라스틱 뚜껑)을 폐기하고 본체·뚜껑·잠금클립까지 외부 플라스틱 0% 올스텐 찬통으로 업그레이드. 기존 7·8호와 100% 동일 국산 POSCO 304 통일을 원하면 아베라 옵션으로 전환하세요.",
+        "verification": "2026-12-22 Aside 라이브 상품·사진 육안 검증 완료 (뚜껑·잠금클립 100% 올스텐 확인).",
+        "watch": "리빙글로리는 상세페이지 STS304 세부 표기를 결제 전 재확인 권장. POSCO STS304 확정 국산은 아베라 옵션 선택.",
+        "options": [
+          {
+            "id": "livingglory-500-x2",
+            "optionTag": "추천 · 가성비 100% 올스텐",
+            "optionTitle": "리빙글로리 500mL ×2",
+            "optionPrice": "31,600원 (로켓)",
+            "brand": "리빙글로리",
+            "name": "올스텐 찬통 정사각 500mL (2개입)",
+            "size": "500mL × 2개입",
+            "price": 31600,
+            "qty": 1,
+            "qtyLabel": "1세트 · 2개입",
+            "url": "https://www.coupang.com/vp/products/6953557122?itemId=22729562867&vendorItemId=89764904760",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/251710169728810-db9a3595-5548-47a2-92e2-9917ac37eda6.jpg",
+            "specs": [
+              "본체·뚜껑·클립 100% 올스텐",
+              "500mL × 2개입",
+              "쿠팡 로켓배송",
+              "리뷰 42개"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "개당 15,800원 · 2세트(4개) 필요 시 수량 ×2 주문",
+            "shipping": "쿠팡 로켓배송 무료배송",
+            "reason": "본체·뚜껑·양옆 잠금클립까지 외부 플라스틱 0% 완전 올스텐 + 로켓배송 가성비 1위.",
+            "watch": "결제 전 상세페이지의 STS304 표기 여부 재확인 권장."
+          },
+          {
+            "id": "avera-no1-410-x2",
+            "optionTag": "국산 POSCO 304 · 1호",
+            "optionTitle": "아베라 1호 410mL ×2",
+            "optionPrice": "43,800원 (네이버)",
+            "brand": "아베라",
+            "name": "포스코304 올스텐 사각 1호 (410mL ×2)",
+            "size": "410mL × 2개",
+            "price": 21900,
+            "qty": 2,
+            "qtyLabel": "2개 (개당 21,900원)",
+            "url": "https://smartstore.naver.com/avera/products/8457206285",
+            "secondary": {
+              "label": "쿠팡 1호 2개입 (44,000원)",
+              "url": "https://www.coupang.com/vp/products/8300322965?itemId=23992681996&vendorItemId=90994439942"
+            },
+            "shopLabel": "네이버 아베라 공식몰",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/6e3b5eca-25af-4b52-bce7-ce973aa7bf31_fixing_v2.png",
+            "specs": [
+              "국산 POSCO STS304",
+              "뚜껑까지 올스텐",
+              "7·8호 동일 라인",
+              "평점 4.79 · 리뷰 1,420"
+            ],
+            "priceLabel": "네이버 공식몰 표시가",
+            "priceNote": "개당 21,900원 × 2 = 43,800원 (5만원 이상 무료배송 · 오늘출발)",
+            "shipping": "네이버 오늘출발 · 5만원↑ 무배 (미만 3,000원)",
+            "reason": "기존 container2(7호)·container3(8호)와 완전히 같은 정광산업 국산 POSCO STS304 사각 라인 통일.",
+            "watch": "측면 잠금 클립은 블랙 고정형, 뚜껑 외피와 본체는 100% POSCO STS304."
+          },
+          {
+            "id": "avera-no2-600-x2",
+            "optionTag": "국산 POSCO 304 · 2호",
+            "optionTitle": "아베라 2호 600mL ×2",
+            "optionPrice": "45,800원 (네이버)",
+            "brand": "아베라",
+            "name": "포스코304 올스텐 사각 2호 (600mL ×2)",
+            "size": "600mL × 2개",
+            "price": 22900,
+            "qty": 2,
+            "qtyLabel": "2개 (개당 22,900원)",
+            "url": "https://smartstore.naver.com/avera/products/8457206285",
+            "shopLabel": "네이버 아베라 공식몰",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/6e3b5eca-25af-4b52-bce7-ce973aa7bf31_fixing_v2.png",
+            "specs": [
+              "국산 POSCO STS304",
+              "600mL 넉넉한 반찬통",
+              "7·8호 동일 라인",
+              "리뷰 1,420"
+            ],
+            "priceLabel": "네이버 공식몰 표시가",
+            "priceNote": "개당 22,900원 × 2 = 45,800원 (5만원↑ 무배)",
+            "shipping": "네이버 오늘출발 · 5만원↑ 무배",
+            "reason": "500mL보다 약간 여유 있는 600mL 국산 POSCO 304 올스텐 규격.",
+            "watch": "네이버 공식몰 옵션에서 2호(600ml) 선택."
+          },
+          {
+            "id": "avera-no3-850-x2",
+            "optionTag": "국산 POSCO 304 · 3호",
+            "optionTitle": "아베라 3호 850mL ×2",
+            "optionPrice": "42,070원 (로켓)",
+            "brand": "아베라",
+            "name": "포스코304 올스텐 사각 3호 (850mL 2개입)",
+            "size": "850mL × 2개입",
+            "price": 42070,
+            "qty": 1,
+            "qtyLabel": "1세트 · 2개입",
+            "url": "https://www.coupang.com/vp/products/8298084061?itemId=23992684444&vendorItemId=91013662688",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/27424c86-e66c-48b8-8f22-272984a30e15681472916488662115.png",
+            "specs": [
+              "국산 POSCO STS304",
+              "850mL × 2개입",
+              "쿠팡 로켓배송",
+              "개당 21,035원"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "2개입 42,070원 무료배송 (소·중 중간 사이즈)",
+            "shipping": "쿠팡 로켓배송 무료배송",
+            "reason": "소형과 중형 사이 만능 850mL 용량을 쿠팡 로켓 최저가로 통일.",
+            "watch": "850mL 규격으로 소형 반찬통보다 다소 넉넉합니다."
+          },
+          {
+            "id": "avera-5pc-set",
+            "optionTag": "일괄 입문 · 5종 세트",
+            "optionTitle": "아베라 POSCO 5종 세트",
+            "optionPrice": "100,900원 (무배)",
+            "brand": "아베라",
+            "name": "포스코304 올스텐 밀폐용기 실속 5종 기획세트",
+            "size": "소·중·대 5종 일괄 구성",
+            "price": 100900,
+            "qty": 1,
+            "qtyLabel": "5종 1세트",
+            "url": "https://www.coupang.com/vp/products/8000113146?itemId=22275922311&vendorItemId=90994444745",
+            "shopLabel": "쿠팡 무료배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/image_audit/prod/15f800aa-c1e6-46a2-a13d-dd244053594d_fixing_v2.png",
+            "specs": [
+              "국산 POSCO STS304",
+              "전 구성 올스텐 뚜껑",
+              "소·중·대 일괄",
+              "오늘출발"
+            ],
+            "priceLabel": "쿠팡 표시가",
+            "priceNote": "소·중·대 일괄 입문 시 container1 중복 여부 체크 후 선택",
+            "shipping": "쿠팡 무료배송 · 오늘출발",
+            "reason": "개별 조합 대신 아베라 국산 POSCO 304 올스텐 5종을 한 번에 맞추는 실속 세트.",
+            "watch": "5종 세트 선택 시 container1 단품 중복 포함 여부를 확인하세요."
+          }
+        ]
       },
       {
         "id": "container1",
         "category": "보관·전자레인지",
-        "brand": "락앤락",
-        "name": "스텐 스테커블 · 중",
-        "size": "1L × 2개",
-        "role": "스텐 보관용기",
-        "price": 16720,
+        "brand": "리빙글로리",
+        "name": "올스텐 찬통 직사각 1L (뚜껑까지 100% 스텐)",
+        "size": "1L × 2개입",
+        "role": "뚜껑까지 100% 올스텐 중형 보관용기",
+        "price": 35160,
         "qty": 1,
-        "qtyLabel": "1세트 · 총 2개",
-        "url": "https://www.coupang.com/vp/products/8062346305?itemId=22930195551&vendorItemId=89964572936",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/421607483141594-f89dc131-3ab3-4955-ac1b-58fbd6f1ee57.jpg",
-        "status": "proposed",
+        "qtyLabel": "1세트 · 2개입 (개당 17,580원)",
+        "url": "https://www.coupang.com/vp/products/6942523614?itemId=22729562598&vendorItemId=89764904558",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/15494256255622-13c5a679-6e84-4d8b-8a2b-3c94cc4b1cce.jpg",
+        "status": "selected",
+        "include": true,
+        "defaultOption": "livingglory-1l-x2",
         "specs": [
-          "SUS304 본체",
-          "1L",
-          "500mL와 같은 라인"
+          "본체·뚜껑·클립 100% 올스텐",
+          "1L × 2개입",
+          "쿠팡 로켓배송",
+          "리뷰 146개"
         ],
-        "priceLabel": "쿠팡 쿠폰 적용 표시가",
-        "priceNote": "쿠폰·회원 조건은 결제 전 확인",
-        "shipping": "화면상 무료배송 · 비회원 조건 재확인",
-        "reason": "조금 큰 반찬·재료용 1L 두 개. 500mL 세트와 합계 42,160원입니다.",
-        "verification": "2026.10.06 쿠팡 실제 상품·옵션 직접 확인.",
-        "watch": "2개 묶음의 가격입니다. 개당 단가는 8,360원."
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "개당 17,580원 · 아래에서 아베라 4호 1L(POSCO 304) / 1.7L / 쿡에버 원형으로 전환 가능",
+        "shipping": "쿠팡 로켓배송 무료배송 (와우 기준)",
+        "reason": "기존 락앤락 1L(PP 뚜껑) 대체. 본체·뚜껑·클립 100% 올스텐 직사각 1L 2개입 로켓 최저가.",
+        "verification": "2026-12-22 Aside 라이브 상품·사진 육안 검증 완료 (리뷰 146건 · 100% 올스텐).",
+        "watch": "결제 전 상세페이지 STS304 표기 재확인 권장. 국산 POSCO 304 통일은 아베라 4호 옵션 선택.",
+        "options": [
+          {
+            "id": "livingglory-1l-x2",
+            "optionTag": "추천 · 가성비 100% 올스텐",
+            "optionTitle": "리빙글로리 1L ×2",
+            "optionPrice": "35,160원 (로켓)",
+            "brand": "리빙글로리",
+            "name": "올스텐 찬통 직사각 1L (2개입)",
+            "size": "1L × 2개입",
+            "price": 35160,
+            "qty": 1,
+            "qtyLabel": "1세트 · 2개입",
+            "url": "https://www.coupang.com/vp/products/6942523614?itemId=22729562598&vendorItemId=89764904558",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/15494256255622-13c5a679-6e84-4d8b-8a2b-3c94cc4b1cce.jpg",
+            "specs": [
+              "본체·뚜껑·클립 100% 올스텐",
+              "1L × 2개입",
+              "쿠팡 로켓배송",
+              "리뷰 146개"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "개당 17,580원 · 무료배송",
+            "shipping": "쿠팡 로켓배송 무료배송",
+            "reason": "기존 락앤락 1L(PP 뚜껑)을 본체·뚜껑·클립 완전 올스텐으로 교체.",
+            "watch": "결제 전 상세페이지 STS304 세부 표기 확인 권장."
+          },
+          {
+            "id": "avera-no4-1l-x2",
+            "optionTag": "국산 POSCO 304 · 4호",
+            "optionTitle": "아베라 4호 1L ×2",
+            "optionPrice": "50,820원 (로켓)",
+            "brand": "아베라",
+            "name": "포스코304 올스텐 사각 4호 (1L ×2)",
+            "size": "1L × 2개",
+            "price": 25410,
+            "qty": 2,
+            "qtyLabel": "2개 (개당 25,410원)",
+            "url": "https://www.coupang.com/vp/products/8300300040?itemId=23944104962&vendorItemId=90965904530",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2024/08/21/17/9/9c53cd06-eb92-4d34-8610-ba31985518d4.jpg",
+            "specs": [
+              "국산 POSCO STS304",
+              "뚜껑까지 올스텐",
+              "7·8호 동일 라인",
+              "쿠팡 로켓배송"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "단품 25,410원 × 2개 = 50,820원 (로켓 무료배송)",
+            "shipping": "쿠팡 로켓배송 무료배송",
+            "reason": "기존 7호(2.4L)·8호(3L)와 100% 같은 국산 POSCO 304 사각 라인 통일.",
+            "watch": "단품 링크이므로 장바구니에서 수량 2개로 담아 주문."
+          },
+          {
+            "id": "livingglory-17l-x2",
+            "optionTag": "대용량 대안 · 1.7L",
+            "optionTitle": "리빙글로리 1.7L ×2",
+            "optionPrice": "39,120원 (로켓)",
+            "brand": "리빙글로리",
+            "name": "올스텐 찬통 직사각 1.7L (2개입)",
+            "size": "1.7L × 2개입",
+            "price": 39120,
+            "qty": 1,
+            "qtyLabel": "1세트 · 2개입",
+            "url": "https://www.coupang.com/vp/products/8609100497?itemId=22930958964&vendorItemId=89965329175",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/53666038883835-438dab0c-8158-4355-9de3-e2726096ca40.jpg",
+            "specs": [
+              "본체·뚜껑·클립 100% 올스텐",
+              "1.7L × 2개입",
+              "쿠팡 로켓배송",
+              "리뷰 98개"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "개당 19,560원 · 넉넉한 밀프렙·채소 소분용",
+            "shipping": "쿠팡 로켓배송 무료배송",
+            "reason": "1L보다 넉넉한 1.7L 올스텐 대용량 2개입.",
+            "watch": "냉장고 선반 깊이·높이 여유 확인."
+          },
+          {
+            "id": "cookever-304-canister-l3",
+            "optionTag": "클립리스 원형 · POSCO 304",
+            "optionTitle": "쿡에버 304 원형 3개입",
+            "optionPrice": "42,150원 (로켓)",
+            "brand": "쿡에버",
+            "name": "올스텐 304 이지 캐니스터 L (원형 3개입)",
+            "size": "원형 L × 3개입",
+            "price": 42150,
+            "qty": 1,
+            "qtyLabel": "1세트 · 3개입",
+            "url": "https://www.coupang.com/vp/products/9570665515?itemId=29202895053&vendorItemId=96123161004",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2026/05/27/15/1/379a0253-ffbb-4f01-832a-beb5b9907d73.jpg",
+            "specs": [
+              "브러시드 올스텐 304",
+              "돌출 클립 없음",
+              "개당 14,050원",
+              "쿠팡 로켓"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "3개입 42,150원 (개당 14,050원 · 단품 14,100원)",
+            "shipping": "쿠팡 로켓배송 무료배송",
+            "reason": "돌출 클립 없이 깔끔한 브러시드 올스텐 304 미니멀 원형 캐니스터 대안.",
+            "watch": "원형이라 사각 용기 대비 냉장고 적재 공간 효율은 소폭 낮음."
+          }
+        ]
       },
       {
         "id": "container2",
@@ -5217,6 +6416,7 @@ window.ZZEE_HOME_DATA = {
         "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/08/21/18/2/4093354d-db1a-401c-8db5-d5cd41ecaa1e.jpg",
         "status": "proposed",
         "specs": [
+          "뚜껑까지 POSCO 304 올스텐",
           "2L의 근사 대안",
           "정광산업 제조",
           "국산",
@@ -5226,8 +6426,8 @@ window.ZZEE_HOME_DATA = {
         "priceNote": "가격에 WOW 전용 표기 없음 · 무료배송은 회원 조건",
         "shipping": "화면상 무료배송 · 비회원 조건 재확인",
         "reason": "3L와 같은 제조사·올스텐 라인으로 맞추려면 확인한 근사 규격은 2.4L입니다. 요청한 2L보다 400mL 큰 대안 후보입니다.",
-        "verification": "쿠팡 상품명·선택용량·제조자 (주)정광산업·재질 스테인리스 확인. 판매명이 포스코304 올스텐이며 패킹 포함. 2.4L+3L 합계66,130원.",
-        "watch": "정확히 2L는 아닙니다. 올스텐 판매명과 재질 스테인리스 표기 확인, 부품별 304 등급 표기는 미확인."
+        "verification": "2026-12-22 육안+스펙 재검증 완료: 본체·뚜껑 모두 국산 POSCO STS304 올스텐(내부 실리콘 패킹). 쿠팡 로켓배송 유지.",
+        "watch": "본체·뚜껑 외피 모두 POSCO STS304 올스텐 확인(내부 밀폐용 실리콘 패킹·측면 블랙 클립)."
       },
       {
         "id": "container3",
@@ -5243,6 +6443,7 @@ window.ZZEE_HOME_DATA = {
         "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/08/21/17/3/982e0fe4-a2c7-40d4-adc1-7fba9ae124da.jpg",
         "status": "proposed",
         "specs": [
+          "뚜껑까지 POSCO 304 올스텐",
           "3L",
           "정광산업 제조",
           "국산",
@@ -5252,8 +6453,8 @@ window.ZZEE_HOME_DATA = {
         "priceNote": "가격에 WOW 전용 표기 없음 · 무료배송은 회원 조건",
         "shipping": "화면상 무료배송 · 비회원 조건 재확인",
         "reason": "큰 식재료·김치 보관용 3L 한 개. 2.4L와 같은 아베라 사각 라인으로 구성했습니다.",
-        "verification": "쿠팡 실제 판매명·3L·제조사·스테인리스 속성 확인. 리뷰에 뚜껑 고무패킹 언급. 재고변동 가능.",
-        "watch": "밀폐 패킹은 포함됩니다. 모든 부품의 금속 등급을 별도 검증한 것은 아닙니다."
+        "verification": "2026-12-22 육안+스펙 재검증 완료: 본체·뚜껑 모두 국산 POSCO STS304 올스텐(내부 실리콘 패킹). 쿠팡 로켓배송 유지.",
+        "watch": "본체·뚜껑 외피 모두 POSCO STS304 올스텐 확인(내부 밀폐용 실리콘 패킹·측면 블랙 클립)."
       },
       {
         "id": "steam",
@@ -5306,6 +6507,457 @@ window.ZZEE_HOME_DATA = {
         "reason": "요청한 총 12개로 확정했습니다. 기존에 확인한 355mL 아이보리 4개 세트를 3세트로 계산했습니다.",
         "watch": "계획액 58,890원은 세 세트 모두 같은 쿠폰가를 적용할 때입니다. 다중 수량 쿠폰 적용과 더 저렴한 12개 묶음 옵션은 미확인입니다. 기존 단가에서 쿠폰 1,500원을 모두 빼지 않으면 63,390원으로 계산됩니다.",
         "include": true
+      },
+      {
+        "id": "ribbonj-mooi-1100",
+        "category": "보관·전자레인지",
+        "brand": "리본제이",
+        "name": "프리미엄 비커 내열유리 물병 (1+1)",
+        "size": "1.1L × 2개 · 폭80×H250mm · MOOI",
+        "role": "냉장고 문짝 슬림 내열유리 물병",
+        "price": 18900,
+        "qty": 1,
+        "qtyLabel": "1+1 (2개입)",
+        "url": "https://store.ohou.se/goods/189434",
+        "shopLabel": "오늘의집 상품",
+        "image": "./assets/kitchen/ribbonj-mooi-1.1l.jpg",
+        "status": "selected",
+        "specs": [
+          "붕규산 내열유리",
+          "1.1L × 2개",
+          "눈금 있음",
+          "304 스텐뚜껑",
+          "리뷰 6,479개"
+        ],
+        "priceLabel": "오늘의집 표시가",
+        "priceNote": "1+1 2개 세트 18,900원 · 표시 쿠폰가 17,010원",
+        "shipping": "무료배송 (2026.12.16 오늘의집 화면 기준)",
+        "verification": "2026.12.16 오늘의집 상품 화면 직접 확인. 붕규산(-20~120℃)·본체 열탕소독·손세척·냉장고 문짝 2개 수납 후기 확인.",
+        "reason": "폭 80mm 초슬림으로 냉장고 문짝에 2개 나란히 들어가고 눈금·손잡이·패킹 분리 세척까지 갖춘 1.1L 붕규산 물병. 네오플램 1.6L과 비교 후 택1용으로 기본 예산에 반영했습니다.",
+        "watch": "뚜껑·패킹 단품 별매 불가라 세척 시 실리콘 패킹을 분리해 완전 건조 필수. 뒤로 기울이면 패킹 사이 누수 가능(세워 보관 전용), 유리 두께(mm)는 미기재.",
+        "include": true
+      },
+      {
+        "id": "neoflam-pitcher-1600",
+        "category": "보관·전자레인지",
+        "brand": "네오플램",
+        "name": "내열유리 냉장고 물병",
+        "size": "1.6L · 160×Ø100×H270mm · 660g",
+        "role": "묵직한 1.6L 내열유리 물병 (택1 예비 후보)",
+        "price": 12900,
+        "qty": 1,
+        "qtyLabel": "1개",
+        "url": "https://store.ohou.se/goods/4082503",
+        "shopLabel": "오늘의집 상품",
+        "image": "./assets/kitchen/neoflam-pitcher-1.6l.jpg",
+        "status": "reserve",
+        "specs": [
+          "붕규산 내열유리",
+          "660g 묵직함",
+          "입구 100mm 초광구",
+          "식세기·열탕",
+          "리뷰 85개"
+        ],
+        "priceLabel": "오늘의집 표시가",
+        "priceNote": "단품 12,900원 · 1~3점 전수 파손 불만 0건",
+        "shipping": "무료배송 (2026.12.16 오늘의집 화면 기준)",
+        "verification": "2026.12.16 오늘의집 상품 화면 직접 확인. 붕규산(-20~120℃)·660g·입구 100mm·1~3점 전수 확인에서 파손·얇음 불만 0건.",
+        "reason": "1.5L급 대용량 중 660g으로 가장 묵직하고 입구 100mm 초광구라 세척이 쉬운 붕규산 물병. 리본제이 1.1L과 중복 합산을 막기 위해 예비 후보로 등록했습니다.",
+        "watch": "몸통 지름 100mm라 냉장고 문짝 깊이 사전 실측 필수. 눈금 없음·세워 보관 전용. 수령 직후 바닥 수평 덜거덕 불량(1건 보고) 확인 권장.",
+        "include": false,
+        "excludeReason": "리본제이 1.1L과 택1 비교 후보 (중복 합산 제외)"
+      },
+      {
+        "id": "ss-rollup-dish-mat",
+        "category": "좁은주방·스텐추천",
+        "brand": "그래다다",
+        "name": "그래다다 자동물빠짐 304 스테인리스 넓은 식기건조 싱크 롤매트",
+        "size": "싱크대 개수대 위 롤업 식기건조매트 (조리대 점",
+        "role": "1. 싱크대 개수대 위 롤업 식기건조매트 (조리대 점유 0%)",
+        "price": 15100,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/8431155869?itemId=25151903914&vendorItemId=92150318771",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/96142543161875-a01f1e0c-975c-4fdb-819e-8e623e2c846b.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "SUS304 스테인리스 파이프 + 논슬립 블랙 실리콘 테두리",
+          "리뷰 374개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+        "shipping": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "90×50 상판에 오븐을 두면 43cm만 남아 일반 식기건조대 배치 불가. 개수대 위에 펼쳐 식기 건조·도마 보조 작업대로 쓰고 안 쓸 땐 돌돌 말아 조리대 점유 0%!",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+      },
+      {
+        "id": "ss-upper-cabinet-towel-hanger",
+        "category": "좁은주방·스텐추천",
+        "brand": "마마조아",
+        "name": "마마조아 무타공 스텐 304 키친타올 걸이 · 실버",
+        "size": "무타공 상부장 하단 걸이형 올스텐 키친타월·행주",
+        "role": "2. 무타공 상부장 하단 걸이형 올스텐 키친타월·행주 걸이",
+        "price": 13800,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/9272229512?itemId=27444196127&vendorItemId=94679953797",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/30e6/a860d75a165107e4eb46967a798260647e42e1473f401ff6b4af3642eef8.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "SUS304 올스테인리스 (실버)",
+          "리뷰 268개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡 로켓배송",
+        "shipping": "쿠팡 로켓배송",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "전월세 무타공으로 상부장 선반에 꽂아 공중 수납. 좁은 조리대 위에서 키친타월 스탠드 자리를 완전히 없애줌.",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+      },
+      {
+        "id": "ss-sink-sponge-holder",
+        "category": "좁은주방·스텐추천",
+        "brand": "아루아",
+        "name": "아루아 스텐레스 304 수세미 거치대 · 실버 (2개입)",
+        "size": "싱크대 개수대 내부 무타공 올스텐 304 수세미",
+        "role": "3. 싱크대 개수대 내부 무타공 올스텐 304 수세미·세제 거치대",
+        "price": 3960,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/7340547493?itemId=18865569172&vendorItemId=85994446479",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/a5c4/0b7d325397db43f84e0613b9f0eb39ce0550df7d2c12d632d0c8ee910e6c.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "SUS304 올스테인리스 + 무타공 방수 접착패드",
+          "리뷰 3885개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+        "shipping": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "개수대 벽면 안쪽에 부착해 수세미 물기를 바로 배수하고 상판 점유 0% (주방세제+수세미 통합 원할 시 공감스토어 자동물빠짐 거치대 선택).",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "defaultOption": "ss-sink-sponge-holder-primary",
+        "secondary": {
+          "label": "대안: 공감스토어 연마제 없는 올스텐 304 자 (11,090원)",
+          "url": "https://www.coupang.com/vp/products/7743807171?itemId=20841053946&vendorItemId=92550603226"
+        },
+        "options": [
+          {
+            "id": "ss-sink-sponge-holder-primary",
+            "optionTag": "추천 1 · 기본픽",
+            "optionTitle": "아루아 (3,960원)",
+            "optionPrice": "3,960원 (로켓)",
+            "brand": "아루아",
+            "name": "아루아 스텐레스 304 수세미 거치대 · 실버 (2개입)",
+            "size": "싱크대 개수대 내부 무타공 올스텐 304 수세미",
+            "price": 3960,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/7340547493?itemId=18865569172&vendorItemId=85994446479",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/a5c4/0b7d325397db43f84e0613b9f0eb39ce0550df7d2c12d632d0c8ee910e6c.jpg",
+            "specs": [
+              "SUS304 올스테인리스 + 무타공 방수 접착패드",
+              "리뷰 3885개",
+              "무타공 · 공간절약"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+            "shipping": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+            "reason": "개수대 벽면 안쪽에 부착해 수세미 물기를 바로 배수하고 상판 점유 0% (주방세제+수세미 통합 원할 시 공감스토어 자동물빠짐 거치대 선택).",
+            "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+          },
+          {
+            "id": "ss-sink-sponge-holder-alt",
+            "optionTag": "추천 2 · 대안",
+            "optionTitle": "공감스토어 대안",
+            "optionPrice": "11,090원",
+            "brand": "공감스토어",
+            "name": "공감스토어 연마제 없는 올스텐 304 자동물빠짐 싱크대 수세미·세제 거치대",
+            "size": "확장·올스텐 대안",
+            "price": 11090,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/7743807171?itemId=20841053946&vendorItemId=92550603226",
+            "shopLabel": "쿠팡 직링크",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/rs_quotation_api/xmvkyx7c/a7e471d46add49db8041ea1c9843b471.jpg",
+            "specs": [
+              "쿠팡 로켓배송 (리뷰 504개)",
+              "대안 추천"
+            ],
+            "priceLabel": "쿠팡 표시가",
+            "priceNote": "쿠팡 로켓배송 (리뷰 504개)",
+            "shipping": "쿠팡 로켓배송 (리뷰 504개)",
+            "reason": "개수대 벽면 안쪽에 부착해 수세미 물기를 바로 배수하고 상판 점유 0% (주방세제+수세미 통합 원할 시 공감스토어 자동물빠짐 거치대 선택).",
+            "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
+          }
+        ]
+      },
+      {
+        "id": "ss-utensil-holder",
+        "category": "좁은주방·스텐추천",
+        "brand": "스텐팩토리",
+        "name": "스텐팩토리 올스텐 304 걸이형 직사각 수저통",
+        "size": "올스텐 304 걸이겸용 물빠짐 수저·조리도구 꽂",
+        "role": "4. 올스텐 304 걸이겸용 물빠짐 수저·조리도구 꽂이",
+        "price": 8330,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/1945131658?itemId=3302485339&vendorItemId=71289405078",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/1025_amir_coupang_oct_80k/d70a/25b04c245d34e85f8b9957c00d125b1275e78567eccc75596f91653fd11b.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "SUS304 올스테인리스 펀칭",
+          "리뷰 2110개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+        "shipping": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "롤매트나 레일에 걸어 쓸 수도 있고 세워 쓸 수도 있는 컴팩트 304 펀칭 수저·조리도구 꽂이 (뒤집개·국자·가위까지 넉넉히 나누려면 3칸 스토피아 추천).",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "defaultOption": "ss-utensil-holder-primary",
+        "secondary": {
+          "label": "대안: 스토피아 올 스텐304 물빠짐 프라임 펀 (12,900원)",
+          "url": "https://www.coupang.com/vp/products/9411447226?itemId=27964685271&vendorItemId=94922692216"
+        },
+        "options": [
+          {
+            "id": "ss-utensil-holder-primary",
+            "optionTag": "추천 1 · 기본픽",
+            "optionTitle": "스텐팩토리 (8,330원)",
+            "optionPrice": "8,330원 (로켓)",
+            "brand": "스텐팩토리",
+            "name": "스텐팩토리 올스텐 304 걸이형 직사각 수저통",
+            "size": "올스텐 304 걸이겸용 물빠짐 수저·조리도구 꽂",
+            "price": 8330,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/1945131658?itemId=3302485339&vendorItemId=71289405078",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/1025_amir_coupang_oct_80k/d70a/25b04c245d34e85f8b9957c00d125b1275e78567eccc75596f91653fd11b.jpg",
+            "specs": [
+              "SUS304 올스테인리스 펀칭",
+              "리뷰 2110개",
+              "무타공 · 공간절약"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+            "shipping": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
+            "reason": "롤매트나 레일에 걸어 쓸 수도 있고 세워 쓸 수도 있는 컴팩트 304 펀칭 수저·조리도구 꽂이 (뒤집개·국자·가위까지 넉넉히 나누려면 3칸 스토피아 추천).",
+            "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+          },
+          {
+            "id": "ss-utensil-holder-alt",
+            "optionTag": "추천 2 · 대안",
+            "optionTitle": "스토피아 대안",
+            "optionPrice": "12,900원",
+            "brand": "스토피아",
+            "name": "스토피아 올 스텐304 물빠짐 프라임 펀칭 수저통 3칸",
+            "size": "확장·올스텐 대안",
+            "price": 12900,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/9411447226?itemId=27964685271&vendorItemId=94922692216",
+            "shopLabel": "쿠팡 직링크",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2026/03/04/9/7/cb9dfec2-7047-460b-b83b-fe10d2b1324e.jpg",
+            "specs": [
+              "쿠팡 로켓배송 (리뷰 98개)",
+              "대안 추천"
+            ],
+            "priceLabel": "쿠팡 표시가",
+            "priceNote": "쿠팡 로켓배송 (리뷰 98개)",
+            "shipping": "쿠팡 로켓배송 (리뷰 98개)",
+            "reason": "롤매트나 레일에 걸어 쓸 수도 있고 세워 쓸 수도 있는 컴팩트 304 펀칭 수저·조리도구 꽂이 (뒤집개·국자·가위까지 넉넉히 나누려면 3칸 스토피아 추천).",
+            "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
+          }
+        ]
+      },
+      {
+        "id": "ss-fridge-magnet-rack",
+        "category": "좁은주방·스텐추천",
+        "brand": "스텐",
+        "name": "스텐 자석 선반 실버 스테인리스",
+        "size": "70cm 냉장고 옆면 활용 무타공 자석 스텐 슬",
+        "role": "5. 70cm 냉장고 옆면 활용 무타공 자석 스텐 슬림 선반",
+        "price": 15990,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/9654742536?itemId=28859347509&vendorItemId=95792903875",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/64a2/0c13de6065f2d613d83bb8f8b64cefc5f19e0acbfb2d88d0e576852ef36e.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "스테인리스 실버 + 강력 자석 패드 (무타공)",
+          "리뷰 19개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡 로켓배송",
+        "shipping": "쿠팡 로켓배송",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "주방 좌하단 폭 70cm 냉장고 옆면(빈 수직벽)에 무타공 자석 부착 → 양념통·랩·호일·오일병을 조리대 밖으로 빼내어 43cm 조리공간 확보.",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+      },
+      {
+        "id": "ss-door-trash-holder",
+        "category": "좁은주방·스텐추천",
+        "brand": "원기화",
+        "name": "원기화 304 스테인리스 스틸 주방 문걸이 쓰레기봉투 선반",
+        "size": "싱크대 하부장 문걸이 올스텐 304 쓰레기봉투 ",
+        "role": "6. 싱크대 하부장 문걸이 올스텐 304 쓰레기봉투 거치대",
+        "price": 13050,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/8487336925?itemId=24563616623&vendorItemId=91575767684",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/b121/57b4e81c1ac41df70f03a7f3281716b2494f1458b3b8bbba8091f1dfa13d.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "SUS304 올스테인리스 (문 두께 걸이형 무타공)",
+          "리뷰 49개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡 로켓배송",
+        "shipping": "쿠팡 로켓배송",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "주방 코너가 28×28cm뿐이라 일반 휴지통을 두면 동선이 막힘. 하부장 문짝 안쪽/바깥쪽에 무타공으로 걸어 요리 중 음식물/비닐 쓰레기를 바닥 점유 0%로 처리.",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+      },
+      {
+        "id": "ss-undersink-sliding-rack",
+        "category": "좁은주방·스텐추천",
+        "brand": "키루에",
+        "name": "키루에 싱크대 하부장 2단 슬라이딩 수납선반 풀아웃 정리대 · 블랙",
+        "size": "싱크대 하부장 배관 회피 2단 슬라이딩 정리 선",
+        "role": "7. 싱크대 하부장 배관 회피 2단 슬라이딩 정리 선반",
+        "price": 15900,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/9811805063?itemId=29384551803&vendorItemId=96296101308",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/a445/65dc0a39d124e3fb96fc9fb0a20be8c6ccccff24cfdae189baee53ec603e.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "메탈 스틸 프레임 (블랙) + 하단 인출식 서랍 + 측면 후크",
+          "리뷰 155개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡 로켓배송",
+        "shipping": "쿠팡 로켓배송",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "좁은 ㄱ자 싱크대 하부장 배수관 옆 틈새를 2단 서랍화. 안쪽 냄비·세제·리필용품을 앞으로 쭉 당겨 꺼내 쓰며, 블랙 오븐·인덕션과 무채색 톤 통일 (풀 스텐 2단 원할 시 해외직구 6~8만 원대라 가성비·로켓배송 기준 블랙 스틸이 실용적).",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+      },
+      {
+        "id": "ss-oil-dispenser-bonus",
+        "category": "좁은주방·스텐추천",
+        "brand": "이우아여사",
+        "name": "이우아여사 304스텐 유리 오일병 320ml × 2개 + 깔때기 + 13종 스티커",
+        "size": "스텐 304 무적하 오일병 2개 세트",
+        "role": "보너스 8. 스텐 304 무적하 오일병 2개 세트",
+        "price": 9370,
+        "qty": 1,
+        "qtyLabel": "1개 (선택 추천)",
+        "url": "https://www.coupang.com/vp/products/6145305609?itemId=2460648472&vendorItemId=70454153340",
+        "shopLabel": "쿠팡 로켓배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/6519609605556384-343b7a48-eb6e-4070-831b-f6502c108e6e.jpg",
+        "status": "proposed",
+        "include": false,
+        "excludeReason": "좁은 주방 올스텐 공간절약 추천 후보 (원하는 품목만 담기 클릭)",
+        "specs": [
+          "내열유리 + SUS304 스텐 주입구/캡",
+          "리뷰 598개",
+          "무타공 · 공간절약"
+        ],
+        "priceLabel": "쿠팡 로켓 표시가",
+        "priceNote": "쿠팡 로켓배송 (와우 무료배송)",
+        "shipping": "쿠팡 로켓배송 (와우 무료배송)",
+        "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
+        "reason": "알록달록한 식용유·참기름 페트병을 제거하고 스테인리스 미니멀 주방 톤 완성 + 기름 흘림 방지.",
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "defaultOption": "ss-oil-dispenser-bonus-primary",
+        "secondary": {
+          "label": "대안: 인블룸 스텐 304 오일병 300ml × (9,890원)",
+          "url": "https://www.coupang.com/vp/products/9167836814?itemId=27678802958&vendorItemId=95198034589"
+        },
+        "options": [
+          {
+            "id": "ss-oil-dispenser-bonus-primary",
+            "optionTag": "추천 1 · 기본픽",
+            "optionTitle": "이우아여사 (9,370원)",
+            "optionPrice": "9,370원 (로켓)",
+            "brand": "이우아여사",
+            "name": "이우아여사 304스텐 유리 오일병 320ml × 2개 + 깔때기 + 13종 스티커",
+            "size": "스텐 304 무적하 오일병 2개 세트",
+            "price": 9370,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/6145305609?itemId=2460648472&vendorItemId=70454153340",
+            "shopLabel": "쿠팡 로켓배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/6519609605556384-343b7a48-eb6e-4070-831b-f6502c108e6e.jpg",
+            "specs": [
+              "내열유리 + SUS304 스텐 주입구/캡",
+              "리뷰 598개",
+              "무타공 · 공간절약"
+            ],
+            "priceLabel": "쿠팡 로켓 표시가",
+            "priceNote": "쿠팡 로켓배송 (와우 무료배송)",
+            "shipping": "쿠팡 로켓배송 (와우 무료배송)",
+            "reason": "알록달록한 식용유·참기름 페트병을 제거하고 스테인리스 미니멀 주방 톤 완성 + 기름 흘림 방지.",
+            "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+          },
+          {
+            "id": "ss-oil-dispenser-bonus-alt",
+            "optionTag": "추천 2 · 대안",
+            "optionTitle": "인블룸 대안",
+            "optionPrice": "9,890원",
+            "brand": "인블룸",
+            "name": "인블룸 스텐 304 오일병 300ml × 2개 (외부 스텐 커버 + 잔량창)",
+            "size": "확장·올스텐 대안",
+            "price": 9890,
+            "qty": 1,
+            "qtyLabel": "1개",
+            "url": "https://www.coupang.com/vp/products/9167836814?itemId=27678802958&vendorItemId=95198034589",
+            "shopLabel": "쿠팡 직링크",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/05bc/3ca4d0827704cdeb7bdf731de4d0e5e94de4822ce20a261c60fb6582b242.jpg",
+            "specs": [
+              "배송비 3000원",
+              "리뷰 41개"
+            ],
+            "priceLabel": "쿠팡 표시가",
+            "priceNote": "상품 9,890원 + 배송 3,000원",
+            "shipping": "배송비 3,000원",
+            "reason": "알록달록한 식용유·참기름 페트병을 제거하고 스테인리스 미니멀 주방 톤 완성 + 기름 흘림 방지.",
+            "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
+          }
+        ]
       }
     ],
     "budgetNotes": [
@@ -5316,7 +6968,7 @@ window.ZZEE_HOME_DATA = {
       "대형 용기는 요청 2L 대신 2.4L 근사 대안 + 3L를 추천 예산에 포함했습니다. 정확히 2L가 필요하면 2.4L 31,580원을 빼고 다시 선택해야 합니다.",
       "기본 상품가 391,570원 + 확인된 가위 배송 2,500원 = 394,070원. 다이소 택배 이용 시 추가 3,000원, IKEA·비WOW 배송비는 별도 미확정. 밥 용기 12개는 포함하고 뚝배기는 제외한 조건부 계획액입니다."
     ],
-    "noticeHtml": "2026.10.06 상품 화면 기준. <strong>WOW 가입 여부는 미확인</strong>이며 쿠폰·회원 배송 혜택은 조건부입니다. 카드할인과 적립금은 차감하지 않았습니다. 배송비는 예산표 아래에 별도로 정리했습니다.",
+    "noticeHtml": "<strong>2026-12-22 올스텐 미니멀 주방 업그레이드:</strong> 보관용기 뚜껑까지 100% 올스텐 전환(리빙글로리/아베라 선택), 품절 국자→스텐304 일체형 교체, 칼 100% 비노출 숨김 칼꽂이·KCA 2023 연계 팬 5종 비교 옵션·좁은 주방 스텐 공간절약 추천템 8종(미체크 후보) 반영.",
     "ownedNote": "작은 스텐 냄비와 큰 스텐 냄비는 보유 중이며 중복 구매하지 않습니다. 이전 과도·빵칼·식사용 실리콘 젓가락·세라믹 도마·별도 30cm 채망은 이번 구매 합계에 넣지 않았습니다. 기존 기록은 아래에 보존했습니다.",
     "caveatNote": "핸디 24cm 프라이팬의 소비자원 시험 결과를 28cm 웍의 시험 결과로 확대하지 않습니다. ‘선택’은 구매 완료가 아니라 사용자가 고른 조건입니다.",
     "guides": [
@@ -5365,15 +7017,15 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 9"
+        "label": "전체 10"
+      },
+      {
+        "id": "wear",
+        "label": "의류·신발"
       },
       {
         "id": "gear",
         "label": "메이커·홈"
-      },
-      {
-        "id": "wear",
-        "label": "웨어"
       },
       {
         "id": "training",
@@ -5439,7 +7091,8 @@ window.ZZEE_HOME_DATA = {
         "defaultVariant": null,
         "variants": null,
         "bundle": null,
-        "hasPrinterGuideLink": true
+        "hasPrinterGuideLink": true,
+        "wishlistGroup": "위시리스트"
       },
       {
         "id": "sony-a7rv-sel2470gm2",
@@ -5497,7 +7150,8 @@ window.ZZEE_HOME_DATA = {
           "ariaLabel": "추천 렌즈 FE 24-70mm F2.8 GM II, 약 264만원 추가, 소니 공식 정보 열기",
           "defaultIncluded": true
         },
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
       },
       {
         "id": "brother-ja1400",
@@ -5545,7 +7199,8 @@ window.ZZEE_HOME_DATA = {
         "defaultVariant": null,
         "variants": null,
         "bundle": null,
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
       },
       {
         "id": "lululemon-ltt",
@@ -5594,7 +7249,8 @@ window.ZZEE_HOME_DATA = {
         "defaultVariant": null,
         "variants": null,
         "bundle": null,
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "의류"
       },
       {
         "id": "ua",
@@ -5758,7 +7414,8 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "bundle": null,
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "의류"
       },
       {
         "id": "nb",
@@ -5852,11 +7509,11 @@ window.ZZEE_HOME_DATA = {
             "choice": "2순위 · RACE",
             "category": "뉴발란스 · 레이스 2순위",
             "title": "RC Short 7″",
-            "model": "MS41283BK · 미국 공식 모델",
-            "priceLabel": "미국 공식 세일가",
-            "price": "$45.49",
-            "original": "$64.99",
-            "compare": "30% OFF",
+            "model": "MS41283BK · 네이버 POIZON 직배송",
+            "priceLabel": "네이버 POIZON 실판매가",
+            "price": "₩34,510",
+            "original": "미국정가 $64.99",
+            "compare": "전사이즈 ₩87,000 · 배송 +₩2,500",
             "reason": "기록 러닝에 가장 특화된 후보. 천공 4방향 스트레치 우븐, 심리스 내장 브리프, 후면 지퍼 포켓과 내부 드롭인 포켓이 달릴 때의 흔들림을 줄인다.",
             "specs": [
               "7인치",
@@ -5865,22 +7522,22 @@ window.ZZEE_HOME_DATA = {
               "4방향 스트레치",
               "리플렉티브"
             ],
-            "watch": "체크: 미국 공식 판매 모델이라 국내 정식 재고와 가격은 다를 수 있습니다. 해외배송비·관부가세·반품 조건을 포함해 계산하세요.",
+            "watch": "POIZON 34,510원(+배송 2,500원)은 블랙 M 단일옵션(167cm/72kg 하체 발달 체형 기준 M/L 핏 확인 필요). 전사이즈 필요 시 백업 링크(87,000원 무료배송) 활용.",
             "primary": {
-              "label": "미국 공식 구매",
-              "href": "https://www.newbalance.com/pd/rc-short-7/MS41283.html"
+              "label": "네이버 POIZON (블랙 M ₩34,510)",
+              "href": "https://smartstore.naver.com/poizon_official_store/products/13663884465"
             },
             "secondary": {
-              "label": "국내 판매 검색",
-              "href": "https://search.shopping.naver.com/search/all?query=%EB%89%B4%EB%B0%9C%EB%9E%80%EC%8A%A4%20RC%20%EC%87%BC%EC%B8%A0%207%EC%9D%B8%EC%B9%98"
+              "label": "네이버 전사이즈 (₩87,000 무배)",
+              "href": "https://smartstore.naver.com/lsy040502/products/12305566722"
             },
             "saveId": "nb-rc7",
             "id": "nb-rc7",
-            "priceKrw": null,
-            "priceUsd": 45.49,
+            "priceKrw": 34510,
+            "priceUsd": null,
             "buttonRank": "2순위 · RACE",
             "buttonTitle": "RC Short 7″",
-            "buttonPrice": "정가 $64.99"
+            "buttonPrice": "₩34,510"
           },
           {
             "image": "./assets/wishlist/nb-essential5.jpg",
@@ -5909,8 +7566,8 @@ window.ZZEE_HOME_DATA = {
               "href": "https://pay.nbkorea.com/product/productDetail.action?colCode=19&styleCode=NBNVG36211"
             },
             "secondary": {
-              "label": "국내 가격 검색",
-              "href": "https://search.shopping.naver.com/search/all?query=NBNVG36211"
+              "label": "뉴발란스 공홈 확인",
+              "href": "https://www.nbkorea.com/"
             },
             "saveId": "nb-essential5",
             "id": "nb-essential5",
@@ -5921,6 +7578,70 @@ window.ZZEE_HOME_DATA = {
             "buttonPrice": "₩69,900"
           }
         ],
+        "bundle": null,
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "의류"
+      },
+      {
+        "id": "nike-af1-gtx-vibram",
+        "saveId": "nike-af1-gtx-vibram",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "06 · SHOES",
+        "choice": "100% 방수 · 정가↓",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "nike air force 1 low gore-tex vibram hv5953-001 off noir black 나이키 에어포스1 고어텍스 비브람 방수 신발 스니커즈 의류",
+        "image": "./assets/wishlist/nike-af1-gtx-vibram.jpg",
+        "alt": "나이키 에어 포스 1 로우 고어텍스 비브람 오프 누아르 앤 블랙 (HV5953-001)",
+        "width": 780,
+        "height": 780,
+        "categoryLabel": "신발 · 방수 스니커즈",
+        "title": "Nike Air Force 1 Low GTX Vibram®",
+        "model": "HV5953-001 · Off Noir / Black · 100% 방수",
+        "priceLabel": "무신사 공식 쿠폰가",
+        "price": "₩177,650",
+        "priceKrw": 177650,
+        "priceUsd": null,
+        "original": "정가 ₩219,000",
+        "compare": "N배송 ₩199K · KREAM ₩139K~",
+        "reason": "인스타 릴스(@soondoll_22) 발굴 방수 데일리 스니커즈. 천연가죽 + GORE-TEX 생활 방수 멤브레인 + Vibram® 러그 아웃솔 조합으로 비·눈길 전천후 대응. 굽높이 3.5~4cm 묵직한 로우탑 볼륨이 세미 와이드 팬츠(밑단 22~24cm)와 비율 궁합이 매우 좋습니다.",
+        "specs": [
+          "HV5953-001",
+          "GORE-TEX 방수",
+          "Vibram® 러그 아웃솔",
+          "무신사 공식 177,650원",
+          "KREAM 139,000원~"
+        ],
+        "watch": "사이즈 팁: 고어텍스 구조로 일반 에어포스 1보다 발볼이 약간 타이트함. 보통 발볼은 정사이즈, 발볼·발등이 넓거나 두꺼운 양말 착용 시 반업(+5mm) 권장(반다운 비추천). KREAM 139,000원은 특정 사이즈 최저가이며 주요 남성 사이즈 실체결가는 16.7~18.8만원(+수수료).",
+        "primary": {
+          "label": "무신사 공식 (₩177,650 무배)",
+          "href": "https://www.musinsa.com/products/5705621"
+        },
+        "secondary": {
+          "label": "네이버 N배송 (₩199,000)",
+          "href": "https://shopping.naver.com/logistics/products/13810745234"
+        },
+        "extraLinks": [
+          {
+            "label": "KREAM 최저가 (₩139,000~)",
+            "href": "https://kream.co.kr/products/632282"
+          },
+          {
+            "label": "나이키 코리아 공식몰 (₩219,000)",
+            "href": "https://www.nike.com/kr/t/%EC%97%90%EC%96%B4-%ED%8F%AC%EC%8A%A4-1-gore-tex-vibram-%EB%82%A8%EC%84%B1-%EC%83%9D%ED%99%9C-%EB%B0%A9%EC%88%98-%EC%8B%A0%EB%B0%9C-A8ThRPUB/HV5953-001"
+          },
+          {
+            "label": "원본 인스타 릴스 (@soondoll_22)",
+            "href": "https://www.instagram.com/soondoll_22/reel/DhHNKtxy1Cu/"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
         "bundle": null,
         "hasPrinterGuideLink": false
       },
@@ -5943,12 +7664,12 @@ window.ZZEE_HOME_DATA = {
         "categoryLabel": "스피드 줄넘기",
         "title": "RPM Session4",
         "model": "True Black · 코팅 케이블 기본",
-        "priceLabel": "공식 판매가",
-        "price": "$65",
-        "priceKrw": null,
-        "priceUsd": 65,
+        "priceLabel": "네이버 국내 실판매가",
+        "price": "₩84,900",
+        "priceKrw": 84900,
+        "priceUsd": null,
         "original": "",
-        "compare": "국내 비교 ₩85K~",
+        "compare": "스웨커 공식 ₩85,000 · 오늘출발",
         "reason": "더블언더를 배우고 기록까지 가져갈 대표 스피드로프. 듀얼 베어링과 케이블 비틀림을 줄이는 2축 회전이 손목 부담과 회전 손실을 줄여준다.",
         "specs": [
           "듀얼 베어링",
@@ -5957,20 +7678,21 @@ window.ZZEE_HOME_DATA = {
           "12ft 코팅 케이블",
           "길이 조절·교체"
         ],
-        "watch": "체크: 국내 에디션은 13만원대까지 올라갑니다. 디자인보다 기본 성능이 목적이면 일반 Session4 재고를 먼저 찾으세요.",
+        "watch": "2026-12-22 기준 True Black / Chilli Pepper 2컬러 실재고·오늘출발 확인(배송비 3,000원, 총 87,900원). 공식 스웨커(리뷰 1,592건)도 동일 수준 판매 중.",
         "primary": {
-          "label": "공식 구매",
-          "href": "https://rpmtraining.com/products/session4"
+          "label": "네이버 구매 (₩84,900 · 오늘출발)",
+          "href": "https://smartstore.naver.com/bestyours/products/5160234344"
         },
         "secondary": {
-          "label": "다나와 비교",
-          "href": "https://prod.danawa.com/info/?pcode=18852632"
+          "label": "스웨커 공식몰 (₩85,000)",
+          "href": "https://sweker.com/product/detail.html?product_no=63"
         },
         "variantGroup": null,
         "defaultVariant": null,
         "variants": null,
         "bundle": null,
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
       },
       {
         "id": "mueller-6441",
@@ -5990,35 +7712,36 @@ window.ZZEE_HOME_DATA = {
         "height": 900,
         "categoryLabel": "뮬러 스포츠보호대 · 무릎",
         "title": "Adjustable Knee Support",
-        "model": "Mueller 6441 · 좌우 공용",
-        "priceLabel": "미국 공식가",
-        "price": "$28.99",
-        "priceKrw": null,
-        "priceUsd": 28.99,
+        "model": "Mueller 57227 (= 6441 동일 국제 SKU) · 좌우 공용",
+        "priceLabel": "네이버 N배송 실판매가",
+        "price": "₩27,720",
+        "priceKrw": 27720,
+        "priceUsd": null,
         "original": "",
-        "compare": "국내가는 판매처별 확인",
+        "compare": "미국정가 $28.99 · 배송 +₩3,000",
         "reason": "크리오로지 손목보호대와 부위가 겹치지 않게 고른 기본 무릎 서포트. 랩 방식이라 압박을 직접 조절하고 좌우 무릎에 번갈아 쓸 수 있다.",
         "specs": [
-          "SKU 6441",
-          "좌우 공용",
-          "원사이즈",
+          "국내 SKU 57227 (=6441)",
+          "네이버 내일배송",
+          "좌우 공용 · 원사이즈",
           "조절식 압박",
-          "무릎둘레 30.5~53.3cm"
+          "무릎둘레 30~50cm"
         ],
-        "watch": "체크: 기본 압박용이지 측면 흔들림을 강하게 막는 힌지형은 아닙니다. 통증·부상 상태는 의료진에게 먼저 확인하세요.",
+        "watch": "국내 정식 유통 코드는 신형 국제 SKU 57227(미국 구형 6441과 동일 4-way 스트랩 블랙 모델). 배송비 3,000원(합계 30,720원). 기본 압박용이며 힌지형 아님.",
         "primary": {
-          "label": "공식 제품",
-          "href": "https://www.muellersportsmed.com/b2c-us/en/Open-Catalogue/By-Body-Part/Knee-Braces-%26-Sleeves/ADJUSTABLE-KNEE-SUPPORT-BLACK/p/6441"
+          "label": "네이버 N배송 구매 (₩27,720)",
+          "href": "https://smartstore.naver.com/sports09/products/13442088530"
         },
         "secondary": {
-          "label": "네이버 최저가",
-          "href": "https://search.shopping.naver.com/search/all?query=%EB%AE%AC%EB%9F%AC%206441%20%EB%AC%B4%EB%A6%8E%EB%B3%B4%ED%98%B8%EB%8C%80"
+          "label": "미국 공식 상세 (SKU 6441)",
+          "href": "https://www.muellersportsmed.com/b2c-us/en/Open-Catalogue/By-Body-Part/Knee-Braces-%26-Sleeves/ADJUSTABLE-KNEE-SUPPORT-BLACK/p/6441"
         },
         "variantGroup": null,
         "defaultVariant": null,
         "variants": null,
         "bundle": null,
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
       },
       {
         "id": "chriology-wrist",
@@ -6067,7 +7790,8 @@ window.ZZEE_HOME_DATA = {
         "defaultVariant": null,
         "variants": null,
         "bundle": null,
-        "hasPrinterGuideLink": false
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
       }
     ],
     "buyPlan": {
@@ -6114,9 +7838,9 @@ window.ZZEE_HOME_DATA = {
         "reason": "224cm 긴 작업대 대신 콤팩트 3단 수직 적층으로 비용을 줄이고 170cm 개방 통로와 보일러 앞 41cm 이격을 확보합니다.",
         "watch": "바퀴 달린 트롤리는 흔들림으로 출력 품질이 떨어지므로 무바퀴 수평조절발 강체 스틸 프레임을 고르고, 하단 선반을 바닥에서 15cm 이상 띄워 생콘크리트 습기를 차단하세요.",
         "budgetEstimate": "6~11만원",
-        "buyChannel": "네이버",
-        "buyLabel": "네이버 가성비 1픽",
-        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=61943533438&cat_id=50005260&query=%EC%8A%A4%ED%94%BC%EB%93%9C%EB%9E%99%20500x500x900%203%EB%8B%A8&t=mxr4b8y8&h=8be6e7b05981b60092e004284b68762d52d08485&frm=NVSCPRO",
+        "buyChannel": "쿠팡·네이버",
+        "buyLabel": "쿠팡 직링크 (64,370원 무배)",
+        "buyUrl": "https://www.coupang.com/vp/products/8760968779?itemId=8072370019&vendorItemId=80286064293",
         "pickSummary": "[네이버] 스피드랙 무볼트 철제앵글선반 500×500×900 3단 · 65,700원 (무료배송 (롯데ON/네이버페이 · 최저가 62,400원))",
         "offers": [
           {
@@ -6216,9 +7940,9 @@ window.ZZEE_HOME_DATA = {
         "reason": "출력 중 창문·공기청정기 직풍으로 인한 워핑과 겨울 외풍을 막고, 미사용 시에는 밀폐해 북향 창고 먼지 유입을 차단합니다.",
         "watch": "A1 mini 메인보드는 패시브 쿨링이므로 여름·장시간 출력 시 앞+우측 2면을 열어 내부 온도를 35~40°C 미만으로 유지하세요.",
         "budgetEstimate": "4~7만원",
-        "buyChannel": "네이버",
-        "buyLabel": "네이버 가성비 1픽",
-        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=89120473322&cat_id=50005482&query=3D%ED%94%84%EB%A6%B0%ED%84%B0%20%EC%9D%B8%ED%81%B4%EB%A1%9C%EC%A0%80%20%ED%85%90%ED%8A%B8%2055x55&t=mxr4a4xh&h=6296e2261ea4be764002aa43547ed62f14728716&frm=NVSCPRO",
+        "buyChannel": "쿠팡·네이버",
+        "buyLabel": "쿠팡 직링크 (18,800원 무배)",
+        "buyUrl": "https://www.coupang.com/vp/products/8870235588?itemId=25877650771&vendorItemId=94661966866",
         "pickSummary": "[네이버] 3D 프린터 방진·보온 인클로저 텐트 55×55×55cm · 16,620원 (무료배송 (Chillbuy3 네이버페이플러스))",
         "offers": [
           {
@@ -6271,9 +7995,9 @@ window.ZZEE_HOME_DATA = {
         "reason": "질량(석재)과 감쇠(고밀도 EVA) 조합으로 A1 mini 고속 출력 시 스틸 타워 공진 소음과 진동 전달을 크게 줄입니다.",
         "watch": "타워 상판 하중 여유를 확인하고, EVA 패드가 석재보다 약간 작거나 동일하게 맞물려 미끄러지지 않도록 수평을 맞추세요.",
         "budgetEstimate": "2~4만원",
-        "buyChannel": "쿠팡+네이버",
-        "buyLabel": "쿠팡+네이버 가성비 1픽",
-        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=60056426856&cat_id=50001798&query=%ED%99%94%EA%B0%95%EC%84%9D%20%EB%94%94%EB%94%A4%EC%84%9D%20400x400%2030T%201%EA%B0%9C&t=mxr4cl0a&h=900d2fcfd9d85b97b3e36e3ec356378f79263887&frm=NVSCPRO",
+        "buyChannel": "쿠팡·네이버",
+        "buyLabel": "쿠팡 직링크 (화강암 판석)",
+        "buyUrl": "https://www.coupang.com/vp/products/9863352314?itemId=29541687750&vendorItemId=96459279374",
         "pickSummary": "[쿠팡+네이버] 화강석 판석 400×400×30T(네이버) + 홈앤툴즈 방진매트 2개(쿠팡) · 27,300원 (화강석 10,000+배송 5,000 + 매트 12,300(로켓 합배송))",
         "offers": [
           {
@@ -6790,9 +8514,9 @@ window.ZZEE_HOME_DATA = {
         "reason": "우측 보일러·노란 가스관·분배기 구역만 깔끔하게 가리면서 통풍과 1초 점검 여유를 동시에 확보합니다.",
         "watch": "밀폐형 고정 가벽은 절대 금지하며, 보일러 전면 9~15cm 이상 이격된 방염 인증 원단으로 설치하세요.",
         "budgetEstimate": "4~7만원",
-        "buyChannel": "네이버",
-        "buyLabel": "네이버 가성비 1픽",
-        "buyUrl": "https://cr3.shopping.naver.com/v2/bridge/searchGate?nv_mid=10669020629&cat_id=50000861&query=%EB%B0%A9%EC%97%BC%20%EC%95%94%EB%A7%89%20%EB%A1%A4%EC%8A%A4%ED%81%AC%EB%A6%B0%20100x200&t=mxr4cjir&h=82b8fbbad9ffda69c594571dbf3e356eea5725d8&frm=NVSCPRO",
+        "buyChannel": "쿠팡·네이버",
+        "buyLabel": "쿠팡 로켓 직링크 (32,400원)",
+        "buyUrl": "https://www.coupang.com/vp/products/9194479068?itemId=27165540588&vendorItemId=94133230556",
         "pickSummary": "[네이버] 블라인드공장 방염 암막 무지 롤스크린 100×200cm · 20,000원 (무료배송 (방염 원단/천장 브라켓 옵션 확인 필수))",
         "offers": [
           {

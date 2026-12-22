@@ -303,6 +303,7 @@
       activeTab: 'moving',
       moving: {},
       kitchen: {},
+      kitchenOptions: {},
       wishlist: {
         checked: {},
         saved: [],
@@ -334,9 +335,15 @@
     }
 
     const srcKitchen = unified?.kitchen || {};
+    const srcKitchenOpts = unified?.kitchenOptions || {};
     for (const item of kitchenItems) {
       state.kitchen[item.id] =
         typeof srcKitchen[item.id] === 'boolean' ? srcKitchen[item.id] : item.include !== false;
+      if (Array.isArray(item.options) && item.options.length) {
+        const chosen = srcKitchenOpts[item.id];
+        const valid = item.options.some((o) => o.id === chosen);
+        state.kitchenOptions[item.id] = valid ? chosen : item.defaultOption || item.options[0].id;
+      }
     }
 
     const srcWish = unified?.wishlist;
@@ -467,13 +474,30 @@
     return { ...item, activeSaveId: item.saveId, activeVariantId: null };
   }
 
+  function getActiveKitchenView(item) {
+    if (Array.isArray(item.options) && item.options.length) {
+      const optId = state.kitchenOptions[item.id] || item.defaultOption;
+      const opt = item.options.find((o) => o.id === optId) || item.options[0];
+      return {
+        ...item,
+        ...opt,
+        id: item.id,
+        category: item.category,
+        options: item.options,
+        activeOptionId: opt.id,
+      };
+    }
+    return { ...item, activeOptionId: null };
+  }
+
   function calculateKitchen() {
     let selected = 0;
     let total = 0;
     for (const item of kitchenItems) {
       if (!state.kitchen[item.id]) continue;
+      const view = getActiveKitchenView(item);
       selected += 1;
-      if (finite(item.price)) total += item.price * (item.qty || 1);
+      if (finite(view.price)) total += view.price * (view.qty || 1);
     }
     return { selected, total };
   }
@@ -595,18 +619,26 @@
         '<option value="price-desc">가격 높은순</option>' +
         '<option value="selected">담김 우선</option>';
     } else if (tab === 'wishlist') {
-      $search.placeholder = '위시 품목, 브랜드, 모델 검색';
+      $search.placeholder = '의류·위시 품목, 브랜드, 모델 검색';
       const cats = (DATA.wishlist.categories || []).filter((c) => c.id !== 'all');
+      const apparelCnt = wishlistItems.filter((i) => i.wishlistGroup === '의류').length;
+      const generalCnt = wishlistItems.length - apparelCnt;
       $primary.innerHTML =
-        '<option value="all">전체 카테고리</option>' +
-        cats.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+        '<option value="all">전체 그룹·카테고리</option>' +
+        '<optgroup label="그룹">' +
+        `<option value="grp:의류">의류 (${apparelCnt}종 · 신발·웨어)</option>` +
+        `<option value="grp:위시리스트">위시리스트 (${generalCnt}종 · 장비·테크)</option>` +
+        '</optgroup>' +
+        `<optgroup label="세부 카테고리">${cats
+          .map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`)
+          .join('')}</optgroup>`;
       $secondary.innerHTML =
         '<option value="all">전체 상태</option>' +
         '<option value="saved">★ 1순위 저장됨</option>' +
         '<option value="checked">예산 담김</option>' +
         '<option value="unchecked">미선택</option>';
       $sort.innerHTML =
-        '<option value="default">순위순</option>' +
+        '<option value="default">그룹·순위순</option>' +
         '<option value="price-asc">가격 낮은순</option>' +
         '<option value="price-desc">가격 높은순</option>' +
         '<option value="saved">★ 저장 우선</option>';
@@ -721,29 +753,32 @@
   }
 
   function renderKitchenCard(item) {
+    const view = getActiveKitchenView(item);
     const checked = Boolean(state.kitchen[item.id]);
-    const qty = item.qty || 1;
-    const total = finite(item.price) ? item.price * qty : null;
+    const qty = view.qty || 1;
+    const total = finite(view.price) ? view.price * qty : null;
     const statusText = checked ? '예산 담김' : item.status === 'reserve' ? '예비 후보' : '후보';
     const statusVar = checked ? 'var(--owned)' : item.floorplanAlert ? 'var(--dream)' : 'var(--wishlist)';
-    const fullPriceTitle = total != null ? (qty > 1 ? `${moneyOne(item.price)} × ${qty} = ${moneyOne(total)}` : moneyOne(total)) : '확인 필요';
-    const sizeText = shortSize(item.size);
+    const fullPriceTitle = total != null ? (qty > 1 ? `${moneyOne(view.price)} × ${qty} = ${moneyOne(total)}` : moneyOne(total)) : '확인 필요';
+    const sizeText = shortSize(view.size);
+    const optCnt = Array.isArray(item.options) && item.options.length > 1 ? item.options.length : 0;
 
     return `<article class="gear-card${checked ? ' is-selected' : ''}" data-card-domain="kitchen" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
-      ${mediaTileHtml({ img: item.image, alt: item.name, category: item.category, badge: brandMark(item.brand) })}
+      ${mediaTileHtml({ img: view.image, alt: view.name, category: item.category, badge: brandMark(view.brand) })}
       <div class="gear-body">
         <div class="gear-title" data-open-domain="kitchen" data-open-id="${esc(item.id)}">
           <span>${esc(item.category)}</span>
-          <strong title="${esc(item.name)}">${esc(item.name)}</strong>
+          <strong title="${esc(view.name)}">${esc(view.name)}</strong>
         </div>
         <div class="status-row">
           <span class="status">${esc(statusText)}</span>
+          ${optCnt ? `<span class="qty">${optCnt}후보</span>` : ''}
           ${qty > 1 ? `<span class="qty">×${qty}</span>` : ''}
           ${item.floorplanAlert ? '<span class="qty is-warn">주의</span>' : ''}
         </div>
         <div class="gear-meta">
           <div class="meta-box"><span>가격</span><strong title="${esc(fullPriceTitle)}">${esc(compactKrw(total))}</strong></div>
-          <div class="meta-box"><span>규격</span><strong title="${esc(item.size || '-')}">${esc(sizeText)}</strong></div>
+          <div class="meta-box"><span>규격</span><strong title="${esc(view.size || '-')}">${esc(sizeText)}</strong></div>
         </div>
         <div class="card-actions">
           <button type="button" class="card-action toggle${checked ? ' is-on' : ''}" data-toggle-domain="kitchen" data-toggle-id="${esc(item.id)}">${checked ? '담김 ✓' : '담기'}</button>
@@ -1017,13 +1052,23 @@
     const q = f.q.trim().toLowerCase();
 
     let list = kitchenItems.filter((item) => {
+      const view = getActiveKitchenView(item);
       const checked = Boolean(state.kitchen[item.id]);
       if (f.primary !== 'all' && item.category !== f.primary) return false;
       if (f.secondary === 'checked' && !checked) return false;
       if (f.secondary === 'unchecked' && checked) return false;
       if (f.secondary.startsWith('st:') && item.status !== f.secondary.slice(3)) return false;
       if (!q) return true;
-      return [item.name, item.brand, item.category, item.size, item.role, item.reason, ...(item.specs || [])]
+      return [
+        view.name,
+        view.brand,
+        item.category,
+        view.size,
+        item.role,
+        view.reason,
+        ...(view.specs || []),
+        ...(item.options || []).map((o) => `${o.brand || ''} ${o.name || ''} ${o.optionTitle || ''}`),
+      ]
         .join(' ')
         .toLowerCase()
         .includes(q);
@@ -1033,7 +1078,10 @@
       return '<div class="empty-box"><strong>표시할 주방 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
     }
 
-    const totalOf = (item) => (finite(item.price) ? item.price * (item.qty || 1) : 0);
+    const totalOf = (item) => {
+      const view = getActiveKitchenView(item);
+      return finite(view.price) ? view.price * (view.qty || 1) : 0;
+    };
 
     if (f.sort !== 'default') {
       list = [...list].sort((a, b) => {
@@ -1074,12 +1122,18 @@
       const view = getActiveWishView(item);
       const checked = Boolean(state.wishlist.checked[item.id]);
       const isSaved = state.wishlist.saved.includes(view.activeSaveId);
-      if (f.primary !== 'all' && !(item.categories || []).includes(f.primary)) return false;
+      const grp = item.wishlistGroup || '위시리스트';
+      if (f.primary.startsWith('grp:')) {
+        if (grp !== f.primary.slice(4)) return false;
+      } else if (f.primary !== 'all' && !(item.categories || []).includes(f.primary)) {
+        return false;
+      }
       if (f.secondary === 'saved' && !isSaved) return false;
       if (f.secondary === 'checked' && !checked) return false;
       if (f.secondary === 'unchecked' && checked) return false;
       if (!q) return true;
       return [
+        grp,
         item.searchText,
         view.title,
         view.model,
@@ -1105,8 +1159,9 @@
       return (v.priceUsd || 0) * 1400;
     };
 
-    if (f.sort !== 'default') {
-      list = [...list].sort((a, b) => {
+    const sortItems = (arr) => {
+      if (f.sort === 'default') return arr;
+      return [...arr].sort((a, b) => {
         if (f.sort === 'price-asc') return krwEst(a) - krwEst(b);
         if (f.sort === 'price-desc') return krwEst(b) - krwEst(a);
         if (f.sort === 'saved') {
@@ -1116,15 +1171,27 @@
         }
         return 0;
       });
-    }
+    };
 
-    return `<section class="section">
-      <div class="section-head">
-        <h2>위시리스트 큐레이션</h2>
-        <p>${list.length}종</p>
-      </div>
-      <div class="gear-grid">${list.map(renderWishlistCard).join('')}</div>
-    </section>`;
+    const groups = [
+      { id: 'wishlist-apparel', key: '의류', title: '의류', sub: '신발 · 트레이닝 웨어' },
+      { id: 'wishlist-general', key: '위시리스트', title: '위시리스트', sub: '장비 · 테크 · 보호대' },
+    ];
+
+    return groups
+      .map((g) => {
+        const items = sortItems(list.filter((i) => (i.wishlistGroup || '위시리스트') === g.key));
+        if (!items.length) return '';
+        const checkedCnt = items.filter((i) => state.wishlist.checked[i.id]).length;
+        return `<section class="section" id="${esc(g.id)}">
+          <div class="section-head">
+            <h2>${esc(g.title)}</h2>
+            <p>${items.length}종${checkedCnt ? ` · ${checkedCnt}개 담김` : ''} · ${esc(g.sub)}</p>
+          </div>
+          <div class="gear-grid">${items.map(renderWishlistCard).join('')}</div>
+        </section>`;
+      })
+      .join('');
   }
 
   function renderCampingMain() {
@@ -1295,7 +1362,10 @@
       const kt = calculateKitchen();
       const rows = kitchenItems
         .filter((i) => state.kitchen[i.id])
-        .map((i) => `- [ ] [${i.category}] ${i.brand} ${i.name} (${i.size}) | ${moneyOne(i.price * (i.qty || 1))}`);
+        .map((i) => {
+          const v = getActiveKitchenView(i);
+          return `- [ ] [${i.category}] ${v.brand} ${v.name} (${v.size}) | ${moneyOne(v.price * (v.qty || 1))}`;
+        });
       return [
         '# ZZEE 자취방 주방 선택 체크리스트',
         `선택: ${kt.selected}종 · 상품가 합계: ${moneyOne(kt.total)}`,
@@ -1533,6 +1603,24 @@
               ? formatUsd(wl.usd)
               : moneyOne(wl.krw);
 
+      const curWishGrp = filtersByTab.wishlist.primary.startsWith('grp:')
+        ? filtersByTab.wishlist.primary.slice(4)
+        : '';
+      const wishGroups = [
+        { key: '의류', label: '의류 (신발·웨어)', dot: 'var(--accent)' },
+        { key: '위시리스트', label: '위시리스트 (장비·테크)', dot: 'var(--wishlist)' },
+      ];
+      const wishGroupRows = wishGroups
+        .map((g) => {
+          const grpItems = wishlistItems.filter((i) => (i.wishlistGroup || '위시리스트') === g.key);
+          const grpChecked = grpItems.filter((i) => state.wishlist.checked[i.id]).length;
+          return `<button type="button" class="stat-row is-btn${curWishGrp === g.key ? ' is-active' : ''}" data-aside-wish-grp="${esc(g.key)}">
+            <b><i class="dot" style="--dot: ${g.dot}"></i> ${esc(g.label)}</b>
+            <span>${grpChecked ? `${grpChecked}/` : ''}${grpItems.length}종</span>
+          </button>`;
+        })
+        .join('');
+
       $aside.innerHTML = `
         <section class="panel">
           <div class="panel-head">
@@ -1545,6 +1633,7 @@
             <small>전체 기준 KRW ${esc(moneyOne(refKrw))}${wl.sonyWithLens ? ' · GM II 포함' : ''}</small>
           </div>
           <div class="stat-list">
+            ${wishGroupRows}
             <div class="stat-row"><b><i class="dot" style="--dot: var(--dream)"></i> ★ 1순위 저장</b><span>${wl.savedCount}개</span></div>
             <div class="stat-row"><b><i class="dot" style="--dot: var(--owned)"></i> 예산 체크됨</b><span>${wl.selected}개</span></div>
           </div>
@@ -1945,48 +2034,71 @@
     if (domain === 'kitchen') {
       const item = kitchenItems.find((x) => x.id === id);
       if (!item) return closeItemModal();
+      const view = getActiveKitchenView(item);
       const checked = Boolean(state.kitchen[item.id]);
-      const qty = item.qty || 1;
-      const lineSub = finite(item.price) ? item.price * qty : null;
+      const qty = view.qty || 1;
+      const lineSub = finite(view.price) ? view.price * qty : null;
       const noteVal = state.notes[`kitchen:${item.id}`] || '';
       const statusVar = checked ? 'var(--owned)' : item.floorplanAlert ? 'var(--dream)' : 'var(--wishlist)';
 
+      const optBlock =
+        Array.isArray(item.options) && item.options.length > 1
+          ? `<div class="modal-block">
+              <strong class="blk-label">후보 비교 · 1클릭 전환 (${item.options.length}종)</strong>
+              <div class="kitchen-opt-grid" style="margin-top:6px;">
+                ${item.options
+                  .map(
+                    (o) => `<button type="button" class="kitchen-opt-btn${o.id === view.activeOptionId ? ' is-active' : ''}" data-kitchen-opt-item="${esc(item.id)}" data-kitchen-opt-id="${esc(o.id)}">
+                      ${safeAssetUrl(o.image) ? `<img src="${esc(o.image)}" alt="${esc(o.optionTitle || o.name)}" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+                      <div class="kitchen-opt-copy">
+                        <span>${esc(o.optionTag || o.brand || '')}</span>
+                        <strong>${esc(o.optionTitle || o.name)}</strong>
+                        <small>${esc(o.optionPrice || moneyOne((o.price || 0) * (o.qty || 1)))}</small>
+                      </div>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : '';
+
       $modalContent.innerHTML = `
-        ${modalMediaHtml(item.image, '', item.name, item.category)}
+        ${modalMediaHtml(view.image, '', view.name, item.category)}
         <div class="modal-body">
           <div class="modal-title">
             <div>
               <span class="status" style="--status-color: ${statusVar}">${checked ? '예산 담김' : '후보'}</span>
-              <h2 id="modalTitle">${esc(item.brand)} ${esc(item.name)}</h2>
-              <p class="modal-subtitle">${esc(item.category)} · ${esc(item.role)} · ${esc(item.size)} · ${esc(item.qtyLabel)}</p>
+              <h2 id="modalTitle">${esc(view.brand)} ${esc(view.name)}</h2>
+              <p class="modal-subtitle">${esc(item.category)} · ${esc(view.role || item.role)} · ${esc(view.size)} · ${esc(view.qtyLabel)}</p>
             </div>
             <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
           </div>
 
           <div class="modal-actions-bar">
             <button type="button" class="${checked ? 'is-on' : ''}" data-toggle-domain="kitchen" data-toggle-id="${esc(item.id)}">${checked ? '✓ 예산 담김' : '+ 예산 담기'}</button>
-            ${safeHttpUrl(item.url) ? `<a class="primary" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.shopLabel || '1순위 · 쿠팡')} ↗</a>` : ''}
-            ${item.secondary && safeHttpUrl(item.secondary.url) ? `<a href="${esc(item.secondary.url)}" target="_blank" rel="noopener noreferrer">${esc(item.secondary.label)} ↗</a>` : ''}
+            ${safeHttpUrl(view.url) ? `<a class="primary" href="${esc(view.url)}" target="_blank" rel="noopener noreferrer">${esc(view.shopLabel || '1순위 · 쿠팡')} ↗</a>` : ''}
+            ${view.secondary && safeHttpUrl(view.secondary.url) ? `<a href="${esc(view.secondary.url)}" target="_blank" rel="noopener noreferrer">${esc(view.secondary.label)} ↗</a>` : ''}
           </div>
 
+          ${optBlock}
           ${item.floorplanAlert ? `<div class="modal-block is-warn"><strong class="blk-label">⚠️ 실측·호환 주의</strong>${esc(item.floorplanAlert)}</div>` : ''}
 
           <div class="modal-kv-grid">
             <div class="modal-kv">
-              <span>${esc(item.priceLabel || '확인 상품가')}</span>
-              <strong>${esc(moneyOne(item.price))}${qty > 1 ? ` × ${qty} = ${esc(moneyOne(lineSub))}` : ''}</strong>
-              <small>${esc(item.priceNote || '')}</small>
+              <span>${esc(view.priceLabel || '확인 상품가')}</span>
+              <strong>${esc(moneyOne(view.price))}${qty > 1 ? ` × ${qty} = ${esc(moneyOne(lineSub))}` : ''}</strong>
+              <small>${esc(view.priceNote || '')}</small>
             </div>
             <div class="modal-kv">
               <span>배송 · 수량</span>
-              <strong>${esc(item.shipping || '-')}</strong>
-              <small>${esc(item.qtyLabel || '1개')}</small>
+              <strong>${esc(view.shipping || '-')}</strong>
+              <small>${esc(view.qtyLabel || '1개')}</small>
             </div>
           </div>
 
-          ${item.reason ? `<div class="modal-block"><strong class="blk-label">선택 이유</strong>${esc(item.reason)}</div>` : ''}
-          ${(item.specs || []).length ? `<div class="modal-chips">${item.specs.map((s) => `<span class="modal-chip">${esc(s)}</span>`).join('')}</div>` : ''}
-          ${item.watch ? `<div class="modal-block is-caution"><strong class="blk-label">주의사항</strong>${esc(item.watch)}</div>` : ''}
+          ${view.reason ? `<div class="modal-block"><strong class="blk-label">선택 이유</strong>${esc(view.reason)}</div>` : ''}
+          ${(view.specs || []).length ? `<div class="modal-chips">${view.specs.map((s) => `<span class="modal-chip">${esc(s)}</span>`).join('')}</div>` : ''}
+          ${view.watch ? `<div class="modal-block is-caution"><strong class="blk-label">주의사항</strong>${esc(view.watch)}</div>` : ''}
           ${
             item.verification
               ? `<div class="modal-block"><strong class="blk-label">가격·규격 확인 근거</strong>${esc(item.verification)}
@@ -2075,6 +2187,10 @@
             <button type="button" class="${isSaved ? 'is-star-on' : ''}" data-wish-save="${esc(view.activeSaveId)}">${isSaved ? '★ 1순위 저장됨' : '☆ 1순위 저장'}</button>
             ${view.primary && safeHttpUrl(view.primary.href) ? `<a class="primary" href="${esc(view.primary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.primary.label)} ↗</a>` : ''}
             ${view.secondary && safeHttpUrl(view.secondary.href) ? `<a href="${esc(view.secondary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.secondary.label)} ↗</a>` : ''}
+            ${(view.extraLinks || [])
+              .filter((l) => safeHttpUrl(l.href))
+              .map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`)
+              .join('')}
             ${item.hasPrinterGuideLink ? '<button type="button" data-jump-printer="1">🖨️ 설치·도면 탭 →</button>' : ''}
           </div>
 
@@ -2119,6 +2235,8 @@
       const isPacked = selectedPackIds.has(gear.id);
       const statusVar = CAMPING_STATUS_COLOR[gear.status] || 'var(--muted)';
       const linkUrl = safeHttpUrl(note.purchaseLink) ? note.purchaseLink : safeHttpUrl(gear.purchaseLink) ? gear.purchaseLink : '';
+      const extraCampLinks = (gear.purchaseLinks || []).filter((l) => safeHttpUrl(l.url) && l.url !== linkUrl);
+      const primaryCampLabel = (gear.purchaseLinks || []).find((l) => l.url === linkUrl)?.label || '구매 링크 열기';
       const isLocal = localCampingGear.some((g) => g.id === gear.id);
 
       $modalContent.innerHTML = `
@@ -2144,9 +2262,13 @@
                 ? `<button type="button" class="${isPacked ? 'is-on' : ''}" data-toggle-domain="camping" data-toggle-id="${esc(gear.id)}">${isPacked ? '✓ Packed' : '+ Pack'}</button>`
                 : ''
             }
-            ${linkUrl ? `<a class="primary" href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer">구매 링크 열기 ↗</a>` : ''}
+            ${linkUrl ? `<a class="primary" href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer">${esc(primaryCampLabel)} ↗</a>` : ''}
+            ${extraCampLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}
             ${isLocal ? `<button type="button" data-delete-local-gear="${esc(gear.id)}" style="color:var(--dream);border-color:color-mix(in srgb,var(--dream) 40%,var(--line));">로컬 장비 삭제</button>` : ''}
           </div>
+
+          ${gear.shippingNote ? `<div class="modal-block"><strong class="blk-label">배송 · 판매 조건${gear.verifiedAt ? ` (${esc(gear.verifiedAt)} 확인)` : ''}</strong>${esc(gear.shippingNote)}</div>` : ''}
+          ${gear.sourcingNote ? `<div class="modal-block is-caution"><strong class="blk-label">소싱 메모 · 대안 참고</strong>${esc(gear.sourcingNote)}</div>` : ''}
 
           <form class="modal-form" id="campingNoteForm" data-camping-id="${esc(gear.id)}">
             <label>Purchase Date <input name="purchaseDate" value="${esc(note.purchaseDate || '')}" placeholder="2026-07-06" /></label>
@@ -2423,6 +2545,25 @@
       const val = `pri:${priBtn.dataset.asidePrinterPri}`;
       filtersByTab.printer.secondary = filtersByTab.printer.secondary === val ? 'all' : val;
       syncControlsForTab('printer');
+      renderAll();
+      return;
+    }
+
+    // Aside wishlist group filter button
+    const wishGrpBtn = e.target.closest('[data-aside-wish-grp]');
+    if (wishGrpBtn) {
+      const val = `grp:${wishGrpBtn.dataset.asideWishGrp}`;
+      filtersByTab.wishlist.primary = filtersByTab.wishlist.primary === val ? 'all' : val;
+      syncControlsForTab('wishlist');
+      renderAll();
+      return;
+    }
+
+    // Kitchen modal option switcher
+    const kOptBtn = e.target.closest('[data-kitchen-opt-item]');
+    if (kOptBtn) {
+      state.kitchenOptions[kOptBtn.dataset.kitchenOptItem] = kOptBtn.dataset.kitchenOptId;
+      persistBoard();
       renderAll();
       return;
     }
