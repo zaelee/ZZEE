@@ -5,6 +5,9 @@
   const SIZE_CYCLE = ["normal", "wide", "compact"];
   const SIZE_LABEL = { normal: "1×1", wide: "2×1", compact: "미니" };
   const TAG_COLORS = ["", "neutral", "neutral"];
+  const OLD_INVENTORY_TITLES = new Set(["ZZEE 이사 · 생활 인벤토리", "ZZEE 생활 · 장비 인벤토리"]);
+  const PIN_ICON_SVG =
+    '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M9.828.722a.5.5 0 0 1 .354.146l4.95 4.95a.5.5 0 0 1 0 .707c-.48.48-1.072.588-1.503.588-.177 0-.335-.018-.46-.039l-3.134 3.134a6 6 0 0 1 .16 1.013c.046.702-.032 1.687-.72 2.375a.5.5 0 0 1-.707 0l-2.829-2.828-3.182 3.182c-.195.195-1.219.902-1.414.707s.512-1.22.707-1.414l3.182-3.182-2.828-2.829a.5.5 0 0 1 0-.707c.688-.688 1.673-.767 2.375-.72a6 6 0 0 1 1.013.16l3.134-3.133a3 3 0 0 1-.04-.461c0-.43.108-1.022.589-1.503a.5.5 0 0 1 .353-.146"/></svg>';
 
   const PRESET_THUMBS = [
     "./assets/index-thumbs/kbeauty-glow-pop.jpg?v=20261222dark",
@@ -77,6 +80,7 @@
           tags,
           size: el.dataset.size || "normal",
           featured: el.classList.contains("featured"),
+          pinned: el.classList.contains("pinned") || el.dataset.pinned === "true",
           hidden: false,
         });
       });
@@ -108,7 +112,21 @@
       const existingIds = new Set(parsed.cards.map((c) => c.id));
       const deletedIds = new Set(Array.isArray(parsed.deletedIds) ? parsed.deletedIds : []);
       const newDomCards = defaultState.cards.filter((c) => !existingIds.has(c.id) && !deletedIds.has(c.id));
-      const cards = newDomCards.length ? [...newDomCards, ...parsed.cards] : parsed.cards;
+      const defaultById = new Map(defaultState.cards.map((c) => [c.id, c]));
+      const merged = newDomCards.length ? [...newDomCards, ...parsed.cards] : parsed.cards;
+      const cards = merged.map((c) => {
+        const def = defaultById.get(c.id);
+        if (!def || !def.pinned || typeof c.pinned === "boolean") return c;
+        const next = { ...c, pinned: true };
+        if (OLD_INVENTORY_TITLES.has(c.title)) {
+          next.title = def.title;
+          next.description = def.description;
+          next.href = def.href;
+          next.date = def.date;
+          next.tags = def.tags;
+        }
+        return next;
+      });
       return { ...structuredClone(defaultState), ...parsed, cards, deletedIds: [...deletedIds] };
     } catch {
       return structuredClone(defaultState);
@@ -184,8 +202,13 @@
 
   const createCardElement = (card) => {
     const a = document.createElement("a");
-    a.className = "project" + (card.featured ? " featured" : "") + (card.hidden ? " is-hidden-card" : "");
+    a.className =
+      "project" +
+      (card.featured ? " featured" : "") +
+      (card.pinned ? " pinned" : "") +
+      (card.hidden ? " is-hidden-card" : "");
     a.dataset.id = card.id;
+    if (card.pinned) a.dataset.pinned = "true";
     a.dataset.size = card.size || "normal";
     a.href = card.href || "#";
     if (/^https?:\/\//i.test(card.href || "")) {
@@ -199,6 +222,7 @@
       .join("");
 
     const dateHtml = card.date ? `<time class="updated-date" datetime="${escapeHtml(card.date)}">Updated ${escapeHtml(card.date)}</time>` : "";
+    const pinBadgeHtml = card.pinned ? `<span class="pin-badge" aria-label="상단 고정">${PIN_ICON_SVG}PINNED</span>` : "";
     const thumbSrc = card.thumb || PRESET_THUMBS[0];
 
     a.innerHTML = `
@@ -213,7 +237,7 @@
         <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(card.title)} 썸네일" width="450" height="450" loading="lazy" decoding="async" />
       </div>
       <div class="project-body">
-        <div class="title-row"><strong>${escapeHtml(card.title)}</strong></div>
+        <div class="title-row"><strong>${escapeHtml(card.title)}</strong>${pinBadgeHtml}</div>
         ${dateHtml}
         <p>${escapeHtml(card.description)}</p>
         <div class="meta">${tagsHtml}</div>
@@ -286,8 +310,13 @@
         return hay.includes(q);
       });
 
+      const orderedCards = [
+        ...secCards.filter((c) => c.pinned),
+        ...secCards.filter((c) => !c.pinned),
+      ];
+
       grid.innerHTML = "";
-      secCards.forEach((c) => grid.appendChild(createCardElement(c)));
+      orderedCards.forEach((c) => grid.appendChild(createCardElement(c)));
 
       const shouldShowSection = (activeFilter === "all" || activeFilter === sec) && (editMode || secCards.length > 0);
       sectionEl.classList.toggle("is-hidden", !shouldShowSection);
@@ -473,6 +502,7 @@
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const prevCard = existingId ? state.cards.find((c) => c.id === existingId) : null;
     const updated = {
       id: existingId || `custom-${Date.now()}`,
       title: document.getElementById("edit-title").value.trim() || "Untitled",
@@ -484,6 +514,7 @@
       thumb: thumbInput.value.trim() || PRESET_THUMBS[0],
       tags: rawTags.map((label, i) => ({ label, tone: TAG_COLORS[i % TAG_COLORS.length] })),
       featured: document.getElementById("edit-featured").checked,
+      pinned: Boolean(prevCard?.pinned),
       hidden: document.getElementById("edit-hidden").checked,
     };
 

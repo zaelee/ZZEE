@@ -490,6 +490,64 @@
         opacity: 0.9;
       }
 
+      /* Pinned Card — Restrained Muted Ochre-Gold Border & Badge */
+      .project.pinned {
+        border-color: rgba(207, 178, 107, 0.52);
+        background: linear-gradient(180deg, rgba(207, 178, 107, 0.055) 0%, var(--surface) 44%);
+        box-shadow: 0 0 0 1px rgba(207, 178, 107, 0.14), 0 10px 28px rgba(0, 0, 0, 0.38);
+      }
+
+      .project.pinned:hover {
+        border-color: rgba(207, 178, 107, 0.78);
+        background: linear-gradient(180deg, rgba(207, 178, 107, 0.09) 0%, var(--surface-elevated) 48%);
+        box-shadow: 0 0 0 1px rgba(207, 178, 107, 0.24), var(--shadow-hover);
+      }
+
+      .project.pinned .project-thumb {
+        border-color: rgba(207, 178, 107, 0.22);
+      }
+
+      .project.pinned .title-row {
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        margin-bottom: 4px;
+      }
+
+      .project.pinned .title-row::before {
+        display: none;
+      }
+
+      .project.pinned .title-row strong {
+        margin-bottom: 0;
+      }
+
+      .project.pinned:hover strong {
+        color: var(--accent);
+      }
+
+      .pin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+        height: 20px;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: var(--accent-bg);
+        color: var(--accent);
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .pin-badge svg {
+        flex-shrink: 0;
+      }
+
       .project.is-hidden-card {
         display: none;
       }
@@ -1067,34 +1125,21 @@
           <span class="section-count"></span>
         </div>
         <div class="grid" data-grid-section="information">
-          <a class="project featured" data-id="crossfit-makers" data-size="normal" href="./20261217-crossfit-makers-proposal/index.html">
+          <a class="project featured pinned" data-id="moving-plan" data-pinned="true" data-size="normal" href="./20261201-moving-plan/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark" alt="크로스핏 메이커스 옵시디언 케틀벨 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/moving-plan.jpg?v=20261219dark" alt="ZZAE Inventory 건축 큐브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <div class="title-row"><strong>크로스핏 메이커스 발전 제안서</strong></div>
-              <time class="updated-date" datetime="2026-12-17">Updated 2026-12-17</time>
-              <p>건대 크로스핏 메이커스 운영·시설·브랜딩 7대 발전 제안서. 시간표·코치 분담, 굿즈·장비·텀블러 존, 위생·예산 로드맵과 카드뉴스 3장.</p>
-              <div class="meta">
-                <span class="tag">CrossFit</span>
-                <span class="tag neutral">제안서 · 예산</span>
-                <span class="tag yellow">카드뉴스 3장</span>
+              <div class="title-row">
+                <strong>ZZAE Inventory</strong>
+                <span class="pin-badge" aria-label="상단 고정"><svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M9.828.722a.5.5 0 0 1 .354.146l4.95 4.95a.5.5 0 0 1 0 .707c-.48.48-1.072.588-1.503.588-.177 0-.335-.018-.46-.039l-3.134 3.134a6 6 0 0 1 .16 1.013c.046.702-.032 1.687-.72 2.375a.5.5 0 0 1-.707 0l-2.829-2.828-3.182 3.182c-.195.195-1.219.902-1.414.707s.512-1.22.707-1.414l3.182-3.182-2.828-2.829a.5.5 0 0 1 0-.707c.688-.688 1.673-.767 2.375-.72a6 6 0 0 1 1.013.16l3.134-3.133a3 3 0 0 1-.04-.461c0-.43.108-1.022.589-1.503a.5.5 0 0 1 .353-.146"/></svg>PINNED</span>
               </div>
-            </div>
-          </a>
-
-          <a class="project featured" data-id="moving-plan" data-size="normal" href="./20261201-moving-plan/index.html#moving">
-            <div class="project-thumb">
-              <img src="./assets/index-thumbs/moving-plan.jpg?v=20261219dark" alt="ZZEE 이사 생활 인벤토리 건축 큐브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
-            </div>
-            <div class="project-body">
-              <div class="title-row"><strong>ZZEE 이사 · 생활 인벤토리</strong></div>
               <time class="updated-date" datetime="2026-12-22">Updated 2026-12-22</time>
-              <p>이사 22 · 올스텐 주방 36 · 위시 18(의류 11 · 브랜드 18선) · 캠핑 33(MINI2 Fir Green 고정) · A1 mini 19 구매 체크리스트 &amp; 예산 계산.</p>
+              <p>이사 22 · 인테리어 15 · 주방 36 · 위시/의류 18 · 캠핑 33 · A1 mini 19 (총 143종) 통합 인벤토리 &amp; 예산 계산.</p>
               <div class="meta">
-                <span class="tag">이사 · 올스텐주방</span>
-                <span class="tag neutral">위시 · 캠핑</span>
-                <span class="tag neutral">A1 mini</span>
+                <span class="tag">6개 도메인 · 143종</span>
+                <span class="tag neutral">이사 · 주방 · 위시</span>
+                <span class="tag neutral">캠핑 · A1 mini</span>
               </div>
             </div>
           </a>
@@ -1111,6 +1156,22 @@
                 <span class="tag">인테리어 15종</span>
                 <span class="tag neutral">평면도 · 소파비교</span>
                 <span class="tag yellow">3D 뷰어</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project featured" data-id="crossfit-makers" data-size="normal" href="./20261217-crossfit-makers-proposal/index.html">
+            <div class="project-thumb">
+              <img src="./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark" alt="크로스핏 메이커스 옵시디언 케틀벨 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+              <div class="title-row"><strong>크로스핏 메이커스 발전 제안서</strong></div>
+              <time class="updated-date" datetime="2026-12-17">Updated 2026-12-17</time>
+              <p>건대 크로스핏 메이커스 운영·시설·브랜딩 7대 발전 제안서. 시간표·코치 분담, 굿즈·장비·텀블러 존, 위생·예산 로드맵과 카드뉴스 3장.</p>
+              <div class="meta">
+                <span class="tag">CrossFit</span>
+                <span class="tag neutral">제안서 · 예산</span>
+                <span class="tag yellow">카드뉴스 3장</span>
               </div>
             </div>
           </a>
@@ -1447,6 +1508,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./assets/index-editor.js?v=20261222interior" defer></script>
+    <script src="./assets/index-editor.js?v=20261222pin" defer></script>
   </body>
 </html>
