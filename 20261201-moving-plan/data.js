@@ -7079,7 +7079,8 @@ window.ZZEE_HOME_DATA = {
     ],
     "legacySaveAliases": {
       "nb-rc-shorts": "nb-2in1-rc7",
-      "sony-a7rv": "sony-a7rv-sel2470gm2"
+      "sony-a7rv": "sony-a7rv-sel2470gm2",
+      "anker-soundcore-c50i": "anker-soundcore-aerofit-black"
     },
     "items": [
       {
@@ -7240,8 +7241,8 @@ window.ZZEE_HOME_DATA = {
         "wishlistGroup": "위시리스트"
       },
       {
-        "id": "anker-soundcore-c50i",
-        "saveId": "anker-soundcore-c50i",
+        "id": "anker-soundcore-aerofit-black",
+        "saveId": "anker-soundcore-aerofit-black",
         "saveLabel": "",
         "rank": "11 · AUDIO",
         "choice": "OFFICE 1PICK",
@@ -7250,37 +7251,47 @@ window.ZZEE_HOME_DATA = {
         "categories": [
           "gear"
         ],
-        "searchText": "anker soundcore c50i d1101 앤커 사운드코어 오픈이어 이어클립 사무실 이어폰 블루투스",
-        "image": "./assets/wishlist/anker-soundcore-c50i.jpg",
-        "alt": "앤커 사운드코어 C50i 오픈이어 이어클립 (블랙)",
-        "width": 1000,
-        "height": 1000,
-        "categoryLabel": "오픈이어 이어클립 · 사무실 1픽",
-        "title": "앤커 사운드코어 C50i",
-        "model": "국내 정품 D1101 · 사무실 오픈이어 이어클립 (블랙)",
-        "priceLabel": "쿠팡·네이버 정품가",
-        "price": "₩55,900",
-        "priceKrw": 55900,
+        "searchText": "anker soundcore aerofit a3872 black 앤커 사운드코어 에어로핏 블랙 귀걸이형 오픈이어 이어후크 사무실 이어폰 블루투스 에어로핏2 소니 wh-ch720n",
+        "image": "./assets/wishlist/anker-soundcore-aerofit-black.jpg",
+        "alt": "앤커 사운드코어 에어로핏 (AeroFit A3872) 블랙 귀걸이형 오픈이어",
+        "width": 500,
+        "height": 500,
+        "categoryLabel": "귀걸이형 오픈이어 · 사무실 장시간 1픽",
+        "title": "앤커 사운드코어 에어로핏 (AeroFit A3872) 블랙",
+        "model": "해외구매 A3872 · 8.5g 최경량 귀걸이형 오픈이어 (블랙)",
+        "priceLabel": "쿠팡 무료배송 (해외구매)",
+        "price": "₩62,100",
+        "priceKrw": 62100,
         "priceUsd": null,
         "original": "",
-        "compare": "쿠팡 로켓 · 네이버 공식 N오늘배송 동일 ₩55,900",
-        "reason": "사무실 장시간 착용 1픽 · 단독 7h(총 28h) · 5.5g 티타늄 브리지(안경 편함) · 물리 버튼(오터치 없음) · 동가격대 누음 억제 최상위 (리뷰 2,821건 4.82)",
+        "compare": "쿠팡 무료배송 ₩62,100 (해외구매) · G마켓 ₩83,700",
+        "reason": "귀를 집지 않는 8.5g 최경량 귀걸이형 오픈이어 (블랙) · 0.7mm 초슬림 티타늄 후크(안경 간섭 최소) · 단독 11시간(총 42시간) · IPX7. 대안: 에어로핏 2 블랙(68,940원 · 4단계 회전후크) / 누음 0% 오버이어 소니 WH-CH720N 블랙(129,000원 · 192g).",
         "specs": [
-          "단독 7h · 총 28h",
-          "5.5g 티타늄 브리지",
-          "안경 착용 편함",
-          "물리 버튼 (오터치 無)",
-          "누음 억제 최상위"
+          "한쪽 8.5g 최경량",
+          "0.7mm 티타늄 후크",
+          "안경 간섭 최소",
+          "단독 11h · 총 42h",
+          "IPX7 · BT 5.3"
         ],
-        "watch": "체크: 쿠팡 로켓배송(블랙)과 네이버 앤커 공식스토어 N오늘배송 모두 국내 정품 D1101 동일 55,900원이므로 적립·배송 조건에 맞춰 선택하세요.",
+        "watch": "체크: 쿠팡 62,100원(무료배송)은 해외구매 기준이므로 블랙 색상·배송일정·A/S 조건을 확인하세요. 조용한 사무실에서는 볼륨 35~45% 이하를 권장하며(50% 초과 시 미세 누음 주의), 4단계 회전후크(에어로핏 2)나 밀폐형 오버이어(소니 WH-CH720N)도 아래 대안 링크로 바로 비교할 수 있습니다.",
         "primary": {
-          "label": "쿠팡 로켓배송 (블랙)",
-          "href": "https://www.coupang.com/vp/products/9232580055?itemId=27292914516&vendorItemId=94259510432"
+          "label": "다나와 최저가 · 쿠팡 ₩62,100 (블랙)",
+          "href": "https://prod.danawa.com/info/?pcode=40722638"
         },
         "secondary": {
-          "label": "네이버 앤커 공식스토어",
-          "href": "https://brand.naver.com/anker/products/12814037724"
+          "label": "Soundcore 공식 (A3872 블랙)",
+          "href": "https://www.soundcore.com/products/aerofit-a3872011"
         },
+        "extraLinks": [
+          {
+            "label": "대안 · 에어로핏 2 블랙 (₩68,940 · 4단계 회전후크)",
+            "href": "https://prod.danawa.com/info/?pcode=71721911"
+          },
+          {
+            "label": "대안 · 소니 WH-CH720N 블랙 (₩129,000 · 192g 오버이어)",
+            "href": "https://prod.danawa.com/info/?pcode=19160999"
+          }
+        ],
         "variantGroup": null,
         "defaultVariant": null,
         "variants": null,
