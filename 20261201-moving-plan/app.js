@@ -296,6 +296,7 @@
   function resolveTabFromHash() {
     const raw = window.location.hash.replace(/^#/, '').trim();
     if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
+    if (raw === 'wishlist-brands') return { tab: 'wishlist', section: raw };
     if (CAMPING_SECTION_HASHES[raw]) return { tab: 'camping', section: raw };
     return { tab: null, section: null };
   }
@@ -1286,6 +1287,71 @@
       .join('');
   }
 
+  function renderWishlistBrandGuide(query) {
+    const guide = DATA.wishlist.brandGuide;
+    if (!guide || !Array.isArray(guide.groups) || !guide.groups.length) return '';
+    const q = (query || '').trim().toLowerCase();
+
+    const groupsHtml = guide.groups
+      .map((g) => {
+        const matched = (g.brands || []).filter((b) => {
+          if (!q) return true;
+          return [g.title, g.pill, b.name, b.en, b.signature, b.vibe].join(' ').toLowerCase().includes(q);
+        });
+        if (!matched.length) return '';
+        const rowsHtml = matched
+          .map((b) => {
+            const href = safeHttpUrl(b.href);
+            const tagHtml = b.featured ? '<span class="brand-pick-pill">MY PICK</span>' : '';
+            const inner = `
+              <div class="brand-row-main">
+                <div class="brand-row-title">
+                  <strong>${esc(b.name)}</strong>
+                  <span class="brand-row-en">${esc(b.en || '')}</span>
+                  ${tagHtml}
+                </div>
+                <div class="brand-row-sig">${esc(b.signature)}</div>
+                <p class="brand-row-vibe">${esc(b.vibe)}</p>
+              </div>
+              <span class="brand-row-arrow" aria-hidden="true">↗</span>`;
+            return href
+              ? `<a class="brand-row" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+              : `<div class="brand-row">${inner}</div>`;
+          })
+          .join('');
+        return `<article class="brand-group-card is-${esc(g.tone || 'warm')}">
+          <div class="brand-group-head">
+            <span class="brand-group-pill">${esc(g.pill)}</span>
+            <h3>${esc(g.title)}</h3>
+            <span class="brand-group-count">${matched.length}개</span>
+          </div>
+          <div class="brand-list">${rowsHtml}</div>
+        </article>`;
+      })
+      .filter(Boolean)
+      .join('');
+
+    if (!groupsHtml) return '';
+    const totalShown = guide.groups.reduce(
+      (sum, g) =>
+        sum +
+        (g.brands || []).filter((b) => !q || [g.title, g.pill, b.name, b.en, b.signature, b.vibe].join(' ').toLowerCase().includes(q))
+          .length,
+      0
+    );
+
+    return `<section class="section brand-guide" id="wishlist-brands" aria-labelledby="wishlist-brands-title">
+      <div class="brand-guide-head">
+        <div>
+          <h2 id="wishlist-brands-title">${esc(guide.title || '내 취향 브랜드 리스트')}</h2>
+          <p>${esc(guide.subtitle || '')}</p>
+        </div>
+        <span class="brand-total-pill">${totalShown} 브랜드</span>
+      </div>
+      <div class="brand-guide-grid">${groupsHtml}</div>
+    </section>`;
+  }
+
   function renderWishlistMain() {
     const f = filtersByTab.wishlist;
     const q = f.q.trim().toLowerCase();
@@ -1319,7 +1385,11 @@
         .includes(q);
     });
 
+    const showBrands = f.primary === 'all' || f.primary === 'grp:의류' || f.primary === 'wear';
+    const brandGuideHtml = showBrands && f.secondary === 'all' ? renderWishlistBrandGuide(q) : '';
+
     if (!list.length) {
+      if (brandGuideHtml) return brandGuideHtml;
       return '<div class="empty-box"><strong>표시할 위시리스트 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
     }
 
@@ -1346,11 +1416,11 @@
     };
 
     const groups = [
-      { id: 'wishlist-apparel', key: '의류', title: '의류', sub: '신발 · 트레이닝 웨어' },
+      { id: 'wishlist-apparel', key: '의류', title: '의류', sub: '아우터 · 셔츠 · 팬츠 · 신발 · 트레이닝' },
       { id: 'wishlist-general', key: '위시리스트', title: '위시리스트', sub: '장비 · 테크 · 보호대' },
     ];
 
-    return groups
+    const sectionsHtml = groups
       .map((g) => {
         const items = sortItems(list.filter((i) => (i.wishlistGroup || '위시리스트') === g.key));
         if (!items.length) return '';
@@ -1364,6 +1434,8 @@
         </section>`;
       })
       .join('');
+
+    return `${sectionsHtml}${brandGuideHtml}`;
   }
 
   function renderCampingMain() {
@@ -1801,7 +1873,7 @@
         ? filtersByTab.wishlist.primary.slice(4)
         : '';
       const wishGroups = [
-        { key: '의류', label: '의류 (신발·웨어)', dot: 'var(--accent)' },
+        { key: '의류', label: '의류 (아우터·웨어·신발)', dot: 'var(--accent)' },
         { key: '위시리스트', label: '위시리스트 (장비·테크)', dot: 'var(--wishlist)' },
       ];
       const wishGroupRows = wishGroups
@@ -1842,6 +1914,11 @@
           <div class="panel-actions single">
             <button type="button" class="dark-btn" data-copy-tab="wishlist">위시 체크리스트 복사</button>
           </div>
+          ${
+            DATA.wishlist.brandGuide
+              ? `<div class="mini-link-row" style="margin-top:10px;"><a class="mini-link" href="#wishlist-brands">🏷️ 내 취향 브랜드 18선 ↓</a></div>`
+              : ''
+          }
           <div class="copy-toast" id="asideToast" role="status"></div>
         </section>
 

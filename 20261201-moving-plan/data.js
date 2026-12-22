@@ -7054,7 +7054,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 12"
+        "label": "전체 18"
       },
       {
         "id": "wear",
@@ -7781,6 +7781,338 @@ window.ZZEE_HOME_DATA = {
         "hasPrinterGuideLink": false
       },
       {
+        "id": "llbean-fleece-print",
+        "saveId": "llbean-fleece-print",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "13 · FLEECE",
+        "choice": "무늬 플리스 · 한국 무배",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "l.l.bean llbean mountain classic sweater fleece pullover print xq500682 엘엘빈 무늬 플리스 패턴 플리스 풀오버 아노락 빈티지 아웃도어 의류",
+        "image": "./assets/wishlist/llbean-fleece-print.jpg",
+        "alt": "L.L.Bean 스웨터 플리스 풀오버 프린트 (Classic Navy Ridge Line)",
+        "width": 868,
+        "height": 1000,
+        "categoryLabel": "패턴 플리스 풀오버 · 아웃도어 빈티지",
+        "title": "L.L.Bean 프린트 플리스 풀오버 (Sweater Fleece Print)",
+        "model": "XQ500682 · Men's Sweater Fleece Pullover, Print (마운틴 클래식 프린트 계열)",
+        "priceLabel": "공식몰 세일가 (한국 무배)",
+        "price": "₩146,800",
+        "priceKrw": 146800,
+        "priceUsd": null,
+        "original": "₩190,000",
+        "compare": "공식몰 세일 컬러 ₩146,800 (₩125K↑ 무료배송 · 4.6★/279건)",
+        "reason": "167cm/72kg 기준 반드시 Regular 기장 선택(US S 정핏~세미루즈 / US M 루즈핏 후보). L.L.Bean 마운틴 클래식 단색(XQ528628)의 패턴 계열로, 스냅 플라켓·레드 파이핑·노르딕/마운틴 자카드 패턴과 빈티지 산 로고 패치가 아메리칸 빈티지 무드를 완성합니다.",
+        "specs": [
+          "US S~M (Regular 필수)",
+          "XQ500682 프린트 7종",
+          "₩125K↑ 한국 무료배송",
+          "4-스냅 하프 풀오버",
+          "대안: 컬럼비아·신칠라"
+        ],
+        "watch": "사이즈·재고 체크(167cm/72kg): 미국 L.L.Bean Regular 핏은 국내보다 한 치수 크며 Tall 옵션은 167cm에 길어 비추천(공식 Size Chart 확인 필수). 현재 마운틴 클래식 풀오버(XQ528628)는 단색만 재고 있고 무늬 스냅(XQ522438)은 여성 소량 품절이라 남성 풀사이즈 재고가 있는 Sweater Fleece Print를 대표로 올렸습니다. 국내 즉시 구매 대안은 컬럼비아 헬베시아 II 프린트(무신사 ₩119,000) 또는 파타고니아 신칠라 스냅-T(₩239,000).",
+        "primary": {
+          "label": "L.L.Bean 공식몰 프린트 (₩146,800~)",
+          "href": "https://global.llbean.com/llb/shop/118425.html"
+        },
+        "secondary": {
+          "label": "마운틴 클래식 단색 (₩138,100)",
+          "href": "https://global.llbean.com/llb/shop/5874156.html"
+        },
+        "extraLinks": [
+          {
+            "label": "대안 · 컬럼비아 헬베시아 II 프린트 (₩119,000)",
+            "href": "https://www.musinsa.com/products/7287029"
+          },
+          {
+            "label": "대안 · 파타고니아 신칠라 스냅-T (₩239,000)",
+            "href": "https://www.musinsa.com/products/7046980"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "patagonia-retrox-vest",
+        "saveId": "patagonia-retrox-vest",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "14 · VEST",
+        "choice": "플리스 베스트 1픽",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "patagonia classic retro-x vest 23049r7 파타고니아 클래식 레트로 엑스 베스트 조끼 후리스 플리스 조끼 아웃도어 빈티지 의류",
+        "image": "./assets/wishlist/patagonia-retrox-vest.jpg",
+        "alt": "파타고니아 멘즈 클래식 레트로-X 베스트 (Basin Green · 23049R7)",
+        "width": 580,
+        "height": 580,
+        "categoryLabel": "플리스 베스트 · 조끼 후리스",
+        "title": "파타고니아 멘즈 클래식 레트로-X 베스트",
+        "model": "23049R7 · 2026 FW 신형 · 1/4인치 파일 + 방풍 보온",
+        "priceLabel": "파타고니아 공식·무신사",
+        "price": "₩299,000",
+        "priceKrw": 299000,
+        "priceUsd": null,
+        "original": "",
+        "compare": "공식·무신사 ₩299,000 무배 · KREAM ₩208,000~",
+        "reason": "조끼 후리스(플리스 베스트)의 대명사. 2026 FW 신형 23049R7은 방풍 멤브레인과 오션사이클 리사이클 파일 원단에 한층 여유로워진 실루엣을 적용해 데님 셔츠·맨투맨·후드 위 레이어드로 가을~초겨울 활용도가 최고입니다.",
+        "specs": [
+          "US M 레이어드 (정핏 S)",
+          "2026 FW 23049R7 신형",
+          "방풍 보온 플리스",
+          "지퍼 가슴·핸드 포켓",
+          "대안: L.L.Bean·WIP 프렌티스"
+        ],
+        "watch": "사이즈 체크(167cm/72kg): 미국 Regular Fit(2026 신형 여유 핏)이라 후디·맨투맨 위 레이어드는 US M(국내 100), 셔츠·티셔츠 위 깔끔한 정핏은 US S(국내 95) 후보(단품 실측표 미공개로 공식 사이즈 가이드 확인 권장). 대안으로는 L.L.Bean 마운틴 파일 베스트, 칼하트 WIP 프렌티스 베스트가 깔끔합니다.",
+        "primary": {
+          "label": "파타고니아 공식몰 (₩299,000)",
+          "href": "https://www.patagonia.co.kr/shop/goodsView/0000003394"
+        },
+        "secondary": {
+          "label": "무신사 공식 (₩299,000 무배)",
+          "href": "https://www.musinsa.com/products/7066756"
+        },
+        "extraLinks": [
+          {
+            "label": "KREAM 다크 내츄럴 (₩208,000~)",
+            "href": "https://kream.co.kr/products/591667"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "tnf-1996-nuptse-vest",
+        "saveId": "tnf-1996-nuptse-vest",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "15 · VEST",
+        "choice": "다운 베스트 · 7%↓",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "the north face tnf 1996 retro nuptse vest nv1ds65a black 노스페이스 노페 1996 레트로 눕시 베스트 조끼 패딩 다운 베스트 의류",
+        "image": "./assets/wishlist/tnf-1996-nuptse-vest.jpg",
+        "alt": "노스페이스 NV1DS65A 남성 1996 레트로 눕시 베스트 BLACK",
+        "width": 1000,
+        "height": 1200,
+        "categoryLabel": "다운 / 패딩 베스트 · 조끼 패딩",
+        "title": "노스페이스 1996 레트로 눕시 베스트 BLACK",
+        "model": "NV1DS65A · 남성 RDS 구스다운 패딩 베스트",
+        "priceLabel": "무신사 쿠폰 적용가",
+        "price": "₩269,000",
+        "priceKrw": 269000,
+        "priceUsd": null,
+        "original": "₩289,000",
+        "compare": "정가 ₩289,000 · 7%↓ 무배 (4.9★/23건)",
+        "reason": "167cm/72kg 추천 095(M) (실측 앞기장 66 / 뒷기장 67 / 가슴단면 60.5 / 어깨 45 — 167cm 비율과 상체 볼륨 균형 최상). 조끼 패딩 중 가장 유행을 안 타는 1996 눕시 실루엣으로 데님 셔츠·후디·워크웨어 위 어디에 걸쳐도 탄탄한 볼륨을 잡아줍니다.",
+        "specs": [
+          "095(M) 추천 (루즈 100/L)",
+          "앞기장 66 · 가슴단면 60.5",
+          "RDS 구스다운 볼륨",
+          "밑단 스트링 핏 조절",
+          "대안: 파타고니아·칼하트 V01"
+        ],
+        "watch": "사이즈 체크(167cm/72kg): 095(M)(앞기장 66 / 가슴 60.5 / 어깨 45)가 가장 비율이 좋으며, 두꺼운 헤비 후디 위 넉넉한 루즈핏 원하면 100(L)(앞기장 68 / 가슴 63 / 어깨 47). 대안은 경량 미니멀 핏의 파타고니아 다운 스웨터 베스트, 러프한 워크웨어 감성의 칼하트 덕 베스트(V01).",
+        "primary": {
+          "label": "무신사 공식 (₩269,000 무배)",
+          "href": "https://www.musinsa.com/products/7100451"
+        },
+        "secondary": {
+          "label": "노스페이스 공식몰 검색",
+          "href": "https://www.thenorthfacekorea.co.kr/search?q=NV1DS65A"
+        },
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "carhartt-j140-active-jacket",
+        "saveId": "carhartt-j140-active-jacket",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "16 · OUTER",
+        "choice": "겨울 후디드 워크자켓",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "carhartt j140 106673 loose fit firm duck flannel lined active jacket wip og dickies tj350 칼하트 덕 액티브 자켓 후디드 워크 자켓 겨울 모자 워크재킷 디키즈 의류",
+        "image": "./assets/wishlist/carhartt-j140-active.jpg",
+        "alt": "칼하트 J140(106673) 펌 덕 플란넬 라인드 액티브 자켓 브라운",
+        "width": 1000,
+        "height": 1000,
+        "categoryLabel": "후디드 워크 자켓 · 겨울용 액티브 자켓",
+        "title": "칼하트 J140 덕 액티브 자켓 (브라운)",
+        "model": "106673-BRN (구 J140) · 12oz 펌 덕 + 퀼티드 플란넬 안감",
+        "priceLabel": "KREAM 빠른배송 기준",
+        "price": "₩202,000",
+        "priceKrw": 202000,
+        "priceUsd": null,
+        "original": "",
+        "compare": "KREAM ₩202,000 (거래 239) · WIP OG ₩246,000",
+        "reason": "모자 달린 겨울용 워크재킷(후디드 워크 자켓)의 정석. 12oz 헤비 덕 캔버스에 퀼티드 플란넬 안감과 탄탄한 립 시보리 밑단이 결합돼 한겨울 보온성과 167cm 크롭 볼륨 실루엣을 동시에 챙깁니다. 입을수록 자연스럽게 에이징되는 빈티지 워크웨어 끝판왕.",
+        "specs": [
+          "US S 추천 (US 큰 오버핏)",
+          "12oz 헤비 펌 덕 캔버스",
+          "퀼티드 플란넬 겨울 안감",
+          "짱짱한 립 시보리 밑단",
+          "가성비 대안: 디키즈 TJ350"
+        ],
+        "watch": "사이즈·대안 체크(167cm/72kg): 미국 본선 J140(106673)은 매우 큰 오버핏이라 평소 M~L 체형도 US S가 적당(M은 소매·총장이 길어짐). 초기 원단이 매우 뻣뻣하므로 처음부터 부드러운 스톤워시·세련된 핏을 원하면 칼하트 WIP OG 액티브 자켓(I035891, KREAM ₩246,000), 10만원대 가성비 대안으로는 디키즈 덕 후디드 워크자켓(TJ350 등)을 추천합니다.",
+        "primary": {
+          "label": "KREAM 브라운 (₩202,000)",
+          "href": "https://kream.co.kr/products/464585"
+        },
+        "secondary": {
+          "label": "칼하트 WIP OG 블랙 (₩246,000)",
+          "href": "https://kream.co.kr/products/638021"
+        },
+        "extraLinks": [
+          {
+            "label": "칼하트 J140 블랙 (₩217,000)",
+            "href": "https://kream.co.kr/products/487905"
+          },
+          {
+            "label": "가성비 대안 · 디키즈 워크자켓 (무신사)",
+            "href": "https://www.musinsa.com/search/goods?keyword=%EB%94%94%ED%82%A4%EC%A6%88+%EC%9B%8C%ED%81%AC+%EC%9E%90%EC%BC%93"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "polo-denim-shirt",
+        "saveId": "polo-denim-shirt",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "17 · SHIRT",
+        "choice": "데님 셔츠 · 4.9★",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "polo ralph lauren custom fit denim shirt mnpowov16820449 levis barstow western llbean 1912 폴로 랄프로렌 데님 셔츠 청와이셔츠 청셔츠 샴브레이 워크셔츠 리바이스 의류",
+        "image": "./assets/wishlist/polo-denim-shirt.jpg",
+        "alt": "폴로 랄프 로렌 커스텀핏 데님 셔츠 블루 (MNPOWOV16820449-410)",
+        "width": 1001,
+        "height": 1200,
+        "categoryLabel": "데님 버튼다운 / 워크 셔츠 · 청와이셔츠",
+        "title": "폴로 랄프 로렌 커스텀핏 데님 셔츠 (블루)",
+        "model": "MNPOWOV16820449-410 · 공식 정품 · 면 100% 빈티지 워싱",
+        "priceLabel": "무신사 공식 판매가",
+        "price": "₩219,000",
+        "priceKrw": 219000,
+        "priceUsd": null,
+        "original": "",
+        "compare": "공식 정품 무배 (4.9★ · 리뷰 4,724 · 1.1만+ 판매)",
+        "reason": "청와이셔츠(데님 셔츠) 중 가장 대중적이고 실패 없는 스테디셀러. 자연스러운 빈티지 워싱과 멀티 포니 자수로 단품은 물론 파타고니아 레트로-X 베스트·눕시 베스트·칼하트 자켓 이너까지 전천후로 어울립니다.",
+        "specs": [
+          "L 추천 (어깨 49 · 가슴 58)",
+          "면 100% 가먼트 워싱",
+          "버튼다운 칼라",
+          "무신사 공식 당일발송",
+          "대안: 리바이스 바스토우 ₩79K"
+        ],
+        "watch": "사이즈 체크(167cm/72kg): L 실측(어깨 49 / 가슴단면 58 / 소매 65)이 상체 발달 체형에 단추 벌어짐 없이 정확히 맞습니다(M은 가슴 53으로 타이트함). 단, 총장 80.5cm는 167cm 기준 빼입기엔 길므로 세미와이드 팬츠에 넣어 입거나 베스트 이너·오픈 셔츠로 코디하세요. 가성비 웨스턴 워크 감성은 리바이스 바스토우 웨스턴 셔츠(85744-0000, ₩79,200) 또는 L.L.Bean 1912 데님 워크셔츠가 좋은 대안입니다.",
+        "primary": {
+          "label": "무신사 공식 (₩219,000 무배)",
+          "href": "https://www.musinsa.com/products/1498105"
+        },
+        "secondary": {
+          "label": "대안 · 리바이스 바스토우 (₩79,200)",
+          "href": "https://www.musinsa.com/products/1610833"
+        },
+        "extraLinks": [
+          {
+            "label": "폴로 클래식핏 데님 셔츠 (₩219,000)",
+            "href": "https://www.musinsa.com/products/7634592"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "nike-acg-smith-summit-pant",
+        "saveId": "nike-acg-smith-summit-pant",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "18 · ZIP-OFF",
+        "choice": "집오프 카고 · 19%↓",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "nike acg smith summit cargo convertible zip off pants hv0592-010 black 나이키 acg 스미스 서밋 지퍼 카고 팬츠 컨버터블 집오프 팬츠 하이킹 쇼츠 반바지 전환 의류",
+        "image": "./assets/wishlist/nike-acg-smith-summit.jpg",
+        "alt": "나이키 ACG 스미스 서밋 지퍼 카고 팬츠 블랙 (HV0592-010)",
+        "width": 1000,
+        "height": 1200,
+        "categoryLabel": "컨버터블 집오프 팬츠 · 하이킹 카고",
+        "title": "나이키 ACG 스미스 서밋 지퍼 카고 팬츠 BLACK",
+        "model": "HV0592-010 · AS 아시안 핏 · 무릎 지퍼 분리 반바지 전환",
+        "priceLabel": "무신사 공식 할인가",
+        "price": "₩215,100",
+        "priceKrw": 215100,
+        "priceUsd": null,
+        "original": "₩239,000",
+        "compare": "무신사 10%↓ (쿠폰 ₩193,590 · 4.9★/317건) · 공홈 ₩239K",
+        "reason": "167cm/72kg 추천 XL (AS 핏 실측 허벅지 34 / 허리 41.5 / 총장 101 — 하체 발달 세미와이드 기준에 정확 적중!). 무릎 지퍼를 열면 즉시 하이킹 쇼츠로 변신하는 컨버터블(집오프) 카고 팬츠의 대표 아이콘. 내장 웨빙 벨트·ACG 카라비너·발수 우븐·밑단 스트링까지 완벽합니다.",
+        "specs": [
+          "XL 추천 (깔끔 핏 L)",
+          "무릎 지퍼 분리 반바지 전환",
+          "허벅지 34 · 허리 41.5 · 총장 101",
+          "내장 웨빙 벨트 · 카라비너",
+          "대안: 노페 파라마운트·컬럼비아"
+        ],
+        "watch": "사이즈·대안 체크(167cm/72kg): 국내 유통 AS 아시안 핏이라 XL(허벅지 34 / 허리 41.5 / 총장 101 / 밑단 27)이 허벅지 압박 없는 세미와이드 최적(밑단 스트링으로 22~24cm 조절 가능). 더 단정한 핏을 원하면 L(허벅지 33 / 총장 99). 10만원대 가성비 대안으로는 노스페이스 파라마운트 컨버터블 팬츠, 컬럼비아 실버 릿지 컨버터블 팬츠를 참고하세요.",
+        "primary": {
+          "label": "무신사 (₩215,100 · 쿠폰 ₩193K)",
+          "href": "https://www.musinsa.com/products/5199043"
+        },
+        "secondary": {
+          "label": "나이키 공식몰 (₩239,000)",
+          "href": "https://www.nike.com/kr/t/acg-%EC%8A%A4%EB%AF%B8%EC%8A%A4-%EC%84%9C%EB%B0%8B-%EB%82%A8%EC%84%B1-%EC%A7%80%ED%8D%BC-%EC%B9%B4%EA%B3%A0-%ED%8C%AC%EC%B8%A0-dzs84RIz/HV0592-010"
+        },
+        "extraLinks": [
+          {
+            "label": "무신사 크림 II 컬러 (HV0592-236)",
+            "href": "https://www.musinsa.com/products/7284447"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
         "id": "rpm-session4",
         "saveId": "rpm-session4",
         "saveLabel": "",
@@ -7929,6 +8261,180 @@ window.ZZEE_HOME_DATA = {
         "wishlistGroup": "위시리스트"
       }
     ],
+    "brandGuide": {
+      "title": "내 취향 브랜드 리스트",
+      "subtitle": "빈티지 · 워크웨어 · 스포티 — 너무 깊지 않고 대중적으로 실패 없는 18개 대표 브랜드",
+      "groups": [
+        {
+          "id": "workwear-vintage",
+          "title": "워크웨어 · 아메리칸 빈티지",
+          "pill": "WORKWEAR · VINTAGE",
+          "tone": "warm",
+          "brands": [
+            {
+              "name": "칼하트 / 칼하트 WIP",
+              "en": "Carhartt · WIP",
+              "signature": "J140 덕 액티브 자켓 · 디트로이트 · 더블니",
+              "vibe": "미국 헤비 덕 워크웨어 기준 · WIP는 유럽 스트릿 핏",
+              "href": "https://www.carhartt-wip.co.kr/",
+              "featured": true
+            },
+            {
+              "name": "디키즈",
+              "en": "Dickies",
+              "signature": "874 오리지널 워크팬츠 · 아이젠하워 · 덕 후디드(TJ350) · 더블니",
+              "vibe": "가성비 탄탄한 아메리칸 워크웨어 핵심 브랜드",
+              "href": "https://www.musinsa.com/brand/dickies",
+              "featured": true
+            },
+            {
+              "name": "L.L.Bean",
+              "en": "엘엘빈",
+              "signature": "프린트 플리스 · 보트 앤 토트 · 반 자켓",
+              "vibe": "클래식 뉴잉글랜드 빈티지 아웃도어",
+              "href": "https://global.llbean.com/",
+              "featured": true
+            },
+            {
+              "name": "리바이스",
+              "en": "Levi's",
+              "signature": "501 · 550 · 바스토우 데님 셔츠 · 트러커",
+              "vibe": "데님 팬츠와 청셔츠의 오리지널",
+              "href": "https://www.musinsa.com/brand/levis",
+              "featured": false
+            },
+            {
+              "name": "폴로 랄프 로렌",
+              "en": "Polo Ralph Lauren",
+              "signature": "데님·옥스포드 셔츠 · 스윙톱 · 치노",
+              "vibe": "빈티지 아메리칸 캐주얼의 정석",
+              "href": "https://www.musinsa.com/brand/poloralphlauren",
+              "featured": false
+            },
+            {
+              "name": "챔피온",
+              "en": "Champion",
+              "signature": "리버스 위브 후디 · 헤비 맨투맨",
+              "vibe": "탄탄한 헤비 코튼 빈티지 스웨트",
+              "href": "https://www.musinsa.com/brand/champion",
+              "featured": false
+            },
+            {
+              "name": "바버",
+              "en": "Barbour",
+              "signature": "비데일 · 뷰포트 왁스 자켓",
+              "vibe": "클래식 브리티시 헤리티지 아우터",
+              "href": "https://www.musinsa.com/brand/barbour",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "id": "outdoor-gorpcore",
+          "title": "아웃도어 · 고프코어",
+          "pill": "OUTDOOR · GORPCORE",
+          "tone": "forest",
+          "brands": [
+            {
+              "name": "파타고니아",
+              "en": "Patagonia",
+              "signature": "클래식 레트로-X · 신칠라 스냅-T · 배기스",
+              "vibe": "빈티지 플리스·조끼·쇼츠의 대표 아이콘",
+              "href": "https://www.patagonia.co.kr/",
+              "featured": true
+            },
+            {
+              "name": "노스페이스",
+              "en": "The North Face",
+              "signature": "1996 눕시 다운·베스트 · 고어텍스 3L 쉘",
+              "vibe": "겨울 패딩·고프코어 아우터의 국민 기준",
+              "href": "https://www.musinsa.com/brand/thenorthface",
+              "featured": true
+            },
+            {
+              "name": "나이키 ACG",
+              "en": "Nike ACG",
+              "signature": "스미스 서밋 집오프 · 3L 쉘 · 트레일 기어",
+              "vibe": "스포티 + 고프코어 감성의 완벽한 교집합",
+              "href": "https://www.nike.com/kr/acg",
+              "featured": true
+            },
+            {
+              "name": "컬럼비아",
+              "en": "Columbia",
+              "signature": "헬베시아 프린트 플리스 · 실버 릿지 컨버터블",
+              "vibe": "합리적 가격대의 아메리칸 빈티지 아웃도어",
+              "href": "https://www.musinsa.com/brand/columbia",
+              "featured": false
+            },
+            {
+              "name": "살로몬",
+              "en": "Salomon",
+              "signature": "XT-6 · ACS PRO 트레일 슈즈",
+              "vibe": "세미와이드·카고 팬츠와 찰떡인 고프코어 슈즈",
+              "href": "https://www.musinsa.com/brand/salomon",
+              "featured": false
+            },
+            {
+              "name": "아크테릭스",
+              "en": "Arc'teryx",
+              "signature": "베타 고어텍스 쉘 · 아톰 후디",
+              "vibe": "기능성 테크웨어·하드쉘 최상위 아이콘",
+              "href": "https://www.arcteryx.co.kr/",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "id": "sporty-casual",
+          "title": "스포티 · 캐주얼",
+          "pill": "SPORTY · CASUAL",
+          "tone": "slate",
+          "brands": [
+            {
+              "name": "나이키",
+              "en": "Nike",
+              "signature": "에어포스 1 GTX · 스포츠웨어",
+              "vibe": "어떤 룩에도 자연스러운 스포티 베이스",
+              "href": "https://www.musinsa.com/brand/nike",
+              "featured": true
+            },
+            {
+              "name": "뉴발란스",
+              "en": "New Balance",
+              "signature": "992/993/2002R · RC 러닝 쇼츠",
+              "vibe": "빈티지 아메카지·운동 룩 모두 커버하는 신발·웨어",
+              "href": "https://www.musinsa.com/brand/newbalance",
+              "featured": true
+            },
+            {
+              "name": "아디다스 오리지널스",
+              "en": "adidas Originals",
+              "signature": "파이어버드 트랙탑 · 삼바 · 가젤",
+              "vibe": "레트로 스포티 트랙·로우 프로파일 스니커즈",
+              "href": "https://www.musinsa.com/brand/adidas",
+              "featured": false
+            },
+            {
+              "name": "아식스",
+              "en": "ASICS",
+              "signature": "젤 카야노 14 · 젤 님버스 스니커즈",
+              "vibe": "편안한 착화감의 메탈릭·레트로 러닝화",
+              "href": "https://www.musinsa.com/brand/asics",
+              "featured": false
+            },
+            {
+              "name": "스투시",
+              "en": "Stüssy",
+              "signature": "워크자켓 · 그래픽 후디 · 비니",
+              "vibe": "워크웨어와 스포티를 잇는 대중적 스트릿",
+              "href": "https://kr.stussy.com/",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
     "buyPlan": {
       "title": "BUY SMARTER, NOT FASTER.",
       "subtitle": "세일 문구보다 실제 사용 순서가 먼저. 이 리스트는 다음처럼 사면 실패 확률이 낮습니다.",
