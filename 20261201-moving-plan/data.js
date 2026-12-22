@@ -7054,7 +7054,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 11"
+        "label": "전체 12"
       },
       {
         "id": "wear",
@@ -7725,6 +7725,55 @@ window.ZZEE_HOME_DATA = {
             "href": "https://www.instagram.com/soondoll_22/reel/DhHNKtxy1Cu/"
           }
         ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "tnf-whistler-gtx3l-pant",
+        "saveId": "tnf-whistler-gtx3l-pant",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "12 · PANTS",
+        "choice": "GORE-TEX 3L · 48%↓",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "the north face tnf np6gr98a whistler gore-tex 3l summit series ski pants black 노스페이스 노페 휘슬러 고어텍스 3L 스키 팬츠 와이드 방수 바지 의류",
+        "image": "./assets/wishlist/tnf-whistler-gtx3l.jpg",
+        "alt": "노스페이스 NP6GR98A 남성 휘슬러 고어텍스 스키 팬츠 BLACK (SUMMIT SERIES)",
+        "width": 1200,
+        "height": 1440,
+        "categoryLabel": "방수 와이드 팬츠 · GORE-TEX 3L",
+        "title": "노스페이스 NP6GR98A 휘슬러 고어텍스 3L 팬츠 BLACK",
+        "model": "NP6GR98A · SUMMIT SERIES · 남성 휘슬러 고어텍스 스키 팬츠",
+        "priceLabel": "무신사·29CM 쿠폰가",
+        "price": "₩254,150",
+        "priceKrw": 254150,
+        "priceUsd": null,
+        "original": "₩490,000",
+        "compare": "정가 ₩490,000 · 48%↓ (무배 · 평점 5.0/21건)",
+        "reason": "167cm/72kg 추천 080(M) (허벅지 35.3 / 밑단 26.0 / 총장 105 / 허리 42 벨크로; 깔끔 핏 075/S). 패딩 없는 순수 GORE-TEX 3L 하드쉘·풀심실링·인심 벤틸·코듀라 밑단 보강 스펙의 SUMMIT SERIES 최상급 와이드 방수 팬츠를 반값대에 확보.",
+        "specs": [
+          "080(M) 추천 (깔끔 075/S)",
+          "GORE-TEX 3L 순수 쉘",
+          "풀 심실링 · 인심 벤틸",
+          "허벅지 35.3 · 밑단 26.0cm",
+          "코듀라 밑단 보강"
+        ],
+        "watch": "사이즈·착용 체크(167cm/72kg): 080(M)은 허벅지 35.3 / 밑단 26.0 / 총장 105 / 허리 42(좌우 벨크로 조절), 깔끔 핏 선호 시 075(S)(허리 39.5 / 허벅지 34.0 / 밑단 25.5 / 총장 104). 스키팬츠 기반이라 내부 스노우스커트(게이터) 유무를 유의하세요.",
+        "primary": {
+          "label": "무신사 (₩254,150)",
+          "href": "https://www.musinsa.com/products/5950939"
+        },
+        "secondary": {
+          "label": "29CM (₩254,150)",
+          "href": "https://www.29cm.co.kr/products/4090235"
+        },
         "variantGroup": null,
         "defaultVariant": null,
         "variants": null,
