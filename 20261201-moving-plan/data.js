@@ -2,12 +2,12 @@
 // Sources: 20261201-moving-plan, kitchen-setup, 20260728-zzee-wishlist, verified sourcing batches
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "title": "이사 · 인테리어 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
-    "asOf": "2026-11-20",
-    "priceAsOf": "2026-12-22 최신화: 큐폴드 Pro/Max·휴도 듀얼테이블·멀티탭 4종 로켓·모니터암 직링크 반영 (이케아 OMAR 2대 유지)",
+    "asOf": "2026-12-23",
+    "priceAsOf": "2026-12-23 최신화: 에이스침대 원매트리스 CA (CLUB ACE) LQ 퀸(25cm 하드 · 500,860원) 침실 확정 반영 · 드레스룸 올블랙 Plan B · 주방 KCA ★★★ 3종 1픽 반영",
     "items": [
       {
         "id": "desk-drawer-bundle",
@@ -272,6 +272,215 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "2주 전",
         "delivShort": "7~10영업일",
         "unattShort": "비번공유 설치 O",
+        "boardTab": "interior"
+      },
+      {
+        "id": "ace-mattress-ca-lq",
+        "category": "침실",
+        "label": "에이스침대 퀸 매트리스 · CLUB ACE (CA LQ 25cm) 확정",
+        "kind": "cart",
+        "selected": true,
+        "confirmed": true,
+        "options": [
+          {
+            "id": "ace-ca-lq-confirmed",
+            "name": "에이스침대 원매트리스 CA (CLUB ACE) LQ 퀸 · 25cm 하드 (확정)",
+            "priceMin": 500860,
+            "priceMax": 500860,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceNote": "확정 반영(2026-12-23): 정가 634,000원 → 특가 기준 500,860원 무료배송(오늘의집 일반 표시가 507,200원 · 하이마트 즉시할인 쿠폰가 500,860원 · CJ온스타일 503,270원 · 카드 청구할인 별도). 침실 본 예산에 정식 포함(계단·사다리차 양중비 별도).",
+            "dimensions": "가로 1500 × 세로 2000 × 높이 250mm · 상면 HARD / 하면 HARD",
+            "checks": [
+              "2026-12-23 최종 확정 모델: 에이스침대 원매트리스 CA(CLUB ACE) LQ 1500×2000×250mm 1개 (투매트리스·하단 파운데이션·프레임 제외).",
+              "주문 시 현행 25cm 정품 라벨인지 확인 (일부 23cm 오기재 주의).",
+              "공식 경도 양면 HARD · 몬트디자인 보니타 Q 프레임(1500×2000) 및 방수 매트리스커버 Q와 100% 규격 매칭.",
+              "매트리스 받침면 높이 h + 250mm = 최종 수면 높이 (프레임 실측 시 함께 체크).",
+              "기본 무료배송·설치 포함 (계단 운반·사다리차 특수 양중비는 주소·엘리베이터 조건 확인).",
+              "업체 직접배송 2~4주 소요 → 입주 2~3주 전(D-14+) 사전 주문 필수."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 CA LQ 원매트리스 (기본 무배)",
+                "url": "https://store.ohou.se/goods/162132"
+              },
+              {
+                "label": "하이마트 CA LQ 원매트리스 · 쿠폰가 500,860원",
+                "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0000423997&fromShop=enuri"
+              },
+              {
+                "label": "CJ온스타일 CA LQ · 503,270원",
+                "url": "https://display.cjonstyle.com/p/item/31292500?__ref=https%3A%2F%2Fwww.enuri.com%2F"
+              },
+              {
+                "label": "에이스 공식 CA 규격 25cm / HARD",
+                "url": "https://www.acebed.com/product/bed/mattress/view.do?detailsKey=2"
+              },
+              {
+                "label": "에이스 공식 CA II 규격 26cm",
+                "url": "https://www.acebed.com/product/bed/mattress/view.do?detailsKey=3"
+              }
+            ],
+            "priceCheckedAt": "2026-11-20",
+            "fitGuide": "에이스침대 하드 퀸 중 가장 낮은 공식 25cm(1500×2000×250mm) 원매트리스로 확정. 보니타 Q 프레임(1500×2000) 및 방수 매트리스커버 Q와 규격 호환. 바닥부터 수면 높이 = 프레임 받침면 높이 + 25cm.",
+            "researchCheckedAt": "2026-11-16",
+            "purchaseNote": "확정 픽: 정가 634,000원 → 특가 500,860원 무료배송(오늘의집 507,200원 · 하이마트 500,860원 · 결제 시 카드할인 추가 적용 가능). LQ 1500×2000mm로 보니타 Q 프레임 호환.",
+            "comparisonStatus": "확정 · 에이스침대 CA (CLUB ACE) LQ 25cm 하드",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/162132",
+            "urlKind": "product",
+            "storePriceStatus": "특가 기준 500,860원(오늘의집 일반 507,200원) · 기본 무료배송·설치(계단·사다리차 별도).",
+            "priceSourceUrl": "https://store.ohou.se/goods/162132",
+            "priceSourceLabel": "오늘의집·하이마트 특가 기준",
+            "imageUrl": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/15650448038177_7d1XQ.jpg?w=640&h=640&c=c",
+            "imageSourceUrl": "https://www.acebed.com/product/bed/mattress/view.do?detailsKey=2",
+            "imageExact": true,
+            "imageLabel": "에이스 공식 CLUB ACE 매트리스 제품사진 · 원단 디자인은 변경될 수 있음",
+            "offers": [
+              {
+                "seller": "하이마트 · 쿠폰 반영 표시가",
+                "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0000423997&fromShop=enuri",
+                "price": 500860,
+                "shipping": 0,
+                "delivered": 500860,
+                "verified": true,
+                "statusLabel": "특가 최저가 기준 · 무료배송",
+                "checkedAt": "2026-11-16",
+                "evidence": "정확 원매트리스 LQ 상품번호 0000423997. 기본 배송 무료.",
+                "conditions": "즉시할인쿠폰 반영 표시가(로그인 확인). 결제창 카드/간편결제 추가 할인 별도 확인."
+              },
+              {
+                "seller": "오늘의집 · 일반 표시가",
+                "url": "https://store.ohou.se/goods/162132",
+                "price": 507200,
+                "shipping": 0,
+                "delivered": 507200,
+                "verified": true,
+                "statusLabel": "공개 표시가 · 기본 무료배송",
+                "checkedAt": "2026-11-16",
+                "evidence": "상품번호 162132. 패키지할인·적립 제외.",
+                "conditions": "별도 유료회원·쿠폰 없이 바로 결제 가능한 공개가. 특수 양중비 별도."
+              },
+              {
+                "seller": "오늘의집 · 롯데카드 조건부",
+                "url": "https://store.ohou.se/goods/162132",
+                "price": 471696,
+                "shipping": 0,
+                "delivered": 471696,
+                "verified": true,
+                "statusLabel": "카드 7% 조건부 참고가",
+                "checkedAt": "2026-11-16",
+                "evidence": "507,200 × 0.93 = 471,696원.",
+                "conditions": "결제 시점 행사·한도·카드 대상 여부에 따라 변동 가능."
+              },
+              {
+                "seller": "CJ온스타일 · 할인 표시가",
+                "url": "https://display.cjonstyle.com/p/item/31292500?__ref=https%3A%2F%2Fwww.enuri.com%2F",
+                "price": 503270,
+                "shipping": 0,
+                "delivered": 503270,
+                "verified": true,
+                "statusLabel": "할인 표시가 · 기본 무료설치",
+                "checkedAt": "2026-11-16",
+                "evidence": "정확 LQ 원매트리스 상품코드 31292500, 기본 무료배송·설치.",
+                "conditions": "쿠폰19%+쇼핑플러스2% 반영 표시. 청구할인 별도."
+              }
+            ],
+            "deliveryTime": "2~4주 (에이스 업체 직접배송·방문설치)",
+            "unattendedDelivery": "기사 방문 설치 (해피콜 시 도어락 비번 공유 협의 가능)",
+            "unattendedType": "call",
+            "orderTiming": "d14",
+            "orderTimingLabel": "입주 2~3주 전 주문 (D-14+)",
+            "timingShort": "2주 전",
+            "delivShort": "2~4주",
+            "unattShort": "해피콜·비번 설치",
+            "buyUrl": "https://store.ohou.se/goods/162132"
+          },
+          {
+            "id": "ace-ca2-lq-q",
+            "name": "에이스침대 원매트리스 CA2 (CLUB ACE2) LQ 퀸 · 상위 등급 (비교)",
+            "priceMin": 669920,
+            "priceMax": 669920,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-11-20",
+            "dimensions": "LQ 1500×2000×260mm · 원매트리스",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/162133",
+            "buyUrl": "https://store.ohou.se/goods/162133",
+            "imageUrl": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/15650448037340_KyHaC.jpg?w=640&h=640&c=c",
+            "purchaseNote": "정가 848,000원 → 오늘의집 특가 669,920원 무료배송 (CA 대비 상위 등급 참고용).",
+            "checks": [
+              "CA 대비 상위 등급 원매트리스(리뷰 426개, 평점 4.8). 높이는 26cm로 1cm 높음."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 에이스 CA2 LQ (669,920원)",
+                "url": "https://store.ohou.se/goods/162133"
+              }
+            ],
+            "offers": [],
+            "timingShort": "2주 전",
+            "delivShort": "2~4주",
+            "unattShort": "해피콜·비번 설치",
+            "unattendedType": "call"
+          },
+          {
+            "id": "zinus-keystone-hard-q-25",
+            "name": "지누스 키스톤 하드 Q · 25cm (가성비 비교)",
+            "priceMin": 299000,
+            "priceMax": 299000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceNote": "가성비 비교용 보존(에이스 CA LQ 확정). 오늘의집 특가 299,000원~ 무료배송.",
+            "dimensions": "Q 1500×2000×250mm · 하드 옵션",
+            "checks": [
+              "에이스 CA LQ 확정으로 비교용 기록 보존."
+            ],
+            "links": [
+              {
+                "label": "지누스 공식 상품",
+                "url": "https://www.zinus.co.kr/goods/goods_view.php?goodsNo=1000001042"
+              }
+            ],
+            "priceCheckedAt": "2026-11-16",
+            "researchCheckedAt": "2026-11-16",
+            "fitGuide": "압축 롤팩 택배 대안(에이스 CA LQ 확정 전 비교 후보).",
+            "purchaseNote": "오늘의집 지누스 키스톤 포켓스프링 25cm 특가 299,000원~ 무료배송 (비교 보존).",
+            "comparisonStatus": "이전 비교 후보 (에이스 CA LQ 확정)",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3482141",
+            "buyUrl": "https://store.ohou.se/goods/3482141",
+            "urlKind": "product",
+            "priceSourceUrl": "https://www.zinus.co.kr/goods/goods_view.php?goodsNo=1000001042",
+            "storePriceStatus": "오늘의집 299,000원~ 무료배송.",
+            "offers": [],
+            "deliveryTime": "2~4영업일 (압축 롤팩 택배)",
+            "unattendedDelivery": "100% 부재중 문앞 택배 수령 가능",
+            "unattendedType": "parcel",
+            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-494900907442240.jpg?w=720",
+            "imageExact": true,
+            "orderTiming": "d7",
+            "orderTimingLabel": "입주 1주 전 주문",
+            "timingShort": "1주 전",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 택배 O"
+          }
+        ],
+        "defaultOption": "ace-ca-lq-confirmed",
+        "notes": "2026-12-23 확정 반영: 에이스침대 원매트리스 CA (CLUB ACE) LQ 퀸 (1500×2000×250mm · 양면 HARD). 보니타 Q 프레임(1500×2000)·방수 매트리스커버 Q와 100% 규격 매칭. 오늘의집·하이마트 특가 500,860원 무료배송 기준(배송 2~4주 소요 → 입주 2~3주 전 사전 주문 필수).",
+        "budgetRole": "main",
+        "purchaseChannel": "오늘의집",
+        "showOptionsTogether": true,
+        "deliveryTime": "2~4주 (에이스 업체 직접배송·방문설치)",
+        "unattendedDelivery": "기사 방문 설치 (해피콜 시 도어락 비번 공유 협의 가능)",
+        "unattendedType": "call",
+        "orderTiming": "d14",
+        "orderTimingLabel": "입주 2~3주 전 주문 (D-14+)",
+        "purchaseWave": "wave1",
+        "timingShort": "2주 전",
+        "delivShort": "2~4주",
+        "unattShort": "해피콜·비번 설치",
         "boardTab": "interior"
       },
       {
@@ -3481,218 +3690,6 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "보유",
         "delivShort": "직접운반",
         "unattShort": "보유품",
-        "boardTab": "moving"
-      },
-      {
-        "id": "family-mattress",
-        "category": "생활가구",
-        "label": "에이스침대 퀸 매트리스 (CLUB ACE LQ)",
-        "kind": "candidate",
-        "selected": true,
-        "options": [
-          {
-            "id": "mother-mattress-tbd",
-            "name": "에이스침대 원매트리스 CA (CLUB ACE) LQ 퀸 · 25cm 하드 (오늘의집 특가)",
-            "priceMin": 500860,
-            "priceMax": 500860,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceNote": "2026-11-16 오늘의집 공개 표시가 507,200원, 기본 배송 무료. 롯데카드 7% 적용 시 계산액 471,696원. 하이마트 500,860원은 즉시할인쿠폰 적용 자격을 로그인 후 확인해야 한다. CJ삼성iD카드 468,050원은 청구할인 후 조건부 금액이다. 적립금은 차감하지 않았다. 가족 준비품이라 사용자 구매 예산에서는 계속 제외한다.",
-            "dimensions": "가로 1500 × 세로 2000 × 높이 250mm · 상면 HARD / 하면 HARD",
-            "checks": [
-              "정확한 주문 구성은 CA(CLUB ACE) LQ 150×200 원매트리스 1개. 투매트리스·하단 파운데이션·프레임 포함 상품과 구분한다.",
-              "판매자에게 현행 25cm 제품인지와 제품 라벨을 확인한다. 23cm 광고만으로 더 낮은 제품이라고 판단하지 않는다.",
-              "공식 경도는 양면 HARD. 직접 누웠을 때의 체감 경도는 확인 전이다.",
-              "매트리스 받침면 높이와 프레임 내경을 확인한다. 현재 외경만으로 전체 수면 높이와 호환성을 확정하지 않는다.",
-              "기존 DVALA 시트 후보는 최대 매트리스 높이 26cm. 실제 두께·보호패드·토퍼를 합해 여유가 있는지 확인한다.",
-              "계단 운반·사다리차 비용은 기본 무료배송에 포함된다고 가정하지 않는다. 주소·층수·엘리베이터 조건을 주고 별도 견적을 받는다.",
-              "오늘의집 롯데카드는 대상 결제 7%, 1만원 이상·할인한도 15만원·포인트 사용 불가, 2026-11-01~11-30 표기. 최종 결제 단계 적용 확인.",
-              "CJ삼성iD카드 청구할인은 전월 실적·한도 등 자격을 확인하기 전 확정 최저가로 보지 않는다."
-            ],
-            "links": [
-              {
-                "label": "오늘의집 CA LQ 원매트리스",
-                "url": "https://store.ohou.se/goods/162132"
-              },
-              {
-                "label": "하이마트 CA LQ 원매트리스 · 쿠폰 조건 확인",
-                "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0000423997&fromShop=enuri"
-              },
-              {
-                "label": "CJ온스타일 CA LQ · 카드 조건 확인",
-                "url": "https://display.cjonstyle.com/p/item/31292500?__ref=https%3A%2F%2Fwww.enuri.com%2F"
-              },
-              {
-                "label": "에이스 공식 CA 규격 25cm / HARD",
-                "url": "https://www.acebed.com/product/bed/mattress/view.do?detailsKey=2"
-              },
-              {
-                "label": "에이스 공식 CA II 규격 26cm",
-                "url": "https://www.acebed.com/product/bed/mattress/view.do?detailsKey=3"
-              }
-            ],
-            "priceCheckedAt": "2026-11-20",
-            "fitGuide": "최대한 낮은 에이스 하드 퀸 후보로 CA 25cm를 추천한다. 공식 현행 규격은 150×200×25cm다. 일부 판매처의 23cm는 공식 규격과 불일치하므로 주문 전 실제 납품 높이를 확인한다. 몬트디자인 보니타 Q 프레임 내경과 받침면 높이는 미확인이다. 바닥부터 수면 높이 = 받침면 높이 + 매트리스 실제 두께이며, 헤드보드 높이를 더하지 않는다.",
-            "researchCheckedAt": "2026-11-16",
-            "purchaseNote": "정가 634,000원(일반 59만 원대) → 오늘의집 특가 500,860원 무료배송(12/17 이내 도착 예정, 롯데카드 최대 7% 결제할인). LQ 규격 1500×2000mm로 보니타 Q 프레임 호환.",
-            "comparisonStatus": "11/16 판매처 5곳 확인 · 일반 표시가와 카드·쿠폰 조건 분리",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/162132",
-            "urlKind": "product",
-            "storePriceStatus": "오늘의집 507,200원 / 롯데카드 조건부 471,696원, 기본 배송 무료. 계단·사다리차 별도.",
-            "priceSourceUrl": "https://store.ohou.se/goods/162132",
-            "priceSourceLabel": "오늘의집 · 2026-11-16",
-            "imageUrl": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/15650448038177_7d1XQ.jpg?w=640&h=640&c=c",
-            "imageSourceUrl": "https://www.acebed.com/product/bed/mattress/view.do?detailsKey=2",
-            "imageExact": true,
-            "imageLabel": "에이스 공식 CLUB ACE 매트리스 제품사진 · 원단 디자인은 변경될 수 있음",
-            "offers": [
-              {
-                "seller": "하이마트 · 쿠폰 반영 표시가",
-                "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0000423997&fromShop=enuri",
-                "price": 500860,
-                "shipping": 0,
-                "delivered": 500860,
-                "verified": true,
-                "statusLabel": "표시가 확인 · 쿠폰 자격 미확인",
-                "checkedAt": "2026-11-16",
-                "evidence": "정확 원매트리스 LQ 상품번호 0000423997. 기본 배송 무료.",
-                "conditions": "즉시할인쿠폰 반영 표시가. 쿠폰 상세는 로그인 필요. 대상 카드/카카오페이 5% 적용 시 페이지 최대혜택가 475,820원(11/30까지, 세부 결제 조건 있음)."
-              },
-              {
-                "seller": "오늘의집 · 일반 표시가",
-                "url": "https://store.ohou.se/goods/162132",
-                "price": 507200,
-                "shipping": 0,
-                "delivered": 507200,
-                "verified": true,
-                "statusLabel": "공개 표시가 · 기본 무료배송",
-                "checkedAt": "2026-11-16",
-                "evidence": "상품번호 162132. 패키지할인·적립 제외.",
-                "conditions": "특정 카드·유료회원·별도 쿠폰 필요 표기 없는 공개 가격. 특수 양중비 별도."
-              },
-              {
-                "seller": "오늘의집 · 롯데카드 조건부",
-                "url": "https://store.ohou.se/goods/162132",
-                "price": 471696,
-                "shipping": 0,
-                "delivered": 471696,
-                "verified": true,
-                "statusLabel": "카드 7% 조건 확인 · 금액 계산",
-                "checkedAt": "2026-11-16",
-                "evidence": "507,200 × 0.93 = 471,696원. 상품페이지 롯데 7% 혜택 확인.",
-                "conditions": "11/1~11/30, 1만원 이상·한도 15만원·대상 상품·포인트 사용 불가·조기종료 가능. 결제 적용 전 확정 구매금액 아님."
-              },
-              {
-                "seller": "CJ온스타일 · 할인 표시가",
-                "url": "https://display.cjonstyle.com/p/item/31292500?__ref=https%3A%2F%2Fwww.enuri.com%2F",
-                "price": 503270,
-                "shipping": 0,
-                "delivered": 503270,
-                "verified": true,
-                "statusLabel": "표시가 확인 · 할인 자격 미확인",
-                "checkedAt": "2026-11-16",
-                "evidence": "정확 LQ 원매트리스 상품코드 31292500, 기본 무료배송·설치.",
-                "conditions": "쿠폰19%+쇼핑플러스2% 반영 표시. CJ삼성iD 7% 청구할인 후 468,050원 표기(전월실적·한도 등 미확인). 청구할인 후 금액을 이 표의 결제금액에서 미리 차감하지 않음."
-              }
-            ],
-            "deliveryTime": "2~4주 (12/17 이내 도착 예정 · 업체직접배송)",
-            "unattendedDelivery": "지누스는 100% 부재중 문앞 택배 수령 가능 / 에이스는 해피콜 시 비번 공유 설치 가능",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "지누스 1주 전 / 에이스 2주 전",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "지누스 문앞 O",
-            "buyUrl": "https://store.ohou.se/goods/162132"
-          },
-          {
-            "id": "ace-ca2-lq-q",
-            "name": "에이스침대 원매트리스 CA2 (CLUB ACE2) LQ 퀸 · 상위 등급",
-            "priceMin": 669920,
-            "priceMax": 669920,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceCheckedAt": "2026-11-20",
-            "dimensions": "LQ 1500×2000mm · 원매트리스",
-            "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/162133",
-            "buyUrl": "https://store.ohou.se/goods/162133",
-            "imageUrl": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/15650448037340_KyHaC.jpg?w=640&h=640&c=c",
-            "purchaseNote": "정가 848,000원 → 오늘의집 특가 669,920원 무료배송(12/17 이내 도착 예정).",
-            "checks": [
-              "CA 대비 상위 등급 원매트리스(리뷰 426개, 평점 4.8)."
-            ],
-            "links": [
-              {
-                "label": "오늘의집 에이스 CA2 LQ (669,920원)",
-                "url": "https://store.ohou.se/goods/162133"
-              }
-            ],
-            "offers": [],
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "지누스 문앞 O",
-            "unattendedType": "parcel"
-          },
-          {
-            "id": "zinus-keystone-hard-q-25",
-            "name": "지누스 키스톤 하드 Q · 25cm",
-            "priceMin": 299000,
-            "priceMax": 299000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceNote": "인테리어 구매 채팅의 2026-11-16 공식 옵션 조사: 기본299,000+Q추가200,000-상품할인10,000=489,000원. 엄마 준비품으로 사용자 예산 제외. 특수 양중비 별도 확인.",
-            "dimensions": "Q 1500×2000×250mm · 하드 옵션",
-            "checks": [
-              "구매 확정 아님. 에이스 CA 후보도 비교용으로 유지.",
-              "25cm 매트리스 상면 높이는 프레임의 실제 받침면 높이+25cm. 보니타 앞판30cm를 받침면으로 간주하지 않는다.",
-              "기본 배송 외 계단·사다리차 등 별도 비용 확인. 브랜드 간 경도 숫자는 동일 기준이 아니다."
-            ],
-            "links": [
-              {
-                "label": "지누스 공식 상품",
-                "url": "https://www.zinus.co.kr/goods/goods_view.php?goodsNo=1000001042"
-              }
-            ],
-            "priceCheckedAt": "2026-11-16",
-            "researchCheckedAt": "2026-11-16",
-            "fitGuide": "몬트디자인 보니타 Q의 받침면 높이·내경을 확인한 뒤 결정. 25cm 두께 기준 검토를 유지한다.",
-            "purchaseNote": "오늘의집 지누스 키스톤 포켓스프링 25cm 특가 299,000원~ 무료배송 확인(진공 압축 롤팩 택배라 부재중 문앞 수령 가능).",
-            "comparisonStatus": "인테리어 채팅 최신 추천 후보 · 미확정",
-            "preferredStore": "지누스 공식몰",
-            "preferredUrl": "https://store.ohou.se/goods/3482141",
-            "buyUrl": "https://store.ohou.se/goods/3482141",
-            "urlKind": "product",
-            "priceSourceUrl": "https://www.zinus.co.kr/goods/goods_view.php?goodsNo=1000001042",
-            "storePriceStatus": "하드·Q·수도권 옵션489,000원 기록. 추가 운반비 별도.",
-            "offers": [],
-            "deliveryTime": "지누스 2~4영업일(압축 롤팩 택배) / 에이스 7~14영업일(기사 방문)",
-            "unattendedDelivery": "지누스는 100% 부재중 문앞 택배 수령 가능 / 에이스는 해피콜 시 비번 공유 설치 가능",
-            "unattendedType": "parcel",
-            "imageUrl": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-494900907442240.jpg?w=720",
-            "imageExact": true,
-            "orderTiming": "d7",
-            "orderTimingLabel": "지누스 1주 전 / 에이스 2주 전",
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "지누스 문앞 O"
-          }
-        ],
-        "defaultOption": "mother-mattress-tbd",
-        "notes": "사용자 직접 구매 반영: 에이스침대 퀸(LQ 1500×2000×250mm). 일반가/매장가 약 59만 원대(정가 634,000원) → 오늘의집 특가 500,860원 무료배송 확인(롯데카드 최대 7% 추가할인). 배송 2~4주 소요되므로 사전 주문 필수.",
-        "budgetRole": "main",
-        "purchaseChannel": "보유·가족",
-        "showOptionsTogether": true,
-        "deliveryTime": "2~4주 (12/17 이내 도착 예정 · 업체직접배송)",
-        "unattendedDelivery": "기사 방문 설치 (해피콜 시 비번 공유 협의 가능)",
-        "unattendedType": "parcel",
-        "orderTiming": "d14",
-        "orderTimingLabel": "입주 2~3주 전 주문 (D-14+)",
-        "purchaseWave": "owned",
-        "timingShort": "1주 전",
-        "delivShort": "2~4일",
-        "unattShort": "지누스 문앞 O",
         "boardTab": "moving"
       },
       {

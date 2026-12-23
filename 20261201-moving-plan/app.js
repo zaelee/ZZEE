@@ -750,7 +750,7 @@
       statusText = item.kind === 'owned' ? '보유' : '가족지원';
       statusVar = 'var(--owned)';
     } else if (isSelected) {
-      statusText = '예산 담김';
+      statusText = item.confirmed ? '확정 · 예산 담김' : '예산 담김';
       statusVar = 'var(--owned)';
     } else if (item.purchaseWave === 'wave1') {
       statusText = '1차 우선';
@@ -1238,7 +1238,7 @@
     const categoryOrder = [
       { key: '생활가구', title: '생활가구 · 데스크 · 소파 · 테이블', sub: '공간 핵심 가구' },
       { key: '드레스룸', title: '드레스룸 · 올블랙 행거 · 건조기 타워', sub: '입주 후 15초 실측 → 확정' },
-      { key: '침실', title: '침실 · 프레임 · 패브릭 무드', sub: '월넛 & 그린 톤' },
+      { key: '침실', title: '침실 · 프레임 · 매트리스 · 패브릭', sub: '월넛 & 그린 톤 · 에이스 CA LQ 확정' },
       { key: '창문·바닥', title: '창문 · 커튼 · 러그 · 마감', sub: '빛·바닥 톤 정리' },
       { key: '오브제·소품', title: '인테리어 오브제 · 향', sub: '디테일 소품' },
     ];
@@ -2307,7 +2307,7 @@
         <div class="modal-body">
           <div class="modal-title">
             <div>
-              <span class="status" style="--status-color: ${statusVar}">${esc(!canBuy ? (item.kind === 'owned' ? '보유' : '가족지원') : isSelected ? '예산 담김' : '후보')}</span>
+              <span class="status" style="--status-color: ${statusVar}">${esc(!canBuy ? (item.kind === 'owned' ? '보유' : '가족지원') : isSelected ? (item.confirmed ? '확정 · 예산 담김' : '예산 담김') : '후보')}</span>
               <h2 id="modalTitle">${esc(item.label)}</h2>
               <p class="modal-subtitle">${esc(item.purchaseChannel || '기타')} · ${esc(item.category)} · ${esc(opt.name)}</p>
             </div>
@@ -2317,7 +2317,7 @@
           <div class="modal-actions-bar">
             ${
               canBuy
-                ? `<button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}">${isSelected ? '✓ 예산 담김' : '+ 예산 담기'}</button>`
+                ? `<button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}">${isSelected ? (item.confirmed ? '✓ 확정 · 예산 담김' : '✓ 예산 담김') : '+ 예산 담기'}</button>`
                 : ''
             }
             ${
