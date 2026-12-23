@@ -544,7 +544,7 @@
       kimchi: { kcal: 23, protein: 1.7, carbs: 4.2, fat: 0.5 },
       gochujang: { kcal: 206, protein: 5, carbs: 45, fat: 2.3 },
       "brown-sugar": { kcal: 380, protein: 0, carbs: 98, fat: 0 },
-      "short-pasta": { kcal: 355, protein: 12.5, carbs: 71, fat: 1.8 },
+      "short-pasta-fusilli": { kcal: 355, protein: 12.5, carbs: 71, fat: 1.8 },
       "short-pasta-penne": { kcal: 355, protein: 12.5, carbs: 71, fat: 1.8 },
       "pork-minced": { kcal: 190, protein: 19.5, carbs: 0, fat: 12.0 },
       "minced-mix": { kcal: 215, protein: 18.5, carbs: 0, fat: 15.5 },
@@ -813,7 +813,7 @@
         url: "https://www.coupang.com/np/search?q=%EB%B0%B1%EC%84%A4%20%EA%B0%88%EC%83%89%EC%84%A4%ED%83%95%201kg",
       },
       {
-        id: "short-pasta",
+        id: "short-pasta-fusilli",
         name: "아르벨라 푸실리 500g (오일용 · 6봉 9,420원)",
         packAmount: 500,
         unit: "g",
@@ -1796,7 +1796,7 @@
             unit: "g",
             displayAmount: "500g (1봉 · 1끼 100g)",
             group: "메인 재료",
-            productId: "short-pasta",
+            productId: "short-pasta-fusilli",
           },
           {
             id: "oil-chicken-salt-pepper",
