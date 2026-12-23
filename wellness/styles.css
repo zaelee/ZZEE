@@ -430,6 +430,61 @@ summary:focus-visible {
   font-weight: 900;
 }
 
+/* 2kg Half-and-Half Shopping Presets (borderless surface pills) */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 6px 18px rgba(23, 31, 24, 0.04);
+}
+
+.preset-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.preset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f4ec;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.preset-pill:hover {
+  background: #e4ebe0;
+}
+
+.preset-pill.is-active {
+  background: var(--owned);
+  color: #ffffff;
+}
+
+.preset-pill.is-reset {
+  background: rgba(23, 31, 24, 0.07);
+  color: var(--muted);
+}
+
+.preset-pill.is-reset.is-active {
+  background: #20231f;
+  color: #ffffff;
+}
+
 /* Food Science Strip & Modal Science Box (borderless surface hierarchy) */
 .science-strip-panel {
   margin-top: 8px;

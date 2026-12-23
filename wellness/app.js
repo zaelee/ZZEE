@@ -32,6 +32,7 @@
     ragu: { color: "#c23b2b", ink: "#861f14" },
     oil: { color: "#4e7c3e", ink: "#294d1e" },
     gomtang: { color: "#4d7c8a", ink: "#244d59" },
+    thai: { color: "#3d7a52", ink: "#1b4a2b" },
   };
 
   const TIMELINE_SLOTS = [
@@ -772,13 +773,39 @@
     `;
   };
 
+  const isPresetActive = (preset) => {
+    const includedIds = prepRecipes.filter((r) => prepState.plans[r.id]?.included).map((r) => r.id);
+    if (!preset.recipes) return includedIds.length === prepRecipes.length;
+    return (
+      includedIds.length === preset.recipes.length &&
+      preset.recipes.every((id) => includedIds.includes(id))
+    );
+  };
+
+  const renderPresetBar = () => {
+    const presets = PREP_DATA.presets;
+    if (!presets || !presets.length) return "";
+    return `
+      <div class="preset-bar" role="group" aria-label="2kg 반반 장보기 프리셋">
+        <span class="preset-label">🛒 2kg 반반 프리셋 (10끼):</span>
+        ${presets
+          .map((p) => {
+            const active = isPresetActive(p);
+            const isAll = !p.recipes;
+            return `<button type="button" class="preset-pill ${isAll ? "is-reset" : ""} ${active ? "is-active" : ""}" data-prep-preset="${escapeHTML(p.id)}">${escapeHTML(p.label)}</button>`;
+          })
+          .join("")}
+      </div>
+    `;
+  };
+
   const renderPrepMain = () => {
     const items = filteredRecipes();
     $("#mainCol").innerHTML = `
       <div class="section-head">
         <div>
           <h2>프렙 레시피 (${items.length}/${prepRecipes.length})</h2>
-          <p>1회 조리 = 5~6팩 기준 · 횟수를 조절하면 우측 쿠팡 장바구니가 자동 합산됩니다</p>
+          <p>핵심 레시피 1회 = 고기 1kg (5끼 · 1끼 200g) · 아래 2kg 반반 프리셋 클릭 시 쿠팡 장바구니 자동 전환</p>
         </div>
         <div class="section-head-actions">
           <button type="button" class="comment-hub-btn" id="openCommentHub">
@@ -792,6 +819,7 @@
           ? `<div class="measure-bar"><span>📏</span><strong>${escapeHTML(PREP_DATA.measureStandard)}</strong></div>`
           : ""
       }
+      ${renderPresetBar()}
       ${
         items.length
           ? `<div class="card-grid is-prep-grid">${items.map(renderRecipeCard).join("")}</div>`
@@ -1368,6 +1396,24 @@
 
     if (event.target.closest("#openCommentHub")) {
       openCommentHubModal();
+      return;
+    }
+
+    const presetBtn = event.target.closest("[data-prep-preset]");
+    if (presetBtn) {
+      const presetId = presetBtn.dataset.prepPreset;
+      const preset = (PREP_DATA.presets || []).find((p) => p.id === presetId);
+      if (preset) {
+        prepRecipes.forEach((r) => {
+          const on = !preset.recipes || preset.recipes.includes(r.id);
+          prepState.plans[r.id] = { included: on, batches: 1 };
+        });
+        $("#prepProteinFilter").value = "all";
+        $("#prepIncludeFilter").value = "all";
+        $("#prepSearch").value = "";
+        savePrepState();
+        render();
+      }
       return;
     }
 
