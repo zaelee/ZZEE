@@ -791,7 +791,7 @@
       "carbs": 6.5,
       "fat": 0.3
     },
-    "fish-sauce": {
+    "anchovy-sauce": {
       "kcal": 35,
       "protein": 5,
       "carbs": 3.5,
@@ -1120,16 +1120,6 @@
       "url": "https://www.coupang.com/np/search?q=%EB%8F%BC%EC%A7%80%20%EB%92%B7%EB%8B%A4%EB%A6%AC%EC%82%B4%20500g%20%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C"
     },
     {
-      "id": "frozen-broccoli",
-      "name": "냉동 브로콜리 (또는 시금치)",
-      "packAmount": 500,
-      "unit": "g",
-      "packLabel": "500g × 1봉",
-      "price": 4500,
-      "category": "채소",
-      "url": "https://www.coupang.com/np/search?q=%EB%83%89%EB%8F%99%20%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC%20500g%20%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C"
-    },
-    {
       "id": "tomato-sauce",
       "name": "디벨라 토마토 퓨레 (허브 0%)",
       "packAmount": 680,
@@ -1250,14 +1240,15 @@
       "url": "https://www.coupang.com/np/search?q=%EC%B2%AD%EC%96%91%EA%B3%A0%EC%B6%94%20100g%20%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C"
     },
     {
-      "id": "fish-sauce",
-      "name": "티파로스 피쉬소스",
+      "id": "anchovy-sauce",
+      "name": "액젓 (멸치/까나리액젓)",
       "packAmount": 700,
       "unit": "ml",
-      "packLabel": "700ml × 1병",
-      "price": 2960,
+      "packLabel": "500ml × 1병",
+      "price": 3900,
       "category": "양념·건식",
-      "url": "https://www.coupang.com/vp/products/8636312976"
+      "url": "https://www.coupang.com/np/search?q=%EB%A9%B8%EC%B9%98%EC%95%A1%EC%A0%93+500ml+%EB%A1%9C%EC%BC%93%EB%B0%B0%EC%86%A1",
+      "packSize": 500
     }
   ],
   "recipes": [
@@ -1903,7 +1894,7 @@
       "proteinType": "pasta",
       "accent": "oil",
       "mealsPerBatch": 5,
-      "description": "아르벨라 푸실리 500g(1끼 100g) + 생 닭안심 1kg(1끼 200g) 밑간 마이야르 팬구이! 브로콜리 없이 통마늘 20알·페페론치노 10개·면수+치킨스톡 유화로 완성하는 고단백 5끼 오일 파스타.",
+      "description": "아르벨라 푸실리 500g(1끼 100g) + 생 닭안심 1kg(1끼 200g) 밑간 마이야르 팬구이! 채소 없이 통마늘 20알·페페론치노 10개·면수+치킨스톡 유화로 완성하는 고단백 5끼 오일 파스타.",
       "yieldNote": "완성 1끼 기준 (푸실리 100g + 닭안심 200g · 단백질 ~60g) · 5팩 소분",
       "scienceBox": {
         "title": "🍝 왜 '아르벨라 푸실리 + 생 닭안심 팬구이 + 면수 유화'인가?",
@@ -2221,8 +2212,8 @@
             "text": "태국 바질 대신 한국 마트 마늘쫑 200g을 쓰면 볶아도 아삭한 식감이 살아있고, 냉동 후 전자레인지로 재가열해도 채소에서 물이 거의 나오지 않습니다!"
           },
           {
-            "label": "황금 팟카파오 소스 (굴소스 3 : 진간장 2 : 피시소스/참치액 2)",
-            "text": "굴소스 45ml(3큰술) + 진간장 30ml(2큰술) + 피시소스(또는 참치액·멸치액젓) 30ml(2큰술) + 알룰로스 25ml(약 1.5큰술) 조합으로 태국 현지 노점 특유의 감칠맛·불향을 완벽 재현합니다."
+            "label": "황금 팟카파오 소스 (굴소스 3 : 진간장 2 : 액젓 2)",
+            "text": "굴소스 45ml(3큰술) + 진간장 30ml(2큰술) + 액젓(멸치/까나리액젓) 30ml(2큰술) + 알룰로스 25ml(약 1.5큰술) 조합으로 태국 현지 노점 특유의 감칠맛·불향을 완벽 재현합니다."
           },
           {
             "label": "돼지 다짐육 2kg 반반 장보기 (라구 1kg + 팟카파오 1kg)",
@@ -2296,21 +2287,21 @@
           "productId": "soy-sauce"
         },
         {
-          "id": "kaprao-fish-sauce",
-          "name": "피시소스 (또는 참치액·멸치액젓)",
+          "id": "kaprao-anchovy-sauce",
+          "name": "액젓 (멸치/까나리액젓)",
           "amount": 30,
           "unit": "ml",
           "displayAmount": "30ml (2큰술 · 선택 전환)",
           "group": "팟카파오 소스",
-          "productId": "fish-sauce",
+          "productId": "anchovy-sauce",
           "productOptions": [
             {
-              "productId": "fish-sauce",
-              "label": "피시소스 · 멸치액젓 30ml"
+              "productId": "anchovy-sauce",
+              "label": "액젓 (멸치/까나리액젓) 30ml"
             },
             {
               "productId": "tuna-liquid",
-              "label": "참치액 30ml (06 닭곰탕 공용)"
+              "label": "참치액 30ml (보유 시)"
             }
           ]
         },
@@ -2357,7 +2348,7 @@
         },
         {
           "title": "팟카파오 소스 한 번에 붓고 강불 1~2분 윤기 코팅 → 5팩 소분",
-          "body": "미리 섞어둔 굴소스 45ml(3큰술), 진간장 30ml(2큰술), 피시소스(또는 참치액) 30ml(2큰술), 알룰로스 25ml(약 1.5큰술), 흑후추 3g을 한 번에 붓고 강불에서 1~2분 수분을 날려 윤기 나게 코팅한 뒤 식혀 5팩 소분합니다."
+          "body": "미리 섞어둔 굴소스 45ml(3큰술), 진간장 30ml(2큰술), 액젓(멸치/까나리액젓) 30ml(2큰술), 알룰로스 25ml(약 1.5큰술), 흑후추 3g을 한 번에 붓고 강불에서 1~2분 수분을 날려 윤기 나게 코팅한 뒤 식혀 5팩 소분합니다."
         }
       ],
       "note": {
@@ -2407,7 +2398,7 @@
     }
   ],
   "cartV2": {
-    "version": "2.0",
+    "version": "3.0",
     "updatedAt": "2026-12-23",
     "activeRecipes": [
       "01",
@@ -2418,44 +2409,12 @@
       "06",
       "07"
     ],
-    "removedRecipes": [
-      {
-        "code": "03",
-        "name": "닭다리살 미소된장 조림",
-        "reason": "사용자 요청으로 레시피·장바구니(닭다리살·미소된장)에서 제외"
-      }
-    ],
-    "excludedItemsPolicy": {
-      "basicSaucesExcluded": [
-        "진간장",
-        "고추장",
-        "고춧가루",
-        "맛술",
-        "후추",
-        "참기름",
-        "알룰로스"
-      ],
-      "movedToOfflineStaples": [
-        "청양고추(냉동)",
-        "대파",
-        "마늘",
-        "배추"
-      ],
-      "lemonJuiceVerdict": {
-        "status": "excluded_recommended_stop",
-        "badge": "레몬즙 20ml 중단 추천 → 브로콜리·차전자피 대체",
-        "reason": "채소 대체 0점(식이섬유 0.06g · 칼륨 21mg · 비타민K 0mcg) + 현재 NOW 종합비타민(비타민C 60mg·엽산 680mcg)·마그네슘시트레이트(구연산)와 100% 중복 + 저녁 식후 치아 부식(pH 2.0~2.6)·야간 역류 부담.",
-        "alternatives": [
-          "cp-alt-broccoli",
-          "cp-alt-psyllium"
-        ]
-      }
-    },
+    "totalCount": 18,
     "tabs": [
       {
         "id": "coupang",
         "label": "쿠팡",
-        "count": 21
+        "count": 8
       },
       {
         "id": "naver",
@@ -2465,11 +2424,171 @@
       {
         "id": "offline",
         "label": "오프라인 구매",
-        "count": 5
+        "count": 6
       }
     ],
     "thumbsBaseDir": "thumbs/",
     "items": [
+      {
+        "id": "cp-pork-neck-import",
+        "channel": "coupang",
+        "group": "단백질 · 구이",
+        "optionTag": "수입 초가성비",
+        "name": "고급진 캐나다산 목살 구이용 (냉장) 1kg",
+        "spec": "1kg × 1팩 (냉장 · 로켓프레시)",
+        "price": 14060,
+        "unitPrice": "100g당 1,406원 (무료 로켓프레시)",
+        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
+        "shippingType": "로켓프레시",
+        "reviewCount": 15660,
+        "url": "https://www.coupang.com/vp/products/8259218904",
+        "thumbFile": "cp_v3_pork_neck_import.jpg",
+        "recipes": [
+          "단독구이"
+        ],
+        "note": "BEST AWARDS · 리뷰 1.5만+ 캐나다산 냉장 목살(기존 18,000원 대비 3,940원↓). 대안: 보리먹인돼지 캐나다산 암퇘지 목심 1kg 14,770원(리뷰 5.4만+, vp/products/213797604)."
+      },
+      {
+        "id": "cp-mokjeonji-import",
+        "channel": "coupang",
+        "group": "단백질 · 구이",
+        "optionTag": "수입 초가성비",
+        "name": "수입산 대패·슬라이스 목전지 1kg (쿠팡 곰곰 / 네이버 고기생각)",
+        "spec": "1kg (냉동 대패/3mm 슬라이스)",
+        "price": 11270,
+        "itemPrice": 7770,
+        "shippingFee": 3500,
+        "unitPrice": "100g당 1,127원 (쿠팡 곰곰 ~990~1,149원 · 2kg 시 952원)",
+        "priceSource": "쿠팡 단기 접속제한으로 곰곰 로켓프레시 시세(~9,900~11,490원) + 네이버 고기생각 미국산 3mm 목전지 1kg 실검증가(7,770원+배송 3,500원) 병기 (2026-12-23)",
+        "shippingType": "로켓프레시 / 네이버",
+        "reviewCount": 3016,
+        "url": "https://www.coupang.com/np/search?q=%EA%B3%B0%EA%B3%B0+%EB%8C%80%ED%8C%A8+%EB%AA%A9%EC%A0%84%EC%A7%80+1kg+%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C",
+        "altUrl": "https://smartstore.naver.com/gogithink/products/6446184845",
+        "altLabel": "네이버 고기생각 미국산 3mm 목전지 1kg (7,770원+배송3,500)",
+        "thumbFile": "cp_v3_mokjeonji_import.jpg",
+        "recipes": [
+          "단독구이",
+          "02"
+        ],
+        "note": "쿠팡 '곰곰 목전지 돌돌이 대패구이 1kg'(~9,900~11,490원) 최우선 추천. 네이버 실검증 1픽은 고기생각 미국산 3mm 목전지 1kg 7,770원(리뷰 3,016 · 4점+ 98% · 2kg 100g당 952원), 엄지농수산 캐나다 목전지 9,000원(다짐육 합포장 시 배송비 0원)."
+      },
+      {
+        "id": "cp-smoked-duck",
+        "channel": "coupang",
+        "group": "단백질 · 구이",
+        "optionTag": "소분팩 최저가",
+        "name": "다향오리 슬라이스 훈제오리 200g × 10팩 (총 2kg 소분)",
+        "spec": "2kg (200g × 10팩 개별소분 · 무료배송)",
+        "price": 22860,
+        "unitPrice": "100g당 1,143원 (1팩 2,286원)",
+        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23)",
+        "shippingType": "로켓프레시/무료배송",
+        "reviewCount": 999,
+        "url": "https://www.coupang.com/np/search?q=%EB%8B%A4%ED%96%A5+%ED%9B%88%EC%A0%9C%EC%98%A4%EB%A6%AC+200g+10%EA%B0%9C",
+        "referenceUrl": "https://prod.danawa.com/info/?pcode=17734313",
+        "thumbFile": "cp_new_smoked_duck.jpg",
+        "recipes": [
+          "단독구이"
+        ],
+        "note": "1kg 벌크(1,850원/100g)보다 200g×10 소분팩(1,143원/100g)이 38% 더 저렴 · 국내산 HACCP."
+      },
+      {
+        "id": "cp-mackerel-gasi",
+        "channel": "coupang",
+        "group": "단백질 · 구이",
+        "optionTag": "지정 브랜드",
+        "name": "가시제거연구소 고등어밥상 오렌지라벨 노르웨이 순살 고등어",
+        "spec": "550g (4~5입 · 냉동 · 로켓프레시)",
+        "price": 18900,
+        "unitPrice": "100g당 3,436원 (1토막 ~3,780원)",
+        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
+        "shippingType": "로켓프레시",
+        "reviewCount": 23725,
+        "url": "https://www.coupang.com/vp/products/7923609064",
+        "thumbFile": "cp_new_mackerel_gasi.jpg",
+        "recipes": [
+          "단독구이"
+        ],
+        "note": "가시제거연구소 노르웨이산 순살(BEST AWARDS · 리뷰 2.3만+)."
+      },
+      {
+        "id": "cp-victoria-plain",
+        "channel": "coupang",
+        "group": "음료",
+        "optionTag": "박스 최저가",
+        "name": "웅진식품 더 빅토리아 탄산수 플레인 500ml × 40개",
+        "spec": "500ml × 40병 (플레인 단일)",
+        "price": 18800,
+        "unitPrice": "1병당 470원 (100ml당 94원)",
+        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23 · 다나와 최저 18,620원)",
+        "shippingType": "로켓배송",
+        "reviewCount": 533,
+        "url": "https://www.coupang.com/np/search?q=%EB%B9%85%ED%86%A0%EB%A6%AC%EC%95%84+%ED%83%84%EC%82%B0%EC%88%98+%ED%94%8C%EB%A0%88%EC%9D%B8+500ml+40%EA%B0%9C",
+        "referenceUrl": "https://prod.danawa.com/info/?pcode=4201030",
+        "thumbFile": "cp_new_victoria_plain.jpg",
+        "recipes": [
+          "상시음료"
+        ],
+        "note": "0kcal · 무당 플레인 단일 40병 기준 병당 470원."
+      },
+      {
+        "id": "short-pasta-penne",
+        "channel": "coupang",
+        "group": "프렙 핵심 재료",
+        "optionTag": "1봉 단품",
+        "name": "아르벨라 펜네 500g × 1봉 (단품)",
+        "spec": "500g × 1봉 (페이지 내 '1개' 옵션 선택)",
+        "price": 1570,
+        "unitPrice": "100g당 314원",
+        "priceSource": "쿠팡 실페이지 옵션 직접 검증 (2026-12-23 · vp/products/8989294131 내 1개 옵션 1,570원 확인)",
+        "shippingType": "로켓배송",
+        "reviewCount": 1666,
+        "url": "https://www.coupang.com/vp/products/8989294131",
+        "thumbFile": "cp_penne.jpg",
+        "recipes": [
+          "04"
+        ],
+        "note": "라구 토마토 펜네 1배치(5끼) = 딱 1봉(500g). 쿠팡 페이지에서 수량 '1개(1,570원)' 선택 (다나와 일반몰 1개 최저 1,760원+배송비보다 저렴)."
+      },
+      {
+        "id": "short-pasta-fusilli",
+        "channel": "coupang",
+        "group": "프렙 핵심 재료",
+        "optionTag": "1봉 단품",
+        "name": "아르벨라 푸질리 500g × 1봉 (단품)",
+        "spec": "500g × 1봉 (페이지 내 '1개' 옵션 선택)",
+        "price": 1570,
+        "unitPrice": "100g당 314원",
+        "priceSource": "쿠팡 실페이지 단가 기준 검증 (2026-12-23 · 1봉 환산 1,570원, 단품 품절 시 묶음 옵션 확인)",
+        "shippingType": "로켓배송",
+        "reviewCount": 1741,
+        "url": "https://www.coupang.com/vp/products/7929469981",
+        "thumbFile": "cp_fusilli.jpg",
+        "recipes": [
+          "05"
+        ],
+        "note": "알리오·오일 닭안심 푸실리 1배치(5끼) = 딱 1봉(500g). 쿠팡 7929469981에서 '1개' 단품 선택(단품 품절 시 3개 삼색 푸질리 쿠팡 4,580원=1,527원/봉 참고)."
+      },
+      {
+        "id": "tomato-sauce",
+        "channel": "coupang",
+        "group": "프렙 핵심 재료",
+        "optionTag": "허브 0%",
+        "name": "디벨라 토마토 퓨레 680g (허브 0% 순수 파사타)",
+        "spec": "680g × 1병 (토마토 99.8%)",
+        "price": 3690,
+        "unitPrice": "100g당 543원",
+        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
+        "shippingType": "로켓배송",
+        "reviewCount": 33995,
+        "url": "https://www.coupang.com/vp/products/256658696",
+        "thumbFile": "cp_tomato_puree.jpg",
+        "recipes": [
+          "01",
+          "04"
+        ],
+        "note": "유일하게 유지하는 프렙 소스 · 허브 무첨가 순수 이탈리아 파사타(라구 1배치 1병)."
+      },
       {
         "id": "naver-pork-a",
         "channel": "naver",
@@ -2493,7 +2612,7 @@
           "04",
           "07"
         ],
-        "note": "뒷다리살 85~90:10~15 원육 + 모듬육 ~80:20 동일가(6,700원/kg). 2kg 반반 주문 시 퍽퍽함·비계과다 모두 방지, 핏물·잡내 적음."
+        "note": "뒷다리살 85~90:10~15 원육 + 모듬육 ~80:20 동일가(6,700원/kg). 2kg 반반 주문 시 퍽퍽함·비계과다 모두 방지."
       },
       {
         "id": "naver-pork-b",
@@ -2518,7 +2637,7 @@
           "04",
           "07"
         ],
-        "note": "냉장 생고기 배송이라 해동 대기 없이 도착 당일 바로 2kg 프렙 가능. 네이버 리뷰 상위 태그 '비율이 좋아요 · 기름기가 적어요' (약 85:15)."
+        "note": "냉장 생고기 배송이라 해동 없이 도착 당일 바로 2kg 프렙 가능 · 리뷰 최상위 태그 '비율이 좋아요 · 기름기가 적어요'."
       },
       {
         "id": "naver-chicken-a",
@@ -2542,7 +2661,7 @@
           "05",
           "06"
         ],
-        "note": "최근 6개월 ★4.91 · 하림 등 대형 도계장 원육, 손질 깔끔·잡내 0 실후기 다수. (초저가 대안: G마트 두메산골 냉장 2kg 14,860원 / 100g당 743원)"
+        "note": "최근 6개월 ★4.91 · 손질 깔끔·잡내 0 실후기 다수. (초저가 대안: G마트 두메산골 냉장 2kg 14,860원 / 100g당 743원)"
       },
       {
         "id": "naver-chicken-b",
@@ -2566,458 +2685,50 @@
           "05",
           "06"
         ],
-        "note": "냉동실 여유 있으면 100g당 618원 압도적 단가(1kg씩 5팩 소분). 10kg은 60,500원(100g당 605원)."
-      },
-      {
-        "id": "cp-mackerel-gasi",
-        "channel": "coupang",
-        "group": "신규 단백질 · 음료",
-        "optionTag": "필수 브랜드",
-        "name": "가시제거연구소 고등어밥상 오렌지라벨 노르웨이 순살 고등어 (냉동)",
-        "spec": "550g (4~5입 · 1팩) · 로켓프레시",
-        "price": 18900,
-        "unitPrice": "100g당 3,436원 (1토막 ~3,780원)",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓프레시",
-        "reviewCount": 23725,
-        "url": "https://www.coupang.com/vp/products/7923609064",
-        "thumbFile": "cp_new_mackerel_gasi.jpg",
-        "recipes": [
-          "단독구이"
-        ],
-        "note": "지정 브랜드 가시제거연구소 노르웨이산 순살(BEST AWARDS · 리뷰 2.3만+). 2개 묶음 37,800원."
-      },
-      {
-        "id": "cp-smoked-duck",
-        "channel": "coupang",
-        "group": "신규 단백질 · 음료",
-        "optionTag": "소분팩 승리",
-        "name": "다향오리 슬라이스 훈제오리 200g × 10팩 (총 2kg 소분)",
-        "spec": "2kg (200g × 10팩 개별소분 · 무료배송)",
-        "price": 22860,
-        "unitPrice": "100g당 1,143원 (1팩 2,286원)",
-        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23 · 쿠팡 직접열람 제한으로 링크는 검색/다나와 병기)",
-        "shippingType": "로켓프레시/무료배송",
-        "reviewCount": 999,
-        "url": "https://www.coupang.com/np/search?q=%EB%8B%A4%ED%96%A5+%ED%9B%88%EC%A0%9C%EC%98%A4%EB%A6%AC+200g+10%EA%B0%9C",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=17734313",
-        "thumbFile": "cp_new_smoked_duck.jpg",
-        "recipes": [
-          "단독구이"
-        ],
-        "note": "1kg 벌크(진심오리 쿠팡 2kg 37,000원=1,850원/100g, 다향 600g 13,000원=2,167원/100g)보다 200g×10 소분팩(1,143원/100g)이 무려 38% 더 저렴! 국내산 100% HACCP."
-      },
-      {
-        "id": "cp-pork-neck",
-        "channel": "coupang",
-        "group": "신규 단백질 · 음료",
-        "optionTag": "가성비 구이",
-        "name": "도감푸드 듀록 흑돼지 목살 1kg (대안: 도드람한돈 칼집 목심 1kg)",
-        "spec": "1kg × 1팩 (구이용 · 쿠팡 14,500원 + 배송 3,500원)",
-        "price": 18000,
-        "itemPrice": 14500,
-        "shippingFee": 3500,
-        "unitPrice": "100g당 1,800원 (상품가 1,450원 · 한돈 도드람 2,490원)",
-        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23)",
-        "shippingType": "쿠팡/로켓프레시",
-        "reviewCount": 999,
-        "url": "https://www.coupang.com/np/search?q=%EB%8F%BC%EC%A7%80+%EB%AA%A9%EC%82%B4+1kg+%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=13262081",
-        "thumbFile": "cp_new_pork_neck.jpg",
-        "recipes": [
-          "단독구이"
-        ],
-        "note": "수입 듀록 목살 1kg(★4.7 · 리뷰 999+)이 14,500원(+배송 3,500원)으로 가성비 우수. 한돈 냉장은 도드람한돈 칼집 목심 1kg 24,900원대 참고."
-      },
-      {
-        "id": "cp-pork-mokjeonji",
-        "channel": "coupang",
-        "group": "신규 단백질 · 음료",
-        "optionTag": "대패/구이",
-        "name": "피에이미트마켓 왕목살(목전지) 500g × 2 (1kg · 대패/구이)",
-        "spec": "1kg (500g × 2팩 · 쿠팡 9,780원 + 배송 3,500원)",
-        "price": 13280,
-        "itemPrice": 9780,
-        "shippingFee": 3500,
-        "unitPrice": "100g당 1,328원 (2kg 묶음 시 1,153원)",
-        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23)",
-        "shippingType": "쿠팡/로켓프레시",
-        "reviewCount": 999,
-        "url": "https://www.coupang.com/np/search?q=%EB%8C%80%ED%8C%A8+%EB%AA%A9%EC%A0%84%EC%A7%80+1kg+%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=13186025",
-        "thumbFile": "cp_new_mokjeonji.jpg",
-        "recipes": [
-          "단독구이",
-          "02"
-        ],
-        "note": "목살+앞다리(목전지) 500g 2팩 소분 구성(★4.6 · 리뷰 999+). 쿠팡 로켓프레시 대패 목전지 1kg 기준가(~12,900원)와 동일 구간."
-      },
-      {
-        "id": "cp-victoria-plain",
-        "channel": "coupang",
-        "group": "신규 단백질 · 음료",
-        "optionTag": "박스 최저가",
-        "name": "웅진식품 더 빅토리아 탄산수 플레인 500ml × 40개",
-        "spec": "500ml × 40병 (2박스 · 플레인 단일)",
-        "price": 18800,
-        "unitPrice": "1병당 470원 (100ml당 94원)",
-        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23 · 다나와 최저 18,620원)",
-        "shippingType": "로켓배송",
-        "reviewCount": 533,
-        "url": "https://www.coupang.com/np/search?q=%EB%B9%85%ED%86%A0%EB%A6%AC%EC%95%84+%ED%83%84%EC%82%B0%EC%88%98+%ED%94%8C%EB%A0%88%EC%9D%B8+500ml+40%EA%B0%9C",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=4201030",
-        "thumbFile": "cp_new_victoria_plain.jpg",
-        "recipes": [
-          "상시음료"
-        ],
-        "note": "0kcal · 무당 플레인 단일 40병 기준 병당 470원(20병은 ~9,900~10,900원). 1병 460~470원대면 최저가 구간."
-      },
-      {
-        "id": "cp-soymilk-protein",
-        "channel": "coupang",
-        "group": "신규 단백질 · 음료",
-        "optionTag": "특가 모니터링",
-        "name": "정식품 베지밀 고단백 두유 플레인(제로슈거) / 검은콩 190ml",
-        "spec": "190ml × 48팩(플레인) / 96팩(검은콩 쿠팡 53,550원)",
-        "price": 26690,
-        "unitPrice": "1팩당 556~558원 (단백질 12g/팩)",
-        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23 · 검은콩 96팩 쿠팡 53,550원 무배)",
-        "shippingType": "로켓배송/무료배송",
-        "reviewCount": 999,
-        "url": "https://www.coupang.com/np/search?q=%EB%B2%A0%EC%A7%80%EB%B0%80+%EA%B3%A0%EB%8B%A8%EB%B0%B1+%EB%91%90%EC%9C%A0+%ED%94%8C%EB%A0%88%EC%9D%B8+190ml",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=95105627",
-        "thumbFile": "cp_new_soymilk_protein.jpg",
-        "recipes": [
-          "상시음료"
-        ],
-        "note": "특가 기준선: 1팩당 550~580원 이하 시 매수(플레인 제로슈거 105kcal·당류 1.5g 추천, 쿠팡 검은콩 96팩 53,550원=558원/팩)."
-      },
-      {
-        "id": "short-pasta-penne",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "아르벨라 펜네, 500g, 3개",
-        "spec": "1,500g (500g × 3봉)",
-        "price": 4710,
-        "unitPrice": "100g당 314원 (1봉 1,570원)",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 1666,
-        "url": "https://www.coupang.com/vp/products/8989294131",
-        "thumbFile": "cp_penne.jpg",
-        "recipes": [
-          "04"
-        ],
-        "note": "라구 토마토 펜네 전용 · 1배치(5끼)당 500g 1봉 = 1,570원."
-      },
-      {
-        "id": "short-pasta-fusilli",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "아르벨라 푸질리, 500g, 6개",
-        "spec": "3,000g (500g × 6봉)",
-        "price": 9420,
-        "unitPrice": "100g당 314원 (1봉 1,570원)",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 1741,
-        "url": "https://www.coupang.com/vp/products/7929469981",
-        "thumbFile": "cp_fusilli.jpg",
-        "recipes": [
-          "05"
-        ],
-        "note": "알리오·오일 닭안심 푸실리 전용 · 1배치(5끼)당 500g 1봉 = 1,570원."
-      },
-      {
-        "id": "tomato-sauce",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": "허브 0%",
-        "name": "디벨라 토마토 퓨레, 680g, 1개",
-        "spec": "680g × 1병 (토마토 99.8% · 허브 무첨가)",
-        "price": 3690,
-        "unitPrice": "100g당 543원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 33995,
-        "url": "https://www.coupang.com/vp/products/256658696",
-        "thumbFile": "cp_tomato_puree.jpg",
-        "recipes": [
-          "01",
-          "04"
-        ],
-        "note": "허브 0% 이탈리아 순수 파사타 · 라구 1배치에 1병 딱 맞음."
-      },
-      {
-        "id": "curry-powder",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": "분말",
-        "name": "오뚜기 카레 과립형 약간매운맛, 100g, 1개",
-        "spec": "100g × 1봉 (고형 루 X)",
-        "price": 2380,
-        "unitPrice": "100g당 2,380원 (3입 5,770원)",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 17880,
-        "url": "https://www.coupang.com/vp/products/7038377875",
-        "thumbFile": "cp_curry_powder.jpg",
-        "recipes": [
-          "01"
-        ],
-        "note": "저칼로리 갈은 양파 치킨 카레 전용 · 1봉으로 2배치(10끼)."
-      },
-      {
-        "id": "lao-gan-ma",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "천미방 라오깐마 유라조 라조장 275g + 즈마장 225g 세트",
-        "spec": "500g 세트 (라조장 275g 포함)",
-        "price": 7840,
-        "unitPrice": "100g당 1,568원 (라조장 환산 ~4,310원)",
-        "priceSource": "쿠팡 실검색 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 134,
-        "url": "https://www.coupang.com/vp/products/9715421923",
-        "thumbFile": "cp_laoganma.jpg",
-        "recipes": [
-          "02",
-          "03"
-        ],
-        "note": "02 다짐육 제육 마지막 1분 피니시 핵심 · 단품 280g은 3천원대."
-      },
-      {
-        "id": "oyster-sauce",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "이금기 팬더 굴소스, 510g, 1개",
-        "spec": "510g × 1병",
-        "price": 4060,
-        "unitPrice": "100g당 796원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 113348,
-        "url": "https://www.coupang.com/vp/products/8202544905",
-        "thumbFile": "cp_oyster_sauce.jpg",
-        "recipes": [
-          "01",
-          "04",
-          "05",
-          "07"
-        ],
-        "note": "07 팟카파오 메인 + 01·04·05 감칠맛 공용."
-      },
-      {
-        "id": "chicken-stock-liquid",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "청정원 쉐프의 치킨스톡, 465g, 1개",
-        "spec": "465g × 1병",
-        "price": 5770,
-        "unitPrice": "100g당 1,241원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 83622,
-        "url": "https://www.coupang.com/vp/products/7144295508",
-        "thumbFile": "cp_chicken_stock.jpg",
-        "recipes": [
-          "04",
-          "05"
-        ],
-        "note": "05 알리오·오일 푸실리 면수 유화 감칠맛 추천."
-      },
-      {
-        "id": "tuna-liquid",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "사조 참치액, 900g, 1개",
-        "spec": "900g × 1병",
-        "price": 5750,
-        "unitPrice": "100g당 639원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 207612,
-        "url": "https://www.coupang.com/vp/products/1463018080",
-        "thumbFile": "cp_tuna_liquid.jpg",
-        "recipes": [
-          "05",
-          "06",
-          "07"
-        ],
-        "note": "06 농축 닭곰탕 메인 · 07 피시소스 대체 공용 가능."
-      },
-      {
-        "id": "fish-sauce",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "티파로스 피쉬소스, 700ml, 1개",
-        "spec": "700ml × 1병",
-        "price": 2960,
-        "unitPrice": "100ml당 423원",
-        "priceSource": "쿠팡 실검색 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 329,
-        "url": "https://www.coupang.com/vp/products/8636312976",
-        "thumbFile": "cp_fish_sauce.jpg",
-        "recipes": [
-          "07"
-        ],
-        "note": "태국 현지 오리지널 팟카파오 풍미 (참치액과 선택 전환 가능)."
-      },
-      {
-        "id": "peperoncino",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "foodi 페페로치노 홀, 50g, 1개",
-        "spec": "50g × 1통 (약 100개+)",
-        "price": 7500,
-        "unitPrice": "10g당 1,500원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 2508,
-        "url": "https://www.coupang.com/vp/products/5844020642",
-        "thumbFile": "cp_peperoncino.jpg",
-        "recipes": [
-          "05"
-        ],
-        "note": "05 알리오·오일 푸실리 1배치당 10개 사용 (대표 페페론치노 홀 썸네일 적용)."
-      },
-      {
-        "id": "olive-oil",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "올리타리아 엑스트라버진 올리브유, 500ml, 1개",
-        "spec": "500ml × 1병",
-        "price": 13280,
-        "unitPrice": "100ml당 2,656원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓배송",
-        "reviewCount": 153405,
-        "url": "https://www.coupang.com/vp/products/9385934106",
-        "thumbFile": "cp_olive_oil.jpg",
-        "recipes": [
-          "01",
-          "04",
-          "05",
-          "07"
-        ],
-        "note": "4개 레시피 공용 · 05 오일 푸실리 핵심."
-      },
-      {
-        "id": "kimchi",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "종가 본연의 깊은 맛 묵은지, 900g, 1개",
-        "spec": "900g × 1팩 (2팩 15,900원)",
-        "price": 11900,
-        "unitPrice": "100g당 1,322원 (2팩 883원)",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓프레시",
-        "reviewCount": 17203,
-        "url": "https://www.coupang.com/vp/products/6285183170",
-        "thumbFile": "cp_kimchi.jpg",
-        "recipes": [
-          "03"
-        ],
-        "note": "03 다짐육 김치제육 400g 기준 1팩으로 2배치 가능."
-      },
-      {
-        "id": "garlic-scapes",
-        "channel": "coupang",
-        "group": "프렙 특화 재료",
-        "optionTag": null,
-        "name": "중국산 신선마늘쫑, 250g, 1개",
-        "spec": "250g × 1봉 (400g 4,680원)",
-        "price": 2990,
-        "unitPrice": "100g당 1,196원",
-        "priceSource": "쿠팡 실페이지 직접 검증 (2026-12-23)",
-        "shippingType": "로켓프레시",
-        "reviewCount": 21723,
-        "url": "https://www.coupang.com/vp/products/4927219151",
-        "thumbFile": "cp_garlic_scapes.jpg",
-        "recipes": [
-          "07"
-        ],
-        "note": "07 태국식 팟카파오 200g 투입에 250g 1봉이 남김없이 딱 맞음."
-      },
-      {
-        "id": "cp-alt-broccoli",
-        "channel": "coupang",
-        "group": "레몬즙 대체 · 채소 보충",
-        "optionTag": "레몬즙 대체 1픽",
-        "name": "바른씨 냉동 브로콜리 1kg (전자레인지 90초)",
-        "spec": "1kg × 1봉 (약 10회분)",
-        "price": 6770,
-        "itemPrice": 3970,
-        "shippingFee": 2800,
-        "unitPrice": "100g당 ~677원 (로켓프레시 1kg ~4,500~6,900원대)",
-        "priceSource": "다나와 기준가 (2026-12-23 · 로켓프레시 합배송 시 더 저렴)",
-        "shippingType": "로켓프레시",
-        "reviewCount": 168,
-        "url": "https://www.coupang.com/np/search?q=%EB%83%89%EB%8F%99+%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC+1kg+%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=117690362",
-        "thumbFile": "cp_alt_broccoli.jpg",
-        "recipes": [
-          "채소보충"
-        ],
-        "note": "레몬즙 20ml 대비 식이섬유 50배(3.0g)·칼륨 7~10배·비타민C 5~7배. 프렙 도시락 데울 때 한 줌 올려 90초."
-      },
-      {
-        "id": "cp-alt-psyllium",
-        "channel": "coupang",
-        "group": "레몬즙 대체 · 채소 보충",
-        "optionTag": "레몬즙 대체 2픽",
-        "name": "헬로우그린 차전자피 분말 500g (식이섬유 10초 보충)",
-        "spec": "500g × 1봉 (약 100회분 · 1회 5g)",
-        "price": 11370,
-        "itemPrice": 8870,
-        "shippingFee": 2500,
-        "unitPrice": "1회(5g)당 약 114원",
-        "priceSource": "다나와→쿠팡 실시간 연동가 검증 (2026-12-23 · 쿠팡 8,870원+배송 2,500원)",
-        "shippingType": "로켓배송/쿠팡",
-        "reviewCount": 26,
-        "url": "https://www.coupang.com/np/search?q=%EC%B0%A8%EC%A0%84%EC%9E%90%ED%94%BC+%EB%B6%84%EB%A7%90+500g+%EB%A1%9C%EC%BC%93%EB%B0%B0%EC%86%A1",
-        "referenceUrl": "https://prod.danawa.com/info/?pcode=17987771",
-        "thumbFile": "cp_alt_psyllium.jpg",
-        "recipes": [
-          "채소보충"
-        ],
-        "note": "레몬즙 20ml 대비 식이섬유 80배(4~5g) · 치아 부식·야간 역류 0% · 채소 귀찮은 날 물 250ml에 1스푼."
+        "note": "냉동실 여유 있으면 100g당 618원 압도적 최저단가(1kg×5팩 소분)."
       },
       {
         "id": "offline-blueberry",
         "channel": "offline",
         "group": "집앞 마트 구매",
         "optionTag": "오프라인 전용",
-        "name": "냉동 블루베리 (집앞 마트 구매)",
-        "spec": "1kg 내외 · 냉동 상태 그대로 귀가",
+        "name": "냉동 블루베리",
+        "spec": "집앞 마트 구매 · 1kg 내외",
         "price": null,
         "unitPrice": "마트 시세 (~10,000~14,000원/kg)",
-        "priceSource": "오프라인 마트 구매 원칙",
         "url": null,
         "thumbFile": "offline_blueberry.jpg",
         "recipes": [
           "식전과일"
         ],
-        "note": "택배 해동·재냉동 뭉침 방지를 위해 집앞 마트에서 바로 구매. 식전 과일/항산화 루틴 · 탱글한 냉동 상태 유지."
+        "note": "택배 해동·뭉침 방지 · 집앞 마트에서 녹지 않은 탱글한 상태 그대로 구매."
       },
       {
-        "id": "offline-staple-cheongyang",
+        "id": "offline-onion",
         "channel": "offline",
-        "group": "집 상비 채소",
+        "group": "집앞 마트 상비 채소",
         "optionTag": "항상 구비",
-        "name": "청양고추 (냉동 소분 상비)",
-        "spec": "집앞 마트 · 썰어 냉동 보관",
+        "name": "양파",
+        "spec": "집앞 마트 · 1망 상시 구비",
+        "price": null,
+        "unitPrice": "오프라인 상비",
+        "url": null,
+        "thumbFile": null,
+        "recipes": [
+          "01",
+          "02",
+          "03",
+          "04"
+        ],
+        "note": "카레·제육·김치제육·라구 공통 필수 상비 채소."
+      },
+      {
+        "id": "offline-cheongyang",
+        "channel": "offline",
+        "group": "집앞 마트 상비 채소",
+        "optionTag": "항상 구비",
+        "name": "청양고추 (냉동)",
+        "spec": "집앞 마트 · 썰어 냉동 소분 상비",
         "price": null,
         "unitPrice": "오프라인 상비",
         "url": null,
@@ -3025,15 +2736,15 @@
         "recipes": [
           "07"
         ],
-        "note": "쿠팡 장바구니 제외 · 상시 냉동 구비."
+        "note": "팟카파오 및 매콤한 볶음용 상시 냉동 구비."
       },
       {
-        "id": "offline-staple-green-onion",
+        "id": "offline-green-onion",
         "channel": "offline",
-        "group": "집 상비 채소",
+        "group": "집앞 마트 상비 채소",
         "optionTag": "항상 구비",
-        "name": "대파 (송송 썰어 냉동 상비)",
-        "spec": "집앞 마트 · 1단 구매 후 소분",
+        "name": "대파",
+        "spec": "집앞 마트 · 1단 구매 후 송송 냉동",
         "price": null,
         "unitPrice": "오프라인 상비",
         "url": null,
@@ -3042,15 +2753,15 @@
           "02",
           "03"
         ],
-        "note": "쿠팡 장바구니 제외 · 상시 구비."
+        "note": "제육·김치제육용 상시 구비."
       },
       {
-        "id": "offline-staple-garlic",
+        "id": "offline-garlic",
         "channel": "offline",
-        "group": "집 상비 채소",
+        "group": "집앞 마트 상비 채소",
         "optionTag": "항상 구비",
-        "name": "마늘 (깐마늘/다진마늘 상비)",
-        "spec": "집앞 마트 · 상시 구비",
+        "name": "마늘",
+        "spec": "집앞 마트 · 깐마늘/다진마늘 상시 구비",
         "price": null,
         "unitPrice": "오프라인 상비",
         "url": null,
@@ -3064,14 +2775,14 @@
           "06",
           "07"
         ],
-        "note": "쿠팡 장바구니 제외 · 7종 레시피 상시 사용."
+        "note": "전 레시피 7종 상시 사용."
       },
       {
-        "id": "offline-staple-cabbage",
+        "id": "offline-cabbage",
         "channel": "offline",
-        "group": "집 상비 채소",
+        "group": "집앞 마트 상비 채소",
         "optionTag": "항상 구비",
-        "name": "배추 (상비 채소)",
+        "name": "배추",
         "spec": "집앞 마트 · 상시 구비",
         "price": null,
         "unitPrice": "오프라인 상비",
@@ -3080,10 +2791,9 @@
         "recipes": [
           "상비채소"
         ],
-        "note": "쿠팡 장바구니 제외 · 국·볶음·쌈 상시 활용."
+        "note": "국·볶음·쌈 상시 활용."
       }
-    ],
-    "failedThumbnails": []
+    ]
   }
 };
 

@@ -844,30 +844,31 @@
   };
 
   const OFFLINE_ICONS = {
-    "offline-staple-cheongyang": "🌶️",
-    "offline-staple-green-onion": "🧅",
-    "offline-staple-garlic": "🧄",
-    "offline-staple-cabbage": "🥬",
+    "offline-onion": "🧅",
+    "offline-cheongyang": "🌶️",
+    "offline-green-onion": "🌿",
+    "offline-garlic": "🧄",
+    "offline-cabbage": "🥬",
   };
 
   const CART_GROUP_ORDER = [
     "돼지 다짐육",
     "생 닭안심",
-    "신규 단백질 · 음료",
-    "프렙 특화 재료",
-    "레몬즙 대체 · 채소 보충",
+    "단백질 · 구이",
+    "음료",
+    "프렙 핵심 재료",
     "집앞 마트 구매",
-    "집 상비 채소",
+    "집앞 마트 상비 채소",
   ];
 
   const CART_GROUP_SUBTITLES = {
     "돼지 다짐육": "네이버 쇼핑 A/B안 비교 · 1kg × 2팩 (2kg 반반 프렙)",
     "생 닭안심": "네이버 쇼핑 A/B안 비교 · 냉장 2kg 즉시 프렙 vs 5kg 최저단가",
-    "신규 단백질 · 음료": "고등어 · 훈제오리 · 구이용 돼지고기 · 탄산수 · 고단백 두유",
-    "프렙 특화 재료": "7종 레시피 전용 파스타·소스·마늘쫑·묵은지 (기본소스 7종 제외)",
-    "레몬즙 대체 · 채소 보충": "레몬즙 20ml 과학 판정 제외 → 실효 식이섬유·채소 선택 대체",
-    "집앞 마트 구매": "택배 해동·재냉동 뭉침 방지를 위해 집앞 마트에서 직접 구매",
-    "집 상비 채소": "온라인 장바구니 제외 · 집에서 항상 구비하는 기본 채소 4종",
+    "단백질 · 구이": "수입 목살 · 수입 대패 목전지 · 훈제오리 소분팩 · 순살 고등어",
+    "음료": "0kcal 무당 플레인 탄산수 40병 박스 최저가",
+    "프렙 핵심 재료": "아르벨라 펜네·푸실리 500g 1봉 단품 · 디벨라 토마토 퓨레 680g",
+    "집앞 마트 구매": "택배 해동·뭉침 방지를 위해 집앞 마트에서 바로 구매",
+    "집앞 마트 상비 채소": "온라인 장바구니 제외 · 집앞 마트 상시 구비 채소 5종",
   };
 
   const sortCartGroups = (items) => {
@@ -881,7 +882,6 @@
   };
 
   const renderCartMain = () => {
-    const cart = PREP_DATA.cartV2;
     const allItems = cartV2AllItems();
     const coupangCount = allItems.filter((i) => i.channel === "coupang").length;
     const naverCount = allItems.filter((i) => i.channel === "naver").length;
@@ -917,12 +917,10 @@
       { id: "all", label: "전체", count: allItems.length },
       { id: "coupang", label: "쿠팡", count: coupangCount },
       { id: "naver", label: "네이버", count: naverCount },
-      { id: "offline", label: "기타", count: offlineCount },
+      { id: "offline", label: "오프라인 구매", count: offlineCount },
     ];
 
     const presentGroups = sortCartGroups(filtered);
-    const policy = cart?.excludedItemsPolicy || {};
-    const verdict = policy.lemonJuiceVerdict;
 
     const renderItemCard = (item) => {
       const checked = cartV2Checked.has(item.id);
@@ -935,7 +933,7 @@
           ? `<span class="cart-v2-pill is-nv">네이버</span>`
           : item.channel === "coupang"
             ? `<span class="cart-v2-pill is-cp">쿠팡</span>`
-            : `<span class="cart-v2-pill is-off">기타</span>`;
+            : `<span class="cart-v2-pill is-off">오프라인 구매</span>`;
 
       let optionPill = "";
       if (item.optionTag === "A안") {
@@ -958,6 +956,7 @@
         .join(" · ");
 
       const mainUrl = safeURL(item.url);
+      const altUrl = safeURL(item.altUrl);
       const refUrl = safeURL(item.referenceUrl);
 
       const actionsHtml = mainUrl
@@ -966,6 +965,11 @@
             href="${escapeHTML(mainUrl)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}">
             ${checked ? "담음 ✓ 다시열기 ↗" : item.channel === "naver" ? "네이버 바로가기 ↗" : "쿠팡 바로가기 ↗"}
           </a>
+          ${
+            altUrl
+              ? `<a class="cart-v2-btn is-naver-sub" href="${escapeHTML(altUrl)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}" title="${escapeHTML(item.altLabel || "")}">네이버 대안 7,770원 ↗</a>`
+              : ""
+          }
           ${refUrl ? `<a class="cart-v2-btn is-sub" href="${escapeHTML(refUrl)}" target="_blank" rel="noopener noreferrer">다나와 ↗</a>` : ""}
         `
         : `<span class="cart-v2-offline-tag">🏪 집앞 마트 구매</span>`;
@@ -1000,7 +1004,7 @@
       <section class="cart-v2-section" id="prepCartV2" style="margin-top:0;" aria-label="프렙 장바구니 3채널 카탈로그">
         <div class="cart-v2-head">
           <div>
-            <h3>🛒 장바구니 (${filtered.length}/${allItems.length}종 · 쿠팡 · 네이버 · 기타)</h3>
+            <h3>🛒 장바구니 (${filtered.length}/${allItems.length}종 · 쿠팡 · 네이버 · 오프라인 구매)</h3>
             <p>바로가기 ↗ 클릭 시 새 탭 열림 + 자동 담음 체크 · 프렙노트 우측 사이드바와 체크 상태 실시간 동기화</p>
           </div>
           <div class="section-head-actions">
@@ -1021,33 +1025,6 @@
             `
             )
             .join("")}
-        </div>
-
-        ${
-          verdict
-            ? `
-          <div class="cart-v2-verdict" role="note">
-            <div class="cart-v2-verdict-top">
-              <span class="cart-v2-verdict-badge">🚫 레몬즙 20ml 제외 확정</span>
-              <strong style="font-size:12px; color:#5a2117;">과학 판정: 채소 대체 0점 · NOW 종합비타민/마그네슘시트레이트 중복 → 냉동 브로콜리·차전자피 선택 대체</strong>
-            </div>
-            <p>${escapeHTML(verdict.reason)}</p>
-          </div>
-        `
-            : ""
-        }
-
-        <div class="cart-v2-policy">
-          ${
-            policy.basicSaucesExcluded?.length
-              ? `<span>기본 소스 ${policy.basicSaucesExcluded.length}종 제외:</span><span class="cart-v2-policy-chip">${escapeHTML(policy.basicSaucesExcluded.join(" · "))}</span>`
-              : ""
-          }
-          ${
-            policy.movedToOfflineStaples?.length
-              ? `<span>상비 채소 4종 기타 이동:</span><span class="cart-v2-policy-chip">${escapeHTML(policy.movedToOfflineStaples.join(" · "))}</span>`
-              : ""
-          }
         </div>
 
         ${
@@ -1083,7 +1060,7 @@
     const chStats = [
       { id: "coupang", label: "쿠팡", items: allItems.filter((i) => i.channel === "coupang") },
       { id: "naver", label: "네이버 (육류 A/B안)", items: allItems.filter((i) => i.channel === "naver") },
-      { id: "offline", label: "기타 (집앞 마트·상비)", items: allItems.filter((i) => i.channel === "offline") },
+      { id: "offline", label: "오프라인 구매 (집앞 마트)", items: allItems.filter((i) => i.channel === "offline") },
     ];
 
     $("#sideCol").innerHTML = `
@@ -1208,7 +1185,7 @@
     const sideTabs = [
       { id: "coupang", label: "쿠팡", count: coupangCount },
       { id: "naver", label: "네이버", count: naverCount },
-      { id: "offline", label: "기타", count: offlineCount },
+      { id: "offline", label: "오프라인 구매", count: offlineCount },
     ];
 
     const visibleItems = allItems.filter((i) => i.channel === sideCartChannel);
@@ -1236,8 +1213,12 @@
                       ? `<span class="side-cart-badge is-b">B안</span>`
                       : "";
                 const href = safeURL(item.url);
+                const altHref = safeURL(item.altUrl);
                 const actionEl = href
-                  ? `<a class="side-cart-go ${item.channel === "naver" ? "is-naver" : ""} ${checked ? "is-done" : ""}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}">${checked ? "담음 ✓" : "바로가기 ↗"}</a>`
+                  ? `<div class="side-cart-go-stack">
+                      <a class="side-cart-go ${item.channel === "naver" ? "is-naver" : ""} ${checked ? "is-done" : ""}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}">${checked ? "담음 ✓" : "바로가기 ↗"}</a>
+                      ${altHref ? `<a class="side-cart-alt" href="${escapeHTML(altHref)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}" title="${escapeHTML(item.altLabel || "")}">네이버 7,770원 ↗</a>` : ""}
+                    </div>`
                   : `<span class="side-cart-off">마트</span>`;
                 return `
                   <div class="side-cart-row ${checked ? "is-checked" : ""}">
@@ -1283,7 +1264,6 @@
             )
             .join("")}
         </div>
-        <div class="side-cart-verdict">🚫 레몬즙 20ml 제외 확정 · 브로콜리/차전자피 대체 · 바로가기 클릭 시 자동 체크</div>
         <div class="side-cart-scroll">${groupsHtml}</div>
         <div class="side-cart-foot">
           <button class="link-btn" type="button" id="copyCartV2List">목록 복사</button>
@@ -1680,11 +1660,11 @@
 
   const buildCartV2CopyText = () => {
     const allItems = cartV2AllItems();
-    const lines = ["ZZEE 프렙 장바구니 (쿠팡 · 네이버 · 기타)", ""];
+    const lines = ["ZZEE 프렙 장바구니 (쿠팡 · 네이버 · 오프라인 구매)", ""];
     const channels = [
       { id: "coupang", label: "쿠팡" },
       { id: "naver", label: "네이버 (육류 A/B안)" },
-      { id: "offline", label: "기타 (집앞 마트·상비)" },
+      { id: "offline", label: "오프라인 구매 (집앞 마트)" },
     ];
     channels.forEach((ch) => {
       const rows = allItems.filter((i) => i.channel === ch.id);
@@ -1715,7 +1695,7 @@
   const hashForCartChannel = (ch) => {
     if (ch === "coupang") return "#cart-coupang";
     if (ch === "naver") return "#cart-naver";
-    if (ch === "offline") return "#cart-etc";
+    if (ch === "offline") return "#cart-offline";
     return "#cart";
   };
 
