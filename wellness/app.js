@@ -713,13 +713,16 @@
     const g = PREP_DATA.pastaGuide;
     if (!g) return "";
     return `
-      <section class="pasta-guide-panel" aria-label="숏파스타 밀프렙 및 단백질 가이드">
+      <section class="pasta-guide-panel" aria-label="숏파스타 밀프렙 핵심 규칙">
         <div class="pasta-guide-head">
           <div>
-            <h3>${escapeHTML(g.title)}</h3>
+            <h3>🍝 ${escapeHTML(g.title)}</h3>
             <p>${escapeHTML(g.subtitle)}</p>
           </div>
-          <button type="button" class="option-pill" data-prep-detail="oil-pasta">06 오일 파스타에서 단백질 1클릭 전환 ↗</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="option-pill" data-prep-detail="oil-pasta">06 알리오·오일 닭안심 푸실리 보기 ↗</button>
+            <button type="button" class="option-pill" data-prep-detail="ragu-pasta">05 라구 토마토 펜네 보기 ↗</button>
+          </div>
         </div>
         <div class="pasta-tips-strip">
           ${g.tips
@@ -732,24 +735,6 @@
             `
             )
             .join("")}
-        </div>
-        <div class="pasta-protein-grid">
-          ${g.proteins
-            .map(
-              (p, idx) => `
-              <div class="pasta-protein-card ${idx === 0 ? "is-top" : ""}">
-                <span class="pasta-protein-rank">${escapeHTML(p.medal)} ${escapeHTML(p.rank)}</span>
-                <strong>${escapeHTML(p.name)}</strong>
-                <span class="pasta-protein-meta">${escapeHTML(p.meta)}</span>
-                <p>${escapeHTML(p.why)}</p>
-              </div>
-            `
-            )
-            .join("")}
-        </div>
-        <div class="pasta-avoid-bar">
-          <span class="pasta-avoid-label">❌ 밀프렙 오일 비추</span>
-          ${g.avoid.map((a) => `<span class="pasta-avoid-chip">${escapeHTML(a)}</span>`).join("")}
         </div>
       </section>
     `;
@@ -802,6 +787,11 @@
           </button>
         </div>
       </div>
+      ${
+        PREP_DATA.measureStandard
+          ? `<div class="measure-bar"><span>📏</span><strong>${escapeHTML(PREP_DATA.measureStandard)}</strong></div>`
+          : ""
+      }
       ${
         items.length
           ? `<div class="card-grid is-prep-grid">${items.map(renderRecipeCard).join("")}</div>`
@@ -1100,7 +1090,7 @@
       }
 
       <div class="modal-section">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
           <h3 style="margin:0;">필요 재료 분량 ${plan.included && batches > 1 ? `(현재 ${batches}회 · ${batches * per}끼 자동 배수 표시)` : `(1회 · ${per}끼 기준)`}</h3>
           <div class="stepper" aria-label="${escapeHTML(recipe.name)} 배수 조절">
             <button type="button" data-prep-minus="${escapeHTML(recipe.id)}" ${!plan.included ? "disabled" : ""} aria-label="조리 횟수 줄이기">−</button>
@@ -1108,6 +1098,11 @@
             <button type="button" data-prep-plus="${escapeHTML(recipe.id)}" ${plan.included && plan.batches >= 10 ? "disabled" : ""} aria-label="조리 횟수 늘리기">+</button>
           </div>
         </div>
+        ${
+          PREP_DATA.measureStandard
+            ? `<div class="measure-bar" style="margin-bottom:4px;"><span>📏</span><strong>${escapeHTML(PREP_DATA.measureStandard)}</strong></div>`
+            : ""
+        }
         <div class="ingredient-groups">
           ${groups
             .map((group) => {

@@ -412,6 +412,24 @@ summary:focus-visible {
   }
 }
 
+.measure-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #edf3ea;
+  color: #214e2e;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.measure-bar strong {
+  color: #163b21;
+  font-weight: 900;
+}
+
 /* Food Science Strip & Modal Science Box (borderless surface hierarchy) */
 .science-strip-panel {
   margin-top: 8px;
