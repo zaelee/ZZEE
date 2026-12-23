@@ -845,7 +845,15 @@
     const checked = Boolean(state.kitchen[item.id]);
     const qty = view.qty || 1;
     const total = finite(view.price) ? view.price * qty : null;
-    const statusText = checked ? '예산 담김' : item.status === 'reserve' ? '예비 후보' : '후보';
+    const statusText = checked
+      ? item.confirmed
+        ? '확정 · 예산 담김'
+        : '예산 담김'
+      : item.excludeReason === '서브 대안'
+        ? '서브 대안'
+        : item.status === 'reserve'
+          ? '예비 후보'
+          : '후보';
     const statusVar = checked ? 'var(--owned)' : item.floorplanAlert ? 'var(--dream)' : 'var(--wishlist)';
     const fullPriceTitle = total != null ? (qty > 1 ? `${moneyOne(view.price)} × ${qty} = ${moneyOne(total)}` : moneyOne(total)) : '확인 필요';
     const sizeText = shortSize(view.size);
@@ -2446,7 +2454,7 @@
         <div class="modal-body">
           <div class="modal-title">
             <div>
-              <span class="status" style="--status-color: ${statusVar}">${checked ? '예산 담김' : '후보'}</span>
+              <span class="status" style="--status-color: ${statusVar}">${checked ? (item.confirmed ? '확정 · 예산 담김' : '예산 담김') : item.excludeReason === '서브 대안' ? '서브 대안' : item.status === 'reserve' ? '예비 후보' : '후보'}</span>
               <h2 id="modalTitle">${esc(view.brand && String(view.name || '').startsWith(view.brand) ? view.name : `${view.brand || ''} ${view.name || ''}`.trim())}</h2>
               <p class="modal-subtitle">${esc(item.category)} · ${esc(view.role || item.role)} · ${esc(view.size)} · ${esc(view.qtyLabel)}</p>
             </div>
