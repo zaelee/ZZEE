@@ -170,6 +170,7 @@
   const commentFeedback = new Map(); // recipeId -> { kind: "hive" | "copied", text: string }
   let activeTab = "supplements";
   let activeModal = null; // { type: "supplement" | "recipe" | "comments", id?: string }
+  let activeCartChannel = "all"; // "all" | "coupang" | "naver" | "offline"
 
   // --- Persistent State: Per-Recipe Comments / HIVE Sync ---
   const loadPrepComments = () => {
@@ -674,6 +675,11 @@
               <button class="option-pill" type="button" data-prep-detail="${escapeHTML(recipe.id)}" title="클릭해 재료 옵션·조리법 보기">
                 ${escapeHTML(meat.label)}${meat.switchable ? " <small>⇄</small>" : ""}
               </button>
+              ${
+                recipe.containerRule
+                  ? `<span class="container-pill is-${escapeHTML(recipe.containerRule.kind)}" title="${escapeHTML(recipe.containerRule.detail)}">${escapeHTML(recipe.containerRule.badge)}</span>`
+                  : ""
+              }
             </div>
           </div>
           <div class="card-meta is-prep">
@@ -721,8 +727,8 @@
             <p>${escapeHTML(g.subtitle)}</p>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="option-pill" data-prep-detail="oil-pasta">06 알리오·오일 닭안심 푸실리 보기 ↗</button>
-            <button type="button" class="option-pill" data-prep-detail="ragu-pasta">05 라구 토마토 펜네 보기 ↗</button>
+            <button type="button" class="option-pill" data-prep-detail="oil-pasta">05 알리오·오일 닭안심 푸실리 보기 ↗</button>
+            <button type="button" class="option-pill" data-prep-detail="ragu-pasta">04 라구 토마토 펜네 보기 ↗</button>
           </div>
         </div>
         <div class="pasta-tips-strip">
@@ -752,8 +758,9 @@
             <p>${escapeHTML(sg.subtitle)}</p>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="option-pill" data-prep-detail="chicken-gomtang">07 닭곰탕 과학 보기 ↗</button>
+            <button type="button" class="option-pill" data-prep-detail="chicken-gomtang">06 닭곰탕 보기 ↗</button>
             <button type="button" class="option-pill" data-prep-detail="curry">01 저칼로리 카레 보기 ↗</button>
+            <button type="button" class="option-pill" data-prep-detail="thai-kaprao">07 팟카파오 보기 ↗</button>
           </div>
         </div>
         <div class="science-strip-grid">
@@ -769,6 +776,229 @@
             )
             .join("")}
         </div>
+      </section>
+    `;
+  };
+
+  const renderContainerRuleBar = () => {
+    const rules = PREP_DATA.containerRules;
+    if (!rules || !rules.length) return "";
+    return `
+      <div class="container-rule-bar" aria-label="용기 및 재가열 조리 규칙">
+        ${rules
+          .map(
+            (r) => `
+            <div class="container-rule-card is-${escapeHTML(r.kind)}">
+              <span class="container-rule-tag">${r.kind === "glass" ? "🫙" : "🥡"} ${escapeHTML(r.tag)}</span>
+              <strong>${escapeHTML(r.title)}</strong>
+              <p>${escapeHTML(r.desc)}</p>
+            </div>
+          `
+          )
+          .join("")}
+      </div>
+    `;
+  };
+
+  const CART_RECIPE_LABELS = {
+    "01": "01 카레",
+    "02": "02 제육",
+    "03": "03 김치제육",
+    "04": "04 라구",
+    "05": "05 오일",
+    "06": "06 닭곰탕",
+    "07": "07 팟카파오",
+  };
+
+  const OFFLINE_ICONS = {
+    "offline-staple-cheongyang": "🌶️",
+    "offline-staple-green-onion": "🧅",
+    "offline-staple-garlic": "🧄",
+    "offline-staple-cabbage": "🥬",
+  };
+
+  const renderPrepCartV2 = () => {
+    const cart = PREP_DATA.cartV2;
+    if (!cart || !Array.isArray(cart.items)) return "";
+    const allItems = cart.items;
+    const coupangCount = allItems.filter((i) => i.channel === "coupang").length;
+    const naverCount = allItems.filter((i) => i.channel === "naver").length;
+    const offlineCount = allItems.filter((i) => i.channel === "offline").length;
+
+    const tabs = [
+      { id: "all", label: "전체", count: allItems.length },
+      { id: "coupang", label: "쿠팡", count: coupangCount },
+      { id: "naver", label: "네이버쇼핑 · 육류 A/B안", count: naverCount },
+      { id: "offline", label: "오프라인 구매 · 집앞 마트", count: offlineCount },
+    ];
+
+    const filtered =
+      activeCartChannel === "all"
+        ? allItems
+        : allItems.filter((item) => item.channel === activeCartChannel);
+
+    const groupOrder = [
+      "돼지 다짐육",
+      "생 닭안심",
+      "신규 단백질 · 음료",
+      "프렙 특화 재료",
+      "레몬즙 대체 · 채소 보충",
+      "집앞 마트 구매",
+      "집 상비 채소",
+    ];
+    const presentGroups = Array.from(new Set(filtered.map((i) => i.group)));
+    presentGroups.sort((a, b) => {
+      const ia = groupOrder.indexOf(a);
+      const ib = groupOrder.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
+    const groupSubtitles = {
+      "돼지 다짐육": "네이버 쇼핑 A/B안 비교 · 1kg × 2팩 (2kg 반반 프렙)",
+      "생 닭안심": "네이버 쇼핑 A/B안 비교 · 냉장 2kg 즉시 프렙 vs 5kg 최저단가",
+      "신규 단백질 · 음료": "고등어 · 훈제오리 · 구이용 돼지고기 · 탄산수 · 고단백 두유",
+      "프렙 특화 재료": "7종 레시피 전용 파스타·소스·마늘쫑·묵은지 (기본소스 7종 제외)",
+      "레몬즙 대체 · 채소 보충": "레몬즙 20ml 과학 판정 제외 → 실효 식이섬유·채소 선택 대체",
+      "집앞 마트 구매": "택배 해동·재냉동 뭉침 방지를 위해 집앞 마트에서 직접 구매",
+      "집 상비 채소": "온라인 장바구니 제외 · 집에서 항상 구비하는 기본 채소 4종",
+    };
+
+    const policy = cart.excludedItemsPolicy || {};
+    const verdict = policy.lemonJuiceVerdict;
+
+    const renderItemCard = (item) => {
+      const thumbHtml = item.thumbFile
+        ? `<div class="cart-v2-thumb"><img src="./thumbs/${escapeHTML(item.thumbFile)}" alt="${escapeHTML(item.name)}" width="80" height="80" loading="lazy" /></div>`
+        : `<div class="cart-v2-thumb is-icon" aria-hidden="true">${OFFLINE_ICONS[item.id] || "🥬"}</div>`;
+
+      const channelPill =
+        item.channel === "naver"
+          ? `<span class="cart-v2-pill is-nv">네이버쇼핑</span>`
+          : item.channel === "coupang"
+            ? `<span class="cart-v2-pill is-cp">쿠팡</span>`
+            : `<span class="cart-v2-pill is-off">오프라인</span>`;
+
+      let optionPill = "";
+      if (item.optionTag === "A안") {
+        optionPill = `<span class="cart-v2-pill is-a">A안${item.optionLabel ? ` · ${escapeHTML(item.optionLabel)}` : ""}</span>`;
+      } else if (item.optionTag === "B안") {
+        optionPill = `<span class="cart-v2-pill is-b">B안${item.optionLabel ? ` · ${escapeHTML(item.optionLabel)}` : ""}</span>`;
+      } else if (item.optionTag) {
+        optionPill = `<span class="cart-v2-pill is-tag">${escapeHTML(item.optionTag)}</span>`;
+      }
+
+      const recipePills = (item.recipes || [])
+        .map((r) => `<span class="cart-v2-pill is-recipe">${escapeHTML(CART_RECIPE_LABELS[r] || r)}</span>`)
+        .join("");
+
+      const reviewMeta = [
+        item.rating ? `★${item.rating}` : "",
+        item.reviewCount ? `리뷰 ${money(item.reviewCount)}${item.reviewCount === 999 ? "+" : ""}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      const mainUrl = safeURL(item.url);
+      const refUrl = safeURL(item.referenceUrl);
+
+      const actionsHtml = mainUrl
+        ? `
+          <a class="cart-v2-btn ${item.channel === "naver" ? "is-naver" : ""}" href="${escapeHTML(mainUrl)}" target="_blank" rel="noopener noreferrer">
+            ${item.channel === "naver" ? "네이버 바로가기 ↗" : "쿠팡 바로가기 ↗"}
+          </a>
+          ${refUrl ? `<a class="cart-v2-btn is-sub" href="${escapeHTML(refUrl)}" target="_blank" rel="noopener noreferrer">다나와 ↗</a>` : ""}
+        `
+        : `<span class="cart-v2-offline-tag">🏪 집앞 마트 구매</span>`;
+
+      return `
+        <article class="cart-v2-card" data-cart-v2-channel="${escapeHTML(item.channel)}">
+          ${thumbHtml}
+          <div class="cart-v2-body">
+            <div class="cart-v2-badges">
+              ${channelPill}
+              ${optionPill}
+              ${recipePills}
+            </div>
+            <div class="cart-v2-title">${escapeHTML(item.name)}</div>
+            <div class="cart-v2-spec">${escapeHTML(item.spec)}${reviewMeta ? ` · ${escapeHTML(reviewMeta)}` : ""}</div>
+            <div class="cart-v2-price-row">
+              <span class="cart-v2-price">${item.price != null ? `${money(item.price)}원` : "마트 시세"}</span>
+              <span class="cart-v2-unit">${escapeHTML(item.unitPrice || "")}</span>
+            </div>
+            ${item.note ? `<p class="cart-v2-note">${escapeHTML(item.note)}</p>` : ""}
+            <div class="cart-v2-actions">${actionsHtml}</div>
+          </div>
+        </article>
+      `;
+    };
+
+    return `
+      <section class="cart-v2-section" id="prepCartV2" aria-label="프렙 장바구니 3채널 카탈로그">
+        <div class="cart-v2-head">
+          <div>
+            <h3>🛒 프렙 장바구니 (3채널 · ${allItems.length}종 실검증)</h3>
+            <p>${escapeHTML(cart.updatedAt || "2026-12-23")} 기준 · 쿠팡(${coupangCount}) · 네이버 육류 A/B안(${naverCount}) · 오프라인(${offlineCount}) · 원클릭 구매</p>
+          </div>
+        </div>
+
+        ${
+          verdict
+            ? `
+          <div class="cart-v2-verdict" role="note">
+            <div class="cart-v2-verdict-top">
+              <span class="cart-v2-verdict-badge">🚫 레몬즙 20ml 제외 확정</span>
+              <strong style="font-size:12px; color:#5a2117;">과학 판정: 채소 대체 0점 · NOW 종합비타민/마그네슘시트레이트 중복 → 냉동 브로콜리·차전자피 선택 대체</strong>
+            </div>
+            <p>${escapeHTML(verdict.reason)}</p>
+          </div>
+        `
+            : ""
+        }
+
+        <div class="cart-v2-policy">
+          ${
+            policy.basicSaucesExcluded?.length
+              ? `<span>기본 소스 ${policy.basicSaucesExcluded.length}종 제외:</span><span class="cart-v2-policy-chip">${escapeHTML(policy.basicSaucesExcluded.join(" · "))}</span>`
+              : ""
+          }
+          ${
+            policy.movedToOfflineStaples?.length
+              ? `<span>상비 채소 4종 오프라인 이동:</span><span class="cart-v2-policy-chip">${escapeHTML(policy.movedToOfflineStaples.join(" · "))}</span>`
+              : ""
+          }
+        </div>
+
+        <div class="cart-v2-tabs" role="tablist" aria-label="구매 채널 필터">
+          ${tabs
+            .map(
+              (t) => `
+              <button type="button" role="tab" aria-selected="${activeCartChannel === t.id ? "true" : "false"}"
+                class="cart-v2-tab ${activeCartChannel === t.id ? "is-active" : ""}"
+                data-cart-v2-tab="${escapeHTML(t.id)}">
+                <span>${escapeHTML(t.label)}</span>
+                <span class="tab-cnt">${t.count}</span>
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+
+        ${presentGroups
+          .map((group) => {
+            const rows = filtered.filter((i) => i.group === group);
+            return `
+              <div class="cart-v2-group">
+                <div class="cart-v2-group-head">
+                  <h4>${escapeHTML(group)} (${rows.length})</h4>
+                  <span>${escapeHTML(groupSubtitles[group] || "")}</span>
+                </div>
+                <div class="cart-v2-grid">
+                  ${rows.map(renderItemCard).join("")}
+                </div>
+              </div>
+            `;
+          })
+          .join("")}
       </section>
     `;
   };
@@ -801,13 +1031,19 @@
 
   const renderPrepMain = () => {
     const items = filteredRecipes();
+    const cartCount = PREP_DATA.cartV2?.items?.length || 0;
     $("#mainCol").innerHTML = `
       <div class="section-head">
         <div>
           <h2>프렙 레시피 (${items.length}/${prepRecipes.length})</h2>
-          <p>핵심 레시피 1회 = 고기 1kg (5끼 · 1끼 200g) · 아래 2kg 반반 프리셋 클릭 시 쿠팡 장바구니 자동 전환</p>
+          <p>핵심 레시피 1회 = 고기 1kg (5끼 · 1끼 200g) · 밥 반찬 5종 말랑핏 팬 조리 / 파스타 2종 유리용기 렌지 데우기</p>
         </div>
         <div class="section-head-actions">
+          ${
+            cartCount
+              ? `<a class="comment-hub-btn" href="#prepCartV2" style="text-decoration:none;"><span>🛒 프렙 장바구니</span><span class="hub-count">${cartCount}</span></a>`
+              : ""
+          }
           <button type="button" class="comment-hub-btn" id="openCommentHub">
             <span>💬 내 레시피 코멘트 모아보기</span>
             <span class="hub-count">${prepComments.length}</span>
@@ -819,12 +1055,14 @@
           ? `<div class="measure-bar"><span>📏</span><strong>${escapeHTML(PREP_DATA.measureStandard)}</strong></div>`
           : ""
       }
+      ${renderContainerRuleBar()}
       ${renderPresetBar()}
       ${
         items.length
           ? `<div class="card-grid is-prep-grid">${items.map(renderRecipeCard).join("")}</div>`
           : `<div class="empty-state">조건에 맞는 레시피가 없습니다.</div>`
       }
+      ${renderPrepCartV2()}
       ${renderChickenScienceStrip()}
       ${renderPastaGuide()}
     `;
@@ -1067,6 +1305,15 @@
           <strong>${Math.round(nut.protein / per)}g · ${Math.round(nut.carbs / per)}g · ${Math.round(nut.fat / per)}g</strong>
         </div>
       </div>
+
+      ${
+        recipe.containerRule
+          ? `<div class="container-rule-card is-${escapeHTML(recipe.containerRule.kind)}" style="padding:11px 14px;">
+              <span class="container-rule-tag">${escapeHTML(recipe.containerRule.badge)}</span>
+              <p>${escapeHTML(recipe.containerRule.detail)}</p>
+            </div>`
+          : ""
+      }
 
       ${
         recipe.scienceBox
@@ -1396,6 +1643,18 @@
 
     if (event.target.closest("#openCommentHub")) {
       openCommentHubModal();
+      return;
+    }
+
+    const cartV2Tab = event.target.closest("[data-cart-v2-tab]");
+    if (cartV2Tab) {
+      activeCartChannel = cartV2Tab.dataset.cartV2Tab || "all";
+      const existing = $("#prepCartV2");
+      if (existing) {
+        existing.outerHTML = renderPrepCartV2();
+      } else {
+        renderPrepMain();
+      }
       return;
     }
 

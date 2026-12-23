@@ -7168,6 +7168,55 @@ window.ZZEE_HOME_DATA = {
         "wishlistGroup": "위시리스트"
       },
       {
+        "id": "ninja-nutri-pro-bn500kr",
+        "saveId": "ninja-nutri-pro-bn500kr",
+        "saveLabel": "",
+        "rank": "22 · KITCHEN GEAR",
+        "choice": "BLENDER 1PICK",
+        "featured": false,
+        "mediaDark": false,
+        "categories": [
+          "gear"
+        ],
+        "searchText": "ninja 닌자 뉴트리 프로 auto-iq bn500kr 믹서기 블렌더 1000w 6중날 900 700 500 3컵 pulse 덜갈기 다지기 양파 블루베리",
+        "image": "./assets/wishlist/ninja-bn500kr.jpg",
+        "alt": "닌자 뉴트리 프로 Auto-iQ (BN500KR) 콤팩트 믹서기",
+        "width": 640,
+        "height": 640,
+        "categoryLabel": "주방 가전 · 콤팩트 믹서기",
+        "title": "닌자 뉴트리 프로 Auto-iQ (BN500KR)",
+        "model": "Ninja Nutri Pro Auto-iQ BN500KR (1,000W · 6중날 · 900/700/500ml 3컵)",
+        "priceLabel": "쿠팡 로켓배송가 (다나와 최저 120,930원~)",
+        "price": "₩135,280",
+        "priceKrw": 135280,
+        "priceUsd": null,
+        "original": "",
+        "compare": "쿠팡 로켓 135,280원 · 다나와 최저 120,930원~ · 공식몰 10194274261",
+        "reason": "1,000W · 6중날 · 900/700/500ml 3컵(양파·블루베리 완벽 분리) · 컵/칼날 식세기 O · PULSE 버튼으로 1~2초씩 끊어 치면 덜 갈기/거친 다지기 정밀 조절 가능.",
+        "specs": [
+          "1,000W 고출력 · 6중날",
+          "900 / 700 / 500ml 3컵 분리 (양파·과일 냄새 차단)",
+          "PULSE 버튼 1~2초 끊어치기 → 덜 갈기·거친 다지기 OK",
+          "컵·칼날 식기세척기 세척 가능",
+          "Auto-iQ 2종 자동 + 수동 PULSE"
+        ],
+        "watch": "체크: 소음(약 95dB)이 있는 편이라 심야 원룸 사용 시 주의. 양파·마늘 다지기처럼 덜 갈고 싶을 땐 Auto-iQ 대신 PULSE 버튼을 1~2초씩 2~3회 끊어 치면 거친 다지기·반갈기 정밀 조절 가능!",
+        "primary": {
+          "label": "쿠팡 로켓 (135,280원)",
+          "href": "https://www.coupang.com/vp/products/9070109585"
+        },
+        "secondary": {
+          "label": "다나와 최저가 (120,930원~)",
+          "href": "https://prod.danawa.com/info/?pcode=29959148"
+        },
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false,
+        "wishlistGroup": "위시리스트"
+      },
+      {
         "id": "lululemon-ltt",
         "saveId": "lululemon-ltt",
         "saveLabel": "",
