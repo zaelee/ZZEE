@@ -45,8 +45,8 @@
     <button id="btnDaily" class="active" onclick="setMode('daily')">☀️ 평소 배치</button>
     <button id="btnCinema" onclick="setMode('cinema')">🎬 빔 관람 (매트 2장)</button>
     <span class="sep"></span>
-    <button id="btnSofa2" class="active" onclick="setSofaSize(2)">🛋️ 2인 (160cm)</button>
-    <button id="btnSofa15" onclick="setSofaSize(1.5)">🪑 1.5인 (120cm)</button>
+    <button id="btnSofa2" onclick="setSofaSize(2)">🛋️ 2인 (160cm)</button>
+    <button id="btnSofa15" class="active" onclick="setSofaSize(1.5)">🪑 1.5인 (120cm · 확정)</button>
     <span class="sep"></span>
     <button id="btnDeskProps" onclick="toggleDeskProps()">🖥️ 책상 소품: OFF</button>
     <span class="sep"></span>
@@ -60,7 +60,7 @@
 
 <div class="hud-bottom">
   <div class="legend-box" id="statusLegend">
-    <b>현재 상태:</b> 평소 배치 · <b>2인 소파(160×100cm)</b> · 침대~소파 여백 약 <b>35cm</b> · 듀블 의자↔러그 이격 <b>60cm+</b> · 책상 위 비움
+    <b>현재 상태:</b> 평소 배치 · <b>1.5인 소파(120×100cm)</b> · 침대~소파 여백 <b>약 75cm (확 트임!)</b> · 듀블 의자↔러그 이격 <b>60cm+</b> · 책상 위 비움
   </div>
   <div class="hint-pill">🖱️ 좌클릭 드래그: 회전 · 휠: 줌 · 우클릭 드래그: 이동</div>
 </div>
@@ -440,7 +440,7 @@ beamProj.position.set(fx(2.65), 0.30, 1.52);
 room.add(beamProj);
 
 let currentMode = 'daily';
-let currentSofaSize = 2; // 2 or 1.5
+let currentSofaSize = 1.5; // 1.5 (120cm · confirmed) or 2 (160cm)
 
 function rebuildSofa() {
   while (sofaGroup.children.length) sofaGroup.remove(sofaGroup.children[0]);

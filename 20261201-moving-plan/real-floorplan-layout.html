@@ -230,8 +230,8 @@
             <p>왼벽(문 열림 반경 아래)에 <b>6단 서랍장(120×40) + 제나 책상(120×40)을 1자(총 240cm)</b>로 붙이고 앞에 <b>에이비퍼니쳐 듀블(65×83)</b> 배치. 시네마 모드 전환 시에도 소파·빔과 안 겹칩니다.</p>
           </div>
           <div class="kpi">
-            <h3>2. 빔 관람(시네마) · 소파 매트 2장 펼침 &amp; 테이블 <span class="tag ok">200×160 침대형</span></h3>
-            <p><b>시네마 배치</b> 클릭 시 코듀로이 소파를 <b>매트리스 2장(100×160 × 2 = 200×160cm)</b>으로 넓게 펼쳐 눕는 구조로 전환됩니다. 중앙 테이블(낮은 카페형 vs 소파 옆 높은형)도 드래그로 비교해 보세요.</p>
+            <h3>2. 빔 관람(시네마) · 1~1.5인 소파 매트 2장 펼침 &amp; 테이블 <span class="tag ok">200×120 확정</span></h3>
+            <p><b>시네마 배치</b> 클릭 시 확정 <b>바오트 1~1.5인 소파(120×100cm)</b>를 매트리스 2장(100×120 × 2 = 200×120cm · 슈퍼싱글급)으로 펼쳐 눕는 구조로 전환됩니다. 평소엔 침대~소파 여백이 약 75~80cm로 확 트입니다.</p>
           </div>
           <div class="kpi">
             <h3>3. 드레스룸 · 이케아 OMAR 2대(186×50) + 미닉스 <span class="tag ok">2026-12-18 확정</span></h3>
@@ -260,14 +260,14 @@
 const SCALE = 1.25; // 1cm = 1.25px unified
 const MAIN = { x: 215, y: 500, w: 469, h: 438 }; // 375x350cm
 const DRESS = { x: 368, y: 140, w: 292, h: 220 }; // 240x210cm
-const STORE_KEY = 'moving-layout-drag-20261218-v10';
+const STORE_KEY = 'moving-layout-drag-20261223-v11';
 
 const PRESETS = {
   daily: [
-    // 큰방 (375x350): 우측상단 침대, 왼벽 일자 데스크(책상+서랍장 240x40) + 듀블 의자 + 듀블 스툴(보조의자 겸용), 우측하단 다크그린 러그 위 소파 + 중앙 테이블
+    // 큰방 (375x350): 우측상단 침대, 왼벽 일자 데스크(책상+서랍장 240x40) + 듀블 의자 + 듀블 스툴(보조의자 겸용), 우측하단 다크그린 러그 위 1~1.5P 소파(120cm 확정) + 중앙 테이블
     { id:'bed',     label:'보니타 Q + 에이스', sub:'216×150', wCm:216, hCm:150, x:410, y:506, rot:0, fill:'#3f302a', stroke:'#1f1612', text:'#fff', bounds:MAIN },
-    { id:'sofa',    label:'바오트 2P 소파',    sub:'100×160', wCm:100, hCm:160, x:556, y:732, rot:0, fill:'#2d6a4f', stroke:'#1b4332', text:'#fff', bounds:MAIN },
-    { id:'table',   label:'중앙 테이블',       sub:'57×65',   wCm:57,  hCm:65,  x:462, y:792, rot:0, fill:'#9c6644', stroke:'#582f0e', text:'#fff', bounds:MAIN },
+    { id:'sofa',    label:'바오트 1~1.5P 소파', sub:'100×120', wCm:100, hCm:120, x:556, y:782, rot:0, fill:'#2d6a4f', stroke:'#1b4332', text:'#fff', bounds:MAIN },
+    { id:'table',   label:'중앙 테이블',       sub:'57×65',   wCm:57,  hCm:65,  x:462, y:802, rot:0, fill:'#9c6644', stroke:'#582f0e', text:'#fff', bounds:MAIN },
     { id:'desk',    label:'제나 책상(1자)',    sub:'40×120',  wCm:40,  hCm:120, x:218, y:628, rot:0, fill:'#6b4423', stroke:'#3e2713', text:'#fff', bounds:MAIN },
     { id:'drawer',  label:'6단 서랍장(1자)',   sub:'40×120',  wCm:40,  hCm:120, x:218, y:780, rot:0, fill:'#8b5a2b', stroke:'#3e2713', text:'#fff', bounds:MAIN },
     { id:'chair',   label:'듀블 회전의자',     sub:'65×83',   wCm:65,  hCm:83,  x:274, y:666, rot:0, fill:'#ea580c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
@@ -279,10 +279,10 @@ const PRESETS = {
     { id:'dryer',   label:'미닉스 건조기',     sub:'+배기구S', wCm:54,  hCm:42,  x:590, y:296, rot:0, fill:'#fef3c7', stroke:'#d97706', text:'#92400e', bounds:DRESS }
   ],
   cinema: [
-    // 시네마(빔 관람) 배치: 소파 매트리스 2장을 넓게 펼침 (100×160 × 2 = 200×160cm) · 각 매트 개별 드래그/회전 가능!
+    // 시네마(빔 관람) 배치: 1~1.5P 소파 매트리스 2장 펼침 (100×120 × 2 = 200×120cm) · 각 매트 개별 드래그/회전 가능!
     { id:'bed',     label:'보니타 Q + 에이스', sub:'216×150', wCm:216, hCm:150, x:410, y:504, rot:0, fill:'#3f302a', stroke:'#1f1612', text:'#fff', bounds:MAIN },
-    { id:'sofa1',   label:'소파 매트 ①',       sub:'100×160', wCm:100, hCm:160, x:428, y:714, rot:0, fill:'#2d6a4f', stroke:'#1b4332', text:'#fff', bounds:MAIN },
-    { id:'sofa2',   label:'소파 매트 ②',       sub:'100×160', wCm:100, hCm:160, x:554, y:714, rot:0, fill:'#3b7a5e', stroke:'#1b4332', text:'#fff', bounds:MAIN },
+    { id:'sofa1',   label:'소파 매트 ①',       sub:'100×120', wCm:100, hCm:120, x:428, y:754, rot:0, fill:'#2d6a4f', stroke:'#1b4332', text:'#fff', bounds:MAIN },
+    { id:'sofa2',   label:'소파 매트 ②',       sub:'100×120', wCm:100, hCm:120, x:554, y:754, rot:0, fill:'#3b7a5e', stroke:'#1b4332', text:'#fff', bounds:MAIN },
     { id:'table',   label:'사이드/낮은테이블', sub:'57×65',   wCm:57,  hCm:65,  x:350, y:826, rot:0, fill:'#9c6644', stroke:'#582f0e', text:'#fff', bounds:MAIN },
     { id:'desk',    label:'제나 책상(1자)',    sub:'40×120',  wCm:40,  hCm:120, x:218, y:628, rot:0, fill:'#6b4423', stroke:'#3e2713', text:'#fff', bounds:MAIN },
     { id:'drawer',  label:'6단 서랍장(1자)',   sub:'40×120',  wCm:40,  hCm:120, x:218, y:780, rot:0, fill:'#8b5a2b', stroke:'#3e2713', text:'#fff', bounds:MAIN },

@@ -255,6 +255,485 @@ summary:focus-visible {
   gap: 10px;
 }
 
+.card-grid.is-prep-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Short-Pasta Prep Guide & Reheat-Odor-Free Protein TOP 3 (Surface & Spacing, minimal hairlines) */
+.pasta-guide-panel {
+  margin-top: 10px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(23, 31, 24, 0.045);
+  display: grid;
+  gap: 16px;
+}
+
+.pasta-guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pasta-guide-head h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.pasta-guide-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pasta-tips-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pasta-tip-cell {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #f2f5ee;
+  display: grid;
+  gap: 4px;
+}
+
+.pasta-tip-cell span {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: var(--owned);
+  letter-spacing: 0.02em;
+}
+
+.pasta-tip-cell p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pasta-protein-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pasta-protein-card {
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: #f6f8f3;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.pasta-protein-card.is-top {
+  background: #edf5ea;
+}
+
+.pasta-protein-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(63, 143, 85, 0.13);
+  color: #215931;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.pasta-protein-card:not(.is-top) .pasta-protein-rank {
+  background: rgba(23, 31, 24, 0.07);
+  color: var(--muted);
+}
+
+.pasta-protein-card strong {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.pasta-protein-meta {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--owned);
+}
+
+.pasta-protein-card p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pasta-avoid-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: rgba(217, 75, 67, 0.08);
+  font-size: 11.5px;
+}
+
+.pasta-avoid-label {
+  font-weight: 900;
+  color: #9e2620;
+  margin-right: 4px;
+}
+
+.pasta-avoid-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #7c241e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .pasta-tips-strip,
+  .pasta-protein-grid,
+  .science-strip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Food Science Strip & Modal Science Box (borderless surface hierarchy) */
+.science-strip-panel {
+  margin-top: 8px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(23, 31, 24, 0.045);
+  display: grid;
+  gap: 14px;
+}
+
+.science-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.science-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f2f5f7;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.science-card span {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #2c6270;
+}
+
+.science-card strong {
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.science-card p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.science-modal-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #eef4f6;
+  display: grid;
+  gap: 8px;
+}
+
+.science-modal-box h3 {
+  margin: 0;
+  font-size: 13.5px;
+  color: #1f4b57;
+}
+
+.science-modal-box ul {
+  margin: 0;
+  padding-left: 17px;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #29363a;
+}
+
+.science-modal-box li strong {
+  color: #132c33;
+}
+
+/* Per-Recipe Comment / HIVE Feedback Box (DEFAULT_UI_DESIGN_RULES: surface + spacing, WCAG 3:1 border on input only) */
+.section-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.comment-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e9efe6;
+  color: #214e2e;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.comment-hub-btn:hover {
+  background: #dce7d8;
+}
+
+.comment-hub-btn .hub-count {
+  display: inline-flex;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--owned);
+  color: #fff;
+  font-size: 10px;
+}
+
+.card-comment-wrap {
+  padding-top: 8px;
+  border-top: 1px solid rgba(23, 31, 24, 0.08);
+  display: grid;
+  gap: 8px;
+}
+
+.card-comment-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #f3f6ef;
+  color: #384539;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.card-comment-toggle:hover {
+  background: #e9efe4;
+}
+
+.card-comment-toggle .cmt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(63, 143, 85, 0.16);
+  color: #215931;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.card-comment-drawer {
+  padding: 10px;
+  border-radius: 8px;
+  background: #f3f6ef;
+  display: grid;
+  gap: 8px;
+}
+
+.comment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.comment-chip {
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #364538;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.comment-chip:hover {
+  background: #fff;
+  color: var(--accent);
+}
+
+.comment-form-row {
+  display: grid;
+  gap: 6px;
+}
+
+.comment-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 7px 9px;
+  border: 1.5px solid #6c776b;
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 11.5px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.comment-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.comment-submit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.comment-submit-btn {
+  min-height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.comment-submit-btn:hover:not(:disabled) {
+  background: #e25725;
+}
+
+.comment-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.comment-status {
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.comment-status.is-hive {
+  background: rgba(63, 143, 85, 0.14);
+  color: #1f5c30;
+}
+
+.comment-status.is-copied {
+  background: rgba(228, 183, 51, 0.22);
+  color: #6b4d00;
+}
+
+.comment-history {
+  display: grid;
+  gap: 5px;
+}
+
+.comment-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: start;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+
+.comment-item-body {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.comment-item-body p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.comment-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  font-size: 9.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.comment-sync-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.comment-sync-pill.is-hive {
+  background: rgba(63, 143, 85, 0.15);
+  color: #1f5c30;
+}
+
+.comment-sync-pill.is-copied {
+  background: rgba(228, 183, 51, 0.24);
+  color: #6b4d00;
+}
+
+.comment-del-btn {
+  min-height: 20px;
+  width: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.comment-del-btn:hover {
+  background: rgba(217, 75, 67, 0.12);
+  color: var(--dream);
+}
+
 .item-card {
   position: relative;
   display: grid;
@@ -1384,7 +1863,8 @@ a.product-card-title {
     position: static;
   }
 
-  .card-grid {
+  .card-grid,
+  .card-grid.is-prep-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1407,7 +1887,8 @@ a.product-card-title {
     grid-template-columns: 1fr;
   }
 
-  .card-grid {
+  .card-grid,
+  .card-grid.is-prep-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

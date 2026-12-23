@@ -10,6 +10,9 @@
   const SUPP_STORAGE_KEY = "zzee-wellness-supplements-v1";
   const PREP_STORAGE_KEY = "prep-note-html-v3";
   const PREP_FALLBACK_KEY = "prep-note-html-v2";
+  const PREP_COMMENTS_KEY = "zzee-prep-comments-v1";
+  const HIVE_COMMENT_ENDPOINT = "http://127.0.0.1:41941/api/tasks/memo-20261223-009f2b/comments";
+  const COMMENT_QUICK_CHIPS = ["더 저칼로리", "간 조절", "재료 교체", "조리 단순화"];
 
   const supplementMap = new Map(SUPPLEMENTS.map((item) => [item.id, item]));
   const productMap = new Map(prepProducts.map((item) => [item.id, item]));
@@ -26,6 +29,9 @@
     pork: { color: "#c4472d", ink: "#8f2c18" },
     miso: { color: "#8c6a36", ink: "#5f451d" },
     kimchi: { color: "#b53b27", ink: "#7f2314" },
+    ragu: { color: "#c23b2b", ink: "#861f14" },
+    oil: { color: "#4e7c3e", ink: "#294d1e" },
+    gomtang: { color: "#4d7c8a", ink: "#244d59" },
   };
 
   const TIMELINE_SLOTS = [
@@ -132,9 +138,12 @@
           batches: Math.min(10, Math.max(1, Number(sp?.batches) || 1)),
         };
       });
+      const savedBuy = Array.isArray(saved.buy) ? saved.buy.filter((id) => productMap.has(id)) : defaults.buy;
+      const savedKnown = new Set(Object.keys(saved.prices || {}));
+      const newDefaultBuy = defaults.buy.filter((id) => !savedKnown.has(id) && !savedBuy.includes(id));
       return {
         plans: mergedPlans,
-        buy: Array.isArray(saved.buy) ? saved.buy.filter((id) => productMap.has(id)) : defaults.buy,
+        buy: [...savedBuy, ...newDefaultBuy],
         prices: Object.assign({}, defaults.prices, saved.prices || {}),
         selections: Object.assign({}, defaults.selections, saved.selections || {}),
       };
@@ -153,10 +162,123 @@
     }
   };
 
-  // In-memory cooking checklist state (ephemeral per session)
+  // In-memory cooking checklist & UI states (ephemeral per session)
   const completedSteps = new Map();
+  const openCommentCards = new Set();
+  const commentDrafts = new Map();
+  const commentFeedback = new Map(); // recipeId -> { kind: "hive" | "copied", text: string }
   let activeTab = "supplements";
-  let activeModal = null; // { type: "supplement" | "recipe", id: string }
+  let activeModal = null; // { type: "supplement" | "recipe" | "comments", id?: string }
+
+  // --- Persistent State: Per-Recipe Comments / HIVE Sync ---
+  const loadPrepComments = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREP_COMMENTS_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  };
+
+  let prepComments = loadPrepComments();
+
+  const savePrepComments = () => {
+    try {
+      localStorage.setItem(PREP_COMMENTS_KEY, JSON.stringify(prepComments));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const commentsForRecipe = (recipeId) => prepComments.filter((c) => c.recipeId === recipeId);
+
+  const formatCommentTime = (iso) => {
+    try {
+      const d = new Date(iso);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    } catch {
+      return "";
+    }
+  };
+
+  const postCommentToHive = async (recipeName, text) => {
+    const payloadText = `[프렙노트 · ${recipeName}] ${text}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    try {
+      const res = await fetch(HIVE_COMMENT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: payloadText }),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      return Boolean(res && res.ok);
+    } catch {
+      clearTimeout(timer);
+      return false;
+    }
+  };
+
+  const submitRecipeComment = async (recipeId, rawText, submitBtn) => {
+    const recipe = recipeMap.get(recipeId);
+    const cleanText = String(rawText || "").trim();
+    if (!recipe || !cleanText) return;
+    if (submitBtn) submitBtn.disabled = true;
+
+    const entry = {
+      id: `rc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      recipeId,
+      recipeName: recipe.name,
+      text: cleanText,
+      createdAt: new Date().toISOString(),
+      synced: "pending",
+    };
+
+    prepComments = [entry, ...prepComments];
+    commentDrafts.set(recipeId, "");
+    savePrepComments();
+
+    const sent = await postCommentToHive(recipe.name, cleanText);
+    if (sent) {
+      entry.synced = "hive";
+      commentFeedback.set(recipeId, {
+        kind: "hive",
+        text: "✓ HIVE 대시보드에 바로 전달됨 · 자동 수정 대기",
+      });
+    } else {
+      entry.synced = "copied";
+      try {
+        await copyText(`[프렙노트 · ${recipe.name}] ${cleanText}`);
+      } catch {
+        // Ignore clipboard errors in non-interactive contexts
+      }
+      commentFeedback.set(recipeId, {
+        kind: "copied",
+        text: "📋 로컬 저장 + 클립보드 복사됨 (채팅/대시보드에 붙여넣기)",
+      });
+    }
+
+    savePrepComments();
+    openCommentCards.add(recipeId);
+    render();
+  };
+
+  const buildAllCommentsCopyText = () => {
+    if (!prepComments.length) return "저장된 레시피 코멘트가 없습니다.";
+    const lines = ["[ZZEE 프렙노트 · 내 레시피 수정 요청 모음]", ""];
+    prepRecipes.forEach((recipe) => {
+      const list = commentsForRecipe(recipe.id);
+      if (!list.length) return;
+      lines.push(`■ ${recipe.no}. ${recipe.name}`);
+      list.forEach((c) => {
+        lines.push(`  - [프렙노트 · ${recipe.name}] ${c.text} (${formatCommentTime(c.createdAt)})`);
+      });
+      lines.push("");
+    });
+    return lines.join("\n").trim();
+  };
 
   // --- Prep Calculations ---
   const chosenProductId = (item) => prepState.selections[item.id] || item.productId;
@@ -453,6 +575,7 @@
         recipe.label,
         recipe.description,
         ...recipe.ingredients.map((i) => i.name),
+        ...recipe.ingredients.flatMap((i) => (i.productOptions || []).map((o) => o.label)),
       ]
         .join(" ")
         .toLowerCase();
@@ -462,6 +585,57 @@
         (include === "all" || (include === "included" ? plan.included : !plan.included))
       );
     });
+  };
+
+  const renderCommentComposerInner = (recipe, scope) => {
+    const list = commentsForRecipe(recipe.id);
+    const draft = commentDrafts.get(recipe.id) || "";
+    const fb = commentFeedback.get(recipe.id);
+    return `
+      <div class="comment-chips" aria-label="빠른 태그">
+        ${COMMENT_QUICK_CHIPS.map(
+          (chip) =>
+            `<button type="button" class="comment-chip" data-comment-chip="${escapeHTML(recipe.id)}" data-chip-text="${escapeHTML(chip)}">+ ${escapeHTML(chip)}</button>`
+        ).join("")}
+      </div>
+      <div class="comment-form-row">
+        <textarea class="comment-input" rows="2"
+          data-comment-input="${escapeHTML(recipe.id)}"
+          data-comment-scope="${escapeHTML(scope)}"
+          placeholder="예: 간 조금 덜 짜게 / 단백질 다른 걸로 바꿔줘">${escapeHTML(draft)}</textarea>
+        <div class="comment-submit-row">
+          <span style="font-size:10px; color:var(--muted); font-weight:700;">로컬 저장 + HIVE 자동 전송</span>
+          <button type="button" class="comment-submit-btn" data-comment-submit="${escapeHTML(recipe.id)}" data-comment-scope="${escapeHTML(scope)}">저장 · HIVE에 바로 전송</button>
+        </div>
+      </div>
+      ${
+        fb
+          ? `<div class="comment-status ${fb.kind === "hive" ? "is-hive" : "is-copied"}">${escapeHTML(fb.text)}</div>`
+          : ""
+      }
+      ${
+        list.length
+          ? `<div class="comment-history">
+              ${list
+                .map(
+                  (c) => `
+                  <div class="comment-item">
+                    <div class="comment-item-body">
+                      <p>${escapeHTML(c.text)}</p>
+                      <div class="comment-item-meta">
+                        <span>${escapeHTML(formatCommentTime(c.createdAt))}</span>
+                        <span class="comment-sync-pill ${c.synced === "hive" ? "is-hive" : "is-copied"}">${c.synced === "hive" ? "HIVE 전달됨" : "로컬·복사됨"}</span>
+                      </div>
+                    </div>
+                    <button type="button" class="comment-del-btn" data-comment-delete="${escapeHTML(c.id)}" aria-label="코멘트 삭제" title="삭제">×</button>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>`
+          : ""
+      }
+    `;
   };
 
   const renderRecipeCard = (recipe) => {
@@ -476,6 +650,8 @@
     const mealsLabel = plan.included
       ? `${plan.batches}×${per}끼 (${plan.batches * per}끼)`
       : `1×${per}끼 · 미포함`;
+    const cmtList = commentsForRecipe(recipe.id);
+    const isCommentOpen = openCommentCards.has(recipe.id);
 
     return `
       <article class="item-card ${plan.included ? "is-selected" : "is-muted"}"
@@ -494,7 +670,7 @@
               <strong>${escapeHTML(recipe.name)}</strong>
             </div>
             <div class="status-row">
-              <button class="option-pill" type="button" data-prep-detail="${escapeHTML(recipe.id)}" title="클릭해 고기 옵션·조리법 보기">
+              <button class="option-pill" type="button" data-prep-detail="${escapeHTML(recipe.id)}" title="클릭해 재료 옵션·조리법 보기">
                 ${escapeHTML(meat.label)}${meat.switchable ? " <small>⇄</small>" : ""}
               </button>
             </div>
@@ -506,7 +682,7 @@
             </div>
             <div class="meta-box">
               <span>1팩 가격</span>
-              <strong title="1회(6끼) 약 ${rounded(cost)}원">약 ${rounded(cost / per)}원</strong>
+              <strong title="1회(${per}끼) 약 ${rounded(cost)}원">약 ${rounded(cost / per)}원</strong>
             </div>
           </div>
           <div class="recipe-actions">
@@ -517,8 +693,97 @@
             </div>
             <button class="card-action detail" type="button" data-prep-detail="${escapeHTML(recipe.id)}">조리법·옵션</button>
           </div>
+          <div class="card-comment-wrap">
+            <button type="button" class="card-comment-toggle" data-comment-toggle="${escapeHTML(recipe.id)}" aria-expanded="${isCommentOpen ? "true" : "false"}">
+              <span>💬 내 코멘트 · 수정 요청</span>
+              ${cmtList.length ? `<span class="cmt-badge">${cmtList.length}건</span>` : `<span style="color:var(--muted);font-size:10px;">${isCommentOpen ? "접기 ▲" : "쓰기 ▾"}</span>`}
+            </button>
+            ${
+              isCommentOpen
+                ? `<div class="card-comment-drawer">${renderCommentComposerInner(recipe, "card")}</div>`
+                : ""
+            }
+          </div>
         </div>
       </article>
+    `;
+  };
+
+  const renderPastaGuide = () => {
+    const g = PREP_DATA.pastaGuide;
+    if (!g) return "";
+    return `
+      <section class="pasta-guide-panel" aria-label="숏파스타 밀프렙 및 단백질 가이드">
+        <div class="pasta-guide-head">
+          <div>
+            <h3>${escapeHTML(g.title)}</h3>
+            <p>${escapeHTML(g.subtitle)}</p>
+          </div>
+          <button type="button" class="option-pill" data-prep-detail="oil-pasta">06 오일 파스타에서 단백질 1클릭 전환 ↗</button>
+        </div>
+        <div class="pasta-tips-strip">
+          ${g.tips
+            .map(
+              (t) => `
+              <div class="pasta-tip-cell">
+                <span>${escapeHTML(t.label)}</span>
+                <p>${escapeHTML(t.text)}</p>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+        <div class="pasta-protein-grid">
+          ${g.proteins
+            .map(
+              (p, idx) => `
+              <div class="pasta-protein-card ${idx === 0 ? "is-top" : ""}">
+                <span class="pasta-protein-rank">${escapeHTML(p.medal)} ${escapeHTML(p.rank)}</span>
+                <strong>${escapeHTML(p.name)}</strong>
+                <span class="pasta-protein-meta">${escapeHTML(p.meta)}</span>
+                <p>${escapeHTML(p.why)}</p>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+        <div class="pasta-avoid-bar">
+          <span class="pasta-avoid-label">❌ 밀프렙 오일 비추</span>
+          ${g.avoid.map((a) => `<span class="pasta-avoid-chip">${escapeHTML(a)}</span>`).join("")}
+        </div>
+      </section>
+    `;
+  };
+
+  const renderChickenScienceStrip = () => {
+    const sg = PREP_DATA.chickenScienceGuide;
+    if (!sg) return "";
+    return `
+      <section class="science-strip-panel" aria-label="닭안심 닭곰탕 및 저칼로리 카레 과학 핵심">
+        <div class="pasta-guide-head">
+          <div>
+            <h3>🔬 ${escapeHTML(sg.title)}</h3>
+            <p>${escapeHTML(sg.subtitle)}</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="option-pill" data-prep-detail="chicken-gomtang">07 닭곰탕 과학 보기 ↗</button>
+            <button type="button" class="option-pill" data-prep-detail="curry">01 저칼로리 카레 보기 ↗</button>
+          </div>
+        </div>
+        <div class="science-strip-grid">
+          ${sg.cards
+            .map(
+              (c) => `
+              <div class="science-card">
+                <span>${escapeHTML(c.tag)}</span>
+                <strong>${escapeHTML(c.title)}</strong>
+                <p>${escapeHTML(c.body)}</p>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
     `;
   };
 
@@ -528,14 +793,22 @@
       <div class="section-head">
         <div>
           <h2>프렙 레시피 (${items.length}/${prepRecipes.length})</h2>
-          <p>1회 조리 = 6팩 기준 · 횟수를 조절하면 우측 쿠팡 장바구니가 자동 합산됩니다</p>
+          <p>1회 조리 = 5~6팩 기준 · 횟수를 조절하면 우측 쿠팡 장바구니가 자동 합산됩니다</p>
+        </div>
+        <div class="section-head-actions">
+          <button type="button" class="comment-hub-btn" id="openCommentHub">
+            <span>💬 내 레시피 코멘트 모아보기</span>
+            <span class="hub-count">${prepComments.length}</span>
+          </button>
         </div>
       </div>
       ${
         items.length
-          ? `<div class="card-grid">${items.map(renderRecipeCard).join("")}</div>`
+          ? `<div class="card-grid is-prep-grid">${items.map(renderRecipeCard).join("")}</div>`
           : `<div class="empty-state">조건에 맞는 레시피가 없습니다.</div>`
       }
+      ${renderChickenScienceStrip()}
+      ${renderPastaGuide()}
     `;
   };
 
@@ -760,7 +1033,7 @@
 
       <div class="modal-metrics">
         <div class="stat-box">
-          <span>1회 (6끼) 예상</span>
+          <span>1회 (${per}끼) 예상</span>
           <strong>약 ${rounded(cost)}원</strong>
         </div>
         <div class="stat-box is-accent">
@@ -778,6 +1051,22 @@
       </div>
 
       ${
+        recipe.scienceBox
+          ? `<div class="science-modal-box">
+              <h3>${escapeHTML(recipe.scienceBox.title)}</h3>
+              <ul>
+                ${recipe.scienceBox.points
+                  .map(
+                    (pt) =>
+                      `<li><strong>${escapeHTML(pt.label)}:</strong> ${escapeHTML(pt.text)}</li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>`
+          : ""
+      }
+
+      ${
         optionItems.length
           ? `<div class="modal-section">
               <h3>고기 · 재료 옵션 전환</h3>
@@ -790,13 +1079,14 @@
                         .map((opt) => {
                           const prod = productMap.get(opt.productId);
                           const price = prod ? prepState.prices[prod.id] ?? prod.price : 0;
+                          const unitLabel = prod ? prod.packLabel : "1팩";
                           const checked = chosen === opt.productId;
                           return `
                             <label class="radio-pill ${checked ? "is-checked" : ""}">
                               <input type="radio" name="opt-${escapeHTML(item.id)}" value="${escapeHTML(opt.productId)}"
                                 data-prep-selection="${escapeHTML(item.id)}" ${checked ? "checked" : ""} />
                               <span>${escapeHTML(opt.label)}</span>
-                              ${price ? `<small style="color:var(--muted)">(${money(price)}원/kg)</small>` : ""}
+                              ${price ? `<small style="color:var(--muted)">(${money(price)}원 / ${escapeHTML(unitLabel)})</small>` : ""}
                             </label>
                           `;
                         })
@@ -811,7 +1101,7 @@
 
       <div class="modal-section">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-          <h3 style="margin:0;">필요 재료 분량 ${plan.included && batches > 1 ? `(현재 ${batches}회 · ${batches * per}끼 자동 배수 표시)` : "(1회 · 6끼 기준)"}</h3>
+          <h3 style="margin:0;">필요 재료 분량 ${plan.included && batches > 1 ? `(현재 ${batches}회 · ${batches * per}끼 자동 배수 표시)` : `(1회 · ${per}끼 기준)`}</h3>
           <div class="stepper" aria-label="${escapeHTML(recipe.name)} 배수 조절">
             <button type="button" data-prep-minus="${escapeHTML(recipe.id)}" ${!plan.included ? "disabled" : ""} aria-label="조리 횟수 줄이기">−</button>
             <span>${plan.included ? `${plan.batches}회` : "0회"}</span>
@@ -879,9 +1169,80 @@
         <strong>${escapeHTML(recipe.note.label)}:</strong> ${escapeHTML(recipe.note.body)}
       </div>
 
+      <div class="modal-section">
+        <h3>💬 내 코멘트 · HIVE 수정 요청</h3>
+        <div class="card-comment-drawer">${renderCommentComposerInner(recipe, "modal")}</div>
+      </div>
+
       <div class="modal-foot">
         <span class="panel-footnote" style="margin:0;">${escapeHTML(PREP_DATA.nutritionDisclaimer)}</span>
       </div>
+    `;
+
+    $("#detailModal").classList.add("is-open");
+    $("#detailModal").setAttribute("aria-hidden", "false");
+  };
+
+  const openCommentHubModal = () => {
+    activeModal = { type: "comments" };
+    const unsyncedCount = prepComments.filter((c) => c.synced !== "hive").length;
+    const groupedHtml = prepRecipes
+      .map((recipe) => {
+        const list = commentsForRecipe(recipe.id);
+        if (!list.length) return "";
+        return `
+          <div class="modal-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3>${escapeHTML(recipe.no)}. ${escapeHTML(recipe.name)} (${list.length}건)</h3>
+              <button type="button" class="option-pill" data-prep-detail="${escapeHTML(recipe.id)}">레시피 열기 ↗</button>
+            </div>
+            <div class="comment-history">
+              ${list
+                .map(
+                  (c) => `
+                  <div class="comment-item" style="background:#f3f6ef;">
+                    <div class="comment-item-body">
+                      <p>${escapeHTML(c.text)}</p>
+                      <div class="comment-item-meta">
+                        <span>${escapeHTML(formatCommentTime(c.createdAt))}</span>
+                        <span class="comment-sync-pill ${c.synced === "hive" ? "is-hive" : "is-copied"}">${c.synced === "hive" ? "HIVE 전달됨" : "로컬·복사됨"}</span>
+                      </div>
+                    </div>
+                    <button type="button" class="comment-del-btn" data-comment-delete="${escapeHTML(c.id)}" aria-label="코멘트 삭제" title="삭제">×</button>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      })
+      .filter(Boolean)
+      .join("");
+
+    $("#modalBody").innerHTML = `
+      <div class="modal-title">
+        <div>
+          <span class="status" style="--status-color: var(--owned); --status-ink: var(--owned);">HIVE FEEDBACK HUB</span>
+          <h2 id="modalTitle">💬 내 레시피 코멘트 모아보기 (${prepComments.length}건)</h2>
+          <p class="lead">각 레시피에 남긴 수정 요청을 한눈에 확인하고 일괄 복사하거나 HIVE 대시보드로 재전송합니다.</p>
+        </div>
+        <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="primary" id="copyAllComments" ${!prepComments.length ? "disabled" : ""}>전체 코멘트 일괄 복사</button>
+        ${
+          unsyncedCount
+            ? `<button type="button" id="retryAllComments">미전송 ${unsyncedCount}건 HIVE 재전송</button>`
+            : ""
+        }
+      </div>
+
+      ${
+        groupedHtml ||
+        `<div class="empty-state">아직 저장된 레시피 코멘트가 없습니다. 각 레시피 카드 하단의 <strong>💬 내 코멘트 · 수정 요청</strong>을 눌러 남겨보세요!</div>`
+      }
     `;
 
     $("#detailModal").classList.add("is-open");
@@ -964,6 +1325,7 @@
       renderPrepMain();
       renderPrepAside();
       if (activeModal?.type === "recipe") openRecipeModal(activeModal.id);
+      else if (activeModal?.type === "comments") openCommentHubModal();
     }
   };
 
@@ -996,9 +1358,110 @@
     }
   );
 
+  document.addEventListener("input", (event) => {
+    const input = event.target.closest("[data-comment-input]");
+    if (input) {
+      commentDrafts.set(input.dataset.commentInput, input.value);
+    }
+  });
+
   document.addEventListener("click", async (event) => {
     if (event.target.closest("[data-close-modal]")) {
       closeModal();
+      return;
+    }
+
+    if (event.target.closest("#openCommentHub")) {
+      openCommentHubModal();
+      return;
+    }
+
+    const cmtToggle = event.target.closest("[data-comment-toggle]");
+    if (cmtToggle) {
+      const id = cmtToggle.dataset.commentToggle;
+      if (openCommentCards.has(id)) openCommentCards.delete(id);
+      else openCommentCards.add(id);
+      renderPrepMain();
+      if (openCommentCards.has(id)) {
+        const area = document.querySelector(`[data-comment-input="${CSS.escape(id)}"][data-comment-scope="card"]`);
+        if (area) area.focus();
+      }
+      return;
+    }
+
+    const cmtChip = event.target.closest("[data-comment-chip]");
+    if (cmtChip) {
+      const id = cmtChip.dataset.commentChip;
+      const chipText = cmtChip.dataset.chipText;
+      const drawer = cmtChip.closest(".card-comment-drawer");
+      const area = drawer?.querySelector("[data-comment-input]");
+      const current = (area ? area.value : commentDrafts.get(id) || "").trim();
+      const tag = `[${chipText}]`;
+      const next = current.includes(tag) ? current : current ? `${current} ${tag} ` : `${tag} `;
+      commentDrafts.set(id, next);
+      if (area) {
+        area.value = next;
+        area.focus();
+      }
+      return;
+    }
+
+    const cmtSubmit = event.target.closest("[data-comment-submit]");
+    if (cmtSubmit) {
+      const id = cmtSubmit.dataset.commentSubmit;
+      const drawer = cmtSubmit.closest(".card-comment-drawer");
+      const area = drawer?.querySelector("[data-comment-input]");
+      const text = area ? area.value : commentDrafts.get(id) || "";
+      if (!text.trim()) {
+        if (area) area.focus();
+        return;
+      }
+      await submitRecipeComment(id, text, cmtSubmit);
+      return;
+    }
+
+    const cmtDelete = event.target.closest("[data-comment-delete]");
+    if (cmtDelete) {
+      const cid = cmtDelete.dataset.commentDelete;
+      prepComments = prepComments.filter((c) => c.id !== cid);
+      savePrepComments();
+      render();
+      return;
+    }
+
+    if (event.target.id === "copyAllComments") {
+      const btn = event.target;
+      try {
+        await copyText(buildAllCommentsCopyText());
+        btn.textContent = "전체 복사 완료 ✓";
+        setTimeout(() => {
+          if (btn.isConnected) btn.textContent = "전체 코멘트 일괄 복사";
+        }, 1400);
+      } catch {
+        btn.textContent = "복사 실패";
+      }
+      return;
+    }
+
+    if (event.target.id === "retryAllComments") {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = "HIVE 전송 중...";
+      let okCount = 0;
+      for (const c of prepComments) {
+        if (c.synced === "hive") continue;
+        const ok = await postCommentToHive(c.recipeName, c.text);
+        if (ok) {
+          c.synced = "hive";
+          okCount += 1;
+        }
+      }
+      savePrepComments();
+      render();
+      if (okCount === 0 && btn.isConnected) {
+        btn.disabled = false;
+        btn.textContent = "연결 실패 (로컬 대시보드 꺼짐)";
+      }
       return;
     }
 
