@@ -918,6 +918,110 @@
         font-size: 12px;
       }
 
+      /* Quick Prep Cart Shortcut Bar (DEFAULT_UI_DESIGN_RULES: borderless surface & spacing) */
+      .quick-cart-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 16px;
+        margin-top: 18px;
+        padding: 13px 16px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+      }
+
+      .quick-cart-copy {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
+      }
+
+      .quick-cart-copy strong {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .quick-cart-copy span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .quick-cart-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .qc-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+      }
+
+      .qc-pill:hover {
+        transform: translateY(-1px);
+      }
+
+      .qc-pill em {
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 800;
+        opacity: 0.85;
+      }
+
+      .qc-pill.is-coupang {
+        background: var(--blue-bg);
+        color: var(--blue-soft);
+      }
+
+      .qc-pill.is-coupang:hover {
+        background: rgba(86, 119, 155, 0.3);
+        color: #d6e6f7;
+      }
+
+      .qc-pill.is-naver {
+        background: rgba(3, 199, 90, 0.14);
+        color: #5ee394;
+      }
+
+      .qc-pill.is-naver:hover {
+        background: rgba(3, 199, 90, 0.25);
+        color: #a7f3c5;
+      }
+
+      .qc-pill.is-etc {
+        background: rgba(212, 147, 106, 0.15);
+        color: #e2af8b;
+      }
+
+      .qc-pill.is-etc:hover {
+        background: rgba(212, 147, 106, 0.26);
+        color: #f4d2b8;
+      }
+
+      .qc-pill.is-all {
+        background: var(--accent-bg);
+        color: var(--accent);
+      }
+
+      .qc-pill.is-all:hover {
+        background: var(--accent);
+        color: #101114;
+      }
+
       @media (max-width: 1040px) {
         .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
@@ -951,7 +1055,7 @@
             <h1 id="site-title">ZZEE</h1>
           </div>
           <p class="lead" id="site-lead">웹 프로젝트와 정보 도구를 한 번에 여는 미니멀 다크 인덱스.</p>
-          <time class="index-date" datetime="2026-12-22">Updated 2026-12-22</time>
+          <time class="index-date" datetime="2026-12-23">Updated 2026-12-23</time>
         </div>
         <div class="top-actions">
           <label class="search-wrap" aria-label="프로젝트 검색">
@@ -972,6 +1076,19 @@
         </div>
         <span class="dock-hint" id="visible-count-label"></span>
       </nav>
+
+      <section class="quick-cart-bar" aria-label="프렙 장바구니 채널 바로가기">
+        <div class="quick-cart-copy">
+          <strong>🛒 장바구니</strong>
+          <span>쿠팡 · 네이버 · 기타 30종 — 바로가기 눌러서 슥슥슥 담기</span>
+        </div>
+        <div class="quick-cart-links">
+          <a class="qc-pill is-coupang" href="./wellness/index.html#cart-coupang">쿠팡 <em>21</em> ↗</a>
+          <a class="qc-pill is-naver" href="./wellness/index.html#cart-naver">네이버 <em>4</em> ↗</a>
+          <a class="qc-pill is-etc" href="./wellness/index.html#cart-etc">기타 <em>5</em> ↗</a>
+          <a class="qc-pill is-all" href="./wellness/index.html#cart">전체 장바구니 ↗</a>
+        </div>
+      </section>
 
       <!-- Always-Dark Widget Customizer Dock -->
       <section class="editor-dock" id="editor-dock" aria-label="인덱스 위젯 꾸미기 도구">

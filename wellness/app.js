@@ -11,6 +11,7 @@
   const PREP_STORAGE_KEY = "prep-note-html-v3";
   const PREP_FALLBACK_KEY = "prep-note-html-v2";
   const PREP_COMMENTS_KEY = "zzee-prep-comments-v1";
+  const CART_V2_CHECKED_KEY = "zzee-prep-cart-v2-checked-v1";
   const HIVE_COMMENT_ENDPOINT = "http://127.0.0.1:41941/api/tasks/memo-20261223-009f2b/comments";
   const COMMENT_QUICK_CHIPS = ["더 저칼로리", "간 조절", "재료 교체", "조리 단순화"];
 
@@ -168,9 +169,41 @@
   const openCommentCards = new Set();
   const commentDrafts = new Map();
   const commentFeedback = new Map(); // recipeId -> { kind: "hive" | "copied", text: string }
-  let activeTab = "supplements";
+  let activeTab = "supplements"; // "supplements" | "prep" | "cart"
   let activeModal = null; // { type: "supplement" | "recipe" | "comments", id?: string }
-  let activeCartChannel = "all"; // "all" | "coupang" | "naver" | "offline"
+  let activeCartChannel = "all"; // "all" | "coupang" | "naver" | "offline" (used in #cart Tab 03)
+  let sideCartChannel = "coupang"; // "coupang" | "naver" | "offline" (used in #prep right sidebar)
+
+  // --- Persistent State: 3-Channel Prep Cart V2 Checked Items ---
+  const cartV2AllItems = () => (Array.isArray(PREP_DATA.cartV2?.items) ? PREP_DATA.cartV2.items : []);
+  const cartV2ItemIdSet = new Set(cartV2AllItems().map((i) => i.id));
+
+  const loadCartV2Checked = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CART_V2_CHECKED_KEY) || "[]");
+      if (!Array.isArray(raw)) return new Set();
+      return new Set(raw.filter((id) => cartV2ItemIdSet.has(id)));
+    } catch {
+      return new Set();
+    }
+  };
+
+  let cartV2Checked = loadCartV2Checked();
+
+  const saveCartV2Checked = () => {
+    try {
+      localStorage.setItem(CART_V2_CHECKED_KEY, JSON.stringify(Array.from(cartV2Checked)));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const setCartV2ItemChecked = (id, checked) => {
+    if (!cartV2ItemIdSet.has(id)) return;
+    if (checked) cartV2Checked.add(id);
+    else cartV2Checked.delete(id);
+    saveCartV2Checked();
+  };
 
   // --- Persistent State: Per-Recipe Comments / HIVE Sync ---
   const loadPrepComments = () => {
@@ -817,66 +850,92 @@
     "offline-staple-cabbage": "🥬",
   };
 
-  const renderPrepCartV2 = () => {
+  const CART_GROUP_ORDER = [
+    "돼지 다짐육",
+    "생 닭안심",
+    "신규 단백질 · 음료",
+    "프렙 특화 재료",
+    "레몬즙 대체 · 채소 보충",
+    "집앞 마트 구매",
+    "집 상비 채소",
+  ];
+
+  const CART_GROUP_SUBTITLES = {
+    "돼지 다짐육": "네이버 쇼핑 A/B안 비교 · 1kg × 2팩 (2kg 반반 프렙)",
+    "생 닭안심": "네이버 쇼핑 A/B안 비교 · 냉장 2kg 즉시 프렙 vs 5kg 최저단가",
+    "신규 단백질 · 음료": "고등어 · 훈제오리 · 구이용 돼지고기 · 탄산수 · 고단백 두유",
+    "프렙 특화 재료": "7종 레시피 전용 파스타·소스·마늘쫑·묵은지 (기본소스 7종 제외)",
+    "레몬즙 대체 · 채소 보충": "레몬즙 20ml 과학 판정 제외 → 실효 식이섬유·채소 선택 대체",
+    "집앞 마트 구매": "택배 해동·재냉동 뭉침 방지를 위해 집앞 마트에서 직접 구매",
+    "집 상비 채소": "온라인 장바구니 제외 · 집에서 항상 구비하는 기본 채소 4종",
+  };
+
+  const sortCartGroups = (items) => {
+    const groups = Array.from(new Set(items.map((i) => i.group)));
+    groups.sort((a, b) => {
+      const ia = CART_GROUP_ORDER.indexOf(a);
+      const ib = CART_GROUP_ORDER.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    return groups;
+  };
+
+  const renderCartMain = () => {
     const cart = PREP_DATA.cartV2;
-    if (!cart || !Array.isArray(cart.items)) return "";
-    const allItems = cart.items;
+    const allItems = cartV2AllItems();
     const coupangCount = allItems.filter((i) => i.channel === "coupang").length;
     const naverCount = allItems.filter((i) => i.channel === "naver").length;
     const offlineCount = allItems.filter((i) => i.channel === "offline").length;
 
+    const query = ($("#cartSearch")?.value || "").trim().toLowerCase();
+    const doneFilter = $("#cartDoneFilter")?.value || "all";
+
+    const filtered = allItems.filter((item) => {
+      if (activeCartChannel !== "all" && item.channel !== activeCartChannel) return false;
+      const isDone = cartV2Checked.has(item.id);
+      if (doneFilter === "todo" && isDone) return false;
+      if (doneFilter === "done" && !isDone) return false;
+      if (query) {
+        const hay = [
+          item.name,
+          item.spec,
+          item.group,
+          item.optionTag,
+          item.optionLabel,
+          item.note,
+          ...(item.recipes || []).map((r) => CART_RECIPE_LABELS[r] || r),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
     const tabs = [
       { id: "all", label: "전체", count: allItems.length },
       { id: "coupang", label: "쿠팡", count: coupangCount },
-      { id: "naver", label: "네이버쇼핑 · 육류 A/B안", count: naverCount },
-      { id: "offline", label: "오프라인 구매 · 집앞 마트", count: offlineCount },
+      { id: "naver", label: "네이버", count: naverCount },
+      { id: "offline", label: "기타", count: offlineCount },
     ];
 
-    const filtered =
-      activeCartChannel === "all"
-        ? allItems
-        : allItems.filter((item) => item.channel === activeCartChannel);
-
-    const groupOrder = [
-      "돼지 다짐육",
-      "생 닭안심",
-      "신규 단백질 · 음료",
-      "프렙 특화 재료",
-      "레몬즙 대체 · 채소 보충",
-      "집앞 마트 구매",
-      "집 상비 채소",
-    ];
-    const presentGroups = Array.from(new Set(filtered.map((i) => i.group)));
-    presentGroups.sort((a, b) => {
-      const ia = groupOrder.indexOf(a);
-      const ib = groupOrder.indexOf(b);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-
-    const groupSubtitles = {
-      "돼지 다짐육": "네이버 쇼핑 A/B안 비교 · 1kg × 2팩 (2kg 반반 프렙)",
-      "생 닭안심": "네이버 쇼핑 A/B안 비교 · 냉장 2kg 즉시 프렙 vs 5kg 최저단가",
-      "신규 단백질 · 음료": "고등어 · 훈제오리 · 구이용 돼지고기 · 탄산수 · 고단백 두유",
-      "프렙 특화 재료": "7종 레시피 전용 파스타·소스·마늘쫑·묵은지 (기본소스 7종 제외)",
-      "레몬즙 대체 · 채소 보충": "레몬즙 20ml 과학 판정 제외 → 실효 식이섬유·채소 선택 대체",
-      "집앞 마트 구매": "택배 해동·재냉동 뭉침 방지를 위해 집앞 마트에서 직접 구매",
-      "집 상비 채소": "온라인 장바구니 제외 · 집에서 항상 구비하는 기본 채소 4종",
-    };
-
-    const policy = cart.excludedItemsPolicy || {};
+    const presentGroups = sortCartGroups(filtered);
+    const policy = cart?.excludedItemsPolicy || {};
     const verdict = policy.lemonJuiceVerdict;
 
     const renderItemCard = (item) => {
+      const checked = cartV2Checked.has(item.id);
       const thumbHtml = item.thumbFile
         ? `<div class="cart-v2-thumb"><img src="./thumbs/${escapeHTML(item.thumbFile)}" alt="${escapeHTML(item.name)}" width="80" height="80" loading="lazy" /></div>`
         : `<div class="cart-v2-thumb is-icon" aria-hidden="true">${OFFLINE_ICONS[item.id] || "🥬"}</div>`;
 
       const channelPill =
         item.channel === "naver"
-          ? `<span class="cart-v2-pill is-nv">네이버쇼핑</span>`
+          ? `<span class="cart-v2-pill is-nv">네이버</span>`
           : item.channel === "coupang"
             ? `<span class="cart-v2-pill is-cp">쿠팡</span>`
-            : `<span class="cart-v2-pill is-off">오프라인</span>`;
+            : `<span class="cart-v2-pill is-off">기타</span>`;
 
       let optionPill = "";
       if (item.optionTag === "A안") {
@@ -903,18 +962,23 @@
 
       const actionsHtml = mainUrl
         ? `
-          <a class="cart-v2-btn ${item.channel === "naver" ? "is-naver" : ""}" href="${escapeHTML(mainUrl)}" target="_blank" rel="noopener noreferrer">
-            ${item.channel === "naver" ? "네이버 바로가기 ↗" : "쿠팡 바로가기 ↗"}
+          <a class="cart-v2-btn ${item.channel === "naver" ? "is-naver" : ""} ${checked ? "is-done" : ""}"
+            href="${escapeHTML(mainUrl)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}">
+            ${checked ? "담음 ✓ 다시열기 ↗" : item.channel === "naver" ? "네이버 바로가기 ↗" : "쿠팡 바로가기 ↗"}
           </a>
           ${refUrl ? `<a class="cart-v2-btn is-sub" href="${escapeHTML(refUrl)}" target="_blank" rel="noopener noreferrer">다나와 ↗</a>` : ""}
         `
         : `<span class="cart-v2-offline-tag">🏪 집앞 마트 구매</span>`;
 
       return `
-        <article class="cart-v2-card" data-cart-v2-channel="${escapeHTML(item.channel)}">
+        <article class="cart-v2-card ${checked ? "is-checked" : ""}" data-cart-v2-channel="${escapeHTML(item.channel)}">
           ${thumbHtml}
           <div class="cart-v2-body">
             <div class="cart-v2-badges">
+              <label class="cart-v2-check-label ${checked ? "is-checked" : ""}">
+                <input type="checkbox" data-cart-v2-check="${escapeHTML(item.id)}" ${checked ? "checked" : ""} aria-label="${escapeHTML(item.name)} 담음 체크" />
+                <span>${checked ? "담음" : "체크"}</span>
+              </label>
               ${channelPill}
               ${optionPill}
               ${recipePills}
@@ -932,13 +996,31 @@
       `;
     };
 
-    return `
-      <section class="cart-v2-section" id="prepCartV2" aria-label="프렙 장바구니 3채널 카탈로그">
+    $("#mainCol").innerHTML = `
+      <section class="cart-v2-section" id="prepCartV2" style="margin-top:0;" aria-label="프렙 장바구니 3채널 카탈로그">
         <div class="cart-v2-head">
           <div>
-            <h3>🛒 프렙 장바구니 (3채널 · ${allItems.length}종 실검증)</h3>
-            <p>${escapeHTML(cart.updatedAt || "2026-12-23")} 기준 · 쿠팡(${coupangCount}) · 네이버 육류 A/B안(${naverCount}) · 오프라인(${offlineCount}) · 원클릭 구매</p>
+            <h3>🛒 장바구니 (${filtered.length}/${allItems.length}종 · 쿠팡 · 네이버 · 기타)</h3>
+            <p>바로가기 ↗ 클릭 시 새 탭 열림 + 자동 담음 체크 · 프렙노트 우측 사이드바와 체크 상태 실시간 동기화</p>
           </div>
+          <div class="section-head-actions">
+            <button type="button" class="comment-hub-btn" data-open-prep-tab>🍳 프렙 레시피 보기 ↗</button>
+          </div>
+        </div>
+
+        <div class="cart-v2-tabs" role="tablist" aria-label="구매 채널 필터">
+          ${tabs
+            .map(
+              (t) => `
+              <button type="button" role="tab" aria-selected="${activeCartChannel === t.id ? "true" : "false"}"
+                class="cart-v2-tab ${activeCartChannel === t.id ? "is-active" : ""}"
+                data-cart-v2-tab="${escapeHTML(t.id)}">
+                <span>${escapeHTML(t.label)}</span>
+                <span class="tab-cnt">${t.count}</span>
+              </button>
+            `
+            )
+            .join("")}
         </div>
 
         ${
@@ -963,42 +1045,87 @@
           }
           ${
             policy.movedToOfflineStaples?.length
-              ? `<span>상비 채소 4종 오프라인 이동:</span><span class="cart-v2-policy-chip">${escapeHTML(policy.movedToOfflineStaples.join(" · "))}</span>`
+              ? `<span>상비 채소 4종 기타 이동:</span><span class="cart-v2-policy-chip">${escapeHTML(policy.movedToOfflineStaples.join(" · "))}</span>`
               : ""
           }
         </div>
 
-        <div class="cart-v2-tabs" role="tablist" aria-label="구매 채널 필터">
-          ${tabs
-            .map(
-              (t) => `
-              <button type="button" role="tab" aria-selected="${activeCartChannel === t.id ? "true" : "false"}"
-                class="cart-v2-tab ${activeCartChannel === t.id ? "is-active" : ""}"
-                data-cart-v2-tab="${escapeHTML(t.id)}">
-                <span>${escapeHTML(t.label)}</span>
-                <span class="tab-cnt">${t.count}</span>
-              </button>
-            `
-            )
+        ${
+          presentGroups.length
+            ? presentGroups
+                .map((group) => {
+                  const rows = filtered.filter((i) => i.group === group);
+                  return `
+                    <div class="cart-v2-group">
+                      <div class="cart-v2-group-head">
+                        <h4>${escapeHTML(group)} (${rows.length})</h4>
+                        <span>${escapeHTML(CART_GROUP_SUBTITLES[group] || "")}</span>
+                      </div>
+                      <div class="cart-v2-grid">
+                        ${rows.map(renderItemCard).join("")}
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")
+            : `<div class="empty-state">조건에 맞는 장바구니 품목이 없습니다.</div>`
+        }
+      </section>
+    `;
+  };
+
+  const renderCartAside = () => {
+    const allItems = cartV2AllItems();
+    const checkedItems = allItems.filter((i) => cartV2Checked.has(i.id));
+    const checkedTotal = checkedItems.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+    const remainCount = allItems.length - checkedItems.length;
+
+    const chStats = [
+      { id: "coupang", label: "쿠팡", items: allItems.filter((i) => i.channel === "coupang") },
+      { id: "naver", label: "네이버 (육류 A/B안)", items: allItems.filter((i) => i.channel === "naver") },
+      { id: "offline", label: "기타 (집앞 마트·상비)", items: allItems.filter((i) => i.channel === "offline") },
+    ];
+
+    $("#sideCol").innerHTML = `
+      <section class="side-cart-panel">
+        <div class="side-cart-head">
+          <h2>🛒 담기 진행 현황</h2>
+          <span class="panel-sub">${checkedItems.length}/${allItems.length} 담음</span>
+        </div>
+        <div class="stat-grid cols-3" style="margin-bottom:0;">
+          <div class="stat-box is-accent">
+            <span>담은 품목</span>
+            <strong>${checkedItems.length}/${allItems.length}</strong>
+          </div>
+          <div class="stat-box">
+            <span>남은 품목</span>
+            <strong>${remainCount}개</strong>
+          </div>
+          <div class="stat-box">
+            <span>담은 합계</span>
+            <strong>${money(checkedTotal)}원</strong>
+          </div>
+        </div>
+        <div class="cart-aside-ch-list">
+          ${chStats
+            .map((ch) => {
+              const done = ch.items.filter((i) => cartV2Checked.has(i.id)).length;
+              return `
+                <button type="button" class="cart-aside-ch-btn ${activeCartChannel === ch.id ? "is-active" : ""}" data-cart-v2-tab="${escapeHTML(ch.id)}">
+                  <span>${escapeHTML(ch.label)}</span>
+                  <span>${done}/${ch.items.length} 담음</span>
+                </button>
+              `;
+            })
             .join("")}
         </div>
-
-        ${presentGroups
-          .map((group) => {
-            const rows = filtered.filter((i) => i.group === group);
-            return `
-              <div class="cart-v2-group">
-                <div class="cart-v2-group-head">
-                  <h4>${escapeHTML(group)} (${rows.length})</h4>
-                  <span>${escapeHTML(groupSubtitles[group] || "")}</span>
-                </div>
-                <div class="cart-v2-grid">
-                  ${rows.map(renderItemCard).join("")}
-                </div>
-              </div>
-            `;
-          })
-          .join("")}
+        <div class="panel-actions" style="margin-top:0;">
+          <button class="primary" type="button" id="copyCartV2List">목록 복사</button>
+          <button type="button" id="resetCartV2Checks">체크 초기화</button>
+        </div>
+        <p class="panel-footnote" style="margin-top:2px;">
+          Tip: 각 상품의 <strong>바로가기 ↗</strong>를 누르면 구매 페이지가 새 탭으로 열리면서 자동으로 <strong>담음 ✓</strong> 체크됩니다.
+        </p>
       </section>
     `;
   };
@@ -1031,7 +1158,7 @@
 
   const renderPrepMain = () => {
     const items = filteredRecipes();
-    const cartCount = PREP_DATA.cartV2?.items?.length || 0;
+    const cartCount = cartV2AllItems().length;
     $("#mainCol").innerHTML = `
       <div class="section-head">
         <div>
@@ -1041,7 +1168,7 @@
         <div class="section-head-actions">
           ${
             cartCount
-              ? `<a class="comment-hub-btn" href="#prepCartV2" style="text-decoration:none;"><span>🛒 프렙 장바구니</span><span class="hub-count">${cartCount}</span></a>`
+              ? `<button type="button" class="comment-hub-btn" data-open-cart-tab><span>🛒 장바구니 크게 보기</span><span class="hub-count">${cartCount}</span></button>`
               : ""
           }
           <button type="button" class="comment-hub-btn" id="openCommentHub">
@@ -1062,102 +1189,106 @@
           ? `<div class="card-grid is-prep-grid">${items.map(renderRecipeCard).join("")}</div>`
           : `<div class="empty-state">조건에 맞는 레시피가 없습니다.</div>`
       }
-      ${renderPrepCartV2()}
       ${renderChickenScienceStrip()}
       ${renderPastaGuide()}
     `;
   };
 
   const renderPrepAside = () => {
-    const items = buildPrepShoppingList();
     const selectedRecipes = prepRecipes.filter((r) => prepState.plans[r.id]?.included);
     const totalMeals = selectedRecipes.reduce((sum, r) => sum + prepState.plans[r.id].batches * r.mealsPerBatch, 0);
     const totalUsed = selectedRecipes.reduce((sum, r) => sum + recipeCost(r) * prepState.plans[r.id].batches, 0);
-    const totalPurchase = items.reduce(
-      (sum, item) =>
-        prepState.buy.includes(item.id)
-          ? sum + (prepState.prices[item.id] ?? item.price) * item.purchasePacks
-          : sum,
-      0
-    );
-    const checkedCount = items.filter((item) => prepState.buy.includes(item.id)).length;
 
-    const groupsHtml = prepCategories
-      .map((category) => {
-        const rows = items.filter((item) => item.category === category);
-        if (!rows.length) return "";
+    const allItems = cartV2AllItems();
+    const coupangCount = allItems.filter((i) => i.channel === "coupang").length;
+    const naverCount = allItems.filter((i) => i.channel === "naver").length;
+    const offlineCount = allItems.filter((i) => i.channel === "offline").length;
+    const doneTotal = allItems.filter((i) => cartV2Checked.has(i.id)).length;
+
+    const sideTabs = [
+      { id: "coupang", label: "쿠팡", count: coupangCount },
+      { id: "naver", label: "네이버", count: naverCount },
+      { id: "offline", label: "기타", count: offlineCount },
+    ];
+
+    const visibleItems = allItems.filter((i) => i.channel === sideCartChannel);
+    const groups = sortCartGroups(visibleItems);
+
+    const groupsHtml = groups
+      .map((group) => {
+        const rows = visibleItems.filter((i) => i.group === group);
         return `
-          <div class="prep-cart-group">
-            <h3><span>${escapeHTML(category)}</span><span>${rows.length}</span></h3>
-            <div class="prep-cart-list">
-              ${rows
-                .map((item) => {
-                  const buying = prepState.buy.includes(item.id);
-                  const unitPrice = prepState.prices[item.id] ?? item.price;
-                  const lineTotal = unitPrice * item.purchasePacks;
-                  const href = safeURL(item.url);
-                  return `
-                    <div class="prep-cart-row ${buying ? "" : "is-skipped"}">
-                      <div class="prep-cart-top">
-                        <input type="checkbox" data-prep-buy="${escapeHTML(item.id)}" ${buying ? "checked" : ""} aria-label="${escapeHTML(item.name)} 구매 체크" />
-                        <div class="prep-cart-title">
-                          <strong>${escapeHTML(item.name)}</strong>
-                          <small title="${escapeHTML(item.sources.join(" · "))}">${escapeHTML(item.sources.join("·"))} · 필요 ${escapeHTML(quantity(item.needed, item.unit))}</small>
-                        </div>
-                        ${href ? `<a class="coupang-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a>` : ""}
-                      </div>
-                      <div class="prep-cart-bottom">
-                        <span class="prep-unit">${escapeHTML(item.packLabel)}${item.purchasePacks > 1 ? `<span class="packs-pill">×${item.purchasePacks}개</span>` : ""}</span>
-                        <label class="price-edit">
-                          <input type="number" min="0" step="100" data-prep-price="${escapeHTML(item.id)}" value="${unitPrice}" aria-label="${escapeHTML(item.name)} 단가" />
-                          <span>원</span>
-                        </label>
-                        <span class="prep-line-total">${money(lineTotal)}원</span>
+          <div class="side-cart-group">
+            <div class="side-cart-group-label">
+              <span>${escapeHTML(group)}</span>
+              <span>${rows.length}</span>
+            </div>
+            ${rows
+              .map((item) => {
+                const checked = cartV2Checked.has(item.id);
+                const thumbHtml = item.thumbFile
+                  ? `<div class="side-cart-thumb"><img src="./thumbs/${escapeHTML(item.thumbFile)}" alt="${escapeHTML(item.name)}" width="36" height="36" loading="lazy" /></div>`
+                  : `<div class="side-cart-thumb is-icon" aria-hidden="true">${OFFLINE_ICONS[item.id] || "🥬"}</div>`;
+                const abBadge =
+                  item.optionTag === "A안"
+                    ? `<span class="side-cart-badge is-a">A안</span>`
+                    : item.optionTag === "B안"
+                      ? `<span class="side-cart-badge is-b">B안</span>`
+                      : "";
+                const href = safeURL(item.url);
+                const actionEl = href
+                  ? `<a class="side-cart-go ${item.channel === "naver" ? "is-naver" : ""} ${checked ? "is-done" : ""}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" data-cart-v2-go="${escapeHTML(item.id)}">${checked ? "담음 ✓" : "바로가기 ↗"}</a>`
+                  : `<span class="side-cart-off">마트</span>`;
+                return `
+                  <div class="side-cart-row ${checked ? "is-checked" : ""}">
+                    <input type="checkbox" data-cart-v2-check="${escapeHTML(item.id)}" ${checked ? "checked" : ""} aria-label="${escapeHTML(item.name)} 담음 체크" />
+                    ${thumbHtml}
+                    <div class="side-cart-info">
+                      <div class="side-cart-name" title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</div>
+                      <div class="side-cart-meta">
+                        ${abBadge}
+                        <b>${item.price != null ? `${money(item.price)}원` : "마트 시세"}</b>
                       </div>
                     </div>
-                  `;
-                })
-                .join("")}
-            </div>
+                    ${actionEl}
+                  </div>
+                `;
+              })
+              .join("")}
           </div>
         `;
       })
       .join("");
 
     $("#sideCol").innerHTML = `
-      <section class="panel">
-        <div class="panel-head">
-          <h2>쿠팡 장바구니</h2>
-          <span class="panel-sub">${checkedCount}/${items.length} 품목 체크</span>
+      <section class="side-cart-panel" id="sidePrepCart" aria-label="3채널 원클릭 장바구니">
+        <div class="side-cart-head">
+          <h2>🛒 장바구니 <span class="panel-sub" style="font-size:11px;">${doneTotal}/${allItems.length} 담음</span></h2>
+          <button type="button" class="side-cart-expand-btn" data-open-cart-tab>크게 보기 ↗</button>
         </div>
-        <div class="stat-grid cols-3">
-          <div class="stat-box">
-            <span>생성 식사</span>
-            <strong>${totalMeals}끼</strong>
-          </div>
-          <div class="stat-box">
-            <span>사용분</span>
-            <strong>약 ${rounded(totalUsed)}원</strong>
-          </div>
-          <div class="stat-box is-accent">
-            <span>체크 구매가</span>
-            <strong>${money(totalPurchase)}원</strong>
-          </div>
+        <div class="side-cart-meal-strip">
+          <span>선택 레시피 <strong>${totalMeals}끼</strong></span>
+          <span>예상 사용분 <strong>약 ${rounded(totalUsed)}원</strong></span>
         </div>
-        <div class="panel-actions" style="margin-top: 0; margin-bottom: 10px;">
-          <button class="primary" type="button" id="copyPrepCart">장바구니 복사</button>
-          <button type="button" id="clearPrepBuy">체크 해제</button>
+        <div class="side-cart-tabs" role="tablist" aria-label="사이드바 구매 채널">
+          ${sideTabs
+            .map(
+              (t) => `
+              <button type="button" role="tab" aria-selected="${sideCartChannel === t.id ? "true" : "false"}"
+                class="side-cart-tab ${sideCartChannel === t.id ? "is-active" : ""}"
+                data-side-cart-tab="${escapeHTML(t.id)}">
+                <span>${escapeHTML(t.label)}</span><em>${t.count}</em>
+              </button>
+            `
+            )
+            .join("")}
         </div>
-        ${
-          items.length
-            ? `<div class="prep-cart-scroll">${groupsHtml}</div>`
-            : `<p class="panel-footnote">레시피를 1회 이상 선택하면 필요한 쿠팡 상품이 자동 합산됩니다.</p>`
-        }
-        <div class="panel-footnote" style="display:flex; justify-content:space-between; gap:8px; align-items:center; margin-top:10px;">
-          <span>고기·채소 기본 체크 · 단가 인라인 수정 가능</span>
-          <button class="link-btn" type="button" id="resetPrepAll">초기화</button>
+        <div class="side-cart-verdict">🚫 레몬즙 20ml 제외 확정 · 브로콜리/차전자피 대체 · 바로가기 클릭 시 자동 체크</div>
+        <div class="side-cart-scroll">${groupsHtml}</div>
+        <div class="side-cart-foot">
+          <button class="link-btn" type="button" id="copyCartV2List">목록 복사</button>
+          <button class="link-btn" type="button" id="resetCartV2Checks">체크 초기화</button>
         </div>
-        <p class="panel-footnote">${escapeHTML(PREP_DATA.priceBasis)}</p>
       </section>
     `;
   };
@@ -1547,22 +1678,23 @@
     return lines.join("\n").trim();
   };
 
-  const buildPrepCartCopyText = () => {
-    const items = buildPrepShoppingList().filter((item) => prepState.buy.includes(item.id));
-    const total = items.reduce(
-      (sum, item) => sum + (prepState.prices[item.id] ?? item.price) * item.purchasePacks,
-      0
-    );
-    const lines = ["프렙 장바구니", `구매 예상 ${money(total)}원`, ""];
-    prepCategories.forEach((category) => {
-      const rows = items.filter((i) => i.category === category);
+  const buildCartV2CopyText = () => {
+    const allItems = cartV2AllItems();
+    const lines = ["ZZEE 프렙 장바구니 (쿠팡 · 네이버 · 기타)", ""];
+    const channels = [
+      { id: "coupang", label: "쿠팡" },
+      { id: "naver", label: "네이버 (육류 A/B안)" },
+      { id: "offline", label: "기타 (집앞 마트·상비)" },
+    ];
+    channels.forEach((ch) => {
+      const rows = allItems.filter((i) => i.channel === ch.id);
       if (!rows.length) return;
-      lines.push(`[${category}]`);
+      lines.push(`[${ch.label}]`);
       rows.forEach((item) => {
-        const linePrice = (prepState.prices[item.id] ?? item.price) * item.purchasePacks;
-        lines.push(
-          `□ ${item.name} · ${item.packLabel}${item.purchasePacks > 1 ? ` × ${item.purchasePacks}` : ""} · ${money(linePrice)}원`
-        );
+        const mark = cartV2Checked.has(item.id) ? "☑" : "☐";
+        const priceStr = item.price != null ? `${money(item.price)}원` : "마트 시세";
+        const tag = item.optionTag ? `[${item.optionTag}] ` : "";
+        lines.push(`${mark} ${tag}${item.name} · ${priceStr}${item.url ? ` · ${item.url}` : ""}`);
       });
       lines.push("");
     });
@@ -1570,9 +1702,21 @@
   };
 
   // --- Main Render & Routing ---
-  const resolveTabFromHash = () => {
+  const resolveRouteFromHash = () => {
     const hash = window.location.hash.replace(/^#/, "").toLowerCase();
-    return hash === "prep" ? "prep" : "supplements";
+    if (hash === "prep") return { tab: "prep", channel: null };
+    if (hash === "cart") return { tab: "cart", channel: "all" };
+    if (hash === "cart-coupang") return { tab: "cart", channel: "coupang" };
+    if (hash === "cart-naver") return { tab: "cart", channel: "naver" };
+    if (hash === "cart-etc" || hash === "cart-offline") return { tab: "cart", channel: "offline" };
+    return { tab: "supplements", channel: null };
+  };
+
+  const hashForCartChannel = (ch) => {
+    if (ch === "coupang") return "#cart-coupang";
+    if (ch === "naver") return "#cart-naver";
+    if (ch === "offline") return "#cart-etc";
+    return "#cart";
   };
 
   const syncTabUI = () => {
@@ -1583,6 +1727,10 @@
     });
     $("#suppControls").classList.toggle("is-hidden", activeTab !== "supplements");
     $("#prepControls").classList.toggle("is-hidden", activeTab !== "prep");
+    const cartControls = $("#cartControls");
+    if (cartControls) cartControls.classList.toggle("is-hidden", activeTab !== "cart");
+    const chSel = $("#cartChannelSelect");
+    if (chSel && chSel.value !== activeCartChannel) chSel.value = activeCartChannel;
   };
 
   const render = () => {
@@ -1591,6 +1739,9 @@
       renderSupplementsMain();
       renderSupplementsAside();
       if (activeModal?.type === "supplement") openSupplementModal(activeModal.id);
+    } else if (activeTab === "cart") {
+      renderCartMain();
+      renderCartAside();
     } else {
       renderPrepMain();
       renderPrepAside();
@@ -1599,11 +1750,17 @@
     }
   };
 
-  const switchTab = (nextTab, updateHash = true) => {
-    activeTab = nextTab === "prep" ? "prep" : "supplements";
+  const switchTab = (nextTab, updateHash = true, nextChannel = null) => {
+    activeTab = nextTab === "prep" || nextTab === "cart" ? nextTab : "supplements";
+    if (activeTab === "cart" && nextChannel) {
+      activeCartChannel = nextChannel;
+    }
     closeModal();
-    if (updateHash && window.location.hash !== `#${activeTab}`) {
-      history.replaceState(null, "", `#${activeTab}`);
+    if (updateHash) {
+      const targetHash = activeTab === "cart" ? hashForCartChannel(activeCartChannel) : `#${activeTab}`;
+      if (window.location.hash !== targetHash) {
+        history.replaceState(null, "", targetHash);
+      }
     }
     render();
   };
@@ -1617,16 +1774,30 @@
   });
 
   window.addEventListener("hashchange", () => {
-    const target = resolveTabFromHash();
-    if (target !== activeTab) switchTab(target, false);
+    const route = resolveRouteFromHash();
+    const channelChanged = route.tab === "cart" && route.channel && route.channel !== activeCartChannel;
+    if (route.tab !== activeTab || channelChanged) {
+      switchTab(route.tab, false, route.channel);
+    }
   });
 
-  ["#suppSearch", "#suppTierFilter", "#suppTimeFilter", "#prepSearch", "#prepProteinFilter", "#prepIncludeFilter"].forEach(
+  ["#suppSearch", "#suppTierFilter", "#suppTimeFilter", "#prepSearch", "#prepProteinFilter", "#prepIncludeFilter", "#cartSearch", "#cartDoneFilter"].forEach(
     (selector) => {
-      $(selector).addEventListener("input", render);
-      $(selector).addEventListener("change", render);
+      const el = $(selector);
+      if (!el) return;
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
     }
   );
+
+  const cartChannelSelect = $("#cartChannelSelect");
+  if (cartChannelSelect) {
+    cartChannelSelect.addEventListener("change", () => {
+      activeCartChannel = cartChannelSelect.value || "all";
+      history.replaceState(null, "", hashForCartChannel(activeCartChannel));
+      render();
+    });
+  }
 
   document.addEventListener("input", (event) => {
     const input = event.target.closest("[data-comment-input]");
@@ -1646,14 +1817,78 @@
       return;
     }
 
+    if (event.target.closest("[data-open-cart-tab]")) {
+      switchTab("cart", true, activeCartChannel || "all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (event.target.closest("[data-open-prep-tab]")) {
+      switchTab("prep", true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const sideCartTab = event.target.closest("[data-side-cart-tab]");
+    if (sideCartTab) {
+      sideCartChannel = sideCartTab.dataset.sideCartTab || "coupang";
+      renderPrepAside();
+      return;
+    }
+
     const cartV2Tab = event.target.closest("[data-cart-v2-tab]");
     if (cartV2Tab) {
       activeCartChannel = cartV2Tab.dataset.cartV2Tab || "all";
-      const existing = $("#prepCartV2");
-      if (existing) {
-        existing.outerHTML = renderPrepCartV2();
-      } else {
-        renderPrepMain();
+      if (activeTab === "cart") {
+        history.replaceState(null, "", hashForCartChannel(activeCartChannel));
+        syncTabUI();
+        renderCartMain();
+        renderCartAside();
+      }
+      return;
+    }
+
+    const cartV2Go = event.target.closest("[data-cart-v2-go]");
+    if (cartV2Go) {
+      const id = cartV2Go.dataset.cartV2Go;
+      setCartV2ItemChecked(id, true);
+      setTimeout(() => {
+        if (activeTab === "cart") {
+          renderCartMain();
+          renderCartAside();
+        } else if (activeTab === "prep") {
+          const prevScroll = $("#sidePrepCart .side-cart-scroll")?.scrollTop || 0;
+          renderPrepAside();
+          const nextEl = $("#sidePrepCart .side-cart-scroll");
+          if (nextEl) nextEl.scrollTop = prevScroll;
+        }
+      }, 0);
+      return;
+    }
+
+    if (event.target.id === "copyCartV2List") {
+      const btn = event.target;
+      const orig = btn.textContent;
+      try {
+        await copyText(buildCartV2CopyText());
+        btn.textContent = "복사 완료 ✓";
+        setTimeout(() => {
+          if (btn.isConnected) btn.textContent = orig;
+        }, 1400);
+      } catch {
+        btn.textContent = "복사 실패";
+      }
+      return;
+    }
+
+    if (event.target.id === "resetCartV2Checks") {
+      cartV2Checked = new Set();
+      saveCartV2Checked();
+      if (activeTab === "cart") {
+        renderCartMain();
+        renderCartAside();
+      } else if (activeTab === "prep") {
+        renderPrepAside();
       }
       return;
     }
@@ -1840,37 +2075,24 @@
       render();
       return;
     }
-
-    if (event.target.id === "copyPrepCart") {
-      const btn = event.target;
-      try {
-        await copyText(buildPrepCartCopyText());
-        btn.textContent = "복사 완료 ✓";
-        setTimeout(() => {
-          if (btn.isConnected) btn.textContent = "장바구니 복사";
-        }, 1400);
-      } catch {
-        btn.textContent = "복사 실패";
-      }
-      return;
-    }
-
-    if (event.target.id === "clearPrepBuy") {
-      prepState.buy = [];
-      savePrepState();
-      render();
-      return;
-    }
-
-    if (event.target.id === "resetPrepAll") {
-      prepState = buildPrepDefaults();
-      savePrepState();
-      render();
-    }
   });
 
   document.addEventListener("change", (event) => {
     const target = event.target;
+
+    if (target.dataset.cartV2Check) {
+      setCartV2ItemChecked(target.dataset.cartV2Check, target.checked);
+      if (activeTab === "cart") {
+        renderCartMain();
+        renderCartAside();
+      } else if (activeTab === "prep") {
+        const prevScroll = $("#sidePrepCart .side-cart-scroll")?.scrollTop || 0;
+        renderPrepAside();
+        const nextEl = $("#sidePrepCart .side-cart-scroll");
+        if (nextEl) nextEl.scrollTop = prevScroll;
+      }
+      return;
+    }
 
     if (target.dataset.prepInclude) {
       const plan = prepState.plans[target.dataset.prepInclude];
@@ -1879,24 +2101,6 @@
         savePrepState();
         render();
       }
-      return;
-    }
-
-    if (target.dataset.prepBuy) {
-      const id = target.dataset.prepBuy;
-      prepState.buy = target.checked
-        ? Array.from(new Set([...prepState.buy, id]))
-        : prepState.buy.filter((x) => x !== id);
-      savePrepState();
-      render();
-      return;
-    }
-
-    if (target.dataset.prepPrice) {
-      const id = target.dataset.prepPrice;
-      prepState.prices[id] = Math.max(0, Number(target.value) || 0);
-      savePrepState();
-      render();
       return;
     }
 
@@ -1922,6 +2126,8 @@
     if (event.key === "Escape") closeModal();
   });
 
-  activeTab = resolveTabFromHash();
+  const initRoute = resolveRouteFromHash();
+  activeTab = initRoute.tab;
+  if (initRoute.channel) activeCartChannel = initRoute.channel;
   render();
 })();
