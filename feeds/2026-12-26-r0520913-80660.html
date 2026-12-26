@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>Discord AI 모델 불만족 원인 분석 및 Codex·Claude·Antigravity 자동 라우팅 전체 반영 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">리서치</span>
+        <span class="pill id">r0520913-80660</span>
+      </div>
+      <span>2026. 12. 26. 21:44 KST</span>
+    </div>
+    <header class="hero">
+      <h1>Discord AI 모델 불만족 원인 분석 및 Codex·Claude·Antigravity 자동 라우팅 전체 반영</h1>
+      <div class="meta">게시글 댓글 수정 · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>기존 Discord zzaegent가 Antigravity 단일 고정·240자 댓글 문맥 단절·샌드박스 도구 차단으로 품질이 낮았던 원인을 분석하고, 명령별 Codex/Claude/Antigravity 자동·수동 전환, 1-tap 재실행 버튼, /zzaegent-model 및 테스트를 코드 전체에 반영했습니다.</p></section>
+    <article class="doc">
+      <h3>핵심 결론</h3>
+<ol><li><strong>지금까지 Discord(<code>zzaegent</code>)는 Antigravity CLI 단일 고정으로만 실행되고 있었습니다.</strong></li></ol>
+<ul><li>기존 코드([runner.mjs](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/runner.mjs))는 모든 Discord 채팅·댓글·버튼·모니터 요청을 무조건 <strong>Antigravity(<code>agy</code> CLI)</strong> 한 곳으로만 보냈고, <strong>Codex는 Antigravity 한도가 0%일 때만 비상 백업</strong>으로 동작했습니다.</li><li><strong>Claude Code(<code>claude</code> CLI)는 <code>zzaegent</code>에 아예 연결되어 있지 않았습니다.</strong></li></ul>
+<ol><li><strong>결과값이 만족스럽지 않았던 진짜 이유는 &quot;모델 단일 고정 + 240자 단절 문맥 + 샌드박스 도구 차단 + 보고서 강제 템플릿&quot; 5가지 구조적 병목이 겹쳤기 때문입니다.</strong></li><li><strong>방금 Discord 전체(<code>#zzaegent</code> 채팅 · <code>/zzaegent</code> 슬래시 · 게시글 댓글 · 추천 버튼 · 정기 모니터 · 인스타 DM)에 Mac 로컬 <code>Codex / Claude / Antigravity</code> 자동·수동 모델 라우팅과 품질 개선을 모두 반영했습니다.</strong></li></ol>
+<ul><li>현재 실행 중인 데몬의 자식 프로세스에서 실행 중이라 데몬을 자체 종료하면 이 보고서가 전송되지 못하므로, 아래 <strong>실행 팁</strong>의 명령으로 데몬 재시작 및 슬래시 명령 재등록만 1회 실행하시면 즉시 적용됩니다.</li></ul>
+<hr />
+<h3>상세 분석: 왜 결과물이 만족스럽지 않았는가?</h3>
+<p>실제 소스 코드([runner.mjs](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/runner.mjs), [main.mjs](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/main.mjs), [login-teamonline.sh](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/login-teamonline.sh))와 현재 실행 환경을 직접 점검해 확인한 5가지 원인입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>병목 원인</th><th>기존 동작 (코드 확인 사실)</th><th>결과 품질에 미친 영향</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>단일 엔진 고정</strong></td><td><code>runAgentWithQuotaFallback()</code>이 항상 <code>agy</code>만 호출. Claude 미구현, Codex는 0% 한도 소진 백업 전용</td><td>코딩·Mac 실행·심층 글쓰기까지 전부 단일 기본 모델로만 처리되어 작업별 강점 상실</td></tr><tr><td><strong>2</strong></td><td><strong>댓글 문맥 240자 단절</strong></td><td>매 호출마다 일회성 세션(<code>--no-server</code>) 생성 후 즉시 삭제(<code>conversations clean</code>). 후속 댓글에는 <code>threadContext()</code>로 <strong>제목 90자 + 요약 240자만</strong> 전달</td><td>게시글에 &quot;이 부분 수정해줘&quot;라고 댓글을 달아도 AI가 <strong>직전에 자기가 쓴 본문·표·코드를 못 보고</strong> 추측으로 답변</td></tr><tr><td><strong>3</strong></td><td><strong>격리 프로필·샌드박스 도구 차단</strong></td><td><code>teamonline</code> 모드에서 <code>HOME=teamonline-agy</code>로 교체되고, <code>agy</code> 헤드리스 샌드박스가 <code>~/.local/bin/*</code>(<code>aside</code>, <code>uv</code>, <code>quota-companion</code>) 및 <code>/opt/homebrew/bin/*</code>(<code>node</code>, <code>claude</code>) 접근을 <code>Operation not permitted</code>로 차단</td><td>프롬프트는 &quot;Aside로 확인하고 Mac에서 실행하라&quot;고 지시하지만 실제 도구 실행이 막혀 표면적 추정 답변으로 퇴행</td></tr><tr><td><strong>4</strong></td><td><strong>획일적 보고서 템플릿 강제</strong></td><td><code>buildZzaegentPrompt()</code>가 코드 수정·로컬 작업에도 &quot;모바일 HTML용 마크다운 표·체크리스트만 빠르게 반환&quot;하도록 유도</td><td>실제 Mac 작업·깊은 원인 분석보다 &quot;보기 좋은 요약 보고서&quot; 위주의 얕은 결과 생성</td></tr><tr><td><strong>5</strong></td><td><strong>실행 엔진 불투명 + 재검토 동선 부재</strong></td><td>접수·완료 메시지가 <code>Antigravity</code>로 하드코딩되어 있고, 결과가 불만족스러울 때 다른 모델로 즉시 넘기는 수단 없음</td><td>지금 어떤 모델이 답했는지, Codex/Claude로 다시 돌리려면 어떻게 해야 하는지 즉시 제어 불가</td></tr></tbody></table></div>
+<hr />
+<h3>디스코드 전체 반영 내역</h3>
+<h4>1. Mac 로컬 3-엔진 자동·수동 라우터 구축 ([runner.mjs](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/runner.mjs))</h4>
+<ul><li><strong>지원 엔진</strong>: <code>Codex</code> (<code>codex exec --ephemeral</code>, stdin 입력) · <code>Claude</code> (<code>claude -p --no-session-persistence --output-format json</code>, stdin 입력) · <code>Antigravity</code> (<code>agy --no-server</code>, <code>useG1Credits:false</code>).</li><li><strong>안전 원칙 유지</strong>: 모든 엔진에서 <code>argv</code>에 프롬프트·대화 ID·권한 우회 플래그(<code>--dangerously-*</code>)·유료 초과 사용을 절대 넣지 않으며, 실행 전 읽기 전용 인증/한도 점검(<code>claude auth status</code>, <code>codex login status</code>/잔여 10% 초과, <code>agy usage --json</code>)으로 OAuth 창 반복 팝업을 차단합니다.</li><li><strong>자동 라우팅 기준 (<code>auto</code> 기본값)</strong>:</li></ul>
+<div class="table-wrap"><table><thead><tr><th>요청 성격</th><th>1순위 자동 선택</th><th>자동 대체(Fallback) 체인</th><th>작업별 프롬프트 특화</th></tr></thead><tbody><tr><td>코드 작성·수정·디버그·테스트·Mac 로컬 실행·자동화·<code>mac</code> 모니터</td><td><strong>💻 Codex</strong></td><td><code>Codex → Claude → Antigravity</code></td><td>실제 Mac 파일·테스트 직접 확인·수정·검증 강조</td></tr><tr><td>원인 분석·비교·기획·설계·리뷰·글쓰기·일반 질문</td><td><strong>🧠 Claude</strong></td><td><code>Claude → Codex → Antigravity</code></td><td>표면 나열 금지, 근거·트레이드오프·실행안 심층 분석</td></tr><tr><td>웹 검색·최저가·시세·매물·청약·뉴스·인스타·<code>territory/ps5/reviews</code> 모니터</td><td><strong>🪐 Antigravity</strong></td><td><code>Antigravity → Codex → Claude</code></td><td>확인된 수치·출처·링크 중심, 미확인 값 추측 금지</td></tr></tbody></table></div>
+<ul><li><strong>명시 지정 시 엄격 존중</strong>: 사용자가 <code>클로드로 ...</code> 또는 <code>[codex] ...</code>처럼 특정 엔진을 직접 지정한 경우, 다른 엔진으로 몰래 바꿔치지 않고 해당 엔진의 인증/한도 상태를 정직하게 안내합니다. (반면 <code>코덱스나 클로드로 알아서 바꿔 실행</code>처럼 복수 엔진을 언급한 메타 문장은 오인식하지 않고 자동 라우팅으로 처리합니다.)</li></ul>
+<h4>2. Discord 전체 채널·스레드·버튼·명령어 통합 ([main.mjs](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/main.mjs))</h4>
+<ul><li><strong>실행 접수·결과 카드 엔진 배지 전면 표시</strong>: 접수 메시지와 결과 피드 카드·채팅 요약에 실제 실행 엔진(<code>Codex</code>, <code>Claude</code>, <code>Antigravity</code>, 또는 대체 시 <code>Codex (Claude 대체)</code>)과 선택 사유를 즉시 표기합니다.</li><li><strong>스레드 댓글 문맥 복원</strong>: 각 게시글 상태에 정제·마스킹된 직전 응답 핵심 발췌(<code>excerpt</code>, 최대 1,200자)와 직전 요청(<code>lastPrompt</code>), 직전 엔진(<code>lastProvider</code>)을 함께 저장해 후속 수정 댓글의 맥락 단절을 줄였습니다.</li><li><strong>모바일 원탭 다른 모델 재실행 버튼</strong>: 일반 피드 카드 하단에 <code>💻 Codex로 재실행</code> / <code>🧠 Claude로 재실행</code> 버튼을 자동 배치해, 결과가 아쉬울 때 버튼 한 번으로 다른 모델에 비판적 재검토를 맡길 수 있습니다.</li><li><strong>신규 슬래시·채팅 제어 명령 추가</strong>:</li><li><code>/zzaegent prompt:... engine:[자동|Codex|Claude|Antigravity]</code></li><li><code>/zzaegent-model mode:[자동|Codex|Claude|Antigravity]</code> (Discord 전체 기본 라우팅 모드 전환)</li><li><code>/zzaegent-status</code> (3개 CLI 준비 상태 · 라우팅 모드 · 병렬 워커 통합 표시)</li><li>채팅 단축 명령: <code>모델 자동</code>, <code>모델 코덱스</code>, <code>모델 클로드</code>, <code>모델 안티그래비티</code>, <code>모델 상태</code> / <code>현재 모델</code></li><li><strong>환경·프로필 보완</strong>: <code>cliEnvironment()</code>의 <code>PATH</code>에 <code>/opt/homebrew/bin</code>, <code>/usr/local/bin</code>을 포함하고, [login-teamonline.sh](file://~/Documents/ChatGPT/ZZAE/tools/zzaegent/login-teamonline.sh)에서 비인증 공용 지침 폴더(<code>.config/agent-workbench</code>) 링크도 추가했습니다.</li></ul>
+<h4>3. 단위 테스트 보강 ([test_zzaegent.mjs](file://~/Documents/ChatGPT/ZZAE/Tests/test_zzaegent.mjs))</h4>
+<ul><li>명시 지정/자연어 지정/복수 엔진 메타 문장 예외/작업 유형별 자동 라우팅/후속 스레드 엔진 유지/채팅 라우팅 명령/<code>runClaude</code> 안전 인자·인증 체크/<code>runRoutedAgent</code> 자동 대체 vs 명시 엄격 실패/<code>threadContext</code> 발췌 경계 테스트 5건을 추가했습니다.</li></ul>
+<hr />
+<h3>Discord 모델 전환 사용법 치트시트</h3>
+<div class="table-wrap"><table><thead><tr><th>원하는 동작</th><th>Discord 입력 예시</th><th>동작 방식</th></tr></thead><tbody><tr><td>명령에 따라 알아서 선택 (기본)</td><td>평소처럼 질문/지시 입력</td><td>코드·Mac → <strong>Codex</strong> / 분석·글쓰기 → <strong>Claude</strong> / 웹·모니터 → <strong>Antigravity</strong></td></tr><tr><td>이번 요청만 특정 모델 지정</td><td><code>[claude] 원인 분석해줘</code> / <code>코덱스로 이 버그 고쳐줘</code> / <code>/zzaegent engine:Claude</code></td><td>지정한 모델로 직접 실행</td></tr><tr><td>Discord 전체 기본 모드 변경</td><td><code>모델 자동</code> / <code>모델 코덱스</code> / <code>모델 클로드</code> / <code>/zzaegent-model</code></td><td>영구 저장(<code>state.routingMode</code>)</td></tr><tr><td>현재 모델 &amp; Mac CLI 상태 확인</td><td><code>모델 상태</code> / <code>현재 모델</code> / <code>/zzaegent-status</code></td><td>3개 CLI 로그인·한도 상태 실시간 확인</td></tr><tr><td>방금 받은 답변이 아쉬울 때</td><td>게시글 하단 <code>💻 Codex로 재실행</code> 또는 <code>🧠 Claude로 재실행</code> 버튼 클릭</td><td>기존 요청을 다른 엔진으로 비판적 재검토</td></tr></tbody></table></div>
+<hr />
+<h3>검증 결과 및 실행 팁</h3>
+<h4>현재 세션 검증 상태</h4>
+<ul><li>[x] <code>tools/zzaegent/runner.mjs</code>, <code>tools/zzaegent/main.mjs</code>, <code>Tests/test_zzaegent.mjs</code> <strong>ES 모듈 문법 검사 통과</strong> (macOS <code>jsc</code> 검증)</li><li>[x] <code>runner.mjs</code> 라우팅·명령 파싱·<code>runClaude</code>·<code>runRoutedAgent</code> 자동 대체/명시 실패·<code>threadContext</code> 발췌 <strong>로직 테스트 전체 통과</strong> (<code>jsc</code> 실행 검증)</li><li>[x] <code>main.mjs</code> 및 <code>test_zzaegent.mjs</code>의 모든 <code>runner.mjs</code> named import <strong>누락 0건 확인</strong></li><li>[x] <code>bash -n tools/zzaegent/login-teamonline.sh</code> <strong>쉘 문법 통과</strong></li><li>[ ] <strong>검증 한계</strong>: 현재 응답이 실행된 <code>agy</code> 헤드리스 샌드박스에서는 <code>/opt/homebrew/bin/node</code> 접근이 차단(<code>Operation not permitted</code>)되어 <code>node --test</code> 전체 실행과 라이브 데몬 재시작은 Mac 터미널에서 직접 1회 실행이 필요합니다.</li></ul>
+<h4>Mac 터미널 적용 체크리스트 (복사해서 순서대로 실행)</h4>
+<ol><li><strong>전체 Node 단위 테스트 실행</strong></li></ol>
+<pre><code data-lang="bash">   cd ~/Documents/ChatGPT/ZZAE
+   node --test Tests/test_zzaegent.mjs</code></pre>
+<ol><li><strong>Mac 로컬 CLI 3종 로그인 상태 확인 (OAuth 창 열지 않음)</strong></li></ol>
+<pre><code data-lang="bash">   node tools/zzaegent/main.mjs --probe</code></pre>
+<ul><li><code>claude</code>가 <code>login_required</code>라면 터미널에서 <code>claude auth login</code>을 1회 완료해 두시면 Claude 자동 라우팅이 즉시 활성화됩니다.</li></ul>
+<ol><li><strong>Discord 슬래시 명령(<code>/zzaegent</code> engine 옵션 · <code>/zzaegent-model</code>) 등록</strong></li></ol>
+<pre><code data-lang="bash">   node tools/zzaegent/main.mjs --register</code></pre>
+<ol><li><strong><code>zzaegent</code> 데몬 재시작 (변경 코드 즉시 반영)</strong></li></ol>
+<pre><code data-lang="bash">   if [ -f &quot;$HOME/.local/share/zzaegent/running.lock&quot; ]; then
+     kill -TERM &quot;$(tr -d &#39;[:space:]&#39; &lt; &quot;$HOME/.local/share/zzaegent/running.lock&quot;)&quot; &amp;&amp; sleep 1
+   fi
+   nohup node ~/Documents/ChatGPT/ZZAE/tools/zzaegent/main.mjs &gt;&gt; &quot;$HOME/.local/share/zzaegent/daemon.log&quot; 2&gt;&amp;1 &amp;</code></pre>
+<ol><li><strong>Discord에서 확인</strong>: <code>#zzaegent</code> 채널에 <code>모델 상태</code>를 보내 <code>Codex / Claude / Antigravity</code> 3개 엔진이 모두 <code>정상</code>으로 뜨는지 확인하세요.</li></ol>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
