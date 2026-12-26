@@ -116,11 +116,11 @@ p {
 /* Hero Header (Matches ZZEE Index topbar + elevated dark surface) */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(520px, 640px);
-  gap: 20px;
-  align-items: end;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
   margin-bottom: 18px;
-  padding: 24px 26px;
+  padding: 22px 24px;
   border: 0;
   border-radius: var(--radius);
   background: var(--surface);
@@ -165,7 +165,7 @@ p {
   text-transform: uppercase;
 }
 
-/* 7 Domain Jump Tiles */
+/* 7 Domain Jump Tiles (full-width clean row, zero clipping) */
 .domain-tiles {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -174,9 +174,9 @@ p {
 
 .domain-tile {
   display: grid;
-  min-height: 80px;
+  min-height: 70px;
   align-content: end;
-  padding: 11px 10px;
+  padding: 10px 12px;
   border: 0;
   border-radius: 12px;
   background: var(--surface-elevated);
@@ -458,6 +458,16 @@ button.dark-btn:hover:not(:disabled) {
 
 .gear-card:hover .gear-image img {
   transform: scale(1.04);
+}
+
+.gear-card[data-card-domain="discover"] .gear-image {
+  height: 152px;
+  background: #0d0e10;
+}
+
+.gear-card[data-card-domain="discover"] .gear-image img {
+  object-fit: cover;
+  padding: 0;
 }
 
 /* Dark Monogram fallback when an item has no product photo */
@@ -2413,6 +2423,10 @@ a.brand-row:hover .brand-row-arrow {
   .hero,
   .layout {
     grid-template-columns: 1fr;
+  }
+
+  .domain-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   aside {

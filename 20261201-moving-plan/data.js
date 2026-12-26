@@ -10050,23 +10050,24 @@ window.ZZEE_HOME_DATA = {
         "sourceHandle": "@124_gin",
         "sourceUrl": "https://www.instagram.com/p/DgUwmw8yykL/",
         "officialUrl": "https://zenlet.tw/C18ZR",
-        "officialLabel": "ZENLET 공식 링크",
-        "priceLabel": "공식 확인 필요",
-        "price": "공식몰 확인",
-        "priceKrw": null,
+        "officialLabel": "ZENLET 공식몰",
+        "priceLabel": "공식몰 정가",
+        "price": "NT$7,980 (약 ₩340,000)",
+        "priceKrw": 340000,
         "priceUsd": null,
         "summary": "올메탈 바디 + 자석 모듈식 모니터 선반. 좌우 맥북/헤드폰 거치, 하단 키보드·소품 서랍, 한 번에 당겨 쓰는 숨김 슬라이드 마우스패드로 식사/작업 모드 즉시 전환.",
         "specs": [
-          "올메탈 바디",
-          "자석 모듈 액세서리",
-          "숨김 슬라이드 마우스패드",
-          "하단 서랍·맥북/헤드폰 거치"
+          "72.3 × 24.5 × 11cm",
+          "스틸 데크 + 울/비건레더 FlowMat",
+          "1초 숨김 슬라이드 마우스패드",
+          "자석 모듈(서랍·맥북·헤드폰 거치)"
         ],
-        "watch": "대만 브랜드 직구/배송비 및 현재 책상 깊이·모니터 암 클램프 간섭 여부 확인 필요."
+        "watch": "대만 브랜드 직구/배송비 및 현재 책상 깊이·모니터 암 클램프 간섭 여부 확인 필요.",
+        "image": "./assets/discover/zenlet-flowdeck.jpg"
       },
       {
         "id": "kirin-charging-station",
-        "title": "Gitryin 모듈형 데스크 고속 충전 스테이션 (서지 보호)",
+        "title": "Gitryin 12-in-1 모듈형 GaN 고속 충전 스테이션 (Flex 40W/160W)",
         "brand": "Gitryin",
         "category": "desk",
         "categoryLabel": "데스크·테크",
@@ -10074,24 +10075,24 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@kirin.strawbeary",
         "sourceUrl": "https://www.instagram.com/p/DeEKXbqiw1Z/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고 직구가",
-        "price": "약 $110",
+        "officialUrl": "https://gitryin.com",
+        "officialLabel": "Gitryin 공식몰",
+        "priceLabel": "공식·아마존가",
+        "price": "$110~$130 (약 ₩158,000)",
         "priceKrw": null,
         "priceUsd": 110,
         "summary": "책상 위 지저분한 어댑터·케이블을 하나로 정리하는 미니멀 고속 충전 스테이션. 서지 보호 기능 내장으로 PC/기기 보호.",
         "specs": [
-          "모듈형 충전 포트",
-          "서지 보호 내장",
-          "약 $110 USD",
-          "미니멀 데스크 셋업"
+          "자동감기 USB-C 4줄 + AC 4구 + USB-C 4포트",
+          "탈착식 GaN 모듈 (여행 시 분리 휴대)",
+          "1020J 서지 보호 · ETL 인증"
         ],
-        "watch": "해외 제품이라 220V/한국 플러그 호환 및 정격 출력(프리볼트 여부) 반드시 확인 후 구매."
+        "watch": "해외 제품이라 220V/한국 플러그 호환 및 정격 출력(프리볼트 여부) 반드시 확인 후 구매.",
+        "image": "./assets/discover/kirin-charging-station.jpg"
       },
       {
         "id": "anker-clamp-powerstrip",
-        "title": "Anker 클램프식 데스크 멀티탭 (4구 + USB 직결)",
+        "title": "Anker Nano Power Strip 10-in-1 70W 클램프 멀티탭 (A9196)",
         "brand": "Anker",
         "category": "desk",
         "categoryLabel": "데스크·테크",
@@ -10099,24 +10100,24 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@probuyerahiru",
         "sourceUrl": "https://www.instagram.com/p/Df_2edVOxYN/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "일본 참고가",
-        "price": "약 ¥9,990",
-        "priceKrw": null,
+        "officialUrl": "https://search.shopping.naver.com/search/all?query=Anker+Nano+Power+Strip+A9196",
+        "officialLabel": "네이버 직구 비교",
+        "priceLabel": "일본 정가 / 직구",
+        "price": "¥9,990 (직구 약 ₩11.5~13만)",
+        "priceKrw": 115000,
         "priceUsd": null,
         "summary": "책상 상판(15~45mm)에 단단히 고정하는 클램프형 멀티탭. 한 손으로 플러그 탈착 가능, 전면 USB 직결 + 하단 4구로 굵은 전원선 숨김.",
         "specs": [
-          "상판 두께 15~45mm",
-          "하단 AC 4구 + USB 직결",
-          "먼지 유입 방지·낙뢰 서지 보호",
-          "약 ¥9,990 (일본 기준)"
+          "AC 6구 + USB-C 2(최대 70W) + USB-A 2",
+          "상판 15~45mm 클램프 고정",
+          "먼지 차단 · 낙뢰 서지 보호"
         ],
-        "watch": "일본 100V 내수 모델이므로 한국 220V 정식 출시/KC 인증 모델 또는 국내 220V 클램프 멀티탭 대안 확인 필수."
+        "watch": "일본 100V 내수 모델이므로 한국 220V 정식 출시/KC 인증 모델 또는 국내 220V 클램프 멀티탭 대안 확인 필수.",
+        "image": "./assets/discover/anker-clamp-powerstrip.jpg"
       },
       {
         "id": "chwihyang-2way-table",
-        "title": "세로·가로 2WAY 회전 소파·거실 테이블",
+        "title": "세로·가로 2WAY 회전 실버 프레임 우드 소파 테이블",
         "brand": "취향한칸 픽",
         "category": "home",
         "categoryLabel": "리빙·홈",
@@ -10124,23 +10125,24 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@chwihyang.1kan",
         "sourceUrl": "https://www.instagram.com/p/DhY8-fBSiba/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "프로필 012 확인",
-        "priceKrw": null,
+        "officialUrl": "https://ohou.se/productions/feed?query=%EC%8B%A4%EB%B2%84+%ED%9A%8C%EC%A0%84+%EC%86%8C%ED%8C%8C%ED%85%8C%EC%9D%B4%EB%B8%94",
+        "officialLabel": "오늘의집 비교",
+        "priceLabel": "오늘의집 시세",
+        "price": "약 ₩59,000~129,000",
+        "priceKrw": 89000,
         "priceUsd": null,
         "summary": "세우면 의자와 함께 쓰는 일반 테이블, 눕히면 소파 앞 좌식·거실 테이블로 변신하는 실버 프레임 + 우드 상판 2WAY 테이블.",
         "specs": [
-          "2WAY 회전 구조",
-          "실버 프레임 + 우드 상판",
-          "좁은 자취방 공간 절약"
+          "상판 약 400×600mm · 높이 550~700mm",
+          "세로 일반테이블 ↔ 가로 소파테이블 2WAY",
+          "실버 스틸 프레임 + 우드 상판"
         ],
-        "watch": "큰방 375×350 배치 기준 세로/가로 전환 시 치수 및 하중 안정성 확인 필요."
+        "watch": "큰방 375×350 배치 기준 세로/가로 전환 시 치수 및 하중 안정성 확인 필요.",
+        "image": "./assets/discover/chwihyang-2way-table.jpg"
       },
       {
         "id": "krasivoe-8bit-dock",
-        "title": "8BIT DOCK 스위치 2 / 스위치 1 커스텀 독 플레이트",
+        "title": "Krasivoe 8BIT DOCK 스위치 2 / 스위치 1 커스텀 NES 독 커버",
         "brand": "Krasivoe Studio",
         "category": "desk",
         "categoryLabel": "데스크·테크",
@@ -10148,22 +10150,24 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@krasivoe_studio",
         "sourceUrl": "https://www.instagram.com/p/DfNFuv0obXL/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "공식 스토어 확인",
+        "officialUrl": "https://krasivoe.co",
+        "officialLabel": "Krasivoe 공식몰",
+        "priceLabel": "공식·Etsy 판매가",
+        "price": "$69.61~ (약 ₩100,000~)",
         "priceKrw": null,
-        "priceUsd": null,
+        "priceUsd": 70,
         "summary": "Nintendo Switch 2 및 Switch 1 독을 레트로 8비트 게임기 감성으로 꾸미는 커스텀 플레이트.",
         "specs": [
-          "Switch 2 / Switch 1 호환",
-          "레트로 8BIT 커스텀 디자인"
+          "Switch 2 / Switch 1·OLED 호환",
+          "NES 클래식 레트로 3D프린팅 쉘",
+          "NES 컨트롤러 게임카드 케이스 번들 선택"
         ],
-        "watch": "댓글 실사용자 피드백: 가로 눕힘 배치 시 발열 통풍 저하 및 USB-C 단자 쏠림(접촉 불량) 위험이 있어 사용 전 확인 권장."
+        "watch": "댓글 실사용자 피드백: 가로 눕힘 배치 시 발열 통풍 저하 및 USB-C 단자 쏠림(접촉 불량) 위험이 있어 사용 전 확인 권장.",
+        "image": "./assets/discover/krasivoe-8bit-dock.jpg"
       },
       {
         "id": "hozo-neoblade-cutter",
-        "title": "HOZO 네오블레이드 무선 초음파 커터 (40kHz)",
+        "title": "HOZO NeoBlade 무선 초음파 커터 (40kHz · 9~40W)",
         "brand": "HOZO",
         "category": "3d",
         "categoryLabel": "3D·공구",
@@ -10171,23 +10175,24 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@pick_item_store",
         "sourceUrl": "https://www.instagram.com/p/Df-yUvnH9mI/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "프로필 89번 / 직구 확인",
+        "officialUrl": "https://hozodesign.com",
+        "officialLabel": "HOZO 공식몰",
+        "priceLabel": "공식몰 할인가",
+        "price": "$126.65 (정가 $149 · 약 ₩182,000)",
         "priceKrw": null,
-        "priceUsd": null,
+        "priceUsd": 127,
         "summary": "초당 4만 회(40kHz) 진동하는 무선 초음파 커터. 전면 LED 내장으로 A1 mini 3D 출력물 서포트 제거, TPU, 아크릴, 프라모델 후가공에 최적.",
         "specs": [
-          "40kHz 초음파 진동",
-          "무선 + 전면 LED 라이트",
-          "PLA/PETG 서포트·TPU·아크릴 절단"
+          "40kHz 초음파 · 9~40W 가변 출력 · 124g",
+          "교체식 1300mAh 배터리 2개 · USB-C PD 30분 충전",
+          "SK5 고탄소강 블레이드 · LED·액티브 쿨링"
         ],
-        "watch": "3D 출력 후가공 효율이 매우 높지만 교체 블레이드 수급 및 절단 시 플라스틱 용융 냄새(환기) 확인 필요."
+        "watch": "3D 출력 후가공 효율이 매우 높지만 교체 블레이드 수급 및 절단 시 플라스틱 용융 냄새(환기) 확인 필요.",
+        "image": "./assets/discover/hozo-neoblade-cutter.jpg"
       },
       {
         "id": "camping-ella-temu-kit",
-        "title": "테무 가성비 캠핑 수납가방 & 5종 티타늄 식기세트",
+        "title": "테무 가성비 캠핑 수납가방 & 5종 스태킹 티타늄 식기세트",
         "brand": "Temu 픽",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10195,11 +10200,11 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@camping_ella",
         "sourceUrl": "https://www.instagram.com/camping_ella/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "테무 가성비 확인",
-        "priceKrw": null,
+        "officialUrl": "https://www.temu.com/search_result.html?search_key=titanium%20camping%20cookware%20set",
+        "officialLabel": "Temu 검색",
+        "priceLabel": "Temu 참고가",
+        "price": "약 ₩15,000~39,000 (품목별)",
+        "priceKrw": 29000,
         "priceUsd": null,
         "summary": "칸막이 탈부착 조명/가스 수납가방, 방수바닥 대형 장비가방, 메쉬백 포함 5종 스태킹 티타늄 캠핑 식기세트 3종 조합.",
         "specs": [
@@ -10207,11 +10212,12 @@ window.ZZEE_HOME_DATA = {
           "방수바닥 대형 캠핑백",
           "스태킹 티타늄 5종 식기 + 메쉬백"
         ],
-        "watch": "기존 캠핑 인벤토리 보유 식기/가방과 중복 여부 비교 후 필요한 파츠만 선별."
+        "watch": "기존 캠핑 인벤토리 보유 식기/가방과 중복 여부 비교 후 필요한 파츠만 선별.",
+        "image": "./assets/discover/camping-ella-temu-kit.jpg"
       },
       {
         "id": "mogethome-gas-refill",
-        "title": "캠핑 자투리 가스 옮김(리필) 어댑터",
+        "title": "캠핑 자투리 가스 옮김 어댑터 (가스세이버 · 이소/부탄)",
         "brand": "모겟홈 픽",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10219,22 +10225,23 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@mogethome",
         "sourceUrl": "https://www.instagram.com/p/DgdeWuoBiTh/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "오픈마켓 확인",
-        "priceKrw": null,
+        "officialUrl": "https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91+%EA%B0%80%EC%8A%A4%EC%84%B8%EC%9D%B4%EB%B2%84+%EA%B0%80%EC%8A%A4+%EC%98%AE%EA%B9%80+%EC%96%B4%EB%8C%91%ED%84%B0",
+        "officialLabel": "네이버 최저가",
+        "priceLabel": "네이버·쿠팡 시세",
+        "price": "약 ₩8,900~28,000",
+        "priceKrw": 18000,
         "priceUsd": null,
         "summary": "애매하게 남은 이소가스·부탄가스통 잔량을 한 통으로 합쳐 짐을 줄이는 초소형 밸브 어댑터.",
         "specs": [
           "손바닥 크기 파우치 수납",
           "밸브 연결식 잔량 통합"
         ],
-        "watch": "가스 충전·이충전 작업은 반드시 화기 없는 야외 환기 공간에서만 사용하고 과충전(무게 초과) 엄금."
+        "watch": "가스 충전·이충전 작업은 반드시 화기 없는 야외 환기 공간에서만 사용하고 과충전(무게 초과) 엄금.",
+        "image": "./assets/discover/mogethome-gas-refill.jpg"
       },
       {
         "id": "emart-abenaki-sink",
-        "title": "아베나키 캠핑 싱크대 / 글라스락 (이마트 행사 참고)",
+        "title": "아베나키 IGT 바스켓·멀티백 & 캠핑 접이식 설거지통",
         "brand": "아베나키",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10242,18 +10249,19 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@ho.young_camp",
         "sourceUrl": "https://www.instagram.com/p/Dgkdz11RlPX/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "이마트 행사 시 확인",
-        "priceKrw": null,
+        "officialUrl": "https://www.abenaki.co.kr",
+        "officialLabel": "아베나키 공식몰",
+        "priceLabel": "공식·시세 기준",
+        "price": "약 ₩15,000~59,000",
+        "priceKrw": 35000,
         "priceUsd": null,
         "summary": "이마트 고래잇 페스타 특가로 소개된 아베나키 캠핑 싱크대·테이블 및 글라스락 캠핑 아이템.",
         "specs": [
           "오토캠핑 싱크대/테이블",
           "대형마트 특가 모니터링 대상"
         ],
-        "watch": "12/3~12/6 행사 영상이므로 현재 상시 판매가 및 다음 행사 일정 재확인 필요."
+        "watch": "12/3~12/6 행사 영상이므로 현재 상시 판매가 및 다음 행사 일정 재확인 필요.",
+        "image": "./assets/discover/emart-abenaki-sink.jpg"
       },
       {
         "id": "kinox-7eleven-mess-tin",
@@ -10265,10 +10273,10 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@sunhwa.zip",
         "sourceUrl": "https://www.instagram.com/p/DhF9JzOy_60/",
-        "officialUrl": "",
-        "officialLabel": "",
+        "officialUrl": "https://search.shopping.naver.com/search/all?query=%ED%82%A4%EB%85%B9%EC%8A%A4+%EC%84%B8%EB%B8%90%EC%9D%BC%EB%A0%88%EB%B8%90+%EC%82%AC%EA%B0%81+%EB%B0%98%ED%95%A9",
+        "officialLabel": "네이버 재고/시세",
         "priceLabel": "공식 정가",
-        "price": "₩34,000",
+        "price": "₩34,000 (신라면 2봉 포함)",
         "priceKrw": 34000,
         "priceUsd": null,
         "summary": "연마제 제거 없이 바로 쓰는 STS304 스텐 사각 반합. 신라면 2봉 수납 가능, 한정판 스티커 + 넘버링 각인 포함.",
@@ -10278,11 +10286,12 @@ window.ZZEE_HOME_DATA = {
           "신라면 2봉 포함 · 3,000개 한정",
           "세븐일레븐 앱·토스페이·T우주 할인"
         ],
-        "watch": "3,000개 한정판이라 매장 재고 확인 필수; 실용성 대비 가성비 의견이 갈리므로 보유 코펠과 비교 권장."
+        "watch": "3,000개 한정판이라 매장 재고 확인 필수; 실용성 대비 가성비 의견이 갈리므로 보유 코펠과 비교 권장.",
+        "image": "./assets/discover/kinox-7eleven-mess-tin.jpg"
       },
       {
         "id": "mogethome-box-burner",
-        "title": "손바닥 크기 접이식 네모 박스 부탄 버너",
+        "title": "손바닥 크기 접이식 큐브 박스 부탄 버너 (코베아 큐브급)",
         "brand": "모겟홈 픽",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10290,11 +10299,11 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@mogethome",
         "sourceUrl": "https://www.instagram.com/p/Dga5wqSBRwc/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "오픈마켓 확인",
-        "priceKrw": null,
+        "officialUrl": "https://search.shopping.naver.com/search/all?query=%EC%A0%91%EC%9D%B4%EC%8B%9D+%EB%AF%B8%EB%8B%88+%ED%81%90%EB%B8%8C+%EB%B6%80%ED%83%84+%EB%B2%84%EB%84%88",
+        "officialLabel": "네이버 최저가",
+        "priceLabel": "네이버·쿠팡 시세",
+        "price": "약 ₩25,000~49,000",
+        "priceKrw": 35000,
         "priceUsd": null,
         "summary": "접으면 손바닥만 한 큐브 박스로 수납되고, 펼치면 부탄가스 원터치 점화로 쓰는 초경량 솔캠·차박 버너.",
         "specs": [
@@ -10302,7 +10311,8 @@ window.ZZEE_HOME_DATA = {
           "부탄가스 원터치 점화",
           "솔캠·차박·피크닉용"
         ],
-        "watch": "KC 안전인증 여부 및 냄비 받침대 최대 직경/하중 확인 필요."
+        "watch": "KC 안전인증 여부 및 냄비 받침대 최대 직경/하중 확인 필요.",
+        "image": "./assets/discover/mogethome-box-burner.jpg"
       },
       {
         "id": "pipp-cable-reel",
@@ -10316,10 +10326,10 @@ window.ZZEE_HOME_DATA = {
         "sourceUrl": "https://www.instagram.com/p/DhWCw85tNOt/",
         "officialUrl": "https://www.pippstudio.com",
         "officialLabel": "Pipp 공식 사이트",
-        "priceLabel": "출시 예정",
-        "price": "Kickstarter 얼리버드 예정",
+        "priceLabel": "Kickstarter 예정",
+        "price": "약 $15~$25 예상 (얼리버드)",
         "priceKrw": null,
-        "priceUsd": null,
+        "priceUsd": 20,
         "summary": "이미 보유한 충전 케이블을 클릭 한 번으로 자동 감기(리트랙터블)로 바꿔주고, 자석으로 여러 개를 겹쳐 보관하는 케이블 정리기.",
         "specs": [
           "기존 케이블 장착식",
@@ -10327,11 +10337,12 @@ window.ZZEE_HOME_DATA = {
           "라이트블루 / 오프화이트",
           "Kickstarter 출시 예정"
         ],
-        "watch": "크라우드펀딩 출시 예정 단계이므로 배송 일정과 두꺼운 100W/240W USB-C 케이블 호환 직경 확인 필요."
+        "watch": "크라우드펀딩 출시 예정 단계이므로 배송 일정과 두꺼운 100W/240W USB-C 케이블 호환 직경 확인 필요.",
+        "image": "./assets/discover/pipp-cable-reel.jpg"
       },
       {
         "id": "brunecamping-thor-slide",
-        "title": "토르박스 슬라이드 상판 (토르 슬라이드 · 롱장 IGT)",
+        "title": "롱장(LONGJANG) TES 토르 이지 슬라이드 (53L·75L 전용)",
         "brand": "브루네아웃도어 / 롱장",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10339,23 +10350,24 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@brunecamping",
         "sourceUrl": "https://www.instagram.com/p/DhU2P2VhoDz/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "프로필 링크 510번 확인",
-        "priceKrw": null,
+        "officialUrl": "https://thor-container.com",
+        "officialLabel": "토르 공식몰",
+        "priceLabel": "공식 판매가",
+        "price": "₩59,000~60,000 (2P 1세트)",
+        "priceKrw": 59000,
         "priceUsd": null,
         "summary": "토르박스 위에 올려둔 물건을 치우지 않고 상판만 슬라이드해 내부 물건을 바로 꺼내는 확장 상판. 롱장 토르 IGT 풀세트 호환.",
         "specs": [
-          "토르박스 전용 슬라이드 상판",
-          "초간단 설치",
-          "롱장 토르 IGT 호환"
+          "THOR 53L / 75L 전용 레일 키트",
+          "상판 물건 안 치우고 서랍식 슬라이드 개폐",
+          "롱장 토르 IGT 풀세트 호환"
         ],
-        "watch": "보유 중인 토르박스 용량(53L/75L) 규격 호환 여부를 먼저 확인."
+        "watch": "보유 중인 토르박스 용량(53L/75L) 규격 호환 여부를 먼저 확인.",
+        "image": "./assets/discover/brunecamping-thor-slide.jpg"
       },
       {
         "id": "mogethome-ir-burner",
-        "title": "방풍 적외선 캠핑 버너 (분리 세척형)",
+        "title": "방풍 미니 적외선 캠핑 버너 (분리 세척형)",
         "brand": "모겟홈 픽",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10363,11 +10375,11 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@mogethome",
         "sourceUrl": "https://www.instagram.com/p/DhWJPNBiJRz/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "오픈마켓 확인",
-        "priceKrw": null,
+        "officialUrl": "https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91+%EB%B0%A9%ED%92%8D+%EB%AF%B8%EB%8B%88+%EC%A0%81%EC%99%B8%EC%84%A0+%EB%B2%84%EB%84%88",
+        "officialLabel": "네이버 최저가",
+        "priceLabel": "네이버·쿠팡 시세",
+        "price": "약 ₩25,000~49,000",
+        "priceKrw": 35000,
         "priceUsd": null,
         "summary": "바람에 불꽃이 꺼지지 않는 적외선 화구 방식의 미니 캠핑 버너. 작은 컵/팬 거치와 분리 세척에 유리.",
         "specs": [
@@ -10375,11 +10387,12 @@ window.ZZEE_HOME_DATA = {
           "소형 컵·팬 호환 받침대",
           "분리 세척·이동 편의"
         ],
-        "watch": "국내 KC 인증 모델 여부 및 연료 호환(이소가스/부탄가스) 확인 필요."
+        "watch": "국내 KC 인증 모델 여부 및 연료 호환(이소가스/부탄가스) 확인 필요.",
+        "image": "./assets/discover/mogethome-ir-burner.jpg"
       },
       {
         "id": "doer-outdoor-picks",
-        "title": "내돈내산 아웃도어 검증 추천 리스트 (Smartwool·YETI·Blundstone)",
+        "title": "내돈내산 아웃도어 추천 리스트 (Smartwool·TNF·YETI·Blundstone)",
         "brand": "Multi-brand",
         "category": "camping",
         "categoryLabel": "캠핑·아웃도어",
@@ -10387,11 +10400,11 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@doer_0503",
         "sourceUrl": "https://www.instagram.com/p/DhUjku1he9J/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "CAD 참고",
-        "price": "Smartwool $30 / YETI $40~50 / Blundstone $270",
-        "priceKrw": null,
+        "officialUrl": "https://search.shopping.naver.com/search/all?query=Smartwool+%EC%8A%A4%ED%82%A4+%EC%96%91%EB%A7%90+YETI+%ED%85%80%EB%B8%94%EB%9F%AC",
+        "officialLabel": "네이버 품목 검색",
+        "priceLabel": "품목별 CAD/KRW",
+        "price": "₩3만~₩28만 (품목별)",
+        "priceKrw": 45000,
         "priceUsd": null,
         "summary": "실사용 기반 아웃도어 추천/비추천 정리. 추천: Smartwool 양말, TNF Montana 장갑, YETI 텀블러, Blundstone 첼시부츠, Patagonia Micro D 후디, 데카트론 의자·테이블.",
         "specs": [
@@ -10399,11 +10412,12 @@ window.ZZEE_HOME_DATA = {
           "가성비: 데카트론 의자($55)·테이블($30)",
           "비추천 참고: Stanley Quencher(샘)·Helinox Zero(전도)·YETI Hopper(지퍼)"
         ],
-        "watch": "개별 품목 중 필요한 것만 따로 위시리스트로 승격해 국내가 비교 권장."
+        "watch": "개별 품목 중 필요한 것만 따로 위시리스트로 승격해 국내가 비교 권장.",
+        "image": "./assets/discover/doer-outdoor-picks.jpg"
       },
       {
         "id": "pokemugs-custom",
-        "title": "포켓몬 테마 커스텀 머그컵 (PokeMugs)",
+        "title": "포켓몬 테마 입체 머그컵 (PokeMugs · AI 영상 주의)",
         "brand": "PokeMugs",
         "category": "home",
         "categoryLabel": "리빙·홈",
@@ -10413,8 +10427,8 @@ window.ZZEE_HOME_DATA = {
         "sourceUrl": "https://www.instagram.com/p/DhWXibNs5d9/",
         "officialUrl": "",
         "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "실물 검증 필요",
+        "priceLabel": "검증 보류",
+        "price": "AI 영상 의심 · 결제 보류",
         "priceKrw": null,
         "priceUsd": null,
         "summary": "포켓몬 감성의 입체 디자인 머그컵 릴스.",
@@ -10422,11 +10436,12 @@ window.ZZEE_HOME_DATA = {
           "포켓몬 테마 디자인 머그",
           "기프트/소장용 레퍼런스"
         ],
-        "watch": "주의: 댓글에서 'AI 생성 영상(Sadly this video is ai)' 지적이 많아 실제 판매·실물 퀄리티 확인 전 절대 선결제 금지."
+        "watch": "주의: 댓글에서 'AI 생성 영상(Sadly this video is ai)' 지적이 많아 실제 판매·실물 퀄리티 확인 전 절대 선결제 금지.",
+        "image": "./assets/discover/pokemugs-custom.jpg"
       },
       {
         "id": "ggung-laundry-rack",
-        "title": "무타공 압축봉 세탁기 상단 수납 선반",
+        "title": "무타공 천장 압축봉 세탁기 상단 선반 (2단/3단)",
         "brand": "꿍언니홈 픽",
         "category": "home",
         "categoryLabel": "리빙·홈",
@@ -10434,19 +10449,20 @@ window.ZZEE_HOME_DATA = {
         "discoveredAt": "2026-12-25",
         "sourceHandle": "@ggung.unni_home",
         "sourceUrl": "https://www.instagram.com/p/Dg4k97hRtF7/",
-        "officialUrl": "",
-        "officialLabel": "",
-        "priceLabel": "참고가",
-        "price": "오픈마켓 확인",
-        "priceKrw": null,
+        "officialUrl": "https://ohou.se/productions/feed?query=%EB%AC%B4%ED%83%80%EA%B3%B5+%EC%95%95%EC%B6%95%EB%B4%89+%EC%84%B8%ED%83%81%EA%B8%B0+%EC%84%A0%EB%B0%98",
+        "officialLabel": "오늘의집 최저가",
+        "priceLabel": "오늘의집·쿠팡 시세",
+        "price": "약 ₩39,000~79,000",
+        "priceKrw": 55000,
         "priceUsd": null,
         "summary": "벽에 구멍 뚫지 않고 세탁기 위 데드스페이스에 세제·빨래바구니를 정리하는 무타공 압축봉 선반.",
         "specs": [
-          "무타공 압축봉 설치",
-          "세탁기 상단 데드스페이스 활용",
-          "높이 조절 가능"
+          "천장 높이 200~290cm 텐션 조절",
+          "가로 60~80cm · 2단/3단 선택",
+          "벽 타공 ZERO 세탁실 수납"
         ],
-        "watch": "자취방/이사집 세탁실 천장 높이·상단 배관 간섭 및 세탁기 탈수 진동 시 밀림 여부 실측 필요."
+        "watch": "자취방/이사집 세탁실 천장 높이·상단 배관 간섭 및 세탁기 탈수 진동 시 밀림 여부 실측 필요.",
+        "image": "./assets/discover/ggung-laundry-rack.jpg"
       }
     ]
   }
