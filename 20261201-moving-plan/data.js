@@ -10199,7 +10199,7 @@ window.ZZEE_HOME_DATA = {
         "wishCategory": "gear",
         "discoveredAt": "2026-12-26",
         "sourceHandle": "@camping_ella",
-        "sourceUrl": "https://www.instagram.com/camping_ella/",
+        "sourceUrl": "https://www.instagram.com/camping_ella/reel/DdL3kXiNWh9/",
         "officialUrl": "https://www.temu.com/search_result.html?search_key=titanium%20camping%20cookware%20set",
         "officialLabel": "Temu 검색",
         "priceLabel": "Temu 참고가",
