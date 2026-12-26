@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>마퓨파 썸네일 압축 가이드 &amp; 맥 블루스택 1일 2회 자동화 설계 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">리서치</span>
+        <span class="pill id">r0520913-33091</span>
+      </div>
+      <span>2026. 12. 26. 21:31 KST</span>
+    </div>
+    <header class="hero">
+      <h1>마퓨파 썸네일 압축 가이드 &amp; 맥 블루스택 1일 2회 자동화 설계</h1>
+      <div class="meta">게시글 댓글 수정 · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>모드별 핵심 영웅 썸네일·최종 CTP 표를 결과 위주로 압축하고, 맥 BlueStacks Air + ADB 기반 1일 2회(09:00/22:30) 자동화 역할 분담과 제재 안전 세팅법을 정리했습니다.</p></section>
+    <article class="doc">
+      <h3>핵심 결론</h3>
+<ol><li><strong>영웅·템트리 요약</strong>: 설명을 덜어내고 <strong>모드별 핵심 영웅 썸네일 + 최종 CTP + 공통 세팅 3줄</strong>만 결과 위주로 압축했습니다.</li><li><strong>맥 + BlueStacks Air 1일 2회 자동화 (09:00 / 22:30 KST)</strong>:</li></ol>
+<ul><li><strong>일일 리셋</strong>: 한국시간 <strong>00:00</strong> (서머타임 시 <strong>01:00</strong>).</li><li><strong>운영 원칙 (필독·제재 방지)</strong>: 넷마블 운영정책상 <strong>에뮬레이터(BlueStacks) 실행 자체는 무방</strong>하지만, 외부 매크로·자동 전투·고정 반복 클릭은 <strong>&quot;비정상 게임 이용&quot; 영구 정지 위험</strong>이 있습니다.</li><li>따라서 <strong>AI는 <code>adb screencap</code> 화면 점검 + 누락 감지 알림 + 인게임 공식 자동/소탕 활용 보조</strong>까지만 담당하고, 전투·육성 판단은 사용자가 맡는 <strong>하이브리드 2회 루틴</strong>이 가장 안전하고 실용적입니다.</li></ul>
+<hr />
+<h3>1. 모드별 필수 영웅 &amp; 최종 템트리 (썸네일 압축)</h3>
+<blockquote><strong>공통 최종 세팅</strong>: 카드 <strong>관통 25%</strong> · 소드 <strong>6색 균형(각 3~5성+)</strong> · 엠블럼 <strong>공격력·관통 우선</strong></blockquote>
+<h4>PvE 딜러 (WBL · 거보레 · 얼배)</h4>
+<div class="table-wrap"><table><thead><tr><th>썸네일</th><th>영웅</th><th>핵심 용도</th><th>최종 CTP</th></tr></thead><tbody><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/0/0a/Jean_Grey_Uniform_I.png/revision/latest/smart/width/386/height/259?cb=20190529112841" target="_blank" rel="noopener noreferrer">진 그레이</a></td><td><strong>진 그레이</strong></td><td>WBL · GBR · 얼배 만능</td><td><strong>분노</strong> (PvP 겸용 시 탐욕/정복)</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/4/4c/Doctor_Strange_%28All-New%2C_All-Different%29.png/revision/latest?cb=20180917072118" target="_blank" rel="noopener noreferrer">닥터 스트레인지</a></td><td><strong>닥터 스트레인지</strong></td><td>WBL · GBR · 얼배 1티어</td><td><strong>분노</strong></td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/a/a6/Hulk_Uniform_I.png/revision/latest/scale-to-width/360?cb=20190228152252" target="_blank" rel="noopener noreferrer">헐크</a></td><td><strong>헐크</strong></td><td>컴뱃 빌런 얼배 · WBL</td><td><strong>분노</strong></td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/1/1b/Thor_%28The_Avengers%29.png" target="_blank" rel="noopener noreferrer">토르</a></td><td><strong>토르</strong></td><td>파견·차원·스토리 오토 주회</td><td><strong>분노</strong> / 심판</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/a/af/Ghost_Rider_%28Classic%29.png" target="_blank" rel="noopener noreferrer">고스트 라이더</a></td><td><strong>고스트 라이더</strong></td><td>WBL · GBR · 얼배 폭딜</td><td><strong>분노</strong> / 심판</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/e/e5/Venom_Uniform_I.png" target="_blank" rel="noopener noreferrer">베놈</a></td><td><strong>베놈</strong></td><td>컴뱃 히어로 WBL · 얼배</td><td><strong>분노</strong></td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/2/2b/Luna_Snow_%28Modern%29.png" target="_blank" rel="noopener noreferrer">루나 스노우</a></td><td><strong>루나 스노우</strong></td><td>스피드 여성 얼배 종결</td><td><strong>분노</strong> / 심판</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/5/56/Gwenpool_%28All-New%2C_All-Different%29.png" target="_blank" rel="noopener noreferrer">그웬풀</a></td><td><strong>그웬풀</strong></td><td>스피드 빌런 얼배 · WBL</td><td><strong>분노</strong> / 격동</td></tr></tbody></table></div>
+<h4>PvP 주력 (타임라인 · 아더월드)</h4>
+<div class="table-wrap"><table><thead><tr><th>썸네일</th><th>영웅</th><th>핵심 용도</th><th>최종 CTP</th></tr></thead><tbody><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/4/4c/Sentry.jpg/revision/latest/scale-to-width-down/340?cb=20201204173027" target="_blank" rel="noopener noreferrer">센트리</a></td><td><strong>센트리</strong></td><td>타임라인 · 아더월드 핵심</td><td><strong>정복</strong> / 탐욕</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/5/58/Knull.jpg" target="_blank" rel="noopener noreferrer">널</a></td><td><strong>널</strong></td><td>최상위 PvP 딜탱</td><td><strong>탐욕</strong> / 정복</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/7/7f/Wolverine_Uniform_II.png" target="_blank" rel="noopener noreferrer">울버린</a></td><td><strong>울버린</strong></td><td>불사 기반 PvP (아티팩트 필수)</td><td><strong>탐욕</strong> / 정복</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/8/8b/Silver_Surfer_%28Modern%29.png" target="_blank" rel="noopener noreferrer">실버 서퍼</a></td><td><strong>실버 서퍼</strong></td><td>반사 · 아더월드/타임라인</td><td><strong>정복</strong> / 권능</td></tr></tbody></table></div>
+<h4>필수 서포터 (리더 · 피해 증가)</h4>
+<div class="table-wrap"><table><thead><tr><th>썸네일</th><th>영웅</th><th>핵심 용도</th><th>최종 CTP</th></tr></thead><tbody><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/8/85/Shuri_Uniform_I.png" target="_blank" rel="noopener noreferrer">슈리</a></td><td><strong>슈리</strong></td><td>전 영웅 범용 서포터 (무과금 필수)</td><td><strong>통찰</strong> / 해방</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/0/0a/Valkyrie_Uniform_I.png" target="_blank" rel="noopener noreferrer">발키리</a></td><td><strong>발키리</strong></td><td>WBL · 얼배 · 파견 만능 서폿</td><td><strong>통찰</strong> / 해방</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/0/03/Nick_Fury_%28Modern%29.png" target="_blank" rel="noopener noreferrer">닉 퓨리</a></td><td><strong>닉 퓨리</strong></td><td>슈퍼 히어로 리더 + 버프</td><td><strong>통찰</strong> / 해방</td></tr><tr><td>!<a href="https://static.wikia.nocookie.net/future-fight/images/5/5c/White_Fox_%28Modern%29.png" target="_blank" rel="noopener noreferrer">화이트 폭스</a></td><td><strong>화이트 폭스</strong></td><td>리더십 태그 딜러 전용 고배율 버프</td><td><strong>통찰</strong> / 해방</td></tr></tbody></table></div>
+<p><em>(참고: Fandom 위키 기본/초기 유니폼 썸네일 기준이며, 실전은 최신 메타 유니폼 기준으로 운용)</em></p>
+<hr />
+<h3>2. 맥 + BlueStacks Air 1일 2회 자동화 설계</h3>
+<h4>일일 2회 스케줄 (KST 기준)</h4>
+<div class="table-wrap"><table><thead><tr><th>회차</th><th>권장 시각</th><th>핵심 목적</th></tr></thead><tbody><tr><td><strong>1차</strong></td><td><strong>오전 09:00</strong></td><td>리셋 후 상태 캡처 · 파견/출석/자동 숙제 현황 파악 · 에너지 과포화 체크</td></tr><tr><td><strong>2차</strong></td><td><strong>밤 22:30</strong></td><td>일일 리셋(00:00) 90분 전 최종 감사 · <strong>사용자 누락 항목 감지 → 보완 또는 긴급 알림</strong></td></tr></tbody></table></div>
+<h4>역할 분담표 (고정 AI / 고정 사용자 / 누락 시 AI 백업)</h4>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>항목</th><th>처리 방식</th></tr></thead><tbody><tr><td><strong>고정: AI가 매일 2회 처리</strong></td><td>블루스택 · ADB(<code>127.0.0.1:5555</code>) 연결 및 생존 점검</td><td><code>adb devices</code> 점검 + 끊김 시 <code>adb connect</code> 재연결</td></tr><tr><td><strong>고정: AI가 매일 2회 처리</strong></td><td>로비 · 컨텐츠 현황판 화면 캡처 및 진행률 판독</td><td><code>adb exec-out screencap -p</code> → 완료/미완료 체크표 생성</td></tr><tr><td><strong>고정: AI가 매일 2회 처리</strong></td><td>리소스·만료 경보</td><td>에너지 풀충전, 인벤토리 포화, 우편함·이벤트 토큰 만료 임박 알림</td></tr><tr><td><strong>고정: AI가 매일 2회 처리</strong></td><td><em>(반자동 승인 시에만)</em> 공식 자동/소탕 루프 확인</td><td>파견 보급 수령, 연합 출석, 차원 임무(클리어 티켓 소탕), 멀티버스 침공·타임라인·아더월드 <strong>인게임 오토 시작</strong></td></tr><tr><td><strong>고정: 사용자가 직접 처리</strong></td><td><strong>월드 보스 레전드(WBL) 5회</strong></td><td>패턴 회피·스킬 캔슬 필수 (T4 재료 핵심, 자동 불가)</td></tr><tr><td><strong>고정: 사용자가 직접 처리</strong></td><td><strong>거대 보스 레이드(GBR 도르마무)</strong></td><td>협동 매칭·실시간 조작 (팔틴의 영혼 수급)</td></tr><tr><td><strong>고정: 사용자가 직접 처리</strong></td><td><strong>얼라이언스 배틀(ABX / ABL)</strong></td><td>요일 제한 조건·포효 캔슬 수동 플레이</td></tr><tr><td><strong>고정: 사용자가 직접 처리</strong></td><td><strong>재화·성장 의사결정</strong></td><td>수정 사용, 유니폼 구매, CTP 장착/재련, 카드 제작, 스토리 얼티밋</td></tr><tr><td><strong>누락 시: AI가 22:30에 백업</strong></td><td><strong>미완료 숙제 자동 탐지 &amp; 리마인드</strong></td><td>WBL 잔여, GBR 미수령, 얼배 미참여, 일일 도전과제(수정 25개) 미달 시 <strong>남은 목록 + 현재 스샷</strong> 즉시 알림</td></tr><tr><td><strong>누락 시: AI가 22:30에 백업</strong></td><td><em>(반자동 승인 시에만)</em> 빠뜨린 오토 숙제 대신 마무리</td><td>미수령 파견 보급, 미소화 차원 임무 30회 소탕, 남은 타임라인/아더월드/멀티버스 <strong>인게임 오토</strong> 실행</td></tr></tbody></table></div>
+<hr />
+<h3>3. 지금 맥 + 블루스택에서 바로 해둘 세팅 체크리스트</h3>
+<h4>사용자 1회 준비 (5분)</h4>
+<ul><li>[ ] Apple Silicon 맥에 <strong>BlueStacks Air</strong> 설치 후 마블 퓨처파이트 로그인 완료</li><li>[ ] BlueStacks Air <strong>설정 → 고급(Advanced) → Android Debug Bridge (ADB) 켜기</strong> (기본 포트 <code>127.0.0.1:5555</code>)</li><li>[ ] 에뮬레이터 <strong>해상도 고정</strong> (권장 <code>1280×720</code> 또는 <code>1600×900</code>, 창 비율 임의 변경 금지)</li><li>[ ] 인게임 사전 편성: <strong>차원 임무 / 멀티버스 침공 / 타임라인 / 아더월드</strong> 오토 팀 미리 저장 + 아더월드 <em>&quot;보상 모두 획득 시까지 반복&quot;</em> 체크</li><li>[ ] 맥 터미널에 <code>adb</code> 설치 확인: <code>brew install --cask android-platform-tools</code></li><li>[ ] 맥 <strong>시스템 설정 → 개인정보 보호 및 보안 → 로컬 네트워크</strong> 권한 허용 (ADB <code>offline</code> 끊김 방지)</li></ul>
+<h4>연결 테스트 명령 (블루스택 켠 직후 실행)</h4>
+<pre><code data-lang="bash">adb kill-server &amp;&amp; adb start-server
+adb connect 127.0.0.1:5555
+adb devices
+adb -s 127.0.0.1:5555 exec-out screencap -p &gt; ~/Desktop/mff_test.png</code></pre>
+<ul><li><code>127.0.0.1:5555	device</code> 출력 + <code>mff_test.png</code>에 마퓨파 화면이 찍히면 자동화 준비 완료입니다.</li><li>맥 절전으로 스케줄이 끊기지 않게 자동화 실행 시 <code>caffeinate -i</code> + macOS <code>launchd</code>(<code>~/Library/LaunchAgents/</code>)로 <strong>09:00 / 22:30</strong> 2회 등록합니다.</li></ul>
+<hr />
+<h3>실행 팁</h3>
+<ul><li><strong>제재 리스크 제로로 쓰려면</strong>: 처음에는 <strong>1단계(화면 캡처 + 숙제 누락 판독 + Discord 리포트 전용)</strong>로 세팅해 며칠 돌려보세요. 게임 입력(<code>adb shell input tap</code>)을 전혀 보내지 않으므로 <strong>계정 정지 위험 0%</strong>입니다.</li><li><strong>반자동 보완까지 원한다면</strong>: 전투·스킬 클릭은 절대 자동화하지 말고, <strong>인게임 공식 버튼(소탕·자동반복·보급 수령)</strong> 진입만 저빈도·비정형 딜레이로 제한해 사용하세요.</li><li><strong>다음 스텝</strong>: 블루스택 켜신 뒤 <strong>&quot;1단계(점검·알림 전용)&quot;</strong>으로 갈지 <strong>&quot;2단계(누락 오토 숙제 진입 보조 포함)&quot;</strong>로 갈지만 알려주시면, 맥 <code>launchd</code> 2회 스케줄 스크립트와 연결 점검 루틴을 바로 짜드리겠습니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
