@@ -297,12 +297,31 @@
 
   function resolveTabFromHash() {
     const raw = window.location.hash.replace(/^#/, '').trim();
+    if (raw === 'interior-planb') return { tab: 'interior', section: 'planb' };
     if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
     if (['wishlist-brands', 'wishlist-apparel', 'wishlist-general', 'wishlist-washing-guide'].includes(raw)) {
       return { tab: 'wishlist', section: raw };
     }
     if (CAMPING_SECTION_HASHES[raw]) return { tab: 'camping', section: raw };
     return { tab: null, section: null };
+  }
+
+  function getActiveWoodPlan() {
+    const presets = DATA.moving.themePresets;
+    if (!presets?.planA?.options || !presets?.planB?.options) return 'planA';
+    const ids = Object.keys(presets.planB.options);
+    let mujiCnt = 0;
+    let planACnt = 0;
+    for (const id of ids) {
+      const item = allMovingItems.find((x) => x.id === id);
+      const opt = item ? optionFor(item, state.moving[id]) : null;
+      if (!opt) continue;
+      if (opt.theme === 'muji') mujiCnt += 1;
+      else if (opt.id === presets.planA.options[id]) planACnt += 1;
+    }
+    if (mujiCnt === ids.length) return 'planB';
+    if (planACnt === ids.length) return 'planA';
+    return 'mixed';
   }
 
   function loadBoardState() {
@@ -814,8 +833,11 @@
     const opt = optionFor(item, saved);
     const canBuy = eligible(item);
     const isSelected = canBuy && saved.selected;
-    const store = item.purchaseChannel || '기타';
+    const store = opt.preferredStore || item.purchaseChannel || '기타';
+    const cardTitle = opt.cardLabel || item.label;
     const img = opt.imageUrl || item.imageUrl || '';
+    const mujiOpts = (item.options || []).filter((o) => o.theme === 'muji');
+    const isMujiActive = opt.theme === 'muji';
 
     let statusText = '후보';
     let statusVar = 'var(--wishlist)';
@@ -890,16 +912,22 @@
       </article>`;
     }
 
-    return `<article class="gear-card${isSelected ? ' is-selected' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
-      ${mediaTileHtml({ img, alt: item.label, category: item.category, badge: store })}
+    return `<article class="gear-card${isSelected ? ' is-selected' : ''}${isMujiActive ? ' is-muji-wood' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({ img, alt: cardTitle, category: item.category, badge: store })}
       <div class="gear-body">
         <div class="gear-title" data-open-domain="moving" data-open-id="${esc(item.id)}">
-          <span>${esc(item.category)}</span>
-          <strong title="${esc(item.label)}">${esc(item.label)}</strong>
+          <span>${esc(item.category)}${isMujiActive ? ' · ☀️ 플랜 B 밝은 나무' : ''}</span>
+          <strong title="${esc(cardTitle)}">${esc(cardTitle)}</strong>
         </div>
         <div class="status-row">
           <span class="status">${esc(statusText)}</span>
-          ${item.options.length > 1 ? `<span class="qty">${item.options.length}옵션</span>` : ''}
+          ${
+            mujiOpts.length
+              ? `<span class="qty ${isMujiActive ? 'is-muji-pill' : ''}">${isMujiActive ? `밝은원목 ${mujiOpts.length}종` : `플랜B 밝은나무 ${mujiOpts.length}종`}</span>`
+              : item.options.length > 1
+                ? `<span class="qty">${item.options.length}옵션</span>`
+                : ''
+          }
         </div>
         <div class="gear-meta">
           <div class="meta-box"><span>가격</span><strong title="${esc(priceTitle)}">${esc(priceCompact)}</strong></div>
@@ -1311,6 +1339,20 @@
       </div>
     </section>`;
 
+    const woodPlan = getActiveWoodPlan();
+    const woodPlanBarHtml = DATA.moving.themePresets
+      ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
+          <div class="wood-plan-copy">
+            <strong>🪵 나무 가구 4종 원목 톤 플랜</strong>
+            <p>서랍장 · 책상 · Q 침대 · 중앙 로우테이블 4종만 전환 · 소파/커튼/러그 등 비원목은 그대로 유지</p>
+          </div>
+          <div class="wood-plan-btns">
+            <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">🌙 플랜 A · 월넛 (4종)</button>
+            <button type="button" class="is-muji ${woodPlan === 'planB' ? 'is-active' : ''}" data-moving-preset="planB">☀️ 플랜 B · 밝은 나무 · 무지 스타일 (4종)</button>
+          </div>
+        </section>`
+      : '';
+
     let list = interiorItems.filter((item) => {
       const saved = state.moving[item.id];
       const opt = optionFor(item, saved);
@@ -1331,7 +1373,7 @@
     });
 
     if (!list.length) {
-      return `${hubHtml}<div class="empty-box"><strong>표시할 인테리어 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
+      return `${hubHtml}${woodPlanBarHtml}<div class="empty-box"><strong>표시할 인테리어 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
     }
 
     const priceOf = (item) => {
@@ -1351,7 +1393,7 @@
         }
         return 0;
       });
-      return `${hubHtml}<section class="section">
+      return `${hubHtml}${woodPlanBarHtml}<section class="section">
         <div class="section-head"><h2>인테리어 큐레이션</h2><p>${list.length}종 표시</p></div>
         <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
       </section>`;
@@ -1387,7 +1429,7 @@
       })
       .join('');
 
-    return `${hubHtml}${sectionsHtml}`;
+    return `${hubHtml}${woodPlanBarHtml}${sectionsHtml}`;
   }
 
   function renderKitchenMain() {
@@ -2019,11 +2061,14 @@
           </div>
           <div class="stat-list">${storeRows}</div>
           ${
-            DATA.moving.themePresets
-              ? `<div class="panel-actions" style="margin-top:10px;">
-                  <button type="button" data-moving-preset="planA" title="어두운 월넛 · 딥그린 플랜 A로 일괄 전환">🌙 플랜 A · 월넛</button>
-                  <button type="button" class="primary" data-moving-preset="planB" title="밝은 무지(MUJI) 내추럴 오크 · 아이보리 플랜 B로 일괄 전환">☀️ 플랜 B · 무지</button>
-                </div>`
+            DATA.moving.themePresets && isInterior
+              ? (() => {
+                  const wp = getActiveWoodPlan();
+                  return `<div class="panel-actions" style="margin-top:10px;">
+                    <button type="button" class="${wp === 'planA' ? 'primary' : ''}" data-moving-preset="planA" title="나무 가구 4종을 기존 월넛 원목으로 전환">🌙 월넛 4종</button>
+                    <button type="button" class="${wp === 'planB' ? 'primary' : ''}" data-moving-preset="planB" title="나무 가구 4종만 밝은 나무(무지 스타일)로 전환">☀️ 밝은나무 4종</button>
+                  </div>`;
+                })()
               : ''
           }
           <div class="grand-mini">
@@ -2555,14 +2600,18 @@
       const noteVal = state.notes[`moving:${item.id}`] || '';
       const statusVar = !canBuy || isSelected ? 'var(--owned)' : item.purchaseWave === 'wave1' ? 'var(--dream)' : 'var(--wishlist)';
 
+      const modalTitle = opt.cardLabel || item.label;
+      const modalStore = opt.preferredStore || item.purchaseChannel || '상품';
+      const hasThumbOpts = item.options.length > 1 && item.options.some((o) => Boolean(o.imageUrl));
+
       $modalContent.innerHTML = `
-        ${modalMediaHtml(opt.imageUrl || item.imageUrl, '', item.label, item.category)}
+        ${modalMediaHtml(opt.imageUrl || item.imageUrl, '', modalTitle, item.category)}
         <div class="modal-body">
           <div class="modal-title">
             <div>
               <span class="status" style="--status-color: ${statusVar}">${esc(!canBuy ? (item.kind === 'owned' ? '보유' : '가족지원') : isSelected ? (item.confirmed ? '확정 · 예산 담김' : '예산 담김') : '후보')}</span>
-              <h2 id="modalTitle">${esc(item.label)}</h2>
-              <p class="modal-subtitle">${esc(item.purchaseChannel || '기타')} · ${esc(item.category)} · ${esc(opt.name)}</p>
+              <h2 id="modalTitle">${esc(modalTitle)}</h2>
+              <p class="modal-subtitle">${esc(modalStore)} · ${esc(item.category)} · ${esc(opt.name)}</p>
             </div>
             <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
           </div>
@@ -2578,21 +2627,43 @@
                 ? `<a class="primary" href="${esc(item.wideGuideHref)}" target="_blank" rel="noopener noreferrer">${esc(item.wideGuideCta || '새 창으로 리서치 가이드 보기 ↗')}</a>`
                 : ''
             }
-            ${buyUrl ? `<a class="${item.wideGuideHref ? '' : 'primary'}" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.purchaseChannel || '상품')} 링크 열기 ↗</a>` : ''}
+            ${buyUrl ? `<a class="${item.wideGuideHref ? '' : 'primary'}" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(opt.buyLinkLabel || `${modalStore} 링크 열기`)} ↗</a>` : ''}
             ${extraLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}
           </div>
 
           ${
-            item.options.length > 1
+            hasThumbOpts
               ? `<div class="modal-block">
-                  <strong class="blk-label">옵션 / 후보 전환 (${item.options.length}개)</strong>
-                  <select data-modal-moving-opt="${esc(item.id)}" style="width:100%;margin-top:4px;">
+                  <strong class="blk-label">원목 톤 / 후보 직접 비교 (${item.options.length}종 · 클릭 시 즉시 전환)</strong>
+                  <div class="opt-thumb-grid">
                     ${item.options
-                      .map((o) => `<option value="${esc(o.id)}" ${o.id === opt.id ? 'selected' : ''}>${esc(o.name)} (${esc(moneyRange(o.priceMin, o.priceMax))})</option>`)
+                      .map((o) => {
+                        const oImg = o.imageUrl || item.imageUrl || '';
+                        const oStore = o.preferredStore || item.purchaseChannel || '';
+                        const oBadge = o.theme === 'muji' ? '☀️ 플랜 B · 밝은 나무' : '🌙 플랜 A · 기존';
+                        const oShip = o.shippingMin === 0 && o.shippingMax === 0 ? '무료배송' : `배송 +${compactKrw(o.shippingMin || 0)}`;
+                        return `<button type="button" class="opt-thumb-card${o.id === opt.id ? ' is-active' : ''}${o.theme === 'muji' ? ' is-muji' : ''}" data-pick-moving-opt="${esc(item.id)}" data-pick-opt-id="${esc(o.id)}">
+                          ${oImg ? `<img src="${esc(oImg)}" alt="${esc(o.cardLabel || o.name)}" loading="lazy" />` : '<div class="opt-thumb-empty"></div>'}
+                          <div class="opt-thumb-info">
+                            <span class="opt-thumb-badge">${oBadge}${oStore ? ` · ${esc(oStore)}` : ''}</span>
+                            <strong>${esc(o.cardLabel || o.name)}</strong>
+                            <small>${esc(moneyRange(o.priceMin, o.priceMax))} · ${esc(oShip)}</small>
+                          </div>
+                        </button>`;
+                      })
                       .join('')}
-                  </select>
+                  </div>
                 </div>`
-              : ''
+              : item.options.length > 1
+                ? `<div class="modal-block">
+                    <strong class="blk-label">옵션 / 후보 전환 (${item.options.length}개)</strong>
+                    <select data-modal-moving-opt="${esc(item.id)}" style="width:100%;margin-top:4px;">
+                      ${item.options
+                        .map((o) => `<option value="${esc(o.id)}" ${o.id === opt.id ? 'selected' : ''}>${esc(o.name)} (${esc(moneyRange(o.priceMin, o.priceMax))})</option>`)
+                        .join('')}
+                    </select>
+                  </div>`
+                : ''
           }
 
           <div class="modal-kv-grid">
@@ -3237,7 +3308,22 @@
       return;
     }
 
-    // Moving / Interior Theme Preset switcher (Plan A Walnut vs Plan B MUJI Natural)
+    // Visual modal option card click (moving / interior)
+    const pickOptBtn = e.target.closest('[data-pick-moving-opt]');
+    if (pickOptBtn) {
+      const itemId = pickOptBtn.dataset.pickMovingOpt;
+      const optId = pickOptBtn.dataset.pickOptId;
+      const item = allMovingItems.find((i) => i.id === itemId);
+      if (item && state.moving[itemId] && item.options.some((o) => o.id === optId)) {
+        state.moving[itemId].optionId = optId;
+        persistBoard();
+        renderAll();
+        if (openModalCtx) openItemModal(openModalCtx.domain, openModalCtx.id);
+      }
+      return;
+    }
+
+    // Moving / Interior Theme Preset switcher (Plan A Walnut vs Plan B MUJI Natural — 4 wood items only)
     const presetBtn = e.target.closest('[data-moving-preset]');
     if (presetBtn) {
       const key = presetBtn.dataset.movingPreset;
@@ -3251,7 +3337,7 @@
         }
         persistBoard();
         renderAll();
-        flashAsideToast(`${preset.label}로 일괄 전환했어요! 각 카드 상세에서 세부 후보도 바꿀 수 있어요.`);
+        flashAsideToast(`${preset.label}로 전환했어요! 각 카드 상세에서 밝은 원목 후보를 사진으로 비교할 수 있어요.`);
       }
       return;
     }
@@ -3537,12 +3623,27 @@
     }
   });
 
+  function applyWoodPresetKey(key) {
+    const preset = DATA.moving.themePresets?.[key];
+    if (!preset?.options) return;
+    for (const [itemId, optId] of Object.entries(preset.options)) {
+      const item = allMovingItems.find((i) => i.id === itemId);
+      if (item && state.moving[itemId] && item.options.some((o) => o.id === optId)) {
+        state.moving[itemId].optionId = optId;
+      }
+    }
+    persistBoard();
+  }
+
   window.addEventListener('hashchange', () => {
     const info = resolveTabFromHash();
+    if (info.section === 'planb') applyWoodPresetKey('planB');
     if (info.tab && info.tab !== state.activeTab) {
       setActiveTab(info.tab, { updateHash: false });
+    } else if (info.section === 'planb') {
+      renderAll();
     }
-    if (info.section) {
+    if (info.section && info.section !== 'planb') {
       document.getElementById(info.section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
@@ -3551,9 +3652,10 @@
   // 13. Initial Mount
   // =========================================================================
   const initHash = resolveTabFromHash();
+  if (initHash.section === 'planb') applyWoodPresetKey('planB');
   syncControlsForTab(state.activeTab);
   renderAll();
-  if (initHash.section) {
+  if (initHash.section && initHash.section !== 'planb') {
     document.getElementById(initHash.section)?.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
 })();

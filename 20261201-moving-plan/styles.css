@@ -2520,3 +2520,170 @@ a.brand-row:hover .brand-row-arrow {
     justify-content: flex-start;
   }
 }
+
+/* =========================================================================
+   Wood Tone Plan Switcher (Plan A Walnut vs Plan B Bright Wood · 4 items)
+   ========================================================================= */
+.wood-plan-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(224, 184, 114, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(224, 184, 114, 0.28);
+}
+
+.wood-plan-copy strong {
+  display: block;
+  font-size: 14px;
+  color: #f3e4c3;
+  letter-spacing: -0.01em;
+}
+
+.wood-plan-copy p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted, #9aa4b2);
+}
+
+.wood-plan-btns {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.wood-plan-btns button {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dbe2ea;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wood-plan-btns button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.wood-plan-btns button.is-active {
+  background: #e6e9ef;
+  color: #0e1014;
+  border-color: #e6e9ef;
+}
+
+.wood-plan-btns button.is-muji.is-active {
+  background: #e4c17a;
+  color: #14110b;
+  border-color: #e4c17a;
+}
+
+.gear-card.is-muji-wood {
+  border-color: rgba(228, 193, 122, 0.42);
+}
+
+.qty.is-muji-pill {
+  background: rgba(228, 193, 122, 0.16);
+  color: #efd192;
+  border-color: rgba(228, 193, 122, 0.35);
+}
+
+.opt-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.opt-thumb-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.opt-thumb-card:hover {
+  border-color: rgba(228, 193, 122, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.opt-thumb-card.is-active {
+  border-color: #e4c17a;
+  background: rgba(228, 193, 122, 0.12);
+}
+
+.opt-thumb-card img,
+.opt-thumb-empty {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #14161a;
+  display: block;
+}
+
+.opt-thumb-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opt-thumb-badge {
+  font-size: 10.5px;
+  color: #e4c17a;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opt-thumb-info strong {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #f0f3f7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.opt-thumb-info small {
+  font-size: 11px;
+  color: var(--ink-muted, #9aa4b2);
+}
+
+@media (max-width: 720px) {
+  .wood-plan-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wood-plan-btns {
+    width: 100%;
+  }
+
+  .wood-plan-btns button {
+    flex: 1 1 0;
+    text-align: center;
+  }
+
+  .opt-thumb-grid {
+    grid-template-columns: 1fr;
+  }
+}
