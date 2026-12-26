@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마블 퓨처파이트 복귀 가이드 | 모드별 필수 영웅 &amp; 최종 템트리</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1a2440;
+      --border: #2a375c;
+      --text: #edf2ff;
+      --muted: #9fb0d9;
+      --accent: #5da9ff;
+      --accent-2: #ff6b6b;
+      --gold: #ffd166;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #061021;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card.hidden { display: none; }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .badge.pvp { color: var(--accent-2); }
+    .badge.gold { color: var(--gold); }
+    .badge.green { color: var(--green); }
+    h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+    li { margin-bottom: 5px; }
+    strong { color: var(--text); }
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 8px;
+    }
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .progress { font-size: 0.88rem; color: var(--green); font-weight: 700; }
+    .reset-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--green); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+    footer {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>마블 퓨처파이트 복귀 가이드</h1>
+      <p>모드별 필수 영웅 · P카드 25% 관통 · 최종 CTP(분노/경쟁/통찰+해방/정복) · 소드 &amp; 엠블럼 체크리스트</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="콘텐츠 모드 필터">
+      <button class="tab active" data-filter="all">전체 보기</button>
+      <button class="tab" data-filter="pve">PvE (WBL/GBR/AB)</button>
+      <button class="tab" data-filter="pvp">PvP (TLB/아더월드)</button>
+      <button class="tab" data-filter="support">필수 서포터</button>
+      <button class="tab" data-filter="gear">CTP · 카드 · 소드 · 엠블럼</button>
+    </div>
+
+    <section class="grid" id="cards">
+      <article class="card" data-cat="pve">
+        <span class="badge">WBL · GBR 핵심</span>
+        <h2>월드 보스 레전드 / 거대 보스 레이드</h2>
+        <ul>
+          <li><strong>우선 목표:</strong> WBL 5클리어 + GBR(도르마무) 일일 파밍으로 T4 재료 수급 루틴 구축</li>
+          <li><strong>범용 T4 딜러:</strong> 토르, 진 그레이, 닥터 스트레인지, 샤론 로저스, 블랙 볼트(시즌), 헐크</li>
+          <li><strong>운영 팁:</strong> 딜러 1명 + 서포터 2명 구성이 딜러 2명보다 안정적·고효율</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="pve">
+        <span class="badge">ABX · ABL 고득점</span>
+        <h2>얼라이언스 배틀 X / L</h2>
+        <ul>
+          <li><strong>핵심 기준:</strong> 요일별 조건(진영/속성/빌런) 충족 + 빠른 스킬 회전 및 분노 발동 효율</li>
+          <li><strong>대표 주력:</strong> 루나 스노우, 고스트 라이더, 매그니토, 토르, 닥터 스트레인지, 로키</li>
+          <li><strong>세팅 포인트:</strong> 치명타율·회피율 최대치 확보 후 <strong>분노</strong> 또는 <strong>경쟁</strong> CTP 적용</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="pvp">
+        <span class="badge pvp">PvP 메타</span>
+        <h2>타임라인 배틀 &amp; 아더월드 배틀</h2>
+        <ul>
+          <li><strong>핵심 딜러/탱커:</strong> 진 그레이, 울버린(전용 아티팩트 필수), 고르 등 생존·부활·무적 관통 메타</li>
+          <li><strong>PvP 서포터:</strong> 콜로서스(피해 감소 패시브) 등 팀 생존력 보강</li>
+          <li><strong>장비 원칙:</strong> PvP 메인 영웅은 <strong>재련 정복(강력/찬란)</strong> 등 재련 CTP 집중 투자</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="support">
+        <span class="badge green">계정 효율 최상</span>
+        <h2>필수 서포터 &amp; 리더</h2>
+        <ul>
+          <li><strong>범용 서포터:</strong> 슈리, 발키리, 닉 퓨리, 필 콜슨, 웨이브, 고스트 팬서, 대즐러</li>
+          <li><strong>서포터 CTP 조합:</strong> 딜러 1 + 서포터 2 덱에서 <strong>통찰 1 + 해방 1</strong>을 각각 착용해 버프 중첩 극대화</li>
+          <li><strong>우선순위:</strong> 딜러 T4 확장과 동시에 T3/초월 서포터 풀을 먼저 확보</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="gear">
+        <span class="badge gold">CTP 최종 템트리</span>
+        <h2>핵심 CTP 배분 기준</h2>
+        <ul>
+          <li><strong>분노:</strong> PvE 최우선 범용 종결 (ABX/ABL/GBR 주력 T4 딜러)</li>
+          <li><strong>경쟁:</strong> T4 육성이 완료된 고득점 경쟁 PvE 딜러 특화</li>
+          <li><strong>통찰 + 해방:</strong> 서포터 2인 체제에서 1개씩 조합해 곱연산 버프 극대화</li>
+          <li><strong>정복:</strong> PvP 최상위 메타용 (반드시 강력/찬란 <strong>재련</strong> 전제)</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="gear">
+        <span class="badge gold">계정 공통 스펙</span>
+        <h2>P카드 25% 관통 · 소드 · 엠블럼</h2>
+        <ul>
+          <li><strong>P카드 관통:</strong> 프리미엄 카드 5장 세공(파란 별)으로 <strong>20% → 25% 관통</strong> 목표 (모든 공격력·쿨감·방무 확보)</li>
+          <li><strong>소드(SWORD):</strong> 색상별 마스터리 세트 효과를 맞춰 전 영웅 공격력·부가 스탯 확장</li>
+          <li><strong>엠블럼:</strong> 수집 및 등급 업그레이드로 누적 스탯 확보 (일일 숙제/이벤트 재화 꾸준 수급)</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="checklist">
+      <div class="checklist-head">
+        <div>
+          <h2 style="margin-bottom:2px;">복귀 진행 체크리스트 (자동 저장)</h2>
+          <div class="progress" id="progressText">0 / 7 완료</div>
+        </div>
+        <button class="reset-btn" id="resetBtn">초기화</button>
+      </div>
+      <div id="checkItems"></div>
+    </section>
+
+    <footer>
+      실시간 최신 티어표 참고: <a href="https://thanosvibs.money" target="_blank" rel="noopener noreferrer">ThanosVibs (thanosvibs.money)</a> · 유니폼은 반드시 할인 기간에만 구매하세요.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mff_return_guide_checks_v1";
+    const TASKS = [
+      "복귀 보상 T3/T4 선택권 및 가이드 퀘스트 수령 확인",
+      "주력 PvE 딜러 1~2명 선정 (최신 유니폼은 할인 기간 구매)",
+      "필수 서포터(슈리·발키리·닉 퓨리·콜슨 등) T3/초월 확보",
+      "P카드 5장 세팅 및 파란 별 세공으로 관통 단계별 상승 (목표 25%)",
+      "주력 딜러 분노/경쟁 CTP · 서포터 통찰+해방 조합 배분",
+      "소드 색상 마스터리 장착 및 일일 엠블럼 재화 파밍 루틴 고정",
+      "WBL 5회 + GBR(도르마무) + ABX/ABL 일일 숙제 루틴 정착"
+    ];
+
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.querySelectorAll(".card");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const filter = tab.dataset.filter;
+        cards.forEach(c => {
+          c.classList.toggle("hidden", filter !== "all" && c.dataset.cat !== filter);
+        });
+      });
+    });
+
+    const loadState = () => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    };
+    const saveState = (state) => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    };
+
+    const container = document.getElementById("checkItems");
+    const progressText = document.getElementById("progressText");
+    let state = loadState();
+
+    function renderChecks() {
+      container.innerHTML = "";
+      let doneCount = 0;
+      TASKS.forEach((label, idx) => {
+        const checked = Boolean(state[idx]);
+        if (checked) doneCount++;
+        const row = document.createElement("label");
+        row.className = "check-item" + (checked ? " done" : "");
+        row.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${label}</span>`;
+        row.querySelector("input").addEventListener("change", (e) => {
+          state[idx] = e.target.checked;
+          saveState(state);
+          renderChecks();
+        });
+        container.appendChild(row);
+      });
+      progressText.textContent = `${doneCount} / ${TASKS.length} 완료`;
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = {};
+      saveState(state);
+      renderChecks();
+    });
+
+    renderChecks();
+  </script>
+</body>
+</html>
