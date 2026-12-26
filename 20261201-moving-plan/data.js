@@ -80,18 +80,54 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "완조립·지정일X"
           },
           {
+            "id": "englander-mystic-1200-oak",
+            "theme": "muji",
+            "cardLabel": "잉글랜더 미스틱 템바보드 1200 6단 서랍장 · 소프트 오크 (국내제작)",
+            "name": "[플랜B · 소프트 오크 통일 · 국내제작] 잉글랜더 미스틱 템바보드 1200 6단 와이드 서랍장 · 오크",
+            "priceMin": 169000,
+            "priceMax": 169000,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "dimensions": "W1200 × D400 × H780mm급 · 6단 와이드 · 대한민국 제작 · 템바보드 소프트 오크",
+            "fitGuide": "큰방 왼벽(250cm)에 1200 서랍장 + 1200 책상 = 총폭 240cm 일치. 리프트업 테이블(잉글랜더 댄디 오크)과 동일 브랜드·동일 소프트 오크 시트지이며, 포스리빙 레만 오크 책상·하포스 오크 침대와 노란끼 없는 담백한 밝은 오크 톤으로 4종 전체 일관성 유지.",
+            "purchaseNote": "제조국 대한민국 · 리뷰 400개 검증. 옵션에서 반드시 [오크] 컬러 선택(화이트 아님).",
+            "priceNote": "오늘의집 169,000원 + 착불 20,000원 = 189,000원 (리뷰 400개 · 2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/1017813",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-chest-englander-oak.jpg",
+            "imageLabel": "잉글랜더 미스틱 템바보드 1200 6단 와이드 서랍장 오크 실물 사진",
+            "links": [
+              {
+                "label": "오늘의집 잉글랜더 미스틱 1200 오크",
+                "url": "https://store.ohou.se/goods/1017813"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 · 잉글랜더 (국내제작 · 오크)",
+                "url": "https://store.ohou.se/goods/1017813",
+                "price": 169000,
+                "shipping": 20000,
+                "delivered": 189000,
+                "verified": true,
+                "statusLabel": "2026-12-26 라이브 확인 · 국내제작 · 리뷰 400"
+              }
+            ]
+          },
+          {
             "id": "monotica-shiny-1200-natural",
             "theme": "muji",
-            "cardLabel": "모노티카홈 샤이니 E0 템바보드 1200 6단 서랍장 (내추럴 오크)",
-            "name": "[플랜B · 밝은 오크 추천] 모노티카홈 샤이니 E0 템바보드 1200 6단 서랍장 · 내추럴 오크",
+            "cardLabel": "모노티카홈 샤이니 E0 템바보드 1200 6단 서랍장 · 내추럴 오크",
+            "name": "[플랜B · 동일 소프트 오크 가성비] 모노티카홈 샤이니 E0 템바보드 1200 6단 서랍장 · 내추럴 오크",
             "priceMin": 139500,
             "priceMax": 139500,
             "shippingMin": 20000,
             "shippingMax": 20000,
-            "dimensions": "W1200 × D400 × H780mm급 · E0 등급 · 6단 와이드 (기존 네시노 1200과 가로 폭 동일)",
-            "fitGuide": "큰방 왼벽(가용 250cm)에 1200 서랍장 + 1200 책상 = 총폭 240cm 동일 유지. 밝은 오크 템바보드 전면으로 무지 스타일 원목 무드 완성.",
-            "purchaseNote": "오늘의집 실판매 검증(2026-12-26). 기존 네시노 제나 1200은 화이트/블랙/월넛만 판매해 내추럴 오크 컬러가 없어 동일 1200 6단 밝은 오크 실상품으로 선정. 거울 제외 단품 선택.",
-            "priceNote": "오늘의집 139,500원 + 착불 화물배송 20,000원 = 159,500원 (리뷰 37개 · 2026-12-26 라이브 확인)",
+            "dimensions": "W1200 × D400 × H780mm급 · E0 등급 · 6단 와이드 · 볼레일 서랍",
+            "fitGuide": "잉글랜더 미스틱과 거의 동일한 차분한 내추럴 오크 템바보드 톤으로 3만 원 절감 가능. 큰방 왼벽 1200+1200=240cm 동일 유지.",
+            "purchaseNote": "옵션에서 거울 제외 1200 6단 서랍장 · 내추럴 오크 선택.",
+            "priceNote": "오늘의집 139,500원 + 착불 20,000원 = 159,500원 (리뷰 37개 · 2026-12-26 라이브 확인)",
             "buyUrl": "https://store.ohou.se/goods/1916150",
             "preferredStore": "오늘의집",
             "buyLinkLabel": "오늘의집 상품 열기",
@@ -99,7 +135,7 @@ window.ZZEE_HOME_DATA = {
             "imageLabel": "모노티카홈 샤이니 E0 템바보드 1200 6단 서랍장 내추럴 오크 실물 사진",
             "links": [
               {
-                "label": "오늘의집 모노티카홈 샤이니 1200 6단",
+                "label": "오늘의집 모노티카홈 샤이니 1200",
                 "url": "https://store.ohou.se/goods/1916150"
               }
             ],
@@ -116,74 +152,38 @@ window.ZZEE_HOME_DATA = {
             ]
           },
           {
-            "id": "samick-biglarge-1200-oak",
+            "id": "posliving-duo-1200-maple",
             "theme": "muji",
-            "cardLabel": "삼익가구 빅라지 1200 6단 광폭 와이드 서랍장 (오크/화이트)",
-            "name": "[플랜B · 광폭 1200] 삼익가구 빅라지 1200 6단 광폭 와이드 서랍장 · 내추럴 오크",
-            "priceMin": 199000,
-            "priceMax": 199000,
-            "shippingMin": 25000,
-            "shippingMax": 25000,
-            "dimensions": "W1200 × 6단 광폭 와이드 (오크 우드 바디 + 화이트 서랍 전면)",
-            "fitGuide": "큰방 왼벽 1200mm 슬롯에 딱 맞으며 밝은 오크 프레임+화이트 전면으로 벽면이 넓어 보이는 무지 감성.",
-            "purchaseNote": "브랜드 AS가 강점인 삼익가구 1200 6단 광폭 라인업. 착불 25,000원(지역별 차등).",
-            "priceNote": "오늘의집 199,000원 + 착불 25,000원 = 224,000원 (2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/1547278",
+            "cardLabel": "포스리빙 듀오 속깊은 1200 서랍장 · 메이플+화이트 (책상 동일브랜드 · 국내제작)",
+            "name": "[플랜B · 책상과 100% 동일 브랜드 · 국내제작] 포스리빙 듀오 광폭 1200 서랍장 · 메이플+화이트",
+            "priceMin": 119000,
+            "priceMax": 139000,
+            "shippingMin": 17000,
+            "shippingMax": 20000,
+            "dimensions": "W1200 광폭 · 대한민국 제작 · 포스리빙 레만 책상과 동일 브랜드 공장 생산",
+            "fitGuide": "포스리빙 레만 1200 책상과 브랜드·공장을 100% 맞추고 싶을 때 선택하는 화이트+밝은 메이플 상판·측판 투톤 서랍장.",
+            "purchaseNote": "제조국 대한민국. 옵션에서 1200 광폭 3단/4단 선택.",
+            "priceNote": "오늘의집 85,900원~(1200 기준 약 11.9~13.9만) + 착불 17,000원 (2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/4135926",
             "preferredStore": "오늘의집",
             "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-chest-samick-oak.jpg",
-            "imageLabel": "삼익가구 빅라지 1200 6단 광폭 와이드 서랍장 오크 실물 사진",
+            "imageUrl": "./assets/moving/wood-chest-posliving-maple.jpg",
+            "imageLabel": "포스리빙 듀오 1200 서랍장 메이플+화이트 실물 사진",
             "links": [
               {
-                "label": "오늘의집 삼익가구 빅라지 1200 6단",
-                "url": "https://store.ohou.se/goods/1547278"
+                "label": "오늘의집 포스리빙 듀오 1200 서랍장",
+                "url": "https://store.ohou.se/goods/4135926"
               }
             ],
             "offers": [
               {
-                "seller": "오늘의집 · 삼익가구",
-                "url": "https://store.ohou.se/goods/1547278",
-                "price": 199000,
-                "shipping": 25000,
-                "delivered": 224000,
+                "seller": "오늘의집 · 포스리빙 (국내제작)",
+                "url": "https://store.ohou.se/goods/4135926",
+                "price": 129000,
+                "shipping": 17000,
+                "delivered": 146000,
                 "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 착불 2.5만"
-              }
-            ]
-          },
-          {
-            "id": "dameum-rubberwood-1200-chest",
-            "theme": "muji",
-            "cardLabel": "담음가구 고무나무 원목 1200 6단 와이드 서랍장 (내추럴 원목)",
-            "name": "[플랜B · 천연 고무나무 원목] 담음가구 고무나무 원목 1200 6단 와이드 서랍장",
-            "priceMin": 245000,
-            "priceMax": 245000,
-            "shippingMin": 25000,
-            "shippingMax": 25000,
-            "dimensions": "W1200 와이드 · 6단 서랍 · 천연 고무나무 원목 (무늬목/LPM 아님)",
-            "fitGuide": "침대·책상까지 고무나무 원목으로 질감을 통일하고 싶을 때 선택하는 천연 원목 1200 서랍장.",
-            "purchaseNote": "옵션에서 1200 6단 와이드 선택. 착불 화물배송 25,000원.",
-            "priceNote": "오늘의집 245,000원 + 착불 25,000원 = 270,000원 (2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/4391557",
-            "preferredStore": "오늘의집",
-            "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-chest-dameum-rubberwood.jpg",
-            "imageLabel": "담음가구 고무나무 원목 1200 6단 와이드 서랍장 실물 사진",
-            "links": [
-              {
-                "label": "오늘의집 담음가구 고무나무 원목 1200",
-                "url": "https://store.ohou.se/goods/4391557"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "오늘의집 · 담음가구",
-                "url": "https://store.ohou.se/goods/4391557",
-                "price": 245000,
-                "shipping": 25000,
-                "delivered": 270000,
-                "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 착불 2.5만"
+                "statusLabel": "2026-12-26 라이브 확인 · 국내제작"
               }
             ]
           }
@@ -274,23 +274,95 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "DIY 자가조립"
           },
           {
+            "id": "posliving-leman-1200-oak-basic",
+            "theme": "muji",
+            "cardLabel": "포스리빙 레만 1200×600 오피스 책상 · 소프트 오크 (국내제작)",
+            "name": "[플랜B · 소프트 오크 통일 · 국내제작] 포스리빙 레만 1200×600 국내생산 일자형 책상 · 오크+블랙(또는 화이트)",
+            "priceMin": 113000,
+            "priceMax": 125000,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "dimensions": "W1200 × D600 × H720~730mm · 대한민국 제작 · LPM 소프트 오크 상판 + 스틸 프레임",
+            "fitGuide": "바로 옆에 붙는 잉글랜더 미스틱 / 모노티카홈 1200 서랍장과 색이 튀지 않는 동일한 차분한 소프트 오크 상판! 블랙 프레임 선택 시 기존 블랙 타공판·드레스룸과 자연스럽게 이어짐(화이트 프레임 선택 가능).",
+            "purchaseNote": "제조국 대한민국. 옵션에서 [1200×600 / 오크(우드) 상판 + 블랙 또는 화이트 프레임] 선택.",
+            "priceNote": "오늘의집 113,000원~(1200×600 기준) + 착불 20,000원 = 약 133,000원 (2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/3950015",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-desk-posliving-oak-black.jpg",
+            "imageLabel": "포스리빙 레만 1200 국내생산 책상 소프트 오크+블랙프레임 실물 사진",
+            "links": [
+              {
+                "label": "오늘의집 포스리빙 레만 1200 기본형",
+                "url": "https://store.ohou.se/goods/3950015"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 · 포스리빙 (국내제작)",
+                "url": "https://store.ohou.se/goods/3950015",
+                "price": 113000,
+                "shipping": 20000,
+                "delivered": 133000,
+                "verified": true,
+                "statusLabel": "2026-12-26 라이브 확인 · 국내제작"
+              }
+            ]
+          },
+          {
+            "id": "posliving-leman-1200-oak-1tier",
+            "theme": "muji",
+            "cardLabel": "포스리빙 레만 1200 낮은 1단 선반 책상 · 소프트 오크 (국내제작)",
+            "name": "[플랜B · 1단 모니터선반 일체 · 국내제작] 포스리빙 레만 1200 낮은 1단 선반 책상 · 오크",
+            "priceMin": 147000,
+            "priceMax": 159000,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "dimensions": "W1200 × D600 · 상단 1단 선반 일체형 · 대한민국 제작 · 동일 소프트 오크 LPM",
+            "fitGuide": "포스리빙 레만 기본형과 100% 동일한 소프트 오크 상판에 1단 모니터/소품 선반이 추가된 국내생산 모델.",
+            "purchaseNote": "제조국 대한민국. 모니터암을 클램프 장착할 경우 뒤쪽 선반 간섭 여부를 확인 후 선택(모니터암 쓰면 기본형 3950015 권장).",
+            "priceNote": "오늘의집 147,000원 + 착불 20,000원 = 167,000원 (2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/3950543",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-desk-posliving-oak-shelf.jpg",
+            "imageLabel": "포스리빙 레만 1200 낮은 1단 선반 책상 소프트 오크 실물 사진",
+            "links": [
+              {
+                "label": "오늘의집 포스리빙 레만 1200 1단선반",
+                "url": "https://store.ohou.se/goods/3950543"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 · 포스리빙 (국내제작)",
+                "url": "https://store.ohou.se/goods/3950543",
+                "price": 147000,
+                "shipping": 20000,
+                "delivered": 167000,
+                "verified": true,
+                "statusLabel": "2026-12-26 라이브 확인 · 국내제작"
+              }
+            ]
+          },
+          {
             "id": "allso-workit-1200-oak",
             "theme": "muji",
-            "cardLabel": "올쏘퍼니처 워킷 1200+2단책장 책상 (밝은 오크)",
-            "name": "[플랜B · 동일규격 100%] 올쏘퍼니처 워킷 1200 책상 + 결합 2단 책장 · 오크 (30T)",
+            "cardLabel": "올쏘퍼니처 워킷 1200+2단책장 책상 · 밝은 오크 (동일규격)",
+            "name": "[플랜B · 기존 2단책장 구조 유지] 올쏘퍼니처 워킷 1200 책상 + 결합 2단 책장 · 오크 (30T)",
             "priceMin": 79900,
             "priceMax": 84900,
             "shippingMin": 25000,
             "shippingMax": 25000,
-            "dimensions": "1200 × 600 × H725mm · 30T LPM 상판 · 결합 2단 책장(600×250×695) · 기존 월넛과 치수 100% 동일",
-            "fitGuide": "큰방 왼벽 250cm에 1200 서랍장 + 워킷 1200 오크 = 총폭 240cm 완벽 일치. 모니터암 클램프 강성(30T)까지 그대로 유지하면서 컬러만 밝은 오크로 전환.",
-            "purchaseNote": "기존 오늘의집 3855716 동일 상품에서 옵션 [1200책상세트 / 오크] 선택! 쿠폰가 79,900원 / 특가 84,900원.",
+            "dimensions": "1200 × 600 × H725mm · 30T LPM · 결합 2단 책장(600×250×695) · 기존 월넛과 치수 100% 동일",
+            "fitGuide": "기존 월넛 워킷의 결합 2단 책장 구조를 그대로 유지하고 싶을 때 선택. 단, 오크 시트가 포스리빙/잉글랜더 대비 살짝 따뜻해 나란히 둘 서랍장과 톤 차이를 감안해야 함.",
+            "purchaseNote": "오늘의집 3855716에서 [1200책상세트 / 오크] 선택. 쿠폰가 79,900원.",
             "priceNote": "오늘의집 79,900~84,900원 + 착불 25,000원 = 104,900~109,900원 (리뷰 210개 · 2026-12-26 라이브 확인)",
             "buyUrl": "https://store.ohou.se/goods/3855716",
             "preferredStore": "오늘의집",
             "buyLinkLabel": "오늘의집 상품 열기",
             "imageUrl": "./assets/moving/wood-desk-workit-oak.jpg",
-            "imageLabel": "올쏘퍼니처 워킷 1200 책상 + 2단 책장 오크 실물 사진",
+            "imageLabel": "올쏘퍼니처 워킷 1200+2단책장 책상 오크 실물 사진",
             "links": [
               {
                 "label": "오늘의집 올쏘 워킷 1200 오크",
@@ -299,85 +371,13 @@ window.ZZEE_HOME_DATA = {
             ],
             "offers": [
               {
-                "seller": "오늘의집 · 올쏘퍼니처 (1200책상세트/오크)",
+                "seller": "오늘의집 · 올쏘퍼니처 (1200 오크)",
                 "url": "https://store.ohou.se/goods/3855716",
                 "price": 84900,
                 "shipping": 25000,
                 "delivered": 109900,
                 "verified": true,
                 "statusLabel": "2026-12-26 라이브 확인 · 쿠폰가 79,900원"
-              }
-            ]
-          },
-          {
-            "id": "bestliving-alvin-1200-natural",
-            "theme": "muji",
-            "cardLabel": "베스트리빙 앨빈 고무나무 원목 1200 책상 (내추럴)",
-            "name": "[플랜B · 가성비 고무나무 원목] 베스트리빙 앨빈 고무나무 원목 컴퓨터 책상 1200 · 내추럴",
-            "priceMin": 63020,
-            "priceMax": 89000,
-            "shippingMin": 17000,
-            "shippingMax": 17000,
-            "dimensions": "W1200 × D600~700 × H730mm · 천연 고무나무 원목 프레임 (내추럴/화이트 상판 선택)",
-            "fitGuide": "2단 책장 없이 깔끔한 4발 무지 원목 테이블 감성을 원할 때 추천. 리뷰 2,659개 검증 가성비 원목 데스크.",
-            "purchaseNote": "옵션에서 1200 사이즈 + 내추럴(원목/화이트) 컬러 선택. 착불 17,000원.",
-            "priceNote": "오늘의집 63,020~89,000원 + 착불 17,000원 (리뷰 2,659개 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/2220898",
-            "preferredStore": "오늘의집",
-            "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-desk-alvin-rubberwood.jpg",
-            "imageLabel": "베스트리빙 앨빈 고무나무 원목 1200 책상 내추럴 실물 사진",
-            "links": [
-              {
-                "label": "오늘의집 베스트리빙 앨빈 1200 원목",
-                "url": "https://store.ohou.se/goods/2220898"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "오늘의집 · 베스트리빙",
-                "url": "https://store.ohou.se/goods/2220898",
-                "price": 68500,
-                "shipping": 17000,
-                "delivered": 85500,
-                "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 리뷰 2,659개"
-              }
-            ]
-          },
-          {
-            "id": "muji-rubberwood-table-120",
-            "theme": "muji",
-            "cardLabel": "무인양품 고무나무 목제 테이블 120×70 (내추럴 원목)",
-            "name": "[플랜B · 무인양품 정품] 무인양품 고무나무 목제 테이블 120×70cm · 내추럴",
-            "priceMin": 349000,
-            "priceMax": 349000,
-            "shippingMin": 0,
-            "shippingMax": 30000,
-            "dimensions": "W1200 × D700 × H720mm · 천연 고무나무 원목 · 둥근 다리 시그니처 디자인",
-            "fitGuide": "무지(MUJI) 정통 120cm 원목 테이블 기준 모델. 깊이 700mm로 워킷(600mm)보다 10cm 여유로움.",
-            "purchaseNote": "무인양품 공식 온라인스토어(mujikorea.co.kr) 실시간 판매 중. 대형 가구 배송비 별도 확인.",
-            "priceNote": "무인양품 코리아 공식 349,000원 (평점 4.8 · 리뷰 25개 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://mujikorea.co.kr/products/search?keyword=%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4+%EB%AA%A9%EC%A0%9C+%ED%85%8C%EC%9D%B4%EB%B8%94+120",
-            "preferredStore": "무인양품",
-            "buyLinkLabel": "무인양품 공식몰 열기",
-            "imageUrl": "./assets/moving/wood-desk-muji-120.jpg",
-            "imageLabel": "무인양품 고무나무 목제 테이블 120×70 공식 사진",
-            "links": [
-              {
-                "label": "무인양품 고무나무 목제 테이블 120",
-                "url": "https://mujikorea.co.kr/products/search?keyword=%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4+%EB%AA%A9%EC%A0%9C+%ED%85%8C%EC%9D%B4%EB%B8%94+120"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "무인양품 공식 온라인스토어",
-                "url": "https://mujikorea.co.kr/products/search?keyword=%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4+%EB%AA%A9%EC%A0%9C+%ED%85%8C%EC%9D%B4%EB%B8%94+120",
-                "price": 349000,
-                "shipping": 0,
-                "delivered": 349000,
-                "verified": true,
-                "statusLabel": "2026-12-26 공식몰 라이브 확인"
               }
             ]
           }
@@ -550,110 +550,74 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "비번공유 설치 O"
           },
           {
-            "id": "ortho-bailey-q-natural",
+            "id": "hapos-unity-q-rail-oak",
             "theme": "muji",
-            "cardLabel": "올쏘퍼니처 베일리 SE0 고무나무 원목 침대프레임 Q (내추럴)",
-            "name": "[플랜B · 밝은 원목 추천 · 무배] 올쏘퍼니처 베일리 SE0 고무나무 원목 침대프레임 Q · 내추럴",
-            "priceMin": 239000,
-            "priceMax": 259000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "dimensions": "Q (에이스 CA LQ 1500×2000 매트리스 호환) · SE0 등급 천연 고무나무 원목 · 하부 오픈형",
-            "fitGuide": "기존 보니타 Q(26만+배송4.5만=30.5만)보다 저렴하면서 무료배송 + 진짜 SE0 밝은 고무나무 원목! 하부가 뚫려 있어 원룸이 훨씬 넓어 보이고 로봇청소기 진입 가능.",
-            "purchaseNote": "오늘의집 단독 특가 · 옵션에서 반드시 [Q 퀸 / 내추럴(밝은 원목)] 선택 (월넛과 혼동 주의).",
-            "priceNote": "오늘의집 259,000원(쿠폰가 239,000원) · 무료배송 (리뷰 631개 · 평점 4.8 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/2939340",
-            "preferredStore": "오늘의집",
-            "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-bed-bailey-natural.jpg",
-            "imageLabel": "올쏘퍼니처 베일리 SE0 고무나무 원목 침대프레임 Q 내추럴 실물 사진",
-            "links": [
-              {
-                "label": "오늘의집 올쏘 베일리 고무나무 Q",
-                "url": "https://store.ohou.se/goods/2939340"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "오늘의집 · 올쏘퍼니처 (Q 내추럴)",
-                "url": "https://store.ohou.se/goods/2939340",
-                "price": 259000,
-                "shipping": 0,
-                "delivered": 259000,
-                "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 쿠폰가 23.9만 무배"
-              }
-            ]
-          },
-          {
-            "id": "wellfurniture-bray-q-natural",
-            "theme": "muji",
-            "cardLabel": "웰퍼니쳐 브레이 고무나무 무소음 평상형 침대 Q (내추럴)",
-            "name": "[플랜B · 살대헤드 무지 감성 · 무배] 웰퍼니쳐 브레이 고무나무 무소음 평상형 침대 프레임 Q · 내추럴",
-            "priceMin": 259000,
-            "priceMax": 259000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "dimensions": "Q (1500×2000 호환) · 천연 고무나무 원목 · 2중 지지대 무소음 평상형 · 살대 헤드보드",
-            "fitGuide": "세로 살대 헤드보드가 무지/북유럽 원목 침실 무드를 가장 잘 살려주며, 2중 중앙 지지대로 25cm 하드 매트리스도 삐걱임 없이 지지.",
-            "purchaseNote": "옵션에서 [Q 퀸 / 내추럴] 선택. 오늘의집 무료배송.",
-            "priceNote": "오늘의집 259,000원 · 무료배송 (리뷰 650개 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/1860300",
-            "preferredStore": "오늘의집",
-            "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-bed-bray-natural.jpg",
-            "imageLabel": "웰퍼니쳐 브레이 고무나무 원목 침대 프레임 Q 내추럴 실물 사진",
-            "links": [
-              {
-                "label": "오늘의집 웰퍼니쳐 브레이 고무나무 Q",
-                "url": "https://store.ohou.se/goods/1860300"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "오늘의집 · 웰퍼니쳐 (Q 내추럴)",
-                "url": "https://store.ohou.se/goods/1860300",
-                "price": 259000,
-                "shipping": 0,
-                "delivered": 259000,
-                "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 무료배송"
-              }
-            ]
-          },
-          {
-            "id": "muji-rubberwood-bed-q",
-            "theme": "muji",
-            "cardLabel": "무인양품 고무나무 침대 프레임 Q (내추럴 원목)",
-            "name": "[플랜B · 무인양품 정품] 무인양품 고무나무 침대 프레임 Q · 내추럴",
-            "priceMin": 499000,
-            "priceMax": 499000,
-            "shippingMin": 0,
+            "cardLabel": "하포스 유니티 E0 3단 볼레일 통서랍 LED 헤드 Q · 오크 (국내생산)",
+            "name": "[플랜B · 국내생산 · 3단 볼레일 진짜서랍 · LED헤드] 하포스침대 유니티 E0 통서랍 Q · 내추럴 오크",
+            "priceMin": 235600,
+            "priceMax": 285000,
+            "shippingMin": 40000,
             "shippingMax": 40000,
-            "dimensions": "Q (무인양품 규격 · 에이스 LQ 1500×2000 대비 실측 내경 확인 권장) · 고무나무 원목 갈빗살",
-            "fitGuide": "정통 무인양품 원목 침대 프레임 기준 모델. 군더더기 없는 직선형 프레임 + 하부 수납박스 확장 가능.",
-            "purchaseNote": "무인양품 코리아 공식몰 실시간 판매 중(떡갈나무 Q는 599,000원). 국내 퀸 1500×2000 매트리스 호환 치수 확인 필요.",
-            "priceNote": "무인양품 코리아 공식 499,000원 (평점 5.0 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://mujikorea.co.kr/products/search?keyword=%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4+%EC%B9%A8%EB%8C%80+%ED%94%84%EB%A0%88%EC%9E%84",
-            "preferredStore": "무인양품",
-            "buyLinkLabel": "무인양품 공식몰 열기",
-            "imageUrl": "./assets/moving/wood-bed-muji-q.jpg",
-            "imageLabel": "무인양품 고무나무 침대 프레임 Q 공식 사진",
+            "dimensions": "Q (1500×2000 호환) · 국내생산 E0 · 본체 일체형 3단 금속 볼레일 통서랍 + 반대편 벙커수납 + LED 수납헤드",
+            "fitGuide": "바닥에 바퀴로 굴리는 서랍이 아닌, 프레임 본체에 고정된 3단 금속 볼레일 진짜 서랍! 노란끼 없는 차분한 소프트 오크 톤이라 잉글랜더 서랍장·포스리빙 책상·리프트업 테이블과 방 전체 색감이 완벽히 통일됨.",
+            "purchaseNote": "국내생산 주문제작 · 리뷰 697개. 옵션에서 반드시 [Q 퀸 / 프레임 단품(매트 제외) / 오크(내추럴)] 선택!",
+            "priceNote": "오늘의집 235,600원~(Q 옵션 기준 약 25~28.5만) + 착불 40,000원 (리뷰 697개 · 2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/1082931",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-bed-hapos-unity-oak.jpg",
+            "imageLabel": "하포스침대 국내생산 유니티 3단 레일 통서랍 LED 헤드 Q 오크 실물 사진",
             "links": [
               {
-                "label": "무인양품 고무나무 침대 프레임 Q",
-                "url": "https://mujikorea.co.kr/products/search?keyword=%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4+%EC%B9%A8%EB%8C%80+%ED%94%84%EB%A0%88%EC%9E%84"
+                "label": "오늘의집 하포스 유니티 LED 레일서랍 Q",
+                "url": "https://store.ohou.se/goods/1082931"
               }
             ],
             "offers": [
               {
-                "seller": "무인양품 공식 온라인스토어",
-                "url": "https://mujikorea.co.kr/products/search?keyword=%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4+%EC%B9%A8%EB%8C%80+%ED%94%84%EB%A0%88%EC%9E%84",
-                "price": 499000,
-                "shipping": 0,
-                "delivered": 499000,
+                "seller": "오늘의집 · 하포스침대 (국내생산 · 3단 볼레일)",
+                "url": "https://store.ohou.se/goods/1082931",
+                "price": 259000,
+                "shipping": 40000,
+                "delivered": 299000,
                 "verified": true,
-                "statusLabel": "2026-12-26 공식몰 라이브 확인"
+                "statusLabel": "2026-12-26 라이브 확인 · 국내생산 · 리뷰 697"
+              }
+            ]
+          },
+          {
+            "id": "hapos-lino-q-rail-oak",
+            "theme": "muji",
+            "cardLabel": "하포스 리노 E0 무헤드 3단 볼레일 통서랍 Q · 오크 (국내생산)",
+            "name": "[플랜B · 국내생산 · 3단 볼레일 진짜서랍 · 무헤드] 하포스침대 리노 E0 통서랍 Q · 내추럴 오크",
+            "priceMin": 150100,
+            "priceMax": 210000,
+            "shippingMin": 40000,
+            "shippingMax": 40000,
+            "dimensions": "Q (1500×2000 호환) · 국내생산 E0 · 3단 금속 볼레일 진짜 통서랍 3칸 + 반대편 대형 벙커수납 · 무헤드",
+            "fitGuide": "유니티와 동일한 하포스 국내생산 3단 금속 볼레일 진짜 서랍 + 동일한 소프트 오크 톤! 헤드가 없어 방이 더 넓고 미니멀한 무지 감성을 살릴 수 있으며 가격도 7~8만 원 절약.",
+            "purchaseNote": "국내생산 · 리뷰 2,903개 검증(실물 3단 금속 볼레일 사진 확인 완료). 옵션에서 [Q 퀸 / 프레임 단품 / 오크] 선택!",
+            "priceNote": "오늘의집 150,100원~(Q 옵션 기준 약 18~21만) + 착불 40,000원 (리뷰 2,903개 · 2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/327680",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-bed-hapos-lino-oak.jpg",
+            "imageLabel": "하포스침대 국내생산 리노 무헤드 3단 볼레일 통서랍 Q 오크 실물 사진",
+            "links": [
+              {
+                "label": "오늘의집 하포스 리노 무헤드 3단레일 Q",
+                "url": "https://store.ohou.se/goods/327680"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 · 하포스침대 (국내생산 · 3단 볼레일)",
+                "url": "https://store.ohou.se/goods/327680",
+                "price": 195000,
+                "shipping": 40000,
+                "delivered": 235000,
+                "verified": true,
+                "statusLabel": "2026-12-26 라이브 확인 · 국내생산 · 리뷰 2,903"
               }
             ]
           }
@@ -1111,23 +1075,95 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "문앞 수령 O"
           },
           {
+            "id": "englander-dandy-lift-1200-oak",
+            "theme": "muji",
+            "cardLabel": "잉글랜더 댄디 LPM 리프트업 테이블 1200 · 소프트 오크 (서랍장 동일브랜드)",
+            "name": "[플랜B · 리프트업 높이조절 · 서랍장 동색] 잉글랜더 댄디 LPM 리프트업 소파·좌식 테이블 1200 · 오크",
+            "priceMin": 59900,
+            "priceMax": 59900,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "dimensions": "W1200 × D600 × H380mm(닫힘/좌식) → 리프트업 시 약 H530mm(소파 작업·식사) · 내부 숨김 수납함",
+            "fitGuide": "평소엔 앉은뱅이 로우테이블로, 노트북·식사할 땐 상판을 들어 올려 소파 높이로 바로 전환! 서랍장(잉글랜더 미스틱 오크)과 100% 동일 브랜드·동일 소프트 오크 톤이라 색감 이질감 ZERO.",
+            "purchaseNote": "오늘의집 단독 특가 · 리뷰 2,672개 검증. 옵션에서 반드시 [오크] 선택(월넛/화이트 아님!).",
+            "priceNote": "오늘의집 59,900원 + 착불 20,000원 = 79,900원 (리뷰 2,672개 · 2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/385740",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-table-englander-lift-oak.jpg",
+            "imageLabel": "잉글랜더 댄디 LPM 리프트업 테이블 1200 오크 실물 사진",
+            "links": [
+              {
+                "label": "오늘의집 잉글랜더 댄디 리프트업 1200 오크",
+                "url": "https://store.ohou.se/goods/385740"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 · 잉글랜더 (오크)",
+                "url": "https://store.ohou.se/goods/385740",
+                "price": 59900,
+                "shipping": 20000,
+                "delivered": 79900,
+                "verified": true,
+                "statusLabel": "2026-12-26 라이브 확인 · 리뷰 2,672"
+              }
+            ]
+          },
+          {
+            "id": "wansoganso-lift-800-oak",
+            "theme": "muji",
+            "cardLabel": "완소간소 트랜스포머 리프트업 테이블 800/1200 · 오크 (국내제작)",
+            "name": "[플랜B · 800 컴팩트 리프트업 · 국내제작] 완소간소 트랜스포머 거실 리프트업 테이블 800/1200 · 오크",
+            "priceMin": 109000,
+            "priceMax": 129000,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "dimensions": "W800(컴팩트) / W1200 선택 · 대한민국 제작 · 리프트업 높이조절 + 하부 대형 숨김 수납",
+            "fitGuide": "120cm 소파 앞에 1200 테이블이 다소 크다고 느껴지면 컴팩트한 800 폭을 고를 수 있는 국내제작 리프트업 테이블. 소프트 오크 상판 + 템바 바디.",
+            "purchaseNote": "제조국 대한민국 · 리뷰 687개. 옵션에서 [800 또는 1200 / 내추럴 오크] 선택.",
+            "priceNote": "오늘의집 109,000원~(800 기준) + 착불 20,000원 = 129,000원 (리뷰 687개 · 2026-12-26 라이브 확인)",
+            "buyUrl": "https://store.ohou.se/goods/1271849",
+            "preferredStore": "오늘의집",
+            "buyLinkLabel": "오늘의집 상품 열기",
+            "imageUrl": "./assets/moving/wood-table-wansoganso-lift-oak.jpg",
+            "imageLabel": "완소간소 트랜스포머 리프트업 테이블 오크 실물 사진",
+            "links": [
+              {
+                "label": "오늘의집 완소간소 트랜스포머 리프트업",
+                "url": "https://store.ohou.se/goods/1271849"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 · 완소간소 (국내제작)",
+                "url": "https://store.ohou.se/goods/1271849",
+                "price": 109000,
+                "shipping": 20000,
+                "delivered": 129000,
+                "verified": true,
+                "statusLabel": "2026-12-26 라이브 확인 · 국내제작 · 리뷰 687"
+              }
+            ]
+          },
+          {
             "id": "roomsquare-lowtable-900-natural",
             "theme": "muji",
-            "cardLabel": "룸스퀘어 프리미엄 E0 원목 접이식 로우테이블 900 (내추럴)",
-            "name": "[플랜B · 밝은 원목 추천 · 리뷰 1만+] 룸스퀘어 프리미엄 E0 원목 좌식 소파 접이식 테이블 900 · 내추럴",
+            "cardLabel": "룸스퀘어 E0 원목 접이식 로우테이블 900 · 내추럴 오크 (좌식 비교용)",
+            "name": "[플랜B · 가벼운 접이식 좌식 비교용 · 무배] 룸스퀘어 프리미엄 E0 원목 접이식 테이블 900 · 내추럴",
             "priceMin": 64582,
             "priceMax": 65900,
             "shippingMin": 0,
             "shippingMax": 0,
-            "dimensions": "900 × 550 × H320mm급 · E0 원목 무늬목 · 접이식 다리 · 라운드 모서리",
-            "fitGuide": "기존 덕하우스(브라운 단일)의 밝은 내추럴 오크 대체 1순위! 소파(120cm) 앞에 딱 맞는 900 폭 + 접이식 수납 + 무료배송.",
-            "purchaseNote": "옵션에서 반드시 [900 / 내추럴 우드] 컬러 선택 (대리석·월넛 옵션과 구분!).",
-            "priceNote": "오늘의집 64,582~65,900원 · 무료배송 (리뷰 10,249개 · 평점 4.8 · 2026-12-26 라이브 확인)",
+            "dimensions": "900 × 550 × H320mm급 · E0 원목 무늬목 · 접이식(높이 고정 좌식형)",
+            "fitGuide": "리프트업 대신 가볍게 접어 벽에 세워둘 수 있는 순수 좌식형 비교 후보. 색감 기준이 된 담백한 내추럴 오크.",
+            "purchaseNote": "리프트업 기능은 없음. 옵션에서 [900 / 내추럴 우드] 선택.",
+            "priceNote": "오늘의집 64,582~65,900원 · 무료배송 (리뷰 10,249개 · 2026-12-26 라이브 확인)",
             "buyUrl": "https://store.ohou.se/goods/338734",
             "preferredStore": "오늘의집",
             "buyLinkLabel": "오늘의집 상품 열기",
             "imageUrl": "./assets/moving/wood-table-roomsquare-natural.jpg",
-            "imageLabel": "룸스퀘어 E0 원목 접이식 로우테이블 900 내추럴 실물 사진",
+            "imageLabel": "룸스퀘어 E0 원목 접이식 테이블 900 내추럴 실물 사진",
             "links": [
               {
                 "label": "오늘의집 룸스퀘어 원목 좌식 900",
@@ -1142,115 +1178,7 @@ window.ZZEE_HOME_DATA = {
                 "shipping": 0,
                 "delivered": 64582,
                 "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 무료배송 · 리뷰 10,249"
-              }
-            ]
-          },
-          {
-            "id": "baumist-hagen-lowtable-natural",
-            "theme": "muji",
-            "cardLabel": "바우미스트 하겐 원목 접이식 좌식 테이블 (내추럴)",
-            "name": "[플랜B · 컴팩트 가성비] 바우미스트 하겐 원목 좌식 접이식 소파 테이블 · 내추럴",
-            "priceMin": 39805,
-            "priceMax": 39805,
-            "shippingMin": 6300,
-            "shippingMax": 6300,
-            "dimensions": "컴팩트 접이식 원목 로우테이블 · 내추럴 밝은 우드 (2colors 중 내추럴 선택)",
-            "fitGuide": "기존 덕하우스(650×570)처럼 작고 가볍게 접어 세워둘 수 있는 초가성비 밝은 원목 로우테이블.",
-            "purchaseNote": "옵션에서 [내추럴] 선택 (브라운 아님!). 배송비 6,300원 착불.",
-            "priceNote": "오늘의집 39,805원 + 배송 6,300원 = 46,105원 (리뷰 743개 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/133400",
-            "preferredStore": "오늘의집",
-            "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-table-hagen-natural.jpg",
-            "imageLabel": "바우미스트 하겐 원목 접이식 좌식 테이블 내추럴 실물 사진",
-            "links": [
-              {
-                "label": "오늘의집 바우미스트 하겐 내추럴",
-                "url": "https://store.ohou.se/goods/133400"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "오늘의집 · 바우미스트 (내추럴)",
-                "url": "https://store.ohou.se/goods/133400",
-                "price": 39805,
-                "shipping": 6300,
-                "delivered": 46105,
-                "verified": true,
-                "statusLabel": "2026-12-26 라이브 확인 · 리뷰 743"
-              }
-            ]
-          },
-          {
-            "id": "misemong-roun-900-natural",
-            "theme": "muji",
-            "cardLabel": "미세몽 로운 원목 사각 접이식 테이블 900 (내추럴 원목)",
-            "name": "[플랜B · 천연 집성 원목 · 무배] 미세몽 로운 원목 사각 접이식 테이블 900 · 내추럴",
-            "priceMin": 95855,
-            "priceMax": 100900,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "dimensions": "900 × 550mm급 · 천연 원목 집성 상판 · 접이식 다리",
-            "fitGuide": "무늬목이 아닌 따뜻한 천연 집성 원목 나뭇결을 원하는 경우 추천. 900 사이즈 무료배송.",
-            "purchaseNote": "옵션에서 [900 / 내추럴 원목] 선택 (화이트 옵션과 구분).",
-            "priceNote": "오늘의집 95,855~100,900원 · 무료배송 (2026-12-26 라이브 확인)",
-            "buyUrl": "https://store.ohou.se/goods/2544267",
-            "preferredStore": "오늘의집",
-            "buyLinkLabel": "오늘의집 상품 열기",
-            "imageUrl": "./assets/moving/wood-table-misemong-natural.jpg",
-            "imageLabel": "미세몽 로운 원목 사각 접이식 테이블 900 내추럴 실물 사진",
-            "links": [
-              {
-                "label": "오늘의집 미세몽 로운 원목 900",
-                "url": "https://store.ohou.se/goods/2544267"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "오늘의집 · 미세몽 (900 내추럴)",
-                "url": "https://store.ohou.se/goods/2544267",
-                "price": 95855,
-                "shipping": 0,
-                "delivered": 95855,
-                "verified": true,
                 "statusLabel": "2026-12-26 라이브 확인 · 무료배송"
-              }
-            ]
-          },
-          {
-            "id": "muji-round-lowtable-2set",
-            "theme": "muji",
-            "cardLabel": "무인양품 원형 로우 테이블 2개 세트 (내추럴 원목)",
-            "name": "[플랜B · 무인양품 정품] 무인양품 원형 로우 테이블 2개 세트 · 내추럴",
-            "priceMin": 199000,
-            "priceMax": 199000,
-            "shippingMin": 0,
-            "shippingMax": 15000,
-            "dimensions": "대/소 원형 네스팅 테이블 2개 세트 · 밝은 원목 상판 + 블랙 스틸 다리",
-            "fitGuide": "기존 방의 블랙 포인트(타공판·드레스룸)와 밝은 원목 톤을 자연스럽게 이어주는 무인양품 네스팅 로우테이블.",
-            "purchaseNote": "무인양품 코리아 공식 온라인스토어 실시간 판매 중.",
-            "priceNote": "무인양품 코리아 공식 199,000원 (평점 4.7 · 2026-12-26 라이브 확인)",
-            "buyUrl": "https://mujikorea.co.kr/products/search?keyword=%EC%9B%90%ED%98%95+%EB%A1%9C%EC%9A%B0+%ED%85%8C%EC%9D%B4%EB%B8%94",
-            "preferredStore": "무인양품",
-            "buyLinkLabel": "무인양품 공식몰 열기",
-            "imageUrl": "./assets/moving/wood-table-muji-round.jpg",
-            "imageLabel": "무인양품 원형 로우 테이블 2개 세트 공식 사진",
-            "links": [
-              {
-                "label": "무인양품 원형 로우 테이블 2개 세트",
-                "url": "https://mujikorea.co.kr/products/search?keyword=%EC%9B%90%ED%98%95+%EB%A1%9C%EC%9A%B0+%ED%85%8C%EC%9D%B4%EB%B8%94"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "무인양품 공식 온라인스토어",
-                "url": "https://mujikorea.co.kr/products/search?keyword=%EC%9B%90%ED%98%95+%EB%A1%9C%EC%9A%B0+%ED%85%8C%EC%9D%B4%EB%B8%94",
-                "price": 199000,
-                "shipping": 0,
-                "delivered": 199000,
-                "verified": true,
-                "statusLabel": "2026-12-26 공식몰 라이브 확인"
               }
             ]
           }
@@ -5648,12 +5576,12 @@ window.ZZEE_HOME_DATA = {
         }
       },
       "planB": {
-        "label": "플랜 B · 밝은 나무 · 무지 스타일 (4종)",
+        "label": "플랜 B · 소프트 밝은 오크 통일 (국내제작 우선 · 4종)",
         "options": {
-          "nesino-jena-1200-walnut": "monotica-shiny-1200-natural",
-          "allso-workit-1200-walnut": "allso-workit-1200-oak",
-          "bed-frame": "ortho-bailey-q-natural",
-          "storage-bench": "roomsquare-lowtable-900-natural"
+          "nesino-jena-1200-walnut": "englander-mystic-1200-oak",
+          "allso-workit-1200-walnut": "posliving-leman-1200-oak-basic",
+          "bed-frame": "hapos-unity-q-rail-oak",
+          "storage-bench": "englander-dandy-lift-1200-oak"
         }
       }
     }

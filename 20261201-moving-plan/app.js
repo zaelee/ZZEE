@@ -1344,11 +1344,11 @@
       ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
           <div class="wood-plan-copy">
             <strong>🪵 나무 가구 4종 원목 톤 플랜</strong>
-            <p>서랍장 · 책상 · Q 침대 · 중앙 로우테이블 4종만 전환 · 소파/커튼/러그 등 비원목은 그대로 유지</p>
+            <p>서랍장 · 책상 · Q 침대(국내생산 3단 볼레일) · 리프트업 테이블 4종만 소프트 오크로 통일 · 비원목 유지</p>
           </div>
           <div class="wood-plan-btns">
             <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">🌙 플랜 A · 월넛 (4종)</button>
-            <button type="button" class="is-muji ${woodPlan === 'planB' ? 'is-active' : ''}" data-moving-preset="planB">☀️ 플랜 B · 밝은 나무 · 무지 스타일 (4종)</button>
+            <button type="button" class="is-muji ${woodPlan === 'planB' ? 'is-active' : ''}" data-moving-preset="planB">☀️ 플랜 B · 소프트 밝은 오크 (4종)</button>
           </div>
         </section>`
       : '';
