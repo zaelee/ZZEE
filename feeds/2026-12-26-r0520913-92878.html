@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>마퓨파 WBL 5팀 &amp; 육성 순서 자가 진단 가이드 (2026년 12월 둠스데이) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">리서치</span>
+        <span class="pill id">r0520913-92878</span>
+      </div>
+      <span>2026. 12. 26. 22:25 KST</span>
+    </div>
+    <header class="hero">
+      <h1>마퓨파 WBL 5팀 &amp; 육성 순서 자가 진단 가이드 (2026년 12월 둠스데이)</h1>
+      <div class="meta">후속 제안 #1 · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>계정 스펙(관통 0~25%·티어4 보유량)에 따라 바로 대입할 수 있는 WBL/WBL+ 5팀 청사진과 둠스데이(닥터 둠·토르 Lv.90, 음바쿠 T4) 기준 육성 순서를 정리했습니다. 맨 아래 6줄 입력 양식을 채워 보내주시면 보유 영웅·카드 기준 1:1 정밀 진단으로 이어서 작성해 드립니다.</p></section>
+    <article class="doc">
+      <h2>마블 퓨처파이트 WBL 5팀 &amp; 육성 순서 맞춤 진단 가이드 (2026년 12월 둠스데이 기준)</h2>
+<h3>핵심 결론</h3>
+<p>현재 요청에 <strong>인게임 닉네임(IGN) 및 보유 영웅·카드 스펙이 아직 입력되지 않아</strong>, 바로 본인 계정에 대입해 진단할 수 있도록 <strong>① 스펙 구간별 자가 진단표 → ② 단계별 WBL/WBL+ 5팀 편성표 → ③ 재화 낭비 없는 육성 순서 체크리스트 → ④ 1:1 정밀 진단용 복붙 양식</strong> 순서로 정리했습니다.</p>
+<ul><li><strong>핵심 진단 기준:</strong> WBL(월드 보스 레전드) 5클리어의 성패는 영웅 티어보다 <strong>① 카드 쿨타임·방어무시 캡 충족 → ② 관통(Pierce) 단계별 확보(2%→10%→25%) → ③ 최신 유니폼을 입은 <code>리더 + 딜러 + 서포터</code> 5세트 완성</strong> 순서로 결정됩니다.</li><li>**2026년 12월 <em>어벤져스: 둠스데이</em> 시점 핵심 포인트:<strong> Part 1 업데이트로 </strong>닥터 둠·토르 90레벨 확장<strong>과 </strong>음바쿠 티어4<strong>가 추가되었고, 출석/릴레이 이벤트로 </strong>티어3 선택권·티어4 승급권·프리미엄 카드/CTP 상자·4성 아티팩트 선택권<strong>을 확보할 수 있습니다. 약 2주 뒤 Part 2(</strong>캡틴 아메리카 90레벨·US 에이전트 티어4**)가 예정되어 있으므로, 컴뱃 딜러/90레벨 재화 투자는 Part 2 평가 확인 후 배분하는 것이 안전합니다.</li><li><strong>즉시 1:1 맞춤 진단 받기:</strong> 맨 아래 <strong>복붙 양식 6줄</strong>만 채워 회신해 주시면, 보유 영웅 기준 <strong>WBL 5팀 슬롯 재배치 + 버릴 영웅/키울 영웅 + 카드 리롤·CTP 배치표</strong>를 계정 전용으로 바로 짜드립니다.</li></ul>
+<hr />
+<h3>1. 내 스펙 구간 자가 진단표 (카드·관통·소드)</h3>
+<p>먼저 본인 계정의 <strong>코믹스 카드 관통 수치</strong>와 <strong>보유 티어4 수</strong>를 아래 표에 대입해 현재 구간(A/B/C)을 확인하세요.</p>
+<div class="table-wrap"><table><thead><tr><th>진단 항목</th><th>구간 A (복귀·입문)</th><th>구간 B (중급 안정화)</th><th>구간 C (종결·WBL+ 진입)</th></tr></thead><tbody><tr><td><strong>카드 관통</strong></td><td><strong>0% ~ 4%</strong></td><td><strong>6% ~ 13%</strong></td><td><strong>16% ~ 25%</strong></td></tr><tr><td><strong>카드 쿨감 / 방무</strong></td><td>30% 미만 (부족)</td><td>각 <strong>30% 전후</strong> 충족</td><td>각 30~35% + 공옵 집중</td></tr><tr><td><strong>목표 보스</strong></td><td>WBL 일반 (널·메피스토 1~9단)</td><td>WBL 20~49단 + 도르마무 GBR</td><td><strong>WBL+ (블랙 스완 등) 5클</strong></td></tr><tr><td><strong>필요 영웅 등급</strong></td><td>딜러 T3/초월 (80레벨 권장)</td><td>메인 딜러 <strong>T4 3~5명</strong></td><td><strong>참전 3명 전원 T4 필수</strong> (WBL+)</td></tr><tr><td><strong>서포터 CTP</strong></td><td>특수장비 무관 (생존/가브)</td><td>핵심 서포터 <strong>통찰</strong> 배치</td><td><strong>통찰 + 해방 2중첩</strong> 구성</td></tr><tr><td><strong>소드 (X of Swords)</strong></td><td>6종 색상 무관 일단 장착</td><td>색상별 +3~+4 (주황/보라 우선)</td><td>주황(물공)·보라(에공) <strong>+5~+6 각성</strong></td></tr></tbody></table></div>
+<blockquote><strong>주의 (WBL+ 진입 조건):</strong> 일반 WBL(널·메피스토·울트론·고르·진·캉)은 T3/잠재력 초월 영웅으로도 참여 가능하지만, <strong>WBL+는 팀에 배치되는 3명 모두 티어4 승급이 완료되어 있어야 입장</strong>할 수 있습니다. 80레벨이나 90레벨만 찍고 T4 승급을 안 하면 스트라이커로만 사용할 수 있습니다.</blockquote>
+<hr />
+<h3>2. 스펙 구간별 WBL 5팀 추천 편성</h3>
+<p>모든 WBL 팀의 기본 공식은 <strong><code>리더(공격력/속성피해) + 메인 딜러(최신 유니폼) + 서포터(피해량 증가 패시브)</code></strong>이며, 고스펙으로 갈수록 리더 겸 서포터를 기용해 <strong><code>1딜러 + 2서포터(통찰 + 해방 2중첩)</code></strong> 구조로 전환합니다.</p>
+<h4>A. 구간 A·B용 (복귀·가성비 WBL 5팀 청사진)</h4>
+<p>이벤트 선택권·차원 상점·무과금 파밍으로 가장 빠르게 5클리어를 완성할 수 있는 구성입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>팀</th><th>리더</th><th>메인 딜러 (최신 유폼 필수)</th><th>서포터</th><th>추천 특수장비 / 특징</th></tr></thead><tbody><tr><td><strong>1팀</strong></td><td><strong>헬라</strong> (최신 유폼)</td><td><strong>토르</strong> (둠스데이)</td><td><strong>슈리</strong></td><td><strong>분노 CTP</strong> (초반 지원 풍부, 90레벨 확장 가능)</td></tr><tr><td><strong>2팀</strong></td><td><strong>에인션트 원</strong></td><td><strong>스톰</strong> (T4 선택권 1순위)</td><td><strong>필 콜슨</strong> (유폼)</td><td><strong>경쟁/심판/번개피증</strong> (T4 시 엔드까지 사용)</td></tr><tr><td><strong>3팀</strong></td><td><strong>고스트 팬서</strong> (리더겸 서폿)</td><td><strong>고스트 라이더</strong></td><td><strong>사이클롭스</strong> 또는 선스팟</td><td><strong>심판/분노</strong> (고스트 팬서는 프리미엄 선택권 1순위)</td></tr><tr><td><strong>4팀</strong></td><td><strong>시프</strong>(유폼) / 바론 제모</td><td><strong>스파이더 그웬</strong> 또는 문나이트</td><td><strong>발키리</strong></td><td><strong>1회피증/격동/분노</strong> (조작이 편하고 생존력 우수)</td></tr><tr><td><strong>5팀</strong></td><td><strong>쉬헐크</strong> (최신 유폼)</td><td><strong>아이언맨</strong> 또는 샤론 로저스</td><td><strong>태스크마스터</strong>(유폼) / 화이트 폭스</td><td><strong>1회피증/격동/에너지</strong> (남성 보스 특화, 무과금 정석)</td></tr></tbody></table></div>
+<h4>B. 구간 C용 (2026년 12월 둠스데이 메타 WBL+ 5팀 업그레이드)</h4>
+<p>WBL+ 5클리어 및 고단 등반을 목표로 한다면 아래 딜러·서포터 축으로 T4 승급을 집중하세요.</p>
+<div class="table-wrap"><table><thead><tr><th>팀</th><th>핵심 메인 딜러 (T4 / Lv.90)</th><th>추천 CTP</th><th>페어링 리더·서포터 (T4 우선 대상)</th><th>비고</th></tr></thead><tbody><tr><td><strong>1팀</strong></td><td><strong>닥터 둠</strong> (둠스데이 Lv.90)</td><td>메타/모드별 최적 세팅</td><td>범용 T4 서포터 2 (통찰+해방)</td><td>12월 Part 1 최상위 핵심 코어</td></tr><tr><td><strong>2팀</strong></td><td><strong>토르</strong> (둠스데이 Lv.90)</td><td><strong>분노</strong></td><td>헬라 / <strong>음바쿠(T4)</strong> / 발키리</td><td>음바쿠 둠스데이 T4로 WBL+ 서폿 활용 확대</td></tr><tr><td><strong>3팀</strong></td><td><strong>스톰</strong> 또는 <strong>진 그레이 / 메피스토</strong></td><td><strong>경쟁</strong> 또는 분노</td><td>에인션트 원 / 사이클롭스 / 고스트 팬서</td><td><strong>경쟁 CTP</strong>는 T4 본능 비례·비회피증 딜러에 최적</td></tr><tr><td><strong>4팀</strong></td><td><strong>루나 스노우</strong> 또는 <strong>마일즈 모랄레스</strong></td><td><strong>경쟁</strong> 또는 분노</td><td>화이트 폭스 / 슈리 / 발키리</td><td>ABX·ABL 겸용으로 투자 효율 최상</td></tr><tr><td><strong>5팀</strong></td><td><strong>오딘</strong> 또는 <strong>고스트 라이더</strong> <em>(컴뱃은 Part 2 대기)</em></td><td><strong>경쟁</strong>(오딘) / 분노·심판</td><td>고스트 팬서 / 태스크마스터 / 시프</td><td><strong>캡틴 아메리카 Lv.90·US 에이전트 T4</strong> 출시 후 조정</td></tr></tbody></table></div>
+<blockquote><strong>CTP 배치 핵심 규칙:</strong><br />* <strong>경쟁 CTP:</strong> 반드시 <strong>티어4 완료 영웅</strong>(오딘·루나 스노우·스톰·진 그레이·마일즈·메피스토 등)에게만 장착하세요. T3/80레벨 영웅에게는 효율이 떨어집니다.<br />* <strong>통찰 + 해방 2중첩:</strong> 같은 팀에 통찰 CTP 2개는 중첩되지 않습니다. 2서포터 편성 시 <strong>한 명은 통찰, 다른 한 명은 해방</strong>을 착용해야 팀 화력이 극대화됩니다.</blockquote>
+<hr />
+<h3>3. 재화 낭비 없는 육성 순서 체크리스트</h3>
+<p>복귀 직후 수정·생체데이터·T4 재료를 분산 투자하면 WBL 5클리어 시점이 몇 달씩 밀립니다. 아래 순서를 위에서부터 완료하세요.</p>
+<h4>1단계: 이벤트 보상 회수 &amp; 기본 스탯 정상화 (1주차)</h4>
+<ul><li>[ ] <strong>둠스데이 스페셜 출석 &amp; 릴레이 미션</strong> 진행 (T3 선택권, T4 승급권, P카드·CTP 상자, 4성 아티팩트 선택권 확보)</li><li>[ ] 인게임 이벤트 페이지 <strong>300 수정 쿠폰</strong> 수령</li><li>[ ] 주력 딜러 5명의 상세 스탯에서 <strong>스킬 쿨타임 50% / 방어무시 50%</strong> 근접 여부 확인 (부족하면 카드·우루·4옵션으로 최우선 보정)</li><li>[ ] <strong>구버전 유니폼 딜러 금지:</strong> T4라도 옛날 유니폼이면 최신 유니폼 T3보다 약합니다. 현재 <strong>전체 유니폼 40% 할인</strong> 중이므로 당장 WBL 5클을 뚫어줄 핵심 딜러 1~2벌만 우선 구매하고, 여유분은 50% 할인 이벤트에 맞춰 구매하세요.</li></ul>
+<h4>2단계: 카드 관통 계단식 업그레이드 (2~4주차)</h4>
+<ul><li>[ ] <strong>일반 카드는 절대 제작(Craft) 금지</strong> — 오직 <strong>PvE 프리미엄 카드(P카드)</strong>만 제작</li><li><em>추천 PvE P카드 풀:</em> <strong>루나 스노우 #1</strong>, <strong>화이트 폭스 #1</strong>, <strong>왓 이프? 고스트 라이더 #1</strong>, <strong>언캐니 어벤져스 #14(케이블)</strong>, <strong>어메이징 스파이더맨 #605(베이비 스파이디)</strong>, <strong>가디언즈 오브 갤럭시: 베스트 스토리 에버 #1</strong>, <strong>블랙 팬서 #166</strong> 중 5장 조합</li><li>[ ] P카드 5장을 <strong>1장씩 6성 제작 완료</strong> → 먼저 <strong>각 카드당 파란별 3개(관통 +2%)</strong>를 맞춰 빠르게 <strong>총 관통 10%</strong> 도달</li><li>[ ] 이후 잉여 P카드로 제작 조합을 돌려 <strong>카드당 파란별 6개(관통 +5%) → 최종 관통 25%</strong> 완성</li><li>[ ] 관통 목표 달성 후 일반 조합으로 <strong>품질 4~7등급 + 모든 기본 공격력/물공/에공 옵션</strong> 마무리</li></ul>
+<h4>3단계: WBL 5팀 → WBL+ 전환 육성 (1~3개월차)</h4>
+<ul><li>[ ] <strong>순서 ① 메인 딜러 5명</strong> 최신 유니폼 + T3/초월(가능하면 80레벨) 우선 확보 → 매일 WBL 5클리어 달성</li><li>[ ] <strong>순서 ② 핵심 서포터 5~7명</strong> 확보 (슈리·발키리·고스트 팬서·필 콜슨·태스크마스터·화이트 폭스·시프·음바쿠)</li><li>[ ] <strong>순서 ③ T4 승급 우선순위:</strong> 다목적 딜러(토르·스톰·닥터 둠 등) 먼저 T4 → 이후 WBL+ 입장을 위해 <strong>범용 T4 서포터(음바쿠·슈리·발키리 등)</strong> 확보</li><li>[ ] <strong>순서 ④ 90레벨 확장 (코스믹 시드 투자):</strong> WBL 5클리어가 이미 안정화된 뒤, <strong>닥터 둠 / 토르</strong> 등 핵심 90레벨 메타 영웅에 집중 투자</li></ul>
+<hr />
+<h3>4. 실행 팁 &amp; 1:1 정밀 맞춤 진단 신청 양식</h3>
+<h4>바로 써먹는 실전 팁</h4>
+<ol><li><strong>소드(X of Swords) 골드 절약법:</strong> 한 번에 6색상을 노리지 마세요. <strong>1~2슬롯에서 목표 색(주황·보라 등)이 어긋나면 즉시 분해</strong>하고, <strong>3~4색 연속 일치한 소드에만 속성별 전용 룬</strong>을 써서 6색 각성을 노리는 것이 골드 손실을 최소화하는 정석입니다.</li><li><strong>수정 사용 우선순위:</strong> <code>핵심 딜러 최신 유니폼(할인 시) &gt; 핵심 서포터 유니폼 &gt; P카드/CTP 확보</code> 순을 지키세요. 선택권으로 해결 가능한 영웅 육성에 수정을 쓰지 않는 것이 핵심입니다.</li><li><strong>둠스데이 Part 2 대비:</strong> 약 2주 뒤 <strong>캡틴 아메리카 90레벨</strong>과 <strong>US 에이전트 티어4</strong>가 합류하므로, 코스믹 시드와 컴뱃 T4 재료는 당장 급하지 않다면 최소 1~2주 비축해 두세요.</li></ol>
+<h4>내 계정 맞춤 진단 받기 (아래 6줄 복붙 후 채워서 보내주세요)</h4>
+<pre><code data-lang="text">1. 인게임 닉네임(선택):
+2. 카드 스펙: 관통 (  )% / 쿨타임 (  )% / 방어무시 (  )% / 장착 P카드 목록
+3. 보유 T4 및 80~90레벨 영웅(유니폼 여부):
+4. 보유 T3·잠재력 초월 영웅(딜러 / 리더·서포터):
+5. 보유 여유 CTP &amp; 선택권 (분노/경쟁/통찰/해방, T3·T4 선택권 등):
+6. 현재 보유 수정 &amp; 가장 막히는 콘텐츠 (예: WBL 3클까지만 됨 / 도르마무 딜 부족):</code></pre>
+<p>위 내용을 보내주시면 <strong>보유 영웅을 1개도 낭비하지 않는 WBL 5팀 확정표 + 이번 둠스데이 할인/선택권 최적 사용처 + 다음 4주 육성 로드맵</strong>으로 바로 정밀 진단해 드립니다.</p>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
