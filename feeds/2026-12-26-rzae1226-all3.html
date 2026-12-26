@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>@zaeleez 후속 3건 일괄 결과 (위시 TOP3 · A1 mini 1순위 · 배포 완료) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">rzae1226-all3</span>
+      </div>
+      <span>2026. 12. 26. 21:13 KST</span>
+    </div>
+    <header class="hero">
+      <h1>@zaeleez 후속 3건 일괄 결과 (위시 TOP3 · A1 mini 1순위 · 배포 완료)</h1>
+      <div class="meta">게시글 댓글 수정 · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>요청하신 3가지 일괄 완료! ① 위시 승격 TOP 3: HOZO 초음파 커터 · ZENLET FlowDeck · 토르 슬라이드 ② A1 mini 1순위: @af_inventions 포켓몬 카드 슬랩북/자석 프레임 ③ 발견 탭 17종 + 무지 플랜 B GitHub Pages 푸시 완료(64d8c10).</p></section>
+    <article class="doc">
+      <h3>핵심 결론 (후속 1·2·3번 일괄 처리 완료)</h3>
+<ol><li><strong>발견 탭 17종 중 위시리스트 승격 추천 TOP 3</strong>: ① <strong>HOZO 네오블레이드 초음파 커터</strong> (A1 mini 후가공 직결), ② <strong>ZENLET FlowDeck 올메탈 모니터 선반</strong> (데스크 정리·숨김 마우스패드), ③ <strong>토르박스 슬라이드 상판</strong> (보유/예정 토르 53L/75L 활용도 극대화).</li><li><strong>3D 레퍼런스 5건 중 A1 mini 바로 출력 1순위</strong>: <strong><code>@af_inventions</code> 포켓몬 카드(PSA/CGC/TAG) 슬랩북 &amp; 자석 프레임</strong> (소장품 활용도 최상 · 비-AMS 파츠 분할로 깔끔한 투톤 가능), 차선책은 <strong><code>@suvidi_3d</code> 가방 액세서리 3종</strong> (단일 플레이트 즉시 출력).</li><li><strong>ZZEE 인벤토리 <code>gh-pages</code> 푸시 완료 (<code>64d8c10</code>)</strong>: 발견 탭 17종 + 무지(MUJI) 플랜 B(25개 선택지·1클릭 전환) 모두 라이브 배포 완료했습니다.</li></ol>
+<h3>1. 발견 탭 17종 → 위시 승격 추천 TOP 3</h3>
+<div class="table-wrap"><table><thead><tr><th>순위</th><th>제품명</th><th>선정 이유</th><th>구매 전 체크</th></tr></thead><tbody><tr><td>1순위</td><td><strong>HOZO 네오블레이드 무선 초음파 커터</strong></td><td>Bambu Lab A1 mini 출력물 서포트·TPU·아크릴 후가공 품질과 속도를 압도적으로 올려줌</td><td>교체 블레이드 수급 + 환기</td></tr><tr><td>2순위</td><td><strong>ZENLET FlowDeck 올메탈 모니터 선반</strong></td><td>올메탈+자석 모듈+숨김 슬라이드 마우스패드로 1200 데스크 공간 활용 극대화 (<a href="https://zenlet.tw/C18ZR" target="_blank" rel="noopener noreferrer">공식</a>)</td><td>책상 깊이(600mm)·모니터암 클램프 간섭</td></tr><tr><td>3순위</td><td><strong>토르박스 슬라이드 상판 (토르 슬라이드)</strong></td><td>위시리스트의 THOR 53L/75L 블랙과 결합 시 뚜껑 안 열고 수납·사이드테이블 겸용</td><td>53L vs 75L 규격 호환 확인</td></tr></tbody></table></div>
+<ul><li><em>보류 권장</em>: <code>@pokemugs</code>(댓글 AI 영상 지적), <code>@anker</code> 클램프 멀티탭(일본 100V 내수 → 국내 220V 대안 필요), <code>@krasivoe_studio</code> 8BIT 독(발열·USB-C 쏠림 지적).</li></ul>
+<h3>2. 3D 프린터 레퍼런스 5건 → A1 mini (<code>180mm</code> · 비-AMS) 출력 우선순위</h3>
+<ol><li><strong>1순위 — <code>@af_inventions</code> 트레이딩 카드 슬랩북 · 냉장고 자석 프레임</strong> (<a href="https://www.instagram.com/p/Dfa7Lmms8Mj/" target="_blank" rel="noopener noreferrer">원본</a>): 포켓몬 카드 소장품에 실사용 가치 최상. 프레임/인서트를 색상별 플레이트로 분할하면 AMS 없이도 완성도 높음 (<code>0.15~0.20mm</code> 자석 포켓 테스트 출력 선행).</li><li><strong>2순위 (가벼운 첫 출력) — <code>@suvidi_3d</code> 가방 실용 액세서리 3종</strong> (<a href="https://www.instagram.com/p/DgfaRU2zChX/" target="_blank" rel="noopener noreferrer">원본</a>): 소형 파츠라 A1 mini 단일 플레이트 즉시 출력 가능 (PETG · Wall 4~5 권장).</li><li><strong>3순위 (중급 분할 설계) — <code>@sakuraretromodding</code> Switch 2 미니 PVM 독</strong> (<a href="https://www.instagram.com/p/DhYmsaAgDCP/" target="_blank" rel="noopener noreferrer">원본</a>): 180mm 초과 분할+통풍 설계 레퍼런스.</li></ol>
+<h3>3. ZZEE GitHub Pages 배포 확인 (<code>64d8c10</code>)</h3>
+<ul><li>인벤토리 발견 탭: <a href="https://zaelee.github.io/ZZEE/20261201-moving-plan/index.html#discover" target="_blank" rel="noopener noreferrer">https://zaelee.github.io/ZZEE/20261201-moving-plan/index.html#discover</a></li><li>인벤토리 인테리어(플랜 A/B 전환): <a href="https://zaelee.github.io/ZZEE/20261201-moving-plan/index.html#interior" target="_blank" rel="noopener noreferrer">https://zaelee.github.io/ZZEE/20261201-moving-plan/index.html#interior</a></li><li>ZZEE 인덱스: <a href="https://zaelee.github.io/ZZEE/index.html" target="_blank" rel="noopener noreferrer">https://zaelee.github.io/ZZEE/index.html</a></li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
