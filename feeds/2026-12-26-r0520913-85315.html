@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>마블 퓨처파이트 가이드 Codex 인수인계 정리 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">리서치</span>
+        <span class="pill id">r0520913-85315</span>
+      </div>
+      <span>2026. 12. 26. 22:42 KST</span>
+    </div>
+    <header class="hero">
+      <h1>마블 퓨처파이트 가이드 Codex 인수인계 정리</h1>
+      <div class="meta">게시글 댓글 수정 · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>마블 퓨처파이트 복귀 가이드의 핵심 제약(블루스택 조작 불가·수정 2,843개 보호)과 진행 상태를 정리해 Codex 새 대화에 바로 복붙할 수 있는 프롬프트와 4-필드 JSON 브리프를 작성했습니다. 직전 게시글 원문 표/링크만 붙여넣으면 즉시 이어서 작업할 수 있습니다.</p></section>
+    <article class="doc">
+      <h2>마블 퓨처파이트 가이드 → Codex 인수인계 패키지</h2>
+<h3>핵심 결론</h3>
+<ul><li><strong>가장 빠르고 안전한 이전 방법:</strong> 진행 중인 게시글 대화를 Codex 앱으로 자동 강제 이동하는 기능은 없으므로, 아래 <strong>「Codex 복붙용 인수인계 프롬프트」</strong>를 새 Codex 대화에 그대로 붙여넣고 <strong>직전 게시글의 ZZEE 링크(또는 팀 세팅표 본문)</strong>만 함께 넘기는 것이 가장 정확합니다.</li><li><strong>자동화 규격(4-필드 브리프)도 함께 준비했습니다:</strong> 이 Mac의 인수인계 규격(<code>goal</code>, <code>completed</code>, <code>remaining</code>, <code>constraints</code>)에 맞춰 인증 정보·전체 채팅·로그를 제외한 최소 JSON 브리프도 아래에 포함했습니다.</li><li><strong>확인 범위 안내(누락 방지):</strong> 현재 후속 세션에는 보안 격리 정책상 이전 게시글의 <strong>참고 요약</strong>만 전달되었고, 직전 발행 HTML 원문(영웅별 세부 이름·CTP·템트리 표)은 직접 열람할 수 없었습니다. 따라서 임의로 추측해 채우지 않았으며, Codex에 넘길 때 <strong>직전 게시글 URL 또는 영웅 표를 붙여넣는 자리</strong>를 명확히 표시해 두었습니다.</li></ul>
+<hr />
+<h3>상세 분석 및 Codex 이전 결과물</h3>
+<h4>1. 현재까지 확인된 맥락 정리 (사실 기준)</h4>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>확인된 내용</th><th>비고</th></tr></thead><tbody><tr><td><strong>작업 주제</strong></td><td>마블 퓨처파이트 복귀 가이드: 모드별 필수 영웅 &amp; 최종 템트리</td><td>직전 게시글 기준</td></tr><tr><td><strong>완료된 산출물</strong></td><td>1회 수동 세팅 후 다음 날부터 프리셋·자동 반복으로 굴리는 <strong>모드별 팀 세팅표</strong> 및 <strong>데일리 체크리스트</strong> 정리 완료</td><td>상세 표 원문은 직전 ZZEE 발행 페이지 참조</td></tr><tr><td><strong>핵심 제약 1 (조작 불가)</strong></td><td>블루스택 직접 원격 조작(Computer Use) 불가</td><td>보안·도구 제약</td></tr><tr><td><strong>핵심 제약 2 (계정·재화 보호)</strong></td><td>무인 조작 시 <strong>보유 수정 2,843개</strong> 오소모 및 <strong>계정 제재</strong> 위험 존재</td><td>수동 1회 세팅 + 게임 내 공식 프리셋/자동 반복만 허용</td></tr><tr><td><strong>운영·과금 원칙</strong></td><td>계정 변경, 외부 메시지 전송, 원격 제어, 유료 초과 사용(overage) 금지</td><td>Codex 이전 후에도 동일 유지</td></tr></tbody></table></div>
+<hr />
+<h4>2. Codex 새 대화용 복붙 프롬프트</h4>
+<p>아래 블록을 그대로 복사해 Codex 새 스레드에 붙여넣으세요. 직전 게시글의 ZZEE HTML 링크나 본문 표가 있다면 <code>[여기에 붙여넣기]</code> 부분만 채우면 됩니다.</p>
+<pre><code data-lang="markdown">[이전 작업 인수인계 — 마블 퓨처파이트 복귀 가이드]
+
+1. 목표 (Goal)
+- 마블 퓨처파이트 복귀 계정을 기준으로 모드별 필수 영웅, 최종 템트리, 1회 세팅용 팀 프리셋, 데일리 자동 반복 루틴을 이어서 최적화/보완한다.
+
+2. 지금까지 완료된 내용 (Completed)
+- 1회만 수동으로 따라 하면 다음 날부터 게임 내 프리셋·자동 반복으로 고정되는 모드별 팀 세팅표와 데일리 체크리스트 1차 정리를 마쳤다.
+- 아래 직전 정리 본문/링크를 기준으로 후속 작업을 이어간다.
+
+3. 직전 정리 본문 또는 ZZEE 링크 (필요 시 첨부)
+- [여기에 직전 게시글의 ZZEE URL 또는 팀 세팅표/보유 영웅 목록을 붙여넣기]
+
+4. 필수 제약 조건 (Constraints)
+- 블루스택 직접 원격 조작(Computer Use)이나 비공식 매크로/무인 조작을 제안·시도하지 않는다.
+- 현재 보유 수정은 2,843개이며, 수정 오소모 위험이 있는 선택(비효율 유니폼·상자 뽑기·실수 클릭 유도 등)과 계정 제재 위험 요소를 피한다.
+- 게임 내 공식 기능(팀 프리셋, 자동 반복, 클리어 티켓 등) 중심의 실용 가이드를 유지한다.
+- 외부 전송·계정 변경·유료 초과 사용은 금지한다.
+
+5. Codex에서 바로 이어서 해줄 일 (Next Step)
+- 위 맥락을 확인하고, 내가 올리는 보유 영웅/육성 현황(또는 직전 표)을 기준으로:
+  1) 보유 수정 2,843개 사용 우선순위(세일 대기 포함)
+  2) 모드별 프리셋 1회 세팅 순서 보완
+  3) 당장 오늘 실행할 10분 컷 데일리 루틴 점검
+  중에서 내가 지정하는 항목부터 바로 이어서 진행해 줘.</code></pre>
+<hr />
+<h4>3. 표준 4-필드 인수인계 브리프 JSON</h4>
+<p>로컬 체크포인트 규격([README.md](file://~/Documents/ChatGPT/ZZAE/README.md) 기준: 전체 채팅·인증정보 제외, 4개 문자열 필드만 기록)에 맞춘 요약입니다. 필요 시 파일로 저장해 참조할 수 있습니다.</p>
+<pre><code data-lang="json">{
+  &quot;goal&quot;: &quot;마블 퓨처파이트 복귀 계정의 모드별 필수 영웅·최종 템트리·1회 팀 프리셋 및 데일리 자동 반복 루틴을 Codex에서 이어서 보완한다.&quot;,
+  &quot;completed&quot;: &quot;블루스택 무인 조작 대신 1회 수동 세팅으로 프리셋·자동 반복을 고정하는 모드별 팀 세팅표와 데일리 체크리스트 1차 정리를 완료했다.&quot;,
+  &quot;remaining&quot;: &quot;직전 ZZEE 발행 게시글의 상세 팀 세팅표·보유 영웅 현황을 Codex에 연결하고, 보유 수정(2,843개) 사용 우선순위와 세부 육성/템트리 조정을 진행한다.&quot;,
+  &quot;constraints&quot;: &quot;블루스택 직접 원격 조작 및 비공식 무인 조작 금지, 보유 수정 2,843개 오소모 및 계정 제재 위험 방지, 인증정보·전체 대화 원문 이관 금지, 유료 초과 사용 금지.&quot;
+}</code></pre>
+<hr />
+<h4>4. Codex로 옮기는 방법 비교</h4>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>적합한 상황</th><th>장점</th><th>주의할 점</th></tr></thead><tbody><tr><td><strong>① 복붙 프롬프트 + 직전 ZZEE 링크 전달 (추천)</strong></td><td>지금처럼 게임 가이드·리서치 대화를 Codex 앱에서 바로 이어갈 때</td><td>10초 만에 즉시 시작 가능, 기존 스레드 오염 없음</td><td>직전 게시글의 영웅·템트리 원문 링크나 표를 함께 붙여줘야 세부 수치가 유지됨</td></tr><tr><td><strong>② 4-필드 JSON 브리프 전달</strong></td><td>짧고 구조화된 상태만 넘기고 싶을 때</td><td>컨텍스트 토큰 절약, 로컬 인수인계 규격과 일관됨</td><td>세부 표 내용이 없으므로 후속 질문 시 영웅 목록 추가 입력 필요</td></tr><tr><td><strong>③ <code>agent-switch</code> 체크포인트 저장</strong></td><td>같은 로컬 코드 프로젝트 폴더(<code>--cwd</code>)에서 터미널 CLI 세션을 오갈 때</td><td>폴더 잠금·체크포인트 이력 관리 가능</td><td>진행 중인 데스크톱 채팅 본문을 강제 이동하는 기능이 아니며, 현재 <code>agent-switch</code>는 주로 <code>claude</code>/<code>antigravity</code> 수동 전환용</td></tr></tbody></table></div>
+<hr />
+<h4>5. 이전 전·후 점검 체크리스트</h4>
+<ul><li>[ ] 직전 게시글(<strong>마블 퓨처파이트 복귀 가이드</strong>)의 ZZEE 웹 링크 또는 영웅·템트리 표 복사</li><li>[ ] 위 <strong>Codex 복붙용 인수인계 프롬프트</strong>를 새 Codex 채팅에 붙여넣고 <code>[여기에 붙여넣기]</code> 칸 채우기</li><li>[ ] 보유 영웅 스크린샷(또는 텍스트 목록)과 수정 잔액(<code>2,843개</code>) 변동 여부만 추가로 공유하기</li><li>[ ] Codex 응답이 블루스택 자동 클릭/매크로가 아닌 <strong>게임 내 프리셋·자동 반복 기준</strong>으로 이어지는지 확인</li><li>[ ] 계정 로그인 정보·쿠키·인증 토큰 등 민감 정보는 프롬프트에 넣지 않았는지 확인</li></ul>
+<hr />
+<h3>실행 팁</h3>
+<ol><li><strong>직전 글 원문까지 한 번에 넘기려면:</strong> Discord의 직전 게시글 카드에 붙은 `https://zaelee.github.io/ZZEE/feeds/...%60 링크를 열거나 모바일에서 표 구간만 복사해 프롬프트 3번 항목에 함께 붙여넣으세요. Codex가 영웅·CTP·프리셋 구성을 다시 묻지 않고 바로 이어서 계산할 수 있습니다.</li><li><strong>수정(2,843개) 보호 팁:</strong> Codex에서 유니폼 추천을 이어갈 때는 <strong>&quot;현재 보유 수정 2,843개 기준, 유니폼 40~50% 할인 기간 전까지는 구매 보류 조건&quot;</strong>을 유지하면 충동 소모를 막을 수 있습니다.</li><li><strong>보유 로스터 최적화로 확장하려면:</strong> 게임 내 <code>내 팀</code> 화면이나 주요 딜러/서포터 10명 내외의 티어(T3/T4/초월)·유니폼 여부만 짧게 적어 넘기면 Codex가 지금 계정에 딱 맞는 프리셋 우선순위로 바로 재정렬해 줍니다.</li></ol>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
