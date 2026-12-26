@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>블루스택 마퓨파 계정 실시간 확인 및 복귀 진단 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">리서치</span>
+        <span class="pill id">r0520913-86947</span>
+      </div>
+      <span>2026. 12. 26. 22:31 KST</span>
+    </div>
+    <header class="hero">
+      <h1>블루스택 마퓨파 계정 실시간 확인 및 복귀 진단</h1>
+      <div class="meta">게시글 댓글 수정 · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>블루스택 팀 관리 화면을 확인한 결과, 2020~2021년 T3 Lv.70 핵심 영웅 11명과 2.18억 골드·2,843 수정을 보유한 복귀 계정입니다. 3딜러 편성을 해체하고 40% 세일 시 스칼렛 위치·닥터 스트레인지 최신 좀비 유니폼 중심으로 즉시 Lv.80 전력화하는 전략을 정리했습니다.</p></section>
+    <article class="doc">
+      <h2>블루스택 마블 퓨처파이트 계정 실시간 확인 및 복귀 진단</h2>
+<h3>1. 핵심 결론</h3>
+<p>블루스택에 켜두신 <strong><code>팀 관리</code> 화면</strong>을 읽기 전용으로 확인했습니다. (원격 조작 없이 현재 표시된 화면만 확인했습니다.)</p>
+<ul><li><strong>계정 정체성</strong>: <strong>2020~2021년 초(T3 Lv.70 시대) 최상위권에서 멈춘 탄탄한 클래식 복귀 계정</strong>입니다. 당시 핵심 태생 T2/T3 영웅들이 이미 T3 Lv.70으로 갖춰져 있고 <strong>골드 2.18억·에너지 8,612</strong>가 쌓여 있어 재출발 기반이 매우 좋습니다.</li><li><strong>가장 시급한 병목 2가지</strong>:</li></ul>
+<ol><li><strong>유니폼 세대 교체 필요</strong>: 확인된 모든 영웅이 2019~2021년 구형 유니폼이고, 최상단에 <strong>Lv.80 / Tier-4 영웅이 아직 없습니다.</strong></li><li><strong>3딜러 동시 편성 해제</strong>: 현재 2번 팀이 <code>데드풀 + 닥터 스트레인지 + 샤론 로저스</code> 3딜러 조합이며, 우측의 <strong>팀 패시브·팀 유니폼·팀 장비가 모두 비활성</strong> 상태입니다.</li></ol>
+<ul><li><strong>수정(2,843개) 최우선 전략</strong>: 지금 수정으로 아무 유니폼이나 사지 말고, <strong>40% 유니폼 할인 시점에 이미 T3 Lv.70인 <code>닥터 스트레인지(좀비)</code> 또는 <code>스칼렛 위치(마블 좀비즈)</code></strong> 중심으로 1~2벌만 투자해 즉시 Lv.80(2차 잠재력) 1군 딜러를 세우는 것이 가장 효율적입니다.</li></ul>
+<hr />
+<h3>2. 블루스택 화면 실측 현황</h3>
+<h4>보유 재화 (상단 바 확인)</h4>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>현재 보유량</th><th>진단</th></tr></thead><tbody><tr><td><strong>에너지</strong></td><td><code>8,612 / 120</code></td><td>매우 넉넉함 (차원 임무·에픽 퀘스트·파견 파밍 여유 충분)</td></tr><tr><td><strong>골드</strong></td><td><code>218,415,045</code> (약 2.18억)</td><td>Lv.80 강화·스킬·ISO-8 세팅에 바로 투입 가능</td></tr><tr><td><strong>수정 (크리스탈)</strong></td><td><code>2,843</code></td><td>40% 세일 기준 1,050 수정 유니폼 2벌 구매 가능 구간</td></tr><tr><td><strong>부스트 포인트</strong></td><td><code>300</code></td><td>기본 상한 초과 충전 상태 (고효율 콘텐츠 우선 소모 권장)</td></tr></tbody></table></div>
+<h4>현재 편성 팀 &amp; 하단 목록 확인 영웅 (11명 전원 T3 Lv.70 · 6성 각성)</h4>
+<div class="table-wrap"><table><thead><tr><th>영웅</th><th>타입</th><th>현재 확인된 유니폼 (출시 시기)</th><th>2026년 12월 기준 활용도 및 추천 액션</th></tr></thead><tbody><tr><td><strong>스칼렛 위치</strong></td><td>유니버설</td><td>구형 (2020 계열)</td><td><strong>1순위 후보</strong> — <code>&lt;마블 좀비즈&gt;</code>(상시 수정 구매 가능) 교체 시 최상위 PvE 메타 진입</td></tr><tr><td><strong>닥터 스트레인지</strong></td><td>블래스트</td><td><code>&lt;스페이스 슈트&gt;</code> (2020)</td><td><strong>1순위 후보</strong> — <code>&lt;왓 이프... 좀비즈?!&gt;</code> 교체 시 자체 리더+블래스트 빌런 딜러로 즉시 1군</td></tr><tr><td><strong>진 그레이</strong></td><td>유니버설</td><td><code>&lt;마블 걸&gt;</code> (2020)</td><td>최상위 메타지만 최신 <code>&lt;Summer Flare Phoenix&gt;</code>는 <strong>여름 시즌 한정</strong> → 다음 여름까지 대기 or 보류</td></tr><tr><td><strong>울버린</strong></td><td>컴뱃</td><td><code>&lt;하우스 오브 X&gt;</code> (2020)</td><td><code>&lt;데드풀과 울버린&gt;</code> 유니폼으로 PvP/PvE 겸용 복귀 가능 (아티팩트 보유 여부에 따라 우선순위 결정)</td></tr><tr><td><strong>샤론 로저스</strong></td><td>블래스트</td><td><code>&lt;스타 나이트 아머&gt;</code> (2020)</td><td>최신 <code>&lt;아크틱 워리어&gt;</code>는 <strong>겨울 시즌 한정</strong> → 무과금/소과금이라면 수정 효율상 닥스·완다 우선</td></tr><tr><td><strong>타노스</strong></td><td>유니버설</td><td><code>&lt;엔드게임&gt;</code> (2019)</td><td>태생 T2 육성 비용이 커서 초기 복귀 우선순위 보류</td></tr><tr><td><strong>데드풀</strong></td><td>스피드</td><td><code>&lt;30주년 기념 블랙&gt;</code> (2021)</td><td>현재 메타 우선순위 낮음 — 당분간 새 유니폼 투자 보류</td></tr><tr><td><strong>아담 워록</strong></td><td>유니버설</td><td>기본 외형</td><td>PvP 특화 영웅, 카드/C.T.P. 정비 전까지 보류</td></tr><tr><td><strong>케이블</strong></td><td>블래스트</td><td>구형</td><td>닥터 스트레인지와 블래스트 포지션 중복 → 우선순위 후순위</td></tr><tr><td><strong>퀵실버</strong></td><td>스피드</td><td><code>&lt;언캐니 어벤져스&gt;</code> 계열</td><td>현재 PvE/PvP 우선순위 낮음 → 보류</td></tr><tr><td><strong>아포칼립스</strong></td><td>컴뱃</td><td><code>&lt;메시아 콤플렉스&gt;</code> (2019)</td><td>현재 우선순위 낮음 → 보류</td></tr></tbody></table></div>
+<hr />
+<h3>3. 지금 바로 해야 할 복귀 체크리스트</h3>
+<h4>1단계: 수정 쓰기 전 무료 보상 &amp; 팀 구조 정리</h4>
+<ul><li>[ ] <strong>둠스데이 업데이트 300 수정 쿠폰 입력</strong>: 게임 내 쿠폰 코드 <code>EXCELLENTVICTOR</code> 사용 여부 확인 (미사용 시 수정 <code>2,843 → 3,143</code> 확보)</li><li>[ ] <strong>둠스데이 출석 이벤트 수령</strong>: T3 선택권·C.T.P. 상자·프리미엄 코믹스 카드 상자·4성 아티팩트 선택권 진행도 체크</li><li>[ ] <strong>2번 팀 3딜러 조합 해체</strong>: 현재 <code>데드풀 + 닥스 + 샤론</code>처럼 딜러 3명을 한 팀에 넣지 말고, <strong>리더 1 + 메인 딜러 1 + 피해 증가 서포터 1</strong> 구조로 즉시 재편</li></ul>
+<h4>2단계: 수정 2,843개 최적 투자안 (반드시 40% 할인 기간 구매)</h4>
+<ul><li>[ ] <strong>옵션 A (PvE 최속 2팀 완성형 — 가장 추천)</strong>:</li><li><strong>닥터 스트레인지 <code>&lt;왓 이프... 좀비즈?!&gt;</code></strong> (1,050 수정) + <strong>스칼렛 위치 <code>&lt;마블 좀비즈&gt;</code></strong> (1,050 수정) = 총 <strong>2,100 수정</strong></li><li>둘 다 이미 T3 Lv.70이므로 바로 <strong>월드 보스 레전드(WBL) 2차 잠재력 개방 → Lv.80</strong> 루트에 태울 수 있고, 잔여 수정도 700~1,000개 이상 남습니다.</li><li>[ ] <strong>옵션 B (둠스데이 최신 메타 직행형)</strong>:</li><li>보유 영웅 중 <strong>토르(Lv.90 대상)</strong>나 <strong>음바쿠(T4 서포터)</strong>가 이미 육성 중이라면, 1벌은 <strong>닥스 또는 완다</strong>, 1벌은 <strong>토르(둠스데이)</strong> 또는 <strong>서포터 유니폼(슈리/시프/태스크마스터/음바쿠)</strong>에 배분하는 쪽이 5팀 완성 속도가 더 빠릅니다.</li></ul>
+<h4>3단계: 정밀 1:1 진단을 위해 다음 화면 확인 요청</h4>
+<p>현재 화면에서는 <code>팀 관리</code>와 최상단 T3 11명만 보이기 때문에, 아래 4가지가 아직 미확인 상태입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>아직 안 보이는 항목</th><th>왜 필요한가?</th><th>블루스택에서 열어둘 화면</th></tr></thead><tbody><tr><td><strong>코믹스 카드 전체 효과</strong></td><td>관통(%)·쿨감·방어 무시 수치에 따라 WBL/WBL+ 목표 단계가 완전히 달라짐</td><td><code>카드</code> → <code>카드 효과(전체)</code></td></tr><tr><td><strong>보유 서포터 현황</strong></td><td>슈리·발키리·음바쿠·필 콜슨·닉 퓨리·화이트 폭스 보유 여부로 5팀 조합 확정</td><td><code>내 팀</code> → 필터 <code>서포트</code> 또는 T3/잠재력 초월 목록</td></tr><tr><td><strong>보유 C.T.P. / 특수장비</strong></td><td>격노·에너지·심판·탐욕 보유 수량에 따라 1순위 딜러(닥스 vs 완다 vs 울버린) 결정</td><td><code>인벤토리</code> → <code>특수장비</code></td></tr><tr><td><strong>토르 / 닥터 둠 보유 상태</strong></td><td>2026년 12월 둠스데이 Lv.90 메타 즉시 합류 가능 여부 판단</td><td><code>내 팀</code> 검색 또는 영웅 목록</td></tr></tbody></table></div>
+<hr />
+<h3>4. 실행 팁</h3>
+<ol><li><strong>정가 유니폼 구매 절대 금지</strong>: 지금 수정이 <code>2,843</code>개라서 정가(1,750 수정)로 1벌을 사면 바로 바닥납니다. 반드시 <strong>전체 유니폼 40% 할인(1,050 수정 / 태생 T2 1,500 수정)</strong> 기간에 구매하세요.</li><li><strong>골드 2.18억은 카드 제작과 Lv.80에 우선 배분</strong>: 구형 유니폼 상태의 T3 영웅에게 우루·각성 ISO를 더 투자하기보다, <strong>프리미엄 카드 제작(파란 별 → 관통 % 확보)</strong>과 <strong>유니폼 교체 후 1군 딜러 Lv.80 돌파</strong>에 먼저 쓰는 것이 체감 딜 상승폭이 훨씬 큽니다.</li><li><strong>다음 확인 방법</strong>: 블루스택에서 <strong><code>카드 전체 효과</code> 화면</strong>을 띄워두고 <code>&quot;카드 화면 켜놨어 확인해봐&quot;</code>라고 남겨주시면 바로 이어서 읽고 <strong>관통 % 기준 5팀 완성표 + C.T.P. 배치표</strong>까지 바로 정리해 드리겠습니다.</li></ol>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
