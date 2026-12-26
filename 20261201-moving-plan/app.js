@@ -258,6 +258,8 @@
   const interiorItems = allMovingItems.filter((i) => i.boardTab === 'interior');
   const kitchenItems = DATA.kitchen.items || [];
   const wishlistItems = DATA.wishlist.items || [];
+  const discoverData = DATA.discover || {};
+  const discoverItems = discoverData.items || [];
   const baseCampingItems = CAMPING.items || [];
   const requiredPackCategories = CAMPING.requiredPackCategories || [];
   const printerGuide = DATA.printerGuide || {};
@@ -286,7 +288,7 @@
     return [...new Set(arr.map((id) => legacyAliases[id] || id).filter((id) => typeof id === 'string' && id))];
   }
 
-  const VALID_TABS = ['moving', 'interior', 'kitchen', 'wishlist', 'camping', 'printer'];
+  const VALID_TABS = ['moving', 'interior', 'kitchen', 'wishlist', 'discover', 'camping', 'printer'];
   const CAMPING_SECTION_HASHES = {
     'shared-gear': 'Shared Gear',
     backpacking: 'Backpacking',
@@ -314,6 +316,9 @@
         saved: [],
         variants: {},
         sonyLensIncluded: true,
+      },
+      discover: {
+        promotedIds: [],
       },
       printerItems: {},
       printerChecklist: {},
@@ -362,6 +367,15 @@
         const chosen = srcVariants[item.variantGroup];
         const valid = item.variants.some((v) => v.id === chosen);
         state.wishlist.variants[item.variantGroup] = valid ? chosen : item.defaultVariant || item.variants[0].id;
+      }
+    }
+
+    const validDiscoverIds = new Set(discoverItems.map((d) => d.id));
+    const srcPromoted = Array.isArray(unified?.discover?.promotedIds) ? unified.discover.promotedIds : [];
+    state.discover.promotedIds = [...new Set(srcPromoted.filter((id) => validDiscoverIds.has(id)))];
+    for (const d of discoverItems) {
+      if (typeof srcWish?.checked?.[d.id] === 'boolean') {
+        state.wishlist.checked[d.id] = srcWish.checked[d.id];
       }
     }
 
@@ -441,6 +455,7 @@
     interior: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     kitchen: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     wishlist: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
+    discover: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     camping: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
     printer: { q: '', primary: 'all', secondary: 'all', sort: 'default' },
   };
@@ -450,6 +465,49 @@
   // =========================================================================
   // 5. Domain Calculations
   // =========================================================================
+  function discoverToWishItem(d) {
+    return {
+      id: d.id,
+      saveId: `discover-${d.id}`,
+      fromDiscover: true,
+      discoverId: d.id,
+      wishlistGroup: '위시리스트',
+      rank: `발견 · ${d.discoveredAt || 'NEW'}`,
+      choice: `${d.sourceHandle || 'Instagram'} 발견`,
+      mediaDark: false,
+      categories: [...new Set([d.wishCategory || 'gear', 'discover'])],
+      categoryLabel: `${d.categoryLabel || '발견'} · 승격`,
+      title: d.title,
+      model: d.brand || d.sourceHandle || 'Instagram',
+      priceLabel: d.priceLabel || '참고가',
+      price: d.price || '확인 필요',
+      priceKrw: typeof d.priceKrw === 'number' ? d.priceKrw : null,
+      priceUsd: typeof d.priceUsd === 'number' ? d.priceUsd : null,
+      original: '',
+      compare: d.sourceHandle || '',
+      reason: d.summary || '',
+      specs: d.specs || [],
+      watch: d.watch || '',
+      image: d.image || '',
+      alt: d.title,
+      searchText: [d.title, d.brand, d.categoryLabel, d.sourceHandle, d.summary, ...(d.specs || [])].join(' '),
+      primary: safeHttpUrl(d.officialUrl)
+        ? { label: d.officialLabel || '공식 링크', href: d.officialUrl }
+        : safeHttpUrl(d.sourceUrl)
+          ? { label: '인스타 원본 보기', href: d.sourceUrl }
+          : null,
+      secondary:
+        safeHttpUrl(d.officialUrl) && safeHttpUrl(d.sourceUrl)
+          ? { label: '인스타 원본', href: d.sourceUrl }
+          : null,
+    };
+  }
+
+  function allWishlistItems() {
+    const promotedSet = new Set(state.discover.promotedIds || []);
+    const promoted = discoverItems.filter((d) => promotedSet.has(d.id)).map(discoverToWishItem);
+    return [...wishlistItems, ...promoted];
+  }
   function getActiveWishView(item) {
     if (item.variantGroup && Array.isArray(item.variants)) {
       const vId = state.wishlist.variants[item.variantGroup] || item.defaultVariant;
@@ -513,7 +571,7 @@
     let krw = 0;
     let usd = 0;
     let sonyWithLens = false;
-    for (const item of wishlistItems) {
+    for (const item of allWishlistItems()) {
       if (!state.wishlist.checked[item.id]) continue;
       selected += 1;
       const view = getActiveWishView(item);
@@ -664,8 +722,9 @@
     } else if (tab === 'wishlist') {
       $search.placeholder = '의류·위시 품목, 브랜드, 모델 검색';
       const cats = (DATA.wishlist.categories || []).filter((c) => c.id !== 'all');
-      const apparelCnt = wishlistItems.filter((i) => i.wishlistGroup === '의류').length;
-      const generalCnt = wishlistItems.length - apparelCnt;
+      const fullWish = allWishlistItems();
+      const apparelCnt = fullWish.filter((i) => i.wishlistGroup === '의류').length;
+      const generalCnt = fullWish.length - apparelCnt;
       $primary.innerHTML =
         '<option value="all">전체 그룹·카테고리</option>' +
         '<optgroup label="그룹">' +
@@ -674,7 +733,7 @@
         '</optgroup>' +
         `<optgroup label="세부 카테고리">${cats
           .map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`)
-          .join('')}</optgroup>`;
+          .join('')}<option value="discover">발견에서 승격됨</option></optgroup>`;
       $secondary.innerHTML =
         '<option value="all">전체 상태</option>' +
         '<option value="saved">★ 1순위 저장됨</option>' +
@@ -685,6 +744,20 @@
         '<option value="price-asc">가격 낮은순</option>' +
         '<option value="price-desc">가격 높은순</option>' +
         '<option value="saved">★ 저장 우선</option>';
+    } else if (tab === 'discover') {
+      $search.placeholder = '발견 제품명, 브랜드, 인스타 계정, 메모 검색';
+      const cats = discoverData.categories || [];
+      $primary.innerHTML =
+        '<option value="all">전체 카테고리</option>' +
+        cats.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+      $secondary.innerHTML =
+        '<option value="all">전체 상태</option>' +
+        '<option value="unpromoted">검토 중 (미승격)</option>' +
+        '<option value="promoted">★ 위시로 이동됨</option>';
+      $sort.innerHTML =
+        '<option value="default">최신 발견순</option>' +
+        '<option value="date-asc">오래된순</option>' +
+        '<option value="promoted">★ 위시 승격 우선</option>';
     } else if (tab === 'camping') {
       $search.placeholder = '장비명, 브랜드, 카테고리 검색';
       const cats = [...new Set(allCampingGear().map((g) => g.category))].sort((a, b) => a.localeCompare(b));
@@ -945,6 +1018,47 @@
         <div class="card-actions">
           <button type="button" class="card-action toggle${checked ? ' is-on' : ''}" data-toggle-domain="wishlist" data-toggle-id="${esc(item.id)}">${checked ? '담김 ✓' : '담기'}</button>
           <button type="button" class="card-action detail" data-open-domain="wishlist" data-open-id="${esc(item.id)}">상세</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderDiscoverCard(item) {
+    const promoted = state.discover.promotedIds.includes(item.id);
+    const hasMemo = Boolean(state.notes[`discover:${item.id}`]);
+    const statusText = promoted ? '★ 위시 이동됨' : '발견';
+    const statusVar = promoted ? 'var(--owned)' : 'var(--discover)';
+    const priceShort =
+      typeof item.priceKrw === 'number'
+        ? compactKrw(item.priceKrw)
+        : typeof item.priceUsd === 'number'
+          ? formatUsd(item.priceUsd)
+          : shortSize(item.price || '확인 필요');
+
+    return `<article class="gear-card${promoted ? ' is-selected' : ''}" data-card-domain="discover" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+      ${mediaTileHtml({
+        img: item.image || '',
+        alt: item.title,
+        category: item.categoryLabel || item.category,
+        badge: brandMark(item.brand || item.sourceHandle),
+      })}
+      <div class="gear-body">
+        <div class="gear-title" data-open-domain="discover" data-open-id="${esc(item.id)}">
+          <span>${esc(item.categoryLabel || item.category)} · ${esc(item.sourceHandle || 'Instagram')}</span>
+          <strong title="${esc(item.title)}">${esc(item.title)}</strong>
+        </div>
+        <div class="status-row">
+          <span class="status">${esc(statusText)}</span>
+          <span class="qty">${esc(item.discoveredAt || '')}</span>
+          ${hasMemo ? '<span class="qty">메모</span>' : ''}
+        </div>
+        <div class="gear-meta">
+          <div class="meta-box"><span>가격</span><strong title="${esc(item.price || '-')}">${esc(priceShort)}</strong></div>
+          <div class="meta-box"><span>출처</span><strong title="${esc(item.sourceHandle || '-')}">${esc(item.sourceHandle || 'DM')}</strong></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="card-action toggle${promoted ? ' is-on' : ''}" data-promote-discover="${esc(item.id)}">${promoted ? '★ 위시됨' : '☆ 위시로 이동'}</button>
+          <button type="button" class="card-action detail" data-open-domain="discover" data-open-id="${esc(item.id)}">상세</button>
         </div>
       </div>
     </article>`;
@@ -1441,7 +1555,7 @@
     const f = filtersByTab.wishlist;
     const q = f.q.trim().toLowerCase();
 
-    let list = wishlistItems.filter((item) => {
+    let list = allWishlistItems().filter((item) => {
       const view = getActiveWishView(item);
       const checked = Boolean(state.wishlist.checked[item.id]);
       const isSaved = state.wishlist.saved.includes(view.activeSaveId);
@@ -1525,6 +1639,70 @@
       .join('');
 
     return `${sectionsHtml}${washingSectionHtml}${brandGuideHtml}`;
+  }
+
+  function renderDiscoverMain() {
+    const f = filtersByTab.discover;
+    const q = f.q.trim().toLowerCase();
+
+    let list = discoverItems.filter((item) => {
+      const promoted = state.discover.promotedIds.includes(item.id);
+      if (f.primary !== 'all' && item.category !== f.primary) return false;
+      if (f.secondary === 'promoted' && !promoted) return false;
+      if (f.secondary === 'unpromoted' && promoted) return false;
+      if (!q) return true;
+      return [
+        item.title,
+        item.brand,
+        item.categoryLabel,
+        item.sourceHandle,
+        item.price,
+        item.summary,
+        item.watch,
+        ...(item.specs || []),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+
+    if (!list.length) {
+      return '<div class="empty-box"><strong>표시할 발견 제품이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
+    }
+
+    if (f.sort !== 'default') {
+      list = [...list].sort((a, b) => {
+        if (f.sort === 'date-asc') return String(a.discoveredAt || '').localeCompare(String(b.discoveredAt || ''));
+        if (f.sort === 'promoted') {
+          const pa = state.discover.promotedIds.includes(a.id) ? 1 : 0;
+          const pb = state.discover.promotedIds.includes(b.id) ? 1 : 0;
+          return pb - pa;
+        }
+        return 0;
+      });
+      return `<section class="section">
+        <div class="section-head"><h2>발견 제품 인박스</h2><p>${list.length}종 표시</p></div>
+        <div class="gear-grid">${list.map(renderDiscoverCard).join('')}</div>
+      </section>`;
+    }
+
+    const cats = discoverData.categories || [];
+    const grouped = cats
+      .map((c) => {
+        const items = list.filter((i) => i.category === c.id);
+        if (!items.length) return '';
+        const promCnt = items.filter((i) => state.discover.promotedIds.includes(i.id)).length;
+        return `<section class="section" id="discover-${esc(c.id)}">
+          <div class="section-head">
+            <h2>${esc(c.label)}</h2>
+            <p>${items.length}종${promCnt ? ` · 위시 승격 ${promCnt}종` : ''}</p>
+          </div>
+          <div class="gear-grid">${items.map(renderDiscoverCard).join('')}</div>
+        </section>`;
+      })
+      .join('');
+
+    return grouped || `<section class="section"><div class="gear-grid">${list.map(renderDiscoverCard).join('')}</div></section>`;
   }
 
   function renderCampingMain() {
@@ -1724,7 +1902,7 @@
     }
     if (tab === 'wishlist') {
       const wl = calculateWishlist();
-      const rows = wishlistItems
+      const rows = allWishlistItems()
         .filter((i) => state.wishlist.checked[i.id] || state.wishlist.saved.includes(getActiveWishView(i).activeSaveId))
         .map((i) => {
           const v = getActiveWishView(i);
@@ -1735,6 +1913,19 @@
       return [
         '# ZZEE 위시리스트 체크리스트',
         `예산 담김: ${wl.selected}종 (${moneyOne(wl.krw)}${wl.usd ? ' + ' + formatUsd(wl.usd) : ''}) · ★ 저장: ${wl.savedCount}개`,
+        '',
+        ...rows,
+      ].join('\n');
+    }
+    if (tab === 'discover') {
+      const promotedSet = new Set(state.discover.promotedIds || []);
+      const rows = discoverItems.map((i) => {
+        const mark = promotedSet.has(i.id) ? 'x' : ' ';
+        return `- [${mark}] [${i.categoryLabel}] ${i.title} (${i.sourceHandle}) | ${i.price} | ${i.officialUrl || i.sourceUrl}`;
+      });
+      return [
+        '# ZZEE 발견 제품 인박스',
+        `전체 발견: ${discoverItems.length}종 · ★ 위시 승격: ${promotedSet.size}종`,
         '',
         ...rows,
       ].join('\n');
@@ -1827,6 +2018,14 @@
             <small>상품 ${esc(moneyRange(summary.goodsMin, summary.goodsMax))} · 배송 ${esc(moneyRange(summary.shippingMin, summary.shippingMax))}</small>
           </div>
           <div class="stat-list">${storeRows}</div>
+          ${
+            DATA.moving.themePresets
+              ? `<div class="panel-actions" style="margin-top:10px;">
+                  <button type="button" data-moving-preset="planA" title="어두운 월넛 · 딥그린 플랜 A로 일괄 전환">🌙 플랜 A · 월넛</button>
+                  <button type="button" class="primary" data-moving-preset="planB" title="밝은 무지(MUJI) 내추럴 오크 · 아이보리 플랜 B로 일괄 전환">☀️ 플랜 B · 무지</button>
+                </div>`
+              : ''
+          }
           <div class="grand-mini">
             <span>전체 선택 (${grand.totalCount}종)</span>
             <strong title="${isInterior ? '인테리어' : '이사'} 전체 후보 시 ${esc(moneyRange(sc.all.totalMin, sc.all.totalMax))}">${esc(grand.text)}</strong>
@@ -1944,8 +2143,9 @@
 
     if (tab === 'wishlist') {
       const wl = grand.wl;
+      const fullWish = allWishlistItems();
       let refKrw = 0;
-      for (const item of wishlistItems) {
+      for (const item of fullWish) {
         const v = getActiveWishView(item);
         if (typeof v.priceKrw === 'number') refKrw += v.priceKrw;
         if (item.bundle && state.wishlist.sonyLensIncluded) refKrw += item.bundle.priceKrw;
@@ -1968,7 +2168,7 @@
       ];
       const wishGroupRows = wishGroups
         .map((g) => {
-          const grpItems = wishlistItems.filter((i) => (i.wishlistGroup || '위시리스트') === g.key);
+          const grpItems = fullWish.filter((i) => (i.wishlistGroup || '위시리스트') === g.key);
           const grpChecked = grpItems.filter((i) => state.wishlist.checked[i.id]).length;
           return `<button type="button" class="stat-row is-btn${curWishGrp === g.key ? ' is-active' : ''}" data-aside-wish-grp="${esc(g.key)}">
             <b><i class="dot" style="--dot: ${g.dot}"></i> ${esc(g.label)}</b>
@@ -1981,7 +2181,7 @@
         <section class="panel">
           <div class="panel-head">
             <h2>위시리스트 요약</h2>
-            <span class="panel-sub">${wl.selected} / ${wishlistItems.length}종 담김</span>
+            <span class="panel-sub">${wl.selected} / ${fullWish.length}종 담김</span>
           </div>
           <div class="aside-total">
             <span>예산 담김 합계</span>
@@ -2022,6 +2222,51 @@
             ${(DATA.wishlist.buyPlan?.steps || [])
               .map((s) => `<div><strong>${esc(s.step)} · ${esc(s.title)}</strong><p style="margin-top:2px;">${esc(s.body)}</p></div>`)
               .join('')}
+          </div>
+        </details>
+      `;
+      return;
+    }
+
+    if (tab === 'discover') {
+      const promotedCnt = state.discover.promotedIds.length;
+      const pendingCnt = discoverItems.length - promotedCnt;
+      const curCat = filtersByTab.discover.primary;
+      const catRows = (discoverData.categories || [])
+        .map((c) => {
+          const grp = discoverItems.filter((i) => i.category === c.id);
+          const prom = grp.filter((i) => state.discover.promotedIds.includes(i.id)).length;
+          return `<button type="button" class="stat-row is-btn${curCat === c.id ? ' is-active' : ''}" data-aside-discover-cat="${esc(c.id)}">
+            <b>${esc(c.label)}</b>
+            <span>${grp.length}종${prom ? ` · ★${prom}` : ''}</span>
+          </button>`;
+        })
+        .join('');
+
+      $aside.innerHTML = `
+        <section class="panel">
+          <div class="panel-head">
+            <h2>발견 제품 인박스</h2>
+            <span class="panel-sub">${discoverItems.length}종</span>
+          </div>
+          <div class="aside-total">
+            <span>위시리스트로 승격됨</span>
+            <strong>${promotedCnt} / ${discoverItems.length}종</strong>
+            <small>검토 중 ${pendingCnt}종 · [☆ 위시로 이동] 클릭 시 위시 탭에 즉시 반영</small>
+          </div>
+          <div class="stat-list">${catRows}</div>
+          <div class="panel-actions">
+            <button type="button" class="primary" data-jump-wishlist="1">위시 탭 보기 (${allWishlistItems().length}) →</button>
+            <button type="button" class="dark-btn" data-copy-tab="discover">발견 목록 복사</button>
+          </div>
+          <div class="copy-toast" id="asideToast" role="status"></div>
+        </section>
+
+        <details class="aside-details" open>
+          <summary>📥 Instagram @zaeleez 자동 분류 안내</summary>
+          <div class="aside-details-body">
+            <p>${esc(discoverData.sourceNote || 'Instagram @zaeleez DM에서 공유한 제품 릴스/스토리가 먼저 발견 탭에 쌓입니다.')}</p>
+            <p style="margin-top:6px;">가지고 싶은 제품이 생기면 카드의 <strong>☆ 위시로 이동</strong>을 눌러 위시리스트에 승격하고, 필요 없을 때는 다시 해제할 수 있습니다.</p>
           </div>
         </details>
       `;
@@ -2515,7 +2760,7 @@
     }
 
     if (domain === 'wishlist') {
-      const item = wishlistItems.find((x) => x.id === id);
+      const item = allWishlistItems().find((x) => x.id === id);
       if (!item) return closeItemModal();
       const view = getActiveWishView(item);
       const checked = Boolean(state.wishlist.checked[item.id]);
@@ -2572,6 +2817,7 @@
           <div class="modal-actions-bar">
             <button type="button" class="${checked ? 'is-on' : ''}" data-toggle-domain="wishlist" data-toggle-id="${esc(item.id)}">${checked ? '✓ 예산 담김' : '+ 예산 담기'}</button>
             <button type="button" class="${isSaved ? 'is-star-on' : ''}" data-wish-save="${esc(view.activeSaveId)}">${isSaved ? '★ 1순위 저장됨' : '☆ 1순위 저장'}</button>
+            ${item.fromDiscover ? `<button type="button" data-promote-discover="${esc(item.discoverId)}">↩ 발견으로 되돌리기</button>` : ''}
             ${view.primary && safeHttpUrl(view.primary.href) ? `<a class="primary" href="${esc(view.primary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.primary.label)} ↗</a>` : ''}
             ${view.secondary && safeHttpUrl(view.secondary.href) ? `<a href="${esc(view.secondary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.secondary.label)} ↗</a>` : ''}
             ${(view.extraLinks || [])
@@ -2603,6 +2849,62 @@
 
           <form class="modal-form" data-board-note-form="wishlist:${esc(item.id)}">
             <label>개인 메모 <textarea name="note" placeholder="사이즈·할인·구매 타이밍 메모">${esc(noteVal)}</textarea></label>
+            <div class="modal-submit-row">
+              <span class="copy-toast" id="modalNoteToast"></span>
+              <button class="primary" type="submit">메모 저장</button>
+            </div>
+          </form>
+        </div>
+      `;
+      bindImageGuards($modalContent);
+      return;
+    }
+
+    if (domain === 'discover') {
+      const item = discoverItems.find((x) => x.id === id);
+      if (!item) return closeItemModal();
+      const promoted = state.discover.promotedIds.includes(item.id);
+      const noteVal = state.notes[`discover:${item.id}`] || '';
+      const statusVar = promoted ? 'var(--owned)' : 'var(--discover)';
+
+      $modalContent.innerHTML = `
+        ${modalMediaHtml(item.image || '', '', item.title, item.categoryLabel || item.category)}
+        <div class="modal-body">
+          <div class="modal-title">
+            <div>
+              <span class="status" style="--status-color: ${statusVar}">${promoted ? '★ 위시리스트 이동됨' : '발견'}</span>
+              <h2 id="modalTitle">${esc(item.title)}</h2>
+              <p class="modal-subtitle">${esc(item.categoryLabel || item.category)} · ${esc(item.brand || '')} · ${esc(item.sourceHandle || 'Instagram')} · ${esc(item.discoveredAt || '')}</p>
+            </div>
+            <button class="close" type="button" data-close-modal aria-label="닫기">×</button>
+          </div>
+
+          <div class="modal-actions-bar">
+            <button type="button" class="${promoted ? 'is-on' : 'primary'}" data-promote-discover="${esc(item.id)}">${promoted ? '★ 위시리스트에 담김 (해제)' : '☆ 위시리스트로 이동'}</button>
+            ${promoted ? '<button type="button" data-jump-wishlist="1">위시 탭에서 보기 →</button>' : ''}
+            ${safeHttpUrl(item.officialUrl) ? `<a class="primary" href="${esc(item.officialUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.officialLabel || '공식 링크')} ↗</a>` : ''}
+            ${safeHttpUrl(item.sourceUrl) ? `<a href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">인스타 원본 보기 ↗</a>` : ''}
+          </div>
+
+          <div class="modal-kv-grid">
+            <div class="modal-kv">
+              <span>${esc(item.priceLabel || '참고가')}</span>
+              <strong>${esc(item.price || '확인 필요')}</strong>
+              <small>${esc(item.brand || '-')}</small>
+            </div>
+            <div class="modal-kv">
+              <span>발견 출처 · 일자</span>
+              <strong>${esc(item.sourceHandle || 'Instagram DM')}</strong>
+              <small>${esc(item.discoveredAt || '-')}</small>
+            </div>
+          </div>
+
+          ${item.summary ? `<div class="modal-block"><strong class="blk-label">제품 요약</strong>${esc(item.summary)}</div>` : ''}
+          ${(item.specs || []).length ? `<div class="modal-chips">${item.specs.map((s) => `<span class="modal-chip">${esc(s)}</span>`).join('')}</div>` : ''}
+          ${item.watch ? `<div class="modal-block is-caution"><strong class="blk-label">구매 전 체크 · 주의</strong>${esc(item.watch)}</div>` : ''}
+
+          <form class="modal-form" data-board-note-form="discover:${esc(item.id)}">
+            <label>개인 메모 <textarea name="note" placeholder="구매 여부, 대안 제품, 확인한 최저가 메모">${esc(noteVal)}</textarea></label>
             <div class="modal-submit-row">
               <span class="copy-toast" id="modalNoteToast"></span>
               <button class="primary" type="submit">메모 저장</button>
@@ -2767,7 +3069,8 @@
     set('cnt-moving', movingItems.length);
     set('cnt-interior', interiorItems.length);
     set('cnt-kitchen', kitchenItems.length);
-    set('cnt-wishlist', wishlistItems.length);
+    set('cnt-wishlist', allWishlistItems().length);
+    set('cnt-discover', discoverItems.length);
     set('cnt-camping', allCampingGear().length);
     set('cnt-printer', printerItems.length);
   }
@@ -2785,6 +3088,7 @@
     else if (state.activeTab === 'interior') $main.innerHTML = renderInteriorMain();
     else if (state.activeTab === 'kitchen') $main.innerHTML = renderKitchenMain();
     else if (state.activeTab === 'wishlist') $main.innerHTML = renderWishlistMain();
+    else if (state.activeTab === 'discover') $main.innerHTML = renderDiscoverMain();
     else if (state.activeTab === 'camping') $main.innerHTML = renderCampingMain();
     else if (state.activeTab === 'printer') $main.innerHTML = renderPrinterMain();
 
@@ -2933,6 +3237,57 @@
       return;
     }
 
+    // Moving / Interior Theme Preset switcher (Plan A Walnut vs Plan B MUJI Natural)
+    const presetBtn = e.target.closest('[data-moving-preset]');
+    if (presetBtn) {
+      const key = presetBtn.dataset.movingPreset;
+      const preset = DATA.moving.themePresets?.[key];
+      if (preset?.options) {
+        for (const [itemId, optId] of Object.entries(preset.options)) {
+          const item = allMovingItems.find((i) => i.id === itemId);
+          if (item && state.moving[itemId] && item.options.some((o) => o.id === optId)) {
+            state.moving[itemId].optionId = optId;
+          }
+        }
+        persistBoard();
+        renderAll();
+        flashAsideToast(`${preset.label}로 일괄 전환했어요! 각 카드 상세에서 세부 후보도 바꿀 수 있어요.`);
+      }
+      return;
+    }
+
+    // Discover -> Wishlist promotion toggle
+    const promoteBtn = e.target.closest('[data-promote-discover]');
+    if (promoteBtn) {
+      const did = promoteBtn.dataset.promoteDiscover;
+      const already = state.discover.promotedIds.includes(did);
+      state.discover.promotedIds = already
+        ? state.discover.promotedIds.filter((x) => x !== did)
+        : [...state.discover.promotedIds, did];
+      if (already && openModalCtx?.domain === 'wishlist' && openModalCtx.id === did) {
+        closeItemModal();
+      }
+      persistBoard();
+      renderAll();
+      flashAsideToast(already ? '위시리스트에서 제외했어요.' : '위시리스트에 추가했어요!');
+      return;
+    }
+
+    const discCatBtn = e.target.closest('[data-aside-discover-cat]');
+    if (discCatBtn) {
+      const val = discCatBtn.dataset.asideDiscoverCat;
+      filtersByTab.discover.primary = filtersByTab.discover.primary === val ? 'all' : val;
+      syncControlsForTab('discover');
+      renderAll();
+      return;
+    }
+
+    if (e.target.closest('[data-jump-wishlist]')) {
+      closeItemModal();
+      setActiveTab('wishlist', { scrollTop: true });
+      return;
+    }
+
     // Aside printer priority filter button
     const priBtn = e.target.closest('[data-aside-printer-pri]');
     if (priBtn) {
@@ -2964,7 +3319,7 @@
 
     // Wishlist quick actions (aside + modal)
     if (e.target.id === 'wishCheckSaved') {
-      for (const item of wishlistItems) {
+      for (const item of allWishlistItems()) {
         state.wishlist.checked[item.id] = state.wishlist.saved.includes(getActiveWishView(item).activeSaveId);
       }
       persistBoard();
@@ -2972,7 +3327,7 @@
       return;
     }
     if (e.target.id === 'wishUncheckAll') {
-      for (const item of wishlistItems) state.wishlist.checked[item.id] = false;
+      for (const item of allWishlistItems()) state.wishlist.checked[item.id] = false;
       persistBoard();
       renderAll();
       return;

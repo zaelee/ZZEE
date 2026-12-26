@@ -78,6 +78,34 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "2주+ 전",
             "delivShort": "2.5~3주(화물)",
             "unattShort": "완조립·지정일X"
+          },
+          {
+            "id": "nesino-jena-1200-natural-oak",
+            "name": "[플랜B · 동일규격] 네시노 제나 E0 1200 6단 서랍장 · 내추럴 오크 / 화이트 단품",
+            "theme": "muji",
+            "priceMin": 99900,
+            "priceMax": 99900,
+            "shippingMin": 25000,
+            "shippingMax": 25000,
+            "dimensions": "1200 × 400 × H750mm · 상판 30mm · E0 등급 · 완조립 (기존 월넛과 치수 100% 동일)",
+            "fitGuide": "큰방 왼벽(250cm)에 제나 1200(120cm) + 워킷 1200(120cm) = 총폭 240cm 동일 유지. 컬러만 밝은 내추럴 오크/화이트로 전환.",
+            "purchaseNote": "동일 오늘의집 상품에서 내추럴/오크 또는 화이트 옵션 선택.",
+            "priceNote": "기존 네시노 제나 1200 6단 단품 동일가 (2026-12-26 확인)",
+            "buyUrl": "https://store.ohou.se/goods/4125074"
+          },
+          {
+            "id": "ikea-malm-80-oak-chest",
+            "name": "[플랜B · 이케아 오크] 이케아 MALM 말름 6칸 서랍장 · 참나무무늬 (80×48×123cm)",
+            "theme": "muji",
+            "priceMin": 179000,
+            "priceMax": 189000,
+            "shippingMin": 29000,
+            "shippingMax": 49000,
+            "dimensions": "800 × 480 × H1230mm (참나무무늬 화이트스테인 오크 · 벽 고정 앙코르 권장)",
+            "fitGuide": "가로 80cm + 책상 120cm = 총 200cm로 왼벽 50cm 여유 확보. 높이가 123cm라 수납 용량 넉넉.",
+            "purchaseNote": "이케아 코리아 품번 203.546.70 기준. 전도 방지를 위해 벽 고정 권장.",
+            "priceNote": "2026-12-26 이케아 코리아 말름 6칸 참나무무늬 기준",
+            "buyUrl": "https://www.ikea.com/kr/ko/search/?q=MALM+%EC%B0%B8%EB%82%98%EB%AC%B4%EB%AC%B4%EB%8A%AC+6%EC%B9%B8"
           }
         ],
         "defaultOption": "nesino-jena-1200-walnut-only",
@@ -164,6 +192,48 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1~2주 전",
             "delivShort": "1~2주(1/5예정)",
             "unattShort": "DIY 자가조립"
+          },
+          {
+            "id": "allso-workit-1200-natural-oak",
+            "name": "[플랜B · 동일규격] 올쏘퍼니처 워킷 1200 책상 + 결합 2단 책장 · 내추럴 오크 / 화이트 (30T)",
+            "theme": "muji",
+            "priceMin": 84900,
+            "priceMax": 84900,
+            "shippingMin": 25000,
+            "shippingMax": 25000,
+            "dimensions": "1200 × 600 × H725mm · 30T PB LPM 상판 + 결합 2단 책장 (기존 월넛과 치수 100% 동일)",
+            "fitGuide": "모니터암 장착 OK, 제나 1200 내추럴 서랍장과 총폭 240cm 완벽 일치.",
+            "purchaseNote": "동일 오늘의집 워킷 페이지에서 내추럴/오크·화이트 옵션 선택.",
+            "priceNote": "기존 올쏘 워킷 1200 동일가 (2026-12-26 확인)",
+            "buyUrl": "https://store.ohou.se/goods/3855716"
+          },
+          {
+            "id": "dodot-quattro-1200-oak-white",
+            "name": "[플랜B · 슬림/표준] 두닷 콰트로 데스크 1200×600 (또는 1200×400 슬림) · 덴버오크/아카시아 + 화이트프레임",
+            "theme": "muji",
+            "priceMin": 99000,
+            "priceMax": 159000,
+            "shippingMin": 15000,
+            "shippingMax": 25000,
+            "dimensions": "1200 × 600 × H740mm (슬림형 1200×400 선택 가능 · E0 18T LPM · 화이트 스틸)",
+            "fitGuide": "군더더기 없는 무지 감성의 화이트 프레임 + 밝은 오크 상판. 600mm 깊이 선택 시 모니터·키보드 여유 넉넉.",
+            "purchaseNote": "콰트로 슬림(약 9.9만) / 콰트로 에어(약 15.9만) 중 선택.",
+            "priceNote": "2026-12-26 두닷 콰트로 1200 오크 기준",
+            "buyUrl": "https://search.shopping.naver.com/search/all?query=%EB%91%90%EB%8B%B7+%EC%BD%B0%ED%8A%B8%EB%A1%9C+1200+%EB%8D%B4%EB%B2%84%EC%98%A4%ED%81%AC"
+          },
+          {
+            "id": "muji-oak-folding-desk-120",
+            "name": "[플랜B · 정통 MUJI] 무인양품 오크 무늬목 접이식 테이블 (120×70×H72cm)",
+            "theme": "muji",
+            "priceMin": 249000,
+            "priceMax": 329000,
+            "shippingMin": 20000,
+            "shippingMax": 35000,
+            "dimensions": "1200 × 700 × H720mm (접힘 두께 95mm · 오크 무늬목 + 스틸 다리)",
+            "fitGuide": "무인양품 시그니처 오크 데스크. 깊이 70cm로 넉넉하며 이사·이동 시 접이식 수납 가능.",
+            "purchaseNote": "국내 공식몰/매장 재고 및 깊이 70cm 동선 여유 확인.",
+            "priceNote": "2026-12-26 무인양품 오크 접이식 테이블 120cm 기준",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EC%A0%91%EC%9D%B4%EC%8B%9D+%ED%85%8C%EC%9D%B4%EB%B8%94+%EC%98%A4%ED%81%AC"
           }
         ],
         "defaultOption": "allso-workit-1200-walnut-30t",
@@ -257,6 +327,62 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
             "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "abfurniture-duvel-ivory",
+            "name": "[플랜B · 동일모델 아이보리] 에이비퍼니쳐 듀블 회전 쇼파 + 스툴 세트 · 아이보리/크림",
+            "theme": "muji",
+            "priceMin": 161000,
+            "priceMax": 161000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "dimensions": "의자 W650×D830×SH440×H750mm + 스툴 약 560×450mm (이지클린 아이보리)",
+            "fitGuide": "기존 듀블 세트와 규격·스툴 보조의자 활용성 100% 동일. 아이보리 패브릭으로 밝은 무지 톤 조화.",
+            "purchaseNote": "동일 오늘의집 상품에서 아이보리/크림 컬러 선택.",
+            "priceNote": "기존 듀블 세트 동일가 (2026-12-26 확인)",
+            "buyUrl": "https://store.ohou.se/goods/2936179"
+          },
+          {
+            "id": "muji-working-chair-beige",
+            "name": "[플랜B · 정통 MUJI 회전] 무인양품 워킹체어 (와이드 · 라이트그레이/아이보리)",
+            "theme": "muji",
+            "priceMin": 179000,
+            "priceMax": 199000,
+            "shippingMin": 10000,
+            "shippingMax": 20000,
+            "dimensions": "W595×D565×H735~835mm · 좌면높이 410~510mm (팔걸이 옵션 별도)",
+            "fitGuide": "듀블(D830mm)보다 깊이가 26.5cm 짧아 400mm 슬림 책상 앞 동선이 훨씬 넓어짐. 미니멀 무지 데스크 정석.",
+            "purchaseNote": "팔걸이 없는 기본형이 400mm 책상 아래 밀어 넣기 좋음.",
+            "priceNote": "2026-12-26 무인양품 공식몰 워킹체어 기준",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EC%9B%8C%ED%82%B9%EC%B2%B4%EC%96%B4"
+          },
+          {
+            "id": "muji-oak-round-chair",
+            "name": "[플랜B · 정통 MUJI 원목] 무인양품 오크재 라운드 체어 (내추럴 원목)",
+            "theme": "muji",
+            "priceMin": 220000,
+            "priceMax": 260000,
+            "shippingMin": 10000,
+            "shippingMax": 20000,
+            "dimensions": "W450×D510×H770mm · 좌면높이 440mm (완성품 · 천연 오크재)",
+            "fitGuide": "폭 45cm 초슬림이라 책상 밑에 완전히 수납 가능. 인테리어 완성도는 최상이나 장시간 PC 작업 시 쿠션 방석 추가 권장.",
+            "purchaseNote": "무인양품 오크재 체어 / 라운드 체어 매장 착석 테스트 추천.",
+            "priceNote": "2026-12-26 무인양품 오크재 체어 시세 기준",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EC%98%A4%ED%81%AC%EC%9E%AC+%EC%B2%B4%EC%96%B4"
+          },
+          {
+            "id": "sidiz-t25-white-natural",
+            "name": "[플랜B · 화이트 인체공학] 시디즈 T25 화이트쉘 회전 의자 (아이보리/베이지 패브릭)",
+            "theme": "muji",
+            "priceMin": 189000,
+            "priceMax": 229000,
+            "shippingMin": 0,
+            "shippingMax": 10000,
+            "dimensions": "W605×D565×H905~1015mm (화이트쉘 · 체중감응 틸팅)",
+            "fitGuide": "밝은 화이트쉘+베이지 패브릭으로 무지 인테리어를 해치지 않으면서 장시간 코딩·작업 허리 지지력 확보.",
+            "purchaseNote": "화이트쉘 + 아이보리/라이트그레이/베이지 패브릭 옵션 선택.",
+            "priceNote": "2026-12-26 시디즈 T25 화이트쉘 시세 기준",
+            "buyUrl": "https://search.shopping.naver.com/search/all?query=%EC%8B%9C%EB%94%94%EC%A6%88+T25+%ED%99%94%EC%9D%B4%ED%8A%B8%EC%89%98"
           }
         ],
         "boardTab": "interior"
@@ -332,6 +458,62 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "2주 전",
             "delivShort": "7~10영업일",
             "unattShort": "비번공유 설치 O"
+          },
+          {
+            "id": "mont-bonita-q-natural-oak",
+            "name": "[플랜B · 동일모델] 몬트디자인 보니타 Q · 내추럴 오크 / 화이트",
+            "theme": "muji",
+            "priceMin": 260000,
+            "priceMax": 260000,
+            "shippingMin": 45000,
+            "shippingMax": 45000,
+            "dimensions": "Q 폭1500×길이2160×헤드높이980mm (앞판 300mm · LED/콘센트 내장)",
+            "fitGuide": "기존 월넛 보니타와 규격·기능 100% 동일. 내추럴 오크 또는 화이트 컬러로 밝은 무지 톤 전환.",
+            "purchaseNote": "동일 오늘의집 상품에서 내추럴/오크·화이트 옵션 선택. 매트리스 받침면 높이 실확인 동일 적용.",
+            "priceNote": "기존 보니타 Q 동일가 기준 (2026-12-26 확인)",
+            "buyUrl": "https://store.ohou.se/goods/3026466"
+          },
+          {
+            "id": "ikea-neiden-q-pine",
+            "name": "[플랜B · 가성비 원목] 이케아 NEIDEN 네이덴 소나무 원목 침대 프레임 Q (+ 루뢰위 갈빗살)",
+            "theme": "muji",
+            "priceMin": 179000,
+            "priceMax": 209000,
+            "shippingMin": 29000,
+            "shippingMax": 49000,
+            "dimensions": "외경 폭1540×길이2050×헤드높이650mm (매트리스 1500×2000mm 표준 Q 완벽 호환)",
+            "fitGuide": "무도장 밝은 소나무 원목 + 낮은 헤드(65cm)로 방이 넓어 보이는 무지 감성. 매트리스 매립형·하단 오픈 통풍.",
+            "purchaseNote": "갈빗살(루뢰위) 포함 세트로 주문 확인. 원목 오일/바니시 마감 없이 그대로 써도 무지 톤에 잘 어울림.",
+            "priceNote": "2026-12-26 이케아 코리아 NEIDEN Q + 갈빗살 기준",
+            "buyUrl": "https://www.ikea.com/kr/ko/search/?q=NEIDEN+150x200"
+          },
+          {
+            "id": "muji-oak-bed-frame-q",
+            "name": "[플랜B · 정통 MUJI] 무인양품 목제 침대 프레임 Q · 오크재 (+ 다리 20cm 별도)",
+            "theme": "muji",
+            "priceMin": 550000,
+            "priceMax": 650000,
+            "shippingMin": 30000,
+            "shippingMax": 50000,
+            "dimensions": "프레임 본체 폭1430×길이2020×두께55mm (+ 다리 12/20/26cm · 헤드보드 별도)",
+            "fitGuide": "무인양품 정석 오크 프레임(우드 스프링). 주의: 일본/무지 Q 규격(폭 143cm)이라 국내 에이스 Q(150×200cm) 매트리스 사용 시 좌우 약 3.5cm씩 돌출 가능 → 매트리스 규격 매칭 필수 확인.",
+            "purchaseNote": "본체 + 전용 다리 4개 세트 + (선택) 헤드보드를 각각 장바구니에 담아야 완성됨.",
+            "priceNote": "2026-12-26 무인양품 공식몰 오크재 프레임+다리 기준 추정",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EC%B9%A8%EB%8C%80+%ED%94%84%EB%A0%88%EC%9E%84+%EC%98%A4%ED%81%AC"
+          },
+          {
+            "id": "ikea-bjorksnas-q-birch",
+            "name": "[플랜B · 자작나무 프리미엄] 이케아 BJÖRKSNÄS 비외르크스네스 자작나무 원목 프레임 Q",
+            "theme": "muji",
+            "priceMin": 629000,
+            "priceMax": 669000,
+            "shippingMin": 29000,
+            "shippingMax": 59000,
+            "dimensions": "외경 폭1700×길이2140×헤드높이1090mm (매트리스 1500×2000mm · 하부 여유 240mm)",
+            "fitGuide": "밝은 자작나무 원목 + 탈부착 패브릭 쿠션 헤드. 주의: 외경 폭이 170cm로 보니타(150cm)보다 20cm 넓어 큰방 통로 실측 확인 필요.",
+            "purchaseNote": "갈빗살(루뢰위/뢴세트) 옵션 선택 필수. 하부 24cm로 수납박스/로봇청소기 통과 여유.",
+            "priceNote": "2026-12-26 이케아 코리아 BJÖRKSNÄS Q 기준",
+            "buyUrl": "https://www.ikea.com/kr/ko/search/?q=BJORKSNAS+150x200"
           }
         ],
         "defaultOption": "mont-bonita-q-all-walnut",
@@ -695,6 +877,48 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1주 전",
             "delivShort": "3~5일",
             "unattShort": "압축박스 문앞 O"
+          },
+          {
+            "id": "vaot-of-corduroy-15p-ivory",
+            "name": "[플랜B · 동일규격 아이보리] 바오트 오브 코듀로이 압축 소파 · 1.5인+가드 2P · 아이보리/크림 (120cm)",
+            "theme": "muji",
+            "priceMin": 254000,
+            "priceMax": 269000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "dimensions": "1200×1000×H660~700mm (확정 1.5인 120cm 규격 100% 동일 · 펼침 슈퍼싱글급)",
+            "fitGuide": "침대~소파 여백 75~80cm 그대로 유지하면서 그린 → 아이보리/크림 코듀로이로 화사한 무지 톤 전환.",
+            "purchaseNote": "동일 오늘의집 바오트 페이지에서 1.5인+가드 2P 아이보리/크림 선택.",
+            "priceNote": "기존 바오트 1.5인 확정가 동일 (2026-12-26 확인)",
+            "buyUrl": "https://store.ohou.se/goods/3974604"
+          },
+          {
+            "id": "muji-wood-frame-2s-beige",
+            "name": "[플랜B · 정통 MUJI] 무인양품 목제 프레임 2시터 소파 · 오크 + 베이지/아이보리 커버 (148cm)",
+            "theme": "muji",
+            "priceMin": 780000,
+            "priceMax": 850000,
+            "shippingMin": 30000,
+            "shippingMax": 50000,
+            "dimensions": "W1480×D960×H825mm (오크 원목 프레임 · 커버 분리 세탁 가능)",
+            "fitGuide": "120cm보다는 28cm 넓지만 기존 2인(160cm)보다 슬림한 148cm. 무지 인테리어 핵심 원목 소파.",
+            "purchaseNote": "본체 + 전용 커버 별매 구성 확인.",
+            "priceNote": "2026-12-26 무인양품 목제 프레임 2시터+커버 합산 기준",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EB%AA%A9%EC%A0%9C+%ED%94%84%EB%A0%88%EC%9E%84+%EC%86%8C%ED%8C%8C"
+          },
+          {
+            "id": "ohouse-wood-frame-15p-oatmeal",
+            "name": "[플랜B · 가성비 원목] 오늘의집 원목 프레임 이지클린 1.5~2인 소파 · 오트밀/아이보리 (120~150cm)",
+            "theme": "muji",
+            "priceMin": 220000,
+            "priceMax": 320000,
+            "shippingMin": 20000,
+            "shippingMax": 40000,
+            "dimensions": "W1200~1500×D800~900×H750~820mm (내추럴 원목 프레임 + 생활발수 오트밀 패브릭)",
+            "fitGuide": "무인양품 우드프레임 감성을 합리적 예산으로 구현. 120~140cm 콤팩트 폭 모델 우선 선택.",
+            "purchaseNote": "오늘의집 원목 1.5~2인 오트밀 소파 중 외경 폭 140~150cm 이내 모델 확인.",
+            "priceNote": "2026-12-26 오늘의집 원목 패브릭 소파 시세 기준",
+            "buyUrl": "https://ohou.se/productions/feed?query=%EC%9B%90%EB%AA%A9+%ED%8C%A8%EB%B8%8C%EB%A6%AD+%EC%86%8C%ED%8C%8C+%EC%98%A4%ED%8A%B8%EB%B0%80+1200"
           }
         ],
         "defaultOption": "vaot-of-corduroy-15p-green",
@@ -785,6 +1009,48 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
             "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "campingduck-folding-low-natural",
+            "name": "[플랜B · 동일규격 내추럴] 캠핑덕/덕하우스 접이식 원목 로우테이블 · 내추럴 우드",
+            "theme": "muji",
+            "priceMin": 59000,
+            "priceMax": 79000,
+            "shippingMin": 0,
+            "shippingMax": 15000,
+            "dimensions": "펼침 650×570×H280mm / 접힘 570×320×105mm / 약 4kg",
+            "fitGuide": "기존 브라운 로우테이블과 규격 100% 동일, 밝은 내추럴 원목 톤. 안 쓸 때 접어 보관 가능.",
+            "purchaseNote": "동일 65×57×28cm 내추럴 컬러 재고 및 배송비 확인.",
+            "priceNote": "2026-12-26 온라인 최저가 기준",
+            "buyUrl": "https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91%EB%8D%95+%EC%A0%91%EC%9D%B4%EC%8B%9D+%EC%9A%B0%EB%93%9C+%EB%A1%9C%EC%9A%B0%ED%85%8C%EC%9D%B4%EB%B8%94+%EB%82%B4%EC%B6%94%EB%9F%B4"
+          },
+          {
+            "id": "muji-pine-folding-low-table",
+            "name": "[플랜B · 정통 MUJI] 무인양품 소나무 접이식 로우테이블 · 내추럴 (80×50×H35cm)",
+            "theme": "muji",
+            "priceMin": 89000,
+            "priceMax": 119000,
+            "shippingMin": 3000,
+            "shippingMax": 10000,
+            "dimensions": "W800×D500×H350mm (접이식 · 파인 내추럴 원목)",
+            "fitGuide": "높이 35cm라 바오트 소파(좌면 38cm)나 무지 2인 소파 앞에서 노트북·식사하기에 기존 28cm보다 훨씬 편한 높이.",
+            "purchaseNote": "무인양품 공식몰/매장 재고 확인. 소나무 원목 특유의 부드러운 밝은 톤.",
+            "priceNote": "2026-12-26 무인양품 소나무 접이식 로우테이블 시세 기준",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EC%A0%91%EC%9D%B4%EC%8B%9D+%ED%85%8C%EC%9D%B4%EB%B8%94"
+          },
+          {
+            "id": "ikea-listerby-oak-90",
+            "name": "[플랜B · 오크 원형] 이케아 LISTERBY 리스테르뷔 커피테이블 · 참나무무늬 (Ø90×H45cm)",
+            "theme": "muji",
+            "priceMin": 249000,
+            "priceMax": 279000,
+            "shippingMin": 29000,
+            "shippingMax": 49000,
+            "dimensions": "지름 900×H450mm (하단 선반 포함 · 참나무 무늬목) / 소형 Ø500×H550mm 별도",
+            "fitGuide": "높이 45cm로 소파에 앉아 식사·작업할 때 허리 숙임 최소화. 원형이라 좁은 동선에서 모서리 부딪힘이 적음.",
+            "purchaseNote": "큰방 중앙 동선 고려 시 Ø90cm가 크다면 동일 시리즈 Ø50cm 사이드테이블(약 15~19만) 검토.",
+            "priceNote": "2026-12-26 이케아 코리아 LISTERBY Ø90cm 기준",
+            "buyUrl": "https://www.ikea.com/kr/ko/search/?q=LISTERBY+%EC%B0%B8%EB%82%98%EB%AC%B4"
           }
         ],
         "defaultOption": "duckhouse-folding-low-table",
@@ -979,6 +1245,20 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "2주 전",
             "delivShort": "5~10영업일",
             "unattShort": "기사 무료설치"
+          },
+          {
+            "id": "hyudo-nodeul-dual-1000-white-natural",
+            "name": "[플랜B · 밝은 톤] 휴도 하나의 노들 듀얼 테이블 1000 · 화이트/실버 (HH02453 · 44↔64cm)",
+            "theme": "muji",
+            "priceMin": 139000,
+            "priceMax": 139000,
+            "shippingMin": 26000,
+            "shippingMax": 26000,
+            "dimensions": "좌식 1000×605×H440mm / 입식 1000×605×H640mm · 화이트 상판 + 스테인리스 파이프",
+            "fitGuide": "블랙 대신 화이트 상판+스테인리스 프레임 선택 시 밝은 오크·아이보리 무지 룸과 깔끔하게 매칭.",
+            "purchaseNote": "휴도 공식몰 동일 페이지에서 화이트(HH02453) 옵션 선택.",
+            "priceNote": "기존 휴도 노들 1000 동일가",
+            "buyUrl": "https://hyudo.com/goods/goods_view.php?goodsNo=1000000749"
           }
         ],
         "boardTab": "interior"
@@ -1185,6 +1465,34 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1~2일 전",
             "delivShort": "2~4일",
             "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "hellosleep-cotton-oatmeal-q",
+            "name": "[플랜B · 동일모델 오트밀] 헬로우슬립/아이르 국내생산 순면 누빔 이불커버 Q · 아이보리/오트밀",
+            "theme": "muji",
+            "priceMin": 25900,
+            "priceMax": 54900,
+            "shippingMin": 0,
+            "shippingMax": 3000,
+            "dimensions": "Q (200×230cm) · 국내생산 순면 누빔/홑 이불커버 + 베개커버 세트",
+            "fitGuide": "기존 그린 세트와 동일 규격·소재, 무지 톤 아이보리/오트밀/라이트베이지 선택.",
+            "purchaseNote": "동일 오늘의집 헬로우슬립/아이르 페이지에서 아이보리/오트밀 컬러 선택.",
+            "priceNote": "기존 헬로우슬립/아이르 동일가 기준",
+            "buyUrl": "https://ohou.se/productions/feed?query=%ED%97%AC%EB%A1%9C%EC%9A%B0%EC%8A%AC%EB%A6%BD+%EC%88%9C%EB%A9%B4+%EC%9D%B4%EB%B6%88%EC%BB%A4%EB%B2%84+%EC%98%A4%ED%8A%B8%EB%B0%80"
+          },
+          {
+            "id": "muji-washed-cotton-duvet-q",
+            "name": "[플랜B · 정통 MUJI] 무인양품 오가닉 워싱 코튼 이불커버 Q · 오프화이트/라이트베이지",
+            "theme": "muji",
+            "priceMin": 59900,
+            "priceMax": 79900,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
+            "dimensions": "Q (200~210×210~230cm · 무지 규격 확인 필요) · 오가닉 워싱 코튼",
+            "fitGuide": "무인양품 대표 자연스러운 구김 텍스처 침구. 본가 이불솜 실측 치수와 커버 내경 일치 여부 확인 필수.",
+            "purchaseNote": "무지 침구는 일본 규격(210×210 등) 모델이 섞여 있어 본가 이불솜(200×230) 치수 꼭 대조.",
+            "priceNote": "2026-12-26 무인양품 워싱 코튼 이불커버 기준",
+            "buyUrl": "https://www.mujikorea.net/search/search.do?query=%EC%9B%8C%EC%8B%B1+%EC%BD%94%ED%8A%BC+%EC%9D%B4%EB%B6%88%EC%BB%A4%EB%B2%84"
           }
         ],
         "defaultOption": "hellosleep-quilted-set-967068",
@@ -3447,6 +3755,20 @@ window.ZZEE_HOME_DATA = {
             "delivShort": "3~5일",
             "unattShort": "문앞 수령 O",
             "unattendedType": "parcel"
+          },
+          {
+            "id": "decogio-linen-blackout-oatmeal",
+            "name": "[플랜B · 무지 린넨] 데코지오 브라우니 린넨 암막커튼 · 아이보리/오트밀 베이지 (맞춤 양개 2장)",
+            "theme": "muji",
+            "priceMin": 40400,
+            "priceMax": 49800,
+            "shippingMin": 0,
+            "shippingMax": 3000,
+            "dimensions": "맞춤 제작 (창문 180×120cm 기준 양개 2장 · 아일렛/봉용)",
+            "fitGuide": "기존 딥그린과 동일 모델·동일 암막률. 밝은 린넨 아이보리/오트밀로 낮에도 방이 넓고 화사해짐.",
+            "purchaseNote": "밝은 컬러 암막커튼은 암막률(70~90%대) 확인 후 빔 시청용 암막롤스크린과 병행 사용 권장.",
+            "priceNote": "기존 데코지오 브라우니 린넨 동일가 기준",
+            "buyUrl": "https://ohou.se/productions/feed?query=%EB%8D%B0%EC%BD%94%EC%A7%80%EC%98%A4+%EB%B8%8C%EB%9D%BC%EC%9A%B0%EB%8B%88+%EB%A6%B0%EB%84%A8+%EC%95%94%EB%A7%89%EC%BB%A4%ED%8A%BC+%EC%95%84%EC%9D%B4%EB%B3%B4%EB%A6%AC"
           }
         ],
         "defaultOption": "decogio-brownie-linen-264565",
@@ -4706,6 +5028,20 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "1~2일 전",
             "delivShort": "1~3일",
             "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "ikea-skadis-white-56-clamp",
+            "name": "[플랜B · 무지 화이트] 이케아 SKÅDIS 스코디스 타공판 화이트 (56×56) + 책상 클램프 연결부품",
+            "theme": "muji",
+            "priceMin": 26900,
+            "priceMax": 29900,
+            "shippingMin": 5000,
+            "shippingMax": 8000,
+            "dimensions": "560×560mm 화이트 타공판 + 연결부품 2개(7,000원 · 책상 두께 최대 50mm 무타공 고정)",
+            "fitGuide": "블랙 철제 대신 화이트 타공판으로 밝은 오크 책상·화이트 벽면과 자연스럽게 통일.",
+            "purchaseNote": "이케아 스코디스 타공판 본체 + 연결부품(7,000원) + 필요한 후크/선반 액세서리 별도 담기.",
+            "priceNote": "2026-12-26 이케아 코리아 SKÅDIS 56×56 + 연결부품(7,000원) 기준",
+            "buyUrl": "https://www.ikea.com/kr/ko/search/?q=SKADIS+%ED%99%94%EC%9D%B4%ED%8A%B8"
           }
         ],
         "budgetRole": "main",
@@ -5145,6 +5481,20 @@ window.ZZEE_HOME_DATA = {
             "imageUrl": "https://bucketplace-v2-development.s3.ap-northeast-1.amazonaws.com/uploads/openapi/924921/1763282899956.jpg",
             "imageSourceUrl": "https://store.ohou.se/goods/3829451",
             "imageLabel": "바이빔 하운드투스 빈티지 워셔블 단모 러그"
+          },
+          {
+            "id": "bybeam-natural-oatmeal-150x200",
+            "name": "[플랜B · 무지 오트밀] 바이빔 내추럴 오트밀/베이지 워셔블 단모 러그 (150×200cm)",
+            "theme": "muji",
+            "priceMin": 45000,
+            "priceMax": 65000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "dimensions": "1500×2000mm (동일 배치 규격 · 사계절 단모 워셔블)",
+            "fitGuide": "기존 포레스트그린과 동일한 150×200cm 배치로 소파 앞 고정 + 회전의자 이격 유지. 밝은 오크+아이보리 톤온톤.",
+            "purchaseNote": "오늘의집 바이빔 오트밀/아이보리/베이지 단모 워셔블 라인 선택.",
+            "priceNote": "2026-12-26 바이빔 150×200 워셔블 시세 기준",
+            "buyUrl": "https://ohou.se/productions/feed?query=%EB%B0%94%EC%9D%B4%EB%B9%94+%EC%9B%8C%EC%85%94%EB%B8%94+%EB%9F%AC%EA%B7%B8+%EC%98%A4%ED%8A%B8%EB%B0%80+150x200"
           }
         ],
         "boardTab": "interior"
@@ -5168,7 +5518,41 @@ window.ZZEE_HOME_DATA = {
       "policy": "동일 모델·옵션 우선. 지정 판매처 정확 가격 미확인 시 기존 가격 출처와 분리. 검색 링크는 상품 상세로 표시하지 않음."
     },
     "purchaseChannelsNote": "희망 구매처별 정리. 가격 출처는 상품별 별도 표시하며 네이버 검색은 구매가 확인을 뜻하지 않음.",
-    "updatedAt": "2026-11-20"
+    "updatedAt": "2026-11-20",
+    "themePresets": {
+      "planA": {
+        "label": "플랜 A · 월넛/딥그린",
+        "options": {
+          "nesino-jena-1200-walnut": "nesino-jena-1200-walnut-only",
+          "allso-workit-1200-walnut": "allso-workit-1200-walnut-30t",
+          "bed-frame": "mont-bonita-q-all-walnut",
+          "baot-corduroy-sofa-1p": "vaot-of-corduroy-15p-green",
+          "storage-bench": "duckhouse-folding-low-table",
+          "hyudo-nodeul-dual-table": "hyudo-nodeul-dual-1000-black",
+          "desk-chair": "abfurniture-duvel-chair",
+          "dark-green-washable-rug": "bybeam-houndstooth-forestgreen-150x200",
+          "fabric-curtain": "decogio-brownie-linen-264565",
+          "duvet-cover": "hellosleep-quilted-set-967068",
+          "black-desk-pegboard": "ldl-apl-pb470b"
+        }
+      },
+      "planB": {
+        "label": "플랜 B · 무지 내추럴",
+        "options": {
+          "nesino-jena-1200-walnut": "nesino-jena-1200-natural-oak",
+          "allso-workit-1200-walnut": "allso-workit-1200-natural-oak",
+          "bed-frame": "ikea-neiden-q-pine",
+          "baot-corduroy-sofa-1p": "vaot-of-corduroy-15p-ivory",
+          "storage-bench": "muji-pine-folding-low-table",
+          "hyudo-nodeul-dual-table": "hyudo-nodeul-dual-1000-white-natural",
+          "desk-chair": "muji-working-chair-beige",
+          "dark-green-washable-rug": "bybeam-natural-oatmeal-150x200",
+          "fabric-curtain": "decogio-linen-blackout-oatmeal",
+          "duvet-cover": "hellosleep-cotton-oatmeal-q",
+          "black-desk-pegboard": "ikea-skadis-white-56-clamp"
+        }
+      }
+    }
   },
   "kitchen": {
     "checkedAt": "2026-12-22",
@@ -9632,5 +10016,438 @@ window.ZZEE_HOME_DATA = {
       }
     ],
     "priceAsOf": "2026-12-17 쿠팡·네이버 가성비 실판매가 반영 (필수 11종 391,020원 · 권장 4종 97,930원 · 선택 2종 66,040원)"
+  },
+  "discover": {
+    "checkedAt": "2026-12-26",
+    "sourceNote": "Instagram @zaeleez DM 공유 제품 발견 인박스 (마음에 들면 [☆ 위시로 이동]으로 위시리스트 승격)",
+    "categories": [
+      {
+        "id": "desk",
+        "label": "데스크·테크"
+      },
+      {
+        "id": "camping",
+        "label": "캠핑·아웃도어"
+      },
+      {
+        "id": "home",
+        "label": "리빙·홈"
+      },
+      {
+        "id": "3d",
+        "label": "3D·공구"
+      }
+    ],
+    "items": [
+      {
+        "id": "zenlet-flowdeck",
+        "title": "ZENLET FlowDeck 올메탈 자석 모듈 모니터 선반",
+        "brand": "ZENLET",
+        "category": "desk",
+        "categoryLabel": "데스크·테크",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@124_gin",
+        "sourceUrl": "https://www.instagram.com/p/DgUwmw8yykL/",
+        "officialUrl": "https://zenlet.tw/C18ZR",
+        "officialLabel": "ZENLET 공식 링크",
+        "priceLabel": "공식 확인 필요",
+        "price": "공식몰 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "올메탈 바디 + 자석 모듈식 모니터 선반. 좌우 맥북/헤드폰 거치, 하단 키보드·소품 서랍, 한 번에 당겨 쓰는 숨김 슬라이드 마우스패드로 식사/작업 모드 즉시 전환.",
+        "specs": [
+          "올메탈 바디",
+          "자석 모듈 액세서리",
+          "숨김 슬라이드 마우스패드",
+          "하단 서랍·맥북/헤드폰 거치"
+        ],
+        "watch": "대만 브랜드 직구/배송비 및 현재 책상 깊이·모니터 암 클램프 간섭 여부 확인 필요."
+      },
+      {
+        "id": "kirin-charging-station",
+        "title": "Gitryin 모듈형 데스크 고속 충전 스테이션 (서지 보호)",
+        "brand": "Gitryin",
+        "category": "desk",
+        "categoryLabel": "데스크·테크",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@kirin.strawbeary",
+        "sourceUrl": "https://www.instagram.com/p/DeEKXbqiw1Z/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고 직구가",
+        "price": "약 $110",
+        "priceKrw": null,
+        "priceUsd": 110,
+        "summary": "책상 위 지저분한 어댑터·케이블을 하나로 정리하는 미니멀 고속 충전 스테이션. 서지 보호 기능 내장으로 PC/기기 보호.",
+        "specs": [
+          "모듈형 충전 포트",
+          "서지 보호 내장",
+          "약 $110 USD",
+          "미니멀 데스크 셋업"
+        ],
+        "watch": "해외 제품이라 220V/한국 플러그 호환 및 정격 출력(프리볼트 여부) 반드시 확인 후 구매."
+      },
+      {
+        "id": "anker-clamp-powerstrip",
+        "title": "Anker 클램프식 데스크 멀티탭 (4구 + USB 직결)",
+        "brand": "Anker",
+        "category": "desk",
+        "categoryLabel": "데스크·테크",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@probuyerahiru",
+        "sourceUrl": "https://www.instagram.com/p/Df_2edVOxYN/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "일본 참고가",
+        "price": "약 ¥9,990",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "책상 상판(15~45mm)에 단단히 고정하는 클램프형 멀티탭. 한 손으로 플러그 탈착 가능, 전면 USB 직결 + 하단 4구로 굵은 전원선 숨김.",
+        "specs": [
+          "상판 두께 15~45mm",
+          "하단 AC 4구 + USB 직결",
+          "먼지 유입 방지·낙뢰 서지 보호",
+          "약 ¥9,990 (일본 기준)"
+        ],
+        "watch": "일본 100V 내수 모델이므로 한국 220V 정식 출시/KC 인증 모델 또는 국내 220V 클램프 멀티탭 대안 확인 필수."
+      },
+      {
+        "id": "chwihyang-2way-table",
+        "title": "세로·가로 2WAY 회전 소파·거실 테이블",
+        "brand": "취향한칸 픽",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@chwihyang.1kan",
+        "sourceUrl": "https://www.instagram.com/p/DhY8-fBSiba/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "프로필 012 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "세우면 의자와 함께 쓰는 일반 테이블, 눕히면 소파 앞 좌식·거실 테이블로 변신하는 실버 프레임 + 우드 상판 2WAY 테이블.",
+        "specs": [
+          "2WAY 회전 구조",
+          "실버 프레임 + 우드 상판",
+          "좁은 자취방 공간 절약"
+        ],
+        "watch": "큰방 375×350 배치 기준 세로/가로 전환 시 치수 및 하중 안정성 확인 필요."
+      },
+      {
+        "id": "krasivoe-8bit-dock",
+        "title": "8BIT DOCK 스위치 2 / 스위치 1 커스텀 독 플레이트",
+        "brand": "Krasivoe Studio",
+        "category": "desk",
+        "categoryLabel": "데스크·테크",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@krasivoe_studio",
+        "sourceUrl": "https://www.instagram.com/p/DfNFuv0obXL/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "공식 스토어 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "Nintendo Switch 2 및 Switch 1 독을 레트로 8비트 게임기 감성으로 꾸미는 커스텀 플레이트.",
+        "specs": [
+          "Switch 2 / Switch 1 호환",
+          "레트로 8BIT 커스텀 디자인"
+        ],
+        "watch": "댓글 실사용자 피드백: 가로 눕힘 배치 시 발열 통풍 저하 및 USB-C 단자 쏠림(접촉 불량) 위험이 있어 사용 전 확인 권장."
+      },
+      {
+        "id": "hozo-neoblade-cutter",
+        "title": "HOZO 네오블레이드 무선 초음파 커터 (40kHz)",
+        "brand": "HOZO",
+        "category": "3d",
+        "categoryLabel": "3D·공구",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@pick_item_store",
+        "sourceUrl": "https://www.instagram.com/p/Df-yUvnH9mI/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "프로필 89번 / 직구 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "초당 4만 회(40kHz) 진동하는 무선 초음파 커터. 전면 LED 내장으로 A1 mini 3D 출력물 서포트 제거, TPU, 아크릴, 프라모델 후가공에 최적.",
+        "specs": [
+          "40kHz 초음파 진동",
+          "무선 + 전면 LED 라이트",
+          "PLA/PETG 서포트·TPU·아크릴 절단"
+        ],
+        "watch": "3D 출력 후가공 효율이 매우 높지만 교체 블레이드 수급 및 절단 시 플라스틱 용융 냄새(환기) 확인 필요."
+      },
+      {
+        "id": "camping-ella-temu-kit",
+        "title": "테무 가성비 캠핑 수납가방 & 5종 티타늄 식기세트",
+        "brand": "Temu 픽",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@camping_ella",
+        "sourceUrl": "https://www.instagram.com/camping_ella/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "테무 가성비 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "칸막이 탈부착 조명/가스 수납가방, 방수바닥 대형 장비가방, 메쉬백 포함 5종 스태킹 티타늄 캠핑 식기세트 3종 조합.",
+        "specs": [
+          "칸막이 탈부착 조명·가스백",
+          "방수바닥 대형 캠핑백",
+          "스태킹 티타늄 5종 식기 + 메쉬백"
+        ],
+        "watch": "기존 캠핑 인벤토리 보유 식기/가방과 중복 여부 비교 후 필요한 파츠만 선별."
+      },
+      {
+        "id": "mogethome-gas-refill",
+        "title": "캠핑 자투리 가스 옮김(리필) 어댑터",
+        "brand": "모겟홈 픽",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-26",
+        "sourceHandle": "@mogethome",
+        "sourceUrl": "https://www.instagram.com/p/DgdeWuoBiTh/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "오픈마켓 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "애매하게 남은 이소가스·부탄가스통 잔량을 한 통으로 합쳐 짐을 줄이는 초소형 밸브 어댑터.",
+        "specs": [
+          "손바닥 크기 파우치 수납",
+          "밸브 연결식 잔량 통합"
+        ],
+        "watch": "가스 충전·이충전 작업은 반드시 화기 없는 야외 환기 공간에서만 사용하고 과충전(무게 초과) 엄금."
+      },
+      {
+        "id": "emart-abenaki-sink",
+        "title": "아베나키 캠핑 싱크대 / 글라스락 (이마트 행사 참고)",
+        "brand": "아베나키",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@ho.young_camp",
+        "sourceUrl": "https://www.instagram.com/p/Dgkdz11RlPX/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "이마트 행사 시 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "이마트 고래잇 페스타 특가로 소개된 아베나키 캠핑 싱크대·테이블 및 글라스락 캠핑 아이템.",
+        "specs": [
+          "오토캠핑 싱크대/테이블",
+          "대형마트 특가 모니터링 대상"
+        ],
+        "watch": "12/3~12/6 행사 영상이므로 현재 상시 판매가 및 다음 행사 일정 재확인 필요."
+      },
+      {
+        "id": "kinox-7eleven-mess-tin",
+        "title": "세븐일레븐 × 키녹스 사각 반합 (3,000개 한정판)",
+        "brand": "KINOX × 7-Eleven",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@sunhwa.zip",
+        "sourceUrl": "https://www.instagram.com/p/DhF9JzOy_60/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "공식 정가",
+        "price": "₩34,000",
+        "priceKrw": 34000,
+        "priceUsd": null,
+        "summary": "연마제 제거 없이 바로 쓰는 STS304 스텐 사각 반합. 신라면 2봉 수납 가능, 한정판 스티커 + 넘버링 각인 포함.",
+        "specs": [
+          "STS304 스테인리스",
+          "연마제 제거 불필요",
+          "신라면 2봉 포함 · 3,000개 한정",
+          "세븐일레븐 앱·토스페이·T우주 할인"
+        ],
+        "watch": "3,000개 한정판이라 매장 재고 확인 필수; 실용성 대비 가성비 의견이 갈리므로 보유 코펠과 비교 권장."
+      },
+      {
+        "id": "mogethome-box-burner",
+        "title": "손바닥 크기 접이식 네모 박스 부탄 버너",
+        "brand": "모겟홈 픽",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@mogethome",
+        "sourceUrl": "https://www.instagram.com/p/Dga5wqSBRwc/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "오픈마켓 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "접으면 손바닥만 한 큐브 박스로 수납되고, 펼치면 부탄가스 원터치 점화로 쓰는 초경량 솔캠·차박 버너.",
+        "specs": [
+          "네모 박스형 접이식 수납",
+          "부탄가스 원터치 점화",
+          "솔캠·차박·피크닉용"
+        ],
+        "watch": "KC 안전인증 여부 및 냄비 받침대 최대 직경/하중 확인 필요."
+      },
+      {
+        "id": "pipp-cable-reel",
+        "title": "Pipp 자석 스택형 자동 감기 케이블 릴",
+        "brand": "Pipp Studio",
+        "category": "desk",
+        "categoryLabel": "데스크·테크",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@pipp.studio",
+        "sourceUrl": "https://www.instagram.com/p/DhWCw85tNOt/",
+        "officialUrl": "https://www.pippstudio.com",
+        "officialLabel": "Pipp 공식 사이트",
+        "priceLabel": "출시 예정",
+        "price": "Kickstarter 얼리버드 예정",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "이미 보유한 충전 케이블을 클릭 한 번으로 자동 감기(리트랙터블)로 바꿔주고, 자석으로 여러 개를 겹쳐 보관하는 케이블 정리기.",
+        "specs": [
+          "기존 케이블 장착식",
+          "자석 스택 결합",
+          "라이트블루 / 오프화이트",
+          "Kickstarter 출시 예정"
+        ],
+        "watch": "크라우드펀딩 출시 예정 단계이므로 배송 일정과 두꺼운 100W/240W USB-C 케이블 호환 직경 확인 필요."
+      },
+      {
+        "id": "brunecamping-thor-slide",
+        "title": "토르박스 슬라이드 상판 (토르 슬라이드 · 롱장 IGT)",
+        "brand": "브루네아웃도어 / 롱장",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@brunecamping",
+        "sourceUrl": "https://www.instagram.com/p/DhU2P2VhoDz/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "프로필 링크 510번 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "토르박스 위에 올려둔 물건을 치우지 않고 상판만 슬라이드해 내부 물건을 바로 꺼내는 확장 상판. 롱장 토르 IGT 풀세트 호환.",
+        "specs": [
+          "토르박스 전용 슬라이드 상판",
+          "초간단 설치",
+          "롱장 토르 IGT 호환"
+        ],
+        "watch": "보유 중인 토르박스 용량(53L/75L) 규격 호환 여부를 먼저 확인."
+      },
+      {
+        "id": "mogethome-ir-burner",
+        "title": "방풍 적외선 캠핑 버너 (분리 세척형)",
+        "brand": "모겟홈 픽",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@mogethome",
+        "sourceUrl": "https://www.instagram.com/p/DhWJPNBiJRz/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "오픈마켓 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "바람에 불꽃이 꺼지지 않는 적외선 화구 방식의 미니 캠핑 버너. 작은 컵/팬 거치와 분리 세척에 유리.",
+        "specs": [
+          "방풍 적외선 화구",
+          "소형 컵·팬 호환 받침대",
+          "분리 세척·이동 편의"
+        ],
+        "watch": "국내 KC 인증 모델 여부 및 연료 호환(이소가스/부탄가스) 확인 필요."
+      },
+      {
+        "id": "doer-outdoor-picks",
+        "title": "내돈내산 아웃도어 검증 추천 리스트 (Smartwool·YETI·Blundstone)",
+        "brand": "Multi-brand",
+        "category": "camping",
+        "categoryLabel": "캠핑·아웃도어",
+        "wishCategory": "wear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@doer_0503",
+        "sourceUrl": "https://www.instagram.com/p/DhUjku1he9J/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "CAD 참고",
+        "price": "Smartwool $30 / YETI $40~50 / Blundstone $270",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "실사용 기반 아웃도어 추천/비추천 정리. 추천: Smartwool 양말, TNF Montana 장갑, YETI 텀블러, Blundstone 첼시부츠, Patagonia Micro D 후디, 데카트론 의자·테이블.",
+        "specs": [
+          "추천: Smartwool · TNF Montana · YETI 텀블러 · Blundstone",
+          "가성비: 데카트론 의자($55)·테이블($30)",
+          "비추천 참고: Stanley Quencher(샘)·Helinox Zero(전도)·YETI Hopper(지퍼)"
+        ],
+        "watch": "개별 품목 중 필요한 것만 따로 위시리스트로 승격해 국내가 비교 권장."
+      },
+      {
+        "id": "pokemugs-custom",
+        "title": "포켓몬 테마 커스텀 머그컵 (PokeMugs)",
+        "brand": "PokeMugs",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@pokemugs",
+        "sourceUrl": "https://www.instagram.com/p/DhWXibNs5d9/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "실물 검증 필요",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "포켓몬 감성의 입체 디자인 머그컵 릴스.",
+        "specs": [
+          "포켓몬 테마 디자인 머그",
+          "기프트/소장용 레퍼런스"
+        ],
+        "watch": "주의: 댓글에서 'AI 생성 영상(Sadly this video is ai)' 지적이 많아 실제 판매·실물 퀄리티 확인 전 절대 선결제 금지."
+      },
+      {
+        "id": "ggung-laundry-rack",
+        "title": "무타공 압축봉 세탁기 상단 수납 선반",
+        "brand": "꿍언니홈 픽",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-25",
+        "sourceHandle": "@ggung.unni_home",
+        "sourceUrl": "https://www.instagram.com/p/Dg4k97hRtF7/",
+        "officialUrl": "",
+        "officialLabel": "",
+        "priceLabel": "참고가",
+        "price": "오픈마켓 확인",
+        "priceKrw": null,
+        "priceUsd": null,
+        "summary": "벽에 구멍 뚫지 않고 세탁기 위 데드스페이스에 세제·빨래바구니를 정리하는 무타공 압축봉 선반.",
+        "specs": [
+          "무타공 압축봉 설치",
+          "세탁기 상단 데드스페이스 활용",
+          "높이 조절 가능"
+        ],
+        "watch": "자취방/이사집 세탁실 천장 높이·상단 배관 간섭 및 세탁기 탈수 진동 시 밀림 여부 실측 필요."
+      }
+    ]
   }
 };

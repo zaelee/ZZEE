@@ -22,6 +22,7 @@
 
   --owned: #63b97b;
   --wishlist: #cfb26b;
+  --discover: #85a6c9;
   --dream: #e27870;
 
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 38px rgba(0, 0, 0, 0.52);
@@ -164,10 +165,10 @@ p {
   text-transform: uppercase;
 }
 
-/* 6 Domain Jump Tiles */
+/* 7 Domain Jump Tiles */
 .domain-tiles {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
 }
 
