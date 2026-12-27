@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>프렘 메종 5종 플레이팅팬 톡딜 분석 및 Discover 등록 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r1063219</span>
+      </div>
+      <span>2026. 12. 27. 17:50 KST</span>
+    </div>
+    <header class="hero">
+      <h1>프렘 메종 5종 플레이팅팬 톡딜 분석 및 Discover 등록</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@byeorangshop 릴스 제품은 &#39;프렘 메종 5종 플레이팅팬&#39;(2026.12 출시 · 알루미늄 세라믹 코팅 · 전 열원 지원)으로 확인되었습니다. 카카오톡 스토어 단독 운영 중이며, 현재 상시가 ₩129,000 → 12/29(화) 17:00~1/1(금) 23:59 톡딜 특가 ₩59,900(무료배송)으로 오픈됩니다. 공식 썸네일 저장 및 ZZEE Discover(data.js) 등록을 완료했습니다.</p></section>
+    <article class="doc">
+      <p>⏳ <code>byeorangshop</code> 프로필과 네이버 검색 결과를 Aside 브라우저에서 확인 중입니다. 결과 도착 즉시 이어서 정리하겠습니다.<br />⏳ 프렘 공식몰(<code>prem.kitchen</code>), 쿠팡, 오늘의집에서 동일 제품 판매가와 상세 정보를 확인 중입니다. 결과 도착 즉시 이어서 정리하겠습니다.<br />⏳ 프렘 공식몰 플레이팅팬 카테고리(<code>cate_no=65</code>), 네이버 스마트스토어, 쿠팡 검색 결과를 확인 중입니다. 결과 도착 즉시 이어서 정리하겠습니다.</p>
+<h4>핵심 결론</h4>
+<ul><li><strong>분류</strong>: <strong>제품 서치 → 인벤토리 발견(Discover · 리빙·홈)</strong></li><li><strong>정식 모델명</strong>: <strong>프렘(PREM) 메종 5종 플레이팅팬</strong> (2026.12 출시 신제품 · <code>@byeorangshop</code> 소개)</li><li><strong>핵심 가격·일정</strong>: 현재 카카오톡 스토어 상시가는 <strong>₩129,000(무료배송)</strong>이며, 릴스에서 안내한 <strong>톡딜 특가 ₩59,900(무료배송 · 약 54%↓)</strong>은 <strong>2026.12.29(화) 17:00 ~ 2027.01.01(금) 23:59 (79시간 한정)</strong>에 오픈됩니다.</li><li><strong>인벤토리 반영 완료</strong>: 공식 썸네일을 [prem-maison-plating-pan-5set.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/prem-maison-plating-pan-5set.jpg)로 저장하고 [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js#L10073-L10099)의 <code>discover.items</code> 최상단에 <code>prem-maison-plating-pan-5set</code> 항목을 추가했습니다(<code>index.html</code> 미수정 · <code>git push</code> 미실행).</li></ul>
+<blockquote>참고: <code>aside --account u1</code> 내장 에이전트가 로그아웃 상태여서, 공식 REPL(<code>aside --account u1 --profile ... repl</code>)로 인스타그램 원본·프로필 바이오 링크, 카카오톡 스토어, 프렘 공식몰, 네이버·쿠팡·오늘의집·구글을 직접 조회해 검증했습니다.</blockquote>
+<hr />
+<h4>판매 채널 및 실판매가 비교 (2026-12-27 확인)</h4>
+<div class="table-wrap"><table><thead><tr><th>채널</th><th>상품명 / 상태</th><th>실판매가</th><th>배송비</th><th>링크</th></tr></thead><tbody><tr><td><strong>카카오톡 스토어 · 프렘 공식 (단독 운영)</strong></td><td><strong>프렘 메종 5종 플레이팅팬</strong> (현재 사전 찜 단계)</td><td><strong>톡딜가 ₩59,900</strong> (12/29 17:00~1/1 23:59)&lt;br&gt;현재 상시가 ₩129,000 (쿠폰가 ₩128,900)</td><td><strong>무료배송</strong> (제주 +₩4,000 / 도서 +₩5,000)</td><td><a href="https://store.kakao.com/prem/products/830553133" target="_blank" rel="noopener noreferrer">카카오톡 스토어 바로가기</a></td></tr><tr><td><strong>프렘 공식몰 (<code>prem.kitchen</code>)</strong></td><td>`톡딜 59,900원 \</td><td>플레이팅팬 5종 세트` 등록 (클릭 시 위 카카오 스토어로 직결)</td><td>카카오 톡딜 동일</td><td>카카오 톡딜 동일</td></tr><tr><td><strong>네이버 쇼핑 · 쿠팡 · 오늘의집</strong></td><td>동일 모델(<code>메종 5종 플레이팅팬</code>) 미입점</td><td>-</td><td>-</td><td>(카카오톡 스토어 단독 진행)</td></tr><tr><td><em>(참고 · 형제 모델)</em> 프렘 공식몰</td><td>아뜰리에 플레이팅 팬 4종세트 (리뷰 138 · ★4.7)</td><td>₩99,000 (최적할인가 ₩94,000)</td><td>무료배송</td><td><a href="https://prem.kitchen/product/detail.html?product_no=96&amp;cate_no=65&amp;display_group=2" target="_blank" rel="noopener noreferrer">아뜰리에 4종 보기</a></td></tr><tr><td><em>(참고 · 형제 모델)</em> 프렘 공식몰</td><td>디쉬팬 5종세트 공동구매 특가 (리뷰 138 · ★4.7)</td><td>₩39,900 (정가 ₩149,000)</td><td>무료배송</td><td><a href="https://prem.kitchen/product/detail.html?product_no=137&amp;cate_no=65&amp;display_group=1" target="_blank" rel="noopener noreferrer">디쉬팬 공구 보기</a></td></tr></tbody></table></div>
+<hr />
+<h4>구성품 및 공식 스펙 (상품고시정보·상세 배너 기준)</h4>
+<div class="table-wrap"><table><thead><tr><th>구성품</th><th>컬러 (실물 확인)</th><th>규격 / 무게 / 용량</th><th>단품 정가</th></tr></thead><tbody><tr><td>1. <strong>28cm 깊은팬</strong></td><td>머스터드 옐로우 (내부 크림 스페클)</td><td>280 × 80mm · 720g · 2.4L</td><td>₩39,000</td></tr><tr><td>2. <strong>28cm 낮은팬(얕은팬)</strong></td><td>세이지 그린 (내부 크림 스페클)</td><td>280 × 50mm · 630g · 1.4L</td><td>₩35,000</td></tr><tr><td>3. <strong>30cm 직사각팬</strong></td><td>라벤더 퍼플 (내부 크림 스페클)</td><td>300 × 230 × 50mm · 610g · 1.4L <em>(고시표 <code>300*23*50</code> 오기)</em></td><td>₩39,000</td></tr><tr><td>4. <strong>28cm 실리콘 유리뚜껑</strong></td><td>크림 실리콘 림 · 스팀홀 포함</td><td>Ø280 × 45mm</td><td>₩10,000</td></tr><tr><td>5. <strong>실리콘 손잡이 2P</strong></td><td>아이보리/크림 (탈착 그립형)</td><td>110 × 45 × 25mm</td><td>₩6,000</td></tr><tr><td><strong>합계</strong></td><td><strong>5종 일괄 세트</strong></td><td><strong>알루미늄 + 세라믹 코팅 · 전 열원(인덕션 포함)</strong></td><td><strong>₩129,000 → ₩59,900</strong></td></tr></tbody></table></div>
+<ul><li><strong>제조·유통</strong>: <code>ZHEJIANG CAMRY KITCHENWARE CO.,LTD</code> (중국 OEM · 2026.12 출시 · 수입판매원 프렘, 수입식품안전관리 특별법 수입신고 필 · A/S <code>[연락처]</code>)</li><li><strong>실구매 리뷰</strong>: 카카오톡 스토어 리뷰 5건(만족도 4.0/4.0) — 무쇠 대비 가벼워 손목 부담이 적고, 전 열원 사용 가능하며 사각팬 계란말이·플레이팅 만족도가 높다는 평.</li></ul>
+<hr />
+<h4>구매 전 체크포인트</h4>
+<ul><li><strong>지금 바로 결제 금지</strong>: 12/27 현재 결제하면 상시가 <strong>₩129,000</strong>이 적용됩니다. 구매 의사가 있다면 카카오 스토어에서 <strong>찜하기(♥)</strong>만 눌러두고 <strong>12/29(화) 17:00~1/1(금) 23:59</strong> 톡딜 오픈 알림이 왔을 때 <strong>₩59,900</strong>에 결제해야 합니다.</li><li><strong>크기·수납 체크</strong>: 28cm 원형 팬 2개와 30cm 직사각팬 1개로 구성되어 자취방·이사 주방 하부장 수납폭과 인덕션 화구 지름을 미리 확인하는 편이 안전합니다.</li><li><strong>관리 주의</strong>: 알루미늄 세라믹 코팅 팬 특성상 강불 공가열·금속 조리도구·거친 수세미 사용 시 논스틱 수명이 빠르게 떨어질 수 있습니다.</li></ul>
+<hr />
+<h4>Discover 등록 정보 (<code>data.js</code> 반영본)</h4>
+<ul><li><strong>ID</strong>: <code>prem-maison-plating-pan-5set</code></li><li><strong>썸네일 로컬 경로</strong>: <code>./assets/discover/prem-maison-plating-pan-5set.jpg</code> ([파일 열기](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/prem-maison-plating-pan-5set.jpg))</li><li><strong>원본 이미지 URL</strong>: `https://st.kakaocdn.net/shoppingstore/product/20261216091618_aeaade715ce1494c9aba9b88fd60399b.jpg%60</li><li><strong>데이터 위치</strong>: [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js#L10073-L10099)</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
