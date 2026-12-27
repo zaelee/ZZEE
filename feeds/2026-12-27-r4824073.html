@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>안드로이드 공기계 홈서버 Homedroid(v2.1.1) 분석 및 설치 가이드 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r4824073</span>
+      </div>
+      <span>2026. 12. 27. 16:07 KST</span>
+    </div>
+    <header class="hero">
+      <h1>안드로이드 공기계 홈서버 Homedroid(v2.1.1) 분석 및 설치 가이드</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@faber.ai.studio 릴스 속 무료 앱은 GPL-3.0 오픈소스 Homedroid(v2.1.1)로 확인됐습니다. 댓글 없이 바로 쓸 수 있는 공식 설치법과 Jellyfin·Immich·Home Assistant·USB NAS·로컬 AI(MCP) 모듈별 현실 제약을 정리했습니다.</p></section>
+    <article class="doc">
+      <p>I am extracting the on-screen text from the captured reel frames to verify the exact app and setup steps shown in the video.</p>
+<h4>핵심 결론</h4>
+<ul><li><strong>분류</strong>: <code>1) AI·도구 워크플로우</code> (로컬 스킬 초안/등록 후보 · 제품/3D 프린팅 아님)</li><li><strong>릴스 속 정체</strong>: 댓글에 <code>&#39;홈서버&#39;</code>를 남길 필요 없이, 영상 프레임과 공식 저장소를 확인한 결과 해당 무료 앱은 오픈소스 앱 <strong><a href="https://github.com/sudiptacmd/homedroid" target="_blank" rel="noopener noreferrer">Homedroid</a></strong> (<code>sudiptacmd/homedroid</code>, 최신 <strong>v2.1.1</strong>, GPL-3.0 완전 무료, 한국어 지원)입니다.</li><li><strong>핵심 가치</strong>: 루팅·Termux 없이 APK 하나로 남는 안드로이드 폰을 <strong>미디어(Jellyfin)·사진 백업(Immich)·스마트홈(Home Assistant)·USB NAS·로컬 AI(<code>llama.cpp</code> + OpenAI 호환 API + MCP 서버)</strong> 홈서버로 바꿀 수 있습니다. 다만 캡션에 빠진 <strong>64비트/Android 10+ 조건, Immich AI 검색 비활성화, 상시 충전 배터리 안전</strong>을 미리 확인해야 합니다.</li></ul>
+<hr />
+<h4>1. 릴스 5대 기능 vs 실제 Homedroid 모듈 검증</h4>
+<div class="table-wrap"><table><thead><tr><th>릴스 소개 항목</th><th>실제 Homedroid 모듈</th><th>기본 포트</th><th>요구 사양·현실 포인트</th></tr></thead><tbody><tr><td>1. 나만의 넷플릭스</td><td><strong>Jellyfin</strong></td><td><code>8096</code></td><td>MediaCodec 하드웨어 인코딩 지원 · RAM 200~450MB · 디스크 약 420MB(여유 2GB 권장) · <strong>64비트 필수</strong></td></tr><tr><td>2. 나만의 구글 포토</td><td><strong>Immich</strong></td><td><code>2283</code></td><td>가족 사진·영상 자동 백업 · 디스크 약 1.6GB · <strong>64비트 필수</strong> · <strong>머신러닝(얼굴/사물 검색) 비활성화</strong></td></tr><tr><td>3. 스마트 조명·플러그 통합</td><td><strong>Home Assistant</strong></td><td><code>8123</code></td><td>네트워크·클라우드 스마트홈 연동 · 디스크 약 900MB · <strong>64비트 필수</strong></td></tr><tr><td>4. USB 꽂으면 월 요금 없는 클라우드</td><td><strong>USB OTG/SD NAS + SFTP + Syncthing / filex</strong></td><td><code>8022</code> / <code>8384</code> / <code>5212</code></td><td>외장 USB·microSD 파일 웹 관리·ZIP 다운로드·P2P 동기화(FAT32는 4GB 파일 제한) · 외부 접속은 <strong>Tailscale / Cloudflare Tunnel</strong> 지원</td></tr><tr><td>5. 폰 안의 나만의 AI</td><td><strong>Local AI (<code>llama.cpp</code> + GGUF)</strong></td><td><code>8090</code></td><td>OpenAI 호환 API(<code>/v1</code>) + <strong>MCP 서버(<code>/mcp</code>, Claude/Cursor 연동)</strong> 제공 · RAM <code>모델 크기 + 0.3~1GB</code>(1.5B 약 1.5GB, 3B 약 2.5GB) · <strong>64비트 + Android 10+ 필수</strong></td></tr></tbody></table></div>
+<blockquote><strong>참고</strong>: 공식 README 기준 <code>v2.1.1</code>에는 <strong>IPCam</strong>(공기계 홈캠 · RAM 50~120MB), <strong>n8n</strong>(<code>5678</code>), <strong>Vaultwarden</strong>(<code>8000</code>), <strong>Navidrome</strong>(<code>4533</code>), <strong>AdGuard Home</strong>(<code>3000</code>) 모듈도 포함되어 있습니다.</blockquote>
+<hr />
+<h4>2. 댓글 없이 바로 따라 하는 공식 설치 가이드</h4>
+<ul><li><strong>공식 사이트</strong>: <a href="https://homedroid.seltiv.com/" target="_blank" rel="noopener noreferrer">homedroid.seltiv.com</a> · <strong>공식 영상 가이드</strong>: <a href="https://homedroid.seltiv.com/guides/" target="_blank" rel="noopener noreferrer">homedroid.seltiv.com/guides</a></li><li><strong>공식 GitHub / 다운로드</strong>: <a href="https://github.com/sudiptacmd/homedroid" target="_blank" rel="noopener noreferrer">github.com/sudiptacmd/homedroid</a> · <a href="https://github.com/sudiptacmd/homedroid/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer">v2.1.1 릴리즈</a></li></ul>
+<ol><li><strong>APK 설치</strong>: 최신 릴리즈에서 보통 <code>homedroid-2.1.1-arm64-v8a.apk</code>(50~60MB)를 받아 공기계에 설치합니다(기종을 모르면 <code>universal.apk</code>, 설치 전 <code>SHA256SUMS</code> 대조 권장).</li><li><strong>서버 시작</strong>: 앱 실행 → <strong>Start server</strong> 탭 → 화면에 표시된 대시보드 주소(<code>http://&lt;폰-IP&gt;:8800</code>)와 자동 생성 [인증정보 제외]</li><li><strong>절전 해제(필수)</strong>: Android <code>설정 → 배터리 최적화 예외</code> 허용. 삼성 갤럭시는 <strong>절전 상태 예외 앱(Never sleeping apps)</strong>에 Homedroid를 등록하고, 앱이 안내하는 Android 12+ 백그라운드 프로세스 제한 해제 절차를 적용합니다.</li><li><strong>웹 대시보드에서 모듈 설치</strong>: 같은 집 와이파이의 PC/폰 브라우저로 <code>http://&lt;폰-IP&gt;:8800</code> 접속 → 원하는 모듈(Jellyfin, Immich, Home Assistant, Syncthing, Local AI 등)을 선택 설치합니다.</li><li><strong>외부 원격 접속(선택)</strong>: 공유기 포트포워딩 없이 <strong>Tailscale</strong>(비공개 개인망 · 루트/VPN 슬롯 불필요) 또는 <strong>Cloudflare Tunnel</strong>(공개 도메인 연결)을 대시보드에서 연결합니다.</li></ol>
+<hr />
+<h4>3. 설치 전 꼭 체크할 주의사항 (캡션에 없는 한계)</h4>
+<ul><li><strong>Android 8.0+는 최소 설치 기준</strong>: 실제 핵심 기능(Jellyfin·Immich·Home Assistant·Local AI)은 <strong>64비트(ARM64)</strong> 기기가 필요하며, 로컬 AI는 <strong>Android 10 이상</strong>이어야 동작합니다. 6GB RAM 미만에서는 Immich와 로컬 AI 동시 구동이 버거울 수 있습니다.</li><li><strong>배터리 스웰링(부풀어 오름) 주의</strong>: 24시간 충전기를 꽂아 둘 경우 발열·배터리 팽창 위험이 있습니다. 비루팅 상태에서는 Homedroid가 충전량을 직접 제한하지 못하므로, <strong>삼성 &#39;배터리 보호(80%)&#39; 같은 제조사 충전 제한 기능</strong>을 켜거나 스마트 플러그 + <strong>Battery guard</strong> 모듈을 연동하고 통풍이 잘되는 곳에 두어야 합니다.</li><li><strong>proot 오버헤드 및 로그 수명</strong>: 리눅스 앱은 <code>proot</code>(Alpine Linux 3.25) 위에서 돌아가므로 DB·패키지 설치가 데스크톱/라즈베리파이보다 느립니다. 플래시 메모리 마모를 줄이려면 <code>Settings → Keep logs in memory only</code> 옵션을 켜는 것이 좋습니다.</li><li><strong>보안</strong>: 기본 <code>http://&lt;폰-IP&gt;:8800</code>은 비암호화 HTTP이며 대시보드 비밀번호로 웹 터미널까지 접근할 수 있습니다. 집 내부망에서만 직접 쓰고 외부 접속은 반드시 Tailscale 또는 HTTPS 터널을 사용하세요.</li></ul>
+<hr />
+<h4>4. 스킬 등록 초안 (<code>instagram-to-skill</code> 라우팅)</h4>
+<p>공기계 홈서버 구축·운영(특히 로컬 LLM API + MCP + IPCam/NAS 연동)에 재사용 가치가 있어, 원하시면 아래 구조의 로컬 스킬로 등록할 수 있습니다(현재는 읽기 전용 분석만 완료했으며 파일·설정은 변경하지 않았습니다).</p>
+<ul><li><strong>제안 스킬명</strong>: <code>homedroid-home-server</code></li><li><strong>적용 시점</strong>: 남는 안드로이드 공기계로 Jellyfin/Immich/Home Assistant/USB NAS/로컬 <code>llama.cpp</code>+MCP/IPCam 홈서버를 세팅·점검·트러블슈팅할 때</li><li><strong>핵심 절차 포함 항목</strong>: 기기 호환성 체크(64비트·Android 10+·RAM 6GB+) → <code>sudiptacmd/homedroid</code> APK 검증 설치 → 삼성/안드로이드 절전 해제 체크리스트 → 모듈별 리소스 예산표 → 배터리 보호 &amp; Tailscale 원격 접속 보안 가드레일</li></ul>
+<p><em>(검증 메모: 원본 릴스 <a href="https://www.instagram.com/p/DhaRMhohI3A/" target="_blank" rel="noopener noreferrer">DhaRMhohI3A</a> 프레임 텍스트 추출 및 GitHub 공식 README·v2.1.1 릴리즈 확인은 <code>aside --account u1</code> REPL로 직접 수행했습니다. 참고로 <code>aside exec</code> 에이전트는 <code>u1</code> 계정 로그아웃 상태라 REPL로 대체 확인했습니다.)</em></p>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
