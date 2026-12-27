@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>룸앤홈 지아 폴딩 파티션 행거 (Discover 등록) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r0074240</span>
+      </div>
+      <span>2026. 12. 27. 17:39 KST</span>
+    </div>
+    <header class="hero">
+      <h1>룸앤홈 지아 폴딩 파티션 행거 (Discover 등록)</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@the.homegrid 83번 접이식 파티션·코너 행거는 &#39;룸앤홈 지아 폴딩 파티션 행거(SUS201)&#39;로 확인됐습니다. 쿠팡(₩36,900)은 일시품절이며, 룸앤홈 공식몰 쿠폰가 ₩32,500(+배송비 ₩5,000)·오늘의집 쿠폰가 ₩33,915(+₩5,000)로 구매 가능해 ZZEE Discover에 썸네일과 함께 등록했습니다.</p></section>
+    <article class="doc">
+      <p>I am currently searching Room&amp;Home&#39;s official mall and Naver Shopping via Aside to verify live pricing, stock, and specifications for the <strong>룸앤홈 지아폴딩 파티션 행거</strong> (<code>083</code>). I&#39;ll continue as soon as that check completes.</p>
+<h4>핵심 결론</h4>
+<p>공유된 <code>@the.homegrid</code> 릴스(<a href="https://www.instagram.com/p/DhFsJYtz9cW/" target="_blank" rel="noopener noreferrer">원본 링크</a>) 속 <strong>[83번]</strong> 제품은 <strong>룸앤홈 지아 폴딩 파티션 행거 (스테인리스 SUS201)</strong>로 확인되었으며, <strong>제품 서치 → 인벤토리 발견(Discover)</strong>으로 분류해 로컬 [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js)의 <code>discover.items</code>와 썸네일([roomnhome-jia-folding-hanger.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/roomnhome-jia-folding-hanger.jpg))까지 반영했습니다. (<code>index.html</code> 미수정 · git push 미실행)</p>
+<ul><li><code>@the.homegrid</code> 프로필 링크(083번)에 연결된 <strong>쿠팡 로켓배송(₩36,900)</strong> 상품은 현재 <strong>일시품절</strong> 상태입니다.</li><li>즉시 구매 기준 최저가는 <strong>룸앤홈 공식몰 쿠폰적용가 ₩32,500 + 배송비 ₩5,000 = 실결제 ₩37,500</strong>이며, <strong>오늘의집(쿠폰가 ₩33,915 + 배송비 ₩5,000 = ₩38,915 · 리뷰 284건 ★4.8)</strong>에서도 바로 구매할 수 있습니다.</li></ul>
+<hr />
+<h4>판매처별 실판매가 및 구매 링크 (2026-12-27 기준)</h4>
+<div class="table-wrap"><table><thead><tr><th>판매처</th><th>상품가 / 쿠폰가</th><th>배송비</th><th>예상 실결제</th><th>재고 · 평점</th><th>링크</th></tr></thead><tbody><tr><td><strong>룸앤홈 공식몰</strong></td><td>₩36,900 (<strong>쿠폰가 ₩32,500</strong> · 40%↓)</td><td>₩5,000 (선결제)</td><td><strong>₩37,500</strong> (쿠폰) / ₩41,900</td><td><strong>구매 가능</strong> · 리뷰 36</td><td><a href="https://www.roomnhome.com/goods/goods_view.php?goodsNo=186800831" target="_blank" rel="noopener noreferrer">룸앤홈 공식몰</a></td></tr><tr><td><strong>오늘의집</strong></td><td>₩39,900 (<strong>쿠폰가 ₩33,915</strong> · 33%↓)</td><td>₩5,000 (개당)</td><td><strong>₩38,915</strong> (쿠폰) / ₩44,900</td><td><strong>내일 출발</strong> · ★4.8 (284)</td><td><a href="https://store.ohou.se/goods/2753486" target="_blank" rel="noopener noreferrer">오늘의집 상품</a></td></tr><tr><td><strong>네이버 룸앤홈 공식</strong></td><td>₩46,130 (정가 ₩49,900 · 7%↓)</td><td>₩5,000</td><td><strong>₩51,130</strong></td><td><strong>오늘출발</strong> · ★4.79 (53)</td><td><a href="https://brand.naver.com/roomnhome/products/10212457055" target="_blank" rel="noopener noreferrer">네이버 브랜드스토어</a></td></tr><tr><td><strong>쿠팡 (릴스 083번 직결)</strong></td><td>₩36,900 (정가 ₩59,000 · 37%↓)</td><td>로켓배송</td><td>₩36,900</td><td><strong>일시품절</strong> · ★4.5 (39)</td><td><a href="https://www.coupang.com/vp/products/8997446431?itemId=26362768247&amp;vendorItemId=93339564080" target="_blank" rel="noopener noreferrer">쿠팡 상품</a></td></tr></tbody></table></div>
+<hr />
+<h4>공식 스펙 및 구매 전 체크포인트</h4>
+<ul><li><strong>공식 모델명</strong>: 룸앤홈 지아 폴딩 파티션 행거 (제조사: ㈜서흥인터내셔날 · 원산지: 중국)</li><li><strong>규격</strong>: 펼침 <code>W1582 × D540 × H1515mm</code> (가운데 칸 폭 <code>502mm</code>) / 접힘 <code>W540 × D40 × H1515mm</code></li><li><strong>소재 · 무게 · 하중</strong>: 스테인리스 <code>SUS201</code> · 프레임 파이프 <code>19mm</code> · 무게 약 <code>2.5kg</code> · 중앙 선반 하중 <strong>5kg 미만</strong></li><li><strong>구성 · 조립</strong>: 3면 접이식 행거 1EA (양쪽 긴 옷봉 + 중앙 짧은 옷봉·접이식 선반 + 바닥 스크래치 방지 레그캡), DIY 자가조립(볼트·렌치 동봉)</li><li><strong>주의사항</strong>:</li><li>본체 무게 2.5kg의 경량 파이프 구조이므로 두꺼운 겨울 롱코트 과적재나 중앙 선반 5kg 초과 적재는 피하는 것이 안전합니다.</li><li>DIY 조립 시 볼트를 처음부터 꽉 조이지 말고 전체 가조립 후 수평을 맞춰 마지막에 조여야 뒤틀림을 막을 수 있습니다.</li><li>배송비는 공식몰·오늘의집·네이버 모두 <strong>개당 ₩5,000 선결제</strong>(제주/도서산간 +₩5,000) 조건입니다.</li></ul>
+<hr />
+<h4>Discover 반영 데이터 (<code>data.js</code> 추가 완료)</h4>
+<ul><li>로컬 썸네일 저장: [roomnhome-jia-folding-hanger.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/roomnhome-jia-folding-hanger.jpg) (1440×1440 JPEG · 원본: `https://godomall.speedycdn.net/5a0cb0c16248a5372b043d5534b9ba47/goods/186800831/image/detail/186800831_detail_071.jpg%60)</li><li>반영 파일: [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js) (<code>discover.items</code> 최상단 등록 · JSON 문법 검증 완료)</li></ul>
+<pre><code data-lang="json">{
+  &quot;id&quot;: &quot;roomnhome-jia-folding-hanger&quot;,
+  &quot;title&quot;: &quot;룸앤홈 지아 폴딩 파티션 행거 (스테인리스 SUS201 · 3단 접이식)&quot;,
+  &quot;brand&quot;: &quot;룸앤홈 (Room&amp;Home)&quot;,
+  &quot;category&quot;: &quot;home&quot;,
+  &quot;categoryLabel&quot;: &quot;리빙·홈&quot;,
+  &quot;wishCategory&quot;: &quot;gear&quot;,
+  &quot;discoveredAt&quot;: &quot;2026-12-27&quot;,
+  &quot;sourceHandle&quot;: &quot;@the.homegrid&quot;,
+  &quot;sourceUrl&quot;: &quot;https://www.instagram.com/p/DhFsJYtz9cW/&quot;,
+  &quot;officialUrl&quot;: &quot;https://www.roomnhome.com/goods/goods_view.php?goodsNo=186800831&quot;,
+  &quot;officialLabel&quot;: &quot;룸앤홈 공식몰&quot;,
+  &quot;priceLabel&quot;: &quot;공식몰·오늘의집 쿠폰가&quot;,
+  &quot;price&quot;: &quot;₩32,500~36,900 (공식몰 쿠폰가 ₩32,500 / 오늘의집 쿠폰가 ₩33,915 · 배송비 ₩5,000 · 쿠팡 ₩36,900 일시품절)&quot;,
+  &quot;priceKrw&quot;: 32500,
+  &quot;priceUsd&quot;: null,
+  &quot;summary&quot;: &quot;세 면이 이어진 스테인리스 SUS201 폴딩 행거. 펼치면 158.2cm 공간분리 파티션·건조대로, 삼각형으로 접으면 코너 행거로, 완전히 접으면 두께 4cm(W54×D4cm)로 납작하게 틈새 보관 가능하며 중앙 선반에 소품 수납 가능.&quot;,
+  &quot;specs&quot;: [
+    &quot;모델명: 룸앤홈 지아 폴딩 파티션 행거 (goodsNo 186800831 · 제조사 (주)서흥인터내셔날 · 원산지 중국)&quot;,
+    &quot;규격: 펼침 W1582 × D540 × H1515mm (가운데 칸 폭 502mm) / 접힘 W540 × D40 × H1515mm&quot;,
+    &quot;소재·하중: 스테인리스 SUS201 · 프레임 19mm · 무게 약 2.5kg · 선반 하중 5kg 미만 · DIY 조립(렌치 동봉)&quot;,
+    &quot;실판매가(2026-12-27): 룸앤홈 공식몰 ₩36,900(쿠폰가 ₩32,500)+배송비 ₩5,000 / 오늘의집 ₩39,900(쿠폰가 ₩33,915 · 리뷰 284 · ★4.8)+₩5,000 / 네이버 공식 ₩46,130(★4.79 · 리뷰 53)+₩5,000 / 쿠팡 로켓 ₩36,900(일시품절)&quot;
+  ],
+  &quot;watch&quot;: &quot;쿠팡(@the.homegrid 083번 직결 링크)은 ₩36,900 일시품절 상태이므로 즉시 구매 시 룸앤홈 공식몰(쿠폰 적용 시 배송비 포함 ₩37,500) 또는 오늘의집(쿠폰 적용 시 ₩38,915 · 내일 출발)이 유리. 본체 무게 2.5kg의 경량 SUS201 파이프 구조라 무거운 겨울 코트 과적재나 선반 5kg 초과 적재 주의, DIY 조립 시 볼트를 느슨하게 가조립 후 최종 체결 권장.&quot;,
+  &quot;image&quot;: &quot;./assets/discover/roomnhome-jia-folding-hanger.jpg&quot;
+}</code></pre>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
