@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>시모야마 스텐304 길이조절 인덕션 선반 서치 및 Discover 등록 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r6454562</span>
+      </div>
+      <span>2026. 12. 27. 16:33 KST</span>
+    </div>
+    <header class="hero">
+      <h1>시모야마 스텐304 길이조절 인덕션 선반 서치 및 Discover 등록</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@beige_ne 릴스 제품은 &#39;시모야마 스테인리스 304 길이조절 선반대&#39;(42.5~69.8cm · 10kg · 적층 가능)로 확인되었습니다.<br />시모야마 공식몰·오늘의집 ₩45,000(+배송비 ₩3,000 / ₩7만↑ 무배), 쿠팡 ₩48,000 무배이며 12/28 오전 10시 공구가와 비교 권장합니다.<br />공식 썸네일 저장 및 ZZEE Discover(data.js) 항목 정리를 완료했습니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<p>공유하신 인스타 릴스(<a href="https://www.instagram.com/p/DhbzwL9uFYm/" target="_blank" rel="noopener noreferrer">@beige_ne · DhbzwL9uFYm</a>) 속 제품은 <strong>제품 서치 → 인벤토리 발견(Discover · 리빙·홈)</strong> 분류로 확인되었습니다.</p>
+<ul><li><strong>공식 제품명</strong>: <strong>시모야마 스테인리스 304 길이조절 선반대</strong> (SHIMOYAMA · 공식 유통사 시모야마 코리아)</li><li><strong>현재 실판매가 (2026-12-27 기준)</strong>: 상시 할인가 <strong>₩45,000</strong> (정가 ₩55,000, 18% 할인 · 배송비 ₩3,000 / ₩70,000 이상 무료배송 · 쿠팡 ₩48,000 무료배송)</li><li><strong>공구 참고</strong>: <code>@beige_ne</code> 한정수량 공구가 <strong>12월 28일(월) 오전 10시 ~ 12월 31일(목)</strong> 오픈 예정이므로, 오픈 후 공구가가 상시 최저가(단품 체감 ₩47,550~48,000 / 2개 ₩90,000 무배)보다 얼마나 낮은지 비교하고 결정하시면 좋습니다.</li><li><strong>로컬 인벤토리 반영</strong>: 공식 썸네일 저장([shimoyama-induction-shelf.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/shimoyama-induction-shelf.jpg)) 및 [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js#L10052-L10105)의 <code>discover.items</code> 등록 완료(<code>index.html</code> 미수정 · <code>git push</code> 미실행).</li></ul>
+<hr />
+<h4>판매처별 실판매가 · 실구매 링크 (2026-12-27 Aside 실측)</h4>
+<div class="table-wrap"><table><thead><tr><th>판매처</th><th>상품가</th><th>배송비</th><th>1개 체감가</th><th>비고 · 바로가기</th></tr></thead><tbody><tr><td><strong>시모야마 공식 스마트스토어</strong></td><td>₩45,000 <em>(정가 ₩55,000)</em></td><td>₩3,000 <em>(₩7만↑ 무배)</em></td><td>₩48,000</td><td>평점 5.0(리뷰 4) · 2단용 2개 ₩90,000 무배 · <a href="https://smartstore.naver.com/shimoyamakorea/products/13715634321" target="_blank" rel="noopener noreferrer">공식몰 열기</a></td></tr><tr><td><strong>오늘의집</strong></td><td>₩45,000 <em>(쿠폰가 ₩44,550)</em></td><td>₩3,000 <em>(₩7만↑ 무배)</em></td><td>₩47,550</td><td>스타일링샷 21 · 리뷰 3 · <a href="https://store.ohou.se/goods/4225807" target="_blank" rel="noopener noreferrer">오늘의집 열기</a></td></tr><tr><td><strong>쿠팡</strong></td><td>₩48,000</td><td>무료배송</td><td>₩48,000</td><td>빠른배송(12/28 도착 예정) · <a href="https://www.coupang.com/vp/products/8093374198?vendorItemId=96353634462" target="_blank" rel="noopener noreferrer">쿠팡 열기</a></td></tr><tr><td><strong>29CM</strong></td><td>₩45,000</td><td>₩4,000</td><td>₩49,000</td><td>시모야마 공식 입점 · <a href="https://www.29cm.co.kr/products/4430522" target="_blank" rel="noopener noreferrer">29CM 열기</a></td></tr><tr><td><strong>네이버 가격비교</strong></td><td>₩45,000~</td><td>판매처별 상이</td><td>₩47,550~</td><td>카탈로그 통합 비교 · <a href="https://search.shopping.naver.com/catalog/61557508034" target="_blank" rel="noopener noreferrer">가격비교 열기</a></td></tr></tbody></table></div>
+<hr />
+<h4>제품 상세 스펙 · 체크포인트</h4>
+<ul><li><strong>치수</strong>: 가로 <strong>42.5~69.8cm</strong> (길이 조절) × 폭 <strong>16.5cm</strong> × 높이 <strong>18.4cm</strong> (릴스 캡션 수치와 공식몰 상품정보 100% 일치)</li><li><strong>소재 / 내하중</strong>: <strong>SUS304 스테인리스</strong> + 실리콘 미끄럼 방지 패드 / 최대 하중 <strong>10kg</strong> / <strong>2단·3단 적층 가능</strong></li><li><strong>원산지 / 모델 정보</strong>: 일본 브랜드 시모야마(중국 OEM) · 네이버 공식몰 상품번호 <code>13715634321</code></li><li><strong>썸네일 이미지</strong>:</li><li>공식 원본 URL: <code>https://shop-phinf.pstatic.net/20260730_196/[%EC%8B%9D%EB%B3%84%EB%B2%88%ED%98%B8]DjGTB_JPEG/111401181153231596_165408418.jpg?type=o1000</code></li><li>로컬 저장 경로: <code>./assets/discover/shimoyama-induction-shelf.jpg</code> ([shimoyama-induction-shelf.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/shimoyama-induction-shelf.jpg))</li><li><strong>구매 전 확인 사항</strong>:</li></ul>
+<ol><li><strong>공간 실측</strong>: 인덕션 뒤편 조리대 깊이(최소 16.5cm 이상)와 2단 적층 시 높이(약 36.8cm)가 상부장·후드와 간섭하지 않는지 먼저 확인하세요.</li><li><strong>공구 vs 상시 할인</strong>: 2단 구성(2개)은 공식몰·오늘의집에서도 ₩90,000 무료배송이므로, 12/28 오전 10시 공구가가 1개당 ₩40,000 초반 이하인지 비교해 보는 것이 유리합니다.</li></ol>
+<hr />
+<h4>ZZEE Discover 등록 데이터 (<code>data.js</code> 형식)</h4>
+<p>[data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js#L10073-L10099)의 <code>discover.items</code> 최상단에 아래 항목으로 반영했습니다.</p>
+<pre><code data-lang="json">{
+  &quot;id&quot;: &quot;shimoyama-induction-shelf&quot;,
+  &quot;title&quot;: &quot;시모야마 스테인리스 304 길이조절 선반대 (42.5~69.8cm)&quot;,
+  &quot;brand&quot;: &quot;시모야마 (SHIMOYAMA)&quot;,
+  &quot;category&quot;: &quot;home&quot;,
+  &quot;categoryLabel&quot;: &quot;리빙·홈&quot;,
+  &quot;wishCategory&quot;: &quot;gear&quot;,
+  &quot;discoveredAt&quot;: &quot;2026-12-27&quot;,
+  &quot;sourceHandle&quot;: &quot;@beige_ne&quot;,
+  &quot;sourceUrl&quot;: &quot;https://www.instagram.com/p/DhbzwL9uFYm/&quot;,
+  &quot;officialUrl&quot;: &quot;https://smartstore.naver.com/shimoyamakorea/products/13715634321&quot;,
+  &quot;officialLabel&quot;: &quot;시모야마 공식 스마트스토어&quot;,
+  &quot;priceLabel&quot;: &quot;공식·오늘의집 할인가&quot;,
+  &quot;price&quot;: &quot;₩45,000 (정가 ₩55,000 · 배송비 ₩3,000 / ₩7만↑ 무배 · 쿠팡 ₩48,000 무배)&quot;,
+  &quot;priceKrw&quot;: 45000,
+  &quot;priceUsd&quot;: null,
+  &quot;summary&quot;: &quot;42.5~69.8cm 폭으로 자유롭게 늘려 인덕션 뒤·조리대·홈카페존에 두는 SUS304 올스테인리스 확장 선반. 2~3단 적층 구조와 최대 하중 10kg 지원.&quot;,
+  &quot;specs&quot;: [
+    &quot;가로 42.5~69.8cm × 폭 16.5cm × 높이 18.4cm&quot;,
+    &quot;SUS304 스테인리스 · 실리콘 미끄럼 방지 패드&quot;,
+    &quot;2단·3단 적층 가능 · 최대 하중 10kg&quot;,
+    &quot;원산지 일본(중국 OEM) · 2개 구매 시 ₩90,000 무배&quot;
+  ],
+  &quot;watch&quot;: &quot;@beige_ne 한정수량 공구(12/28 오전 10시~12/31) 예정 — 공구가와 상시 할인가(₩45,000 / 오늘의집 쿠폰 ₩44,550 + 배송비 ₩3,000) 비교 권장. 인덕션 뒤 여유 깊이(16.5cm) 및 상부장·후드 높이 사전 실측 필요.&quot;,
+  &quot;image&quot;: &quot;./assets/discover/shimoyama-induction-shelf.jpg&quot;
+}</code></pre>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
