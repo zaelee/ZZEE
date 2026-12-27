@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>Claude 아이폰 홈 화면 정리 오픈소스 (homescreen-mcp) 분석 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r4820493</span>
+      </div>
+      <span>2026. 12. 27. 13:17 KST</span>
+    </div>
+    <header class="hero">
+      <h1>Claude 아이폰 홈 화면 정리 오픈소스 (homescreen-mcp) 분석</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@bixx_ai 릴스의 Claude 아이폰 홈 화면 정리 도구는 무료 오픈소스 kats1123/homescreen-mcp(v1.1.0, MIT)로 확인되었습니다. USB 연결 기반 Mac 미리보기·MCP 30개 툴·원클릭 복원을 지원하며, 42% 스와이프 절감은 릴스 인용 예시입니다. 숨긴 페이지 해제·미공증 앱 허용·비공개 iOS API 주의사항과 로컬 스킬 등록 초안을 정리했습니다.</p></section>
+    <article class="doc">
+      <p>잠시 백그라운드에서 후보 GitHub 저장소 3곳의 README를 확인 중입니다. 완료되는 대로 이어서 분석하겠습니다.<br />추가로 42% 스와이프 절감 수치의 출처와 관련 언급을 확인 중입니다. 곧 정리해 드리겠습니다.</p>
+<h4>핵심 결론</h4>
+<ul><li><strong>분류</strong>: <strong>AI 워크플로우 / 오픈소스 도구 (스킬 등록 후보)</strong></li><li><strong>대상 게시물</strong>: <a href="https://www.instagram.com/p/Dg-JtkcqSp4/" target="_blank" rel="noopener noreferrer">@bixx_ai 인스타 릴스</a> (2026-12-15 게시, 댓글 유도형 캡션이라 본문에 도구명 미표기)</li><li><strong>가장 일치하는 실제 오픈소스 도구</strong>: <strong><a href="https://github.com/kats1123/homescreen-mcp" target="_blank" rel="noopener noreferrer">kats1123/homescreen-mcp (Homescreen)</a></strong> (MIT 라이선스, 무료·로컬 실행)</li><li>릴스 캡션의 핵심 기능(<strong>색상별 정렬 · 카테고리/용도 정리 · 사용 빈도순 정렬 및 페이지 스와이프 절감 추정 · 적용 전 시각적 미리보기 · 원클릭 복원 · Claude MCP 연동</strong>)이 해당 저장소의 공식 기능과 일치합니다.</li><li><strong>검증 한계 구분</strong>:</li><li>저장소 기능·설치법·주의사항은 GitHub 공식 문서와 릴리스에서 직접 확인했습니다.</li><li>다만 캡션의 <strong>&quot;한 달 화면 넘기는 횟수 42% 감소&quot;</strong> 수치는 릴스 내 예시 인용치이며, <code>homescreen-mcp</code> 공식 README에는 스와이프 절감 추정 기능만 명시되어 있고 42%라는 고정 수치는 기재되어 있지 않습니다(영상 본편 시청 및 댓글 자동 DM은 수행하지 않음).</li></ul>
+<hr />
+<h4>확인된 도구 상세 (<code>kats1123/homescreen-mcp</code>)</h4>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>확인 내용</th></tr></thead><tbody><tr><td><strong>저장소 / 라이선스</strong></td><td><a href="https://github.com/kats1123/homescreen-mcp" target="_blank" rel="noopener noreferrer">github.com/kats1123/homescreen-mcp</a> · MIT (무료 오픈소스)</td></tr><tr><td><strong>최신 릴리스 / 현황</strong></td><td><strong><a href="https://github.com/kats1123/homescreen-mcp/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">v1.1.0</a></strong> (<code>Homescreen-1.1.0.dmg</code>, 48.9 MB, 2026-11-01 배포) · GitHub Stars 33 / Forks 6</td></tr><tr><td><strong>지원 환경</strong></td><td>Mac 앱: Apple Silicon + macOS 14 이상 / Python CLI·MCP: Intel Mac 포함 Python 3.11+ · USB 연결 및 &quot;이 컴퓨터 신뢰&quot; 완료한 iPhone/iPad (공식 테스트: iOS 26.6.2, iOS 27.0.1, iPadOS 26.6.2)</td></tr><tr><td><strong>핵심 기능</strong></td><td>Mac 드래그 앤 드롭 미리보기 UI, CLI, <strong>MCP 툴 30종</strong> / 원클릭 정리(색상별·A–Z·App Store 카테고리·사용 빈도순) / 앱 보관함(App Library)·위젯 설정 유지 / 적용 전 자동 백업 및 원클릭 복원</td></tr><tr><td><strong>동작 방식</strong></td><td><code>pymobiledevice3</code>로 USB 경유 <code>com.apple.springboardservices</code> 통신 · <code>127.0.0.1</code> 로컬 전용(계정·외부 서버·탈옥 불필요, 백업 저장: <code>~/Library/Application Support/homescreen-mcp</code>)</td></tr></tbody></table></div>
+<blockquote><strong>참고 대안(유사 오픈소스)</strong>  <br />- <a href="https://github.com/huangzheng2016/ios-icon-mcp" target="_blank" rel="noopener noreferrer">huangzheng2016/ios-icon-mcp</a> (Stars 34): GUI 없이 <code>uvx ios-icon-mcp</code>로 바로 연결하는 경량 텍스트 그리드 기반 MCP 서버  <br />- <a href="https://github.com/pacphi/organize-my-iphone" target="_blank" rel="noopener noreferrer">pacphi/organize-my-iphone</a>: <code>cfgutil</code> + 로컬 모델(Ollama/Apple 온디바이스)로 12종 레이아웃(<code>rainbow</code>, <code>thumb-reach</code>, <code>life-areas</code> 등) HTML 미리보기 제공</blockquote>
+<hr />
+<h4>Claude 연결 방법</h4>
+<ol><li><strong>설치 (택 1)</strong></li></ol>
+<ul><li><strong>Mac 앱(추천)</strong>: <a href="https://github.com/kats1123/homescreen-mcp/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases</a>%EC%97%90%EC%84%9C <code>Homescreen-1.1.0.dmg</code> 다운로드 후 <code>응용 프로그램</code>으로 이동</li><li><strong>Python 패키지</strong>: <code>pipx install git+https://github.com/kats1123/homescreen-mcp%60 (</code>homescreen ui`로 브라우저 편집기 실행)</li></ul>
+<ol><li><strong>MCP 등록</strong></li></ol>
+<ul><li><strong>Claude Code (Mac 앱 사용 시)</strong>: 앱 메뉴 <code>Device › Copy MCP Setup Command</code> 또는 아래 명령 실행</li></ul>
+<pre><code data-lang="bash">     claude mcp add homescreen -- /Applications/Homescreen.app/Contents/Resources/engine/engine mcp</code></pre>
+<ul><li><strong>Claude Code (Python 패키지 사용 시)</strong>:</li></ul>
+<pre><code data-lang="bash">     claude mcp add homescreen -- homescreen-mcp</code></pre>
+<ul><li><strong>Claude Desktop (<code>claude_desktop_config.json</code>)</strong>:</li></ul>
+<pre><code data-lang="json">     { &quot;mcpServers&quot;: { &quot;homescreen&quot;: { &quot;command&quot;: &quot;homescreen-mcp&quot; } } }</code></pre>
+<ol><li><strong>사용 흐름</strong></li></ol>
+<ul><li>아이폰 USB 연결 → 잠금 해제 및 <code>신뢰</code> 탭 → Homescreen 앱에서 <code>Read</code></li><li>Claude에게 <em>&quot;자주 쓰는 앱을 1페이지로 모아줘&quot;</em>, <em>&quot;색상별로 정렬해줘&quot;</em>, <em>&quot;업무·여행·연락 페이지로 나눠줘&quot;</em> 등 요청</li><li>기본 설정상 AI는 <strong>초안(draft)만 수정</strong>하며, 사용자가 앱의 <strong>Review &amp; Apply</strong> 화면에서 그림으로 확인한 뒤 직접 반영(AI 자동 적용은 <code>HOMESCREEN_ALLOW_APPLY=1</code> 설정 시에만 활성화)</li></ul>
+<hr />
+<h4>사용 전 필수 주의사항</h4>
+<ul><li><strong>macOS 미공증 앱 차단(Gatekeeper)</strong>: Apple 유료 개발자 공증이 없어 첫 실행 시 차단됩니다. <code>응용 프로그램</code>에서 우클릭 → <code>열기</code> 또는 <code>시스템 설정 › 개인정보 보호 및 보안 › 확인 없이 열기</code>를 1회 허용해야 합니다.</li><li><strong>숨긴 홈 화면 페이지 해제 필수</strong>: iOS가 USB로 숨긴 페이지 정보를 보내지 않으므로, 대량 정리 전에 아이폰에서 숨겨둔 페이지를 모두 보이게 풀어둬야 앱이 숨겨진 페이지로 배치되는 것을 막을 수 있습니다.</li><li><strong>아이폰에서 만든 빈칸(Gaps) 초기화</strong>: USB 읽기 API가 기존 빈칸 위치를 반환하지 않아 첫 적용 시 아이폰에서 수동으로 비워둔 칸은 닫힙니다. Homescreen 앱 안에서 다시 빈칸을 배치하면 이후부터 기억됩니다.</li><li><strong>사용 빈도 데이터 선택</strong>: 기본 방식(기기 메모리 리포트)은 추가 설정 없이 동작합니다. Mac 동기화 <strong>스크린 타임</strong> 기준을 쓰려면 양쪽 기기 <code>스크린 타임 › 기기 간 공유</code> 활성화 및 macOS <code>전체 디스크 접근 권한(Full Disk Access)</code> 부여가 필요합니다.</li><li><strong>비공개 iOS 인터페이스 리스크</strong>: Apple 공식 API가 아니므로 iOS 업데이트 후 동작이 달라질 수 있습니다. 앱의 자동 백업 외에 중요한 배치는 별도 백업을 권장합니다.</li></ul>
+<hr />
+<h4>로컬 AI 스킬 등록 방안 (<code>instagram-to-skill</code> 초안)</h4>
+<p>Mac + iPhone + Claude 환경에서 반복 재사용 가치가 있어, 원하시면 아래 구조로 로컬 스킬(예: <code>iphone-homescreen-mcp</code>)을 생성해 등록할 수 있습니다.</p>
+<ul><li><strong>트리거</strong>: &quot;아이폰 홈 화면 정리&quot;, &quot;앱 배치 MCP&quot;, &quot;홈 화면 색상/사용량 정렬&quot;</li><li><strong>사전 체크리스트</strong>: USB 연결·신뢰 여부, 숨긴 페이지 해제 여부, 현재 레이아웃 Read 및 백업 스냅샷 확인</li><li><strong>안전 실행 규칙</strong>:</li></ul>
+<ol><li><code>HOMESCREEN_ALLOW_APPLY=1</code> 기본 금지(반드시 초안 편집 → 사용자 <code>Review &amp; Apply</code> 확인 단계 유지)</li><li>카테고리/색상/사용 빈도 정렬 전략을 먼저 제안하고 diff 검토</li><li>적용 후 <code>hidden_webclips</code>·위젯 유지 상태 확인 및 이상 시 즉시 <code>homescreen restore</code> 또는 앱 원클릭 복원 안내</li></ol>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
