@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>평면도 1장으로 3D 집·가구 동선(여유폭) 시뮬레이션 AI 워크플로우 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9569890</span>
+      </div>
+      <span>2026. 12. 27. 17:21 KST</span>
+    </div>
+    <header class="hero">
+      <h1>평면도 1장으로 3D 집·가구 동선(여유폭) 시뮬레이션 AI 워크플로우</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@marketer__john 릴스 분석(AI 스킬 등록 후보): 평면도 치수+가구 W×D×H를 AI 코딩 에이전트에 넣어 3D 워크스루와 좁은 통로(빨간 바닥)를 미리 보는 워크플로우입니다. 캡션의 한계(임의 가구·임의 좁음 기준·미기재 천장고)를 보완한 로컬 스킬 초안(floorplan-3d-clearance)과 실행 프롬프트를 정리했습니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<ul><li><strong>분류</strong>: <strong>① AI 스킬 등록 후보</strong> (<code>instagram-to-skill</code> · 재사용 가능한 AI 워크플로우)</li><li><strong>출처 확인</strong>: <a href="https://www.instagram.com/p/DhaGEXtpZhy/" target="_blank" rel="noopener noreferrer"><code>@marketer__john</code> 릴스 게시물</a> (Aside 읽기 전용 확인 기준 · 약 22시간 전 게시, 오리지널 오디오 클립)</li><li><strong>핵심 가치</strong>: 방 치수가 적힌 평면도 이미지 1장을 AI 코딩 에이전트에 넣고 <strong>1인칭으로 걸어 다닐 수 있는 3D 집 + 실치수 가구 배치 + 좁은 통로(빨간 바닥) 시각화</strong>를 만들어, 대형 가구(소파·식탁 등) 구매 전에 동선 간섭을 미리 확인하는 워크플로우입니다.</li><li><strong>기존 스킬 중복 여부</strong>: 로컬 스킬 인덱스([skills-index.json](file://~/.config/agent-workbench/skills-index.json)) 확인 결과, 평면도 3D 동선·여유폭 시뮬레이션 전용 스킬은 아직 없어 신규 등록 가치가 높습니다. 특히 진행 중인 이사 계획(<code>ZZEE</code> · <code>20261201-moving-plan</code>)의 가구 구매 전 검증에 바로 활용할 수 있습니다.</li></ul>
+<blockquote><strong>확인 근거 범위</strong>: Aside(<code>aside --account u1</code>)로 게시물 페이지 메타데이터와 전체 캡션을 직접 확인했습니다. 영상 전체 프레임 재생·음성 전사 및 작성자가 댓글(<code>&quot;평면도&quot;</code>) 참여자에게 DM으로 배포하는 <code>&quot;우리 집 3D 맞춤 세트&quot;</code> 파일은 미수령·미확인 상태입니다(외부 댓글·DM 미발송).</blockquote>
+<hr />
+<h4>게시물 워크플로우 요약 &amp; 주의점</h4>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>확인된 내용 (캡션 기준)</th></tr></thead><tbody><tr><td><strong>핵심 방식</strong></td><td>평면도 1장을 Claude Code에 입력해 걸어 다닐 수 있는 3D 집을 생성 → 3m 소파를 배치하고 좁아지는 구간 표시 요청 → 소파 양옆 바닥이 빨갛게 표시되고 식탁 의자까지 남은 거리 <code>43cm</code>로 산출</td></tr><tr><td><strong>정확도를 높이는 3가지 입력</strong></td><td>① 평면도에 <strong>방별 치수</strong>를 직접 기입(기입 수치대로 벽 생성)&lt;br&gt;② <strong>문 위치</strong>를 도면에 정확히 반영(도면 오차 = 3D 오차)&lt;br&gt;③ 가구는 <strong>길이(W) · 깊이(D) · 높이(H)</strong> 3축 치수를 함께 입력</td></tr><tr><td><strong>그대로 믿으면 안 되는 한계</strong></td><td>① 예시의 <code>43cm</code>는 AI가 임의 배치한 가상 식탁 기준 → 실제 보유/예정 가구 치수·위치를 넣어야 유효&lt;br&gt;② <strong>&quot;좁음&quot; 판정 기준</strong>이 AI 임의 설정(공식 기준 아님)&lt;br&gt;③ 도면에 없는 <strong>천장고·창문 높이</strong>는 AI 추정치&lt;br&gt;④ 실측 대조 전이므로 <strong>구매 전 반드시 줄자 실측 필수</strong></td></tr><tr><td><strong>도구 조건</strong></td><td>작성자는 유료 플랜의 Claude Code로 연습용 디지털 평면도 테스트(일반 Claude 채팅은 미검증)</td></tr></tbody></table></div>
+<hr />
+<h4>바로 써먹는 개선 포인트 (작성자 DM 세트 없이 로컬 실행 가능)</h4>
+<p>작성자의 DM 배포본 없이도, 현재 Mac 로컬 환경(Codex / Antigravity / Claude)에서 <strong>단일 HTML + Three.js 인터랙티브 3D 뷰어</strong>로 동일한 기능을 더 정확하게 재현할 수 있습니다. 캡션의 한계를 보완하려면 아래 3가지를 입력 규칙으로 고정하는 것이 핵심입니다.</p>
+<ol><li><strong>여유폭(좁음) 판정 임계치를 사용자가 명시</strong></li></ol>
+<ul><li><code>60cm 미만</code>: <strong>빨강(위험/통행 불편)</strong> — 문 열림 간섭, 몸을 돌려야 통과</li><li><code>60~80cm</code>: <strong>노랑(주의)</strong> — 1인 통과 가능하나 의자 빼기·트레이 이동 시 좁음</li><li><code>80cm 이상</code>: <strong>초록/투명(여유)</strong> — 주 동선 및 식탁 의자 인출 권장 구간</li></ul>
+<ol><li><strong>가상 가구 자동 생성 금지</strong></li></ol>
+<ul><li>도면에 없는 임의 가구를 AI가 채워 넣지 못하게 막고, 사용자가 제공한 <code>가구 목록(가로×깊이×높이 + 배치 벽면)</code>만 배치하도록 고정</li></ul>
+<ol><li><strong>도면 미기재 수치(천장고·문폭·창문 하단고) 기본값 명시</strong></li></ol>
+<ul><li>미입력 시 추정치임을 UI 배너에 표시하고(예: 천장고 <code>230cm</code> 가정), 실측 후 숫자만 바꾸면 즉시 재계산되게 구성</li></ul>
+<hr />
+<h4>신규 스킬 초안 (<code>floorplan-3d-clearance</code>)</h4>
+<p>승인해 주시면 아래 구성으로 로컬 스킬(<code>~/.codex/skills/floorplan-3d-clearance/SKILL.md</code> 및 엔진 링크·인덱스 등록)을 바로 생성할 수 있습니다.</p>
+<ul><li><strong>트리거</strong>: 평면도 3D 변환, 가구 배치 시뮬레이션, 소파/식탁 동선 여유폭 확인, 이사 가구 치수 검증</li><li><strong>필수 입력 체크리스트</strong>:</li><li>평면도 이미지 + 주요 벽 길이(cm) 최소 2~3곳(스케일 보정용)</li><li>문 위치·폭·여닫이 방향(안/밖, 좌/우) 및 현관/베란다/붙박이장 위치</li><li>배치할 기존·구매 예정 가구 표: <code>이름 | 가로(W) | 깊이(D) | 높이(H) | 배치 희망 위치 | 개폐/인출 여유(서랍·의자 등)</code></li><li>선택 실측값: 천장고, 창문 하단고/높이, 콘센트·TV 단자 벽면</li><li><strong>표준 출력물</strong>:</li></ul>
+<ol><li>로컬 브라우저에서 바로 여는 <strong>3D 워크스루 + 탑뷰 전환 HTML</strong>(WASD/마우스 시점 이동, 가구 드래그·회전)</li><li>가구 간·벽 간 <strong>최소 이격 거리 자동 측정선(cm)</strong> 및 <code>&lt;60cm 빨강 / 60~80cm 노랑</code> 바닥 히트맵</li><li><strong>실측 검증 체크리스트</strong> (추정치로 들어간 치수 목록 + 구매 전 줄자로 다시 잴 병목 구간 TOP 5)</li></ol>
+<h4>바로 복붙해 쓰는 실행 프롬프트 초안</h4>
+<pre><code data-lang="text">첨부한 평면도 이미지와 아래 실측 치수로 로컬에서 바로 열리는 단일 HTML(Three.js) 3D 가구 배치 뷰어를 만들어 줘.
+
+[공간 조건]
+- 스케일 기준 벽 길이: (예: 거실 가로 420cm, 거실 세로 360cm)
+- 천장고: (미측정 시 230cm 가정으로 UI에 &#39;추정치&#39; 표기)
+- 문/개구부 위치 및 여닫이 방향: (예: 안방문 안쪽 열림 85cm)
+
+[배치할 가구 (실측/스펙 cm, 임의 가구 추가 금지)]
+1. 소파: W 300 × D 100 × H 85 / 거실 남쪽 벽
+2. 식탁(의자 인출 포함): W 160 × D 85 × H 75 (+ 의자 인출 60cm 영역 표시)
+
+[필수 기능]
+- 1인칭 걷기 시점(WASD)과 2D/3D 탑뷰 전환
+- 가구 드래그 이동 및 90도 회전 + 실시간 치수(cm) 표기
+- 가구-가구, 가구-벽, 문 회전반경 간 최소 통로 폭 자동 계산:
+  · 60cm 미만: 바닥 빨간색 하이라이트 + 경고 배지
+  · 60~80cm: 바닥 노란색 하이라이트
+  · 80cm 이상: 정상
+- 마지막에 &#39;구매 전 줄자로 꼭 재야 할 병목 구간&#39; 요약을 함께 출력해 줘.</code></pre>
+<hr />
+<h4>등록 제안 (다음 단계)</h4>
+<ul><li>지금 상태에서는 기존 설정과 <code>index.html</code>을 건드리지 않고 초안만 정리해 두었습니다.</li><li>원하시면 <strong>① <code>floorplan-3d-clearance</code> 로컬 스킬 정식 등록</strong>, 또는 <strong>② 이사 계획(<code>20261201-moving-plan</code>)의 실제 평면도·가구 후보 치수로 3D 동선 뷰어 바로 제작</strong> 중 선택해서 이어가실 수 있습니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
