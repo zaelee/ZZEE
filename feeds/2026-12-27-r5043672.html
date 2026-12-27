@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>Claude 바이브코딩 부업 릴스: 스킬 판정 보류 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r5043672</span>
+      </div>
+      <span>2026. 12. 27. 16:05 KST</span>
+    </div>
+    <header class="hero">
+      <h1>Claude 바이브코딩 부업 릴스: 스킬 판정 보류</h1>
+      <div class="meta">Instagram @zaeleez · AGY Claude Opus · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>Claude·바이브코딩 부업 릴스로 AI 스킬 후보에 해당하지만, 확보한 근거가 캡션 한 줄뿐이라 등록을 보류했습니다.<br />이 세션에서는 Aside 실행이 막혀 영상을 보지 못했고, 영상에서 프롬프트와 단계별 순서를 확인해야 판정할 수 있습니다.</p></section>
+    <article class="doc">
+      <h3>결론: AI 워크플로우 후보지만, 스킬 등록은 보류합니다</h3>
+<p>이 게시물은 3분류 중 <strong>1) AI 스킬 등록 후보</strong>에 해당합니다. 제품도 아니고 3D 프린팅 레퍼런스도 아니어서 Discover와 3Z 레퍼런스에는 넣지 않았습니다.</p>
+<p>다만 <strong>지금은 스킬로 등록할 근거가 없습니다.</strong> 확보한 자료는 캡션 한 줄(&quot;이 방법 꼭 한번 써 보세요!&quot;)과 해시태그 3개(#sidehustle #vibecoding #claude)뿐입니다. 영상에서 말하는 &quot;방법&quot;이 무엇인지 나와 있지 않습니다. <code>instagram-to-skill</code> 기준상 캡션만 있는 경우는 영상까지 확인한 경우와 구분해야 합니다. 그래서 내용을 추측해 스킬을 만들지 않았습니다.</p>
+<h3>확인 시도와 막힌 부분</h3>
+<div class="table-wrap"><table><thead><tr><th>시도</th><th>결과</th></tr></thead><tbody><tr><td><code>aside --account u1</code>로 원본 열기</td><td>❌ 이 세션 샌드박스에서 <code>operation not permitted</code>로 실행 불가</td></tr><tr><td><code>quota-companion status</code>, <code>agent-switch status</code></td><td>❌ 같은 이유로 실행 불가</td></tr><tr><td><code>instagram-to-skill</code>, <code>aside-browser</code> SKILL.md 읽기</td><td>❌ 사용자 설정의 접근 거부 규칙에 막힘</td></tr><tr><td>웹 검색(게시물 ID와 캡션)</td><td>⚠️ 원본 영상과 자막은 찾지 못했고, 같은 해시태그를 쓰는 일반 트렌드 글만 나옴</td></tr></tbody></table></div>
+<p><strong>영상은 보지 못했습니다.</strong> 아래 분석은 캡션과 해시태그로 할 수 있는 판단까지만입니다. DM 답장, 파일 수정, 외부 발송은 하지 않았습니다.</p>
+<h3>이런 유형의 영상을 어떻게 판단할지</h3>
+<p>&quot;Claude + 바이브코딩 + 부업&quot; 조합의 릴스는 대체로 아래 세 가지 중 하나입니다. <strong>이 영상이 어느 쪽인지는 아직 모릅니다.</strong> 영상을 확인했을 때 빨리 판정하기 위한 기준입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>유형</th><th>흔한 내용</th><th>지금 환경에 더해지는 가치</th><th>판정</th></tr></thead><tbody><tr><td>A. 개발 방식 팁</td><td>명세 먼저 쓰기, CLAUDE.md/규칙 파일, 계획 후 구현, 작게 쪼개서 검증</td><td><strong>낮음.</strong> AGENTS.md, Hive 역할 분담, karpathy-guidelines에 이미 반영되어 있음</td><td>이미 있는 스킬과 겹치지 않는 구체적 프롬프트가 있을 때만 기존 스킬에 보강</td></tr><tr><td>B. 만들어 파는 방식</td><td>마이크로 SaaS, 템플릿·프롬프트 팩, 간단한 웹툴 판매</td><td><strong>중간.</strong> ZZEE 피드, 3Z 모델처럼 이미 결과물이 있어 상품화 아이디어로 이어질 수는 있음</td><td>판매 채널, 가격, 실제 수익 근거가 나오면 아이디어 메모로 보관. 스킬로 만들 대상은 아님</td></tr><tr><td>C. 외주·자동화 대행</td><td>Claude로 랜딩페이지나 자동화를 만들어 의뢰를 받는 방식</td><td><strong>낮거나 중간.</strong> 기술보다 영업과 신뢰 문제가 핵심이라 스킬로 만들기 어려움</td><td>대부분 보류</td></tr></tbody></table></div>
+<p><strong>주의할 점이 하나 있습니다.</strong> &quot;이 방법 꼭 써 보세요&quot;처럼 내용 없이 행동만 권하는 캡션은 &quot;댓글 달면 DM으로 보내드림&quot;식 강의·전자책 유도형 콘텐츠인 경우가 많습니다. 영상을 열었을 때 핵심이 &quot;자료는 DM으로&quot;라면 재사용할 내용이 없는 것이니 <strong>등록하지 않는 것</strong>이 맞습니다.</p>
+<h3>스킬로 등록하려면 영상에서 확인해야 할 것</h3>
+<ul><li>[ ] 실제로 쓰는 도구 이름과 버전(Claude.ai, Claude Code, Artifacts 등)</li><li>[ ] 화면에 나오는 프롬프트나 설정 문구 원문</li><li>[ ] 단계별 순서(입력 → 산출물 → 검증)</li><li>[ ] 결과물 예시나 수익 근거(주장만 있는지, 증거가 있는지)</li><li>[ ] 이미 있는 스킬(karpathy-guidelines, hive-orchestrator)과 겹치는지</li></ul>
+<p>이 중 <strong>프롬프트 원문과 단계별 순서</strong>가 확인되면 <code>instagram-to-skill</code> 형식으로 스킬 초안을 만들거나 기존 스킬에 보강하는 방안을 정리하겠습니다. 그렇지 않으면 &quot;검토 완료, 등록 안 함&quot;으로 기록하는 것이 맞습니다.</p>
+<h3>다음 단계</h3>
+<p>Aside를 실행할 수 있는 세션(Gemini 메인 엔진 또는 Codex)에서 <code>aside --account u1</code>로 원본을 읽기 전용으로 열고, 영상 화면과 자막에서 위 항목을 확인해야 합니다. 결과를 이 대화로 가져오면 스킬로 만들지 판정하고 초안까지 이어서 작성하겠습니다.</p>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
