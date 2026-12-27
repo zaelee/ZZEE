@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>빈투움 마그네틱 인덕션 튐방지 가드 (VT-GD-MG) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9936923</span>
+      </div>
+      <span>2026. 12. 27. 17:31 KST</span>
+    </div>
+    <header class="hero">
+      <h1>빈투움 마그네틱 인덕션 튐방지 가드 (VT-GD-MG)</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@__heyhome 릴스 속 자석 실리콘 인덕션 가드는 &#39;빈투움 마그네틱 인덕션 튐방지 가드(VT-GD-MG · 4P)&#39;로 확인되었습니다. 12/29까지 공구가 ₩36,800(+배송비 ₩3,000)이며, 썸네일 저장 및 ZZEE Discover 인박스 반영을 완료했습니다.</p></section>
+    <article class="doc">
+      <p>공유된 인스타 릴스(<a href="https://www.instagram.com/p/DhQAPEfBISh/" target="_blank" rel="noopener noreferrer">@__heyhome 게시물</a>) 속 제품은 <strong>빈투움(VINTUUM) 마그네틱 인덕션 튐방지 가드 (<code>VT-GD-MG</code>, 4P 세트)</strong>로 확인되었습니다.</p>
+<p>현재 <code>@__heyhome</code> 공구(<strong>2026.12.24 10:00 ~ 12.29 23:59</strong>)가 <strong>₩36,800 (+배송비 ₩3,000 = 실결제 ₩39,800)</strong>에 진행 중이며, 제품 썸네일 저장([vintuum-magnetic-induction-guard.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/vintuum-magnetic-induction-guard.jpg))과 인벤토리 발견(Discover) 등록([data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js#L10073-L10099))까지 마쳤습니다. <em>(참고: <code>aside exec</code> 계정이 로그아웃 상태여서 <code>aside --account u1 repl</code>로 직접 페이지를 열어 실물 스펙·가격을 검증했습니다.)</em></p>
+<hr />
+<h4>1. 핵심 제품 정보 &amp; 실판매가 비교 (2026-12-27 기준)</h4>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>제품명 / 모델</th><th>실판매가</th><th>배송비</th><th>비고 · 구매 링크</th></tr></thead><tbody><tr><td><strong>원본 공구 (최저가)</strong></td><td><strong>빈투움 마그네틱 인덕션 튐방지 가드 (<code>VT-GD-MG</code>)</strong></td><td><strong>₩36,800</strong> <em>(정가 ₩99,000)</em></td><td>₩3,000 <em>(2개마다)</em></td><td><strong>실결제 ₩39,800</strong> · 12/29 23:59 마감 · <a href="https://smartstore.naver.com/vintuum/products/13972127005" target="_blank" rel="noopener noreferrer">빈투움 네이버 스마트스토어</a></td></tr><tr><td><strong>상시 대안 ①</strong></td><td>므어므어 실리콘 자석결합 인덕션가드</td><td><strong>₩42,800</strong></td><td>무료배송</td><td>★4.9 (리뷰 338) · 공구 종료 후 대안 · <a href="https://store.ohou.se/goods/4317018" target="_blank" rel="noopener noreferrer">오늘의집</a></td></tr><tr><td><strong>상시 대안 ②</strong></td><td>므어므어 실리콘 자석결합 인덕션가드 (1세트)</td><td><strong>₩48,550</strong></td><td>무료배송</td><td>리뷰 11 · <a href="https://www.coupang.com/vp/products/9879422536" target="_blank" rel="noopener noreferrer">쿠팡</a></td></tr><tr><td><strong>상시 대안 ③</strong></td><td>쿠치니토 마그네틱 실리콘 인덕션가드 (4장 1세트)</td><td><strong>₩52,900</strong></td><td>무료배송</td><td><a href="https://www.coupang.com/vp/products/9873563854" target="_blank" rel="noopener noreferrer">쿠팡 4장 세트</a> / <a href="https://store.ohou.se/goods/4316984" target="_blank" rel="noopener noreferrer">오늘의집 단품 ₩15,900~</a></td></tr></tbody></table></div>
+<hr />
+<h4>2. 상세 스펙 및 구매 전 체크포인트</h4>
+<ul><li><strong>공식 스펙 (<code>VT-GD-MG</code>)</strong></li><li><strong>구성·색상</strong>: 동일 색상 패널 <strong>4장 1세트</strong> (화이트 / 블랙 2종)</li><li><strong>크기·무게</strong>: 1장 <code>32 × 18 × 0.7 cm</code> · 320g (4P 세트 총 약 1.28kg · 4장 펼침 폭 최대 약 72cm)</li><li><strong>소재·내열</strong>: 알루미늄 + 실리콘(UV 코팅) + 마그네틱 · <strong>실리콘 내열 300℃</strong> · 제조국 중국(수입원 주식회사 고빅스 / 판매원 주식회사 프라임애드)</li><li><strong>활용성</strong>: 필요한 장수·각도로 자석 결합, 4장 포개어 틈새 보관, 1장 분리해 조리도구 받침·미니 트레이 활용</li><li><strong>주의사항 (상세페이지 공식 안내)</strong></li><li><strong>인덕션 전용</strong>: 가스레인지 등 직화가 닿는 화구에서는 사용 불가</li><li><strong>세척·보관</strong>: 식기세척기 사용은 가능하나 변형 방지를 위해 <strong>손세척 권장</strong> (철수세미·연마제 금지)</li><li><strong>트레이 활용</strong>: 패널에 음식이 직접 닿지 않도록 종이호일·식품용 유산지를 깔고 사용 권장</li><li><strong>일정</strong>: <code>@__heyhome</code> 공구가는 <strong>12월 29일(화) 23:59</strong>까지이며, 놓치더라도 오늘의집 므어므어(₩42,800 무배)와 실결제 차이는 ₩3,000 수준입니다.</li></ul>
+<hr />
+<h4>3. 인벤토리 발견(Discover) 반영 내역</h4>
+<ul><li><strong>로컬 썸네일 저장</strong>: [vintuum-magnetic-induction-guard.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/vintuum-magnetic-induction-guard.jpg) <em>(원본: <a href="https://shop-phinf.pstatic.net/20261223_56/[%EC%8B%9D%EB%B3%84%EB%B2%88%ED%98%B8]GNMoR_JPEG/52646937118908160_719407953.jpg?type=o1000" target="_blank" rel="noopener noreferrer">스마트스토어 대표 이미지</a>)</em></li><li><strong>데이터셋 반영</strong>: [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js#L10073-L10099) <code>discover.items</code> 최상단 추가 및 JSON 유효성 검증 완료 (<code>index.html</code> 미수정 · git push 미실행)</li></ul>
+<pre><code data-lang="json">{
+  &quot;id&quot;: &quot;vintuum-magnetic-induction-guard&quot;,
+  &quot;title&quot;: &quot;빈투움 마그네틱 인덕션 튐방지 가드 (VT-GD-MG · 4P 세트)&quot;,
+  &quot;brand&quot;: &quot;빈투움 (VINTUUM)&quot;,
+  &quot;category&quot;: &quot;home&quot;,
+  &quot;categoryLabel&quot;: &quot;리빙·홈&quot;,
+  &quot;wishCategory&quot;: &quot;gear&quot;,
+  &quot;discoveredAt&quot;: &quot;2026-12-27&quot;,
+  &quot;sourceHandle&quot;: &quot;@__heyhome&quot;,
+  &quot;sourceUrl&quot;: &quot;https://www.instagram.com/p/DhQAPEfBISh/&quot;,
+  &quot;officialUrl&quot;: &quot;https://smartstore.naver.com/vintuum/products/13972127005&quot;,
+  &quot;officialLabel&quot;: &quot;빈투움 네이버 스마트스토어 (공구)&quot;,
+  &quot;priceLabel&quot;: &quot;헤이홈×빈투움 공구가 (12/29 마감)&quot;,
+  &quot;price&quot;: &quot;₩36,800 (정가 ₩99,000 · 배송비 ₩3,000 / 2개마다 부과 · 실결제 ₩39,800)&quot;,
+  &quot;priceKrw&quot;: 36800,
+  &quot;priceUsd&quot;: null,
+  &quot;image&quot;: &quot;./assets/discover/vintuum-magnetic-induction-guard.jpg&quot;
+}</code></pre>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
