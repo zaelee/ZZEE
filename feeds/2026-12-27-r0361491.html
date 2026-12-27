@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>코드 100% Blender 실사 3D 파이프라인 검증 및 AI 스킬 초안 (gary-hometown-3d) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r0361491</span>
+      </div>
+      <span>2026. 12. 27. 14:48 KST</span>
+    </div>
+    <header class="hero">
+      <h1>코드 100% Blender 실사 3D 파이프라인 검증 및 AI 스킬 초안 (gary-hometown-3d)</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@zaeleez DM의 코드 100% 3D 실사 영상(github.com/garycaogan/gary-hometown-3d)을 실제 저장소와 문서 기준으로 검증했습니다. 52장 실사 계측(태양 5.2→3.7·하늘빛 ×2.3), 11단계 폰카 ISP 후처리, 9대 T4 클라우드 렌더($34) 및 AI 블라인드 테스트 수치가 모두 일치하며, AI 영상→3D 씬(video-to-scene) 모듈까지 확인되어 AI 스킬(photoreal-code-3d-pipeline) 등록 대상으로 정리했습니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<ul><li><strong>분류 결과</strong>: <strong>① AI 스킬 등록 대상</strong> (검증 완료 · 재사용 가치 높음)</li><li>제품/쇼핑(②) 해당 없음, Bambu Lab A1 mini용 3D 프린팅(③) 물리 출력물이 아닌 <strong>Blender Cycles 실사 영상·게임엔진(glTF)용 코드 3D 파이프라인</strong>입니다.</li><li><strong>실제 저장소 검증</strong>: 캡션에 소개된 <a href="https://github.com/garycaogan/gary-hometown-3d" target="_blank" rel="noopener noreferrer">garycaogan/gary-hometown-3d</a> (Stars 387 · Forks 49 · 코드 MIT / 씬·문서 CC BY 4.0)를 직접 확인한 결과, <strong>3가지 핵심 수치와 파이프라인 모두 실제 코드·계측 문서와 일치</strong>합니다.</li><li><strong>추가 발견</strong>: 캡션에는 없지만, 같은 저장소 안에 <strong>AI 생성 영상을 역산해 걸어 다닐 수 있는 3D 씬/glTF로 재구축하는 <a href="https://github.com/garycaogan/gary-hometown-3d/tree/main/video-to-scene" target="_blank" rel="noopener noreferrer"><code>video-to-scene/</code></a></strong> 8단계 워크플로우도 함께 공개되어 있어 게임·공간 프로토타이핑 스킬로서 가치가 더 큽니다.</li><li><em>참고</em>: <code>aside --account u1</code>의 내장 에이전트(<code>aside exec</code>)는 로그아웃 상태여서, 문서화된 <strong>Aside REPL</strong>을 통해 GitHub 저장소와 핵심 문서·파라미터 파일을 직접 확인했습니다.</li></ul>
+<hr />
+<h4>1. 캡션 내용 vs 실제 오픈소스 저장소 검증</h4>
+<p>원본 게시물: <a href="https://www.instagram.com/p/DhcIIRsPoOb/" target="_blank" rel="noopener noreferrer">Instagram @zaeleez 공유 링크</a> · 원작 X 영상: <a href="https://x.com/GaryAIytb/status/[ID]" target="_blank" rel="noopener noreferrer">@GaryAIytb</a></p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>캡션 요약</th><th>실제 저장소 검증 내용</th><th>핵심 파일</th></tr></thead><tbody><tr><td><strong>제작 구조</strong></td><td>코드 100% 3D, AI 영상·실사 0컷</td><td><strong>Blender 5.2 LTS(Cycles) + Python + Claude Opus 5.6</strong>으로 46초(1,380프레임, 1080p30) 원테이크·5,000+ 오브젝트 제작. 총 <strong>7시간 30분</strong>, 5버전 반복. 좌표 고정 후 <strong>모듈별 서브에이전트 10명 + 사운드 1 + 실사사진 비판 1</strong> 병렬 분업</td><td><a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">README.en.md</a>, <a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/scene/briefs/README.md" target="_blank" rel="noopener noreferrer">scene/briefs/README.md</a></td></tr><tr><td><strong>① 사진 52장 실측</strong></td><td>태양 <code>5.2→3.7</code>, 하늘빛 <code>×2.3</code>로 그림자 2스톱 완화</td><td><strong>일치.</strong> 8개 카테고리 실제 사진 52장의 명암·L\<em>a\</em>b\* 색상을 계측. 실제 벽면 그림자는 직사광 대비 <strong>0.7~1.8스톱</strong> 어둡고 푸른빛(<code>b* -7~+1</code>)인데, 초기 3D는 <strong>4스톱</strong> 어둡고 노랬음. 숫자 2개 조정(직접 보이는 하늘 배경은 유지)이 5개 버전 중 가장 큰 실사감 개선</td><td><a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/review/%E7%9C%9F%E7%85%A7%E7%89%87%E5%B0%BA%E5%AD%90.md" target="_blank" rel="noopener noreferrer">review/真照片尺子.md</a>, <a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/docs/%E6%88%91%E4%BB%AC%E5%81%9A%E7%9A%84%E8%B0%83%E6%95%B4.md" target="_blank" rel="noopener noreferrer">docs/我们做的调整.md</a></td></tr><tr><td><strong>② 폰카 결함 구현</strong></td><td>iPhone 14 Pro·Pixel 8 실측, 노출 지연·1/50초 블러·노이즈·이중 압축</td><td><strong>일치.</strong> 저해상도 프리렌더로 프레임별 자동노출(<code>ae.json</code>)·셔터(<code>shutter.json</code>)를 먼저 계산(실내 <code>1/50초</code> 블러·야외 <code>1/540~1/2100초</code>). 이후 선형 EXR에 11단계 모바일 ISP 후처리(왜곡 <code>0.6%</code>·색수차 <code>0.5px</code>·손떨림 <code>1.1px</code>·ISO×<code>1.74</code> 센서 노이즈·암부 뭉개짐·과샤프닝 흰 엣지·<code>14Mbps→6Mbps</code> 이중 압축) + 34개 실음원 공간·마이크 AGC 적용</td><td><a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/post/README.md" target="_blank" rel="noopener noreferrer">post/README.md</a>, <a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/post/params.json" target="_blank" rel="noopener noreferrer">post/params.json</a></td></tr><tr><td><strong>③ 렌더 비용 &amp; 블라인드 테스트</strong></td><td>9대 GPU · 3시간 · $34 / 경량 AI 95% 실사 착각</td><td><strong>일치(세부 주의).</strong> 선점형 T4 9대 약 3시간, GPU 약 <strong>$34</strong>(테스트 포함, 리전 간 트래픽 별도). 46초 영상은 소형 Gemini <strong>95% 실사</strong> vs 대형 Gemini <strong>9% 실사·88% 3D</strong> 판정(음성은 둘 다 실녹음 판정). 균등 추출 정지컷 12장은 AI 심사자가 전부 3D로 판별(확대 76~95% 확신). <strong>사람 대상 블라인드 테스트는 미실시</strong></td><td><a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/docs/%E4%BA%91%E6%B8%B2%E6%9F%93.md" target="_blank" rel="noopener noreferrer">docs/云渲染.md</a>, <a href="https://github.com/garycaogan/gary-hometown-3d/blob/main/tools/blind.py" target="_blank" rel="noopener noreferrer">tools/blind.py</a></td></tr></tbody></table></div>
+<hr />
+<h4>2. 놓치기 쉬운 실무 인사이트 (재사용 핵심 포인트)</h4>
+<ol><li><strong>멀티에이전트 3D 제작이 충돌하지 않는 조건</strong></li></ol>
+<ul><li><code>scene/DESIGN.md</code>에 <strong>cm 단위 절대 좌표·카메라 동선·경계 소유권</strong>을 먼저 못 박고, 각 에이전트에 모듈 브리프(<code>scene/briefs/*.md</code>)를 하나씩 배분했습니다.</li><li>천·옷·이불은 사전 시뮬레이션으로 메쉬를 고정 저장해, 클라우드 GPU 여러 대가 프레임을 쪼개 렌더해도 끊기지 않게 설계했습니다.</li></ul>
+<ol><li><strong>&quot;CG 티&quot;를 없애는 정량 규칙</strong></li></ol>
+<ul><li>실내 암부(거의 검정) 비율이 실제 사진은 <strong>12~46%</strong>인데 초기 3D는 <strong>6.5%</strong>로 스튜디오처럼 너무 밝았습니다.</li><li>오염과 노후화는 벽 전체에 균일하게 뿌리면 즉시 가짜 티가 나며, <strong>처마 빗물·창틀 흘러내림·바닥 습기</strong>처럼 물리적 원인이 있는 위치에만 집중해야 합니다.</li><li>소품은 깔끔히 진열하면 모델하우스처럼 보이므로, 절반 이상 서로 가려지게 배치해야 생활감이 납니다.</li></ul>
+<ol><li><strong>보너스 모듈: <code>video-to-scene/</code> (AI 영상 → 3D 씬/glTF)</strong></li></ol>
+<ul><li>AI 영상 프레임에서 기준 치수(50cm 모니터, 44cm 키보드 등)로 카메라를 역산(<code>match_camera.py</code>, 중앙 오차 0.5%)하고, 단일 평면도로 통일한 뒤 PBR 텍스처 + <code>glTF/GLB</code>로 내보내는 8단계 파이프라인을 제공합니다(PC방 예제 <code>cafe.glb</code>, 건물 붕괴 시뮬레이션 <code>boom/</code> 포함).</li></ul>
+<ol><li><strong>명확한 한계점(원저자 공개 기준)</strong></li></ol>
+<ul><li>로컬 전체 씬 빌드는 <strong>RAM 16GB 빠듯</strong>, 1080p 렌더는 <strong>VRAM 약 10GB</strong> 필요.</li><li>인물·신체 근접 컷(16~18초 발밑 컷)은 여전히 모델 티가 나며, 정지 확대 검사나 대형 멀티모달 모델은 아직 3D를 식별합니다.</li></ul>
+<hr />
+<h4>3. AI 스킬 초안 및 등록 방안 (<code>instagram-to-skill</code>)</h4>
+<p>이 워크플로우는 Blender/3D 씬 제작뿐 아니라 <strong>AI 멀티에이전트 공간 설계, 실사 캘리브레이션, 독립 블라인드 QA 루프</strong>에 그대로 재사용할 수 있습니다. 승인하시면 아래 초안을 로컬 스킬로 등록할 수 있습니다.</p>
+<ul><li><strong>제안 스킬명</strong>: <code>photoreal-code-3d-pipeline</code></li><li><strong>적용 대상(Trigger)</strong>: Blender Python 절차적 3D 씬 제작, 멀티에이전트 3D 공간 분업, CG 렌더링 실사화 보정, AI 영상→3D 씬(<code>video-to-scene</code>) 재구축, 독립 에이전트 블라인드 검수 설계</li><li><strong>표준 5단계 워크플로우</strong>:</li></ul>
+<ol><li><strong>좌표·동선 선고정 (<code>DESIGN.md</code> + 모듈 브리프)</strong>: cm 단위 공간 좌표, 카메라 경로, 접합부 담당을 먼저 확정하고 모듈별 에이전트에 독립 배정</li><li><strong>실사 사진 &#39;자(Ruler)&#39; 계측 (<code>photo_stats</code>)</strong>: 목표 상황의 실제 사진 30~50장에서 직사광/그림자 스톱 차·색온도·암부 비율·오염 경로를 먼저 수치화한 뒤 조명 비율(태양 vs 하늘빛) 1차 교정</li><li><strong>2-Pass 측광 &amp; 카메라 물리 연동</strong>: 저해상도 프리렌더로 자동노출 지연·ISO·셔터스피드(<code>ae.json</code>/<code>shutter.json</code>)를 계산해 본 렌더 모션블러·심도에 주입</li><li><strong>토글형 카메라 ISP 후처리 (<code>params.json</code>)</strong>: 렌즈 왜곡·색수차·실내 손떨림·ISO 연동 노이즈·암부 뭉개짐(NR)·과샤프닝·이중 인코딩을 단계별 스위치로 분리 적용</li><li><strong>독립 AI 블라인드 QA 루프 (<code>blind.py</code>)</strong>: 제작에 미참여한 에이전트에 실사 사진과 렌더본을 무작위 혼합 제시 → 지적된 최약점 소품·질감만 집중 수정 후 재렌더</li></ol>
+<ul><li><strong>권장 활용처</strong>:</li><li>일반 AI 3D 영상/시각화 파이프라인 스킬로 로컬 등록</li><li><code>video-to-scene/</code>의 8단계 방법론은 <strong>게임 씬(glTF/엔진 에셋) 프로토타이핑 참고 레퍼런스</strong>로 연계 활용 가능</li><li><strong>로컬 테스트 전제</strong>: <code>Blender 5.2 LTS</code> + <code>Python 3.10+</code> + 디스크 약 3GB (구경만 할 경우 Releases의 <code>laojia.blend</code> 916MB 또는 <code>cafe.glb</code> 다운로드)</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
