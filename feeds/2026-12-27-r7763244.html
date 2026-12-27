@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>Piko まるまる 원목 스위치 커버 (RISNA 전용) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r7763244</span>
+      </div>
+      <span>2026. 12. 27. 16:54 KST</span>
+    </div>
+    <header class="hero">
+      <h1>Piko まるまる 원목 스위치 커버 (RISNA 전용)</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@piko_design___의 파나소닉 RISNA 전용 천연 원목(월넛/너도밤나무) 스위치 커버·원형 버튼 세트(NT$780~980 · 약 ₩31,500~39,600)를 조사해 Discover에 등록했습니다. 국내 유통이 없고 한국 표준 스위치와 바로 호환되지 않아 직구·스위치 규격 확인이 필요합니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<ul><li><strong>분류</strong>: 제품 서치 → <strong>인벤토리 발견(Discover) 등록 완료</strong></li><li><strong>제품</strong>: 대만 스위치 커버 브랜드 <strong>Piko (Switchpapa / 開關拔拔)</strong> 의 <strong>まるまる(Maru Maru) 천연 원목 스위치 커버·원형 버튼 세트</strong> (파나소닉 RISNA 푸시형 전용)</li><li><strong>실판매가</strong>: 대만 공식몰 정가 <strong>NT$780 ~ NT$980</strong> (2026-12-24 기준 환율 <code>1 TWD ≈ ₩40.42</code> 적용 시 <strong>약 ₩31,500 ~ ₩39,600</strong>, 수종 무관 구수별 동일가)</li><li><strong>국내 구매 가능성</strong>: 네이버 쇼핑·쿠팡 모두 공식/병행 등록 상품 <strong>없음</strong>(Aside 직접 검색 확인). 현재는 대만 공식몰(Switchpapa) 직구 또는 대만 배대지 경유만 가능합니다.</li><li><strong>반영 파일</strong>: [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js) (<code>discover.items</code> 최상단 <code>piko-marumaru-wood</code>) · 썸네일 [piko-marumaru-wood.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/piko-marumaru-wood.jpg) 저장 완료 (<code>index.html</code> 미수정)</li></ul>
+<hr />
+<h4>제품 상세 및 가격 비교</h4>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td><strong>공식 모델명</strong></td><td>① <strong>Piko まるまる 黑胡桃實木系列</strong> (블랙 월넛 · <code>r-wood</code>)&lt;br&gt;② <strong>Piko まるまる 山毛櫸實木系列</strong> (너도밤나무 · <code>b-wood</code>)</td></tr><tr><td><strong>브랜드 / 출처</strong></td><td>Piko (<code>@piko_design___</code>) · 제조/판매 Switchpapa (開關拔拔) · <a href="https://www.instagram.com/p/De0t9k0zajM/" target="_blank" rel="noopener noreferrer">원본 릴스</a></td></tr><tr><td><strong>1구 (Risna 1開關)</strong></td><td><strong>NT$780</strong> (약 ₩31,500) · 재고 있음</td></tr><tr><td><strong>2구 (Risna 2開關)</strong></td><td><strong>NT$880</strong> (약 ₩35,600) · 재고 있음</td></tr><tr><td><strong>3구 (Risna 3開關)</strong></td><td><strong>NT$980</strong> (약 ₩39,600) · 재고 있음</td></tr><tr><td><strong>규격 / 특허</strong></td><td>7.6 × 12.6 × 1.8 cm · 대만 실용신안 특허 <code>M681726</code></td></tr><tr><td><strong>구성품</strong></td><td>원목 스위치 커버 + 부착용 원형 원목 버튼 (<strong>스위치 본체 미포함</strong>)</td></tr><tr><td><strong>대만 내 배송비</strong></td><td>편의점 픽업 NT$65 (NT$3,000↑ 무료) / 택배 NT$100 (NT$5,000↑ 무료) · 영구 보증은 대만 지역 구매자 한정</td></tr></tbody></table></div>
+<h4>실구매 링크 (직접 검증)</h4>
+<ul><li><strong>블랙 월넛 (黑胡桃) 공식몰</strong>: <a href="https://switchpapa.com/product/r-wood/" target="_blank" rel="noopener noreferrer">https://switchpapa.com/product/r-wood/</a></li><li><strong>너도밤나무 (山毛櫸) 공식몰</strong>: <a href="https://switchpapa.com/product/b-wood/" target="_blank" rel="noopener noreferrer">https://switchpapa.com/product/b-wood/</a></li><li><em>(참고)</em> 기존 파나소닉 코스모(星光) 스위치용 블랙 월넛 커버(<code>Piko Black Wood</code>, NT$680~980): <a href="https://switchpapa.com/product/pikoblackwood/" target="_blank" rel="noopener noreferrer">https://switchpapa.com/product/pikoblackwood/</a></li><li><strong>공식 썸네일 원본 URL</strong>: <a href="https://switchpapa.com/wp-content/uploads/2026/10/Photoroom_20261019_213741-1024x1536.png" target="_blank" rel="noopener noreferrer">https://switchpapa.com/wp-content/uploads/2026/10/Photoroom_20261019_213741-1024x1536.png</a> (로컬 저장: <code>./assets/discover/piko-marumaru-wood.jpg</code>)</li></ul>
+<hr />
+<h4>국내 설치 전 필수 체크포인트</h4>
+<ul><li><strong>스위치 본체 호환성 주의</strong>: 본 제품은 <strong>파나소닉 RISNA 푸시형(대만·일본 규격)</strong> 스위치 위에 씌우는 커버·버튼 액세서리입니다. 한국 일반 아파트·주택에 설치된 KS 규격 스위치(르그랑, 융, 현대, 나노 등)에는 <strong>바로 장착되지 않습니다.</strong></li><li><strong>국내 적용 시 확인 사항</strong>: 실제 설치하려면 파나소닉 RISNA 스위치 본체(WTRF 시리즈 등, 110V/220V 호환 모델 및 한국 매입박스 간격·깊이·KC 인증 여부)를 별도로 구비해 전기 작업을 거쳐야 합니다.</li><li><strong>배송 제한</strong>: Switchpapa 공식몰 안내 기준 대만 국내 배송(편의점/택배) 중심으로 운영되므로, 한국 수령 시 대만 배대지 이용 또는 공식 Line@ 해외 배송 가능 여부 문의가 필요합니다.</li></ul>
+<hr />
+<h4>Discover 등록 데이터 요약 (<code>data.js</code>)</h4>
+<ul><li><strong>ID</strong>: <code>piko-marumaru-wood</code> (<code>category: &quot;home&quot;</code> / <code>리빙·홈</code>)</li><li><strong>이미지</strong>: <code>./assets/discover/piko-marumaru-wood.jpg</code> (블랙 월넛 1~3구 공식 썸네일)</li><li><strong>상태</strong>: [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js) <code>discover.items</code> 반영 및 JSON 구문 검증 완료</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
