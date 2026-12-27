@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>three.js 한옥: 키워드를 하나씩 쌓는 3D 프롬프트법 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9804407</span>
+      </div>
+      <span>2026. 12. 27. 14:37 KST</span>
+    </div>
+    <header class="hero">
+      <h1>three.js 한옥: 키워드를 하나씩 쌓는 3D 프롬프트법</h1>
+      <div class="meta">Instagram @zaeleez · AGY Claude Opus · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>기본 도형으로 시작해 그래픽 키워드 11개를 하나씩, 바뀔 결과까지 적어 요청하는 방식이 핵심입니다. AI 스킬로 분류했고, 토글·시드 고정·성능 기준을 더한 스킬 초안을 정리했습니다. 3D 프린트에는 지형·모델링·곡선·L-System 4개 형상만 옮길 수 있습니다.</p></section>
+    <article class="doc">
+      <h3>결론</h3>
+<p>이 게시물은 <strong>AI 스킬 등록(1번)</strong>으로 분류하는 게 맞습니다. 핵심은 한옥이나 three.js 기술 자체보다, 이 <strong>작업 방식</strong>입니다. 기본 도형으로 기준 장면을 먼저 만들고, 그래픽 키워드를 한 번에 하나씩, &quot;무엇이 어디서 어떻게 바뀌어야 하는지&quot;까지 붙여서 요청합니다. 3D 장면뿐 아니라 Robrox 맵 연출이나 3Z 디오라마 지형에도 다시 쓸 수 있습니다.</p>
+<p>3D 프린터 레퍼런스(3번)에는 <strong>일부만</strong> 해당합니다. 11개 키워드 가운데 실제로 형태가 생기는 4개(지형, 절차적 모델링, 곡선, L-System)만 프린트로 옮길 수 있고, 나머지 7개는 화면에서만 보이는 렌더링 효과입니다. 제품 게시물이 아니라서 Discover(2번)는 해당하지 않습니다.</p>
+<blockquote>확인하지 못한 부분: 원본 링크와 캡션은 요청에 들어 있어서 그대로 분석했고, 영상은 직접 보지 않았습니다. <code>instagram-to-skill</code> 스킬 파일이 사용자 설정의 접근 거부 규칙에 막혀 읽지 못했고, <code>quota-companion status</code>와 <code>agent-switch status</code>도 실행 권한이 없어 돌리지 못했습니다. 그래서 이번에는 <strong>로컬에 스킬 파일을 만들지 않았고</strong>, 아래에 초안만 정리했습니다.</blockquote>
+<hr />
+<h3>1. 이 방식이 잘 통하는 이유</h3>
+<ol><li><strong>일부러 수준을 낮춰서 시작합니다.</strong> 작성자도 &quot;기본 도형 조건 없이 처음 시켰을 때는 처음부터 꽤 근사했다&quot;고 썼습니다. 처음부터 잘 나오면 어떤 키워드가 무엇을 바꿨는지 구분할 수 없습니다. 상자와 원뿔만 쓰라는 조건이 비교의 기준점입니다.</li><li><strong>한 번에 하나씩 바꿉니다.</strong> 여러 기법을 한꺼번에 넣으면 셰이더끼리 충돌하거나 조명이 틀어졌을 때 원인을 찾기 어렵습니다. 하나씩 넣으면 회귀가 생겨도 바로 이전 단계로 되돌릴 수 있습니다.</li><li><strong>키워드에 바뀔 결과를 같이 적습니다.</strong> &quot;Height Fog 넣어줘&quot;보다 &quot;계곡 바닥 쪽에만 안개가 고이고 지붕 위는 맑게&quot;가 훨씬 잘 됩니다. 키워드는 기법을 정하고, 설명은 결과를 정합니다.</li><li><strong>한 번에 끝나지 않았다고 솔직히 적었습니다.</strong> 키워드 11개에 요청 14번, 물은 한 번 더 손봤습니다. 키워드 하나에 평균 1.3번 정도 요청한 셈이라 현실적인 비용을 짐작할 수 있습니다.</li></ol>
+<h3>2. 키워드 11개: 쓰임과 자주 막히는 지점</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>키워드</th><th>three.js에서 보통 쓰는 방식</th><th>자주 막히는 지점</th><th>프린트 가능</th></tr></thead><tbody><tr><td>1</td><td>Noise Terrain</td><td>Simplex/FBM 노이즈로 PlaneGeometry 정점 높이 조정</td><td>시드를 고정하지 않으면 요청할 때마다 지형이 바뀜</td><td>✅</td></tr><tr><td>2</td><td>Procedural Modeling</td><td>기단·기둥·지붕을 함수로 조립</td><td>치수를 상수 하나로 묶지 않으면 비율이 무너짐</td><td>✅</td></tr><tr><td>3</td><td>Bezier Curves</td><td>처마 곡선, 계곡 물길(CubicBezierCurve3 + Tube/Extrude)</td><td>곡선이 지형에 묻히거나 떠 보임</td><td>✅</td></tr><tr><td>4</td><td>Instancing</td><td>기와·돌·나무·풀을 InstancedMesh로</td><td>인스턴스마다 다른 색이나 흔들림을 주려면 셰이더 수정이 필요</td><td>△ 합쳐서 내보내야 함</td></tr><tr><td>5</td><td>L-System</td><td>소나무나 가지 구조 생성</td><td>반복 깊이를 조금만 올려도 폴리곤 수가 폭증</td><td>△ 가지가 너무 얇음</td></tr><tr><td>6</td><td>PBR Textures</td><td>MeshStandardMaterial + 절차적 거칠기·노멀</td><td>환경맵이 없으면 금속·거칠기 값이 밋밋하게 보임</td><td>❌</td></tr><tr><td>7</td><td>Soft Shadows + AO</td><td>PCFSoft 그림자, SSAO/N8AO</td><td>모바일에서 가장 무거운 단계</td><td>❌</td></tr><tr><td>8</td><td>Flow Map</td><td>물 셰이더 UV를 방향 텍스처로 흘림</td><td>물길 곡선(3번)과 방향을 맞춰야 함 → 작성자가 물만 한 번 더 고친 이유로 보임</td><td>❌</td></tr><tr><td>9</td><td>Height Fog</td><td>월드 Y 좌표 기반 안개(셰이더 수정)</td><td>기본 Fog는 거리 기반이라 높이 기반으로 따로 바꿔야 함</td><td>❌</td></tr><tr><td>10</td><td>Snow Shader</td><td>법선의 y 성분 &gt; 임계값인 면에만 흰색 섞기</td><td>9번과 같은 머티리얼을 건드려 <code>onBeforeCompile</code> 충돌이 쉬움</td><td>❌</td></tr><tr><td>11</td><td>Emissive + Bloom</td><td>창호·등불 발광 + UnrealBloomPass</td><td>전체에 블룸을 걸면 눈까지 번져 보임 → 선택적 블룸 필요</td><td>❌</td></tr></tbody></table></div>
+<p>순서도 거의 의존 관계대로입니다. 형태(1–5) 다음이 재질(6), 그다음이 빛(7), 그 위에 환경 효과(8–10)와 후처리(11)가 올라갑니다. 이 순서를 바꾸면 앞에서 맞춰 둔 조명이 계속 틀어집니다.</p>
+<h3>3. 원래 방식에서 더 줄일 수 있는 부분 (14번 → 11~12번 목표)</h3>
+<ul><li><strong>전역 조건을 처음에 한 번만 고정합니다.</strong> 단일 HTML 파일, three.js 버전, 시드값, 카메라 위치를 정해 두면 단계별 스크린샷을 같은 구도로 비교할 수 있습니다.</li><li><strong>단계마다 켜고 끌 수 있게 합니다.</strong> lil-gui로 키워드별 토글을 만들어 달라고 하면, 전후 비교와 문제 원인 찾기가 화면에서 바로 됩니다. 원래 게시물에는 없던 부분이고, 효과가 가장 큰 개선점입니다.</li><li><strong>&quot;다른 시스템은 건드리지 말 것&quot;을 명시합니다.</strong> 9·10번처럼 같은 머티리얼을 고치는 단계에서 이전 효과가 망가지는 일을 줄여 줍니다.</li><li><strong>완료 기준을 숫자로 적습니다.</strong> 예를 들어 &quot;노트북 60fps, 모바일 30fps 이상&quot;, &quot;그림자 맵 2048 이하&quot;처럼 정해 두면 7번과 11번에서 성능이 무너지지 않습니다.</li><li><strong>단계마다 git 커밋을 남깁니다.</strong> 실패하면 이전 단계로 되돌리고, 요청 문구만 고쳐서 다시 시키면 됩니다.</li></ul>
+<p>트레이드오프도 있습니다. 토글과 성능 기준을 넣으면 코드가 길어지고, 첫 요청이 조금 느려집니다. 대신 디버깅 때문에 다시 요청하는 횟수가 줄어서 전체 시간은 대체로 줄어듭니다.</p>
+<h3>4. 스킬 초안: <code>threejs-keyword-ladder</code></h3>
+<pre><code data-lang="markdown"># threejs-keyword-ladder
+목적: 기본 도형 장면에서 시작해, 그래픽 키워드를 한 번에 하나씩 쌓아 3D 장면을 완성한다.
+
+## 0단계 (기준 장면)
+&quot;&lt;장면 설명&gt;을 three.js 단일 HTML로 만들어 줘. 상자·원뿔·원기둥 같은 기본 도형만 사용.
+시드 고정(seed=42), 카메라 고정, lil-gui에 단계별 토글 자리 마련, OrbitControls 포함.&quot;
+
+## n단계 요청 템플릿
+&quot;[키워드] 추가. 
+- 바뀌어야 할 곳: &lt;대상 오브젝트/영역&gt;
+- 기대 결과: &lt;눈에 보이는 변화 한 문장&gt;
+- 유지: 기존 단계 효과와 성능(데스크톱 60fps) 건드리지 말 것
+- lil-gui에 on/off 토글 추가&quot;
+
+## 권장 순서
+Noise Terrain → Procedural Modeling → Bezier Curves → Instancing → L-System
+→ PBR → Soft Shadows+AO → Flow Map → Height Fog → Snow Shader → Emissive+Bloom
+
+## 검증
+- 단계마다 같은 카메라로 스크린샷 + fps 기록, git 커밋
+- 실패 시 직전 커밋으로 되돌리고 &#39;기대 결과&#39; 문장을 더 구체화해 재요청
+
+## 변환 메모
+- Roblox: Instancing/PBR(SurfaceAppearance)/Atmosphere/Bloom만 대응, 커스텀 셰이더(8~10)는 불가 → 파티클·Decal로 근사
+- 3D 프린팅: 1~3·5단계 형상만 STLExporter로 내보냄, 6~11은 출력물에 반영 안 됨</code></pre>
+<p>등록하려면 스킬 경로 접근 권한이 필요합니다. 권한을 열어 주시면 위 초안을 로컬 스킬로 저장하겠습니다.</p>
+<h3>5. 프로젝트별 활용</h3>
+<ul><li><strong>Robrox (Pupsters):</strong> 맵 연출을 단계별로 쌓는 방식은 그대로 쓸 수 있습니다. 다만 Roblox는 커스텀 셰이더를 쓸 수 없어서 Flow Map, Height Fog, Snow Shader는 파티클이나 텍스처 스크롤로 비슷하게 흉내 내야 합니다.</li><li><strong>3Z (A1 mini):</strong> &quot;계곡 옆 한옥&quot; 디오라마로 출력할 수 있습니다. 메모할 점은 다음과 같습니다.</li><li>출력 크기: 지형 바닥을 170mm 이내로 맞추고, 크면 지형과 한옥을 따로 출력합니다.</li><li>지형 바닥 두께: 2mm 이상.</li><li>처마 곡선: 오버행이 커서 지붕은 따로 뒤집어 출력하는 편이 낫습니다.</li><li>L-System 나무: 가지 두께를 1.2mm 이상으로 굵히거나 단순화해야 합니다.</li><li>비-AMS라 색은 출력 판을 나눠 해결합니다. 지형/물은 회색과 청색, 지붕은 흑회색, 기단·벽은 미색으로 나누면 됩니다.</li></ul>
+<p>  instagram-3d-refs.md에 넣을지는 지시를 주시면 추가하겠습니다(이번에는 수정하지 않았습니다).</p>
+<ul><li><strong>ZZEE 피드:</strong> 단계별 전후 비교를 넣는 데모는 가능합니다. 다만 7번과 11번이 모바일에서 무거워서 정적 스크린샷 비교가 더 현실적입니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
