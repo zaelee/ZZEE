@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>코팅 프라이팬 TOP 10 비교 (도루코·PN풍년·모던하우스·해피콜) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r3106727</span>
+      </div>
+      <span>2026. 12. 27. 18:27 KST</span>
+    </div>
+    <header class="hero">
+      <h1>코팅 프라이팬 TOP 10 비교 (도루코·PN풍년·모던하우스·해피콜)</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@recipe_ing 코팅 프라이팬 인기·추천 TOP 10 비교 인포그래픽을 Aside로 실시간 검증해 ZZEE Discover에 등록했습니다. 교집합 3종(도루코·PN풍년·해피콜)과 추천 최상위(모던하우스 레인포레스트)는 ₩10,750~29,350 선이며, 기존 보드 확정 1픽(락앤락 핸디 IH 24cm ₩16,800)과 중복돼 28cm 추가 시에만 도루코·모던하우스 선별을 권장합니다.</p></section>
+    <article class="doc">
+      <p>잠시 다나와 및 웹에서 주요 코팅 프라이팬 모델명과 실판매가 정보를 조회하고 있습니다. 결과를 받아오는 대로 정리해 드리겠습니다.<br />노써치(Nosearch) 프라이팬 랭킹과 한국소비자원 시험 결과를 확인하고 있습니다. 곧 정리해 드리겠습니다.<br />노써치 전체 추천 순위와 노써치픽 목록을 스크롤해 확인하고 있습니다. 곧 결과를 이어서 조사하겠습니다.<br />인포그래픽 속 제품명(PN풍년·해피콜·모던하우스)의 실제 공식 모델명 여부와 한국소비자원 시험 결과를 교차 확인하고 있습니다. 곧 이어서 실판매가와 구매 링크를 검증하겠습니다.<br />도루코·PN풍년·모던하우스·해피콜의 다나와·공식몰·쿠팡 실시간 판매가와 스펙을 확인하고 있습니다. 결과를 받아오는 대로 이어서 정리하겠습니다.<br />PN풍년 마레 카놀리 IH, 모던하우스 레인포레스트 IH, 락앤락 핸디 IH의 실시간 판매가와 구매 링크를 검증 중입니다. 곧 마무리 결과를 정리하겠습니다.<br />도루코 28cm·키친아트 라피네·테팔 언리미티드·탐사·모던하우스 공식몰의 실시간 가격을 확인 중입니다. 결과를 받는 대로 정리해 드리겠습니다.<br />모던하우스 레인포레스트·도루코 28cm·키친아트 라피네·테팔 언리미티드의 다나와 최종 실판매가와 배송비, 상품 이미지를 확인하고 있습니다. 곧 전체 결과를 정리해 드리겠습니다.</p>
+<h4>핵심 결론</h4>
+<p>공유된 <a href="https://www.instagram.com/p/DhcWBLWAjNZ/" target="_blank" rel="noopener noreferrer">@recipe_ing 인스타 게시물</a>%EC%9D%80 <strong>다나와 인기 순위 TOP 10</strong>과 <strong>한국소비자원(2023)·노써치(2026) 추천 TOP 10</strong> 코팅 프라이팬을 비교한 인포그래픽입니다.</p>
+<ul><li><strong>라우팅 분류</strong>: 제품 서치 → <strong>인벤토리 발견(Discover)</strong> 등록 완료 ([data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js) <code>recipe-ing-frying-pan-top10</code>, 썸네일 [recipe-ing-frying-pan-top10.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/recipe-ing-frying-pan-top10.jpg))</li><li><strong>양쪽 동시 선정(교집합) 3종</strong>: <strong>도루코 퓨어 라이트 애쉬블루 IH</strong>(다나와 1위·추천 3위), <strong>PN풍년 마레 카놀리 IH</strong>(다나와 7위·추천 2위), <strong>해피콜 그래핀 IH</strong>(다나와 4위·추천 9위)</li><li><strong>현재 ZZEE 주방 보드 대조 결론</strong>: 이미 자취방 주방 보드에 KCA ★★★ <strong>락앤락 핸디 IH 24cm(₩16,800)</strong>가 1픽으로, <strong>도루코 퓨어 라이트 IH 24cm</strong>가 1클릭 전환 옵션으로 등록되어 있어 <strong>24cm는 중복 구매 불필요</strong>합니다. 추후 <strong>28cm 대형팬</strong>이 필요할 때만 <strong>도루코 퓨어 라이트 IH 28cm(₩10,750+₩3,000)</strong> 또는 <strong>모던하우스 레인포레스트 IH 28cm(₩16,920 무료배송)</strong>를 추가 검토하는 것이 가장 실속 있습니다.</li></ul>
+<hr />
+<h4>1. 핵심 후보 실시간 가격·구매처 검증 (2026-12-27 Aside 실측)</h4>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>공식 모델명</th><th>공신력·랭킹 확인</th><th>실시간 최저가 / 배송비</th><th>실구매 링크</th></tr></thead><tbody><tr><td><strong>교집합 ①</strong>&lt;br&gt;(다나와 1위·추천 3위)</td><td><strong>도루코 마이셰프 퓨어 라이트 애쉬블루 IH 프라이팬</strong></td><td>KCA 2023 ★★★ 우수&lt;br&gt;노써치 2026 7위(79.1점)&lt;br&gt;675g 경량 · 국산</td><td><strong>28cm ₩10,750</strong> (+₩3,000, 쿠팡)&lt;br&gt;<em>(일반 시세 11번가 ₩20,370+₩3,700)</em>&lt;br&gt;<strong>24cm ₩18,710</strong> (+₩3,500, 옥션)</td><td><a href="https://prod.danawa.com/info/?pcode=11722739" target="_blank" rel="noopener noreferrer">다나와 28cm</a> / <a href="https://prod.danawa.com/info/?pcode=11722649" target="_blank" rel="noopener noreferrer">다나와 24cm</a></td></tr><tr><td><strong>교집합 ②</strong>&lt;br&gt;(다나와 7위·추천 2위)</td><td><strong>PN풍년 마레 카놀리 IH 프라이팬</strong>&lt;br&gt;<em>(공식몰: 마레 카놀리 IH 리저브)</em></td><td>KCA 2023 PN풍년 우수 라인&lt;br&gt;<em>(노써치 5위는 형제모델 마레 히트팬 IH 81.6점)</em></td><td><strong>28cm ₩17,600~</strong> (39몰)&lt;br&gt;<strong>24cm ₩20,610~</strong> (8몰)&lt;br&gt;공식몰 리저브 <strong>₩24,900</strong> (+₩3,000, 3만↑ 무배)</td><td><a href="https://prod.danawa.com/info/?pcode=101635067" target="_blank" rel="noopener noreferrer">다나와 28cm</a> / <a href="https://pnshop.co.kr/pnshop/product/?cate_mode=view&amp;no=1115" target="_blank" rel="noopener noreferrer">PN풍년 공식몰</a></td></tr><tr><td><strong>교집합 ③</strong>&lt;br&gt;(다나와 4위·추천 9위)</td><td><strong>해피콜 인덕션 그래핀 IH 프라이팬</strong></td><td>알루미늄 + 티타늄 코팅&lt;br&gt;쿠팡 리뷰 3,210건</td><td><strong>24cm ₩29,350 무료배송</strong> (로켓배송)&lt;br&gt;<em>(타판매자 최저 ₩23,770)</em></td><td><a href="https://www.coupang.com/vp/products/128838976" target="_blank" rel="noopener noreferrer">쿠팡 24cm</a></td></tr><tr><td><strong>추천 최상위</strong>&lt;br&gt;(인포그래픽 1위)</td><td><strong>이랜드리테일 모던하우스 레인포레스트 IH 프라이팬</strong>&lt;br&gt;<em>(24cm 모델코드 CK0222026)</em></td><td>KCA 2023 ★★★ 우수&lt;br&gt;노써치 2026 <strong>2위(83.8점·가성비픽)</strong></td><td><strong>28cm ₩16,920 무료배송</strong> (SSG)&lt;br&gt;<em>(이랜드몰 ₩23,900 무배)</em>&lt;br&gt;<strong>24cm ₩28,230 무료배송</strong> (옥션)</td><td><a href="https://prod.danawa.com/info/?pcode=17183618" target="_blank" rel="noopener noreferrer">다나와 28cm</a> / <a href="https://prod.danawa.com/info/?pcode=17183585" target="_blank" rel="noopener noreferrer">다나와 24cm</a></td></tr><tr><td><strong>기존 보드 1픽</strong>&lt;br&gt;(추천 4위)</td><td><strong>락앤락 손잡이가 편한 핸디 IH 프라이팬 24cm</strong> <em>(CAF2410)</em></td><td>KCA 2023 ★★★ 우수&lt;br&gt;네이버 평점 4.74 (361건)</td><td><strong>24cm ₩16,800</strong> (+₩3,000, 3만↑ 무배)&lt;br&gt;<em>(핸디 24웍 ₩18,270 합구매 시 무배)</em></td><td><a href="https://brand.naver.com/locknlock/products/4840439926" target="_blank" rel="noopener noreferrer">네이버 락앤락 공식몰</a></td></tr><tr><td><strong>노써치 실1위</strong>&lt;br&gt;(추천 6위)</td><td><strong>키친아트 라피네 IH 후라이팬</strong></td><td>노써치 2026 <strong>종합 1위(85.6점)</strong></td><td>20cm ₩15,210 / 30cm ₩20,990&lt;br&gt;<em>(노써치 24cm 기준가 2.1~2.5만)</em></td><td><a href="https://prod.danawa.com/info/?pcode=14293292" target="_blank" rel="noopener noreferrer">다나와 24cm</a></td></tr><tr><td><strong>초가성비</strong>&lt;br&gt;(추천 7위)</td><td><strong>탐사 티타늄코팅 IH인덕션 후라이팬</strong></td><td>노써치 2026 <strong>3위(82.9점)</strong>&lt;br&gt;쿠팡 리뷰 8,824건</td><td><strong>24cm ₩14,370 / 28cm ₩16,430</strong> 무료배송</td><td><a href="https://www.coupang.com/vp/products/5971086499" target="_blank" rel="noopener noreferrer">쿠팡 24·28cm</a></td></tr><tr><td><strong>프리미엄 참고</strong>&lt;br&gt;(추천 10위)</td><td><strong>테팔 언리미티드 IH 프라이팬</strong></td><td>노써치 2026 18위(64.5점)</td><td>24cm 다나와 일시품절&lt;br&gt;<strong>28cm ₩104,100 무료배송</strong> (11번가)</td><td><a href="https://prod.danawa.com/info/?pcode=12614936" target="_blank" rel="noopener noreferrer">다나와 28cm</a></td></tr></tbody></table></div>
+<hr />
+<h4>2. 원본 게시물 전체 랭킹 &amp; 팩트체크</h4>
+<ul><li><strong>다나와 인기 TOP 10 (좌측)</strong>: ① 도루코 퓨어 라이트 애쉬블루 IH → ② 테팔 SS 티타늄 3X 퍼펙트 레지스트 → ③ 도루코 퓨어 라이트 애쉬블루(비-IH) → ④ 해피콜 그래핀 IH → ⑤ 해피콜 다이아몬드 IH 포셀 → ⑥ 테팔 티타늄 액티쿡 → ⑦ PN풍년 마레 카놀리 IH → ⑧ 세신퀸센스 샤이니 통5중 → ⑨ 쿡셀 더블코팅 → ⑩ 써모스 듀라코어 논스틱</li><li><strong>소비자원·노써치 추천 TOP 10 (우측)</strong>: ① 모던하우스 레인포레스트 IH → ② PN풍년 마레 카놀리 IH → ③ 도루코 퓨어 라이트 IH → ④ 락앤락 핸디 IH → ⑤ 즈윌링 마르퀴나 플러스 → ⑥ 키친아트 라피네 IH → ⑦ 탐사 티타늄코팅 IH → ⑧ 다이소 인덕션 원형팬(1015513 · ₩5,000) → ⑨ 해피콜 그래핀 IH → ⑩ 테팔 언리미티드 IH</li></ul>
+<p><strong>주의할 팩트체크 3가지</strong></p>
+<ol><li><strong>AI 제작 인포그래픽 혼재</strong>: 원본 게시물에 인스타그램 <code>AI 콘텐츠</code> 라벨이 붙어 있으며, <strong>다나와 8위 <code>세신퀸센스 샤이니 통5중</code>은 코팅팬이 아닌 통5중 스테인리스 팬</strong>입니다.</li><li><strong>노써치 2026 실제 순위 차이</strong>: 실제 <a href="https://nosearch.com/recommendation/ranking/living_etc/frying_pan/TotalScore" target="_blank" rel="noopener noreferrer">노써치 2026 종합점수 랭킹</a>%EC%9D%80 <strong>1위 키친아트 라피네 IH(85.6점) · 2위 모던하우스 레인포레스트 IH(83.8점·가성비픽) · 3위 탐사 티타늄코팅 IH(82.9점) · 4위 다이소 1015513(82.2점) · 5위 PN풍년 마레 히트팬 IH(81.6점) · 7위 도루코 퓨어 라이트 애쉬블루 IH(79.1점)</strong> 순이며, 게시물은 [한국소비자원 2023 시험 ★★★ 우수 8종](<a href="https://www.kca.go.kr~/" target="_blank" rel="noopener noreferrer">https://www.kca.go.kr~/</a> 노써치 리스트를 임의로 합쳐 재배열한 카드입니다.</li><li><strong>실사용 리뷰 체크</strong>: 키친아트 라피네 IH는 중앙부가 볼록해 기름이 가장자리로 쏠린다는 후기가 있고, 도루코 퓨어 라이트 IH는 밑면이 좁고 깊어 볶음엔 유리하지만 넓은 구이 면적은 상대적으로 작다는 평이 많습니다.</li></ol>
+<hr />
+<h4>3. ZZEE 인벤토리 Discover 반영 내역</h4>
+<ul><li><strong>반영 파일</strong>: [data.js](file://~/Documents/test/zzee-site/20261201-moving-plan/data.js) (<code>discover.items[0]</code>, <code>id: &quot;recipe-ing-frying-pan-top10&quot;</code>)</li><li><strong>로컬 썸네일</strong>: [recipe-ing-frying-pan-top10.jpg](file://~/Documents/test/zzee-site/20261201-moving-plan/assets/discover/recipe-ing-frying-pan-top10.jpg) (<code>./assets/discover/recipe-ing-frying-pan-top10.jpg</code>)</li><li><code>index.html</code> 무수정, Instagram DM 미답장, <code>git push</code> 미실행 상태입니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
