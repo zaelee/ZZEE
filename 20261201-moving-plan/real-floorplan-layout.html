@@ -3,81 +3,377 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>실측 &amp; 사용자 도면 반영 최종 평면도 (가구 드래그 · 90° 회전)</title>
+<title>실측 모듈러 평면도 스튜디오 · 방 간 자유 배치 &amp; 문·벽 간섭 체크</title>
 <style>
-  :root { --bg:#f5f5f0; --card:#fff; --ink:#1a1a18; --muted:#5f5f5a; --line:#deded6; --green:#1f4d3a; --green-soft:#e6f2ec; --blue:#2563eb; --amber:#b45309; --red:#dc2626; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif; line-height:1.45; }
-  .wrap { max-width:1180px; margin:0 auto; padding:18px 16px 60px; }
-  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:14px; }
-  h1 { margin:0; font-size:21px; }
-  .sub { font-size:12.5px; color:var(--muted); margin-top:3px; }
-  .btns { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
-  button, a.btn { font-family:inherit; cursor:pointer; border-radius:9px; font-weight:700; font-size:12.5px; padding:8px 12px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
-  button:hover { background:#f0f0ea; }
-  button.primary, a.btn.primary { background:var(--green); color:#fff; border-color:var(--green); }
-  button.primary:hover { filter:brightness(1.08); background:var(--green); }
+  :root {
+    --bg: #f4f4ef;
+    --card: #ffffff;
+    --ink: #18181b;
+    --muted: #5b5b63;
+    --line: #deded6;
+    --green: #1f4d3a;
+    --green-soft: #e6f2ec;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 14px 64px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+  .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, a.btn {
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .12s ease, border-color .12s ease, transform .08s ease;
+  }
+  button:hover, a.btn:hover { background: #efefea; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary, a.btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  button.primary:hover, a.btn.primary:hover { filter: brightness(1.08); background: var(--green); }
+  button.active-preset { background: #18181b; color: #fff; border-color: #18181b; }
+  button.danger { color: var(--red); border-color: #fecaca; background: #fff5f5; }
+  button.danger:hover { background: var(--red-soft); }
+  button.sm { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
 
-  .toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:14px; font-size:13px; }
-  .sel-info { font-weight:700; color:var(--green); }
-  .sel-info span { color:#444; font-weight:500; margin-left:6px; font-size:12.5px; }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+  }
+  .preset-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 2px; }
 
-  .grid { display:grid; grid-template-columns: 1.65fr 1fr; gap:16px; align-items:start; }
-  @media (max-width:960px) { .grid { grid-template-columns:1fr; } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
-  .card h2 { margin:0 0 8px; font-size:15.5px; display:flex; justify-content:space-between; align-items:center; }
-  .svg-wrap { background:#ecece6; border:1px solid #d5d5cc; border-radius:10px; padding:10px; overflow-x:auto; user-select:none; -webkit-user-select:none; }
-  svg { width:100%; height:auto; display:block; touch-action:none; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .sel-info { font-weight: 700; color: var(--green); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sel-info span { color: #444; font-weight: 500; font-size: 12px; }
 
-  .furn { cursor:grab; }
-  .furn:active { cursor:grabbing; }
-  .furn.selected .f-body { stroke:#facc15 !important; stroke-width:3.5 !important; filter:drop-shadow(0 4px 10px rgba(0,0,0,.22)); }
+  .status-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 9px 13px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+  }
+  .status-banner.has-issues {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+  }
+  .issue-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill.ok { background: #dcfce7; color: #166534; }
+  .pill.warn { background: var(--amber-soft); color: var(--amber); }
+  .pill.err { background: var(--red-soft); color: var(--red); }
+  .pill.info { background: var(--blue-soft); color: var(--blue); }
 
-  .kpi-list { display:flex; flex-direction:column; gap:9px; }
-  .kpi { border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fcfcfa; }
-  .kpi h3 { margin:0 0 4px; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; }
-  .kpi p { margin:0; font-size:12px; color:#333; }
-  .tag { font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; }
-  .tag.ok { background:#dcfce7; color:#166534; }
-  .tag.warn { background:#fef3c7; color:#92400e; }
-  .tag.save { background:#dbeafe; color:#1e40af; }
-  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:11.5px; color:#444; margin-top:8px; }
-  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+  .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 1020px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    margin: 0 0 9px;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .svg-wrap {
+    background: #ebebe5;
+    border: 1px solid #d5d5cc;
+    border-radius: 10px;
+    padding: 8px;
+    overflow-x: auto;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  svg { width: 100%; height: auto; display: block; touch-action: none; }
+
+  .furn { cursor: grab; }
+  .furn:active { cursor: grabbing; }
+  .furn.selected .f-body { stroke: #facc15 !important; stroke-width: 3.5 !important; filter: drop-shadow(0 4px 10px rgba(0,0,0,.24)); }
+  .furn.has-error .f-body { stroke: #ef4444 !important; stroke-width: 3.5 !important; stroke-dasharray: 6 3; }
+  .furn.has-warn .f-body { stroke: #f59e0b !important; stroke-width: 3.2 !important; }
+  .rot-handle { cursor: grab; }
+  .rot-handle:active { cursor: grabbing; }
+  .rot-handle .knob-ring { transition: transform .1s ease, fill .12s ease; }
+  .rot-handle:hover .knob-bg { fill: #15803d; }
+
+  .rot-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #f4f7f5;
+    border: 1px solid #cde0d5;
+    border-radius: 10px;
+    padding: 2px 4px;
+  }
+  .angle-pill {
+    min-width: 46px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    background: #18181b;
+    color: #fff;
+    border-color: #18181b;
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+  .angle-pill:hover { background: #334155; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 11px; font-size: 11.5px; color: #444; margin-top: 8px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  /* Modular Palette */
+  .palette-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+  .palette-list { display: flex; flex-direction: column; gap: 6px; max-height: 520px; overflow-y: auto; padding-right: 2px; }
+  .mod-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 9px;
+    background: #fcfcfa;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .mod-row.placed { background: #fff; border-color: #cbd5e1; }
+  .mod-row.selected-row { border-color: var(--green); box-shadow: 0 0 0 2px rgba(31,77,58,.12); }
+  .mod-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .swatch { width: 14px; height: 14px; border-radius: 4px; flex: 0 0 auto; border: 1px solid rgba(0,0,0,.25); }
+  .mod-meta { min-width: 0; }
+  .mod-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mod-sub { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .mod-actions { display: flex; gap: 4px; flex: 0 0 auto; }
+
+  .custom-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 6px 0 8px;
+  }
+  .custom-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .custom-form .full { grid-column: 1 / -1; }
+  .custom-form input, .custom-form select {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .custom-form .btn-pair {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .resize-group {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e40af;
+  }
+  .resize-group.visible { display: inline-flex; }
+  .resize-group input {
+    width: 52px;
+    padding: 3px 5px;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    background: #fff;
+  }
+
+  .slots-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .slot-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #f8f8f4;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+
+  .notes-list { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #333; }
+  .note-item { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fcfcfa; }
+  .note-item b { color: var(--ink); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>📐 실측 평면도 (사용자 도면 100% 반영 · 드래그 &amp; 회전)</h1>
-      <div class="sub">창고 + 드레스룸(240×210) + 화장실 + 사각형 주방(90×50 · 28×28) + 큰방(375×350) · <b>드래그 이동 / 더블클릭·R키 회전</b></div>
+      <h1>📐 실측 모듈러 평면도 스튜디오 (1:1 실제 비례)</h1>
+      <div class="sub">작은방(240×210cm) · 큰방(375×350cm) · 창고(240×92cm) · <b>전 가구 360° 자유 회전 핸들 / 더블클릭·R키 90° 회전 / 실시간 문·벽 간섭 체크</b></div>
     </div>
     <div class="btns">
-      <button onclick="applyPreset('daily')">☀️ 평소 배치</button>
-      <button onclick="applyPreset('cinema')">🎬 시네마 배치</button>
-      <button id="btnCables" onclick="toggleCables()">🔌 배선 보기</button>
-      <button onclick="resetLayout()">↩️ 초기화</button>
-      <a class="btn primary" href="./index.html">🛒 구매 리스트 ↗</a>
+      <button id="btnSmallDoor" onclick="toggleSmallDoorMode()">🚪 작은방: 무타공 미닫이</button>
+      <button id="btnCables" onclick="toggleCables()">🔌 배선 숨기기</button>
+      <a class="btn primary" href="./index.html#moving-planb">🛒 이사 플랜 B 보드 ↗</a>
     </div>
   </header>
 
+  <div class="preset-bar">
+    <div class="preset-group">
+      <span class="group-label">배치 프리셋</span>
+      <button id="pre-planB" onclick="applyPreset('planB')">✨ 이사 플랜 B (작은방 가로 퀸·미닫이)</button>
+      <button id="pre-smallQueen" onclick="applyPreset('smallQueen')">🛏️ 작은방 세로 퀸 (여닫이 유지)</button>
+      <button id="pre-daily" onclick="applyPreset('daily')">☀️ 플랜 A 기존 배치 (큰방 침실)</button>
+      <button id="pre-cinema" onclick="applyPreset('cinema')">🎬 시네마 배치 (소파 2매트)</button>
+      <button id="pre-empty" onclick="applyPreset('empty')">🧹 빈 방</button>
+    </div>
+    <div class="slots-bar">
+      <span class="group-label">내 안 저장</span>
+      <div class="slot-box">
+        <b>안1</b>
+        <button class="sm" onclick="saveSlot(1)">저장</button>
+        <button class="sm" id="loadSlot1" onclick="loadSlot(1)" disabled>불러오기</button>
+      </div>
+      <div class="slot-box">
+        <b>안2</b>
+        <button class="sm" onclick="saveSlot(2)">저장</button>
+        <button class="sm" id="loadSlot2" onclick="loadSlot(2)" disabled>불러오기</button>
+      </div>
+      <div class="slot-box">
+        <b>안3</b>
+        <button class="sm" onclick="saveSlot(3)">저장</button>
+        <button class="sm" id="loadSlot3" onclick="loadSlot(3)" disabled>불러오기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-banner" id="statusBanner">
+    <span id="statusSummary">✅ 간섭 없음 · 문 열림 100% 개방</span>
+    <div class="issue-pills" id="issuePills"></div>
+  </div>
+
   <div class="toolbar">
-    <div class="sel-info" id="selInfo">👆 가구 블럭을 클릭하거나 드래그해 보세요 <span>(1cm = 1.25px 통일 축척 · 5cm 단위 스냅)</span></div>
+    <div class="sel-info" id="selInfo">👆 도면에서 가구 모듈을 클릭·드래그하거나 오른쪽 팔레트에서 꺼내 배치해 보세요 <span>(1cm = 1.25px 통일 축척)</span></div>
     <div class="btns">
-      <button id="btnRotate" class="primary" onclick="rotateSelected()" disabled>🔄 선택 가구 90° 회전 (R)</button>
-      <label style="font-size:12.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-        <input type="checkbox" id="snapToggle" checked /> 5cm 자석정렬
+      <div class="rot-group">
+        <button id="btnRotL90" class="sm" onclick="rotateSelectedBy(-90)" title="반시계 90° 회전 (Q)" disabled>↺ -90°</button>
+        <button id="btnRotL15" class="sm" onclick="rotateSelectedBy(-15)" title="반시계 15° 회전 ([)" disabled>-15°</button>
+        <button id="btnAngleReset" class="sm angle-pill" onclick="resetSelectedAngle()" title="클릭하면 0°로 바로 정렬" disabled>0°</button>
+        <button id="btnRotR15" class="sm" onclick="rotateSelectedBy(15)" title="시계 15° 회전 (])" disabled>+15°</button>
+        <button id="btnRotate" class="sm primary" onclick="rotateSelectedBy(90)" title="시계 90° 회전 (R 또는 더블클릭)" disabled>↻ +90°</button>
+      </div>
+      <div class="resize-group" id="resizeGroup" title="선택한 붙박이장·임의 공간·커스텀 모듈 치수 실시간 수정">
+        <span>📏</span>
+        <input id="selW" type="number" min="10" max="375" step="5" oninput="resizeSelectedModule()" aria-label="가로 cm" />
+        <span>×</span>
+        <input id="selH" type="number" min="10" max="350" step="5" oninput="resizeSelectedModule()" aria-label="세로 cm" />
+        <span>cm</span>
+      </div>
+      <button id="btnToSmall" onclick="moveSelectedToRoom('small')" disabled>🛏️ 작은방으로</button>
+      <button id="btnToMain" onclick="moveSelectedToRoom('main')" disabled>🛋️ 큰방으로</button>
+      <button id="btnRemove" class="danger" onclick="removeSelectedToTray()" disabled>📦 빼두기</button>
+      <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+        <input type="checkbox" id="snapToggle" checked /> 5cm 스냅
+      </label>
+      <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+        <input type="checkbox" id="angleSnapToggle" checked /> 15° 스냅
       </label>
     </div>
   </div>
 
   <div class="grid">
     <div class="card">
-      <h2>실측 비례 평면도 (1cm = 1.25px) <span style="font-size:12px;color:var(--muted);font-weight:600;">격자 1칸 = 50cm</span></h2>
+      <h2>실측 1:1 비례 평면도 (1cm = 1.25px) <span style="font-size:11.5px;color:var(--muted);font-weight:600;">격자 1칸 = 50cm · 작은방 240×210 정확 반영</span></h2>
       <div class="svg-wrap">
-        <svg id="planSvg" viewBox="0 0 740 990" xmlns="http://www.w3.org/2000/svg">
+        <svg id="planSvg" viewBox="0 0 740 1030" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- 50cm = 62.5px 참고 격자 -->
             <pattern id="roomGrid" width="62.5" height="62.5" patternUnits="userSpaceOnUse">
               <rect width="62.5" height="62.5" fill="#ffffff" stroke="#eeede8" stroke-width="1"/>
             </pattern>
@@ -86,170 +382,179 @@
             </marker>
           </defs>
 
-          <!-- ===== 1. 창고 (최상단 x:364..664 = 300px, y:40..136 = 96px) ===== -->
-          <rect x="364" y="40" width="300" height="96" fill="#ffffff" stroke="#222" stroke-width="2.5"/>
-          <text x="514" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#333">창고</text>
-          <!-- 창고 문 (좌측 바깥으로 열림) -->
-          <path d="M 364 136 A 76 76 0 0 1 288 60 L 364 60 Z" fill="#d4d4d0" opacity="0.7" stroke="#888" stroke-width="1"/>
-          <line x1="364" y1="60" x2="364" y2="136" stroke="#fff" stroke-width="4"/>
+          <!-- ===== 1. 창고 (240 × 92cm -> 300 × 115px · x:364..664, y:35..150) ===== -->
+          <rect x="364" y="35" width="300" height="115" fill="url(#roomGrid)" stroke="#222" stroke-width="2.5"/>
+          <text x="514" y="90" text-anchor="middle" font-size="13" font-weight="800" fill="#333">창고 (240×92cm)</text>
+          <text x="514" y="107" text-anchor="middle" font-size="10" fill="#666">3D 프린터 스테이션 · 신발장</text>
+          <!-- 창고 문 (좌측 바깥 열림) -->
+          <path d="M 364 150 A 75 75 0 0 1 289 75 L 364 75 Z" fill="#d4d4d0" opacity="0.65" stroke="#888" stroke-width="1"/>
+          <line x1="364" y1="75" x2="364" y2="150" stroke="#fff" stroke-width="4"/>
 
-          <!-- ===== 2. 드레스룸 (240 × 210cm -> 300 × 228px · x:364..664, y:136..364) ===== -->
-          <rect x="364" y="136" width="300" height="228" fill="#ffffff" stroke="#222" stroke-width="2.5"/>
-          <text x="514" y="242" text-anchor="middle" font-size="14" font-weight="800" fill="#222">드레스룸</text>
-          <text x="514" y="260" text-anchor="middle" font-size="11.5" font-weight="700" fill="#555">가로 240cm × 세로 210cm</text>
-          <!-- 드레스룸 창문 150×120cm (우측벽) -->
-          <line x1="664" y1="168" x2="664" y2="336" stroke="#2563eb" stroke-width="7"/>
-          <text x="672" y="248" font-size="9.5" font-weight="800" fill="#2563eb">창문</text>
-          <text x="672" y="261" font-size="9" fill="#2563eb">150×120</text>
-          <circle cx="652" cy="346" r="5" fill="#dc2626"/>
-          <text x="644" y="350" text-anchor="end" font-size="8.5" font-weight="700" fill="#dc2626">⚡좌하단 2구</text>
-          <!-- 드레스룸 문 (좌측벽 하단, 안쪽으로 열림) -->
-          <path d="M 364 256 A 84 84 0 0 1 448 340 L 364 340 Z" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="364" y1="256" x2="364" y2="340" stroke="#fff" stroke-width="5"/>
-          <line x1="364" y1="340" x2="448" y2="340" stroke="#d97706" stroke-width="2.5"/>
-
-          <!-- ===== 3. 화장실 (x:364..664 = 300px, y:364..500 = 136px) ===== -->
-          <rect x="364" y="364" width="300" height="136" fill="#f3f4f6" stroke="#222" stroke-width="2.5"/>
-          <text x="514" y="434" text-anchor="middle" font-size="13" font-weight="800" fill="#374151">화장실</text>
-          <!-- 화장실 문 (좌측벽 상단, 안쪽으로 열림) -->
-          <path d="M 448 372 A 84 84 0 0 1 364 456 L 364 372 Z" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="364" y1="372" x2="364" y2="456" stroke="#f3f4f6" stroke-width="5"/>
-          <line x1="364" y1="372" x2="448" y2="372" stroke="#d97706" stroke-width="2.5"/>
-          <!-- 화장실 콘센트 + 상단 방수 연장선 + 변기/샤워 -->
-          <circle cx="376" cy="482" r="5" fill="#dc2626"/>
-          <text x="384" y="486" font-size="8.5" font-weight="700" fill="#dc2626">⚡문옆 2구</text>
-          <path d="M 382 478 Q 490 385 588 412" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-          <rect x="596" y="384" width="58" height="44" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
-          <text x="625" y="410" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">변기/비데</text>
-          <rect x="596" y="436" width="58" height="52" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
-          <text x="625" y="466" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">샤워</text>
-          <line x1="664" y1="386" x2="664" y2="426" stroke="#2563eb" stroke-width="5"/>
-
-          <!-- ===== 4. 주방 (깔끔한 네모 사각형! x:114..364 = 250px, y:250..500 = 250px) ===== -->
-          <rect x="114" y="250" width="250" height="250" fill="#ffffff" stroke="#222" stroke-width="2.5"/>
-          <!-- 현관문 (주방 윗벽 우측, 위쪽 바깥으로 열림!) -->
-          <path d="M 278 250 A 80 80 0 0 1 358 170 L 358 250 Z" fill="#d4d4d0" opacity="0.75" stroke="#888" stroke-width="1"/>
-          <line x1="278" y1="250" x2="358" y2="250" stroke="#fff" stroke-width="4"/>
-          <text x="322" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="#222">현관문</text>
-
-          <!-- ㄱ자 싱크대 (회색 상판) -->
-          <path d="M 116 252 H 264 V 326 H 184 V 408 H 116 Z" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.2"/>
-          <!-- 90×50 공간 (싱크대 상판 윗변 — 112.5×62.5px) -->
-          <rect x="122" y="260" width="102" height="56" rx="2" fill="#18181b"/>
-          <text x="173" y="285" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">90×50 공간</text>
-          <text x="173" y="300" text-anchor="middle" font-size="8.5" fill="#fde047">(23L 오븐 47×40 OK)</text>
-          <!-- 인덕션 -->
-          <rect x="230" y="260" width="26" height="58" rx="2" fill="#18181b"/>
-          <text x="243" y="292" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(90 243 292)">인덕션</text>
-          <!-- 개수대 -->
-          <rect x="124" y="334" width="52" height="64" rx="2" fill="#18181b"/>
-          <text x="150" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" transform="rotate(90 150 370)">개수대</text>
-
-          <!-- 냉장고 (주방 좌하단 · 폭 70cm = 87.5px / 위 68cm) -->
-          <rect x="116" y="416" width="84" height="82" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-          <text x="158" y="452" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">냉장고(70)</text>
-          <text x="158" y="468" text-anchor="middle" font-size="8.5" fill="#1d4ed8">위 68cm 냉동고O</text>
-          <circle cx="206" cy="456" r="4.5" fill="#dc2626"/>
-          <text x="213" y="460" font-size="8.5" font-weight="700" fill="#dc2626">⚡2구</text>
-
-          <!-- 28×28 공간 (주방 우하단 코너 · 35×35px) -->
-          <rect x="326" y="462" width="36" height="36" fill="#18181b"/>
-          <text x="344" y="478" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">28×28</text>
-          <text x="344" y="490" text-anchor="middle" font-size="7.5" fill="#d4d4d8">공간</text>
-
-          <!-- ===== 5. 큰방 375 × 350cm (1cm = 1.25px -> 468.75 × 437.5px | x:215..684, y:500..938) ===== -->
-          <rect x="215" y="500" width="469" height="438" fill="url(#roomGrid)" stroke="#222" stroke-width="3"/>
-
-          <!-- 큰방 가로·세로 치수 선명 표기 -->
-          <text x="450" y="520" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1f4d3a">큰방: 가로 375cm × 세로 350cm (무문턱 · 격자 1칸 = 50cm)</text>
-          <text x="450" y="982" text-anchor="middle" font-size="12.5" font-weight="800" fill="#222">← 큰방 가로 375cm →</text>
-          <text x="196" y="720" text-anchor="middle" font-size="12.5" font-weight="800" fill="#222" transform="rotate(-90 196 720)">← 큰방 세로 350cm →</text>
-          <text x="704" y="720" text-anchor="middle" font-size="12.5" font-weight="800" fill="#222" transform="rotate(90 704 720)">← 큰방 세로 350cm →</text>
-
-          <!-- 큰방 문 (윗벽 좌측 x:228..328 = 100px = 80cm, 안쪽 아래로 열림!) -->
-          <path d="M 328 500 A 100 100 0 0 1 228 600 L 228 500 Z" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3"/>
-          <line x1="228" y1="500" x2="328" y2="500" stroke="#fff" stroke-width="5"/>
-          <line x1="228" y1="500" x2="228" y2="600" stroke="#d97706" stroke-width="3"/>
-          <text x="278" y="552" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">🚪 큰방 문 (~80cm)</text>
-
-          <!-- 벽걸이 에어컨 & 콘센트 (하단 창문 우측) -->
-          <rect x="572" y="920" width="96" height="15" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>
-          <text x="620" y="931" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">벽걸이 에어컨</text>
-          <circle cx="620" cy="911" r="4.5" fill="#dc2626"/>
-          <text x="620" y="902" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">🔴 에어컨 밑</text>
-
-          <circle cx="450" cy="911" r="4.5" fill="#dc2626"/>
-          <text x="450" y="902" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">⚡ 창문 밑 2구</text>
-
-          <!-- 큰방 창문 180cm (225px: x:337..562) + 100형 스크린(250px) + 8자 레일(300px) -->
-          <line x1="300" y1="924" x2="600" y2="924" stroke="#1f4d3a" stroke-width="3" stroke-dasharray="6 3"/>
-          <line x1="325" y1="931" x2="575" y2="931" stroke="#b45309" stroke-width="3"/>
-          <line x1="337" y1="938" x2="562" y2="938" stroke="#2563eb" stroke-width="7"/>
-          <text x="450" y="957" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">창문 180×120cm · 창문쪽 100형 빔스크린(200cm) · 방쪽 8자 레일(240cm)</text>
-
-          <!-- 빔 투사 가이드(시네마 모드) -->
-          <polygon id="beamCone" points="450,620 325,931 575,931" fill="#fef08a" opacity="0.28" style="display:none;pointer-events:none;"/>
-
-          <!-- 다크그린 워셔블 러그 (200×150cm = 250×187.5px · 소파로 밟고 중앙테이블 감싸기 · 듀블 의자 60cm+ 이격) -->
-          <g id="rugLayer" style="pointer-events:none;">
-            <rect x="430" y="724" width="250" height="188" rx="10" fill="#14532d" fill-opacity="0.22" stroke="#166534" stroke-width="2" stroke-dasharray="6 4"/>
-            <text x="440" y="741" font-size="9" font-weight="800" fill="#14532d">🟩 바이빔 하운드투스 러그 (200×150cm)</text>
+          <!-- ===== 2. 작은방 / 드레스룸 (EXACT 240 × 210cm -> 300 × 262.5px · x:364..664, y:150..412.5) ===== -->
+          <rect x="364" y="150" width="300" height="262.5" fill="url(#roomGrid)" stroke="#222" stroke-width="2.8"/>
+          <text x="514" y="274" text-anchor="middle" font-size="14" font-weight="800" fill="#1f4d3a" opacity="0.32">작은방 (드레스룸/침실)</text>
+          <text x="514" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f4d3a" opacity="0.45">실측 240cm × 210cm</text>
+          <!-- 치수 표기 -->
+          <text x="514" y="143" text-anchor="middle" font-size="10.5" font-weight="800" fill="#333">← 작은방 가로 240cm →</text>
+          <text x="704" y="281" text-anchor="middle" font-size="10.5" font-weight="800" fill="#333" transform="rotate(90 704 281)">← 세로 210cm →</text>
+          <!-- 작은방 창문 150×120cm (우측벽) -->
+          <line x1="664" y1="187.5" x2="664" y2="375" stroke="#2563eb" stroke-width="7"/>
+          <text x="673" y="276" font-size="9.5" font-weight="800" fill="#2563eb">창문</text>
+          <text x="673" y="289" font-size="9" fill="#2563eb">150×120</text>
+          <circle cx="652" cy="396" r="5" fill="#dc2626"/>
+          <text x="644" y="400" text-anchor="end" font-size="8.5" font-weight="700" fill="#dc2626">⚡2구</text>
+          <!-- 작은방 문 A: 기존 여닫이 (좌측벽 하단, 안쪽 열림 · 문폭 75cm = 93.75px · 경첩 364,394) -->
+          <g id="smallDoorSwing">
+            <path d="M 364 300.25 A 93.75 93.75 0 0 1 457.75 394 L 364 394 Z" fill="#fef3c7" fill-opacity="0.58" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="364" y1="300.25" x2="364" y2="394" stroke="#fff" stroke-width="5"/>
+            <line x1="364" y1="394" x2="457.75" y2="394" stroke="#d97706" stroke-width="2.6"/>
+            <text x="408" y="366" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">🚪 여닫이 (~75cm)</text>
+          </g>
+          <!-- 작은방 문 B: 플랜 B 무타공 미닫이 / 접이식 문 (안쪽 벽면 8cm 슬라이드) -->
+          <g id="smallDoorSlide" style="display:none;">
+            <line x1="364" y1="300.25" x2="364" y2="394" stroke="#fff" stroke-width="5"/>
+            <rect x="364" y="298" width="10" height="98" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+            <line x1="369" y1="220" x2="369" y2="396" stroke="#15803d" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="380" y="368" font-size="9" font-weight="800" fill="#166534">🚪 무타공 미닫이</text>
+            <text x="380" y="381" font-size="8" font-weight="700" fill="#15803d">(안쪽 ~8cm · 스윙 0)</text>
           </g>
 
-          <!-- 선 숨김 멀티탭 배선 가이드(토글 가능) -->
+          <!-- ===== 3. 화장실 (x:364..664, y:412.5..540) ===== -->
+          <rect x="364" y="412.5" width="300" height="127.5" fill="#f3f4f6" stroke="#222" stroke-width="2.5"/>
+          <text x="514" y="480" text-anchor="middle" font-size="13" font-weight="800" fill="#374151">화장실</text>
+          <path d="M 448 420 A 84 84 0 0 1 364 504 L 364 420 Z" fill="#fef3c7" fill-opacity="0.52" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="364" y1="420" x2="364" y2="504" stroke="#f3f4f6" stroke-width="5"/>
+          <line x1="364" y1="420" x2="448" y2="420" stroke="#d97706" stroke-width="2.4"/>
+          <circle cx="376" cy="522" r="4.5" fill="#dc2626"/>
+          <text x="384" y="526" font-size="8.5" font-weight="700" fill="#dc2626">⚡문옆 2구</text>
+          <path d="M 382 518 Q 490 432 588 456" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+          <rect x="596" y="430" width="58" height="42" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="625" y="455" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">변기/비데</text>
+          <rect x="596" y="479" width="58" height="49" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="625" y="507" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">샤워</text>
+          <line x1="664" y1="432" x2="664" y2="470" stroke="#2563eb" stroke-width="5"/>
+
+          <!-- ===== 4. 주방 (x:114..364 = 250px, y:290..540 = 250px) ===== -->
+          <rect x="114" y="290" width="250" height="250" fill="#ffffff" stroke="#222" stroke-width="2.5"/>
+          <!-- 현관문 -->
+          <path d="M 278 290 A 80 80 0 0 1 358 210 L 358 290 Z" fill="#d4d4d0" opacity="0.72" stroke="#888" stroke-width="1"/>
+          <line x1="278" y1="290" x2="358" y2="290" stroke="#fff" stroke-width="4"/>
+          <text x="322" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#222">현관문</text>
+          <!-- ㄱ자 싱크대 -->
+          <path d="M 116 292 H 264 V 366 H 184 V 448 H 116 Z" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.2"/>
+          <rect x="122" y="300" width="102" height="56" rx="2" fill="#18181b"/>
+          <text x="173" y="325" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">90×50 공간</text>
+          <text x="173" y="340" text-anchor="middle" font-size="8.5" fill="#fde047">(23L 오븐 OK)</text>
+          <rect x="230" y="300" width="26" height="58" rx="2" fill="#18181b"/>
+          <text x="243" y="332" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(90 243 332)">인덕션</text>
+          <rect x="124" y="374" width="52" height="64" rx="2" fill="#18181b"/>
+          <text x="150" y="410" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" transform="rotate(90 150 410)">개수대</text>
+          <!-- 냉장고 -->
+          <rect x="116" y="456" width="84" height="82" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="158" y="492" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">냉장고(70)</text>
+          <text x="158" y="508" text-anchor="middle" font-size="8.5" fill="#1d4ed8">위 68cm 냉동고O</text>
+          <circle cx="206" cy="496" r="4.5" fill="#dc2626"/>
+          <text x="213" y="500" font-size="8.5" font-weight="700" fill="#dc2626">⚡2구</text>
+          <!-- 28x28 공간 -->
+          <rect x="326" y="502" width="36" height="36" fill="#18181b"/>
+          <text x="344" y="518" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">28×28</text>
+          <text x="344" y="530" text-anchor="middle" font-size="7.5" fill="#d4d4d8">공간</text>
+
+          <!-- ===== 5. 큰방 (EXACT 375 × 350cm -> 468.75 × 437.5px · x:215..683.75, y:540..977.5) ===== -->
+          <rect x="215" y="540" width="468.75" height="437.5" fill="url(#roomGrid)" stroke="#222" stroke-width="3"/>
+          <text x="450" y="754" text-anchor="middle" font-size="16" font-weight="800" fill="#1f4d3a" opacity="0.24">큰방 (375×350cm · 무문턱)</text>
+          <text x="450" y="1020" text-anchor="middle" font-size="12" font-weight="800" fill="#222">← 큰방 가로 375cm →</text>
+          <text x="196" y="758" text-anchor="middle" font-size="12" font-weight="800" fill="#222" transform="rotate(-90 196 758)">← 큰방 세로 350cm →</text>
+          <text x="704" y="758" text-anchor="middle" font-size="12" font-weight="800" fill="#222" transform="rotate(90 704 758)">← 큰방 세로 350cm →</text>
+
+          <!-- 큰방 문 (윗벽 좌측 · 문폭 80cm = 100px · 경첩 228,540) -->
+          <path d="M 328 540 A 100 100 0 0 1 228 640 L 228 540 Z" fill="#fef3c7" fill-opacity="0.48" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <line x1="228" y1="540" x2="328" y2="540" stroke="#fff" stroke-width="5"/>
+          <line x1="228" y1="540" x2="228" y2="640" stroke="#d97706" stroke-width="3"/>
+          <text x="278" y="592" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">🚪 큰방 문 (~80cm)</text>
+
+          <!-- 콘센트 (벽걸이 에어컨은 실제 위치에 맞게 드래그·회전 가능한 모듈로 분리됨) -->
+          <circle cx="620" cy="951" r="4.5" fill="#dc2626"/>
+          <text x="620" y="942" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">⚡ 우하단</text>
+
+          <circle cx="450" cy="951" r="4.5" fill="#dc2626"/>
+          <text x="450" y="942" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">⚡ 창문 밑 2구</text>
+
+          <!-- 큰방 창문 180cm + 100형 스크린 + 8자 레일 -->
+          <line x1="300" y1="964" x2="600" y2="964" stroke="#1f4d3a" stroke-width="3" stroke-dasharray="6 3"/>
+          <line x1="325" y1="971" x2="575" y2="971" stroke="#b45309" stroke-width="3"/>
+          <line x1="337" y1="977.5" x2="562" y2="977.5" stroke="#2563eb" stroke-width="7"/>
+          <text x="450" y="997" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">창문 180×120cm · 창문쪽 100형 빔스크린(200cm) · 방쪽 8자 레일(240cm)</text>
+
+          <!-- 빔 투사 가이드 -->
+          <polygon id="beamCone" points="450,660 325,971 575,971" fill="#fef08a" opacity="0.28" style="display:none;pointer-events:none;"/>
+
+          <!-- 선 숨김 멀티탭 배선 가이드 -->
           <g id="cableLayer" style="pointer-events:none;">
-            <!-- 창문 밑 2구 -> 왼벽 걸레받이 -> 일자 데스크/서랍장 뒤 (3m) -->
-            <path d="M 450 911 L 450 932 L 221 932 L 221 710" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5 3" opacity="0.85"/>
-            <rect x="268" y="914" width="76" height="15" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
-            <text x="306" y="925" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b91c1c">⚡3m (몰딩숨김)</text>
-            <!-- 에어컨 밑 -> 오른벽 소파 뒤 -> 침대 옆 (3m) -->
-            <path d="M 620 911 L 678 911 L 678 655" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5 3" opacity="0.85"/>
-            <rect x="606" y="658" width="72" height="15" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
-            <text x="642" y="669" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b91c1c">⚡3m (소파뒤)</text>
+            <path d="M 450 951 L 450 972 L 221 972 L 221 750" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3" opacity="0.8"/>
+            <path d="M 620 951 L 678 951 L 678 695" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3" opacity="0.8"/>
           </g>
 
-          <!-- 드래그 가능한 가구 블럭 레이어 -->
+          <!-- 바닥(러그) 레이어 + 드래그 가능한 가구 모듈 레이어 + 선택 회전 핸들 오버레이 -->
+          <g id="floorLayer"></g>
           <g id="furnitureLayer"></g>
+          <g id="controlLayer"></g>
         </svg>
       </div>
       <div class="legend">
         <span><i class="dot" style="background:#2563eb;"></i>창문</span>
-        <span><i class="dot" style="background:#d97706;"></i>문 열림 반경</span>
-        <span><i class="dot" style="background:#b45309;"></i>100형 빔스크린</span>
-        <span><i class="dot" style="background:#1f4d3a;"></i>8자 레일 + 딥그린 커튼</span>
-        <span><i class="dot" style="background:#dc2626;"></i>실측 콘센트</span>
+        <span><i class="dot" style="background:#d97706;"></i>문 열림 반경 (충돌 자동 감지)</span>
+        <span><i class="dot" style="background:#ef4444;"></i>벽 초과·문 걸림 경고</span>
+        <span><i class="dot" style="background:#1f4d3a;"></i>↻ 핸들 드래그=360° 자유회전 · 탭=90° 회전</span>
       </div>
     </div>
 
     <div>
       <div class="card">
-        <h2>도면 반영 핵심 체크 (2026-11-24 최신화)</h2>
-        <div class="kpi-list">
-          <div class="kpi">
-            <h3>1. 큰방 일자 데스크 + 듀블 회전 의자 <span class="tag ok">간섭 ZERO</span></h3>
-            <p>왼벽(문 열림 반경 아래)에 <b>6단 서랍장(120×40) + 제나 책상(120×40)을 1자(총 240cm)</b>로 붙이고 앞에 <b>에이비퍼니쳐 듀블(65×83)</b> 배치. 시네마 모드 전환 시에도 소파·빔과 안 겹칩니다.</p>
+        <h2>🧩 가구 모듈 보관함 <span id="placedCount" style="font-size:11.5px;color:var(--muted);font-weight:600;"></span></h2>
+        <div class="palette-tabs">
+          <button class="sm active-preset" data-cat="all" onclick="setPaletteCat('all')">전체</button>
+          <button class="sm" data-cat="bed" onclick="setPaletteCat('bed')">침대</button>
+          <button class="sm" data-cat="storage" onclick="setPaletteCat('storage')">옷장·수납</button>
+          <button class="sm" data-cat="living" onclick="setPaletteCat('living')">책상·거실</button>
+          <button class="sm" data-cat="appliance" onclick="setPaletteCat('appliance')">가전·러그</button>
+        </div>
+        <div class="palette-list" id="paletteList"></div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line);">
+          <div style="font-size:12.5px; font-weight:800; margin-bottom:2px;">➕ 붙박이장 · 임의 공간 · 커스텀 모듈 만들기</div>
+          <div style="font-size:11px; color:var(--muted);">빠른 규격을 누르거나 원하는 cm·유형(여닫이/슬라이딩/점선 구역)을 입력해 어느 방이든 넣을 수 있습니다. 배치 후 선택하면 상단 바에서 실시간 가로×깊이 수정도 가능합니다.</div>
+          <div class="custom-quick">
+            <button type="button" class="sm" onclick="quickAddSpace('붙박이장 120', 120, 60, 'closet_swing', 'main')">🚪 붙박이 120×60</button>
+            <button type="button" class="sm" onclick="quickAddSpace('붙박이장 180', 180, 60, 'closet_swing', 'main')">🚪 붙박이 180×60</button>
+            <button type="button" class="sm" onclick="quickAddSpace('붙박이장 240', 240, 60, 'closet', 'main')">🚪 붙박이 240×60</button>
+            <button type="button" class="sm" onclick="quickAddSpace('붙박이장 공간', 200, 60, 'zone', 'main')">📐 임의 공간 200×60</button>
           </div>
-          <div class="kpi">
-            <h3>2. 빔 관람(시네마) · 1~1.5인 소파 매트 2장 펼침 &amp; 테이블 <span class="tag ok">200×120 확정</span></h3>
-            <p><b>시네마 배치</b> 클릭 시 확정 <b>바오트 1~1.5인 소파(120×100cm)</b>를 매트리스 2장(100×120 × 2 = 200×120cm · 슈퍼싱글급)으로 펼쳐 눕는 구조로 전환됩니다. 평소엔 침대~소파 여백이 약 75~80cm로 확 트입니다.</p>
-          </div>
-          <div class="kpi">
-            <h3>3. 드레스룸 · 이케아 OMAR 2대(186×50) + 미닉스 <span class="tag ok">2026-12-18 확정</span></h3>
-            <p><b>이케아 OMAR 오마르 2대 일자(186×50×201 · 앞 커튼 먼지 차단)</b>를 상단 벽에 배치해 우측 창문 쪽 <b>54cm 여유</b> 확보(좌 2단 상의/바지 · 우 1단 긴 아우터+선반). 우측 창문(150×120) 앞에 <b>미닉스 건조기 + 환기타임 S 배기구</b> 배치.</p>
-          </div>
-          <div class="kpi">
-            <h3>4. 주방 23L 블랙 오븐 &amp; 타일카펫 제외 <span class="tag save">예산 절약</span></h3>
-            <p><b>90×50 상판</b>에 <b>23L 블랙 오븐(47×40)</b> 안착 OK. 무문턱 <b>타일카펫(-26.1만)</b>, 28×28 초과 <b>주방 트롤리</b>, 고가 <b>홈앤힐 행거</b> 모두 정리 완료.</p>
-          </div>
-          <div class="kpi">
-            <h3>5. 콘센트별 멀티탭 길이 (선 숨김 설계) <span class="tag ok">배선 가이드</span></h3>
-            <p>
-              • <b>큰방 왼벽 데스크</b>(창문밑→왼벽): <b>3m 6구</b> + 걸레받이 몰딩 + 책상 하단 거치대<br/>
-              • <b>큰방 오른벽 소파/침대/빔</b>(에어컨밑→우측벽): <b>3m 4~6구</b> (소파 뒤 숨김)<br/>
-              • <b>화장실 비데</b>(문옆→천장→변기): <b>4~5m 방수접지 연장선</b> + 화이트 몰딩<br/>
-              • <b>드레스룸 건조기 · 주방 오븐/냉동고</b>: 열가전이라 <b>벽 콘센트 직결</b> 권장
-            </p>
-          </div>
+          <form class="custom-form" onsubmit="addCustomModule(event, 'main')">
+            <input id="cmName" class="full" type="text" placeholder="이름 (예: 붙박이장, 드레스존, 행거)" value="붙박이장 공간" maxlength="20" required />
+            <select id="cmType" class="full" aria-label="모듈 유형">
+              <option value="closet_swing">🚪 붙박이장 (여닫이 · 앞문여유 50cm 표시)</option>
+              <option value="closet">🚪 붙박이장 (슬라이딩 · 고체 본체만)</option>
+              <option value="zone">📐 임의 공간·구역 (반투명 점선 · 겹침 허용)</option>
+              <option value="furniture">📦 일반 커스텀 가구 (고체)</option>
+            </select>
+            <input id="cmW" type="number" placeholder="가로 cm" min="10" max="375" value="180" required />
+            <input id="cmH" type="number" placeholder="세로/깊이 cm" min="10" max="350" value="60" required />
+            <div class="btn-pair">
+              <button type="button" onclick="addCustomModule(null, 'small')">🛏️ +작은방에 추가</button>
+              <button type="submit" class="primary">🛋️ +큰방에 추가</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📏 실측 체크 포인트 · 공간 만들기 가이드</h2>
+        <div class="notes-list">
+          <div class="note-item"><b>붙박이장 임의 공간 만들기</b>: 위 <b>➕ 붙박이장·임의 공간 만들기</b>에서 ① 유형(여닫이/슬라이딩/점선 구역) 선택 ② 가로×깊이(cm, 표준 깊이 <b>60cm</b>) 입력 ③ <b>+작은방/+큰방</b> 클릭 → 도면에서 벽에 밀착·회전하고, 선택 후 상단 <b>📏 가로×세로</b> 입력칸으로 치수를 실시간 늘리거나 줄여보세요.</div>
+          <div class="note-item"><b>바오트 1.5P (120×100) vs 2P (160×100)</b>: 보관함 <b>책상·거실</b> 탭에 2P 소파와 2P 펼침 매트 ②까지 모두 들어 있어 원클릭 교체 비교가 가능합니다.</div>
+          <div class="note-item"><b>벽걸이 에어컨 (80×22) 자유 이동</b>: 고정 표시를 해제해 실제 설치 벽면으로 직접 드래그·회전할 수 있습니다(벽부착형이라 바닥 가구와 겹침 오류 없음 · 파란 바람 방향 표시).</div>
+          <div class="note-item"><b>무헤드 Q (150×200) 작은방 세로 배치 ✅</b>: 우측 창문벽 밀착 시 좌측 통로 <b>90cm</b>(문 75cm 완전 개방) · 세로 <b>10cm 여유</b>. 반면 <b>헤드형 Q (150×216)</b>은 <b>-6cm 초과</b>.</div>
         </div>
       </div>
     </div>
@@ -257,163 +562,1166 @@
 </div>
 
 <script>
-const SCALE = 1.25; // 1cm = 1.25px unified
-const MAIN = { x: 215, y: 500, w: 469, h: 438 }; // 375x350cm
-const DRESS = { x: 368, y: 140, w: 292, h: 220 }; // 240x210cm
-const STORE_KEY = 'moving-layout-drag-20261223-v11';
-
-const PRESETS = {
-  daily: [
-    // 큰방 (375x350): 우측상단 침대, 왼벽 일자 데스크(책상+서랍장 240x40) + 듀블 의자 + 듀블 스툴(보조의자 겸용), 우측하단 다크그린 러그 위 1~1.5P 소파(120cm 확정) + 중앙 테이블
-    { id:'bed',     label:'보니타 Q + 에이스', sub:'216×150', wCm:216, hCm:150, x:410, y:506, rot:0, fill:'#3f302a', stroke:'#1f1612', text:'#fff', bounds:MAIN },
-    { id:'sofa',    label:'바오트 1~1.5P 소파', sub:'100×120', wCm:100, hCm:120, x:556, y:782, rot:0, fill:'#2d6a4f', stroke:'#1b4332', text:'#fff', bounds:MAIN },
-    { id:'table',   label:'중앙 테이블',       sub:'57×65',   wCm:57,  hCm:65,  x:462, y:802, rot:0, fill:'#9c6644', stroke:'#582f0e', text:'#fff', bounds:MAIN },
-    { id:'desk',    label:'제나 책상(1자)',    sub:'40×120',  wCm:40,  hCm:120, x:218, y:628, rot:0, fill:'#6b4423', stroke:'#3e2713', text:'#fff', bounds:MAIN },
-    { id:'drawer',  label:'6단 서랍장(1자)',   sub:'40×120',  wCm:40,  hCm:120, x:218, y:780, rot:0, fill:'#8b5a2b', stroke:'#3e2713', text:'#fff', bounds:MAIN },
-    { id:'chair',   label:'듀블 회전의자',     sub:'65×83',   wCm:65,  hCm:83,  x:274, y:666, rot:0, fill:'#ea580c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
-    { id:'stool',   label:'듀블 스툴',         sub:'56×45',   wCm:56,  hCm:45,  x:278, y:784, rot:0, fill:'#fb923c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
-    { id:'beam',    label:'제레노 빔',         sub:'프로젝터', wCm:32,  hCm:20,  x:436, y:692, rot:0, fill:'#18181b', stroke:'#facc15', text:'#fde047', bounds:MAIN },
-    // 드레스룸 (240x210): 이케아 OMAR 2대 일자(186x50) + 매트릭 트롤리(53x35) + 미닉스 건조기
-    { id:'hanger1', label:'이케아 OMAR 2대',   sub:'186×50',  wCm:186, hCm:50,  x:372, y:142, rot:0, fill:'#475569', stroke:'#1e293b', text:'#fff',    bounds:DRESS },
-    { id:'trolley', label:'매트릭 트롤리',     sub:'53×35',   wCm:53,  hCm:35,  x:510, y:304, rot:0, fill:'#64748b', stroke:'#334155', text:'#fff',    bounds:DRESS },
-    { id:'dryer',   label:'미닉스 건조기',     sub:'+배기구S', wCm:54,  hCm:42,  x:590, y:296, rot:0, fill:'#fef3c7', stroke:'#d97706', text:'#92400e', bounds:DRESS }
-  ],
-  cinema: [
-    // 시네마(빔 관람) 배치: 1~1.5P 소파 매트리스 2장 펼침 (100×120 × 2 = 200×120cm) · 각 매트 개별 드래그/회전 가능!
-    { id:'bed',     label:'보니타 Q + 에이스', sub:'216×150', wCm:216, hCm:150, x:410, y:504, rot:0, fill:'#3f302a', stroke:'#1f1612', text:'#fff', bounds:MAIN },
-    { id:'sofa1',   label:'소파 매트 ①',       sub:'100×120', wCm:100, hCm:120, x:428, y:754, rot:0, fill:'#2d6a4f', stroke:'#1b4332', text:'#fff', bounds:MAIN },
-    { id:'sofa2',   label:'소파 매트 ②',       sub:'100×120', wCm:100, hCm:120, x:554, y:754, rot:0, fill:'#3b7a5e', stroke:'#1b4332', text:'#fff', bounds:MAIN },
-    { id:'table',   label:'사이드/낮은테이블', sub:'57×65',   wCm:57,  hCm:65,  x:350, y:826, rot:0, fill:'#9c6644', stroke:'#582f0e', text:'#fff', bounds:MAIN },
-    { id:'desk',    label:'제나 책상(1자)',    sub:'40×120',  wCm:40,  hCm:120, x:218, y:628, rot:0, fill:'#6b4423', stroke:'#3e2713', text:'#fff', bounds:MAIN },
-    { id:'drawer',  label:'6단 서랍장(1자)',   sub:'40×120',  wCm:40,  hCm:120, x:218, y:780, rot:0, fill:'#8b5a2b', stroke:'#3e2713', text:'#fff', bounds:MAIN },
-    { id:'chair',   label:'듀블 회전의자',     sub:'65×83',   wCm:65,  hCm:83,  x:274, y:666, rot:0, fill:'#ea580c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
-    { id:'stool',   label:'듀블 스툴',         sub:'56×45',   wCm:56,  hCm:45,  x:274, y:780, rot:0, fill:'#fb923c', stroke:'#9a3412', text:'#fff', bounds:MAIN },
-    { id:'beam',    label:'제레노 빔',         sub:'투사위치', wCm:32,  hCm:20,  x:534, y:678, rot:0, fill:'#18181b', stroke:'#facc15', text:'#fde047', bounds:MAIN },
-    { id:'hanger1', label:'이케아 OMAR 2대',   sub:'186×50',  wCm:186, hCm:50,  x:372, y:142, rot:0, fill:'#475569', stroke:'#1e293b', text:'#fff',    bounds:DRESS },
-    { id:'trolley', label:'매트릭 트롤리',     sub:'53×35',   wCm:53,  hCm:35,  x:510, y:304, rot:0, fill:'#64748b', stroke:'#334155', text:'#fff',    bounds:DRESS },
-    { id:'dryer',   label:'미닉스 건조기',     sub:'+배기구S', wCm:54,  hCm:42,  x:590, y:296, rot:0, fill:'#fef3c7', stroke:'#d97706', text:'#92400e', bounds:DRESS }
-  ]
+const SCALE = 1.25; // Unified exact 1cm = 1.25px across ALL rooms
+const ROOMS = {
+  small:   { id: 'small',   name: '작은방', x: 364, y: 150,   w: 300,    h: 262.5 }, // 240 × 210 cm EXACT
+  main:    { id: 'main',    name: '큰방',   x: 215, y: 540,   w: 468.75, h: 437.5 }, // 375 × 350 cm EXACT
+  kitchen: { id: 'kitchen', name: '주방',   x: 114, y: 290,   w: 250,    h: 250   }, // 200 × 200 cm
 };
+const DOORS = [
+  // 작은방 문: 좌하단 안쪽 열림 (문폭 75cm = 93.75px, 경첩 364,394 -> 위쪽/우측 사분원)
+  { id: 'smallDoor', name: '작은방 문', room: 'small', hx: 364, hy: 394, r: 93.75, minX: 364, maxX: 457.75, minY: 300.25, maxY: 394 },
+  // 큰방 문: 좌상단 안쪽 열림 (문폭 80cm = 100px, 경첩 228,540 -> 우측/아래 사분원)
+  { id: 'mainDoor',  name: '큰방 문',   room: 'main',  hx: 228, hy: 540, r: 100,   minX: 228, maxX: 328,    minY: 540,    maxY: 640 },
+];
+const CANVAS_BOUNDS = { x: 114, y: 150, w: 570, h: 827.5 };
+const STORE_KEY = 'moving-modular-studio-20261227-v1';
 
-let items = [];
-let selectedId = null;
-let dragState = null;
-let cinemaMode = false;
+// Master modular furniture catalog (all real dimensions in cm)
+const CATALOG = [
+  // Beds
+  { id: 'bed_headless_q', cat: 'bed', label: '무헤드 퀸 Q', sub: '하포스 리노 · 150×200', wCm: 150, hCm: 200, fill: '#b08968', stroke: '#6c4f35', text: '#fff' },
+  { id: 'bed_headed_q',   cat: 'bed', label: '헤드형 퀸 Q', sub: '보니타/유니티 · 150×216', wCm: 150, hCm: 216, fill: '#4a3428', stroke: '#1f1612', text: '#fff' },
+  { id: 'bed_ss',         cat: 'bed', label: '슈퍼싱글 SS', sub: '비교용 · 110×200', wCm: 110, hCm: 200, fill: '#7f5539', stroke: '#3e2713', text: '#fff' },
+  // Storage & Closet (OMAR + built-in wardrobe + Plan B walnut/teak/merbau wide wardrobes!)
+  { id: 'omar1',          cat: 'storage', label: '이케아 OMAR ①', sub: '93×50 (단독/결합)', wCm: 93,  hCm: 50, fill: '#475569', stroke: '#1e293b', text: '#fff' },
+  { id: 'omar2',          cat: 'storage', label: '이케아 OMAR ②', sub: '93×50 (단독/결합)', wCm: 93,  hCm: 50, fill: '#334155', stroke: '#0f172a', text: '#fff' },
+  { id: 'ward_merbau_162',cat: 'storage', label: '잉글랜더 멀바우 800×2', sub: '162×56 · ~26~28만', wCm: 162, hCm: 56, fill: '#5c3a21', stroke: '#2c1810', text: '#fff', styleType: 'closet' },
+  { id: 'ward_teak_160',  cat: 'storage', label: '티크 3문 슬라이딩', sub: '160×45 · ~35~42.8만', wCm: 160, hCm: 45, fill: '#7f4f24', stroke: '#3e2713', text: '#fff', styleType: 'closet' },
+  { id: 'ward_walnut_200',cat: 'storage', label: '상도 월넛 시스템 2000', sub: '200×50 · 24.8만+커튼', wCm: 200, hCm: 50, fill: '#4a3222', stroke: '#1f140d', text: '#fff', styleType: 'closet' },
+  { id: 'ward_beloin_150',cat: 'storage', label: '마켓비 벨로인 월넛 150', sub: '150×59 · 54.9만', wCm: 150, hCm: 59, fill: '#3d2817', stroke: '#1c1108', text: '#fff', styleType: 'closet' },
+  { id: 'builtin_closet', cat: 'storage', label: '붙박이장 (여닫이)', sub: '180×60 · 치수 조절 가능', wCm: 180, hCm: 60, fill: '#3b4963', stroke: '#0f172a', text: '#fff', styleType: 'closet_swing', resizable: true },
+  { id: 'drawer',  cat: 'storage', label: '6단 서랍장 1200', sub: '제나/미스틱 · 120×40', wCm: 120, hCm: 40, fill: '#9c6644', stroke: '#4a2c16', text: '#fff' },
+  { id: 'trolley', cat: 'storage', label: '매트릭 트롤리', sub: '53×35', wCm: 53,  hCm: 35, fill: '#64748b', stroke: '#334155', text: '#fff' },
+  // Desk & Living
+  { id: 'desk',        cat: 'living', label: '1200 책상', sub: '워킷/레만 · 120×60', wCm: 120, hCm: 60, fill: '#7c5230', stroke: '#3e2713', text: '#fff' },
+  { id: 'chair',       cat: 'living', label: '듀블 회전의자', sub: '65×83', wCm: 65,  hCm: 83, fill: '#ea580c', stroke: '#9a3412', text: '#fff' },
+  { id: 'stool',       cat: 'living', label: '듀블 스툴', sub: '56×45', wCm: 56,  hCm: 45, fill: '#fb923c', stroke: '#9a3412', text: '#fff' },
+  { id: 'sofa',        cat: 'living', label: '바오트 1~1.5P 소파', sub: '120×100 (25.4~26.9만)', wCm: 120, hCm: 100, fill: '#2d6a4f', stroke: '#1b4332', text: '#fff', styleType: 'sofa' },
+  { id: 'sofa_mat2',   cat: 'living', label: '1.5P 펼침 매트 ②', sub: '시네마용 · 120×100', wCm: 120, hCm: 100, fill: '#40916c', stroke: '#1b4332', text: '#fff', styleType: 'sofa_mat' },
+  { id: 'sofa2p',      cat: 'living', label: '바오트 2P 소파', sub: '160×100 · 2인 (30.9만)', wCm: 160, hCm: 100, fill: '#1b4332', stroke: '#081c15', text: '#fff', styleType: 'sofa' },
+  { id: 'sofa2p_mat2', cat: 'living', label: '2P 펼침 매트 ②', sub: '시네마 2인용 · 160×100', wCm: 160, hCm: 100, fill: '#2d6a4f', stroke: '#081c15', text: '#fff', styleType: 'sofa_mat' },
+  { id: 'lift_table',  cat: 'living', label: '리프트업 테이블', sub: '댄디/트랜스 · 120×60', wCm: 120, hCm: 60, fill: '#bc8a5f', stroke: '#6f4518', text: '#fff' },
+  { id: 'table_sm',    cat: 'living', label: '소형 중앙 테이블', sub: '57×65', wCm: 57,  hCm: 65, fill: '#a47148', stroke: '#582f0e', text: '#fff' },
+  // Appliances & Floor
+  { id: 'ac_wall', cat: 'appliance', label: '벽걸이 에어컨', sub: '벽면 자유이동 · 80×22', wCm: 80, hCm: 22, fill: '#e0f2fe', stroke: '#0284c7', text: '#0369a1', isWallMount: true },
+  { id: 'dryer',   cat: 'appliance', label: '미닉스 건조기', sub: '+배기구S · 54×42', wCm: 54,  hCm: 42, fill: '#fef3c7', stroke: '#d97706', text: '#92400e' },
+  { id: 'beam',    cat: 'appliance', label: '제레노 빔', sub: '프로젝터 · 32×20', wCm: 32,  hCm: 20, fill: '#18181b', stroke: '#facc15', text: '#fde047' },
+  { id: 'rug',     cat: 'appliance', label: '러그 200×150', sub: '바닥 레이어 · 겹침 허용', wCm: 200, hCm: 150, fill: 'rgba(20,83,45,0.20)', stroke: '#166534', text: '#14532d', isFloor: true },
+];
 
-const svg = document.getElementById('planSvg');
-const layer = document.getElementById('furnitureLayer');
-const beamCone = document.getElementById('beamCone');
-
-function getDimPx(it) {
-  const w = (it.rot % 180 === 0 ? it.wCm : it.hCm) * SCALE;
-  const h = (it.rot % 180 === 0 ? it.hCm : it.wCm) * SCALE;
-  return { w, h };
+// Helper: normalize angle to 0..359
+function normRot(deg) {
+  const r = Math.round(Number(deg) || 0) % 360;
+  return r < 0 ? r + 360 : r;
 }
 
-function clampItem(it) {
-  const { w, h } = getDimPx(it);
-  const b = it.bounds;
-  it.x = Math.max(b.x, Math.min(b.x + b.w - w, it.x));
-  it.y = Math.max(b.y, Math.min(b.y + b.h - h, it.y));
+function getAABBSizePx(def, rot) {
+  const w0 = def.wCm * SCALE;
+  const h0 = def.hCm * SCALE;
+  const rad = (normRot(rot) * Math.PI) / 180;
+  const c = Math.abs(Math.cos(rad));
+  const s = Math.abs(Math.sin(rad));
+  return {
+    w0,
+    h0,
+    bbW: w0 * c + h0 * s,
+    bbH: w0 * s + h0 * c,
+  };
+}
+
+// Helper to build preset coordinates cleanly in room-relative cm (stored as center cx, cy + angle rot!)
+function placeIn(roomId, id, leftCm, topCm, rot = 0) {
+  const r = ROOMS[roomId];
+  const def = CATALOG.find(c => c.id === id);
+  const { bbW, bbH } = getAABBSizePx(def, rot);
+  return {
+    id,
+    cx: r.x + leftCm * SCALE + bbW / 2,
+    cy: r.y + topCm * SCALE + bbH / 2,
+    rot: normRot(rot),
+  };
+}
+
+const PRESETS = {
+  // 0) ✨ 이사 플랜 B: 작은방 가로 퀸 + 무타공 미닫이 + 건조기 하부오픈 랙 + 큰방 좌하단 에어컨 & 거실·월넛옷장
+  planB: {
+    cinemaMode: false,
+    smallDoorSliding: true,
+    placed: [
+      // 작은방 (240×210): 가로 퀸(200×150 · 발끝 40cm 여유, 아래 60cm 통로) + 우하단 창문앞 미닉스 건조기(H45~50 하부오픈 랙 위)
+      placeIn('small', 'bed_headless_q', 40, 2, 90),
+      placeIn('small', 'dryer', 184, 164, 0),
+      // 큰방 (375×350): 윗벽 우측 월넛/멀바우 옷장(또는 OMAR 교체 가능), 좌하단 에어컨 + 6단서랍장, 왼벽 책상+의자+스툴+트롤리, 우하단 소파+리프트업+러그+빔
+      placeIn('main', 'ward_merbau_162', 208, 4, 0),
+      placeIn('main', 'trolley', 20, 110, 0),
+      placeIn('main', 'desk', 2, 185, 270),
+      placeIn('main', 'drawer', 2, 308, 180),
+      placeIn('main', 'ac_wall', 2, 326, 180),
+      placeIn('main', 'chair', 70, 210, 90),
+      placeIn('main', 'stool', 82, 156, 0),
+      placeIn('main', 'rug', 220, 140, 90),
+      placeIn('main', 'sofa', 265, 178, 90),
+      placeIn('main', 'lift_table', 190, 182, 90),
+      placeIn('main', 'beam', 200, 122, 0),
+    ],
+  },
+  // 1) 작은방 세로 무헤드 퀸 침실 (기존 여닫이문 유지) + 큰방 거실/옷장/작업실
+  smallQueen: {
+    cinemaMode: false,
+    smallDoorSliding: false,
+    placed: [
+      placeIn('small', 'bed_headless_q', 90, 5, 0),
+      placeIn('main', 'omar1', 185, 4, 0),
+      placeIn('main', 'omar2', 278, 4, 0),
+      placeIn('main', 'desk', 2, 95, 270),
+      placeIn('main', 'drawer', 2, 220, 270),
+      placeIn('main', 'chair', 68, 126, 90),
+      placeIn('main', 'stool', 68, 225, 0),
+      placeIn('main', 'rug', 168, 125, 0),
+      placeIn('main', 'sofa', 265, 165, 90),
+      placeIn('main', 'lift_table', 190, 170, 90),
+      placeIn('main', 'dryer', 110, 4, 0),
+      placeIn('main', 'trolley', 110, 52, 0),
+      placeIn('main', 'beam', 200, 110, 0),
+      placeIn('main', 'ac_wall', 2, 326, 180),
+    ],
+  },
+  // 2) 플랜 A 기존 배치 (큰방 침실 · 작은방 드레스룸)
+  daily: {
+    cinemaMode: false,
+    smallDoorSliding: false,
+    placed: [
+      placeIn('main', 'bed_headed_q', 155, 5, 90),
+      placeIn('main', 'desk', 2, 95, 270),
+      placeIn('main', 'drawer', 2, 220, 270),
+      placeIn('main', 'chair', 68, 126, 90),
+      placeIn('main', 'stool', 68, 225, 0),
+      placeIn('main', 'rug', 170, 185, 0),
+      placeIn('main', 'sofa', 270, 215, 90),
+      placeIn('main', 'table_sm', 198, 232, 0),
+      placeIn('main', 'beam', 175, 162, 0),
+      placeIn('main', 'ac_wall', 2, 326, 180),
+      placeIn('small', 'omar1', 4, 4, 0),
+      placeIn('small', 'omar2', 97, 4, 0),
+      placeIn('small', 'trolley', 118, 168, 0),
+      placeIn('small', 'dryer', 180, 160, 180),
+    ],
+  },
+  // 3) 시네마 배치
+  cinema: {
+    cinemaMode: true,
+    smallDoorSliding: false,
+    placed: [
+      placeIn('main', 'bed_headed_q', 155, 5, 90),
+      placeIn('main', 'desk', 2, 95, 270),
+      placeIn('main', 'drawer', 2, 220, 270),
+      placeIn('main', 'chair', 68, 126, 90),
+      placeIn('main', 'stool', 68, 225, 0),
+      placeIn('main', 'rug', 170, 185, 0),
+      placeIn('main', 'sofa', 170, 195, 90),
+      placeIn('main', 'sofa_mat2', 270, 195, 90),
+      placeIn('main', 'table_sm', 105, 280, 0),
+      placeIn('main', 'beam', 255, 160, 0),
+      placeIn('main', 'ac_wall', 2, 326, 180),
+      placeIn('small', 'omar1', 4, 4, 0),
+      placeIn('small', 'omar2', 97, 4, 0),
+      placeIn('small', 'trolley', 118, 168, 0),
+      placeIn('small', 'dryer', 180, 160, 180),
+    ],
+  },
+  // 4) 빈 방 초기화
+  empty: {
+    cinemaMode: false,
+    smallDoorSliding: false,
+    placed: [],
+  },
+};
+
+let customCatalog = [];
+let placedItems = []; // [{ id, cx, cy, rot }]
+let selectedId = null;
+let dragState = null; // { mode: 'move'|'rotate', id, ... }
+let lastTap = { id: null, time: 0 };
+let cinemaMode = false;
+let smallDoorSliding = true;
+let activePreset = 'planB';
+let paletteCat = 'all';
+
+const svg = document.getElementById('planSvg');
+const floorLayer = document.getElementById('floorLayer');
+const furnLayer = document.getElementById('furnitureLayer');
+const controlLayer = document.getElementById('controlLayer');
+const beamCone = document.getElementById('beamCone');
+
+function allCatalog() {
+  return [...CATALOG, ...customCatalog];
+}
+function getDef(id) {
+  return allCatalog().find(c => c.id === id);
+}
+
+// Backward-compatible migration from older { x, y, rot } format to center-based { cx, cy, rot }
+function normalizeItem(it) {
+  const def = getDef(it.id);
+  const rot = normRot(it.rot);
+  if (typeof it.cx === 'number' && typeof it.cy === 'number') {
+    return { id: it.id, cx: it.cx, cy: it.cy, rot };
+  }
+  if (!def) return { id: it.id, cx: (it.x || 300), cy: (it.y || 300), rot };
+  const { bbW, bbH } = getAABBSizePx(def, rot);
+  return { id: it.id, cx: (it.x || 0) + bbW / 2, cy: (it.y || 0) + bbH / 2, rot };
+}
+
+function getOBB(it, def) {
+  const w0 = def.wCm * SCALE;
+  const h0 = def.hCm * SCALE;
+  const rot = normRot(it.rot);
+  const rad = (rot * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const hw = w0 / 2;
+  const hh = h0 / 2;
+  const local = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
+  const corners = local.map(([lx, ly]) => ({
+    x: it.cx + lx * cos - ly * sin,
+    y: it.cy + lx * sin + ly * cos,
+  }));
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const c of corners) {
+    if (c.x < minX) minX = c.x;
+    if (c.x > maxX) maxX = c.x;
+    if (c.y < minY) minY = c.y;
+    if (c.y > maxY) maxY = c.y;
+  }
+  return {
+    w0, h0, rot, cos, sin, corners,
+    minX, maxX, minY, maxY,
+    bbW: maxX - minX,
+    bbH: maxY - minY,
+    bbWCm: Math.round((maxX - minX) / SCALE),
+    bbHCm: Math.round((maxY - minY) / SCALE),
+    axes: [{ x: cos, y: sin }, { x: -sin, y: cos }],
+  };
+}
+
+function detectRoom(it) {
+  for (const r of [ROOMS.small, ROOMS.main, ROOMS.kitchen]) {
+    if (it.cx >= r.x && it.cx <= r.x + r.w && it.cy >= r.y && it.cy <= r.y + r.h) {
+      return r;
+    }
+  }
+  return null;
+}
+
+// Exact Sutherland-Hodgman clip of convex polygon against a half-plane
+function clipPoly(poly, insideFn, intersectFn) {
+  if (!poly.length) return [];
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const curr = poly[i];
+    const prev = poly[(i + poly.length - 1) % poly.length];
+    const currIn = insideFn(curr);
+    const prevIn = insideFn(prev);
+    if (currIn !== prevIn) out.push(intersectFn(prev, curr));
+    if (currIn) out.push(curr);
+  }
+  return out;
+}
+
+function distPointToSeg(px, py, ax, ay, bx, by) {
+  const vx = bx - ax, vy = by - ay;
+  const len2 = vx * vx + vy * vy;
+  if (len2 < 1e-9) return Math.hypot(px - ax, py - ay);
+  const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / len2));
+  return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
+}
+
+function pointInConvexPoly(px, py, poly) {
+  let sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const cross = (b.x - a.x) * (py - a.y) - (b.y - a.y) * (px - a.x);
+    if (Math.abs(cross) < 1e-6) continue;
+    const s = cross > 0 ? 1 : -1;
+    if (sign === 0) sign = s;
+    else if (sign !== s) return false;
+  }
+  return true;
+}
+
+// Mathematically exact intersection between ANY rotated OBB and a quarter-circle door arc
+function obbIntersectsDoorArc(obb, door) {
+  if (obb.maxX <= door.minX + 1 || obb.minX >= door.maxX - 1 || obb.maxY <= door.minY + 1 || obb.minY >= door.maxY - 1) {
+    return false;
+  }
+  let poly = obb.corners;
+  poly = clipPoly(poly, p => p.x >= door.minX, (a, b) => {
+    const t = (door.minX - a.x) / (b.x - a.x);
+    return { x: door.minX, y: a.y + t * (b.y - a.y) };
+  });
+  poly = clipPoly(poly, p => p.x <= door.maxX, (a, b) => {
+    const t = (door.maxX - a.x) / (b.x - a.x);
+    return { x: door.maxX, y: a.y + t * (b.y - a.y) };
+  });
+  poly = clipPoly(poly, p => p.y >= door.minY, (a, b) => {
+    const t = (door.minY - a.y) / (b.y - a.y);
+    return { x: a.x + t * (b.x - a.x), y: door.minY };
+  });
+  poly = clipPoly(poly, p => p.y <= door.maxY, (a, b) => {
+    const t = (door.maxY - a.y) / (b.y - a.y);
+    return { x: a.x + t * (b.x - a.x), y: door.maxY };
+  });
+  if (poly.length < 3) return false;
+  if (pointInConvexPoly(door.hx, door.hy, poly)) return true;
+  let minD = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const d = distPointToSeg(door.hx, door.hy, a.x, a.y, b.x, b.y);
+    if (d < minD) minD = d;
+  }
+  return minD < door.r - 1.5;
+}
+
+// Exact Separating Axis Theorem (SAT) overlap test for any two rotated OBBs
+function obbsOverlap(a, b, tol = 3) {
+  if (a.maxX - b.minX <= tol || b.maxX - a.minX <= tol || a.maxY - b.minY <= tol || b.maxY - a.minY <= tol) {
+    return false;
+  }
+  const axes = [...a.axes, ...b.axes];
+  for (const ax of axes) {
+    let minA = Infinity, maxA = -Infinity, minB = Infinity, maxB = -Infinity;
+    for (const c of a.corners) {
+      const p = c.x * ax.x + c.y * ax.y;
+      if (p < minA) minA = p;
+      if (p > maxA) maxA = p;
+    }
+    for (const c of b.corners) {
+      const p = c.x * ax.x + c.y * ax.y;
+      if (p < minB) minB = p;
+      if (p > maxB) maxB = p;
+    }
+    if (Math.min(maxA, maxB) - Math.max(minA, minB) <= tol) return false;
+  }
+  return true;
+}
+
+function evaluateLayout() {
+  const itemIssues = new Map();
+  const obbMap = new Map();
+  const summaryIssues = [];
+
+  // Render floor items first, normal furniture next, and wall-mounted items (like AC) on top so they remain clickable above furniture
+  const renderOrder = [...placedItems].sort((a, b) => {
+    const da = getDef(a.id), db = getDef(b.id);
+    const ra = da?.isFloor ? 0 : (da?.isWallMount ? 2 : 1);
+    const rb = db?.isFloor ? 0 : (db?.isWallMount ? 2 : 1);
+    return ra - rb;
+  });
+
+  for (const it of renderOrder) {
+    const def = getDef(it.id);
+    if (!def) continue;
+    const obb = getOBB(it, def);
+    obbMap.set(it.id, obb);
+    const room = detectRoom(it);
+    const info = { room, obb, wallOut: false, wallOverflowCm: 0, doorHit: null, overlaps: [] };
+
+    if (!room) {
+      info.wallOut = true;
+      summaryIssues.push({ level: 'err', text: `⚠️ ${def.label}: 방 경계 밖` });
+    } else {
+      const overL = Math.max(0, room.x - obb.minX);
+      const overR = Math.max(0, obb.maxX - (room.x + room.w));
+      const overT = Math.max(0, room.y - obb.minY);
+      const overB = Math.max(0, obb.maxY - (room.y + room.h));
+      const maxOverPx = Math.max(overL, overR, overT, overB);
+      if (maxOverPx > 2.5) {
+        info.wallOut = true;
+        info.wallOverflowCm = Math.round(maxOverPx / SCALE);
+        summaryIssues.push({ level: 'err', text: `⚠️ ${def.label}: ${room.name} 벽 초과 (-${info.wallOverflowCm}cm)` });
+      }
+    }
+
+    if (!def.isFloor && !def.isWallMount) {
+      for (const door of DOORS) {
+        if (door.id === 'smallDoor' && smallDoorSliding) {
+          // Sliding/folding door only occupies ~8cm (10px) along inside-left wall (x:364..374, y:220..396)
+          if (obb.minX < 374 && obb.maxX > 364 && obb.maxY > 220 && obb.minY < 396) {
+            info.doorHit = '작은방 미닫이 레일';
+            summaryIssues.push({ level: 'err', text: `🚪 ${def.label}: 작은방 미닫이 레일(8cm) 간섭` });
+            break;
+          }
+          continue;
+        }
+        if (obbIntersectsDoorArc(obb, door)) {
+          info.doorHit = door.name;
+          summaryIssues.push({ level: 'err', text: `🚪 ${def.label}: ${door.name} 열림 걸림` });
+          break;
+        }
+      }
+    }
+    itemIssues.set(it.id, info);
+  }
+
+  // Exact SAT pairwise furniture overlap (excluding floor rugs/zones, wall-mounted AC, and small projector)
+  for (let i = 0; i < placedItems.length; i++) {
+    const a = placedItems[i], da = getDef(a.id);
+    if (!da || da.isFloor || da.isWallMount || a.id === 'beam') continue;
+    const obbA = obbMap.get(a.id);
+    for (let j = i + 1; j < placedItems.length; j++) {
+      const b = placedItems[j], db = getDef(b.id);
+      if (!db || db.isFloor || db.isWallMount || b.id === 'beam') continue;
+      const obbB = obbMap.get(b.id);
+      if (obbsOverlap(obbA, obbB, 3)) {
+        itemIssues.get(a.id).overlaps.push(db.label);
+        itemIssues.get(b.id).overlaps.push(da.label);
+        summaryIssues.push({ level: 'warn', text: `겹침: ${da.label} ↔ ${db.label}` });
+      }
+    }
+  }
+  return { itemIssues, summaryIssues };
+}
+
+function clampToCanvas(it, def) {
+  const { bbW, bbH } = getAABBSizePx(def, it.rot);
+  const hw = bbW / 2, hh = bbH / 2;
+  it.cx = Math.max(CANVAS_BOUNDS.x + hw, Math.min(CANVAS_BOUNDS.x + CANVAS_BOUNDS.w - hw, it.cx));
+  it.cy = Math.max(CANVAS_BOUNDS.y + hh, Math.min(CANVAS_BOUNDS.y + CANVAS_BOUNDS.h - hh, it.cy));
 }
 
 function saveState() {
-  localStorage.setItem(STORE_KEY, JSON.stringify({ cinemaMode, items }));
+  const builtinOverrides = {};
+  for (const c of CATALOG) {
+    if (c.resizable) builtinOverrides[c.id] = { wCm: c.wCm, hCm: c.hCm };
+  }
+  localStorage.setItem(STORE_KEY, JSON.stringify({ cinemaMode, smallDoorSliding, activePreset, placedItems, customCatalog, builtinOverrides }));
+}
+
+function applyBuiltinOverrides(overrides) {
+  if (!overrides || typeof overrides !== 'object') return;
+  for (const c of CATALOG) {
+    if (c.resizable && overrides[c.id]) {
+      const ow = Number(overrides[c.id].wCm), oh = Number(overrides[c.id].hCm);
+      if (ow >= 10 && ow <= 375) c.wCm = ow;
+      if (oh >= 10 && oh <= 350) c.hCm = oh;
+    }
+  }
 }
 
 function loadState() {
+  const qp = new URLSearchParams(window.location.search).get('preset');
+  if (qp && PRESETS[qp]) {
+    applyPreset(qp, true);
+    return;
+  }
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.items) && parsed.items.length) {
-        items = parsed.items;
+      if (Array.isArray(parsed.customCatalog)) customCatalog = parsed.customCatalog;
+      applyBuiltinOverrides(parsed.builtinOverrides);
+      if (Array.isArray(parsed.placedItems)) {
+        placedItems = parsed.placedItems.map(normalizeItem);
         cinemaMode = !!parsed.cinemaMode;
+        smallDoorSliding = typeof parsed.smallDoorSliding === 'boolean' ? parsed.smallDoorSliding : false;
+        activePreset = parsed.activePreset || 'planB';
         return;
       }
     }
-  } catch (e) {}
-  items = JSON.parse(JSON.stringify(PRESETS.daily));
+  } catch {}
+  applyPreset('planB', false);
 }
 
-function updateInfoBar() {
-  const info = document.getElementById('selInfo');
-  const btn = document.getElementById('btnRotate');
-  const it = items.find(i => i.id === selectedId);
-  if (!it) {
-    info.innerHTML = '👆 가구 블럭을 클릭하거나 드래그해 보세요 <span>(1cm = 1.25px · 더블클릭/R키 90° 회전)</span>';
-    btn.disabled = true;
+function refreshSlotButtons() {
+  for (const n of [1, 2, 3]) {
+    const btn = document.getElementById('loadSlot' + n);
+    btn.disabled = !localStorage.getItem(`${STORE_KEY}-slot-${n}`);
+  }
+}
+
+function saveSlot(n) {
+  const builtinOverrides = {};
+  for (const c of CATALOG) {
+    if (c.resizable) builtinOverrides[c.id] = { wCm: c.wCm, hCm: c.hCm };
+  }
+  localStorage.setItem(`${STORE_KEY}-slot-${n}`, JSON.stringify({ cinemaMode, smallDoorSliding, placedItems, customCatalog, builtinOverrides }));
+  refreshSlotButtons();
+  const sum = document.getElementById('statusSummary');
+  sum.textContent = `💾 현재 배치를 [안 ${n}] 슬롯에 저장했습니다!`;
+}
+
+function loadSlot(n) {
+  try {
+    const raw = localStorage.getItem(`${STORE_KEY}-slot-${n}`);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    customCatalog = Array.isArray(parsed.customCatalog) ? parsed.customCatalog : [];
+    applyBuiltinOverrides(parsed.builtinOverrides);
+    placedItems = Array.isArray(parsed.placedItems) ? parsed.placedItems.map(normalizeItem) : [];
+    cinemaMode = !!parsed.cinemaMode;
+    smallDoorSliding = typeof parsed.smallDoorSliding === 'boolean' ? parsed.smallDoorSliding : false;
+    activePreset = `slot${n}`;
+    selectedId = null;
+    saveState();
+    render();
+  } catch {}
+}
+
+function applyPreset(name, persist = true) {
+  const p = PRESETS[name];
+  if (!p) return;
+  activePreset = name;
+  cinemaMode = !!p.cinemaMode;
+  smallDoorSliding = !!p.smallDoorSliding;
+  placedItems = JSON.parse(JSON.stringify(p.placed));
+  selectedId = null;
+  if (persist) saveState();
+  render();
+}
+
+function toggleSmallDoorMode() {
+  smallDoorSliding = !smallDoorSliding;
+  saveState();
+  render();
+}
+
+function addModuleToRoom(id, roomId = 'main') {
+  const existing = placedItems.find(p => p.id === id);
+  if (existing) {
+    moveItemToRoom(existing, roomId);
+    selectedId = id;
+    saveState();
+    render();
     return;
   }
-  btn.disabled = false;
-  const { w, h } = getDimPx(it);
-  if (it.bounds.x === MAIN.x) {
-    const leftCm = Math.round((it.x - MAIN.x) / SCALE);
-    const rightCm = Math.round((MAIN.x + MAIN.w - (it.x + w)) / SCALE);
-    const topCm = Math.round((it.y - MAIN.y) / SCALE);
-    const botCm = Math.round((MAIN.y + MAIN.h - (it.y + h)) / SCALE);
-    info.innerHTML = `✅ 선택: ${it.label} (${it.sub}) <span>왼벽 ${leftCm}cm · 오른벽 ${rightCm}cm · 윗벽 ${topCm}cm · 창문벽 ${botCm}cm</span>`;
+  const def = getDef(id);
+  if (!def) return;
+  const item = { id, cx: 0, cy: 0, rot: 0 };
+  moveItemToRoom(item, roomId);
+  placedItems.push(item);
+  selectedId = id;
+  saveState();
+  render();
+}
+
+function moveItemToRoom(item, roomId) {
+  const def = getDef(item.id);
+  const r = ROOMS[roomId] || ROOMS.main;
+  // Smart placement: for small room bed, align neatly to right window wall; otherwise center cleanly
+  if (roomId === 'small' && def.cat === 'bed') {
+    item.rot = 0;
+    const { bbW, bbH } = getAABBSizePx(def, 0);
+    item.cx = r.x + r.w - bbW / 2;
+    item.cy = r.y + Math.max(bbH / 2, r.h / 2);
   } else {
-    info.innerHTML = `✅ 선택: ${it.label} (${it.sub}) <span>드래그로 위치 이동 · R키/더블클릭 회전</span>`;
+    item.cx = r.x + r.w / 2;
+    item.cy = r.y + r.h / 2;
   }
+  clampToCanvas(item, def);
+}
+
+function moveSelectedToRoom(roomId) {
+  const it = placedItems.find(p => p.id === selectedId);
+  if (!it) return;
+  moveItemToRoom(it, roomId);
+  saveState();
+  render();
+}
+
+function removeModuleToTray(id) {
+  placedItems = placedItems.filter(p => p.id !== id);
+  if (selectedId === id) selectedId = null;
+  saveState();
+  render();
+}
+
+function removeSelectedToTray() {
+  if (selectedId) removeModuleToTray(selectedId);
+}
+
+function rotateItemBy(id, deltaDeg) {
+  const it = placedItems.find(p => p.id === id);
+  if (!it) return;
+  const def = getDef(it.id);
+  it.rot = normRot(it.rot + deltaDeg);
+  clampToCanvas(it, def);
+  saveState();
+  render();
+}
+
+function rotateSelectedBy(deltaDeg) {
+  if (!selectedId) return;
+  rotateItemBy(selectedId, deltaDeg);
+}
+
+// Keep alias for compatibility
+function rotateSelected() {
+  rotateSelectedBy(90);
+}
+
+function resetSelectedAngle() {
+  const it = placedItems.find(p => p.id === selectedId);
+  if (!it) return;
+  const def = getDef(it.id);
+  it.rot = 0;
+  clampToCanvas(it, def);
+  saveState();
+  render();
+}
+
+function setPaletteCat(cat) {
+  paletteCat = cat;
+  document.querySelectorAll('.palette-tabs button').forEach(b => {
+    b.classList.toggle('active-preset', b.dataset.cat === cat);
+  });
+  renderPalette(evaluateLayout().itemIssues);
+}
+
+function createCustomEntry(name, wCm, hCm, type = 'furniture') {
+  const id = 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+  if (type === 'closet_swing') {
+    return {
+      id, cat: 'storage', label: name, sub: `붙박이장(여닫이) · ${wCm}×${hCm}`,
+      wCm, hCm, fill: '#3b4963', stroke: '#0f172a', text: '#fff',
+      styleType: 'closet_swing', custom: true, resizable: true,
+    };
+  }
+  if (type === 'closet') {
+    return {
+      id, cat: 'storage', label: name, sub: `붙박이장(슬라이딩) · ${wCm}×${hCm}`,
+      wCm, hCm, fill: '#334155', stroke: '#0f172a', text: '#fff',
+      styleType: 'closet', custom: true, resizable: true,
+    };
+  }
+  if (type === 'zone') {
+    return {
+      id, cat: 'storage', label: name, sub: `임의 공간·구역 · ${wCm}×${hCm}`,
+      wCm, hCm, fill: 'rgba(37,99,235,0.13)', stroke: '#2563eb', text: '#1e3a8a',
+      styleType: 'zone', isFloor: true, custom: true, resizable: true,
+    };
+  }
+  const colors = [
+    { fill: '#2563eb', stroke: '#1e3a8a' },
+    { fill: '#7c3aed', stroke: '#4c1d95' },
+    { fill: '#0f766e', stroke: '#115e59' },
+    { fill: '#be123c', stroke: '#881337' },
+  ];
+  const c = colors[customCatalog.length % colors.length];
+  return {
+    id, cat: 'storage', label: name, sub: `직접추가 · ${wCm}×${hCm}`,
+    wCm, hCm, fill: c.fill, stroke: c.stroke, text: '#fff',
+    custom: true, resizable: true,
+  };
+}
+
+function quickAddSpace(name, wCm, hCm, type = 'closet_swing', roomId = 'main') {
+  document.getElementById('cmName').value = name;
+  document.getElementById('cmW').value = wCm;
+  document.getElementById('cmH').value = hCm;
+  const sel = document.getElementById('cmType');
+  if (sel) sel.value = type;
+  const entry = createCustomEntry(name, wCm, hCm, type);
+  customCatalog.push(entry);
+  addModuleToRoom(entry.id, roomId);
+}
+
+function addCustomModule(evt, roomId = 'main') {
+  if (evt && typeof evt.preventDefault === 'function') evt.preventDefault();
+  const name = (document.getElementById('cmName').value || '').trim() || '임의 공간';
+  const wCm = Math.max(10, Math.min(375, Number(document.getElementById('cmW').value) || 120));
+  const hCm = Math.max(10, Math.min(350, Number(document.getElementById('cmH').value) || 60));
+  const type = document.getElementById('cmType')?.value || 'furniture';
+  const entry = createCustomEntry(name, wCm, hCm, type);
+  customCatalog.push(entry);
+  addModuleToRoom(entry.id, roomId);
+}
+
+function resizeSelectedModule() {
+  const it = placedItems.find(p => p.id === selectedId);
+  if (!it) return;
+  const def = getDef(it.id);
+  if (!def || (!def.custom && !def.resizable)) return;
+  const nw = Number(document.getElementById('selW')?.value);
+  const nh = Number(document.getElementById('selH')?.value);
+  if (nw >= 10 && nw <= 375) def.wCm = Math.round(nw);
+  if (nh >= 10 && nh <= 350) def.hCm = Math.round(nh);
+  clampToCanvas(it, def);
+  saveState();
+  render();
+}
+
+function deleteCustomModule(id) {
+  customCatalog = customCatalog.filter(c => c.id !== id);
+  removeModuleToTray(id);
+}
+
+function renderPalette(itemIssues) {
+  const list = document.getElementById('paletteList');
+  const placedMap = new Map(placedItems.map(p => [p.id, p]));
+  document.getElementById('placedCount').textContent = `배치됨 ${placedItems.length} / 전체 ${allCatalog().length}`;
+
+  const filtered = allCatalog().filter(c => paletteCat === 'all' || c.cat === paletteCat);
+  list.innerHTML = '';
+  for (const def of filtered) {
+    const p = placedMap.get(def.id);
+    const issue = p ? itemIssues.get(def.id) : null;
+    const row = document.createElement('div');
+    row.className = 'mod-row' + (p ? ' placed' : '') + (selectedId === def.id ? ' selected-row' : '');
+
+    let badgeHtml = '';
+    if (p && issue) {
+      if (issue.doorHit) badgeHtml = `<span class="pill err">🚪 문 걸림</span>`;
+      else if (issue.wallOut) badgeHtml = `<span class="pill err">⚠️ 벽 초과</span>`;
+      else if (issue.overlaps.length) badgeHtml = `<span class="pill warn">겹침</span>`;
+      else badgeHtml = `<span class="pill ok">${issue.room ? issue.room.name : '배치'} · ${p.rot}°</span>`;
+    } else {
+      badgeHtml = `<span class="pill info">보관함</span>`;
+    }
+
+    row.innerHTML = `
+      <div class="mod-left">
+        <span class="swatch" style="background:${def.fill};border-color:${def.stroke};"></span>
+        <div class="mod-meta">
+          <div class="mod-name">${def.label}</div>
+          <div class="mod-sub"><span>${def.wCm}×${def.hCm}cm</span>${badgeHtml}</div>
+        </div>
+      </div>
+      <div class="mod-actions"></div>
+    `;
+    const acts = row.querySelector('.mod-actions');
+    if (p) {
+      const btnRot = document.createElement('button');
+      btnRot.className = 'sm';
+      btnRot.textContent = '↻';
+      btnRot.title = `${def.label} 90° 회전`;
+      btnRot.onclick = () => { selectedId = def.id; rotateItemBy(def.id, 90); };
+      const btnSel = document.createElement('button');
+      btnSel.className = 'sm';
+      btnSel.textContent = '선택';
+      btnSel.onclick = () => { selectedId = def.id; render(); };
+      const btnOut = document.createElement('button');
+      btnOut.className = 'sm danger';
+      btnOut.textContent = '빼기';
+      btnOut.onclick = () => removeModuleToTray(def.id);
+      acts.append(btnRot, btnSel, btnOut);
+    } else {
+      const btnS = document.createElement('button');
+      btnS.className = 'sm';
+      btnS.textContent = '+작은방';
+      btnS.onclick = () => addModuleToRoom(def.id, 'small');
+      const btnM = document.createElement('button');
+      btnM.className = 'sm primary';
+      btnM.textContent = '+큰방';
+      btnM.onclick = () => addModuleToRoom(def.id, 'main');
+      acts.append(btnS, btnM);
+    }
+    if (def.custom) {
+      const btnDel = document.createElement('button');
+      btnDel.className = 'sm danger';
+      btnDel.textContent = '×';
+      btnDel.title = '커스텀 모듈 삭제';
+      btnDel.onclick = () => deleteCustomModule(def.id);
+      acts.append(btnDel);
+    }
+    list.appendChild(row);
+  }
+}
+
+function updateTopUI(itemIssues, summaryIssues) {
+  ['planB', 'smallQueen', 'daily', 'cinema', 'empty'].forEach(k => {
+    const el = document.getElementById('pre-' + k);
+    if (el) el.classList.toggle('active-preset', activePreset === k);
+  });
+  const swEl = document.getElementById('smallDoorSwing');
+  const slEl = document.getElementById('smallDoorSlide');
+  const dBtn = document.getElementById('btnSmallDoor');
+  if (swEl) swEl.style.display = smallDoorSliding ? 'none' : '';
+  if (slEl) slEl.style.display = smallDoorSliding ? '' : 'none';
+  if (dBtn) {
+    dBtn.textContent = smallDoorSliding ? '🚪 작은방: 무타공 미닫이 ON' : '🚪 작은방: 기존 여닫이';
+    dBtn.classList.toggle('active-preset', smallDoorSliding);
+  }
+
+  const banner = document.getElementById('statusBanner');
+  const sumEl = document.getElementById('statusSummary');
+  const pillsEl = document.getElementById('issuePills');
+  const errCount = summaryIssues.filter(x => x.level === 'err').length;
+  const warnCount = summaryIssues.filter(x => x.level === 'warn').length;
+  banner.classList.toggle('has-issues', errCount > 0);
+
+  if (placedItems.length === 0) {
+    sumEl.textContent = '🧹 빈 방 상태입니다 — 오른쪽 모듈 보관함에서 원하는 가구를 꺼내 배치해 보세요!';
+  } else if (errCount === 0 && warnCount === 0) {
+    sumEl.textContent = `✅ 간섭 0건 · 모든 문 100% 개방 (배치 모듈 ${placedItems.length}개)`;
+  } else {
+    sumEl.textContent = `⚠️ 확인 필요: 벽/문 충돌 ${errCount}건 · 가구 겹침 ${warnCount}건`;
+  }
+  pillsEl.innerHTML = summaryIssues.slice(0, 6).map(i => `<span class="pill ${i.level}">${i.text}</span>`).join('');
+
+  const infoEl = document.getElementById('selInfo');
+  const it = placedItems.find(p => p.id === selectedId);
+  const disabled = !it;
+  ['btnRotL90', 'btnRotL15', 'btnAngleReset', 'btnRotR15', 'btnRotate', 'btnToSmall', 'btnToMain', 'btnRemove']
+    .forEach(bid => { const b = document.getElementById(bid); if (b) b.disabled = disabled; });
+  const angleBtn = document.getElementById('btnAngleReset');
+  if (angleBtn) angleBtn.textContent = it ? `${it.rot}°` : '0°';
+
+  const resizeGroup = document.getElementById('resizeGroup');
+  const selDef = it ? getDef(it.id) : null;
+  if (resizeGroup) {
+    const canResize = Boolean(selDef && (selDef.custom || selDef.resizable));
+    resizeGroup.classList.toggle('visible', canResize);
+    if (canResize) {
+      const sw = document.getElementById('selW');
+      const sh = document.getElementById('selH');
+      if (sw && document.activeElement !== sw) sw.value = selDef.wCm;
+      if (sh && document.activeElement !== sh) sh.value = selDef.hCm;
+    }
+  }
+
+  if (!it) {
+    infoEl.innerHTML = '👆 가구를 선택하면 <b>초록 ↻ 회전 핸들</b>이 뜹니다 <span>(드래그=360° 자유회전 · 탭/더블클릭/R=90° · Q=-90° · [/]=±15°)</span>';
+    return;
+  }
+  const def = getDef(it.id);
+  const issue = itemIssues.get(it.id);
+  const obb = issue?.obb || getOBB(it, def);
+  if (issue?.room) {
+    const r = issue.room;
+    const leftCm = Math.round((obb.minX - r.x) / SCALE);
+    const rightCm = Math.round(((r.x + r.w) - obb.maxX) / SCALE);
+    const topCm = Math.round((obb.minY - r.y) / SCALE);
+    const botCm = Math.round(((r.y + r.h) - obb.maxY) / SCALE);
+    infoEl.innerHTML = `✅ ${def.label} (${def.wCm}×${def.hCm}cm · ${it.rot}° · ${r.name}) <span>왼벽 ${leftCm}cm · 오른벽 ${rightCm}cm · 윗벽 ${topCm}cm · 아랫벽 ${botCm}cm</span>`;
+  } else {
+    infoEl.innerHTML = `⚠️ ${def.label} (${def.wCm}×${def.hCm}cm · ${it.rot}°) <span>방 경계 안쪽으로 끌어다 놓으세요</span>`;
+  }
+}
+
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  return el;
+}
+
+// Architectural orientation details drawn in local space (-w0/2..+w0/2, -h0/2..+h0/2) so 0/90/180/270/diagonal direction is always crystal clear!
+function appendFurnitureDetails(g, def, w0, h0) {
+  const hw = w0 / 2, hh = h0 / 2;
+  if (def.cat === 'bed') {
+    const isHeaded = def.id === 'bed_headed_q';
+    // Headboard bar along top (-hh)
+    g.appendChild(svgEl('rect', {
+      x: -hw + 2, y: -hh + 2, width: w0 - 4, height: isHeaded ? 18 : 7, rx: 3,
+      fill: 'rgba(0,0,0,0.34)', 'pointer-events': 'none',
+    }));
+    // Pillows
+    const pTop = -hh + (isHeaded ? 24 : 13);
+    if (def.wCm >= 130) {
+      const pw = (w0 - 28) / 2;
+      g.appendChild(svgEl('rect', { x: -hw + 9, y: pTop, width: pw, height: 26, rx: 6, fill: 'rgba(255,255,255,0.42)', 'pointer-events': 'none' }));
+      g.appendChild(svgEl('rect', { x: hw - 9 - pw, y: pTop, width: pw, height: 26, rx: 6, fill: 'rgba(255,255,255,0.42)', 'pointer-events': 'none' }));
+    } else {
+      g.appendChild(svgEl('rect', { x: -hw + 14, y: pTop, width: w0 - 28, height: 24, rx: 6, fill: 'rgba(255,255,255,0.42)', 'pointer-events': 'none' }));
+    }
+    // Duvet fold line
+    g.appendChild(svgEl('line', {
+      x1: -hw + 4, y1: -hh + 62, x2: hw - 4, y2: -hh + 62,
+      stroke: 'rgba(255,255,255,0.28)', 'stroke-width': 1.5, 'pointer-events': 'none',
+    }));
+    return;
+  }
+  if (def.styleType === 'sofa' || def.styleType === 'sofa_mat' || def.id === 'sofa' || def.id === 'sofa_mat2') {
+    if (def.styleType === 'sofa' || def.id === 'sofa') {
+      // Backrest along top (-hh) + slim armrests on left/right + center seat seam for 2P
+      g.appendChild(svgEl('rect', { x: -hw + 3, y: -hh + 3, width: w0 - 6, height: 22, rx: 6, fill: 'rgba(0,0,0,0.28)', 'pointer-events': 'none' }));
+      g.appendChild(svgEl('rect', { x: -hw + 3, y: -hh + 20, width: 11, height: h0 - 26, rx: 4, fill: 'rgba(0,0,0,0.18)', 'pointer-events': 'none' }));
+      g.appendChild(svgEl('rect', { x: hw - 14, y: -hh + 20, width: 11, height: h0 - 26, rx: 4, fill: 'rgba(0,0,0,0.18)', 'pointer-events': 'none' }));
+      if (def.wCm >= 150) {
+        g.appendChild(svgEl('line', { x1: 0, y1: -hh + 24, x2: 0, y2: hh - 4, stroke: 'rgba(255,255,255,0.24)', 'stroke-width': 1.5, 'pointer-events': 'none' }));
+      }
+    } else {
+      g.appendChild(svgEl('line', { x1: -hw + 8, y1: 0, x2: hw - 8, y2: 0, stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', 'pointer-events': 'none' }));
+    }
+    return;
+  }
+  if (def.styleType === 'closet' || def.styleType === 'closet_swing') {
+    // Architectural built-in wardrobe bays (diagonal X-hatch per ~60cm module) + front door seam (+hh)
+    const bays = Math.max(1, Math.round(def.wCm / 60));
+    const bw = w0 / bays;
+    for (let i = 0; i < bays; i++) {
+      const bx = -hw + i * bw;
+      if (i > 0) {
+        g.appendChild(svgEl('line', { x1: bx, y1: -hh + 2, x2: bx, y2: hh - 2, stroke: 'rgba(255,255,255,0.28)', 'stroke-width': 1.2, 'pointer-events': 'none' }));
+      }
+      g.appendChild(svgEl('line', { x1: bx + 4, y1: -hh + 4, x2: bx + bw - 4, y2: hh - 6, stroke: 'rgba(255,255,255,0.16)', 'stroke-width': 1.1, 'pointer-events': 'none' }));
+      g.appendChild(svgEl('line', { x1: bx + bw - 4, y1: -hh + 4, x2: bx + 4, y2: hh - 6, stroke: 'rgba(255,255,255,0.16)', 'stroke-width': 1.1, 'pointer-events': 'none' }));
+    }
+    // Front door strip (+hh)
+    g.appendChild(svgEl('line', { x1: -hw + 5, y1: hh - 4, x2: hw - 5, y2: hh - 4, stroke: '#93c5fd', 'stroke-width': 3, 'pointer-events': 'none' }));
+    // Optional 50cm hinged-door swing clearance guide in front (+hh .. +hh + 50*SCALE)
+    if (def.styleType === 'closet_swing') {
+      const swingPx = 50 * SCALE;
+      g.appendChild(svgEl('rect', {
+        x: -hw, y: hh, width: w0, height: swingPx, rx: 4,
+        fill: 'rgba(245,158,11,0.12)', stroke: '#d97706', 'stroke-width': 1.4, 'stroke-dasharray': '5 3',
+        'pointer-events': 'none',
+      }));
+      const st = svgEl('text', {
+        x: 0, y: hh + swingPx / 2 + 3, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 800,
+        fill: '#b45309', 'pointer-events': 'none',
+      });
+      st.textContent = '🚪 여닫이 앞여유 50cm';
+      g.appendChild(st);
+    }
+    return;
+  }
+  if (def.styleType === 'zone') {
+    // Diagonal architectural reserved-space cross lines
+    g.appendChild(svgEl('line', { x1: -hw + 5, y1: -hh + 5, x2: hw - 5, y2: hh - 5, stroke: 'rgba(37,99,235,0.22)', 'stroke-width': 1.2, 'stroke-dasharray': '4 4', 'pointer-events': 'none' }));
+    g.appendChild(svgEl('line', { x1: hw - 5, y1: -hh + 5, x2: -hw + 5, y2: hh - 5, stroke: 'rgba(37,99,235,0.22)', 'stroke-width': 1.2, 'stroke-dasharray': '4 4', 'pointer-events': 'none' }));
+    return;
+  }
+  if (def.id === 'ac_wall') {
+    // Wall-mounted AC louver line + cool airflow arrows pointing forward (+y)
+    g.appendChild(svgEl('line', { x1: -hw + 6, y1: hh - 5, x2: hw - 6, y2: hh - 5, stroke: '#0284c7', 'stroke-width': 2.5, 'pointer-events': 'none' }));
+    for (const ax of [-22, 0, 22]) {
+      g.appendChild(svgEl('line', { x1: ax, y1: hh + 2, x2: ax, y2: hh + 12, stroke: '#38bdf8', 'stroke-width': 1.6, 'stroke-dasharray': '3 2', 'pointer-events': 'none' }));
+      g.appendChild(svgEl('polygon', { points: `${ax - 3},${hh + 10} ${ax + 3},${hh + 10} ${ax},${hh + 15}`, fill: '#0284c7', 'pointer-events': 'none' }));
+    }
+    return;
+  }
+  if (def.id === 'desk') {
+    // Monitor bar near back (-hh) + subtle seating front edge (+hh)
+    g.appendChild(svgEl('rect', { x: -24, y: -hh + 6, width: 48, height: 5, rx: 2, fill: 'rgba(255,255,255,0.45)', 'pointer-events': 'none' }));
+    g.appendChild(svgEl('line', { x1: -hw + 8, y1: hh - 4, x2: hw - 8, y2: hh - 4, stroke: 'rgba(255,255,255,0.42)', 'stroke-width': 2.5, 'pointer-events': 'none' }));
+    return;
+  }
+  if (def.id === 'drawer') {
+    // Front drawer pull handles along +hh so opening side is unmistakable
+    for (const dx of [-hw * 0.55, 0, hw * 0.55]) {
+      g.appendChild(svgEl('line', { x1: dx - 10, y1: hh - 4, x2: dx + 10, y2: hh - 4, stroke: 'rgba(255,255,255,0.72)', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'pointer-events': 'none' }));
+    }
+    return;
+  }
+  if (def.id === 'omar1' || def.id === 'omar2') {
+    // Open front shelf line along +hh
+    g.appendChild(svgEl('line', { x1: -hw + 6, y1: hh - 4, x2: hw - 6, y2: hh - 4, stroke: 'rgba(255,255,255,0.48)', 'stroke-width': 2, 'stroke-dasharray': '6 3', 'pointer-events': 'none' }));
+    return;
+  }
+  if (def.id === 'chair') {
+    // Curved backrest along top (-hh)
+    g.appendChild(svgEl('path', {
+      d: `M ${-hw + 8} ${-hh + 15} Q 0 ${-hh + 3} ${hw - 8} ${-hh + 15}`,
+      fill: 'none', stroke: 'rgba(255,255,255,0.68)', 'stroke-width': 4, 'stroke-linecap': 'round', 'pointer-events': 'none',
+    }));
+    return;
+  }
+  if (def.id === 'dryer') {
+    // Front drum door edge indicator along +hh
+    g.appendChild(svgEl('line', { x1: -14, y1: hh - 3, x2: 14, y2: hh - 3, stroke: '#b45309', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'pointer-events': 'none' }));
+    return;
+  }
+  if (def.id === 'beam') {
+    // Lens direction triangle pointing +y
+    g.appendChild(svgEl('polygon', { points: `-5,${hh - 1} 5,${hh - 1} 0,${hh + 5}`, fill: '#facc15', 'pointer-events': 'none' }));
+    return;
+  }
+  if (!def.isFloor) {
+    // Subtle front-direction dot for tables, stool, trolley, custom modules
+    g.appendChild(svgEl('circle', { cx: 0, cy: hh - 5, r: 2.3, fill: 'rgba(255,255,255,0.52)', 'pointer-events': 'none' }));
+  }
+}
+
+function renderRotateHandle(it, def) {
+  const w0 = def.wCm * SCALE;
+  const h0 = def.hCm * SCALE;
+  const rot = normRot(it.rot);
+  const rad = (rot * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  // Place stem outward from local top-center (0, -h0/2) by 28px; if clipped near very top of canvas, flip to bottom
+  let dir = -1;
+  let edgeX = it.cx - (dir * h0 / 2) * sin;
+  let edgeY = it.cy + (dir * h0 / 2) * cos;
+  let hx = it.cx - (dir * (h0 / 2 + 28)) * sin;
+  let hy = it.cy + (dir * (h0 / 2 + 28)) * cos;
+  if (hy < 24 || hx < 24 || hx > 716 || hy > 1006) {
+    dir = 1;
+    edgeX = it.cx - (dir * h0 / 2) * sin;
+    edgeY = it.cy + (dir * h0 / 2) * cos;
+    hx = it.cx - (dir * (h0 / 2 + 28)) * sin;
+    hy = it.cy + (dir * (h0 / 2 + 28)) * cos;
+  }
+
+  // Pivot dot at center when actively rotating
+  if (dragState?.mode === 'rotate' && dragState.id === it.id) {
+    controlLayer.appendChild(svgEl('circle', {
+      cx: it.cx, cy: it.cy, r: 4, fill: '#facc15', stroke: '#18181b', 'stroke-width': 1.5, 'pointer-events': 'none',
+    }));
+  }
+
+  // Stem line
+  controlLayer.appendChild(svgEl('line', {
+    x1: edgeX, y1: edgeY, x2: hx, y2: hy,
+    stroke: '#1f4d3a', 'stroke-width': 2.2, 'stroke-dasharray': '3 2', 'pointer-events': 'none',
+  }));
+
+  // Interactive rotate knob group
+  const hg = svgEl('g', { class: 'rot-handle', transform: `translate(${hx}, ${hy})` });
+  // Generous invisible touch hit target (r=22)
+  hg.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 22, fill: 'transparent' }));
+  hg.appendChild(svgEl('circle', {
+    class: 'knob-bg', cx: 0, cy: 0, r: 13.5, fill: '#1f4d3a', stroke: '#ffffff', 'stroke-width': 2.5,
+    filter: 'drop-shadow(0 2px 5px rgba(0,0,0,0.3))',
+  }));
+  const icon = svgEl('text', {
+    x: 0, y: 4.5, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 900, fill: '#ffffff', 'pointer-events': 'none',
+  });
+  icon.textContent = '↻';
+  hg.appendChild(icon);
+
+  // Live angle readout pill right beside the knob
+  const showPill = dragState?.mode === 'rotate' || true;
+  if (showPill) {
+    const pillX = hx > 650 ? -44 : 20;
+    const bg = svgEl('rect', {
+      x: pillX, y: -11, width: 38, height: 20, rx: 6,
+      fill: '#18181b', opacity: dragState?.mode === 'rotate' ? 0.96 : 0.82, 'pointer-events': 'none',
+    });
+    const txt = svgEl('text', {
+      x: pillX + 19, y: 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, fill: '#fef08a', 'pointer-events': 'none',
+    });
+    txt.textContent = `${rot}°`;
+    hg.appendChild(bg);
+    hg.appendChild(txt);
+  }
+
+  hg.addEventListener('pointerdown', (e) => onRotateHandleDown(e, it.id, dir));
+  controlLayer.appendChild(hg);
 }
 
 function render() {
-  layer.innerHTML = '';
-  const beam = items.find(i => i.id === 'beam');
+  const { itemIssues, summaryIssues } = evaluateLayout();
+  floorLayer.innerHTML = '';
+  furnLayer.innerHTML = '';
+  controlLayer.innerHTML = '';
+
+  const beam = placedItems.find(p => p.id === 'beam');
   if (cinemaMode && beam) {
-    const bd = getDimPx(beam);
-    const bx = beam.x + bd.w / 2, by = beam.y + bd.h / 2;
-    beamCone.setAttribute('points', `${bx},${by} 325,931 575,931`);
+    const rad = (normRot(beam.rot) * Math.PI) / 180;
+    // Project forward (+y in local space -> (-sin, cos) in world space)
+    const fx = -Math.sin(rad), fy = Math.cos(rad);
+    const rx = Math.cos(rad), ry = Math.sin(rad);
+    const dist = 290, spread = 125;
+    const p1x = beam.cx + fx * dist - rx * spread, p1y = beam.cy + fy * dist - ry * spread;
+    const p2x = beam.cx + fx * dist + rx * spread, p2y = beam.cy + fy * dist + ry * spread;
+    beamCone.setAttribute('points', `${beam.cx},${beam.cy} ${p1x},${p1y} ${p2x},${p2y}`);
     beamCone.style.display = '';
   } else {
     beamCone.style.display = 'none';
   }
 
-  items.forEach(it => {
-    const { w, h } = getDimPx(it);
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.setAttribute('class', 'furn' + (it.id === selectedId ? ' selected' : ''));
-    g.setAttribute('transform', `translate(${it.x}, ${it.y})`);
+  // Render floor items first, normal furniture next, and wall-mounted items (like AC) on top so they remain clickable above furniture
+  const renderOrder = [...placedItems].sort((a, b) => {
+    const da = getDef(a.id), db = getDef(b.id);
+    const ra = da?.isFloor ? 0 : (da?.isWallMount ? 2 : 1);
+    const rb = db?.isFloor ? 0 : (db?.isWallMount ? 2 : 1);
+    return ra - rb;
+  });
+
+  for (const it of renderOrder) {
+    const def = getDef(it.id);
+    if (!def) continue;
+    const w0 = def.wCm * SCALE;
+    const h0 = def.hCm * SCALE;
+    const rot = normRot(it.rot);
+    const issue = itemIssues.get(it.id);
+
+    const g = svgEl('g', {
+      class: 'furn'
+        + (it.id === selectedId ? ' selected' : '')
+        + (issue?.wallOut || issue?.doorHit ? ' has-error' : (issue?.overlaps?.length ? ' has-warn' : '')),
+      transform: `translate(${it.cx}, ${it.cy}) rotate(${rot})`,
+    });
     g.dataset.id = it.id;
 
-    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    rect.setAttribute('class', 'f-body');
-    rect.setAttribute('width', w);
-    rect.setAttribute('height', h);
-    rect.setAttribute('rx', it.id === 'sofa' ? 10 : 5);
-    rect.setAttribute('fill', it.fill);
-    rect.setAttribute('stroke', it.stroke);
-    rect.setAttribute('stroke-width', 2);
+    const rect = svgEl('rect', {
+      class: 'f-body',
+      x: -w0 / 2,
+      y: -h0 / 2,
+      width: w0,
+      height: h0,
+      rx: def.isFloor ? 10 : (def.id.startsWith('sofa') ? 10 : 5),
+      fill: def.fill,
+      stroke: def.stroke,
+      'stroke-width': 2,
+    });
+    if (def.isFloor) rect.setAttribute('stroke-dasharray', '6 4');
     g.appendChild(rect);
 
-    const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t1.setAttribute('x', w / 2);
-    t1.setAttribute('y', h / 2 - (h > 42 ? 4 : -3));
-    t1.setAttribute('text-anchor', 'middle');
-    t1.setAttribute('font-size', w < 60 ? '9' : '11');
-    t1.setAttribute('font-weight', '800');
-    t1.setAttribute('fill', it.text);
-    t1.textContent = it.label;
-    g.appendChild(t1);
+    appendFurnitureDetails(g, def, w0, h0);
 
-    if (h > 42) {
-      const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      t2.setAttribute('x', w / 2);
-      t2.setAttribute('y', h / 2 + 11);
-      t2.setAttribute('text-anchor', 'middle');
-      t2.setAttribute('font-size', '9');
-      t2.setAttribute('fill', it.text);
-      t2.setAttribute('opacity', '0.85');
-      t2.textContent = it.sub;
-      g.appendChild(t2);
+    // Keep text readable (never upside-down!) at any 0..359° rotation
+    const flipText = rot > 100 && rot < 260;
+    const textGroup = svgEl('g', {
+      transform: flipText ? 'rotate(180)' : '',
+      'pointer-events': 'none',
+    });
+
+    const t1 = svgEl('text', {
+      x: 0,
+      y: def.isFloor ? (-h0 / 2 + 18) : (h0 > 42 ? -4 : 3),
+      'text-anchor': 'middle',
+      'font-size': w0 < 62 ? '8.5' : (def.id === 'ac_wall' ? '9.5' : '11'),
+      'font-weight': '800',
+      fill: def.text,
+    });
+    t1.textContent = def.styleType === 'zone' ? `${def.label} (${def.wCm}×${def.hCm}cm)` : def.label;
+    textGroup.appendChild(t1);
+
+    if (h0 > 42 && !def.isFloor) {
+      const t2 = svgEl('text', {
+        x: 0,
+        y: 12,
+        'text-anchor': 'middle',
+        'font-size': '9.5',
+        fill: def.text,
+        opacity: '0.88',
+      });
+      t2.textContent = `${def.wCm}×${def.hCm}cm`;
+      textGroup.appendChild(t2);
     }
 
-    g.addEventListener('pointerdown', onPointerDown);
-    g.addEventListener('dblclick', (e) => { e.stopPropagation(); selectedId = it.id; rotateSelected(); });
-    layer.appendChild(g);
-  });
-  updateInfoBar();
+    if (issue?.doorHit || issue?.wallOut) {
+      const warnTag = svgEl('text', {
+        x: 0,
+        y: Math.min(h0 / 2 - 6, 27),
+        'text-anchor': 'middle',
+        'font-size': '9.5',
+        'font-weight': '900',
+        fill: '#fef08a',
+      });
+      warnTag.textContent = issue.doorHit ? '🚪 문 걸림!' : `⚠️ 벽 초과 -${issue.wallOverflowCm}cm`;
+      textGroup.appendChild(warnTag);
+    }
+    g.appendChild(textGroup);
+
+    g.addEventListener('pointerdown', onItemPointerDown);
+    (def.isFloor ? floorLayer : furnLayer).appendChild(g);
+  }
+
+  // Render floating 360° rotate handle on top of selected furniture
+  if (selectedId) {
+    const selItem = placedItems.find(p => p.id === selectedId);
+    const selDef = selItem ? getDef(selItem.id) : null;
+    if (selItem && selDef) renderRotateHandle(selItem, selDef);
+  }
+
+  updateTopUI(itemIssues, summaryIssues);
+  renderPalette(itemIssues);
+  refreshSlotButtons();
 }
 
 function svgPoint(evt) {
@@ -423,58 +1731,125 @@ function svgPoint(evt) {
   return pt.matrixTransform(svg.getScreenCTM().inverse());
 }
 
-function onPointerDown(e) {
+function onItemPointerDown(e) {
   e.stopPropagation();
   const id = e.currentTarget.dataset.id;
+  const now = performance.now();
+  // Reliable double-click / double-tap detection even across SVG re-renders
+  if (lastTap.id === id && (now - lastTap.time) < 340) {
+    lastTap = { id: null, time: 0 };
+    selectedId = id;
+    rotateItemBy(id, 90);
+    return;
+  }
   selectedId = id;
-  const it = items.find(i => i.id === id);
+  const it = placedItems.find(p => p.id === id);
   const p = svgPoint(e);
-  dragState = { id, offsetX: p.x - it.x, offsetY: p.y - it.y };
-  e.currentTarget.setPointerCapture(e.pointerId);
+  dragState = {
+    mode: 'move',
+    id,
+    pointerId: e.pointerId,
+    startX: p.x,
+    startY: p.y,
+    offsetX: p.x - it.cx,
+    offsetY: p.y - it.cy,
+    moved: false,
+  };
+  try { svg.setPointerCapture(e.pointerId); } catch {}
+  render();
+}
+
+function onRotateHandleDown(e, id, handleDir) {
+  e.stopPropagation();
+  selectedId = id;
+  const it = placedItems.find(p => p.id === id);
+  const p = svgPoint(e);
+  dragState = {
+    mode: 'rotate',
+    id,
+    pointerId: e.pointerId,
+    handleDir,
+    startX: p.x,
+    startY: p.y,
+    moved: false,
+  };
+  try { svg.setPointerCapture(e.pointerId); } catch {}
   render();
 }
 
 svg.addEventListener('pointermove', (e) => {
   if (!dragState) return;
-  const it = items.find(i => i.id === dragState.id);
+  const it = placedItems.find(p => p.id === dragState.id);
+  if (!it) return;
+  const def = getDef(it.id);
   const p = svgPoint(e);
-  let nx = p.x - dragState.offsetX;
-  let ny = p.y - dragState.offsetY;
+
+  if (Math.hypot(p.x - dragState.startX, p.y - dragState.startY) > 4) {
+    dragState.moved = true;
+  }
+
+  if (dragState.mode === 'rotate') {
+    if (!dragState.moved) return;
+    // Compute angle from furniture center to pointer (handleDir -1 = top handle, +1 = bottom flipped handle)
+    let deg = Math.atan2(p.y - it.cy, p.x - it.cx) * 180 / Math.PI + (dragState.handleDir === -1 ? 90 : -90);
+    deg = ((deg % 360) + 360) % 360;
+    const snap15 = document.getElementById('angleSnapToggle')?.checked || e.shiftKey;
+    if (snap15) {
+      deg = Math.round(deg / 15) * 15;
+    } else {
+      // Gentle ±3° magnet to cardinal angles (0, 90, 180, 270) for crisp wall alignment
+      for (const card of [0, 90, 180, 270, 360]) {
+        if (Math.abs(deg - card) <= 3) { deg = card; break; }
+      }
+    }
+    it.rot = normRot(deg);
+    clampToCanvas(it, def);
+    render();
+    return;
+  }
+
+  // Move mode
+  let ncx = p.x - dragState.offsetX;
+  let ncy = p.y - dragState.offsetY;
   if (document.getElementById('snapToggle').checked) {
     const step = 5 * SCALE;
-    nx = it.bounds.x + Math.round((nx - it.bounds.x) / step) * step;
-    ny = it.bounds.y + Math.round((ny - it.bounds.y) / step) * step;
+    const { bbW, bbH } = getAABBSizePx(def, it.rot);
+    const r = detectRoom({ cx: ncx, cy: ncy }) || ROOMS.main;
+    const left = r.x + Math.round(((ncx - bbW / 2) - r.x) / step) * step;
+    const top = r.y + Math.round(((ncy - bbH / 2) - r.y) / step) * step;
+    ncx = left + bbW / 2;
+    ncy = top + bbH / 2;
   }
-  it.x = nx;
-  it.y = ny;
-  clampItem(it);
+  it.cx = ncx;
+  it.cy = ncy;
+  clampToCanvas(it, def);
   render();
 });
 
-svg.addEventListener('pointerup', () => {
-  if (dragState) { dragState = null; saveState(); }
+svg.addEventListener('pointerup', (e) => {
+  if (!dragState) return;
+  const finished = dragState;
+  dragState = null;
+  try { svg.releasePointerCapture(e.pointerId); } catch {}
+  if (finished.mode === 'rotate' && !finished.moved) {
+    // Quick click/tap on the ↻ knob -> instant +90° rotation!
+    rotateItemBy(finished.id, 90);
+    return;
+  }
+  if (finished.mode === 'move' && !finished.moved) {
+    lastTap = { id: finished.id, time: performance.now() };
+  } else {
+    lastTap = { id: null, time: 0 };
+  }
+  saveState();
+  render();
 });
+
 svg.addEventListener('pointerdown', () => {
   selectedId = null;
+  lastTap = { id: null, time: 0 };
   render();
 });
-
-function rotateSelected() {
-  const it = items.find(i => i.id === selectedId);
-  if (!it) return;
-  it.rot = (it.rot + 90) % 360;
-  clampItem(it);
-  saveState();
-  render();
-}
-
-function applyPreset(name) {
-  cinemaMode = (name === 'cinema');
-  items = JSON.parse(JSON.stringify(PRESETS[name]));
-  selectedId = null;
-  saveState();
-  render();
-}
 
 function toggleCables() {
   const cl = document.getElementById('cableLayer');
@@ -484,13 +1859,15 @@ function toggleCables() {
   btn.textContent = hidden ? '🔌 배선 숨기기' : '🔌 배선 보기';
 }
 
-function resetLayout() {
-  localStorage.removeItem(STORE_KEY);
-  applyPreset('daily');
-}
-
 window.addEventListener('keydown', (e) => {
-  if ((e.key === 'r' || e.key === 'R') && selectedId) rotateSelected();
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  if (!selectedId) return;
+  if (e.key === 'r' || e.key === 'R') rotateSelectedBy(e.shiftKey ? -90 : 90);
+  else if (e.key === 'q' || e.key === 'Q') rotateSelectedBy(-90);
+  else if (e.key === '[') rotateSelectedBy(-15);
+  else if (e.key === ']') rotateSelectedBy(15);
+  else if (e.key === '0') resetSelectedAngle();
+  else if (e.key === 'Delete' || e.key === 'Backspace') removeSelectedToTray();
 });
 
 loadState();

@@ -298,12 +298,35 @@
   function resolveTabFromHash() {
     const raw = window.location.hash.replace(/^#/, '').trim();
     if (raw === 'interior-planb') return { tab: 'interior', section: 'planb' };
+    if (raw === 'moving-planb') return { tab: 'moving', section: 'moving-planb' };
     if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
     if (['wishlist-brands', 'wishlist-apparel', 'wishlist-general', 'wishlist-washing-guide'].includes(raw)) {
       return { tab: 'wishlist', section: raw };
     }
     if (CAMPING_SECTION_HASHES[raw]) return { tab: 'camping', section: raw };
     return { tab: null, section: null };
+  }
+
+  function getActiveMovingLayoutPlan() {
+    const lp = DATA.moving.layoutPlans;
+    const planBIds = lp?.planB?.enableIds || [];
+    if (!planBIds.length) return 'planA';
+    const onCount = planBIds.filter((id) => Boolean(state.moving[id]?.selected)).length;
+    if (onCount === planBIds.length) return 'planB';
+    if (onCount === 0) return 'planA';
+    return 'mixed';
+  }
+
+  function applyMovingLayoutPlan(key) {
+    const plan = DATA.moving.layoutPlans?.[key];
+    if (!plan) return;
+    for (const id of plan.enableIds || []) {
+      if (state.moving[id]) state.moving[id].selected = true;
+    }
+    for (const id of plan.disableIds || []) {
+      if (state.moving[id]) state.moving[id].selected = false;
+    }
+    persistBoard();
   }
 
   function getActiveWoodPlan() {
@@ -912,11 +935,12 @@
       </article>`;
     }
 
-    return `<article class="gear-card${isSelected ? ' is-selected' : ''}${isMujiActive ? ' is-muji-wood' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
+    const isMovingPlanB = item.planGroup === 'planB';
+    return `<article class="gear-card${isSelected ? ' is-selected' : ''}${isMujiActive ? ' is-muji-wood' : ''}${isMovingPlanB ? ' is-moving-planb' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
       ${mediaTileHtml({ img, alt: cardTitle, category: item.category, badge: store })}
       <div class="gear-body">
         <div class="gear-title" data-open-domain="moving" data-open-id="${esc(item.id)}">
-          <span>${esc(item.category)}${isMujiActive ? ' · ☀️ 플랜 B 밝은 나무' : ''}</span>
+          <span>${esc(item.category)}${isMujiActive ? ' · ☀️ 플랜 B 밝은 나무' : isMovingPlanB ? ' · ✨ 이사 플랜 B' : ''}</span>
           <strong title="${esc(cardTitle)}">${esc(cardTitle)}</strong>
         </div>
         <div class="status-row">
@@ -924,9 +948,11 @@
           ${
             mujiOpts.length
               ? `<span class="qty ${isMujiActive ? 'is-muji-pill' : ''}">${isMujiActive ? `밝은원목 ${mujiOpts.length}종` : `플랜B 밝은나무 ${mujiOpts.length}종`}</span>`
-              : item.options.length > 1
-                ? `<span class="qty">${item.options.length}옵션</span>`
-                : ''
+              : isMovingPlanB
+                ? `<span class="qty is-planb-pill">플랜B · ${item.options.length}후보</span>`
+                : item.options.length > 1
+                  ? `<span class="qty">${item.options.length}옵션</span>`
+                  : ''
           }
         </div>
         <div class="gear-meta">
@@ -1216,6 +1242,41 @@
   function renderMovingMain() {
     const f = filtersByTab.moving;
     const q = f.q.trim().toLowerCase();
+    const lp = DATA.moving.layoutPlans;
+    const layoutPlan = getActiveMovingLayoutPlan();
+
+    const layoutPlanBarHtml = lp
+      ? `<section class="moving-plan-bar" id="moving-planb" aria-label="이사 배치 플랜 전환">
+          <div class="moving-plan-copy">
+            <strong>🏠 이사 배치 플랜 A / B (작은방 퀸침실 · 큰방 거실·월넛옷장)</strong>
+            <p>${esc(layoutPlan === 'planB' ? lp.planB.summary : lp.planA.summary)}</p>
+          </div>
+          <div class="moving-plan-btns">
+            <button type="button" class="${layoutPlan === 'planA' ? 'is-active' : ''}" data-moving-layout-plan="planA">${esc(lp.planA.shortLabel)}</button>
+            <button type="button" class="is-planb ${layoutPlan === 'planB' ? 'is-active' : ''}" data-moving-layout-plan="planB">${esc(lp.planB.shortLabel)}</button>
+            <a class="moving-plan-link" href="${esc(layoutPlan === 'planB' ? lp.planB.floorplanUrl : lp.planA.floorplanUrl)}">📐 실측 평면도 ↗</a>
+          </div>
+        </section>${
+          layoutPlan === 'planB' && lp.planB?.highlights?.length
+            ? `<section class="moving-planb-brief" aria-label="이사 플랜 B 실측 요약">
+                <div class="moving-planb-brief-head">
+                  <h3>✨ 이사 플랜 B 핵심 정리 · 2026-12-27 실측 반영</h3>
+                  <a href="./real-floorplan-layout.html?preset=planB">모듈러 평면도(360° 회전 · 미닫이 토글) 열기 ↗</a>
+                </div>
+                <div class="moving-planb-grid">
+                  ${lp.planB.highlights
+                    .map(
+                      (h) => `<div class="moving-planb-point">
+                        <strong>${esc(h.title)}</strong>
+                        <p>${esc(h.desc)}</p>
+                      </div>`
+                    )
+                    .join('')}
+                </div>
+              </section>`
+            : ''
+        }`
+      : '';
 
     let list = movingItems.filter((item) => {
       const saved = state.moving[item.id];
@@ -1238,7 +1299,7 @@
     });
 
     if (!list.length) {
-      return '<div class="empty-box"><strong>표시할 이사 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
+      return `${layoutPlanBarHtml}<div class="empty-box"><strong>표시할 이사 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
     }
 
     const priceOf = (item) => {
@@ -1258,11 +1319,27 @@
         }
         return 0;
       });
-      return `<section class="section">
+      return `${layoutPlanBarHtml}<section class="section">
         <div class="section-head"><h2>이사 · 가전 · 생활</h2><p>${list.length}종 표시</p></div>
         <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
       </section>`;
     }
+
+    const planBList = list.filter((i) => i.planGroup === 'planB');
+    const regularList = list.filter((i) => i.planGroup !== 'planB');
+
+    const planBSection = planBList.length
+      ? (() => {
+          const selCnt = planBList.filter((i) => eligible(i) && state.moving[i.id].selected).length;
+          return `<section class="section" id="moving-planb-items">
+            <div class="section-head">
+              <h2>✨ 이사 플랜 B · 작은방 퀸침실 추가 품목</h2>
+              <p>${planBList.length}종 · ${selCnt}개 담김 · 무타공 미닫이 · 건조기 랙 · 160~200cm 월넛옷장</p>
+            </div>
+            <div class="gear-grid">${planBList.map(renderMovingCard).join('')}</div>
+          </section>`;
+        })()
+      : '';
 
     const waves = [
       { id: 'wave1', title: '1차 구매 · 핵심 가전 · 드레스룸', sub: '입주 1~2주 전' },
@@ -1270,9 +1347,9 @@
       { id: 'owned', title: '보유 · 가족 지원', sub: '예산 제외·확인' },
     ];
 
-    return waves
+    const waveSections = waves
       .map((w) => {
-        const items = list.filter((i) => i.purchaseWave === w.id);
+        const items = regularList.filter((i) => i.purchaseWave === w.id);
         if (!items.length) return '';
         const selectedCnt = items.filter((i) => eligible(i) && state.moving[i.id].selected).length;
         return `<section class="section" id="moving-${w.id}">
@@ -1284,6 +1361,10 @@
         </section>`;
       })
       .join('');
+
+    return layoutPlan === 'planB'
+      ? `${layoutPlanBarHtml}${planBSection}${waveSections}`
+      : `${layoutPlanBarHtml}${waveSections}${planBSection}`;
   }
 
   function renderInteriorMain() {
@@ -2069,7 +2150,15 @@
                     <button type="button" class="${wp === 'planB' ? 'primary' : ''}" data-moving-preset="planB" title="나무 가구 4종만 밝은 나무(무지 스타일)로 전환">☀️ 밝은나무 4종</button>
                   </div>`;
                 })()
-              : ''
+              : DATA.moving.layoutPlans && !isInterior
+                ? (() => {
+                    const lp = getActiveMovingLayoutPlan();
+                    return `<div class="panel-actions" style="margin-top:10px;">
+                      <button type="button" class="${lp === 'planA' ? 'primary' : ''}" data-moving-layout-plan="planA" title="기존 배치 (큰방 침실 · 작은방 드레스룸)">🏠 플랜 A</button>
+                      <button type="button" class="${lp === 'planB' ? 'primary' : ''}" data-moving-layout-plan="planB" title="작은방 퀸침실 · 무타공 미닫이 · 건조기 랙 · 160~200cm 월넛옷장">✨ 플랜 B</button>
+                    </div>`;
+                  })()
+                : ''
           }
           <div class="grand-mini">
             <span>전체 선택 (${grand.totalCount}종)</span>
@@ -2640,7 +2729,11 @@
                       .map((o) => {
                         const oImg = o.imageUrl || item.imageUrl || '';
                         const oStore = o.preferredStore || item.purchaseChannel || '';
-                        const oBadge = o.theme === 'muji' ? '☀️ 플랜 B · 밝은 나무' : '🌙 플랜 A · 기존';
+                        const oBadge = item.planGroup === 'planB'
+                          ? '✨ 이사 플랜 B'
+                          : o.theme === 'muji'
+                            ? '☀️ 플랜 B · 밝은 나무'
+                            : '🌙 플랜 A · 기존';
                         const oShip = o.shippingMin === 0 && o.shippingMax === 0 ? '무료배송' : `배송 +${compactKrw(o.shippingMin || 0)}`;
                         return `<button type="button" class="opt-thumb-card${o.id === opt.id ? ' is-active' : ''}${o.theme === 'muji' ? ' is-muji' : ''}" data-pick-moving-opt="${esc(item.id)}" data-pick-opt-id="${esc(o.id)}">
                           ${oImg ? `<img src="${esc(oImg)}" alt="${esc(o.cardLabel || o.name)}" loading="lazy" />` : '<div class="opt-thumb-empty"></div>'}
@@ -3323,6 +3416,19 @@
       return;
     }
 
+    // Moving Layout Plan switcher (Plan A existing vs Plan B small-room Queen + walnut wide wardrobe)
+    const layoutPlanBtn = e.target.closest('[data-moving-layout-plan]');
+    if (layoutPlanBtn) {
+      const key = layoutPlanBtn.dataset.movingLayoutPlan;
+      const plan = DATA.moving.layoutPlans?.[key];
+      if (plan) {
+        applyMovingLayoutPlan(key);
+        renderAll();
+        flashAsideToast(`${plan.label}(으)로 전환했어요!`);
+      }
+      return;
+    }
+
     // Moving / Interior Theme Preset switcher (Plan A Walnut vs Plan B MUJI Natural — 4 wood items only)
     const presetBtn = e.target.closest('[data-moving-preset]');
     if (presetBtn) {
@@ -3638,9 +3744,10 @@
   window.addEventListener('hashchange', () => {
     const info = resolveTabFromHash();
     if (info.section === 'planb') applyWoodPresetKey('planB');
+    if (info.section === 'moving-planb') applyMovingLayoutPlan('planB');
     if (info.tab && info.tab !== state.activeTab) {
       setActiveTab(info.tab, { updateHash: false });
-    } else if (info.section === 'planb') {
+    } else if (info.section === 'planb' || info.section === 'moving-planb') {
       renderAll();
     }
     if (info.section && info.section !== 'planb') {
@@ -3653,6 +3760,7 @@
   // =========================================================================
   const initHash = resolveTabFromHash();
   if (initHash.section === 'planb') applyWoodPresetKey('planB');
+  if (initHash.section === 'moving-planb') applyMovingLayoutPlan('planB');
   syncControlsForTab(state.activeTab);
   renderAll();
   if (initHash.section && initHash.section !== 'planb') {

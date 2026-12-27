@@ -1,13 +1,12 @@
-// Generated lossless unified dataset for ZZEE Home Board (2026-12-26)
-// Sources: 20261201-moving-plan, kitchen-setup, 20260728-zzee-wishlist, verified sourcing batches
+// Generated lossless unified dataset for ZZEE Home Board (2026-12-27)
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "title": "이사 · 인테리어 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
-    "asOf": "2026-12-23",
-    "priceAsOf": "2026-12-23 최신화: Type B-1 월넛 서랍·책상 확정 · 바오트 1~1.5인 소파(120cm · 25.4~26.9만) 확정 · 에이스침대 CA LQ 확정 · 킨토 카코미 1.2L 확정",
+    "asOf": "2026-12-27",
+    "priceAsOf": "2026-12-27 최신화: 이사 플랜 B(작은방 퀸침실·무타공 미닫이·건조기 하부오픈 랙·160~200cm 월넛/티크 옷장·모듈러 평면도) 반영 + Type B-1 월넛/소프트 오크 유지",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -5544,6 +5543,603 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "boardTab": "interior"
+      },
+      {
+        "id": "planb-nodrill-sliding-door",
+        "boardTab": "moving",
+        "planGroup": "planB",
+        "category": "시공·배치",
+        "label": "[플랜B] 작은방 무타공 미닫이 · 접이식 문 (기존 문짝 보관)",
+        "kind": "candidate",
+        "selected": false,
+        "options": [
+          {
+            "id": "useus-brown-nodrill",
+            "name": "우스어스 무타공 자바라 슬라이딩 도어 · 브라운 (월넛 톤 매칭 · 무배)",
+            "priceMin": 98900,
+            "priceMax": 98900,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 라이브 검증(2026-12-27): 98,900원 무료배송 (★4.8 · 리뷰 45 · 화이트/그레이/브라운). 전월세 원상복구 100% 무타공.",
+            "dimensions": "주문 시 문틀 내경 가로×높이(mm) 필수 기재 · 접힘 두께 ~10~15cm",
+            "deliveryTime": "해외배송 약 1~2주 (오늘의집 구매대행)",
+            "unattendedDelivery": "부재중 문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3717640",
+            "buyUrl": "https://store.ohou.se/goods/3717640",
+            "buyLinkLabel": "오늘의집 우스어스 브라운",
+            "imageUrl": "./assets/moving/planb_door_brown.jpg",
+            "imageExact": true,
+            "checks": [
+              "기존 작은방 문짝만 경첩 나사를 풀어 창고에 보관하고, 문틀 안쪽에 타공 없이 접착/압착 레일로 10분 설치.",
+              "방문 바깥이 현관문이라 바깥 슬라이딩 불가 → 문틀 안쪽 접이식/안쪽 행거 슬라이딩이 구조상 정답.",
+              "완벽 방음은 여닫이보다 약하나 시선 차단·냉난방 분리·가로 퀸 침대 간섭 해결에 최적."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 우스어스 브라운 (98,900원 무배)",
+                "url": "https://store.ohou.se/goods/3717640"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 우스어스",
+                "url": "https://store.ohou.se/goods/3717640",
+                "price": 98900,
+                "shipping": 0,
+                "delivered": 98900,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · 브라운",
+                "checkedAt": "2026-12-27",
+                "conditions": "무료배송 · 해외배송 · 주문 시 문틀 내경(mm) 기재 필수."
+              }
+            ],
+            "timingShort": "1~2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "housecover-nodrill-82x203",
+            "name": "하우스코버 벽면 무타공 자바라 홀딩도어 (82×203cm · 국내발송)",
+            "priceMin": 86900,
+            "priceMax": 86900,
+            "shippingMin": 0,
+            "shippingMax": 3000,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 86,900원 (★4.6 · 리뷰 14 · 화이트/그레이). 규격 82×203cm가 일반 방문틀(~75~80×200)에 바로 맞음.",
+            "dimensions": "가로 82cm × 세로 203cm (화이트 / 그레이)",
+            "deliveryTime": "국내 택배 1~3일 (평일 12시 마감)",
+            "unattendedDelivery": "부재중 문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3349574",
+            "buyUrl": "https://store.ohou.se/goods/3349574",
+            "buyLinkLabel": "오늘의집 하우스코버",
+            "imageUrl": "./assets/moving/planb_door_gray.jpg",
+            "imageExact": true,
+            "checks": [
+              "국내 발송이라 교환·반품 및 빠른 수령이 장점.",
+              "문틀 내경이 82×203cm 이내인지 줄자 확인 후 주문."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 하우스코버 (86,900원)",
+                "url": "https://store.ohou.se/goods/3349574"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 하우스코버",
+                "url": "https://store.ohou.se/goods/3349574",
+                "price": 86900,
+                "shipping": 0,
+                "delivered": 86900,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · 국내발송",
+                "checkedAt": "2026-12-27",
+                "conditions": "조건부 무료배송 · 화이트/그레이 82×203cm."
+              }
+            ],
+            "timingShort": "3~5일 전",
+            "delivShort": "1~3일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "aliexpress-honeycomb-nodrill",
+            "name": "알리익스프레스 알루미늄 벌집(허니콤) · PVC 무타공 접이식 문 (초가성비 직구)",
+            "priceMin": 29780,
+            "priceMax": 68300,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "알리익스프레스 2026-12-27 확인: 벌집 알루미늄 29,780원~ / PVC 37,600원~ / 맞춤형 68,300원~ (150달러 미만 관세 면제).",
+            "dimensions": "판매자 채팅으로 문틀 내경 가로×높이(mm) 맞춤 제작",
+            "deliveryTime": "해외직구 약 1~2주",
+            "unattendedDelivery": "부재중 문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "알리익스프레스",
+            "preferredUrl": "https://ko.aliexpress.com/item/1005010552202605.html",
+            "buyUrl": "https://ko.aliexpress.com/item/1005010552202605.html",
+            "buyLinkLabel": "알리 벌집 무타공 문",
+            "imageUrl": "./assets/moving/planb_door_gray.jpg",
+            "imageExact": false,
+            "checks": [
+              "오늘의집 9~21만 원 무타공 중문과 유사 구조로 최저가(3~7만 원대).",
+              "주문 직후 판매자 채팅으로 정확한 문틀 내경(mm) 전달 필수."
+            ],
+            "links": [
+              {
+                "label": "알리 벌집 알루미늄 무타공 문 (29,780원~)",
+                "url": "https://ko.aliexpress.com/item/1005010552202605.html"
+              },
+              {
+                "label": "알리 PVC 무타공 접이식 문 (37,600원~)",
+                "url": "https://ko.aliexpress.com/item/1005013878038260.html"
+              },
+              {
+                "label": "알리 맞춤형 무타공 슬라이딩 문 (68,300원~)",
+                "url": "https://ko.aliexpress.com/item/1005013701142620.html"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "알리익스프레스",
+                "url": "https://ko.aliexpress.com/item/1005010552202605.html",
+                "price": 29780,
+                "shipping": 0,
+                "delivered": 29780,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · 면세권",
+                "checkedAt": "2026-12-27",
+                "conditions": "사이즈별 옵션가 상이(3~7만 원대) · 개인통관부호 필요."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "zipnzone-nodrill-premium",
+            "name": "집앤존 무타공 슬라이딩 중문 간이문 (암막·고급 프레임)",
+            "priceMin": 212500,
+            "priceMax": 212500,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 212,500원 무료배송 (★5.0 · 편개/양개 · 일반/암막 그레이·베이지).",
+            "dimensions": "문틀 내경(가로×세로) 맞춤 제작",
+            "deliveryTime": "맞춤 제작 1~2주",
+            "unattendedDelivery": "부재중 문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/4206733",
+            "buyUrl": "https://store.ohou.se/goods/4206733",
+            "buyLinkLabel": "오늘의집 집앤존",
+            "imageUrl": "./assets/moving/planb_door_gray.jpg",
+            "imageExact": false,
+            "checks": [
+              "일반 자바라보다 프레임이 단단하고 암막·냉난방 차단력이 우수.",
+              "기존 문짝 재사용 상부 행거레일 타공 시공(셀프 5~13만 / 기사 25~40만) 대안으로 타공 없이 깔끔한 마감 원할 때 추천."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 집앤존 무타공 중문 (212,500원 무배)",
+                "url": "https://store.ohou.se/goods/4206733"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 집앤존",
+                "url": "https://store.ohou.se/goods/4206733",
+                "price": 212500,
+                "shipping": 0,
+                "delivered": 212500,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · ★5.0",
+                "checkedAt": "2026-12-27",
+                "conditions": "무료배송 · 문틀 내경 입력 필수."
+              }
+            ],
+            "timingShort": "1~2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "문앞 수령 O"
+          }
+        ],
+        "defaultOption": "useus-brown-nodrill",
+        "notes": "작은방(240×210cm) 가로 퀸 배치의 핵심 열쇠! 문지방이 없어 기존 문짝만 떼어 창고에 보관하고 무타공 접이식·슬라이딩 문을 끼우면 전·월세 원상복구 100% + 헤드형 Q(216cm)까지 발끝 15cm 여유로 진입 가능(단, 입주 전 '윗벽~문틀 상단 거리 ≥145~150cm' 실측 권장).",
+        "budgetRole": "planB",
+        "purchaseChannel": "오늘의집",
+        "deliveryTime": "1~2주 (국내발송 옵션 1~3일)",
+        "unattendedDelivery": "부재중 문앞 수령 가능",
+        "unattendedType": "parcel",
+        "orderTiming": "d7",
+        "orderTimingLabel": "입주 실측 직후 주문",
+        "purchaseWave": "wave1",
+        "timingShort": "실측 후",
+        "delivShort": "3일~2주",
+        "unattShort": "문앞 수령 O"
+      },
+      {
+        "id": "planb-dryer-open-rack",
+        "boardTab": "moving",
+        "planGroup": "planB",
+        "category": "드레스룸",
+        "label": "[플랜B] 미닉스 건조기 하부오픈 철제 랙 (침대 하단 서랍 개방용)",
+        "kind": "candidate",
+        "selected": false,
+        "options": [
+          {
+            "id": "homedunthouse-minix-600x500",
+            "name": "홈던트하우스 미니 건조기 철제선반 (600×500 · 단당 80kg+ · 무배)",
+            "priceMin": 66500,
+            "priceMax": 66500,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 라이브 검증(2026-12-27): 66,500원 무료배송 (★4.8 · 리뷰 50 · 무볼트 철제 랙).",
+            "dimensions": "가로 600 × 깊이 500mm (1단 선반을 H45~50cm에 배치해 하부 오픈)",
+            "deliveryTime": "1~3영업일 (평일 11시 마감)",
+            "unattendedDelivery": "부재중 문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3018779",
+            "buyUrl": "https://store.ohou.se/goods/3018779",
+            "buyLinkLabel": "오늘의집 홈던트하우스 랙",
+            "imageUrl": "./assets/moving/planb_rack_minix.jpg",
+            "imageExact": true,
+            "checks": [
+              "작은방 우하단 창문·⚡2구 콘센트 앞(60cm 통로)에 두고 1단 선반을 H45~50cm에 올려 침대 하단 서랍이 아래로 쏙 열리게 세팅.",
+              "⚠️ 서랍 1칸 폭이 55cm를 넘으면 600폭 기둥 내경(53~55cm)에 걸릴 수 있으므로, 서랍 경계에 맞추거나 700~800×500 규격 선택 필수!",
+              "앞쪽 하단 보강바는 생략하고 뒤쪽 벽면 전도방지 브라켓으로 고정하면 건조기 진동(~20kg)에도 안정적."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 홈던트하우스 건조기 철제선반 (66,500원 무배)",
+                "url": "https://store.ohou.se/goods/3018779"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 홈던트하우스",
+                "url": "https://store.ohou.se/goods/3018779",
+                "price": 66500,
+                "shipping": 0,
+                "delivered": 66500,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · ★4.8",
+                "checkedAt": "2026-12-27",
+                "conditions": "무료배송 · 단당 하중 80kg+ 무볼트 조립."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "1~3일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "speedrack-woodtop-600x500",
+            "name": "스피드랙 홈던트하우스 미니 건조기 선반 (우드코팅합판 · 600~800×500 확장 가능)",
+            "priceMin": 90300,
+            "priceMax": 90300,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 90,300원 무료배송 (★4.9 · 리뷰 46 · 우드 양면코팅합판). 서랍 폭 >55cm면 스피드랙 공식몰 700/800×500 권장.",
+            "dimensions": "가로 600(또는 공식몰 700/800) × 깊이 500mm · 단당 80~120kg",
+            "deliveryTime": "1~3영업일 (평일 12시 마감)",
+            "unattendedDelivery": "부재중 문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3025499",
+            "buyUrl": "https://store.ohou.se/goods/3025499",
+            "buyLinkLabel": "오늘의집 스피드랙 선반",
+            "imageUrl": "./assets/moving/planb_rack_speed.jpg",
+            "imageExact": true,
+            "checks": [
+              "우드 양면코팅합판 옵션으로 침실 우드톤과 자연스럽게 어우러짐.",
+              "미닉스 건조기(54×42cm · ~20kg) 허리 높이 거치 + 창문 바로 앞 최단 배기 동선."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 스피드랙 미니건조기 선반 (90,300원 무배)",
+                "url": "https://store.ohou.se/goods/3025499"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 스피드랙",
+                "url": "https://store.ohou.se/goods/3025499",
+                "price": 90300,
+                "shipping": 0,
+                "delivered": 90300,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · ★4.9",
+                "checkedAt": "2026-12-27",
+                "conditions": "무료배송 · 우드코팅합판 옵션."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "1~3일",
+            "unattShort": "문앞 수령 O"
+          }
+        ],
+        "defaultOption": "homedunthouse-minix-600x500",
+        "notes": "작은방 우하단 창문·⚡2구 앞 미닉스 건조기 자리에 H45~50cm 하부오픈 스틸 랙을 세워, 건조기는 허리 높이로 올리고 아래쪽 침대 하단 서랍을 막힘없이 열 수 있게 만드는 핵심 모듈.",
+        "budgetRole": "planB",
+        "purchaseChannel": "오늘의집",
+        "deliveryTime": "1~3영업일",
+        "unattendedDelivery": "부재중 문앞 수령 가능",
+        "unattendedType": "parcel",
+        "orderTiming": "d3",
+        "orderTimingLabel": "입주 3일 전 주문",
+        "purchaseWave": "wave1",
+        "timingShort": "3일 전",
+        "delivShort": "1~3일",
+        "unattShort": "문앞 수령 O"
+      },
+      {
+        "id": "planb-walnut-wide-wardrobe",
+        "boardTab": "moving",
+        "planGroup": "planB",
+        "category": "생활가구",
+        "label": "[플랜B] 큰방 오마르 자리 월넛·티크 와이드 옷장 (160~200cm · ≤40만)",
+        "kind": "candidate",
+        "selected": false,
+        "options": [
+          {
+            "id": "englander-merbau-800x2",
+            "name": "잉글랜더 패런트 멀바우 800 × 2통 (161.6×56×197cm · 진한 브라운우드 · 가성비 1위)",
+            "priceMin": 199800,
+            "priceMax": 219800,
+            "shippingMin": 60000,
+            "shippingMax": 60000,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 라이브 검증(2026-12-27): 쿠폰가 99,900원(정가특가 109,900원) × 2통 + 착불 30,000원 × 2 = 총 259,800~279,800원 (★4.4 · 리뷰 239 · 3통 242cm 시 ~39만).",
+            "dimensions": "1통 80.8 × 56 × H197cm → 2통 161.6 × 56 × H197cm (여닫이 문폭 40cm)",
+            "deliveryTime": "업체직접배송 약 1~2.5주 (12/27 기준 1/13 이내)",
+            "unattendedDelivery": "해피콜 시 비번·배치 위치 협의 가능",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/523531",
+            "buyUrl": "https://store.ohou.se/goods/523531",
+            "buyLinkLabel": "오늘의집 잉글랜더 멀바우",
+            "imageUrl": "./assets/moving/planb_ward_merbau.jpg",
+            "imageExact": true,
+            "checks": [
+              "블랙브라운이 아닌 따뜻한 진한 브라운 우드(멀바우)로 제나·워킷 월넛과 톤 매칭 우수.",
+              "깊이 56cm + 높이 197cm로 겨울 패딩·롱코트 정방향 수납 완벽.",
+              "큰방 윗벽 우측 앞이 75~100cm 비어 있어 40cm 여닫이문 열어도 간섭 0건!"
+            ],
+            "links": [
+              {
+                "label": "오늘의집 잉글랜더 패런트 멀바우 800 (쿠폰 99,900원/통)",
+                "url": "https://store.ohou.se/goods/523531"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 잉글랜더",
+                "url": "https://store.ohou.se/goods/523531",
+                "price": 199800,
+                "shipping": 60000,
+                "delivered": 259800,
+                "verified": true,
+                "statusLabel": "2026-12-27 라이브 확인 · 2통 162cm",
+                "checkedAt": "2026-12-27",
+                "conditions": "2통 기준 쿠폰가 199,800원 + 착불 배송비 60,000원(개당 3만)."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2.5주",
+            "unattShort": "해피콜 협의"
+          },
+          {
+            "id": "coupang-teak-sliding-140-160",
+            "name": "고르고고른 티크·월넛 3도어 슬라이딩 옷장 (140×45×180 / 160×45×180 · 해외직구)",
+            "priceMin": 353100,
+            "priceMax": 428800,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "쿠팡 라이브 확인(2026-12-27): 140cm 353,100원(동일 계열 특가 239,560원) / 3도어 티크 160cm 428,800원 무료배송.",
+            "dimensions": "140 × 45 × H180cm 또는 160 × 45 × H180cm (슬림 깊이 45cm)",
+            "deliveryTime": "해외배송 약 2~3주 (직접 조립)",
+            "unattendedDelivery": "부재중 문앞/화물 수령 협의",
+            "unattendedType": "call",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/9790743132",
+            "buyUrl": "https://www.coupang.com/vp/products/9790743132",
+            "buyLinkLabel": "쿠팡 티크 슬라이딩",
+            "imageUrl": "./assets/moving/planb_ward_beloin.jpg",
+            "imageExact": false,
+            "checks": [
+              "40만 원대 유일한 티크·월넛 와이드 슬라이딩 완제품.",
+              "⚠️ 깊이 45cm 슬림형이라 두꺼운 겨울 패딩·코트는 정방향 옷걸이가 빡빡할 수 있음 + 해외배송(관부가세 포함 여부 문의 필수)."
+            ],
+            "links": [
+              {
+                "label": "쿠팡 티크·월넛 슬라이딩 140/160 (35.3~42.8만 무배)",
+                "url": "https://www.coupang.com/vp/products/9790743132"
+              },
+              {
+                "label": "쿠팡 월넛 슬라이딩 140 특가 (23.9만 무배)",
+                "url": "https://www.coupang.com/vp/products/8981286347"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 (해외직구)",
+                "url": "https://www.coupang.com/vp/products/9790743132",
+                "price": 353100,
+                "shipping": 0,
+                "delivered": 353100,
+                "verified": true,
+                "statusLabel": "2026-12-27 확인 · 슬림 D45cm",
+                "checkedAt": "2026-12-27",
+                "conditions": "140cm 353,100원 / 160cm 티크 428,800원 무료배송 · 해외직구."
+              }
+            ],
+            "timingShort": "3주 전",
+            "delivShort": "2~3주",
+            "unattShort": "화물 협의"
+          },
+          {
+            "id": "sangdo-walnut-2000-curtain",
+            "name": "상도가구 모던하임 월넛 시스템행거 (1600 / 2000) + 미니멀 커튼 레일",
+            "priceMin": 180000,
+            "priceMax": 330000,
+            "shippingMin": 20000,
+            "shippingMax": 30000,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "쿠팡 라이브 확인(2026-12-27): 1600 월넛 129,010원(리뷰 155) / 2000 월넛(거울포함) 248,320원 + 착불 + 커튼레일 3~5만.",
+            "dimensions": "가로 160cm 또는 200cm × 깊이 ~45~50cm (월넛 선반 + 블랙 프레임)",
+            "deliveryTime": "업체직접배송 약 1주",
+            "unattendedDelivery": "부재중 수령 협의",
+            "unattendedType": "call",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/6467777163",
+            "buyUrl": "https://www.coupang.com/vp/products/6467777163",
+            "buyLinkLabel": "쿠팡 모던하임 월넛 2000",
+            "imageUrl": "./assets/moving/planb_ward_merbau.jpg",
+            "imageExact": false,
+            "checks": [
+              "기존 오마르(186cm)의 가장 직관적인 월넛 풀폭(160~200cm) 업그레이드.",
+              "앞쪽에 무타공 천장 레일 + 미니멀 린넨/암막 커튼만 달면 문 열림 공간 0cm + 깔끔한 마감."
+            ],
+            "links": [
+              {
+                "label": "쿠팡 상도가구 모던하임 월넛 1600 (129,010원)",
+                "url": "https://www.coupang.com/vp/products/9695137486"
+              },
+              {
+                "label": "쿠팡 상도가구 모던하임 월넛 2000 거울형 (248,320원)",
+                "url": "https://www.coupang.com/vp/products/6467777163"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 / 상도가구",
+                "url": "https://www.coupang.com/vp/products/6467777163",
+                "price": 248320,
+                "shipping": 25000,
+                "delivered": 273320,
+                "verified": true,
+                "statusLabel": "2026-12-27 확인 · 2000 월넛",
+                "checkedAt": "2026-12-27",
+                "conditions": "1600 129,010원 / 2000 248,320원 + 착불 배송 + 커튼 별도."
+              }
+            ],
+            "timingShort": "1주 전",
+            "delivShort": "5~7일",
+            "unattShort": "화물 협의"
+          },
+          {
+            "id": "kr-1600-sliding-walnut-film",
+            "name": "국산 1600 화이트 슬라이딩 (아씨방 1600 등) + 도어 2짝 월넛 시트지 셀프",
+            "priceMin": 230000,
+            "priceMax": 300000,
+            "shippingMin": 60000,
+            "shippingMax": 60000,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 아씨방 1600 (199,000원~ · ★4.5 리뷰 1,197) + 착불배송 + 월넛 인테리어 필름 2~3만 = 총 29~36만 원.",
+            "dimensions": "가로 160 × 깊이 60 × H200cm (국내 제작 정상 깊이 60cm)",
+            "deliveryTime": "화물 직배송 1~2주",
+            "unattendedDelivery": "해피콜 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/363639",
+            "buyUrl": "https://store.ohou.se/goods/363639",
+            "buyLinkLabel": "오늘의집 아씨방 1600",
+            "imageUrl": "./assets/moving/planb_ward_beloin.jpg",
+            "imageExact": false,
+            "checks": [
+              "40만 원 이하로 '160cm 풀폭 + 깊이 60cm + 진짜 슬라이딩 + 원하는 진한 월넛 색감' 4가지를 모두 잡는 유일한 조합.",
+              "슬라이딩 문짝이 완전 평면이라 시트지 부착 난이도가 낮음."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 아씨방 모던 빅 슬라이딩 1600 (199,000원~)",
+                "url": "https://store.ohou.se/goods/363639"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 아씨방가구",
+                "url": "https://store.ohou.se/goods/363639",
+                "price": 230000,
+                "shipping": 60000,
+                "delivered": 290000,
+                "verified": true,
+                "statusLabel": "2026-12-27 확인 · 필름 셀프 조합",
+                "checkedAt": "2026-12-27",
+                "conditions": "1600 옵션가 + 착불 배송 + 월넛 시트지(2~3만) 별도."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
+          {
+            "id": "marketb-beloin-150-walnut",
+            "name": "마켓비 벨로인 슬라이딩 2문 150195 · 브라운월넛베니어 (예산 확장 시 미니멀 1위)",
+            "priceMin": 549000,
+            "priceMax": 549000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-27",
+            "priceNote": "오늘의집 549,000원 무료배송 (★4.3 · 리뷰 396 · DIY 88kg / 설치비 별도). 당근 중고 25~35만 매물도 인기.",
+            "dimensions": "가로 150 × 깊이 59 × H195cm (손잡이 돌출 없는 극미니멀 플랫 2문)",
+            "deliveryTime": "3~7영업일",
+            "unattendedDelivery": "화물 배송 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/306914",
+            "buyUrl": "https://store.ohou.se/goods/306914",
+            "buyLinkLabel": "오늘의집 마켓비 벨로인 150",
+            "imageUrl": "./assets/moving/planb_ward_beloin.jpg",
+            "imageExact": true,
+            "checks": [
+              "예산을 55만 원대로 늘리거나 당근 중고로 구할 경우 가장 미니멀한 브라운월넛 슬라이딩 완제품.",
+              "깊이 59cm + 높이 195cm로 롱코트·겨울 패딩 완벽 수납."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 마켓비 벨로인 150 브라운월넛 (549,000원 무배)",
+                "url": "https://store.ohou.se/goods/306914"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 마켓비",
+                "url": "https://store.ohou.se/goods/306914",
+                "price": 549000,
+                "shipping": 0,
+                "delivered": 549000,
+                "verified": true,
+                "statusLabel": "2026-12-27 확인 · 브라운월넛",
+                "checkedAt": "2026-12-27",
+                "conditions": "무료배송 · DIY 자가조립(설치 신청 별도)."
+              }
+            ],
+            "timingShort": "1주 전",
+            "delivShort": "3~7일",
+            "unattShort": "화물 협의"
+          }
+        ],
+        "defaultOption": "englander-merbau-800x2",
+        "notes": "큰방 윗벽 우측 오마르(186×50cm) 자리 대체용 160~200cm 진한 우드(멀바우·티크·월넛) 옷장 5안 비교. 예산 40만 이하 가성비 1순위는 잉글랜더 패런트 멀바우 800×2통(162×56×197 · 배송포함 ~26~28만), 무조건 슬라이딩이면 티크 140/160(D45cm) 또는 국산 1600+월넛필름, 예산 확장 시 마켓비 벨로인 150.",
+        "budgetRole": "planB",
+        "purchaseChannel": "오늘의집",
+        "deliveryTime": "1~2.5주",
+        "unattendedDelivery": "해피콜 시 비번·배치 협의 가능",
+        "unattendedType": "call",
+        "orderTiming": "d14",
+        "orderTimingLabel": "입주 2주 전 주문",
+        "purchaseWave": "wave1",
+        "timingShort": "2주 전",
+        "delivShort": "1~2.5주",
+        "unattShort": "해피콜 협의"
       }
     ],
     "priceVerification": "판매 페이지 표시가; 결제창·전시장 최저 보장 없음",
@@ -5583,6 +6179,50 @@ window.ZZEE_HOME_DATA = {
           "bed-frame": "hapos-unity-q-rail-oak",
           "storage-bench": "englander-dandy-lift-1200-oak"
         }
+      }
+    },
+    "layoutPlans": {
+      "planA": {
+        "label": "플랜 A · 기존 배치 (큰방 침실 · 작은방 드레스룸)",
+        "shortLabel": "🏠 플랜 A · 기존 배치",
+        "summary": "큰방에 Q 침대 + 책상 + 소파, 작은방에 OMAR 드레스룸 + 미닉스 건조기 배치 (기존 방문 유지).",
+        "floorplanUrl": "./real-floorplan-layout.html?preset=daily",
+        "enableIds": [],
+        "disableIds": [
+          "planb-nodrill-sliding-door",
+          "planb-dryer-open-rack",
+          "planb-walnut-wide-wardrobe"
+        ]
+      },
+      "planB": {
+        "label": "플랜 B · 작은방 퀸침실 + 큰방 거실·월넛옷장",
+        "shortLabel": "✨ 플랜 B · 작은방 퀸침실",
+        "summary": "작은방(240×210)에 퀸 침대 가로 배치 + 무타공 미닫이문 + 우하단 건조기 하부오픈 랙(침대 서랍 개방), 큰방(375×350)은 거실·책상·160~200cm 월넛/멀바우 옷장 + 좌하단 벽걸이 에어컨.",
+        "floorplanUrl": "./real-floorplan-layout.html?preset=planB",
+        "enableIds": [
+          "planb-nodrill-sliding-door",
+          "planb-dryer-open-rack",
+          "planb-walnut-wide-wardrobe"
+        ],
+        "disableIds": [],
+        "highlights": [
+          {
+            "title": "작은방 퀸 침실 (240×210cm)",
+            "desc": "무타공 미닫이(안쪽 ~8cm) 적용 시 무헤드 Q(200cm) 발끝 31cm · 헤드형 Q(216cm) 발끝 15cm 여유 + 아래쪽 60cm 통로 확보. (입주 전 '윗벽~문틀 상단 ≥145~150cm' 실측 권장)"
+          },
+          {
+            "title": "미닉스 건조기 하부오픈 랙",
+            "desc": "작은방 우하단 창문·⚡2구 앞 60cm 통로에 H45~50cm 오픈 철제랙(66,500~90,300원) 배치 → 건조기는 허리 높이, 아래로 침대 하단 서랍 개방!"
+          },
+          {
+            "title": "큰방 160~200cm 월넛·티크 옷장 (≤40만)",
+            "desc": "오마르(186cm) 자리에 멀바우 800×2통(162×56 · ~26~28만) / 티크 슬라이딩 140~160(D45 · 24~42.8만) / 월넛 시스템 2000+커튼(~30만) / 1600+월넛필름 비교."
+          },
+          {
+            "title": "실측 평면도 모듈러 업그레이드",
+            "desc": "전 가구 360° 자유 회전 핸들 · 붙박이장/임의공간 실시간 cm 리사이즈 · 바오트 2P(160×100) · 좌하단 이동식 벽걸이 에어컨 반영."
+          }
+        ]
       }
     }
   },
@@ -10050,7 +10690,7 @@ window.ZZEE_HOME_DATA = {
     "priceAsOf": "2026-12-17 쿠팡·네이버 가성비 실판매가 반영 (필수 11종 391,020원 · 권장 4종 97,930원 · 선택 2종 66,040원)"
   },
   "discover": {
-    "checkedAt": "2026-12-26",
+    "checkedAt": "2026-12-27",
     "sourceNote": "Instagram @zaeleez DM 공유 제품 발견 인박스 (마음에 들면 [☆ 위시로 이동]으로 위시리스트 승격)",
     "categories": [
       {
@@ -10071,6 +10711,293 @@ window.ZZEE_HOME_DATA = {
       }
     ],
     "items": [
+      {
+        "id": "recipe-ing-frying-pan-top10",
+        "title": "코팅 프라이팬 인기·내구성 TOP 10 비교 (도루코·PN풍년·모던하우스·해피콜)",
+        "brand": "Multi-brand (도루코·PN풍년·모던하우스·해피콜·락앤락)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@recipe_ing",
+        "sourceUrl": "https://www.instagram.com/p/DhcWBLWAjNZ/",
+        "officialUrl": "https://prod.danawa.com/info/?pcode=11722739",
+        "officialLabel": "다나와 최저가 (도루코 퓨어 라이트 IH 28cm ₩10,750~)",
+        "priceLabel": "핵심 교집합 3종 + 추천 1위 실시간 시세 (2026-12-27)",
+        "price": "₩10,750~29,350 (도루코 28cm ₩10,750+₩3,000 / 모던하우스 28cm ₩16,920 무배 / PN풍년 28cm ₩17,600~ / 해피콜 24cm ₩29,350 무배)",
+        "priceKrw": 16920,
+        "priceUsd": null,
+        "summary": "다나와 인기 TOP 10과 한국소비자원(2023)·노써치(2026) 추천 TOP 10 교집합 비교 리스트. 양쪽 동시 선정 3종은 도루코 퓨어 라이트 애쉬블루 IH(다나와 1위·추천 3위), PN풍년 마레 카놀리 IH(다나와 7위·추천 2위), 해피콜 그래핀 IH(다나와 4위·추천 9위)이며 추천 최상위권은 모던하우스 레인포레스트 IH·키친아트 라피네 IH·락앤락 핸디 IH.",
+        "specs": [
+          "교집합 ① 도루코 마이셰프 퓨어 라이트 애쉬블루 IH (KCA ★★★ · 노써치 79.1점): 다나와 28cm ₩10,750(+₩3,000, 쿠팡) / 24cm ₩18,710(+₩3,500, 옥션) · pcode 11722739 / 11722649",
+          "교집합 ② PN풍년 마레 카놀리 IH: 다나와 28cm ₩17,600~ / 24cm ₩20,610~(pcode 101635067) · PN풍년 공식몰(리저브) ₩24,900(+₩3,000, 3만↑ 무배)",
+          "교집합 ③ 해피콜 인덕션 그래핀 IH: 쿠팡 로켓배송 24cm ₩29,350 무료배송(타판매자 ₩23,770 · 리뷰 3,210건 · vp/products/128838976)",
+          "추천 최상위 ① 모던하우스 레인포레스트 IH (KCA ★★★ · 노써치 2위 83.8점 가성비픽): 다나와 28cm ₩16,920 무배(SSG · 이랜드몰 ₩23,900) / 24cm ₩28,230 무배(옥션 · pcode 17183618 / 17183585)",
+          "가성비·기존 확정픽 참고: 락앤락 핸디 IH 24cm ₩16,800(네이버 공식몰 · 기존 ZZEE 주방보드 1픽) / 탐사 티타늄코팅 IH 24cm ₩14,370·28cm ₩16,430 무배(쿠팡 · 노써치 3위 82.9점) / 키친아트 라피네 IH(노써치 1위 85.6점)"
+        ],
+        "watch": "1) 원본 게시물은 인스타그램 'AI 콘텐츠' 표기 인포그래픽으로, 다나와 8위 '세신퀸센스 샤이니 통5중'은 코팅팬이 아닌 스텐팬이 혼재돼 있고, 실제 노써치 2026 종합 1위는 키친아트 라피네 IH(85.6점)·2위가 모던하우스 레인포레스트 IH(83.8점)·5위가 PN풍년 마레 히트팬 IH(81.6점)임. 2) 현재 ZZEE 자취방 주방 보드에 이미 KCA ★★★ '락앤락 핸디 IH 24cm(₩16,800)'가 1픽, '도루코 퓨어 라이트 IH 24cm'가 전환 옵션으로 등록돼 있으므로 중복 구매 주의 — 28cm 대형팬이 필요할 때만 도루코 28cm(₩10,750+₩3,000) 또는 모던하우스 레인포레스트 28cm(₩16,920 무배) 선별 권장.",
+        "image": "./assets/discover/recipe-ing-frying-pan-top10.jpg"
+      },
+      {
+        "id": "shizell-tierra-multipan-5set",
+        "title": "쉬젤 티에라 IH 만능접시 (2PLY 스텐+알루미늄 · Excilon 4중 세라믹 · 단품/3종/5종세트)",
+        "brand": "쉬젤 (Shizell)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@bloomingnana05",
+        "sourceUrl": "https://www.instagram.com/p/DhcCGsKRotx/",
+        "officialUrl": "https://www.coupang.com/vp/products/9871804394",
+        "officialLabel": "쿠팡 (단품 ₩23,900~ 무배) / 쉬젤 공식몰",
+        "priceLabel": "쿠팡·오늘의집 상시가 (12/28 22시 공구 예정)",
+        "price": "단품 ₩23,900~26,900 무배 / 3종B ₩48,900 무배 (쿠팡·오늘의집) · 공구 참고가 5종 ₩72,900+₩3,500 (공식몰 정가 ₩96,000~318,000)",
+        "priceKrw": 23900,
+        "priceUsd": null,
+        "summary": "외장 스테인리스 + 알루미늄 코어 2PLY 바디에 티타늄 프라즈마 공법과 4중 Excilon 세라믹 코팅(크림 스톤 텍스처)을 적용한 접시형 요리팬. 낮은팬(540g)·깊은팬(640g)·사각팬(640g)·22cm 실리콘 유리뚜껑(조리도구 거치 손잡이)·실리콘 핸들(2P)로 조리 후 바로 플레이팅 및 식기세척기 사용 가능.",
+        "specs": [
+          "공식 모델명: 쉬젤 티에라 IH만능접시 (Shizell TIERRA · 중국 OEM / (주)쉬젤 · 공식몰 shizellliving.com product_no=447~454)",
+          "구성·규격: LOW 낮은팬(Ø275×H45mm · 바닥 Ø155mm · 1,500mL · 540g) / DEEP 깊은팬(Ø275×H65mm · 바닥 Ø160mm · 2,300mL · 640g) / 사각팬(300×240×H45mm · 바닥 185×125mm · 1,700mL · 640g) / 22cm 실리콘 유리뚜껑(510g · 스팀홀·목련 손잡이) / 실리콘 핸들 2P(90×60mm · 개당 42.5g)",
+          "소재·인증: 2PLY(스테인리스 외장 + 알루미늄 코어) + 티타늄 프라즈마 레이어 + 4중 Excilon 세라믹 코팅(내열 500℃+ · KCL 내마모성 5만 회 · KTR 연필경도 9H · 미국 FDA 승인 · 납/카드뮴·PFOA/PFOS 불검출)",
+          "실판매가(2026-12-27): 쿠팡 LOW ₩23,900 / DEEP ₩25,900 / 사각 ₩26,900 / 3종B ₩48,900(모두 무료배송) · 오늘의집 LOW ₩23,900 / DEEP ₩25,900 / 3종B ₩49,900 / 3종A ₩100,000(무배) · 공식몰·네이버(미스티파이) 정가 단품 ₩96,000~116,000 / 5종 ₩318,000 · 인스타 공구 시세 3종B ₩45,900 / 3종A ₩62,900 / 5종 ₩72,900(+배송비 ₩3,500)"
+        ],
+        "watch": "1) 릴스(@bloomingnana05) 공구는 12/28(월) 22:00 오픈 예정 — 단품 1개만 필요하면 쿠팡·오늘의집 상시가(₩23,900~26,900 무배)와 공구가(+배송비 ₩3,500) 실결제액 비교 필수, 5종 풀세트는 공구가(약 ₩7만 원 초반 예상)가 크게 유리. 2) 같은 날 Discover에 등록된 '프렘 메종 5종 플레이팅팬 세트'(12/29 17시 톡딜 ₩59,900 무배)와 구성이 100% 겹치므로 스텐 외장+크림 스톤 단일 톤(쉬젤) vs 파스텔 3컬러 5종 최저가(프렘) 중 택1 권장. 3) 릴스 캡션의 '프리즈마 공법'은 공식 '프라즈마(Plasma) 공법'의 오기이며, 금속(2PLY 스텐+알루미늄) 바디이므로 '전자렌지(광파제외)' 문구는 스파크 위험 확인 전까지 전자레인지 마이크로웨이브 사용 자제 권장.",
+        "image": "./assets/discover/shizell-tierra-multipan-5set.jpg"
+      },
+      {
+        "id": "prem-maison-plating-pan-5set",
+        "title": "프렘 메종 5종 플레이팅팬 세트 (세라믹 코팅 · 28cm×2 + 30cm 사각 + 유리뚜껑 + 손잡이)",
+        "brand": "프렘 (PREM)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@byeorangshop",
+        "sourceUrl": "https://www.instagram.com/p/Dhccuz6FLJZ/",
+        "officialUrl": "https://store.kakao.com/prem/products/830553133",
+        "officialLabel": "카카오톡 스토어 · 프렘 공식 (톡딜)",
+        "priceLabel": "톡딜 사전찜 특가 (12/29 17시~1/1)",
+        "price": "₩59,900 무료배송 (12/29 17:00~1/1 23:59 톡딜 79시간 한정 / 현재 상시가 ₩129,000 · 최대혜택가 ₩128,900)",
+        "priceKrw": 59900,
+        "priceUsd": null,
+        "summary": "조리 후 그대로 식탁에 올리는 알루미늄 세라믹 코팅 플레이팅 접시팬 5종 세트(2026.12 신제품). 28cm 낮은팬(세이지그린)·28cm 깊은팬(머스터드옐로우)·30cm 직사각팬(라벤더퍼플)·28cm 실리콘 유리뚜껑·실리콘 손잡이 2P 일괄 구성으로 610~720g 경량이며 인덕션 포함 모든 열원 지원.",
+        "specs": [
+          "모델명: 프렘 메종 5종 플레이팅팬 (2026.12 출시 · 중국 OEM / ZHEJIANG CAMRY KITCHENWARE · 수입판매원 프렘)",
+          "구성·규격: 28cm 깊은팬(280×80mm · 720g · 2.4L · 정가 ₩39,000) + 28cm 낮은팬(280×50mm · 630g · 1.4L · 정가 ₩35,000) + 30cm 직사각팬(300×230×50mm · 610g · 1.4L · 정가 ₩39,000) + 28cm 실리콘 유리뚜껑(Ø280×45mm · 정가 ₩10,000) + 실리콘 손잡이 2P(110×45×25mm · 정가 ₩6,000)",
+          "소재·열원: 알루미늄 + 논스틱 세라믹 코팅 · 인덕션 포함 모든 열원 사용 가능 (리뷰 5건 · 만점 4.0/4.0)",
+          "채널·가격(2026-12-27): 카카오톡 스토어 프렘 공식 단독 운영(프렘 공식몰 prem.kitchen 상품 171도 카카오 스토어로 직결 · 네이버/쿠팡/오늘의집 미입점). 현재 상시가 ₩129,000 무료배송 → 12/29(화) 17:00~1/1(금) 23:59 톡딜 특가 ₩59,900 무료배송(제주 +₩4,000 / 도서 +₩5,000)"
+        ],
+        "watch": "현재(12/27) 바로 결제하면 상시가 ₩129,000이므로 반드시 카카오 스토어에서 '찜하기'만 해두고 12/29(화) 17:00~1/1(금) 23:59 톡딜 오픈 시 ₩59,900에 구매해야 함. 28cm·30cm 대형 플레이팅팬 3종이라 자취방 주방 수납공간·인덕션 화구 크기 및 기존 프렘 형제 모델(공식몰 아뜰리에 4종 ₩94,000~99,000 / 디쉬팬 공구 ₩39,900)과 중복 여부 확인 권장. 세라믹 코팅 특성상 금속 조리도구·강불 공가열 주의.",
+        "image": "./assets/discover/prem-maison-plating-pan-5set.jpg"
+      },
+      {
+        "id": "roomnhome-jia-folding-hanger",
+        "title": "룸앤홈 지아 폴딩 파티션 행거 (스테인리스 SUS201 · 3단 접이식)",
+        "brand": "룸앤홈 (Room&Home)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@the.homegrid",
+        "sourceUrl": "https://www.instagram.com/p/DhFsJYtz9cW/",
+        "officialUrl": "https://www.roomnhome.com/goods/goods_view.php?goodsNo=186800831",
+        "officialLabel": "룸앤홈 공식몰",
+        "priceLabel": "공식몰·오늘의집 쿠폰가",
+        "price": "₩32,500~36,900 (마켓컬리 ₩36,900 무료배송 최저가 / 공식몰 쿠폰가 ₩32,500+₩5,000 / 오늘의집 쿠폰가 ₩33,915+₩5,000 / 쿠팡 ₩36,900 일시품절)",
+        "priceKrw": 36900,
+        "priceUsd": null,
+        "summary": "세 면이 이어진 스테인리스 SUS201 폴딩 행거. 펼치면 158.2cm 공간분리 파티션·건조대로, 삼각형으로 접으면 코너 행거로, 완전히 접으면 두께 4cm(W54×D4cm)로 납작하게 틈새 보관 가능하며 중앙 선반에 소품 수납 가능.",
+        "specs": [
+          "모델명: 룸앤홈 지아 폴딩 파티션 행거 (goodsNo 186800831 · 제조사 (주)서흥인터내셔날 · 원산지 중국)",
+          "규격: 펼침 W1582 × D540 × H1515mm (가운데 칸 폭 502mm) / 접힘 W540 × D40 × H1515mm",
+          "소재·하중: 스테인리스 SUS201 · 프레임 19mm · 무게 약 2.5kg · 선반 하중 5kg 미만 · DIY 조립(레그캡 포함)",
+          "실판매가(2026-12-27): 마켓컬리 ₩36,900 무료배송(첫구매 ₩34,900 · 재고 O) / 룸앤홈 공식몰 ₩36,900(쿠폰가 ₩32,500)+₩5,000 / 오늘의집 ₩39,900(쿠폰가 ₩33,915 · 리뷰 284 · ★4.8)+₩5,000 / 네이버 공식 ₩46,130(쿠폰가 ₩42,820 · 리뷰 53 · ★4.79)+₩5,000 / 쿠팡 로켓 ₩36,900(일시품절)"
+        ],
+        "watch": "쿠팡(@the.homegrid 083번 직결 링크)은 ₩36,900 일시품절 상태이므로 즉시 구매 시 마켓컬리(₩36,900 무료배송) 또는 룸앤홈 공식몰(쿠폰 적용 시 배송비 포함 ₩37,500) · 오늘의집(쿠폰 적용 시 ₩38,915 · 내일 출발)이 유리. 본체 무게 2.5kg 경량 SUS201 파이프 구조이며 실구매 리뷰상 가로바 상단 용접부 내하중이 크지 않으므로 무거운 겨울 코트 과적재나 선반 5kg 초과 적재 주의.",
+        "image": "./assets/discover/roomnhome-jia-folding-hanger.jpg"
+      },
+      {
+        "id": "beyo-trioh-convertible-table",
+        "title": "Trioh 덴마크 1960s 빈티지 티크 엘리베이터 커피·다이닝 테이블 (150cm)",
+        "brand": "Trioh / Beyo Vintage",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@beyo.vintage",
+        "sourceUrl": "https://www.instagram.com/p/Dg0NmFUt9n-/",
+        "officialUrl": "https://beyovintage.se/en/products/vintage-teak-coffee-dining-table-by-trioh-denmark-1960s",
+        "officialLabel": "Beyo Vintage 공식몰 (스웨덴)",
+        "priceLabel": "스웨덴 빈티지 판매가 (품절 · 대안 재고 있음)",
+        "price": "9,500 SEK (약 ₩1,204,000 · 해당 개체 품절 / 유사 재고 6,200 SEK~€1,029)",
+        "priceKrw": 1204000,
+        "priceUsd": null,
+        "summary": "평소엔 좁은 커피 테이블(150×58cm)로 쓰다 상판을 들어 올리고 숨겨진 양쪽 23cm 확장 리프를 펼치면 6~8인용 풀사이즈 다이닝 테이블(150×104×H73cm)로 변신하는 1950~60년대 덴마크 Trioh 다크 티크 컨버터블 테이블.",
+        "specs": [
+          "모델/SKU: Vintage Teak Coffee / Dining Table by Trioh (CT1-100926 · 1950~60s Denmark)",
+          "규격: W150 × D58(확장 시 58+23+23 = 104cm) × H73cm (다이닝 모드) · 소재 다크 티크",
+          "Beyo Vintage 공식가 9,500 SEK (약 ₩1,204,000 · 단품 품절) · 복원·재마감 완료",
+          "실구매 대안: Beyo 재고 보유 다크오크·로즈우드 리프트업 테이블 6,200 SEK(약 ₩785,000) / Pamono Vildbjerg VM120(W120×D60~106×H52~70cm) €1,029(약 ₩1,469,000)"
+        ],
+        "watch": "단품 빈티지 특성상 릴스 속 개체(CT1-100926)는 품절 상태. Beyo 기본 배송은 스웨덴·유럽 기준(대형 가구 €150~300+)이며 한국 직구 시 별도 국제 화물 운송비·관부가세(10%+)가 추가됨. 빈티지 리프트 하드웨어 유격·수평 및 상판 베니어 복원 흔적 확인 필요.",
+        "image": "./assets/discover/beyo-trioh-convertible-table.jpg"
+      },
+      {
+        "id": "vintuum-magnetic-induction-guard",
+        "title": "빈투움 마그네틱 인덕션 튐방지 가드 (VT-GD-MG · 4P 세트)",
+        "brand": "빈투움 (VINTUUM)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@__heyhome",
+        "sourceUrl": "https://www.instagram.com/p/DhQAPEfBISh/",
+        "officialUrl": "https://smartstore.naver.com/vintuum/products/13972127005",
+        "officialLabel": "빈투움 네이버 스마트스토어 (공구)",
+        "priceLabel": "헤이홈×빈투움 공구가 (12/29 마감)",
+        "price": "₩36,800 (정가 ₩99,000 · 배송비 ₩3,000 / 2개마다 부과 · 실결제 ₩39,800)",
+        "priceKrw": 36800,
+        "priceUsd": null,
+        "summary": "자석(마그네틱)으로 패널 4장을 원하는 개수·각도로 붙여 쓰는 UV 코팅 실리콘 인덕션 기름튐 방지 가드. 접어서 틈새 보관 가능하며 1장을 떼어 조리도구 받침·미니 트레이로 활용 가능.",
+        "specs": [
+          "모델명 VT-GD-MG · 동일 색상 패널 4장 1세트 (화이트 / 블랙)",
+          "크기 32 × 18 × 0.7cm(1장) · 무게 320g(4P 약 1.28kg) · 내열 300℃",
+          "소재 알루미늄 + 실리콘(UV 코팅) + 마그네틱 · 제조국 중국(수입원 고빅스)",
+          "동일 구조 상시 대안: 오늘의집 므어므어 자석 실리콘 가드 ₩42,800(무배·리뷰 338) / 쿠팡 쿠치니토 4장 ₩52,900(무배)"
+        ],
+        "watch": "인덕션 전용(가스레인지 등 직화 사용 불가). 식기세척기 사용 가능하나 변형 방지를 위해 손세척 권장, 트레이 활용 시 종이호일·유산지 깔기 필수. @__heyhome 공구는 2026.12.24 10시~12.29 23:59 진행.",
+        "image": "./assets/discover/vintuum-magnetic-induction-guard.jpg"
+      },
+      {
+        "id": "rosamansion-chloe-sofa-3p",
+        "title": "장미맨숀 클로이 독일 모스크 패브릭 소파 (3인용)",
+        "brand": "장미맨숀 (Rosamansion)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@kimwood.zip",
+        "sourceUrl": "https://www.instagram.com/p/De9R2fltCAF/",
+        "officialUrl": "https://store.ohou.se/goods/614249",
+        "officialLabel": "오늘의집 · 장미맨숀 공식",
+        "priceLabel": "오늘의집 특가 (공식몰 ₩780,500)",
+        "price": "₩702,450 (정가 ₩1,115,000 · 착불 ₩40,000 · 지역별 차등)",
+        "priceKrw": 702450,
+        "priceUsd": null,
+        "summary": "거실 서재 식탁·의자와 함께 쓰기 좋은 콤팩트 3인용 패브릭 소파. 좌방석 높이 440mm로 식탁 의자와 눈높이가 맞고, 가로 1620mm의 아담한 폭으로 1600~1800 식탁 앞에 안정적으로 배치 가능.",
+        "specs": [
+          "W1620 × D885 × H825mm · 좌방석 높이 H440mm · 좌방석 깊이 약 630mm",
+          "독일 모스크(Mosk) 패브릭 · 고밀도 스펀지(28kg/m³) · S스프링 · 애쉬 원목",
+          "쿠션·프레임 컬러 10종(크림·스모크·브라운·그레이·차콜·터쿼이즈·스카이블루·피스타치오·핑크·오렌지) 개별 선택",
+          "오늘의집 ₩702,450(37%↓ · 리뷰 68 · ★4.8) / 장미맨숀 공식몰 ₩780,500(30%↓) · 착불 ₩40,000"
+        ],
+        "watch": "주문제작 업체직접배송(약 3~4주 · 제주/도서산간 불가)이며, 리뷰상 소파 자체가 비교적 가벼워 미끄럼 방지 패드 권장. 이사 플랜 확정 바오트 1.5인 소파(120cm · ₩254,000)와 용도·가로폭(162cm) 비교 필요.",
+        "image": "./assets/discover/rosamansion-chloe-sofa-3p.jpg"
+      },
+      {
+        "id": "romanticcabaret-1972-table",
+        "title": "로맨틱캬바레 1972 타원형 원목 식탁 (1400/1600/1800 · 월넛)",
+        "brand": "로맨틱캬바레 (Romantic Cabaret)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@kimwood.zip",
+        "sourceUrl": "https://www.instagram.com/p/De9R2fltCAF/",
+        "officialUrl": "https://store.ohou.se/goods/1206926",
+        "officialLabel": "오늘의집 · 로맨틱캬바레 공식",
+        "priceLabel": "오늘의집 할인가 (1400~1800)",
+        "price": "₩280,000~330,000 (1400 쿠폰가 ₩266,000 · 착불 ₩20,000)",
+        "priceKrw": 280000,
+        "priceUsd": null,
+        "summary": "소파+의자 2개 거실 서재 조합의 중심이 되는 딥 브라운 월넛 톤 타원형 원목 다이닝·서재 테이블. 모서리가 둥글어 동선이 부드럽고 730mm 높이로 좌방석 440mm 소파·의자와 균형이 좋음.",
+        "specs": [
+          "옵션: 1400(₩280,000 · 쿠폰 ₩266,000) / 1600(₩310,000) / 1800(₩330,000)",
+          "규격: W1400·1600·1800 × D800 × H730mm · 색상 딥 브라운(월넛)",
+          "원목(러버 하드우드 집성목) · 제조국 베트남 · 리뷰 170 · ★4.7",
+          "업체직접배송 착불 ₩20,000 (지역별 차등 · 제주/도서산간 ₩40,000)"
+        ],
+        "watch": "타원형 상판 특성상 벽에 딱 붙이기보다 중앙 배치에 적합. 원목 마감 특성상 물티슈 대신 마른 천·코스터 관리 권장.",
+        "image": "./assets/discover/romanticcabaret-1972-table.jpg"
+      },
+      {
+        "id": "romanticcabaret-1967-chair",
+        "title": "로맨틱캬바레 1967 빈티지 원목 의자 (딥 브라운 · 월넛 체어)",
+        "brand": "로맨틱캬바레 (Romantic Cabaret)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@kimwood.zip",
+        "sourceUrl": "https://www.instagram.com/p/De9R2fltCAF/",
+        "officialUrl": "https://store.ohou.se/goods/2480222",
+        "officialLabel": "오늘의집 · 로맨틱캬바레 공식",
+        "priceLabel": "오늘의집 할인가 (1개 기준)",
+        "price": "₩99,000 (정가 ₩198,000 · 쿠폰가 ₩94,050 · 착불 ₩10,000)",
+        "priceKrw": 99000,
+        "priceUsd": null,
+        "summary": "로맨틱캬바레 1972 타원형 식탁과 톤을 맞추는 붉은기 없는 딥 브라운 러버 하드우드 원목 의자. 웨이브 등받이와 탄탄한 쿠션 좌방석으로 서재 작업·식사 겸용에 적합.",
+        "specs": [
+          "품명 1967 CHAIR · 소재 러버 하드우드 원목 + 쿠션 좌방석 · 딥 브라운",
+          "제조국 베트남 · 오늘의집 리뷰 34 · ★4.9 (5점 32건)",
+          "판매가 ₩99,000 (50%↓ · 쿠폰가 ₩94,050) · 2개 구성 시 상품가 약 ₩188,100~198,000",
+          "업체직접배송 1개당 착불 ₩10,000 (제주/도서산간 ₩40,000)"
+        ],
+        "watch": "공식 상품고시 표에 세부 밀리미터 치수가 미기재되어 있어 구매 전 판매처(1533-0193)에 좌방석 높이·팔걸이 유무 최종 확인 권장. 의자 2개 주문 시 착불 배송비(개당 ₩10,000) 합산 확인.",
+        "image": "./assets/discover/romanticcabaret-1967-chair.jpg"
+      },
+      {
+        "id": "piko-marumaru-wood",
+        "title": "Piko まるまる(Maru Maru) 원목 스위치 커버·원형 버튼 (파나소닉 RISNA 전용)",
+        "brand": "Piko (Switchpapa / 開關拔拔)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@piko_design___",
+        "sourceUrl": "https://www.instagram.com/p/De0t9k0zajM/",
+        "officialUrl": "https://switchpapa.com/product/r-wood/",
+        "officialLabel": "Switchpapa 공식몰 (블랙 월넛)",
+        "priceLabel": "대만 공식몰 정가",
+        "price": "NT$780~980 (1구 약 ₩31,500 · 2구 약 ₩35,600 · 3구 약 ₩39,600)",
+        "priceKrw": 31500,
+        "priceUsd": null,
+        "summary": "파나소닉 RISNA 푸시형 스위치 전용 천연 원목(블랙 월넛 / 너도밤나무) 커버와 둥근 원목 부착 버튼 세트. 별도 배선 공사 없이 기존 RISNA 스위치 위에 간편 교체.",
+        "specs": [
+          "크기 7.6 × 12.6 × 1.8 cm · 대만 특허 M681726",
+          "수종 2종: 블랙 월넛(黑胡桃 · r-wood) / 너도밤나무(山毛櫸 · b-wood)",
+          "옵션: 1구 NT$780 / 2구 NT$880 / 3구 NT$980 (커버·원형 버튼만, 스위치 본체 미포함)",
+          "대만 공식몰(Switchpapa) 직판 · 대만 내 배송 NT$65~100 (국내 정식 유통 없음)"
+        ],
+        "watch": "스위치 본체 미포함·파나소닉 RISNA 푸시형 전용이라 한국 일반 매입 스위치와 바로 호환되지 않음. 국내 설치 시 220V 호환 스위치 본체·매입박스 규격·KC 인증 여부 및 대만 배대지/직구 배송비 확인 필수.",
+        "image": "./assets/discover/piko-marumaru-wood.jpg"
+      },
+      {
+        "id": "shimoyama-induction-shelf",
+        "title": "시모야마 스테인리스 304 길이조절 선반대 (42.5~69.8cm)",
+        "brand": "시모야마 (SHIMOYAMA)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@beige_ne",
+        "sourceUrl": "https://www.instagram.com/p/DhbzwL9uFYm/",
+        "officialUrl": "https://smartstore.naver.com/shimoyamakorea/products/13715634321",
+        "officialLabel": "시모야마 공식 스마트스토어",
+        "priceLabel": "공식·오늘의집 할인가",
+        "price": "₩45,000 (정가 ₩55,000 · 배송비 ₩3,000 / ₩7만↑ 무배 · 쿠팡 ₩48,000 무배)",
+        "priceKrw": 45000,
+        "priceUsd": null,
+        "summary": "42.5~69.8cm 폭으로 자유롭게 늘려 인덕션 뒤·조리대·홈카페존에 두는 SUS304 올스테인리스 확장 선반. 2~3단 적층 구조와 최대 하중 10kg 지원.",
+        "specs": [
+          "가로 42.5~69.8cm × 폭 16.5cm × 높이 18.4cm",
+          "SUS304 스테인리스 · 실리콘 미끄럼 방지 패드",
+          "2단·3단 적층 가능 · 최대 하중 10kg",
+          "원산지 일본(중국 OEM) · 2개 구매 시 ₩90,000 무배"
+        ],
+        "watch": "@beige_ne 한정수량 공구(12/28 오전 10시~12/31) 예정 — 공구가와 상시 할인가(₩45,000 / 오늘의집 쿠폰 ₩44,550 + 배송비 ₩3,000) 비교 권장. 인덕션 뒤 여유 깊이(16.5cm) 및 상부장·후드 높이 사전 실측 필요.",
+        "image": "./assets/discover/shimoyama-induction-shelf.jpg"
+      },
       {
         "id": "zenlet-flowdeck",
         "title": "ZENLET FlowDeck 올메탈 자석 모듈 모니터 선반",
