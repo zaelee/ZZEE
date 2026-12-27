@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>인스타 릴스 &#39;위험한 웹사이트 3군데&#39; 팩트체크 (Raven·Turbo AI·WindowSwap) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r4573785</span>
+      </div>
+      <span>2026. 12. 27. 16:01 KST</span>
+    </div>
+    <header class="hero">
+      <h1>인스타 릴스 &#39;위험한 웹사이트 3군데&#39; 팩트체크 (Raven·Turbo AI·WindowSwap)</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@studywithturs 릴스(DhaAHucBy8t) 영상 프레임을 직접 확인한 결과, 실제 소개 사이트는 Graylark Raven(기관 전용 AI 위치추적), Turbo AI(학습 노트·퀴즈 자동 생성), WindowSwap(자발적 공유 창밖 풍경) 3곳입니다. 독립 AI 스킬·쇼핑·3D 대상은 아니며, Turbo AI만 학습용 참고 도구로 활용할 만합니다.</p></section>
+    <article class="doc">
+      <p>인스타그램 릴스 영상(`https://www.instagram.com/p/DhaAHucBy8t/%60)%EC%9D%98 실제 화면 내용을 확인하기 위해 주요 프레임 캡처를 진행 중입니다. 완료되는 대로 분석을 이어가겠습니다.<br />영상 캔버스 프레임 추출이 백그라운드에서 진행 중입니다. 완료되는 대로 각 장면에 등장하는 웹사이트를 직접 확인하겠습니다.<br />영상에서 확인된 3개 웹사이트(Raven, Turbo AI, WindowSwap)의 공식 페이지와 현재 이용 조건·요금제를 Aside 브라우저로 직접 검증하고 있습니다. 확인이 끝나는 대로 결과를 정리해 드리겠습니다.</p>
+<h4>핵심 결론</h4>
+<p><code>@studywithturs</code>의 <a href="https://www.instagram.com/p/DhaAHucBy8t/" target="_blank" rel="noopener noreferrer">해당 릴스</a>(42.5%EC%B4%88)%EB%8A%94 <strong>&quot;가장 위험한 웹사이트 3군데&quot;</strong>라는 후킹 문구로 관심을 끈 뒤, 실제로는 <strong>AI 위치추적 플랫폼(기관 전용)</strong>, <strong>AI 학습 앱(영상의 실질 핵심)</strong>, <strong>창밖 풍경 힐링 사이트</strong> 3곳을 소개하는 정보성 큐레이션 영상입니다.</p>
+<ul><li><strong>3분류 라우팅 판정</strong>: <strong>스킬 등록 보류 (일반 웹툴 큐레이션·참고용)</strong></li><li><strong>AI 스킬(<code>instagram-to-skill</code>)</strong>: 재사용 가능한 프롬프트·자동화 레시피가 아닌 웹서비스 3종 단순 소개라 독립 스킬로 등록할 실익은 낮습니다. 다만 2번 <strong>Turbo AI</strong>는 PDF·강의·유튜브 자료를 퀴즈/레슨으로 자동 변환하는 실용 도구라 학습용 참고 툴로 보관할 만합니다.</li><li><strong>제품 서치(Discover) / 3D 프린터 레퍼런스</strong>: 해당 없음.</li><li><strong>검증 근거</strong>: 영상 캡션·고정 댓글뿐 아니라 42.5초 영상의 주요 16개 프레임을 직접 추출해 화면 속 서비스명·URL을 확인했고, 각 공식 사이트를 Aside 브라우저로 교차 검증했습니다.</li></ul>
+<hr />
+<h4>영상 속 웹사이트 3곳 상세 및 팩트체크</h4>
+<div class="table-wrap"><table><thead><tr><th>순서</th><th>영상 소개 표현</th><th>실제 서비스명 및 공식 URL</th><th>실제 기능 및 팩트체크</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>찍힌 사진 위치 추적하는 사이트</td><td><strong>Graylark Raven</strong> (구 GeoSpy)&lt;br&gt;<a href="https://graylark.com/raven" target="_blank" rel="noopener noreferrer">graylark.com/raven</a>&lt;br&gt;(<a href="https://graylark.com/raven/capabilities/find-street/" target="_blank" rel="noopener noreferrer">Find Street 데모</a>)</td><td>EXIF/GPS 없이 사진 속 건물·식생·도로 맥락을 읽어 촬영 위치 후보(상위 10개)를 추정하는 AI 시각 인텔리전스 플랫폼.&lt;br&gt;<strong>팩트체크</strong>: 2026년 $10.7M 시드 투자 이후 GeoSpy에서 Raven으로 확장되었으며, 공식 안내상 <strong>검증된 수사기관·정부·기업·법률팀 전용(데모 승인제)</strong>입니다. 일반인이 자유롭게 타인 사진 위치를 추적하는 공개 무료 사이트가 아닙니다.</td></tr><tr><td><strong>2</strong></td><td>공부에 중독될 위험한 사이트</td><td><strong>Turbo AI (Turbolearn)</strong>&lt;br&gt;<a href="https://www.turbo.ai/" target="_blank" rel="noopener noreferrer">turbo.ai</a></td><td>PDF, 강의 슬라이드·녹음, 유튜브 영상, 필기를 올리면 <strong>레슨(Learn)·요약 노트·객관식 퀴즈(힌트/해설 포함)·플래시카드·팟캐스트</strong>로 자동 변환해 주는 AI 학습 서비스.&lt;br&gt;<strong>확인 정보</strong>: 공식 사이트 기준 누적 1,000만+ 학습자, 앱스토어/플레이스토어 평점 4.8(리뷰 30만+). 무료 시작(<code>Start for free</code>)을 제공하며, 세부 유료 플랜은 로그인 후 확인 가능합니다(<code>/pricing</code> 별도 공개 페이지 없음).</td></tr><tr><td><strong>3</strong></td><td>남의 창문 훔쳐보는 사이트</td><td><strong>WindowSwap</strong>&lt;br&gt;<a href="https://www.window-swap.com/" target="_blank" rel="noopener noreferrer">window-swap.com</a></td><td>전 세계 창밖 풍경을 랜덤으로 틀어주는 작업·공부용 힐링 웹 프로젝트.&lt;br&gt;<strong>팩트체크</strong>: 실시간 몰래카메라나 사생활 침해 사이트가 아니라, 이용자들이 <strong>자발적으로 촬영해 제출(<code>Submit Your Window</code>)</strong>한 영상을 공유하는 합법적 아카이브입니다. 기본 감상은 무료이며, 전체 아카이브·북마크·플레이리스트가 포함된 <code>All-Access</code>는 월 $5입니다.</td></tr></tbody></table></div>
+<hr />
+<h4>실무 활용 포인트</h4>
+<ul><li><strong>실제 써볼 만한 도구</strong>: 3곳 중 일상·학습 생산성에 바로 연결되는 곳은 <strong>Turbo AI (<code>turbo.ai</code>)</strong>이며, 공부·작업 배경음이 필요할 때 <strong>WindowSwap (<code>window-swap.com</code>)</strong>을 무료로 켜두기 좋습니다.</li><li><strong>주의할 점</strong>: 릴스의 &quot;위험한 사이트 / 남의 창문 훔쳐보기 / 사진 위치 추적&quot;은 조회수를 위한 과장 표현이며, 특히 1번 <strong>Raven</strong>은 일반 접근이 제한된 기관용 툴입니다.</li><li><strong>DM / 저장소 처리</strong>: 읽기 전용 확인만 수행했으며 Instagram DM 답장 및 <code>index.html</code> 수정은 하지 않았습니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
