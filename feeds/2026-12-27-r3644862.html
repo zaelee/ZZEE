@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>@solo.meokttungi 공유 클립 분류 보류 (원본 URL 필요) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r3644862</span>
+      </div>
+      <span>2026. 12. 27. 10:08 KST</span>
+    </div>
+    <header class="hero">
+      <h1>@solo.meokttungi 공유 클립 분류 보류 (원본 URL 필요)</h1>
+      <div class="meta">Instagram @zaeleez · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@zaeleez DM에 공유된 @solo.meokttungi 클립은 스니펫에 URL·캡션·제품 정보가 없고 웹 검색에서도 계정이 확인되지 않아 자동 분류를 보류했습니다. 릴스 링크나 제품명/내용을 알려주시면 3분류 기준(AI 스킬·인벤토리 Discover·3D 레퍼런스)에 맞춰 즉시 조사·정리하겠습니다.</p></section>
+    <article class="doc">
+      <h2><code>@solo.meokttungi</code> 공유 클립 분석 및 분류 보류 보고서</h2>
+<h3>1. 핵심 결론</h3>
+<ul><li><strong>현재 상태</strong>: <strong>자동 분류 보류 (원본 클립 정보 부족)</strong></li><li><strong>확인된 사실</strong>: <code>@zaeleez</code> DM에 공유된 카드 스니펫에서는 <strong>계정 핸들(<code>solo.meokttungi</code>)</strong> 과 <strong>콘텐츠 유형(<code>클립</code> / Reels)</strong> 만 확인되었으며, <strong>클립 고유 URL·캡션·영상 내 제품명/레퍼런스 정보는 포함되어 있지 않습니다.</strong></li><li><strong>웹 조사 결과</strong>: 공개 웹 검색에서 <code>solo.meokttungi</code> 계정 및 해당 클립의 색인된 상세 정보를 확인할 수 없었고, 현재 실행 환경에서는 Aside/브라우저 접근 및 DM 원본 재열람이 불가(금지)합니다.</li><li><strong>조치 결과</strong>: 확인되지 않은 내용을 추정하여 등록하지 않았으며, 인벤토리(<code>data.js</code>), 3D 레퍼런스(<code>instagram-3d-refs.md</code>), <code>index.html</code> 등 로컬 파일은 <strong>변경 없이 보존</strong>했습니다.</li></ul>
+<hr />
+<h3>2. 상세 분석 및 3분류 라우팅 점검</h3>
+<h4>2-1. 수신 데이터 및 확인 범위</h4>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>확인 내용</th><th>비고</th></tr></thead><tbody><tr><td><strong>출처</strong></td><td>Instagram <code>@zaeleez</code> DM 공유 카드</td><td>스니펫만 전달됨</td></tr><tr><td><strong>원본 계정</strong></td><td><code>@solo.meokttungi</code></td><td>버튼/링크 라벨에서 확인</td></tr><tr><td><strong>콘텐츠 유형</strong></td><td>Instagram 클립 (Reels)</td><td><code>article &quot;클립&quot;</code> / <code>img &quot;클립&quot;</code></td></tr><tr><td><strong>클립 URL / 캡션</strong></td><td><strong>미포함</strong></td><td>스니펫에 주소·본문 없음</td></tr><tr><td><strong>웹 검색 조회</strong></td><td>공개 색인 결과 없음</td><td><code>instagram.com</code>, 일반 웹 검색 확인</td></tr><tr><td><strong>로컬 파일 변경</strong></td><td>없음</td><td>미확인 데이터 등록 방지 원칙 적용</td></tr></tbody></table></div>
+<h4>2-2. 3분류 라우팅 판정표</h4>
+<p>계정명(<code>solo.meokttungi</code>)의 어감상 1인 가구 식생활·주방용품·간편식 관련 콘텐츠일 가능성이 있으나, <strong>실제 확인된 정보만 기록</strong>하는 기준에 따라 3개 트랙 모두 원문 확인 전까지 보류 처리했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>분류 트랙</th><th>적용 조건</th><th>현재 판정</th><th>확정·반영에 필요한 최소 정보</th></tr></thead><tbody><tr><td><strong>1) AI 스킬 등록</strong></td><td>재사용 가치가 검증된 AI 워크플로우·프롬프트·도구</td><td><strong>보류</strong></td><td>클립 내용 요약 또는 도구명/프롬프트 원문</td></tr><tr><td><strong>2) 제품 서치 → 인벤토리 발견(Discover)</strong></td><td>제품·쇼핑 릴스/스토리 (주방·자취·생활템 등)</td><td><strong>보류</strong></td><td>클립 URL 또는 제품명·브랜드명·캡처 이미지</td></tr><tr><td><strong>3) 3D 프린터 레퍼런스</strong></td><td>3D 프린팅·STL·모델링 레퍼런스 (A1 mini 기준 검토)</td><td><strong>보류</strong></td><td>클립 URL 또는 모델/STL 링크·부품 설명</td></tr></tbody></table></div>
+<h4>2-3. 후속 처리 준비 체크리스트</h4>
+<ul><li>[ ] 공유된 <code>@solo.meokttungi</code> 클립의 <strong>릴스 링크(`https://www.instagram.com/reel/...%60)</strong> 확보</li><li>[ ] 영상 속 핵심 대상 확인 (예: 주방/자취 제품명, 레시피·맛집, AI 도구, 3D 출력물)</li><li>[ ] 제품 릴스인 경우: 공식 모델명 · 실판매가(원화/외화) · 실구매 링크(공식몰/쿠팡/네이버) · 실제 썸네일 이미지 확보 후 <code>discover.items</code> 형식으로 정리</li><li>[ ] 3D 레퍼런스인 경우: <strong>Bambu Lab A1 mini (180×180×180mm, 비-AMS)</strong> 기준 출력 가능성·분할·공차 검토 후 레퍼런스 형식 정리</li><li>[ ] AI 워크플로우인 경우: 재사용 스킬 초안 및 트리거/절차 문서화</li></ul>
+<hr />
+<h3>3. 실행 팁</h3>
+<ol><li><strong>가장 빠른 재처리 방법</strong>: 인스타그램 해당 클립에서 <strong><code>공유 → 링크 복사</code></strong> 로 얻은 릴스 URL이나, 영상 캡션/제품명 한 줄만 이어서 전달해 주세요.</li><li><strong>제품 릴스라면</strong>: 브랜드명이나 모델명이 영상 화면에만 나오는 경우, 해당 장면의 텍스트(또는 캡처)를 함께 알려주시면 공식 모델명·실판매가·실구매 링크·썸네일까지 한 번에 조사해 <code>data.js</code>의 <code>discover.items</code> 포맷으로 바로 정리해 드립니다.</li><li><strong>자동화 개선 팁 (선택)</strong>: DM 수집 스니펫이 접근성 트리(<code>button</code>/<code>img</code> 라벨)만 넘길 경우 클립 본문과 링크가 누락됩니다. 추후 수집 단계에서 클립 카드의 <code>href</code> URL이나 캡션 미리보기 텍스트가 함께 전달되도록 보강하면 추가 확인 없이 즉시 3분류 자동 처리가 가능합니다.</li></ol>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
