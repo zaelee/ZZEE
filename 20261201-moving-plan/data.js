@@ -7278,7 +7278,7 @@ window.ZZEE_HOME_DATA = {
         "defaultOption": "woodfair-soopro-walnut-4room",
         "notes": "플랜 A 사용자 확정 픽 · 천연 원목 월넛 와이드 스위치(KSC 8309 · 70×120mm). 방 4개 기준 48,400원(1구×2+2구×2+합배송, 우딕 대비 -68%), 차단기 OFF 후 드라이버 10분 교체.",
         "budgetRole": "main",
-        "purchaseChannel": "네이버 스마트스토어",
+        "purchaseChannel": "네이버",
         "deliveryTime": "택배 1~3일",
         "unattendedDelivery": "문앞 수령 가능",
         "unattendedType": "parcel",
