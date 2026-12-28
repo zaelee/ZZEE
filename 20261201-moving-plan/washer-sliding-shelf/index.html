@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0d0e10" />
+<title>세탁기 상부 슬라이딩 선반 · 높이(mm) 계산기 · 3단계 보강 · 6종 대안 | ZZAE Inventory</title>
+<meta
+  name="description"
+  content="이사 후 세탁기~건조기/선반 높이 실측 대기. 릴스(DhKFj4iIzXn) DIY 내하중(1.5~3kg) 한계 분석, 3단계 보강(15~30kg), 틈새 높이(mm) 계산기 및 평판 완제품 대안 6종 비교."
+/>
+<style>
+  :root {
+    /* ZZEE Index Dark Minimal Hierarchy (Borderless Surface + Spacing · DEFAULT_UI_DESIGN_RULES) */
+    --bg: #0d0e10;
+    --surface: #15171a;
+    --surface-elevated: #1c1e22;
+    --surface-soft: #222429;
+    --ink: #ededef;
+    --ink-2: #c9cdd4;
+    --muted: #9397a0;
+    --hairline: rgba(255, 255, 255, 0.08);
+    --hairline-head: rgba(255, 255, 255, 0.14);
+    --input-border: #6c7380; /* WCAG 3:1+ functional input border on #1c1e22 */
+
+    --blue: #56779b;
+    --blue-soft: #85a6c9;
+    --blue-bg: rgba(86, 119, 155, 0.2);
+
+    --accent: #cfb26b;
+    --accent-soft: rgba(207, 178, 107, 0.16);
+    --accent-ink: #e5cb89;
+
+    --ok-ink: #86da9c;
+    --ok-soft: rgba(99, 185, 123, 0.15);
+
+    --warn-ink: #f0c27b;
+    --warn-soft: rgba(207, 178, 107, 0.16);
+
+    --danger-ink: #f3a19b;
+    --danger-soft: rgba(226, 120, 112, 0.16);
+
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 26px rgba(0, 0, 0, 0.36);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    line-height: 1.55;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue-soft); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Topbar Navigation */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+  .nav-pill:hover {
+    transform: translateY(-1px);
+    background: var(--surface-elevated);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-pill.is-accent {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  /* Status Banner */
+  .status-banner {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .status-banner strong { color: #f6e3ad; }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 24px 20px; } }
+  .eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .pill.neutral { background: var(--surface-soft); color: var(--ink-2); }
+  .pill.blue { background: var(--blue-bg); color: var(--blue-soft); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok-ink); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn-ink); }
+  .pill.danger { background: var(--danger-soft); color: var(--danger-ink); }
+
+  h1 { margin: 0 0 12px; font-size: 27px; line-height: 1.3; letter-spacing: -0.025em; font-weight: 800; color: var(--ink); }
+  .hero-lead { margin: 0 0 22px; font-size: 15px; color: var(--ink-2); line-height: 1.65; }
+  .hero-lead strong { color: var(--ink); }
+
+  .verdict-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .verdict-strip { grid-template-columns: 1fr; } }
+  .kpi-box { background: var(--surface-elevated); border-radius: 14px; padding: 15px 16px; }
+  .kpi-box.warn { background: var(--warn-soft); }
+  .kpi-box.ok { background: var(--ok-soft); }
+  .kpi-box.blue { background: var(--blue-bg); }
+  .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .kpi-box.warn .kpi-label { color: var(--warn-ink); }
+  .kpi-box.ok .kpi-label { color: var(--ok-ink); }
+  .kpi-box.blue .kpi-label { color: var(--blue-soft); }
+  .kpi-val { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; }
+  .kpi-box.warn .kpi-val { color: var(--warn-ink); }
+  .kpi-box.ok .kpi-val { color: var(--ok-ink); }
+  .kpi-box.blue .kpi-val { color: var(--blue-soft); }
+  .kpi-sub { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+
+  .hero-media {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface-elevated);
+    aspect-ratio: 4 / 5;
+    max-height: 360px;
+    width: 100%;
+  }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 78%; display: block; }
+  .hero-media-cap {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 12px;
+    background: rgba(13, 14, 16, 0.88);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  /* Sections */
+  .section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 640px) { .section { padding: 22px 18px; } }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 20px; }
+  .sec-title { margin: 0; font-size: 19.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .sec-sub { margin: 0; font-size: 13.2px; color: var(--muted); }
+
+  /* Interactive Clearance Calculator */
+  .calc-shell {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .calc-shell { grid-template-columns: 1fr; } }
+
+  .calc-controls {
+    background: var(--surface-elevated);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .preset-btn {
+    border: none;
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .preset-btn:hover { background: #2c2f36; color: var(--ink); }
+  .preset-btn.active { background: var(--accent); color: #101114; }
+
+  .seg-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg-btn.active { background: var(--surface-soft); color: var(--ink); }
+
+  .field-group { display: flex; flex-direction: column; gap: 7px; }
+  .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .field-label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .field-input-wrap { display: inline-flex; align-items: center; gap: 5px; }
+  .num-input {
+    width: 78px;
+    padding: 6px 8px;
+    border: 1.5px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+  }
+  .num-input:focus { outline: 2px solid var(--blue-soft); outline-offset: 1px; border-color: var(--blue-soft); }
+  .unit { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px; }
+  .range-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dim-disabled { opacity: 0.45; pointer-events: none; }
+
+  .calc-summary-banner {
+    background: var(--blue-bg);
+    color: var(--blue-soft);
+    border-radius: 13px;
+    padding: 13px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+  .calc-summary-banner.warn { background: var(--warn-soft); color: var(--warn-ink); }
+  .calc-summary-banner.ok { background: var(--ok-soft); color: var(--ok-ink); }
+
+  /* Live Result Cards */
+  .calc-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 620px) { .calc-results { grid-template-columns: 1fr; } }
+  .res-card {
+    background: var(--surface-elevated);
+    border-radius: 15px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .res-card.st-ok { background: rgba(99, 185, 123, 0.13); }
+  .res-card.st-warn { background: rgba(207, 178, 107, 0.13); }
+  .res-card.st-no { background: rgba(226, 120, 112, 0.13); }
+  .res-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .res-name { font-size: 13.6px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .res-status {
+    font-size: 11.3px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .st-ok .res-status { background: rgba(99, 185, 123, 0.22); color: var(--ok-ink); }
+  .st-warn .res-status { background: rgba(207, 178, 107, 0.22); color: var(--warn-ink); }
+  .st-no .res-status { background: rgba(226, 120, 112, 0.22); color: var(--danger-ink); }
+  .res-spec { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .res-spec strong { color: var(--ink-2); }
+  .res-delta { font-size: 12.2px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .res-warn-note { font-size: 11.5px; font-weight: 700; color: var(--danger-ink); }
+
+  /* SVG Stack-up Diagram (High-contrast white technical well inside dark surface) */
+  .diagram-panel {
+    margin-top: 22px;
+    background: var(--surface-elevated);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .diagram-panel h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .diagram-panel .diag-sub { margin: 0 0 14px; font-size: 12.8px; color: var(--muted); }
+  .svg-well {
+    background: #f4f6f9;
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .diagram-svg { width: 100%; height: auto; display: block; }
+
+  /* 4-Point Field Check Grid */
+  .check4-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  @media (max-width: 900px) { .check4-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .check4-grid { grid-template-columns: 1fr; } }
+  .check-tile { background: var(--surface-elevated); border-radius: 14px; padding: 16px 17px; }
+  .check-num { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+  .check-tile h4 { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .check-tile p { margin: 0; font-size: 12.6px; color: var(--ink-2); line-height: 1.5; }
+  .check-tile strong { color: var(--ink); }
+
+  .reality-tip {
+    margin-top: 16px;
+    background: var(--surface-elevated);
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 13.2px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .reality-tip strong { color: var(--ink); }
+
+  /* Reel Frame Strip */
+  .frame-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .frame-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .frame-grid { grid-template-columns: repeat(2, 1fr); } }
+  .frame-card { background: var(--surface-elevated); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .frame-img-wrap { aspect-ratio: 9 / 12; overflow: hidden; background: #000; }
+  .frame-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 78%; display: block; }
+  .frame-body { padding: 11px 12px 13px; }
+  .frame-time { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
+  .frame-txt { font-size: 12.4px; color: var(--ink-2); line-height: 1.45; }
+
+  /* Two-Column Panels */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+  .soft-panel { background: var(--surface-elevated); border-radius: 16px; padding: 20px 22px; }
+  .soft-panel.warn { background: var(--warn-soft); }
+  .soft-panel.danger { background: var(--danger-soft); }
+  .soft-panel.ok { background: var(--ok-soft); }
+  .soft-panel h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); }
+  .clean-list { list-style: none; margin: 0; padding: 0; }
+  .clean-list li {
+    padding: 9px 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .clean-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .clean-list li:first-child { padding-top: 0; }
+  .clean-list .k { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+  .clean-list .v { color: var(--ink); font-weight: 600; text-align: right; }
+
+  .bullet-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--ink-2); }
+  .bullet-list strong { color: var(--ink); }
+
+  /* Load Mechanics Chart */
+  .load-visual { background: var(--surface-elevated); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; }
+  .bar-rows { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .bar-row { display: grid; grid-template-columns: 255px 1fr 105px; gap: 14px; align-items: center; }
+  @media (max-width: 700px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-name { font-size: 13.2px; font-weight: 700; color: var(--ink); }
+  .bar-note { font-size: 11.6px; color: var(--muted); font-weight: 500; display: block; }
+  .bar-track { height: 12px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-val { font-size: 13.2px; font-weight: 800; text-align: right; color: var(--ink); }
+
+  /* Filter Pills & Borderless Table */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .filter-btn {
+    border: none;
+    background: var(--surface-elevated);
+    color: var(--ink-2);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .filter-btn:hover { background: var(--surface-soft); color: var(--ink); }
+  .filter-btn.active { background: var(--accent); color: #101114; }
+
+  .table-wrap { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+  table { width: 100%; border-collapse: collapse; min-width: 880px; }
+  thead th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 12px 10px 13px;
+    border-bottom: 1px solid var(--hairline-head);
+    white-space: nowrap;
+  }
+  tbody tr:hover { background: var(--surface-elevated); }
+  tbody td {
+    padding: 15px 10px;
+    vertical-align: top;
+    font-size: 13.2px;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .prod-title { font-weight: 800; color: var(--ink); font-size: 13.6px; margin-bottom: 4px; display: block; }
+  .prod-sub { font-size: 11.7px; color: var(--muted); display: block; }
+  .price-main { font-weight: 800; color: var(--ink); font-size: 14px; white-space: nowrap; }
+  .price-sub { font-size: 11.4px; color: var(--muted); display: block; margin-top: 2px; }
+  .load-strong { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--blue-bg);
+    color: var(--blue-soft);
+    font-weight: 700;
+    font-size: 12.2px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .buy-btn:hover { background: rgba(86, 119, 155, 0.32); text-decoration: none; color: var(--ink); }
+  .buy-btn.secondary { background: var(--surface-soft); color: var(--ink-2); margin-top: 6px; }
+  .row-hidden { display: none; }
+
+  /* 3-Level Reinforcement Engineering Section */
+  .weak4-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .weak4-strip { grid-template-columns: repeat(2, 1fr); } }
+  .weak-chip {
+    background: var(--danger-soft);
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-size: 12.4px;
+    color: var(--danger-ink);
+    line-height: 1.45;
+  }
+  .weak-chip strong { display: block; font-size: 13px; margin-bottom: 2px; color: #ffd4d0; }
+
+  .reinf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 880px) { .reinf-grid { grid-template-columns: 1fr; } }
+  .reinf-card {
+    background: var(--surface-elevated);
+    border-radius: 16px;
+    padding: 20px 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .reinf-card.best { background: rgba(99, 185, 123, 0.13); }
+  .reinf-card.pro { background: rgba(86, 119, 155, 0.15); }
+  .reinf-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .reinf-load {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .reinf-card.best .reinf-load { color: var(--ok-ink); }
+  .reinf-card.pro .reinf-load { color: var(--blue-soft); }
+  .reinf-card h3 { margin: 0; font-size: 15.6px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .reinf-card .reinf-lead { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .reinf-steps {
+    margin: 0;
+    padding-left: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .reinf-steps strong { color: var(--ink); }
+  .reinf-meta {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.2px;
+    color: var(--ink-2);
+  }
+  .reinf-meta strong { color: var(--ink); }
+  .bom-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 24px 0 12px;
+  }
+  .bom-title-row h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .bom-title-row span { font-size: 12.4px; color: var(--muted); }
+
+  /* Decision Cards */
+  .decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .decision-grid { grid-template-columns: 1fr; } }
+  .dec-card { background: var(--surface-elevated); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .dec-card.highlight { background: rgba(99, 185, 123, 0.13); }
+  .dec-card h3 { margin: 0; font-size: 15.2px; font-weight: 800; color: var(--ink); }
+  .dec-card p { margin: 0; font-size: 13.3px; color: var(--ink-2); }
+  .dec-card strong { color: var(--ink); }
+  .dec-pick { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--hairline); font-size: 13px; font-weight: 700; color: var(--ink); }
+
+  .footnote { font-size: 12.4px; color: var(--muted); padding: 4px 8px; line-height: 1.65; }
+  .footnote code { background: var(--surface-elevated); padding: 1px 6px; border-radius: 5px; color: var(--ink-2); font-size: 11.8px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOPBAR -->
+  <nav class="topbar" aria-label="상위 내비게이션">
+    <div class="nav-group">
+      <a class="nav-pill is-accent" href="../index.html#moving">← ZZAE Inventory · 이사</a>
+      <a class="nav-pill" href="../../index.html">ZZEE Index</a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-pill" href="#clearanceSection">높이(mm) 계산기</a>
+      <a class="nav-pill" href="#reinforceSection">3단계 보강</a>
+      <a class="nav-pill" href="#compareSection">대안 6종 비교</a>
+    </div>
+  </nav>
+
+  <!-- STATUS BANNER -->
+  <div class="status-banner" role="note">
+    <span><strong>📌 이사 인벤토리 대기 항목:</strong> 이사 가서 세탁기~건조기/상부 선반 틈새 높이(mm)를 직접 실측한 뒤 구매·설치 방식을 결정합니다.</span>
+    <span class="pill warn">입주 후 실측 대기</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow-row">
+        <span class="pill blue">릴스 포렌식 · @moodive.home</span>
+        <span class="pill ok">실측 틈새 계산기</span>
+        <span class="pill ok">3단계 강성 보강 (1.5→25kg+)</span>
+        <span class="pill warn">단일 완제품 아님 (DIY 조합)</span>
+      </div>
+      <h1>세탁기 상부 슬라이딩 선반,<br>필요 틈새 높이(mm) · 3단계 보강 · 평판 대안</h1>
+      <p class="hero-lead">
+        릴스(<a href="https://www.instagram.com/reel/DhKFj4iIzXn/" target="_blank" rel="noopener noreferrer">DhKFj4iIzXn</a>) 제품은 단일 완제품이 아니라
+        <strong>「45mm 3단 볼레일 + 철망 + 케이블타이 + 나노테이프」</strong> 직접 조립 DIY입니다.
+        물리 적층과 탈수 진동을 고려하면 <strong>릴스 DIY는 최소 30~35mm(3~3.5cm)</strong>,
+        <strong>초박형 평판 완제품(블레오·하이슬)은 최소 40~45mm(4~4.5cm)</strong> 틈새가 있어야 긁힘 없이 들어갑니다.
+      </p>
+
+      <div class="verdict-strip">
+        <div class="kpi-box blue">
+          <div class="kpi-label">릴스 DIY 최소 틈새</div>
+          <div class="kpi-val">30 ~ 35 mm</div>
+          <div class="kpi-sub">순수 적층 20.3~23.2mm + 진동 마진</div>
+        </div>
+        <div class="kpi-box ok">
+          <div class="kpi-label">평판 완제품 최소 틈새</div>
+          <div class="kpi-val">40 ~ 45 mm</div>
+          <div class="kpi-sub">하이슬 35mm · 블레오 공식 10kg 평판</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-label">릴스 DIY 실안전 하중</div>
+          <div class="kpi-val">약 1.5 ~ 3 kg</div>
+          <div class="kpi-sub">수평 볼레일 75%↓ · 빨래바구니 불가</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img src="./reel_slide.jpg" alt="인스타그램 릴스 DhKFj4iIzXn 세탁기 위 슬라이딩 와이어 선반 실제 캡처" />
+      <div class="hero-media-cap">
+        <strong>원본 릴스 핵심 컷 (4.75s)</strong><br>
+        빌트인 상판과 세탁기 사이 틈새에 눕힌 3단 볼레일+철망을 넣어 인출하는 구조
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INTERACTIVE CLEARANCE CALCULATOR + SVG STACK-UP -->
+  <section class="section" id="clearanceSection">
+    <div class="sec-head">
+      <h2 class="sec-title">1. 내 세탁기 틈새 높이 계산기 (실측 판정기)</h2>
+      <p class="sec-sub">이사 후 줄자로 잰 틈새 높이(mm) · 폭 · 깊이를 넣으면 6가지 방식의 설치 가능 여부가 즉시 계산됩니다</p>
+    </div>
+
+    <div class="calc-shell">
+      <div class="calc-controls">
+        <div>
+          <div class="field-label" style="margin-bottom:8px;">빠른 상황 프리셋</div>
+          <div class="preset-row" id="presetRow">
+            <button type="button" class="preset-btn" data-h="15" data-w="600" data-d="500" data-mode="builtin">빡빡한 빌트인 15mm</button>
+            <button type="button" class="preset-btn" data-h="26" data-w="600" data-d="500" data-mode="builtin">아슬아슬 26mm</button>
+            <button type="button" class="preset-btn active" data-h="32" data-w="600" data-d="500" data-mode="builtin">DIY 적정 32mm</button>
+            <button type="button" class="preset-btn" data-h="45" data-w="600" data-d="500" data-mode="builtin">평판 골든존 45mm</button>
+            <button type="button" class="preset-btn" data-h="130" data-w="700" data-d="500" data-mode="builtin">여유·클램프 130mm</button>
+            <button type="button" class="preset-btn" data-h="0" data-w="680" data-d="600" data-mode="open">상판 없는 독립형</button>
+          </div>
+        </div>
+
+        <div class="seg-toggle" id="modeToggle">
+          <button type="button" class="seg-btn active" data-mode="builtin">빌트인 (위에 상판 있음)</button>
+          <button type="button" class="seg-btn" data-mode="open">독립형 (세탁기 위 개방)</button>
+        </div>
+
+        <div class="field-group" id="gapHeightGroup">
+          <div class="field-head">
+            <label class="field-label" for="gapHeightNum">세탁기 위 틈새 높이 (최소값)</label>
+            <div class="field-input-wrap">
+              <input id="gapHeightNum" class="num-input" type="number" min="0" max="200" step="1" value="32" />
+              <span class="unit">mm</span>
+            </div>
+          </div>
+          <input id="gapHeightRange" type="range" min="0" max="160" step="1" value="32" />
+          <div class="range-ticks">
+            <span>0mm</span><span>20mm</span><span>35mm</span><span>45mm</span><span>120mm</span><span>160mm</span>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <div class="field-head">
+              <label class="field-label" for="gapWidthNum">좌우 폭</label>
+              <div class="field-input-wrap">
+                <input id="gapWidthNum" class="num-input" type="number" min="300" max="1000" step="10" value="600" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+            <input id="gapWidthRange" type="range" min="300" max="900" step="10" value="600" />
+          </div>
+
+          <div class="field-group">
+            <div class="field-head">
+              <label class="field-label" for="gapDepthNum">깊이 (상판 500)</label>
+              <div class="field-input-wrap">
+                <input id="gapDepthNum" class="num-input" type="number" min="250" max="750" step="10" value="500" />
+                <span class="unit">mm</span>
+              </div>
+            </div>
+            <input id="gapDepthRange" type="range" min="250" max="700" step="10" value="500" />
+          </div>
+        </div>
+
+        <div class="calc-summary-banner" id="calcSummary">
+          틈새 32mm 기준: 릴스 DIY는 여유 설치 가능하지만, 평판 완제품(40mm+)은 아직 8mm 부족합니다.
+        </div>
+      </div>
+
+      <div class="calc-results" id="calcResults"></div>
+    </div>
+
+    <!-- Cross-Section Stack-up SVG Diagram -->
+    <div class="diagram-panel">
+      <h3>단면 적층 높이(mm) 정밀 분해 — 왜 30~35mm / 40~45mm가 필요한가?</h3>
+      <p class="diag-sub">45mm 3단 볼레일 국제 표준 두께 12.7mm + 양면테이프 + 선반 두께 + 탈수 진동(±3~5mm) 안전 마진 합산 기준</p>
+      <div class="svg-well">
+        <svg class="diagram-svg" viewBox="0 0 980 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="릴스 DIY와 초박형 평판 완제품의 단면 적층 치수 비교 도해">
+          <!-- Left Panel: Reel DIY -->
+          <rect x="0" y="0" width="474" height="265" rx="14" fill="#ffffff"/>
+          <text x="20" y="28" font-size="14" font-weight="800" fill="#111827">① 릴스 DIY 적층 단면 (권장 최소 30~35mm)</text>
+          <text x="20" y="46" font-size="11.5" fill="#6b7280">순수 하드웨어 20.3~23.2mm · 23mm 이하 물리 불가</text>
+
+          <rect x="24" y="64" width="246" height="24" rx="4" fill="#d1d5db"/>
+          <text x="147" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">빌트인 싱크대 / 카운터 상판</text>
+
+          <rect x="24" y="88" width="246" height="34" fill="#e6f4ec"/>
+          <line x1="24" y1="88" x2="270" y2="88" stroke="#15803d" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="147" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">진동·긁힘 안전 마진 (+7~12mm)</text>
+
+          <rect x="34" y="122" width="226" height="22" rx="4" fill="#fef3e2"/>
+          <text x="147" y="137" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">철망 프레임 + 케이블타이 매듭 (6.5~8.5mm)</text>
+
+          <rect x="34" y="144" width="44" height="34" rx="3" fill="#1d4ed8"/>
+          <rect x="216" y="144" width="44" height="34" rx="3" fill="#1d4ed8"/>
+          <text x="56" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">볼레일</text>
+          <text x="238" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">볼레일</text>
+          <text x="147" y="165" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d4ed8">눕힘 두께 12.7mm</text>
+
+          <rect x="34" y="178" width="44" height="10" fill="#ef4444" opacity="0.85"/>
+          <rect x="216" y="178" width="44" height="10" fill="#ef4444" opacity="0.85"/>
+          <text x="147" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">양면테이프 1.1~2.0mm</text>
+
+          <rect x="24" y="188" width="246" height="38" rx="4" fill="#e5e7eb"/>
+          <text x="147" y="211" text-anchor="middle" font-size="11.5" font-weight="800" fill="#374151">드럼세탁기 윗면 (탈수 시 1,000~1,400 RPM 진동)</text>
+
+          <line x1="286" y1="88" x2="296" y2="88" stroke="#111827" stroke-width="1.5"/>
+          <line x1="296" y1="88" x2="296" y2="188" stroke="#111827" stroke-width="1.5"/>
+          <line x1="286" y1="188" x2="296" y2="188" stroke="#111827" stroke-width="1.5"/>
+          <rect x="306" y="102" width="148" height="72" rx="10" fill="#e8f0fe"/>
+          <text x="380" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">실설치 권장 틈새</text>
+          <text x="380" y="148" text-anchor="middle" font-size="17" font-weight="800" fill="#111827">30 ~ 35 mm</text>
+          <text x="380" y="165" text-anchor="middle" font-size="10.5" fill="#374151">(24~29mm 긁힘 주의)</text>
+          <text x="24" y="246" font-size="11" fill="#6b7280">※ 순수 적층 20.3~23.2mm · 케이블타이 헤드는 반드시 아래/측면으로 돌려 간섭 최소화</text>
+
+          <!-- Right Panel: Flat Board Product -->
+          <rect x="506" y="0" width="474" height="265" rx="14" fill="#ffffff"/>
+          <text x="526" y="28" font-size="14" font-weight="800" fill="#111827">② 초박형 평판 완제품 단면 (권장 최소 40~45mm)</text>
+          <text x="526" y="46" font-size="11.5" fill="#6b7280">하이슬 35mm 확정 · 블레오 매립레일 추정 25~35mm(손잡이 포함 ~40mm)</text>
+
+          <rect x="530" y="64" width="246" height="24" rx="4" fill="#d1d5db"/>
+          <text x="653" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">빌트인 싱크대 / 카운터 상판</text>
+
+          <rect x="530" y="88" width="246" height="26" fill="#e6f4ec"/>
+          <line x1="530" y1="88" x2="776" y2="88" stroke="#15803d" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="653" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">인출·진동 마진 (+5~10mm)</text>
+
+          <rect x="538" y="114" width="230" height="22" rx="3" fill="#0f766e"/>
+          <text x="653" y="129" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">솔리드 탄소강·스틸 평판 (구멍 없음)</text>
+          <rect x="542" y="136" width="222" height="42" rx="3" fill="#ccfbf1"/>
+          <rect x="548" y="144" width="24" height="26" rx="3" fill="#0f766e"/>
+          <rect x="734" y="144" width="24" height="26" rx="3" fill="#0f766e"/>
+          <text x="653" y="161" text-anchor="middle" font-size="10.5" font-weight="800" fill="#115e59">일체형 저상 레일 (총 35mm)</text>
+
+          <rect x="548" y="178" width="24" height="10" fill="#ef4444" opacity="0.85"/>
+          <rect x="734" y="178" width="24" height="10" fill="#ef4444" opacity="0.85"/>
+          <text x="653" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">하판 고정 테이프 1~2mm</text>
+
+          <rect x="530" y="188" width="246" height="38" rx="4" fill="#e5e7eb"/>
+          <text x="653" y="211" text-anchor="middle" font-size="11.5" font-weight="800" fill="#374151">드럼세탁기 윗면 (또는 가전 상판)</text>
+
+          <line x1="792" y1="88" x2="802" y2="88" stroke="#111827" stroke-width="1.5"/>
+          <line x1="802" y1="88" x2="802" y2="188" stroke="#111827" stroke-width="1.5"/>
+          <line x1="792" y1="188" x2="802" y2="188" stroke="#111827" stroke-width="1.5"/>
+          <rect x="812" y="102" width="148" height="72" rx="10" fill="#e6f4ec"/>
+          <text x="886" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">실설치 권장 틈새</text>
+          <text x="886" y="148" text-anchor="middle" font-size="17" font-weight="800" fill="#111827">40 ~ 45 mm</text>
+          <text x="886" y="165" text-anchor="middle" font-size="10.5" fill="#14532d">(DIY 없이 바로 평판)</text>
+          <text x="530" y="246" font-size="11" fill="#6b7280">※ 40mm 이상이면 DIY 수고 없이 평판 완제품 추천 · 120mm+면 클램프(15kg) 가능</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Field 30-sec Measurement Checklist -->
+    <div class="check4-grid">
+      <div class="check-tile">
+        <div class="check-num">실측 01 · 앞쪽 틈새 높이</div>
+        <h4>좌 · 중 · 우 3지점 최소값</h4>
+        <p>싱크대 상판 앞쪽 아래에 <strong>목재 보강 턱(에이프런)</strong>이 내려와 있는 집이 많습니다. 보이는 틈 말고 앞턱 맨 아래부터 세탁기 상판까지를 재세요.</p>
+      </div>
+      <div class="check-tile">
+        <div class="check-num">실측 02 · 뒤쪽·안쪽 틈새 높이</div>
+        <h4>상판 처짐 · 수평발 편차 체크</h4>
+        <p>앞은 35mm인데 안쪽이 22mm로 좁아지는 경우가 흔합니다. <strong>두께 3cm(30mm) 물건이나 줄자를 안쪽까지 밀어</strong> 걸리는지 꼭 확인하세요.</p>
+      </div>
+      <div class="check-tile">
+        <div class="check-num">실측 03 · 좌우 순수 폭</div>
+        <h4>표준 600mm vs 클램프 총폭 650mm</h4>
+        <p>빌트인 세탁기 칸(내경 약 600~620mm)엔 하이슬(470mm)·블레오(300/400mm)가 여유롭지만, <strong>APL-KT52는 클램프 포함 총폭 650mm</strong>라 600mm 칸엔 걸립니다.</p>
+      </div>
+      <div class="check-tile">
+        <div class="check-num">실측 04 · 깊이 (주방 상판 500mm)</div>
+        <h4>배관·전선 여유 빼고 360~420mm</h4>
+        <p>주방 상판 깊이 <strong>500mm</strong> 기준, 뒤 호스 여유까지 고려하면 450mm 레일은 빡빡합니다. <strong>하이슬(360mm) · 블레오 소형(420mm) · 350~400mm 레일</strong>이 안전합니다.</p>
+      </div>
+    </div>
+
+    <div class="reality-tip">
+      <strong>한국 빌트인 드럼세탁기 현실 팁:</strong> 국내 원룸·오피스텔 표준 싱크대 하부 내경은 보통 <strong>820~860mm</strong>이고, 9~12kg 드럼세탁기는 기본 850mm(상판 커버 탈거 시 815~825mm)입니다. 실제로 재보면 <strong>틈새가 5~15mm밖에 안 남아 상부 슬라이딩 선반 자체가 물리적으로 불가능한 집</strong>도 많습니다. 재봤는데 23mm 이하로 나오면 억지로 끼우지 말고 <strong>자석 접이식 평판(야마자키 5097)</strong>이나 세탁기 옆 틈새 선반으로 바로 선회하는 게 정답입니다.
+    </div>
+  </section>
+
+  <!-- SECTION 2: 3-LEVEL ENGINEERING REINFORCEMENT GUIDE -->
+  <section class="section" id="reinforceSection">
+    <div class="sec-head">
+      <h2 class="sec-title">2. 단단하게 만드는 3단계 공학 보강 설계 (1.5kg → 25kg+)</h2>
+      <p class="sec-sub">원본 DIY의 4대 약점(눕힘 -75% · 박리 · 진동 · 철망 휨)을 구조적으로 해결하는 실전 레시피</p>
+    </div>
+
+    <div class="weak4-strip">
+      <div class="weak-chip"><strong>① 볼레일 눕힘 (-75%)</strong>측면용 35kg → 수평 장착 시 이론 8~10kg 급감</div>
+      <div class="weak-chip"><strong>② 뒷단 90° 박리(Peel)</strong>앞으로 쭉 빼면 뒤 테이프를 위로 뜯는 힘 집중</div>
+      <div class="weak-chip"><strong>③ 탈수 1,400 RPM 진동</strong>세탁기 윗면 직부착 → 접착면 피로 탈락·소음</div>
+      <div class="weak-chip"><strong>④ 철망·케이블타이 휨</strong>점접촉 결합으로 하중 쏠림 · 소품 빠짐</div>
+    </div>
+
+    <div class="reinf-grid">
+      <div class="reinf-card">
+        <div class="reinf-top">
+          <span class="pill warn">LEVEL 1 · 초박형 무타공 보강</span>
+          <span class="reinf-load">6 ~ 8 kg</span>
+        </div>
+        <h3>32~42mm 틈새 그대로,<br>부품만 중량급으로 전면 교체</h3>
+        <p class="reinf-lead">세탁기 윗면 무타공 구조를 유지하되 약한 부품 3가지를 모두 산업용 규격으로 교체합니다.</p>
+        <ol class="reinf-steps">
+          <li><strong>53mm 중량 3단 볼레일 교체:</strong> 정격 100~120kg급(눕힘 두께 <strong>19.2mm</strong>) → 75% 저감돼도 이론 <strong>25~30kg</strong> 확보.</li>
+          <li><strong>평판 + M4 접시머리 볼트 체결:</strong> 철망·케이블타이 폐기 → <strong>2T 알루미늄 절곡판</strong>(앞뒤 15mm 절곡) 또는 <strong>9~12T 자작나무 합판</strong>을 볼트·너트 면접촉 직결.</li>
+          <li><strong>3M VHB 5952 + 후방 스토퍼 + 인출 60% 제한:</strong> 나노테이프 대신 도장면 전용 <strong>VHB 5952(1.1mm)</strong>를 알코올 탈지 후 24시간 압착 경화. 뒷단 위쪽에 고무 범퍼를 대 들림을 막고, 인출을 60%로 제한해 박리력 반감.</li>
+        </ol>
+        <div class="reinf-meta">
+          <span><strong>필요 틈새:</strong> 순수 22.3~32.3mm → 권장 <strong>32 ~ 42 mm</strong></span>
+          <span><strong>예상 재료비:</strong> 약 <strong>3.5 ~ 4.5만 원</strong> (세탁기 진동은 잔존)</span>
+        </div>
+      </div>
+
+      <div class="reinf-card best">
+        <div class="reinf-top">
+          <span class="pill ok">LEVEL 2 ★ 강성·가성비 최강</span>
+          <span class="reinf-load">15 ~ 30 kg</span>
+        </div>
+        <h3>좌우 측벽 ‘수직 정방향’ 마운트<br>(하중 100% + 진동 0%)</h3>
+        <p class="reinf-lead"><strong>가장 추천하는 핵심 해법!</strong> 세탁기 윗면 대신 빌트인 칸 <strong>양옆 목재 측벽</strong>에 볼레일을 세워 장착합니다.</p>
+        <ol class="reinf-steps">
+          <li><strong>45mm 볼레일 수직 정방향 장착:</strong> 원래 설계 방향대로 세워 달아 <strong>75% 하중 손실 완전 소멸</strong>(정격 35~45kg 100% 발휘).</li>
+          <li><strong>세탁기 탈수 진동 0% 분리:</strong> 선반이 세탁기 윗면에 아예 닿지 않아 1,400 RPM 탈수 시에도 흔들림·소음 ZERO.</li>
+          <li><strong>타공 vs 무타공 선택:</strong> 자가·타공 가능 시 목나사 직결(<strong>25~35kg</strong>) · 월세 무타공 시 양옆 측벽에 <strong>광폭 3M VHB 5952 + L브래킷 전단(Shear) 부착</strong>(박리 대비 압도적 강도, <strong>12~18kg</strong> · 원상복구 시 시트지 손상 주의).</li>
+        </ol>
+        <div class="reinf-meta">
+          <span><strong>필요 공간:</strong> 상부 <strong>30~40mm</strong> + 좌우 측벽 여유 각 <strong>12.7mm(총 25.4mm)</strong></span>
+          <span><strong>예상 재료비:</strong> 약 <strong>2.5 ~ 3.5만 원</strong> (Level 1보다 싸고 3배 강함!)</span>
+        </div>
+      </div>
+
+      <div class="reinf-card pro">
+        <div class="reinf-top">
+          <span class="pill blue">LEVEL 3 · 가구급·초고강성</span>
+          <span class="reinf-load">25 ~ 40 kg+</span>
+        </div>
+        <h3>언더마운트 매립 레일 또는<br>전면 접이식 보조 다리 추가</h3>
+        <p class="reinf-lead">무거운 젖은 빨래바구니·대용량 세제 작업대까지 흔들림 없이 쓰고 싶을 때의 완성형 구조입니다.</p>
+        <ol class="reinf-steps">
+          <li><strong>옵션 3A · 언더마운트(하부 매립) 댐핑 레일:</strong> 애초에 하부 수직 지지 전용(국산/헤펠레/블룸 400mm <strong>정격 30kg</strong>, 눕힘 손실 0%) + 12~15T 자작합판 또는 <strong>2020 알루미늄 프로파일</strong> 프레임 결합.</li>
+          <li><strong>옵션 3B · 전면 접이식 보조 다리(플립 레그):</strong> 선반 앞단 모서리에 접이식 다리를 달아 인출 시 바닥/세탁기 앞 프레임에 받치면 <strong>캔틸레버 박리 모멘트 0화</strong> → 무타공 평판도 <strong>20~30kg+</strong> 지지.</li>
+          <li><strong>주의:</strong> 언더레일 역시 좌우 측벽 고정 + 좌우 합계 <strong>42mm</strong>·하부 <strong>15mm</strong> 여유가 필요합니다.</li>
+        </ol>
+        <div class="reinf-meta">
+          <span><strong>필요 공간:</strong> 언더레일 좌우 42mm+ / 플립 레그는 35mm+ 틈새 호환</span>
+          <span><strong>예상 재료비:</strong> 약 <strong>4.5 ~ 6.5만 원</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Force Mechanics Comparison SVG Diagram -->
+    <div class="diagram-panel">
+      <h3>보강 전후 힘 분산 공학 도해 — 왜 ‘측벽 수직 장착’과 ‘보조 다리’가 10배 단단한가?</h3>
+      <p class="diag-sub">3M VHB 5952 공식 데이터시트: 동적 전단(Shear) 550 kPa vs 90° 박리(Peel) 35~39 N/cm · 볼레일 수평 -75% vs 수직 100%</p>
+      <div class="svg-well">
+        <svg class="diagram-svg" viewBox="0 0 980 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="원본 릴스 박리 취약 구조, 레벨2 측벽 수직 전단 구조, 레벨3 언더레일 및 보조다리 단순보 힘 분산 비교 도해">
+          <!-- Panel A -->
+          <rect x="0" y="0" width="314" height="250" rx="14" fill="#ffffff"/>
+          <rect x="14" y="14" width="114" height="22" rx="11" fill="#fdecec"/>
+          <text x="71" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">원본 릴스 (1.5~3kg)</text>
+          <text x="140" y="29" font-size="11" font-weight="700" fill="#6b7280">측면 단면도</text>
+
+          <rect x="18" y="48" width="166" height="18" rx="3" fill="#d1d5db"/>
+          <text x="101" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">빌트인 상판</text>
+          <rect x="18" y="128" width="166" height="62" rx="4" fill="#e5e7eb"/>
+          <text x="101" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#374151">세탁기 본체</text>
+          <text x="101" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">▲ 1,400 RPM 탈수 진동</text>
+
+          <rect x="26" y="120" width="150" height="8" fill="#ef4444"/>
+          <rect x="26" y="106" width="262" height="14" rx="2" fill="#94a3b8"/>
+          <text x="158" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">눕힌 레일(-75%) + 철망</text>
+
+          <line x1="255" y1="68" x2="255" y2="99" stroke="#dc2626" stroke-width="3"/>
+          <polygon points="249,97 261,97 255,106" fill="#dc2626"/>
+          <text x="255" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">앞단 하중 ↓</text>
+
+          <line x1="42" y1="104" x2="42" y2="78" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3 2"/>
+          <polygon points="37,80 47,80 42,72" fill="#dc2626"/>
+          <text x="98" y="88" font-size="9.8" font-weight="800" fill="#991b1b">뒤 테이프 박리(Peel ↑)</text>
+
+          <text x="18" y="214" font-size="10.5" font-weight="700" fill="#991b1b">• 지렛대 원리로 뒤쪽 테이프가 뜯김</text>
+          <text x="18" y="232" font-size="10.5" fill="#6b7280">• 레일 눕힘(-75%) + 진동 직격 이중 약화</text>
+
+          <!-- Panel B -->
+          <rect x="333" y="0" width="314" height="250" rx="14" fill="#ffffff"/>
+          <rect x="347" y="14" width="136" height="22" rx="11" fill="#e6f4ec"/>
+          <text x="415" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">LEVEL 2 추천 (15~30kg)</text>
+          <text x="494" y="29" font-size="11" font-weight="700" fill="#6b7280">정면 단면도</text>
+
+          <rect x="351" y="48" width="22" height="142" rx="2" fill="#cbd5e1"/>
+          <rect x="607" y="48" width="22" height="142" rx="2" fill="#cbd5e1"/>
+          <rect x="351" y="48" width="278" height="16" rx="2" fill="#94a3b8"/>
+          <text x="490" y="60" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">상판 + 좌우 목재 측벽 (고정 지지체)</text>
+
+          <rect x="373" y="76" width="12" height="44" rx="2" fill="#15803d"/>
+          <rect x="595" y="76" width="12" height="44" rx="2" fill="#15803d"/>
+
+          <rect x="385" y="92" width="210" height="14" rx="2" fill="#14532d"/>
+          <text x="490" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">12T 자작합판 / 스틸 평판</text>
+
+          <line x1="362" y1="84" x2="362" y2="112" stroke="#15803d" stroke-width="2.5"/>
+          <polygon points="357,110 367,110 362,118" fill="#15803d"/>
+          <line x1="618" y1="84" x2="618" y2="112" stroke="#15803d" stroke-width="2.5"/>
+          <polygon points="613,110 623,110 618,118" fill="#15803d"/>
+          <text x="490" y="84" text-anchor="middle" font-size="9.8" font-weight="800" fill="#14532d">수직 정방향(100%) · 전단력(550kPa)</text>
+
+          <text x="490" y="128" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">── 비접촉 에어갭 (진동 전달 0%) ──</text>
+          <rect x="392" y="138" width="196" height="52" rx="4" fill="#e5e7eb"/>
+          <text x="490" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#374151">드럼세탁기 (독립 진동)</text>
+
+          <text x="351" y="214" font-size="10.5" font-weight="700" fill="#14532d">• 볼레일 정격 100% + 진동 완전 분리</text>
+          <text x="351" y="232" font-size="10.5" fill="#6b7280">• 피스 25~35kg / VHB 전단 12~18kg</text>
+
+          <!-- Panel C -->
+          <rect x="666" y="0" width="314" height="250" rx="14" fill="#ffffff"/>
+          <rect x="680" y="14" width="142" height="22" rx="11" fill="#e8f0fe"/>
+          <text x="751" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">LEVEL 3 (25~40kg+)</text>
+          <text x="832" y="29" font-size="11" font-weight="700" fill="#6b7280">측면 단면도</text>
+
+          <rect x="684" y="48" width="154" height="18" rx="3" fill="#d1d5db"/>
+          <text x="761" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">빌트인 상판</text>
+          <rect x="684" y="124" width="154" height="66" rx="4" fill="#e5e7eb"/>
+          <text x="761" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#374151">세탁기 본체</text>
+
+          <rect x="692" y="96" width="256" height="16" rx="3" fill="#1d4ed8"/>
+          <text x="820" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">언더레일(30kg) / 프로파일 평판</text>
+
+          <rect x="932" y="112" width="10" height="78" rx="2" fill="#0f172a"/>
+          <line x1="684" y1="190" x2="958" y2="190" stroke="#94a3b8" stroke-width="2"/>
+          <text x="894" y="155" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">접이식</text>
+          <text x="894" y="168" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">보조다리</text>
+
+          <line x1="870" y1="64" x2="870" y2="89" stroke="#1d4ed8" stroke-width="3"/>
+          <polygon points="864,87 876,87 870,95" fill="#1d4ed8"/>
+          <text x="892" y="76" font-size="9.8" font-weight="800" fill="#1d4ed8">양단 지지!</text>
+
+          <text x="684" y="214" font-size="10.5" font-weight="700" fill="#1d4ed8">• 앞단 지지 → 캔틸레버 모멘트 0화</text>
+          <text x="684" y="232" font-size="10.5" fill="#6b7280">• 언더레일은 하부 지지 전용(손실 0%)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- BOM Table -->
+    <div class="bom-title-row">
+      <h3>보강용 실구매 부품 BOM &amp; 실시간 비용 비교</h3>
+      <span>2026-12-24 쿠팡·네이버 쇼핑 직접 조회 · 레일 길이 400mm / 평판 500×400mm 기준</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">부품명 · 규격</th>
+            <th style="width:12%;">적용 레벨</th>
+            <th style="width:14%;">핵심 치수 · 스펙</th>
+            <th style="width:14%;">실판매가 (배송별도/무배)</th>
+            <th style="width:26%;">선택 · 시공 포인트</th>
+            <th style="width:10%;">구매처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="prod-title">53폭 중량용 3단 볼레일 400mm (1조)</span><span class="prod-sub">캠핑카·산업용 고하중 슬라이드</span></td>
+            <td><span class="pill warn">LEVEL 1</span></td>
+            <td>폭 53mm · 두께 <strong>19.2mm</strong><br>측면 <strong>100~120kg</strong></td>
+            <td><span class="price-main">약 12,000~20,000원</span><span class="price-sub">철물·캠핑카몰 기준 (배송 3,000)</span></td>
+            <td>눕혀 장착(-75%)해도 이론 25~30kg. 단, 두께가 19.2mm라 틈새 32mm+ 필수</td>
+            <td><a class="buy-btn" href="https://search.shopping.naver.com/search/all?query=53%ED%8F%AD+%EC%A4%91%EB%9F%89+%EB%B3%BC%EB%A0%88%EC%9D%BC+400mm" target="_blank" rel="noopener noreferrer">네이버 ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="prod-title">45폭 3단 볼레일 400mm 1조 (ZIO-BIZ)</span><span class="prod-sub">리뷰 826개 · 측벽 정방향 장착용</span></td>
+            <td><span class="pill ok">LEVEL 2 ★</span></td>
+            <td>폭 45mm · 두께 <strong>12.7mm</strong><br>수직 정격 <strong>35~45kg</strong></td>
+            <td><span class="price-main">7,520원</span><span class="price-sub">쿠팡 로켓 무료배송</span></td>
+            <td>좌우 측벽에 세워 달면 7,520원으로 25~35kg 지지 + 진동 0% 최고의 가성비</td>
+            <td><a class="buy-btn" href="https://www.coupang.com/vp/products/8519961774" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="prod-title">3M VHB 5952 양면테이프 (1.1T)</span><span class="prod-sub">리뷰 364개 · 별점 4.9 · 다크그레이</span></td>
+            <td><span class="pill ok">LEVEL 1 · 2</span></td>
+            <td>두께 <strong>1.1mm</strong><br>전단 <strong>550kPa</strong> · 분체도장용</td>
+            <td><span class="price-main">4,800원~</span><span class="price-sub">배송비 3,000원 (폭·길이별)</span></td>
+            <td>일반 나노테이프 금지! 도장/플라스틱 전용 VHB 5952 + 알코올 탈지 + 24시간 경화 필수</td>
+            <td><a class="buy-btn" href="https://search.shopping.naver.com/search/all?query=3M+VHB+5952+25mm" target="_blank" rel="noopener noreferrer">네이버 ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="prod-title">자작나무 합판 12T 맞춤 재단 (500×400)</span><span class="prod-sub">온라인 목공소 절단 주문 · 고강성</span></td>
+            <td><span class="pill ok">LEVEL 1·2·3</span></td>
+            <td>두께 <strong>12mm</strong><br>휨 강성 우수 · 피스 직결</td>
+            <td><span class="price-main">약 10,000~15,000원</span><span class="price-sub">재단 1장 기준 (배송비 별도)</span></td>
+            <td>철망 대신 목재 평판 교체 시 휨·처짐 급감. 물기 대비 바니시/시트지 마감 권장</td>
+            <td><a class="buy-btn" href="https://search.shopping.naver.com/search/all?query=%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4+%ED%95%A9%ED%8C%90+12T+%EC%9E%AC%EB%8B%A8" target="_blank" rel="noopener noreferrer">네이버 ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="prod-title">알루미늄판 2T (AL5052/6061) 맞춤 재단</span><span class="prod-sub">초박형 틈새용 금속 평판 + 앞뒤 절곡</span></td>
+            <td><span class="pill warn">LEVEL 1</span></td>
+            <td>두께 <strong>2.0mm</strong><br>녹 ZERO · 초박형 틈 최적</td>
+            <td><span class="price-main">약 15,000~25,000원</span><span class="price-sub">500×400 절단 (절곡 추가 시 상이)</span></td>
+            <td>틈새 32~38mm에서 12T 합판이 두꺼울 때 선택. 앞뒤 15mm 절곡(ㄷ자) 추가 시 강성 5배↑</td>
+            <td><a class="buy-btn" href="https://search.shopping.naver.com/search/all?query=%EC%95%8C%EB%A3%A8%EB%AF%B8%EB%8A%84%ED%8C%90+2T+%EB%A7%9E%EC%B6%A4+%EC%9E%AC%EB%8B%A8" target="_blank" rel="noopener noreferrer">네이버 ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="prod-title">3단 댐핑 언더레일 400mm (문주/헤펠레)</span><span class="prod-sub">하부 수직 지지 전용 매립 레일</span></td>
+            <td><span class="pill blue">LEVEL 3</span></td>
+            <td>정격 <strong>30kg</strong> (손실 0%)<br>좌우 여유 42mm · 하부 15mm</td>
+            <td><span class="price-main">8,000~15,000원</span><span class="price-sub">국산/헤펠레 기준 (블룸 5.5만+)</span></td>
+            <td>무보링 댐핑형 선택 시 가공 간편. 단, 좌우 측벽 고정 + 15~16mm 서랍 프레임 구조 필요</td>
+            <td><a class="buy-btn" href="https://search.shopping.naver.com/search/all?query=%EC%96%B8%EB%8D%94%EB%A0%88%EC%9D%BC+400mm+3%EB%8B%A8+%EB%8C%90%ED%95%91" target="_blank" rel="noopener noreferrer">네이버 ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="prod-title">2020 알루미늄 프로파일 절단 + 브라켓</span><span class="prod-sub">고강성 프레임 / 접이식 보조다리 제작</span></td>
+            <td><span class="pill blue">LEVEL 3</span></td>
+            <td>단면 <strong>20×20mm</strong><br>길이 맞춤 절단</td>
+            <td><span class="price-main">약 15,000~22,000원</span><span class="price-sub">10cm당 약 800원 + 브라켓</span></td>
+            <td>언더레일 결합 프레임이나 전면 플립 보조다리 제작용. 녹슬지 않고 영구적 강성 확보</td>
+            <td><a class="buy-btn" href="https://search.shopping.naver.com/search/all?query=2020+%EC%95%8C%EB%A3%A8%EB%AF%B8%EB%8A%84+%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC+%EC%A0%88%EB%8B%A8" target="_blank" rel="noopener noreferrer">네이버 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: REEL FORENSIC BREAKDOWN -->
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">3. 릴스 원문 · 프레임 포렌식 판독 (왜 직접 만드는 건가?)</h2>
+      <p class="sec-sub">영상 10.7초 전 구간 프레임 분석</p>
+    </div>
+
+    <div class="frame-grid">
+      <div class="frame-card">
+        <div class="frame-img-wrap"><img src="./reel_parts.jpg" alt="릴스 2.0초 구성품" loading="lazy" /></div>
+        <div class="frame-body">
+          <div class="frame-time">02.0s · 구성품</div>
+          <div class="frame-txt">화이트 3단 볼레일 1조 + 와이어 철망 1장 + 나일론 케이블타이 1봉</div>
+        </div>
+      </div>
+      <div class="frame-card">
+        <div class="frame-img-wrap"><img src="./reel_tie.jpg" alt="릴스 3.6초 케이블타이 고정" loading="lazy" /></div>
+        <div class="frame-body">
+          <div class="frame-time">03.6s · 결합 방식</div>
+          <div class="frame-txt">볼레일을 바닥에 눕히고 내측 레일 구멍과 철망을 케이블타이로 묶음</div>
+        </div>
+      </div>
+      <div class="frame-card">
+        <div class="frame-img-wrap"><img src="./reel_slide.jpg" alt="릴스 4.75초 틈새 장착" loading="lazy" /></div>
+        <div class="frame-body">
+          <div class="frame-time">04.75s · 틈새 장착</div>
+          <div class="frame-txt">고정 과정은 편집 생략. 우측 레일 하단에 투명 나노 양면테이프 테두리 포착</div>
+        </div>
+      </div>
+      <div class="frame-card">
+        <div class="frame-img-wrap"><img src="./reel_socks.jpg" alt="릴스 7.2초 양말 건조 시연" loading="lazy" /></div>
+        <div class="frame-body">
+          <div class="frame-time">07.2s · 실제 적재 ①</div>
+          <div class="frame-txt">무거운 바구니 대신 초경량 양말 4켤레(약 0.2kg)만 올려 시연</div>
+        </div>
+      </div>
+      <div class="frame-card">
+        <div class="frame-img-wrap"><img src="./reel_hangers.jpg" alt="릴스 9.5초 빈 옷걸이 거치" loading="lazy" /></div>
+        <div class="frame-body">
+          <div class="frame-time">09.5s · 실제 적재 ②</div>
+          <div class="frame-txt">앞쪽 철망 봉에 빈 플라스틱 옷걸이 6개(약 0.4kg) 거치</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="soft-panel">
+        <h3>원본 게시물 및 유통 출처 확인</h3>
+        <ul class="clean-list">
+          <li><span class="k">작성자 · 게시일</span><span class="v">@moodive.home · 2026-12-20</span></li>
+          <li><span class="k">원본 캡션</span><span class="v">세탁기 위 남는 공간에 선반하나 달았더니 엄청 편하네요☺️</span></li>
+          <li><span class="k">바이오 링크 확인</span><span class="v">단독 완제품 링크 미등록</span></li>
+          <li><span class="k">댓글 반응 (12개)</span><span class="v">“안쪽은 어떻게 고정해요?”, “제품명 알수 있을까요?” (답글 없음)</span></li>
+          <li><span class="k">원출처 단서</span><span class="v">중국형 3구 콘센트·우타마로/데톨 병 → 샤오홍슈 DIY 숏폼 리포스트</span></li>
+        </ul>
+      </div>
+
+      <div class="soft-panel warn">
+        <h3>영상이 생략한 핵심 함정 3가지</h3>
+        <ul class="bullet-list">
+          <li><strong>내부 고정 장면 통편집:</strong> 바닥에서 케이블타이로 묶은 직후 바로 설치 완료 화면으로 넘어가며, 실제 고정은 세탁기 상판 윗면에 <strong>양면 나노테이프</strong>를 붙이는 방식입니다.</li>
+          <li><strong>세탁기 탈수 진동 무시:</strong> 드럼세탁기는 탈수 시 1,000~1,400 RPM 진동이 상판 전체로 전달되어, 양면테이프와 케이블타이 접합부가 서서히 풀리거나 소음이 납니다.</li>
+          <li><strong>초경량 연출:</strong> 영상 속 적재물은 양말 4켤레와 빈 옷걸이뿐입니다. 젖은 빨래(3~6kg)나 세제통을 올리는 시연은 전혀 없습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: WEIGHT & ENGINEERING VERDICT -->
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">4. 무게(내하중) 얼마나 버티나? · 실사용 냉정 판정</h2>
+      <p class="sec-sub">글로벌 볼레일 제조사(Accuride) 수평장착 공식 저감 계수 + 캔틸레버 역학 반영</p>
+    </div>
+
+    <div class="load-visual">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:15px;">장착 구조별 실질 안전 내하중 비교 (kg)</strong>
+        <span style="font-size:12px;color:var(--muted);">※ 볼레일 45mm 1조 정격 35~45kg 기준 · Accuride 공식 기술자료: 수평 장착 시 정격 75% 감소</span>
+      </div>
+      <div class="bar-rows">
+        <div class="bar-row">
+          <div class="bar-name">① 릴스 원형 (수평 볼레일 + 테이프 + 철망)<span class="bar-note">탈수 진동 · 앞쪽 캔틸레버 박리력 · 철망 휨</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:8%;background:#e27870;"></div></div>
+          <div class="bar-val" style="color:var(--danger-ink);">1.5 ~ 3 kg</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">② 야마자키 5096/5097 자석 접이식 평판<span class="bar-note">세탁기 앞/옆 자석 부착 · 제조사 공식 제한</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:5%;background:#d98c5f;"></div></div>
+          <div class="bar-val" style="color:var(--warn-ink);">공식 1.5 kg</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">③ 야마자키 2007/2008 슬라이드 평판<span class="bar-note">무고정 거치형 · 상판 2kg+ 눌러둘 때 기준</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:9%;background:#cfb26b;"></div></div>
+          <div class="bar-val" style="color:var(--warn-ink);">공식 3 kg</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">④ 블레오 무타공 탄소강 평판 (1단)<span class="bar-note">공식 상세표 10kg (무거운 가전은 동봉 나사 고정 권장)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:26%;background:#5fb3a2;"></div></div>
+          <div class="bar-val" style="color:var(--ok-ink);">공식 10 kg</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">⑤ 세탁기 스태킹 슬라이딩 평판 (LG/Wpro급)<span class="bar-note">전용 프레임 + 상부/측면 지지 평판 트레이</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:#6e95bf;"></div></div>
+          <div class="bar-val" style="color:var(--blue-soft);">10 ~ 16 kg</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">⑥ 엘디엘마운트 C-클램프 평판 (APL-KT52/65)<span class="bar-note">상판 직접 클램핑 · 세탁기 진동 완전 분리</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:42%;background:#63b97b;"></div></div>
+          <div class="bar-val" style="color:var(--ok-ink);">공식 15 kg</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">⑦ 일반 45mm 3단 볼레일 정상(수직 측면) 장착<span class="bar-note">서랍 양옆에 세워 나사 고정할 때의 본래 스펙</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:95%;background:#85a6c9;"></div></div>
+          <div class="bar-val">35 ~ 45 kg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:0;">
+      <div class="soft-panel danger">
+        <h3>릴스 그대로 만들면 생기는 문제 (실구매자 공통 후기)</h3>
+        <ul class="bullet-list">
+          <li><strong>앞쪽 처짐(지렛대 효과):</strong> 다리 없이 끝까지 빼면 레일 앞단에 굽힘 하중이 몰려 철망이 아래로 휘고, 볼 베어링 리테이너가 틀어져 뻑뻑해집니다.</li>
+          <li><strong>양면테이프 박리 탈락:</strong> 무타공 슬라이딩 선반 실제 리뷰에서 공통으로 지적되는 단점이 습기·열기·반복 인출 시 접착 패드가 떨어지거나, 반대로 뗄 때 도장면이 손상되는 문제입니다.</li>
+          <li><strong>세제·소품 빠짐:</strong> 철망 간격이 넓어 작은 물건·세제 계량컵·빨래집게를 올리면 틈으로 빠지거나 기울어집니다(그래서 평판이 훨씬 편함).</li>
+        </ul>
+      </div>
+
+      <div class="soft-panel ok">
+        <h3>그럼 쓸 수 있나? — 용도별 실사용 판정</h3>
+        <ul class="bullet-list">
+          <li><strong>양말·속옷·수건 3~4장 / 빈 옷걸이 임시 거치:</strong> 빌트인 상판 아래 <strong>30~35mm+ 틈</strong>이 있을 때만 제한적 사용 가능(일반 나노테이프 대신 <strong>3M VHB 아크릴 폼 테이프</strong> + 탈지 작업 권장).</li>
+          <li><strong>빨래바구니 거치 / 젖은 옷 분류 / 세제·소품 작업대:</strong> 릴스 구조 <strong>사용 불가(비추)</strong>. 40~45mm 틈이 있다면 <strong>블레오(공식 10kg)·하이슬(35mm)</strong> 같은 평판 완제품으로 가는 게 안전합니다.</li>
+          <li><strong>건조기·이동식 트롤리 동선 연계:</strong> 세탁기 앞에서 젖은 빨래 바구니를 잠깐 받칠 목적(5~8kg)이라면 릴스 DIY는 버티지 못하므로 LEVEL 2 보강 또는 평판 완제품이 필수입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FLAT BOARD & ALTERNATIVES COMPARISON TABLE -->
+  <section class="section" id="compareSection">
+    <div class="sec-head">
+      <h2 class="sec-title">5. 평판 완제품 &amp; 유사 대안 6종 (+원본 DIY) 비교</h2>
+      <p class="sec-sub">2026-12-24 쿠팡·제조사 공식 상세페이지·도면 직접 확인 · 미표기 스펙 투명 구분</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">전체 보기 (7)</button>
+      <button type="button" class="filter-btn" data-filter="flat">평판형 대안만 (6)</button>
+      <button type="button" class="filter-btn" data-filter="slim">초박형 · 무타공 (4)</button>
+      <button type="button" class="filter-btn" data-filter="heavy">고하중 10kg+ (4)</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">제품명 · 브랜드</th>
+            <th style="width:12%;">형태 · 소재</th>
+            <th style="width:15%;">규격 · 최소 필요 높이</th>
+            <th style="width:13%;">내하중 (kg)</th>
+            <th style="width:12%;">실판매가</th>
+            <th style="width:18%;">핵심 장단점 · 적합 환경</th>
+            <th style="width:8%;">구매처</th>
+          </tr>
+        </thead>
+        <tbody id="prodTbody">
+          <tr data-tags="all slim">
+            <td>
+              <span class="prod-title">릴스 동일 DIY 조합</span>
+              <span class="prod-sub">ZIO-BIZ 3단 볼레일 450mm + 화이트 철망 50×40 + 케이블타이/테이프</span>
+            </td>
+            <td><span class="pill warn">원본 철망형</span><br><span class="prod-sub" style="margin-top:5px;">스틸 와이어 + 철제 볼레일</span></td>
+            <td>약 500×400×21~23mm<br><strong>최소 틈새 30~35mm</strong><br><span class="prod-sub">(23mm 이하 불가)</span></td>
+            <td><span class="load-strong" style="color:var(--danger-ink);">실안전 1.5~3kg</span><br><span class="prod-sub">측면 35~45kg → 수평 75%↓</span></td>
+            <td><span class="price-main">약 24,400원</span><span class="price-sub">레일 7,800 + 철망 12,600 + 부자재</span></td>
+            <td><strong>장점:</strong> 30mm 좁은 틈 대응, 초저가, 옷걸이 거치 가능<br><strong>단점:</strong> 직접 조립, 진동·테이프 탈락·처짐, 소품 빠짐</td>
+            <td>
+              <a class="buy-btn" href="https://www.coupang.com/vp/products/8519961774" target="_blank" rel="noopener noreferrer">볼레일 ↗</a>
+              <a class="buy-btn secondary" href="https://www.coupang.com/vp/products/9426487941" target="_blank" rel="noopener noreferrer">철망 ↗</a>
+            </td>
+          </tr>
+
+          <tr data-tags="all flat slim heavy">
+            <td>
+              <span class="prod-title">블레오 무타공 슬라이딩 주방 레일 선반 (1단)</span>
+              <span class="prod-sub">리뷰 186개 · 릴스 DIY의 진짜 평판 완제품 버전</span>
+            </td>
+            <td><span class="pill ok">접착식 평판</span><br><span class="prod-sub" style="margin-top:5px;">탄소강(스틸) 솔리드 화이트</span></td>
+            <td>소형 <strong>300×420</strong> / 대형 <strong>400×500</strong><br><strong>최소 틈새 40~45mm</strong><br><span class="prod-sub">(높이 미표기·추정 25~35mm)</span></td>
+            <td><span class="load-strong" style="color:var(--ok-ink);">공식 10kg</span><br><span class="prod-sub">상세 도면 확인(무거운 물건은 나사 고정 권장)</span></td>
+            <td><span class="price-main">23,900원</span><span class="price-sub">소형 와우가(정가 41,500) · 무배</span></td>
+            <td><strong>장점:</strong> 레일이 판 아래 매립된 <strong>깔끔한 평판 완제품</strong>, 500mm 상판에 소형 420mm 딱 맞음<br><strong>단점:</strong> 접착만 쓸 시 진동 주의(나사 홀 병용 가능)</td>
+            <td><a class="buy-btn" href="https://www.coupang.com/vp/products/8903736842" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a></td>
+          </tr>
+
+          <tr data-tags="all flat slim">
+            <td>
+              <span class="prod-title">21세기트랜드 하이슬 철제 슬라이드 확장 받침대</span>
+              <span class="prod-sub">리뷰 37개 · 두께 35mm 공식 표기 초박형 스틸 평판</span>
+            </td>
+            <td><span class="pill ok">초박형 평판</span><br><span class="prod-sub" style="margin-top:5px;">철제(스틸) 솔리드 보드</span></td>
+            <td><strong>470×360×35mm</strong><br><strong>최소 틈새 40~45mm</strong><br><span class="prod-sub">(36mm 이하 불가)</span></td>
+            <td><span class="load-strong">미확인(상세 참조)</span><br><span class="prod-sub">무고정 인출 시 앞쏠림 주의 → 하판 고정/상부 눌림 필요</span></td>
+            <td><span class="price-main">32,700원</span><span class="price-sub">무료배송 · 로켓배송</span></td>
+            <td><strong>장점:</strong> 두께 35mm·깊이 360mm 확정 스펙, 500mm 얕은 상판에도 여유<br><strong>단점:</strong> 텍스트 내하중 미표기, 하판 테이프 고정 필수</td>
+            <td><a class="buy-btn" href="https://www.coupang.com/vp/products/8585061511" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a></td>
+          </tr>
+
+          <tr data-tags="all flat slim heavy">
+            <td>
+              <span class="prod-title">엘디엘마운트 무타공 슬라이딩 트레이 APL-KT52 / KT65</span>
+              <span class="prod-sub">리뷰 93~171개 · 상판 C-클램프 고정 평판 (5~80mm 상판)</span>
+            </td>
+            <td><span class="pill blue">클램프 평판</span><br><span class="prod-sub" style="margin-top:5px;">강철·MDF 평판 + C-클램프</span></td>
+            <td>트레이 520×250(총폭 <strong>650</strong>)<br>KT65 650×250(총폭 <strong>770</strong>)<br><strong>최소 틈새 120~135mm</strong><br><span class="prod-sub">(클램프 드롭 추정 105~120mm)</span></td>
+            <td><span class="load-strong" style="color:var(--ok-ink);">공식 최대 15kg</span><br><span class="prod-sub">제조사 공식 도면 확인</span></td>
+            <td><span class="price-main">29,650원~</span><span class="price-sub">KT52 29,650 / KT65 35,250 · 무배</span></td>
+            <td><strong>장점:</strong> <strong>세탁기 진동 완전 분리</strong>, 무타공 최강 15kg 평판, 책상·주방 호환<br><strong>단점:</strong> 12cm+ 높이 &amp; 총폭 650mm 필요(600mm 빌트인 칸 불가)</td>
+            <td>
+              <a class="buy-btn" href="https://www.coupang.com/vp/products/9006491068" target="_blank" rel="noopener noreferrer">KT52 ↗</a>
+              <a class="buy-btn secondary" href="https://www.coupang.com/vp/products/6778604323" target="_blank" rel="noopener noreferrer">KT65 ↗</a>
+            </td>
+          </tr>
+
+          <tr data-tags="all flat heavy">
+            <td>
+              <span class="prod-title">GAPINO 드럼세탁기 무타공 스태킹 키트 (슬라이드형)</span>
+              <span class="prod-sub">리뷰 60개 · 세탁기 상부 전용 프레임 + 인출식 평판 선반</span>
+            </td>
+            <td><span class="pill blue">세탁기 전용 평판</span><br><span class="prod-sub" style="margin-top:5px;">철제 프레임 + 슬라이드 보드</span></td>
+            <td>범용 조절형 (드럼 600급)<br><strong>빌트인 시 110~120mm+</strong><br><span class="prod-sub">(동급 Wpro 높이 100mm · 독립형 권장)</span></td>
+            <td><span class="load-strong" style="color:var(--blue-soft);">트레이 10~16kg급</span><br><span class="prod-sub">동급 LG 16kg/Wpro 10kg (GAPINO 단독 미표기)</span></td>
+            <td><span class="price-main">53,450원</span><span class="price-sub">와우가(정가 82,000) · 무배</span></td>
+            <td><strong>장점:</strong> 상판 없는 <strong>독립형 드럼세탁기 위 정석</strong>, 빨래바구니·건조기 적층 겸용<br><strong>단점:</strong> 좁은 빌트인 틈새 불가, 고정 벨트·수평 필수</td>
+            <td><a class="buy-btn" href="https://www.coupang.com/vp/products/9320625444" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a></td>
+          </tr>
+
+          <tr data-tags="all flat slim">
+            <td>
+              <span class="prod-title">야마자키 타워 자석 접이식 선반 5097 (유사품 ZOZOFO)</span>
+              <span class="prod-sub">일본 야마자키 정품 · 세탁기 앞/옆면 부착 · 접힘 40mm</span>
+            </td>
+            <td><span class="pill ok">자석 접이식 평판</span><br><span class="prod-sub" style="margin-top:5px;">스틸 분체도장 + 강력 자석</span></td>
+            <td>410×270×255mm (접힘 40)<br><strong>상부 틈새 0mm OK</strong><br><span class="prod-sub">(측면/전면 철판 410×255 필요)</span></td>
+            <td><span class="load-strong" style="color:var(--warn-ink);">공식 1.5kg</span><br><span class="prod-sub">야마자키 공식 스펙</span></td>
+            <td><span class="price-main">25,900원</span><span class="price-sub">ZOZOFO 유사품 15,590원 · 무배</span></td>
+            <td><strong>장점:</strong> <strong>틈새가 5~20mm라 위가 막힌 집의 현실 대안</strong>, 안 쓸 때 접어둠<br><strong>단점:</strong> 1.5kg 제한(갈아입을 옷·수건용, 무거운 바구니 불가)</td>
+            <td>
+              <a class="buy-btn" href="https://www.coupang.com/vp/products/8630570964" target="_blank" rel="noopener noreferrer">야마자키 ↗</a>
+              <a class="buy-btn secondary" href="https://www.coupang.com/vp/products/8370933704" target="_blank" rel="noopener noreferrer">ZOZOFO ↗</a>
+            </td>
+          </tr>
+
+          <tr data-tags="all flat heavy">
+            <td>
+              <span class="prod-title">스피드랙 하단오픈형 세탁기 철제 선반 (2.5단 화이트)</span>
+              <span class="prod-sub">리뷰 924개 · 국내 제조 · 세탁기 위를 감싸는 독립형 평판 랙</span>
+            </td>
+            <td><span class="pill neutral">독립형 평판 랙</span><br><span class="prod-sub" style="margin-top:5px;">무볼트 앵글 + 솔리드 평판</span></td>
+            <td>W600~800 × D500~600<br><strong>상부 개방형 (H 1500~1800)</strong><br><span class="prod-sub">(내경 = 외경 - 약 71mm)</span></td>
+            <td><span class="load-strong" style="color:var(--ok-ink);">단당 100~150kg</span><br><span class="prod-sub">제조사 공식 스펙</span></td>
+            <td><span class="price-main">66,500원</span><span class="price-sub">무료배송 · 쿠팡 리뷰 924</span></td>
+            <td><strong>장점:</strong> 세탁기 진동 100% 분리, 대용량 세제·빨래바구니·소형가전 모두 적재<br><strong>단점:</strong> 슬라이딩 기능 없음, 좌우 80~100mm 여유 필요</td>
+            <td><a class="buy-btn" href="https://www.coupang.com/vp/products/7663208604" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DECISION GUIDE -->
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">6. 실측 높이별 최종 선택 가이드</h2>
+      <p class="sec-sub">이사 후 줄자로 재본 결과에 따라 고민 없이 바로 고르는 3분기 결론</p>
+    </div>
+
+    <div class="decision-grid">
+      <div class="dec-card">
+        <span class="pill danger" style="align-self:flex-start;">틈새 0 ~ 23 mm (불가 구간)</span>
+        <h3>“위쪽 틈이 너무 좁아서<br>아무 레일도 못 넣는다”</h3>
+        <p>억지로 얇은 레일을 쑤셔 넣으면 탈수할 때마다 상판과 부딪혀 소음·파손이 생깁니다. 위쪽 틈은 포기하고 <strong>세탁기 앞·옆면에 붙이는 자석 접이식 평판</strong>으로 우회하세요.</p>
+        <div class="dec-pick">추천: 야마자키 5097 (25,900원) · ZOZOFO (15,590원)</div>
+      </div>
+
+      <div class="dec-card highlight">
+        <span class="pill ok" style="align-self:flex-start;">틈새 30 ~ 45 mm+ (빌트인 골든존)</span>
+        <h3>“30~39mm면 LEVEL 2 보강,<br>40mm+면 평판 완제품!”</h3>
+        <p><strong>30~39mm</strong>이고 양옆 목재 측벽이 있으면 <strong>LEVEL 2 수직 보강(15~30kg)</strong>이 최강. <strong>40~45mm 이상</strong>이면 조립 없이 <strong>블레오(공식 10kg 평판)</strong>나 <strong>하이슬(35mm 스틸 평판)</strong>이 깔끔합니다.</p>
+        <div class="dec-pick">추천: 블레오 1단 소형(23,900원) · 하이슬 35mm(32,700원)</div>
+      </div>
+
+      <div class="dec-card">
+        <span class="pill blue" style="align-self:flex-start;">120 mm+ 여유 / 상판 없는 독립형</span>
+        <h3>“튼튼하게 10~15kg+<br>빨래바구니까지 올리고 싶다”</h3>
+        <p>상판 아래 120mm+ &amp; 폭 650mm+ 여유면 <strong>C-클램프 15kg 평판</strong>, 상판 없는 독립 세탁기면 <strong>스태킹 슬라이드형</strong>이나 <strong>스피드랙</strong>이 정석입니다.</p>
+        <div class="dec-pick">추천: APL-KT52(29,650원) · GAPINO(53,450원) · 스피드랙(66,500원)</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <strong>조사 기준 및 출처 안내 (2026-12-24 확인 · 2026-12-28 ZZAE Inventory 이사 탭 이관):</strong>
+    인스타그램 릴스 <code>@moodive.home</code> (<a href="https://www.instagram.com/reel/DhKFj4iIzXn/" target="_blank" rel="noopener noreferrer">DhKFj4iIzXn</a>) ·
+    45mm 3단 볼레일 표준 두께(12.5~12.7mm) 및 Accuride 수평장착 75% 하중 저감 기술자료 ·
+    블레오 무타공 슬라이딩 선반 공식 상세(소형 300×420 / 대형 400×500mm · 공식 10kg · 높이 미표기) ·
+    하이슬 철제 슬라이드 확장 받침대 공식 규격(470×360×35mm) ·
+    엘디엘마운트(APL-KT52/65 트레이 520/650×250 · 클램프 총폭 650/770mm · 상판 5~80mm · 공식 15kg) ·
+    Wpro SKS101 범용 스태킹 슬라이드 높이 100mm · 야마자키 5097 공식 스펙(410×270×255mm, 접힘 40mm, 1.5kg) ·
+    <strong>보강 공학 근거:</strong> 53폭 중량 볼레일 표준 두께(19.0~19.2mm, 정격 100~120kg) · 3M VHB 5952 공식 데이터시트(1.1mm, 동적 전단 550kPa / 90° 박리 35~39 N/cm) · 400mm 3단 댐핑 언더레일 표준(정격 30kg, 좌우 여유 42mm·하부 15mm).
+  </div>
+
+</div>
+
+<script>
+  // === 1. Interactive Clearance Calculator Logic ===
+  let currentMode = 'builtin';
+
+  const gapHeightNum = document.getElementById('gapHeightNum');
+  const gapHeightRange = document.getElementById('gapHeightRange');
+  const gapWidthNum = document.getElementById('gapWidthNum');
+  const gapWidthRange = document.getElementById('gapWidthRange');
+  const gapDepthNum = document.getElementById('gapDepthNum');
+  const gapDepthRange = document.getElementById('gapDepthRange');
+  const gapHeightGroup = document.getElementById('gapHeightGroup');
+  const calcResults = document.getElementById('calcResults');
+  const calcSummary = document.getElementById('calcSummary');
+  const presetBtns = document.querySelectorAll('#presetRow .preset-btn');
+  const segBtns = document.querySelectorAll('#modeToggle .seg-btn');
+
+  const OPTIONS = [
+    {
+      id: 'diy',
+      name: '① 릴스 DIY (볼레일+철망)',
+      type: 'gap',
+      pureH: 22,
+      minFailH: 23,
+      recH: 30,
+      minW: 420,
+      minD: 370,
+      load: '실안전 1.5~3kg',
+      specText: '순수 적층 20.3~23.2mm · 권장 30~35mm (350~400mm 레일 기준 깊이 370mm+)'
+    },
+    {
+      id: 'bleo',
+      name: '② 블레오 평판 완제품 (10kg)',
+      type: 'gap',
+      pureH: 30,
+      minFailH: 30,
+      recH: 40,
+      minW: 310,
+      minD: 430,
+      load: '공식 10kg',
+      specText: '소형 300×420(대형 400×500) · 추정 높이 25~35mm · 권장 40~45mm'
+    },
+    {
+      id: 'hisl',
+      name: '③ 하이슬 초박형 스틸 평판',
+      type: 'gap',
+      pureH: 35,
+      minFailH: 36,
+      recH: 40,
+      minW: 480,
+      minD: 370,
+      load: '내하중 미표기',
+      specText: '공식 470×360×35mm · 500mm 상판에 깊이 여유 · 권장 40~45mm'
+    },
+    {
+      id: 'ldl',
+      name: '④ 엘디엘마운트 C-클램프 (15kg)',
+      type: 'clamp',
+      pureH: 105,
+      minFailH: 104,
+      recH: 120,
+      minW: 660,
+      minD: 270,
+      load: '공식 15kg',
+      specText: '트레이 520×250 (클램프 총폭 650mm!) · 하부 드롭 권장 120~135mm'
+    },
+    {
+      id: 'gapino',
+      name: '⑤ GAPINO 스태킹 슬라이드',
+      type: 'open_or_tall',
+      pureH: 100,
+      minFailH: 100,
+      recH: 115,
+      minW: 610,
+      minD: 540,
+      load: '트레이 10~16kg급',
+      specText: '독립 세탁기 전용(동급 높이 약 100mm) · 빌트인 좁은 틈 불가'
+    },
+    {
+      id: 'yamazaki',
+      name: '⑥ 야마자키 5097 자석 접이식',
+      type: 'side',
+      pureH: 0,
+      minFailH: -1,
+      recH: 0,
+      minW: 410,
+      minD: 280,
+      load: '공식 1.5kg',
+      specText: '상부 틈새 0mm OK · 세탁기 앞/옆 평평한 철판(410×255) · 접힘 40mm'
+    }
+  ];
+
+  function evaluateOption(opt, h, w, d, mode) {
+    let status = 'ok';
+    let badge = '';
+    let deltaText = '';
+    let extraWarn = [];
+
+    if (opt.type === 'side') {
+      status = 'ok';
+      badge = '✅ 상부 틈새 무관';
+      deltaText = '접으면 40mm 초슬림 · 전면/측면 철판 410×255mm만 확인';
+      return { status, badge, deltaText, extraWarn };
+    }
+
+    if (mode === 'open') {
+      if (opt.id === 'gapino') {
+        status = 'ok';
+        badge = '✅ 독립형 최적';
+        deltaText = '상판 없는 드럼세탁기 위 정석 평판 슬라이드';
+        if (d < opt.minD) extraWarn.push(`세탁기 깊이 ${opt.minD}mm 이상 권장 (현재 ${d}mm)`);
+      } else if (opt.id === 'ldl') {
+        status = 'no';
+        badge = '❌ 클램프 불가';
+        deltaText = '위에 물릴 상판이 없어 C-클램프 설치 불가';
+      } else if (opt.id === 'diy') {
+        status = 'warn';
+        badge = '⚠️ 독립형 비추';
+        deltaText = '위 상판이 없으면 철망·레일이 훤히 노출되고 먼지가 쌓임';
+      } else {
+        status = 'warn';
+        badge = '⚠️ 고정·전복 주의';
+        deltaText = '독립형 세탁기 위 거치 시 상부 눌림 없이 빼면 앞쏠림 위험';
+      }
+      return { status, badge, deltaText, extraWarn };
+    }
+
+    const diffRec = h - opt.recH;
+    const diffPure = h - opt.pureH;
+
+    if (h <= opt.minFailH) {
+      status = 'no';
+      const lack = opt.recH - h;
+      badge = `❌ 물리적 불가 (-${lack}mm)`;
+      deltaText = `권장 ${opt.recH}mm 대비 ${lack}mm 부족 (순수 두께 ${opt.pureH}mm 안 들어감)`;
+    } else if (h < opt.recH) {
+      status = 'warn';
+      const margin = h - opt.pureH;
+      badge = `⚠️ 아슬아슬 (+${margin}mm)`;
+      deltaText = `들어가긴 하나 마진 ${margin}mm뿐 → 탈수 진동 시 상판 긁힘 위험`;
+    } else {
+      status = 'ok';
+      badge = `✅ 여유 설치 (+${diffRec}mm)`;
+      deltaText = `권장 ${opt.recH}mm 충족 (순수 적층 대비 여유 +${diffPure}mm)`;
+    }
+
+    if (w < opt.minW) {
+      extraWarn.push(`폭 부족: 최소 ${opt.minW}mm 필요 (현재 ${w}mm)`);
+      if (status === 'ok') { status = 'no'; badge = '❌ 좌우 폭 간섭'; }
+    }
+    if (d < opt.minD) {
+      extraWarn.push(`깊이 주의: 최소 ${opt.minD}mm 권장 (현재 ${d}mm)`);
+      if (status === 'ok') { status = 'warn'; badge = '⚠️ 깊이 빠듯함'; }
+    }
+
+    return { status, badge, deltaText, extraWarn };
+  }
+
+  function renderCalc() {
+    const h = Math.max(0, Math.min(200, Number(gapHeightNum.value) || 0));
+    const w = Math.max(300, Math.min(1000, Number(gapWidthNum.value) || 600));
+    const d = Math.max(250, Math.min(750, Number(gapDepthNum.value) || 500));
+
+    gapHeightGroup.classList.toggle('dim-disabled', currentMode === 'open');
+
+    calcSummary.className = 'calc-summary-banner';
+    if (currentMode === 'open') {
+      calcSummary.classList.add('ok');
+      calcSummary.textContent = '독립형 세탁기 기준: 릴스 DIY보다 GAPINO 스태킹 슬라이드(53,450원) · 스피드랙(66,500원) · 야마자키 자석 접이식(25,900원)이 훨씬 깔끔하고 안전합니다.';
+    } else if (h <= 23) {
+      calcSummary.classList.add('warn');
+      calcSummary.textContent = `틈새 ${h}mm 기준: 볼레일+철망 DIY(순수 ~22mm)도 물리적 불가 구간입니다. 위쪽 틈은 포기하고 자석 접이식(야마자키 5097)으로 우회하세요.`;
+    } else if (h < 30) {
+      calcSummary.classList.add('warn');
+      calcSummary.textContent = `틈새 ${h}mm 기준: 릴스 DIY만 아슬아슬하게 들어가지만 탈수 진동 시 상판 긁힘 위험이 큽니다. 평판 완제품(40mm+)은 불가합니다.`;
+    } else if (h < 40) {
+      calcSummary.textContent = `틈새 ${h}mm 기준: 릴스 DIY(권장 30~35mm) 또는 측벽 수직 보강(LEVEL 2) 가능! 단, 평판 완제품(블레오·하이슬, 권장 40mm+)은 ${40 - h}mm 부족합니다.`;
+    } else if (h < 120) {
+      calcSummary.classList.add('ok');
+      calcSummary.textContent = `틈새 ${h}mm 기준: 평판 완제품 골든존! DIY 고생 없이 블레오(10kg 평판, 소형 420mm) 또는 하이슬(35mm 스틸 평판, 깊이 360mm)을 추천합니다.`;
+    } else {
+      calcSummary.classList.add('ok');
+      calcSummary.textContent = `틈새 ${h}mm 기준: 모든 초박형 평판은 물론 ${w >= 660 ? '15kg C-클램프 평판(APL-KT52)까지 설치 가능!' : '여유 충분! (단, 폭 ' + w + 'mm라 총폭 650mm인 APL-KT52는 좌우 간섭 주의)'}`;
+    }
+
+    calcResults.innerHTML = OPTIONS.map(opt => {
+      const ev = evaluateOption(opt, h, w, d, currentMode);
+      const cls = ev.status === 'ok' ? 'st-ok' : (ev.status === 'warn' ? 'st-warn' : 'st-no');
+      const warnHtml = ev.extraWarn.length
+        ? `<div class="res-warn-note">⚠ ${ev.extraWarn.join(' · ')}</div>`
+        : '';
+      return `
+        <div class="res-card ${cls}" data-opt="${opt.id}" data-status="${ev.status}">
+          <div class="res-top">
+            <div class="res-name">${opt.name}</div>
+            <span class="res-status">${ev.badge}</span>
+          </div>
+          <div class="res-delta">${ev.deltaText}</div>
+          <div class="res-spec">${opt.specText} · <strong>${opt.load}</strong></div>
+          ${warnHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function syncPair(numEl, rangeEl) {
+    numEl.addEventListener('input', () => {
+      rangeEl.value = Math.min(Number(rangeEl.max), Math.max(Number(rangeEl.min), Number(numEl.value) || 0));
+      clearPresetActive();
+      renderCalc();
+    });
+    rangeEl.addEventListener('input', () => {
+      numEl.value = rangeEl.value;
+      clearPresetActive();
+      renderCalc();
+    });
+  }
+  function clearPresetActive() {
+    presetBtns.forEach(b => b.classList.remove('active'));
+  }
+
+  syncPair(gapHeightNum, gapHeightRange);
+  syncPair(gapWidthNum, gapWidthRange);
+  syncPair(gapDepthNum, gapDepthRange);
+
+  segBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentMode = btn.dataset.mode;
+      segBtns.forEach(b => b.classList.toggle('active', b === btn));
+      clearPresetActive();
+      renderCalc();
+    });
+  });
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      presetBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+      segBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+      gapHeightNum.value = btn.dataset.h;
+      gapHeightRange.value = btn.dataset.h;
+      gapWidthNum.value = btn.dataset.w;
+      gapWidthRange.value = btn.dataset.w;
+      gapDepthNum.value = btn.dataset.d;
+      gapDepthRange.value = btn.dataset.d;
+      renderCalc();
+    });
+  });
+
+  renderCalc();
+
+  // === 2. Comparison Table Filter ===
+  const btns = document.querySelectorAll('#filterBar .filter-btn');
+  const rows = document.querySelectorAll('#prodTbody tr');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(r => {
+        const tags = (r.dataset.tags || '').split(' ');
+        r.classList.toggle('row-hidden', !tags.includes(f));
+      });
+    });
+  });
+</script>
+</body>
+</html>

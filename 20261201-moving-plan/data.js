@@ -1,12 +1,12 @@
-// Generated lossless unified dataset for ZZEE Home Board (2026-12-27)
+// Generated lossless unified dataset for ZZEE Home Board (2026-12-28)
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-28",
     "title": "이사 · 인테리어 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
-    "asOf": "2026-12-27",
-    "priceAsOf": "2026-12-27 최신화: 이사 플랜 B(작은방 퀸침실·무타공 미닫이·건조기 하부오픈 랙·160~200cm 월넛/티크 옷장·모듈러 평면도) 반영 + Type B-1 월넛/소프트 오크 유지",
+    "asOf": "2026-12-28",
+    "priceAsOf": "2026-12-28 최신화: 이사 탭에 세탁기 상부 슬라이딩 선반(이사 후 높이 실측 대기 · 3단계 보강 15~30kg · 평판 대안 6종 & 높이 mm 계산기) 이관 + 이사 플랜 B & Type B-1 유지",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -5478,6 +5478,420 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "boardTab": "moving"
+      },
+      {
+        "id": "washer-sliding-shelf",
+        "boardTab": "moving",
+        "category": "이사·생활",
+        "label": "세탁기 상부 슬라이딩 선반 (무타공/보강형 · 이사 후 높이 실측 대기)",
+        "kind": "candidate",
+        "selected": false,
+        "defaultOption": "bleo-flat-10kg",
+        "imageUrl": "./assets/moving/washer-sliding-shelf.jpg",
+        "notes": "이사 가서 세탁기~건조기/선반 높이 실측 후 구매·설치 결정. 릴스(DhKFj4iIzXn) DIY 볼레일+철망 구조는 볼레일 수평 눕힘(-75%)·뒷단 박리·탈수 진동으로 실안전 하중이 1.5~3kg(처짐·이탈 주의)에 불과하므로, 고하중 필요 시 측벽 수직 고정/L브래킷 3단계 보강(15~30kg) 또는 평판 슬라이딩 선반 대안 6종 중 실측 높이(mm)에 맞춰 선택.",
+        "budgetRole": "main",
+        "purchaseChannel": "쿠팡",
+        "addedAt": "2026-12-28",
+        "deliveryTime": "1~3영업일 (대안 6종 쿠팡 무배 / 보강 자재 2~4일)",
+        "unattendedDelivery": "택배 문앞 수령 가능 (이사 후 틈새 높이 실측 뒤 주문)",
+        "unattendedType": "parcel",
+        "orderTiming": "movein",
+        "orderTimingLabel": "이사 가서 세탁기~건조기/선반 높이 실측 후 구매·설치 결정",
+        "purchaseWave": "wave2",
+        "timingShort": "입주 후 실측",
+        "delivShort": "1~3일",
+        "unattShort": "실측 후 주문",
+        "options": [
+          {
+            "id": "bleo-flat-10kg",
+            "name": "블레오 무타공 슬라이딩 평판 1단 · 탄소강 (40~45mm+ 틈새 · 공식 10kg · 1순위)",
+            "priceMin": 23900,
+            "priceMax": 23900,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "쿠팡 와우가 23,900원 무료배송 (소형 300×420 기준 · 정가 41,500원 · 리뷰 186개 · 2026-12-24 확인).",
+            "dimensions": "소형 300×420 / 대형 400×500mm · 추정 높이 25~35mm · 실설치 권장 틈새 40~45mm+ · 공식 내하중 10kg",
+            "fitGuide": "이사 후 세탁기 상부 틈새(앞턱·안쪽 최소값)가 40~45mm 이상 나오면 DIY 조립 없이 바로 선택하는 1순위 평판 완제품. 주방 상판 깊이 500mm 기준 소형(420mm)이 배관 여유까지 딱 맞음.",
+            "purchaseNote": "실측 전 구매 금지! 틈새가 30~39mm면 LEVEL 2 보강으로, 0~23mm면 야마자키 5097 자석 접이식으로 선회. 무거운 적재 시 동봉 나사 고정 권장.",
+            "checks": [
+              "이사 후 줄자로 앞쪽 상판 턱(에이프런) 아래~세탁기 윗면 최소 틈새(좌·중·우 3지점) 실측 필수",
+              "두께 30mm 물건을 안쪽까지 밀어 뒤쪽 처짐·수평발 편차 간섭 여부 확인",
+              "릴스(DhKFj4iIzXn) DIY는 실안전 1.5~3kg 한계 → 평판 완제품(블레오 10kg)이 소품 빠짐·처짐 방지에 유리",
+              "높이(mm) 계산기 웹 리포트에서 실측값 입력 시 6종 설치 가능 여부 즉시 판정"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html"
+              },
+              {
+                "label": "쿠팡 블레오 무타공 슬라이딩 평판 1단",
+                "url": "https://www.coupang.com/vp/products/8903736842"
+              },
+              {
+                "label": "릴스 원본 (@moodive.home · DhKFj4iIzXn)",
+                "url": "https://www.instagram.com/reel/DhKFj4iIzXn/"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · 블레오 무타공 슬라이딩 평판 1단 (소형 300×420)",
+                "url": "https://www.coupang.com/vp/products/8903736842",
+                "price": 23900,
+                "shipping": 0,
+                "delivered": 23900,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "와우가 · 무배 · 공식 10kg · 리뷰 186"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8903736842",
+            "buyUrl": "https://www.coupang.com/vp/products/8903736842",
+            "buyLinkLabel": "쿠팡 블레오 평판 (23,900원)"
+          },
+          {
+            "id": "reinforce-lv2-sidewall",
+            "name": "3단계 보강 · LEVEL 2 좌우 측벽 수직 정방향 볼레일 + 12T 합판 (15~30kg · 진동 0%)",
+            "priceMin": 25000,
+            "priceMax": 35000,
+            "shippingMin": 3000,
+            "shippingMax": 6000,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "예상 재료비 약 2.5~3.5만 원: 45폭 3단 볼레일 400mm(쿠팡 7,520원 무배) + 12T 자작나무 합판 재단(약 1~1.5만) + 3M VHB 5952(4,800원~) / L브래킷.",
+            "dimensions": "상부 틈새 30~40mm + 좌우 측벽 여유 각 12.7mm(총 25.4mm) · 타공 25~35kg / VHB+L브래킷 무타공 12~18kg",
+            "fitGuide": "세탁기 윗면 대신 빌트인 칸 양옆 목재 측벽에 45mm 볼레일을 수직 정방향으로 장착. 볼레일 수평 75% 손실을 없애고 세탁기 1,400 RPM 탈수 진동을 0%로 완전 분리하는 강성·가성비 최강 해법.",
+            "purchaseNote": "월세 무타공 시 3M VHB 5952 + L브래킷 전단(Shear 550kPa) 부착 적용(단, 원상복구 시 시트지 손상 주의). 더 높은 하중(25~40kg+)은 LEVEL 3 언더레일/전면 접이식 보조다리 적용.",
+            "checks": [
+              "세탁기 양옆에 목재/가구 측벽이 있고 좌우 여유가 각 12.7mm 이상(총 25.4mm+)인지 실측",
+              "일반 나노테이프 금지 → 도장/가구면 전용 3M VHB 5952(1.1T) 알코올 탈지 후 24시간 압착 경화",
+              "철망+케이블타이 대신 12T 자작나무 합판(또는 2T 알루미늄 절곡판)을 M4 볼트·너트 직결",
+              "상세 3단계 보강(LEVEL 1·2·3) 도해와 부품 BOM은 리포트에서 확인"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html#reinforceSection"
+              },
+              {
+                "label": "쿠팡 ZIO-BIZ 45폭 3단 볼레일 400mm (7,520원)",
+                "url": "https://www.coupang.com/vp/products/8519961774"
+              },
+              {
+                "label": "네이버 3M VHB 5952 양면테이프 검색",
+                "url": "https://search.shopping.naver.com/search/all?query=3M+VHB+5952+25mm"
+              },
+              {
+                "label": "네이버 자작나무 합판 12T 맞춤 재단 검색",
+                "url": "https://search.shopping.naver.com/search/all?query=%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4+%ED%95%A9%ED%8C%90+12T+%EC%9E%AC%EB%8B%A8"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · ZIO-BIZ 45폭 3단 볼레일 400mm 1조",
+                "url": "https://www.coupang.com/vp/products/8519961774",
+                "price": 7520,
+                "shipping": 0,
+                "delivered": 7520,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "로켓 무배 · 수직 정격 35~45kg · 리뷰 826"
+              },
+              {
+                "seller": "네이버 · 3M VHB 5952 + 12T 자작합판 재단 (별도 구매)",
+                "url": "https://search.shopping.naver.com/search/all?query=3M+VHB+5952+25mm",
+                "price": 17500,
+                "shipping": 3000,
+                "delivered": 20500,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "합산 재료비 약 2.5~3.5만 원"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8519961774",
+            "buyUrl": "https://www.coupang.com/vp/products/8519961774",
+            "buyLinkLabel": "쿠팡 45폭 볼레일 (7,520원)"
+          },
+          {
+            "id": "hisl-slim-35mm",
+            "name": "하이슬 철제 슬라이드 확장 받침대 (470×360×35mm 확정 · 40~45mm+ 틈새)",
+            "priceMin": 32700,
+            "priceMax": 32700,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "쿠팡 로켓배송 32,700원 무료배송 (리뷰 37개 · 두께 35mm 공식 표기 · 2026-12-24 확인).",
+            "dimensions": "W470 × D360 × H35mm (공식 확정 치수) · 권장 틈새 40~45mm+ (36mm 이하 불가)",
+            "fitGuide": "두께 35mm와 깊이 360mm가 공식 확정되어 500mm 얕은 상판에서도 뒤 배관 간섭 없이 넉넉하게 들어가는 스틸 솔리드 평판.",
+            "purchaseNote": "텍스트 공식 내하중은 미표기. 무고정 거치 시 인출하면 앞쏠림 위험이 있어 하판 VHB 테이프 고정 또는 상부 눌림 필수.",
+            "checks": [
+              "틈새 높이 최소 40mm 이상(36mm 이하 물리 불가) 확인",
+              "깊이 360mm로 500mm 상판에서 호스 여유 확보 유리",
+              "세탁기 윗면 탈수 진동 대비 하판 VHB 고정 권장"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html#compareSection"
+              },
+              {
+                "label": "쿠팡 하이슬 철제 슬라이드 확장 받침대",
+                "url": "https://www.coupang.com/vp/products/8585061511"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · 21세기트랜드 하이슬 (470×360×35mm)",
+                "url": "https://www.coupang.com/vp/products/8585061511",
+                "price": 32700,
+                "shipping": 0,
+                "delivered": 32700,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "로켓 무배 · 두께 35mm 확정"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8585061511",
+            "buyUrl": "https://www.coupang.com/vp/products/8585061511",
+            "buyLinkLabel": "쿠팡 하이슬 35mm (32,700원)"
+          },
+          {
+            "id": "ldl-clamp-15kg",
+            "name": "엘디엘마운트 C-클램프 슬라이딩 평판 APL-KT52/65 (120mm+ 틈새 · 공식 15kg)",
+            "priceMin": 29650,
+            "priceMax": 35250,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "쿠팡 KT52 29,650원 / KT65 35,250원 무료배송 (리뷰 93~171개 · 공식 15kg 도면 확인).",
+            "dimensions": "KT52 트레이 520×250(클램프 총폭 650mm) / KT65 총폭 770mm · 권장 틈새 120~135mm+ · 상판 두께 5~80mm",
+            "fitGuide": "상판에 C-클램프로 직접 물려 세탁기 진동과 100% 분리되는 무타공 최강 15kg 평판. 단, 높이 120mm+ 및 좌우 순수 폭 660mm+ 여유 공간 필수.",
+            "purchaseNote": "표준 600mm 빌트인 세탁기 칸에는 클램프 총폭(650mm)이 걸려 설치 불가! 폭·높이 모두 여유 있는 카운터·작업대 전용.",
+            "checks": [
+              "상부 틈새 최소 120~135mm + 좌우 순수 폭 660mm 이상 확인",
+              "상판 앞턱 두께 5~80mm 범위 및 클램프 물림 깊이 확인"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html#compareSection"
+              },
+              {
+                "label": "쿠팡 엘디엘마운트 APL-KT52 (29,650원)",
+                "url": "https://www.coupang.com/vp/products/9006491068"
+              },
+              {
+                "label": "쿠팡 엘디엘마운트 APL-KT65 (35,250원)",
+                "url": "https://www.coupang.com/vp/products/6778604323"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · 엘디엘마운트 APL-KT52 (총폭 650mm)",
+                "url": "https://www.coupang.com/vp/products/9006491068",
+                "price": 29650,
+                "shipping": 0,
+                "delivered": 29650,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "무배 · 공식 15kg · 진동 분리"
+              },
+              {
+                "seller": "쿠팡 · 엘디엘마운트 APL-KT65 (총폭 770mm)",
+                "url": "https://www.coupang.com/vp/products/6778604323",
+                "price": 35250,
+                "shipping": 0,
+                "delivered": 35250,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "무배 · 공식 15kg · 와이드"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/9006491068",
+            "buyUrl": "https://www.coupang.com/vp/products/9006491068",
+            "buyLinkLabel": "쿠팡 APL-KT52 (29,650원)"
+          },
+          {
+            "id": "gapino-stacking-open",
+            "name": "GAPINO 스태킹 슬라이드 / 스피드랙 하단오픈형 (상판 없는 독립형 세탁기 전용)",
+            "priceMin": 53450,
+            "priceMax": 66500,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "쿠팡 GAPINO 스태킹 슬라이드 53,450원(와우가 · 무배) / 스피드랙 하단오픈 2.5단 66,500원(무배 · 리뷰 924).",
+            "dimensions": "독립 드럼세탁기(600급) 전용 · GAPINO 빌트인 시 110~120mm+ 필요 / 스피드랙 W600~800×D500~600 (단당 100~150kg)",
+            "fitGuide": "이사 갈 집 세탁기가 상판 없는 독립형(또는 세탁실 배치)이라면 좁은 틈새 DIY 대신 스태킹 슬라이드(트레이 10~16kg급)나 스피드랙(진동 100% 분리)이 정석.",
+            "purchaseNote": "스피드랙 선택 시 기둥 내경(=외경-약 71mm)이 세탁기 폭보다 넉넉한지 좌우 80~100mm 여유 실측 필수.",
+            "checks": [
+              "세탁기 위가 개방형(상판 없음)인지, 직렬 건조기 적층 계획 여부 확인",
+              "스태킹 키트 사용 시 고정 벨트 체결 및 수평 조정 필수"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html#compareSection"
+              },
+              {
+                "label": "쿠팡 GAPINO 스태킹 슬라이드 (53,450원)",
+                "url": "https://www.coupang.com/vp/products/9320625444"
+              },
+              {
+                "label": "쿠팡 스피드랙 하단오픈형 2.5단 (66,500원)",
+                "url": "https://www.coupang.com/vp/products/7663208604"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · GAPINO 무타공 스태킹 슬라이드",
+                "url": "https://www.coupang.com/vp/products/9320625444",
+                "price": 53450,
+                "shipping": 0,
+                "delivered": 53450,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "와우가 무배 · 리뷰 60 · 트레이 10~16kg급"
+              },
+              {
+                "seller": "쿠팡 · 스피드랙 하단오픈 2.5단 화이트",
+                "url": "https://www.coupang.com/vp/products/7663208604",
+                "price": 66500,
+                "shipping": 0,
+                "delivered": 66500,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "무배 · 리뷰 924 · 단당 100~150kg"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/9320625444",
+            "buyUrl": "https://www.coupang.com/vp/products/9320625444",
+            "buyLinkLabel": "쿠팡 GAPINO (53,450원)"
+          },
+          {
+            "id": "yamazaki-5097-magnetic",
+            "name": "야마자키 타워 자석 접이식 선반 5097 (틈새 0~23mm 불가 구간 우회 · 공식 1.5kg)",
+            "priceMin": 15590,
+            "priceMax": 25900,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "쿠팡 야마자키 정품 5097 25,900원 / ZOZOFO 유사품 15,590원 무료배송 (2026-12-24 확인).",
+            "dimensions": "410 × 270 × H255mm (접힘 두께 40mm) · 상부 틈새 0mm OK · 세탁기 앞/옆 평평한 철판 410×255mm 필요",
+            "fitGuide": "실측해 봤더니 빌트인 상부 틈새가 5~23mm로 좁아 레일 자체가 물리적으로 불가능할 때 바로 선회하는 현실 우회 대안. 안 쓸 때 접어 40mm 슬림 유지.",
+            "purchaseNote": "공식 하중 1.5kg 제한(수건·갈아입을 옷 임시 거치 전용, 무거운 빨래바구니 불가). 세탁기 전면 곡면·플라스틱 부위는 자석 미부착 주의.",
+            "checks": [
+              "세탁기 앞/옆면에 자석이 강하게 붙는 평평한 철판(410×255mm) 확인",
+              "1.5kg 경량 전용 용도 적합 여부 확인"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html#compareSection"
+              },
+              {
+                "label": "쿠팡 야마자키 타워 5097 정품 (25,900원)",
+                "url": "https://www.coupang.com/vp/products/8630570964"
+              },
+              {
+                "label": "쿠팡 ZOZOFO 자석 접이식 유사품 (15,590원)",
+                "url": "https://www.coupang.com/vp/products/8370933704"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · 야마자키 타워 5097 정품",
+                "url": "https://www.coupang.com/vp/products/8630570964",
+                "price": 25900,
+                "shipping": 0,
+                "delivered": 25900,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "무배 · 공식 1.5kg · 상부틈새 0mm OK"
+              },
+              {
+                "seller": "쿠팡 · ZOZOFO 유사품",
+                "url": "https://www.coupang.com/vp/products/8370933704",
+                "price": 15590,
+                "shipping": 0,
+                "delivered": 15590,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "무배 · 가성비 대안"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8630570964",
+            "buyUrl": "https://www.coupang.com/vp/products/8630570964",
+            "buyLinkLabel": "쿠팡 야마자키 5097 (25,900원)"
+          },
+          {
+            "id": "reel-diy-wire",
+            "name": "[참고·경량 전용] 릴스(DhKFj4iIzXn) 원형 DIY 볼레일+철망 (30~35mm · 실안전 1.5~3kg)",
+            "priceMin": 24400,
+            "priceMax": 24400,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-24",
+            "priceNote": "약 24,400원: ZIO-BIZ 45mm 3단 볼레일 450mm(7,800원) + 화이트 철망 50×40(12,600원) + 케이블타이/양면테이프(약 4,000원).",
+            "dimensions": "약 500×400×21~23mm · 최소 권장 틈새 30~35mm (23mm 이하 불가) · 실안전 하중 1.5~3kg",
+            "fitGuide": "릴스(@moodive.home) 원본 그대로 45mm 볼레일을 세탁기 윗면에 눕혀 나노테이프로 붙이는 조합. 양말·빈 옷걸이 등 초경량 용도만 제한적 가능.",
+            "purchaseNote": "⚠️ 주의: Accuride 수평 장착 공식 75% 하중 저감 + 뒷단 90° 박리 + 탈수 진동으로 처짐·이탈 위험이 커 빨래바구니/세제통 적재 불가! 가급적 블레오 평판(40mm+) 또는 LEVEL 2 측벽 보강 추천.",
+            "checks": [
+              "순수 적층 20.3~23.2mm + 진동 마진 → 틈새 30~35mm 미만이면 긁힘/설치 불가",
+              "나노테이프 대신 3M VHB 5952 + 탈지 작업 적용 시에도 1.5~3kg 경량만 사용",
+              "작은 세제통·소품은 철망 틈으로 빠짐 → 평판 대안 권장"
+            ],
+            "links": [
+              {
+                "label": "📐 높이(mm) 계산기 · 3단계 보강 · 6종 비교 리포트",
+                "url": "./washer-sliding-shelf/index.html"
+              },
+              {
+                "label": "쿠팡 ZIO-BIZ 3단 볼레일",
+                "url": "https://www.coupang.com/vp/products/8519961774"
+              },
+              {
+                "label": "쿠팡 화이트 와이어 철망 50×40",
+                "url": "https://www.coupang.com/vp/products/9426487941"
+              },
+              {
+                "label": "릴스 원본 (@moodive.home · DhKFj4iIzXn)",
+                "url": "https://www.instagram.com/reel/DhKFj4iIzXn/"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 · ZIO-BIZ 45mm 3단 볼레일 1조",
+                "url": "https://www.coupang.com/vp/products/8519961774",
+                "price": 7800,
+                "shipping": 0,
+                "delivered": 7800,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "무배 · 450mm 기준"
+              },
+              {
+                "seller": "쿠팡 · 화이트 철망 50×40 + 부자재",
+                "url": "https://www.coupang.com/vp/products/9426487941",
+                "price": 12600,
+                "shipping": 0,
+                "delivered": 12600,
+                "verified": true,
+                "checkedAt": "2026-12-24",
+                "statusLabel": "부자재 별도 약 4,000원 (총 ~24,400원)"
+              }
+            ],
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8519961774",
+            "buyUrl": "https://www.coupang.com/vp/products/8519961774",
+            "buyLinkLabel": "쿠팡 3단 볼레일 (7,800원)"
+          }
+        ]
       },
       {
         "id": "dark-green-washable-rug",
