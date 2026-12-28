@@ -94,6 +94,8 @@ code {
 
 .sr-only {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -801,6 +803,7 @@ code {
 }
 
 .part-table-wrap {
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1292,6 +1295,7 @@ tbody tr:last-child td {
 }
 
 .clean-table-wrap {
+  position: relative;
   width: 100%;
   overflow-x: auto;
   margin-top: 12px;
@@ -1622,6 +1626,20 @@ footer {
 @media (max-width: 860px) {
   .wrap {
     width: calc(100% - 28px);
+  }
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .header-nav {
+    width: 100%;
+    gap: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .header-nav::-webkit-scrollbar {
+    display: none;
   }
   .header-nav .desktop-only {
     display: none;
