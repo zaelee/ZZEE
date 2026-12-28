@@ -105,6 +105,7 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
+        user-select: none;
       }
 
       .brand-dot {
@@ -932,6 +933,20 @@
         box-shadow: var(--shadow-card);
       }
 
+      .quick-cart-bar.is-hidden {
+        display: none;
+      }
+
+      body.edit-mode .quick-cart-bar.is-private-bar {
+        opacity: 0.48;
+      }
+
+      body:not(.edit-mode) .section-shortcut,
+      body:not(.edit-mode) #toggle-edit-btn,
+      body:not(.edit-mode) .footer-edit-hint {
+        display: none;
+      }
+
       .quick-cart-copy {
         display: flex;
         flex-wrap: wrap;
@@ -1069,15 +1084,15 @@
       <nav class="filter-bar" aria-label="섹션 필터">
         <div class="filter-pills" id="section-filters">
           <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">전체</button>
-          <button class="filter-pill" type="button" data-filter="projects" aria-pressed="false">Projects</button>
+          <button class="filter-pill" type="button" data-filter="projects" aria-pressed="false" hidden>Projects</button>
           <button class="filter-pill" type="button" data-filter="information" aria-pressed="false">Information</button>
-          <button class="filter-pill" type="button" data-filter="travel" aria-pressed="false">Travel</button>
-          <button class="filter-pill" type="button" data-filter="entertainment" aria-pressed="false">Entertainment</button>
+          <button class="filter-pill" type="button" data-filter="travel" aria-pressed="false" hidden>Travel</button>
+          <button class="filter-pill" type="button" data-filter="entertainment" aria-pressed="false" hidden>Entertainment</button>
         </div>
         <span class="dock-hint" id="visible-count-label"></span>
       </nav>
 
-      <section class="quick-cart-bar" aria-label="프렙 장바구니 채널 바로가기">
+      <section class="quick-cart-bar is-hidden" id="quick-cart-bar" aria-label="프렙 장바구니 채널 바로가기">
         <div class="quick-cart-copy">
           <strong>🛒 장바구니</strong>
           <span>쿠팡 · 네이버 · 오프라인 구매 18종 — 바로가기 눌러서 슥슥슥 담기</span>
@@ -1139,19 +1154,19 @@
             <button class="pill-btn sm" type="button" id="btn-reset-all">초기화</button>
           </div>
         </div>
-        <div class="dock-hint">카드를 드래그해 순서·섹션을 옮기고 우측 상단 버튼으로 크기(`1×1`/`2×1`/`미니`)·정보·썸네일을 바로 편집하세요. 변경사항은 자동 저장됩니다.</div>
+        <div class="dock-hint">비공개 카드는 반투명 표시됩니다. 카드 우측 상단 버튼으로 바로 열기·보임/숨김 전환·크기(`1×1`/`2×1`/`미니`)·정보·썸네일을 편집할 수 있으며, 변경사항은 이 브라우저에 자동 저장됩니다.</div>
       </section>
 
-      <section class="section" data-section-id="projects" aria-labelledby="projects-title">
+      <section class="section is-hidden" data-section-id="projects" aria-labelledby="projects-title">
         <div class="section-head">
           <h2 id="projects-title">Projects</h2>
           <span class="section-sub">Creative Work</span>
           <span class="section-count"></span>
         </div>
         <div class="grid" data-grid-section="projects">
-          <a class="project featured" data-id="3z-creator" data-size="normal" href="./3z-creator/index.html">
+          <a class="project featured is-hidden-card" data-id="3z-creator" data-size="normal" data-hidden="true" rel="nofollow" href="./3z-creator/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="3Z Creator 3D 프린터 노즐 미니멀 오브젝트" width="450" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/3z-creator.jpg?v=20261219dark" alt="3Z Creator 3D 프린터 노즐 미니멀 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>3Z Creator</strong></div>
@@ -1165,9 +1180,9 @@
             </div>
           </a>
 
-          <a class="project featured" data-id="zerune-studio" data-size="normal" href="./zerune-studio/index.html">
+          <a class="project featured is-hidden-card" data-id="zerune-studio" data-size="normal" data-hidden="true" rel="nofollow" href="./zerune-studio/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/zerune-studio.jpg?v=20261219dark" alt="Zerune Studio 옵시디언 바이닐 오브젝트" width="450" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/zerune-studio.jpg?v=20261219dark" alt="Zerune Studio 옵시디언 바이닐 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>Zerune Studio</strong></div>
@@ -1181,9 +1196,9 @@
             </div>
           </a>
 
-          <a class="project featured" data-id="pupsters-hub" data-size="normal" href="./pupsters-hub/index.html">
+          <a class="project featured is-hidden-card" data-id="pupsters-hub" data-size="normal" data-hidden="true" rel="nofollow" href="./pupsters-hub/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark" alt="사고멍치 로블록스 허브 세라믹 강아지 오브젝트" width="450" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/pupsters-hub.jpg?v=20261219dark" alt="사고멍치 로블록스 허브 세라믹 강아지 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>사고멍치 · Roblox 허브</strong></div>
@@ -1199,9 +1214,9 @@
 
           <!-- CODEX:DATED-PROJECTS:START -->
 
-          <a class="project featured" data-id="kbeauty-glow-pop" data-size="normal" href="./20261218-kbeauty-glow-pop/index.html">
+          <a class="project featured is-hidden-card" data-id="kbeauty-glow-pop" data-size="normal" data-hidden="true" rel="nofollow" href="./20261218-kbeauty-glow-pop/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/kbeauty-glow-pop.jpg?v=20261222dark" alt="K-Beauty Glow Pop! 로즈펄 글라스 세럼 드로퍼 오브젝트" width="450" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/kbeauty-glow-pop.jpg?v=20261222dark" alt="K-Beauty Glow Pop! 로즈펄 글라스 세럼 드로퍼 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>K-Beauty Glow Pop! · Roblox</strong></div>
@@ -1215,9 +1230,9 @@
             </div>
           </a>
 
-          <a class="project" data-id="pupsters-2d" data-size="normal" href="./20261026-pupsters-2d/index.html">
+          <a class="project is-hidden-card" data-id="pupsters-2d" data-size="normal" data-hidden="true" rel="nofollow" href="./20261026-pupsters-2d/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark" alt="사고멍치 2D 최신 작업본 포슬린 발바닥 오브젝트" width="450" height="450" loading="eager" decoding="async" />
+              <img src="./assets/index-thumbs/pupsters-2d.jpg?v=20261219dark" alt="사고멍치 2D 최신 작업본 포슬린 발바닥 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>사고멍치 · 2D 최신 작업본</strong></div>
@@ -1242,7 +1257,7 @@
           <span class="section-count"></span>
         </div>
         <div class="grid" data-grid-section="information">
-          <a class="project featured pinned" data-id="moving-plan" data-pinned="true" data-size="normal" href="./20261201-moving-plan/index.html">
+          <a class="project featured pinned is-hidden-card" data-id="moving-plan" data-pinned="true" data-size="normal" data-hidden="true" rel="nofollow" href="./20261201-moving-plan/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/moving-plan.jpg?v=20261219dark" alt="ZZAE Inventory 건축 큐브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1261,7 +1276,7 @@
             </div>
           </a>
 
-          <a class="project featured" data-id="ai-skills-playbook" data-size="normal" href="./20261228-ai-skills-playbook/index.html">
+          <a class="project featured is-hidden-card" data-id="ai-skills-playbook" data-size="normal" data-hidden="true" rel="nofollow" href="./20261228-ai-skills-playbook/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/ai-skills-playbook.jpg?v=20261228dark" alt="AI 스킬 플레이북 10선 스모크드 옵시디언 프리즘 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1277,7 +1292,7 @@
             </div>
           </a>
 
-          <a class="project featured" data-id="interior-hub" data-size="normal" href="./20261201-moving-plan/index.html#interior">
+          <a class="project featured is-hidden-card" data-id="interior-hub" data-size="normal" data-hidden="true" rel="nofollow" href="./20261201-moving-plan/index.html#interior">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/interior-hub.jpg?v=20261222dark" alt="자취방 인테리어 3D 아이소메트릭 평면도 썸네일" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1293,7 +1308,7 @@
             </div>
           </a>
 
-          <a class="project featured" data-id="crossfit-makers" data-size="normal" href="./20261217-crossfit-makers-proposal/index.html">
+          <a class="project featured is-hidden-card" data-id="crossfit-makers" data-size="normal" data-hidden="true" rel="nofollow" href="./20261217-crossfit-makers-proposal/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/crossfit-makers.jpg?v=20261219dark" alt="크로스핏 메이커스 옵시디언 케틀벨 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1309,7 +1324,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="wellness" data-size="normal" href="./wellness/index.html">
+          <a class="project is-hidden-card" data-id="wellness" data-size="normal" data-hidden="true" rel="nofollow" href="./wellness/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/wellness.jpg?v=20261219dark" alt="ZZEE 영양제 프렙노트 앰버 글라스 보틀 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1324,7 +1339,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="jireno-cube4" data-size="normal" href="./20261126-jireno-cube4/index.html">
+          <a class="project is-hidden-card" data-id="jireno-cube4" data-size="normal" data-hidden="true" rel="nofollow" href="./20261126-jireno-cube4/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/jireno-cube4.jpg?v=20261219dark" alt="제레노 CUBE4 미니 프로젝터 큐브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1340,7 +1355,7 @@
           </a>
 
           <!-- ZAE:MIGRATION:2026-11-24 -->
-          <a class="project" data-id="ai-migration" data-size="normal" href="./20261124-ai-migration/index.html">
+          <a class="project is-hidden-card" data-id="ai-migration" data-size="normal" data-hidden="true" rel="nofollow" href="./20261124-ai-migration/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/ai-migration.jpg?v=20261219dark" alt="AI 작업환경 마이그레이션 글라스 링 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1358,7 +1373,7 @@
 
           <a class="project" data-id="ai-first-steps" data-size="normal" href="./ai-first-steps/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/ai-first-steps.jpg?v=20261219dark" alt="AI 첫걸음 크리스탈 스타 프리즘 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/ai-first-steps.jpg?v=20261219dark" alt="AI 첫걸음 크리스탈 스타 프리즘 오브젝트" width="450" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>AI 첫걸음 입문 가이드</strong></div>
@@ -1371,7 +1386,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="design-effects" data-size="normal" href="./design-effects/index.html">
+          <a class="project is-hidden-card" data-id="design-effects" data-size="normal" data-hidden="true" rel="nofollow" href="./design-effects/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/design-effects.jpg?v=20261219dark" alt="Design Effects Library 리퀴드 토러스 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1388,7 +1403,7 @@
 
           <a class="project" data-id="haidilao" data-size="normal" href="./haidilao/index.html">
             <div class="project-thumb">
-              <img src="./assets/index-thumbs/haidilao.jpg?v=20261219dark" alt="하이디라오 세라믹 음양 그릇 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
+              <img src="./assets/index-thumbs/haidilao.jpg?v=20261219dark" alt="하이디라오 세라믹 음양 그릇 오브젝트" width="450" height="450" loading="eager" decoding="async" />
             </div>
             <div class="project-body">
               <div class="title-row"><strong>Haidilao</strong></div>
@@ -1403,14 +1418,14 @@
         </div>
       </section>
 
-      <section class="section" data-section-id="travel" aria-labelledby="travel-title">
+      <section class="section is-hidden" data-section-id="travel" aria-labelledby="travel-title">
         <div class="section-head">
           <h2 id="travel-title">Travel</h2>
           <span class="section-sub">Trip Plans</span>
           <span class="section-count"></span>
         </div>
         <div class="grid" data-grid-section="travel">
-          <a class="project" data-id="travel-sapporo" data-size="normal" href="./travel/sapporo-april-3n4d/index.html">
+          <a class="project is-hidden-card" data-id="travel-sapporo" data-size="normal" data-hidden="true" rel="nofollow" href="./travel/sapporo-april-3n4d/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/travel-sapporo.jpg?v=20261219dark" alt="삿포로 크리스탈 눈꽃 프리즘 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1425,7 +1440,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="travel-gangneung" data-size="normal" href="./travel/gangneung-2026-08-29-30/index.html">
+          <a class="project is-hidden-card" data-id="travel-gangneung" data-size="normal" data-hidden="true" rel="nofollow" href="./travel/gangneung-2026-08-29-30/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/travel-gangneung.jpg?v=20261219dark" alt="강릉 딥틸 글라스 파도 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1440,7 +1455,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="travel-chungju" data-size="normal" href="./travel/chungju-1-night-trip/index.html">
+          <a class="project is-hidden-card" data-id="travel-chungju" data-size="normal" data-hidden="true" rel="nofollow" href="./travel/chungju-1-night-trip/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/travel-chungju.jpg?v=20261219dark" alt="충주 로우폴리 산봉우리 랜턴 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1457,14 +1472,14 @@
         </div>
       </section>
 
-      <section class="section" data-section-id="entertainment" aria-labelledby="entertainment-title">
+      <section class="section is-hidden" data-section-id="entertainment" aria-labelledby="entertainment-title">
         <div class="section-head">
           <h2 id="entertainment-title">Entertainment</h2>
           <span class="section-sub">Games &amp; Play</span>
           <span class="section-count"></span>
         </div>
         <div class="grid" data-grid-section="entertainment">
-          <a class="project featured" data-id="ossescape" data-size="normal" href="./20260915-ossescape/index.html">
+          <a class="project featured is-hidden-card" data-id="ossescape" data-size="normal" data-hidden="true" rel="nofollow" href="./20260915-ossescape/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/ossescape.jpg?v=20261219dark" alt="OSSE Escape 옵시디언 황동 열쇠 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1479,7 +1494,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="cyberpunk2077" data-size="normal" href="./20260728-cyberpunk2077-build-tier/index.html">
+          <a class="project is-hidden-card" data-id="cyberpunk2077" data-size="normal" data-hidden="true" rel="nofollow" href="./20260728-cyberpunk2077-build-tier/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/cyberpunk2077.jpg?v=20261219dark" alt="사이버펑크 2077 써멀 카타나 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1494,7 +1509,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="pokemon-entry-book" data-size="normal" href="./pokemon-entry-book/index.html">
+          <a class="project is-hidden-card" data-id="pokemon-entry-book" data-size="normal" data-hidden="true" rel="nofollow" href="./pokemon-entry-book/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/pokemon-entry-book.jpg?v=20261219dark" alt="POKÉMON ENTRY BOOK 메탈릭 캡처 스피어 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1509,7 +1524,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="ikkimanbo-guide" data-size="normal" href="./ikkimanbo-guide/index.html">
+          <a class="project is-hidden-card" data-id="ikkimanbo-guide" data-size="normal" data-hidden="true" rel="nofollow" href="./ikkimanbo-guide/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/ikkimanbo-guide.jpg?v=20261219dark" alt="이끼만보 유리 테라리움 오브 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1524,7 +1539,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="pokemon-pocket-meta" data-size="normal" href="./pokemon-pocket-meta/index.html">
+          <a class="project is-hidden-card" data-id="pokemon-pocket-meta" data-size="normal" data-hidden="true" rel="nofollow" href="./pokemon-pocket-meta/index.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/pokemon-pocket-meta.jpg?v=20261219dark" alt="Pokémon TCG Pocket 홀로그래픽 카드 슬랩 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1539,7 +1554,7 @@
             </div>
           </a>
 
-          <a class="project" data-id="pokemon-raid-summary" data-size="normal" href="./pokemon-raid-type-summary.html">
+          <a class="project is-hidden-card" data-id="pokemon-raid-summary" data-size="normal" data-hidden="true" rel="nofollow" href="./pokemon-raid-type-summary.html">
             <div class="project-thumb">
               <img src="./assets/index-thumbs/pokemon-raid-summary.jpg?v=20261219dark" alt="Pokemon Raid Type Summary 크리스탈 팔면체 오브젝트" width="450" height="450" loading="lazy" decoding="async" />
             </div>
@@ -1557,8 +1572,8 @@
       </section>
 
       <footer>
-        <span>ZZEE · Dark Minimal Index</span>
-        <span>우측 상단 <strong>✦ 꾸미기</strong>에서 위젯 크기·순서·정보·썸네일·다크 톤을 직접 편집할 수 있습니다.</span>
+        <span>ZZEE · Public Index</span>
+        <span class="footer-edit-hint">관리자 편집 모드 — 숨김 카드 <strong>열기</strong>·<strong>보임/숨김</strong> 전환·순서·테마를 직접 편집할 수 있습니다.</span>
       </footer>
     </main>
 
@@ -1641,6 +1656,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./assets/index-editor.js?v=20261222pin" defer></script>
+    <script src="./assets/index-editor.js?v=20261228priv" defer></script>
   </body>
 </html>

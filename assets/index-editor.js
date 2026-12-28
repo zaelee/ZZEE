@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "zzee:index-studio:v4-coolneutral";
+  const STORAGE_KEY = "zzee:index-studio:v5-private-default";
   const SECTIONS = ["projects", "information", "travel", "entertainment"];
   const DARK_THEMES = new Set(["slate", "obsidian", "deepblue", "charcoal"]);
   const SIZE_CYCLE = ["normal", "wide", "compact"];
@@ -82,7 +82,7 @@
           size: el.dataset.size || "normal",
           featured: el.classList.contains("featured"),
           pinned: el.classList.contains("pinned") || el.dataset.pinned === "true",
-          hidden: false,
+          hidden: el.classList.contains("is-hidden-card") || el.dataset.hidden === "true",
         });
       });
     });
@@ -210,11 +210,14 @@
       (card.hidden ? " is-hidden-card" : "");
     a.dataset.id = card.id;
     if (card.pinned) a.dataset.pinned = "true";
+    if (card.hidden) a.dataset.hidden = "true";
     a.dataset.size = card.size || "normal";
     a.href = card.href || "#";
     if (/^https?:\/\//i.test(card.href || "")) {
       a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      a.rel = card.hidden ? "noopener noreferrer nofollow" : "noopener noreferrer";
+    } else if (card.hidden) {
+      a.rel = "nofollow";
     }
     a.draggable = editMode;
 
@@ -228,6 +231,7 @@
 
     a.innerHTML = `
       <div class="card-controls" aria-label="위젯 편집 도구">
+        <button class="card-ctrl-btn" type="button" data-action="open" title="페이지 열기">열기</button>
         <button class="card-ctrl-btn" type="button" data-action="size" title="크기 전환">${SIZE_LABEL[card.size || "normal"] || "1×1"}</button>
         <button class="card-ctrl-btn" type="button" data-action="prev" title="앞으로">←</button>
         <button class="card-ctrl-btn" type="button" data-action="next" title="뒤로">→</button>
@@ -235,7 +239,7 @@
         <button class="card-ctrl-btn" type="button" data-action="hide" title="숨김 전환">${card.hidden ? "보임" : "숨김"}</button>
       </div>
       <div class="project-thumb">
-        <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(card.title)} 썸네일" width="450" height="450" loading="lazy" decoding="async" />
+        <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(card.title)} 썸네일" width="450" height="450" loading="${card.hidden ? "lazy" : "eager"}" decoding="async" />
       </div>
       <div class="project-body">
         <div class="title-row"><strong>${escapeHtml(card.title)}</strong>${pinBadgeHtml}</div>
@@ -253,7 +257,7 @@
         handleCardAction(card.id, ctrl.dataset.action);
         return;
       }
-      if (editMode) {
+      if (editMode && !(e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         openCardModal(card.id);
       }
@@ -297,6 +301,32 @@
   const renderCards = () => {
     const q = searchQuery.trim().toLowerCase();
     let totalVisible = 0;
+    let totalPublic = 0;
+    let totalHidden = 0;
+
+    const sectionPublicCounts = new Map(
+      SECTIONS.map((sec) => [sec, state.cards.filter((c) => c.section === sec && !c.hidden).length])
+    );
+
+    if (!editMode && activeFilter !== "all" && (sectionPublicCounts.get(activeFilter) || 0) === 0) {
+      activeFilter = "all";
+    }
+
+    document.querySelectorAll("#section-filters [data-filter]").forEach((btn) => {
+      const f = btn.dataset.filter;
+      const hidePill = !editMode && f !== "all" && (sectionPublicCounts.get(f) || 0) === 0;
+      btn.hidden = hidePill;
+      btn.setAttribute("aria-pressed", String(f === activeFilter));
+    });
+
+    const quickCartBar = document.getElementById("quick-cart-bar");
+    if (quickCartBar) {
+      const wellnessCard = state.cards.find((c) => c.id === "wellness");
+      const wellnessPublic = Boolean(wellnessCard && !wellnessCard.hidden);
+      const showQuickCart = editMode || wellnessPublic;
+      quickCartBar.classList.toggle("is-hidden", !showQuickCart);
+      quickCartBar.classList.toggle("is-private-bar", editMode && !wellnessPublic);
+    }
 
     SECTIONS.forEach((sec) => {
       const sectionEl = document.querySelector(`section[data-section-id="${sec}"]`);
@@ -322,14 +352,28 @@
       const shouldShowSection = (activeFilter === "all" || activeFilter === sec) && (editMode || secCards.length > 0);
       sectionEl.classList.toggle("is-hidden", !shouldShowSection);
 
+      const secHiddenCount = secCards.filter((c) => c.hidden).length;
       const countEl = sectionEl.querySelector(".section-count");
-      if (countEl) countEl.textContent = `${secCards.length}개`;
-      if (shouldShowSection) totalVisible += secCards.length;
+      if (countEl) {
+        countEl.textContent =
+          editMode && secHiddenCount > 0 ? `${secCards.length}개 (비공개 ${secHiddenCount})` : `${secCards.length}개`;
+      }
+      if (shouldShowSection) {
+        totalVisible += secCards.length;
+        totalHidden += secHiddenCount;
+        totalPublic += secCards.length - secHiddenCount;
+      }
     });
 
     const visibleLabel = document.getElementById("visible-count-label");
     if (visibleLabel) {
-      visibleLabel.textContent = q ? `검색 결과 ${totalVisible}개` : `총 ${totalVisible}개 위젯`;
+      if (editMode) {
+        visibleLabel.textContent = q
+          ? `검색 ${totalVisible}개 (공개 ${totalPublic} · 비공개 ${totalHidden})`
+          : `공개 ${totalPublic} · 비공개 ${totalHidden} (총 ${totalVisible}개)`;
+      } else {
+        visibleLabel.textContent = q ? `검색 결과 ${totalVisible}개` : `총 ${totalVisible}개 위젯`;
+      }
     }
   };
 
@@ -354,7 +398,13 @@
     if (idx === -1) return;
     const card = state.cards[idx];
 
-    if (action === "size") {
+    if (action === "open") {
+      if (/^https?:\/\//i.test(card.href || "")) {
+        window.open(card.href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = card.href || "#";
+      }
+    } else if (action === "size") {
       const next = SIZE_CYCLE[(SIZE_CYCLE.indexOf(card.size || "normal") + 1) % SIZE_CYCLE.length];
       card.size = next;
       saveState();
@@ -713,5 +763,44 @@
   });
 
   applyThemeSettings();
-  renderCards();
+
+  // Owner edit/admin mode triggers: ?admin=1 / ?edit=1 / #admin / #edit, Ctrl|Alt+Shift+E, or triple-click brand logo
+  const urlParams = new URLSearchParams(window.location.search);
+  const startInAdminMode =
+    urlParams.get("admin") === "1" ||
+    urlParams.get("edit") === "1" ||
+    window.location.hash === "#admin" ||
+    window.location.hash === "#edit";
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.altKey) && e.shiftKey && e.key.toLowerCase() === "e") {
+      e.preventDefault();
+      setEditMode(!editMode);
+      showToast(editMode ? "관리자 편집 모드를 열었습니다." : "공개 모드로 돌아왔습니다.");
+    }
+  });
+
+  const brandRow = document.querySelector(".brand-row");
+  let brandTapCount = 0;
+  let brandTapTimer = null;
+  brandRow?.addEventListener("click", (e) => {
+    if (editMode && !e.target.closest(".brand-dot")) return;
+    brandTapCount += 1;
+    clearTimeout(brandTapTimer);
+    if (brandTapCount >= 3) {
+      brandTapCount = 0;
+      setEditMode(!editMode);
+      showToast(editMode ? "관리자 편집 모드를 열었습니다." : "공개 모드로 돌아왔습니다.");
+      return;
+    }
+    brandTapTimer = setTimeout(() => {
+      brandTapCount = 0;
+    }, 700);
+  });
+
+  if (startInAdminMode) {
+    setEditMode(true);
+  } else {
+    renderCards();
+  }
 })();
