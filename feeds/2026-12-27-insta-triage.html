@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026-12-27 인스타 공유 릴스 전체 정리 (등록·버림 선별 보드) · ZZEE</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c26;
+    --surface-2: #202634;
+    --border: #2b3245;
+    --text: #eef1f7;
+    --muted: #98a2b3;
+    --accent: #60a5fa;
+    --keep: #22c55e;
+    --drop: #ef4444;
+    --hold: #f59e0b;
+    --tag-prod: #3b82f6;
+    --tag-ai: #a855f7;
+    --tag-3d: #14b8a6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 120px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 18px 14px; }
+  header {
+    background: linear-gradient(135deg, #1a2235, #141824);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .eyebrow { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+  h1 { margin: 6px 0 8px; font-size: 20px; line-height: 1.3; }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat strong { display: block; font-size: 18px; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .top-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .top-links a {
+    font-size: 12px;
+    color: #dbeafe;
+    background: rgba(59,130,246,0.16);
+    border: 1px solid rgba(96,165,250,0.35);
+    padding: 6px 10px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 0 12px;
+    position: sticky;
+    top: 0;
+    background: rgba(15,17,23,0.92);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+  .fbtn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .fbtn.active {
+    background: var(--accent);
+    color: #0b1020;
+    border-color: var(--accent);
+  }
+  .sec-title {
+    margin: 22px 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-title .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .b-prod { background: rgba(59,130,246,0.2); color: #93c5fd; }
+  .b-ai { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+  .b-3d { background: rgba(20,184,166,0.2); color: #5eead4; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    transition: border-color .15s, opacity .15s;
+  }
+  .card[data-state="keep"] { border-color: var(--keep); background: rgba(34,197,94,0.06); }
+  .card[data-state="drop"] { border-color: var(--drop); opacity: 0.62; }
+  .card[data-state="hold"] { border-color: var(--hold); }
+  .card-top { display: flex; gap: 12px; align-items: flex-start; }
+  .thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .thumb-ph {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .meta { flex: 1; min-width: 0; }
+  .code-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .code {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: #fff;
+  }
+  .handle { font-size: 11px; color: var(--muted); }
+  .rec-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .rec-good { background: rgba(34,197,94,0.18); color: #86efac; }
+  .rec-mid { background: rgba(245,158,11,0.18); color: #fcd34d; }
+  .rec-bad { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .title { font-size: 14px; font-weight: 700; margin: 0 0 4px; word-break: keep-all; }
+  .price { font-size: 12px; color: #93c5fd; font-weight: 600; margin-bottom: 4px; }
+  .desc { font-size: 12px; color: var(--muted); margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .links a {
+    font-size: 11px;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .abtn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 7px 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card[data-state="keep"] .abtn[data-act="keep"] { background: var(--keep); color: #052e16; border-color: var(--keep); }
+  .card[data-state="drop"] .abtn[data-act="drop"] { background: var(--drop); color: #fff; border-color: var(--drop); }
+  .card[data-state="hold"] .abtn[data-act="hold"] { background: var(--hold); color: #2b1800; border-color: var(--hold); }
+  .dock {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(15,17,23,0.96);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 30;
+  }
+  .dock-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .dock-counts { font-size: 12px; color: var(--muted); }
+  .dock-counts b { color: var(--text); }
+  .copy-btn {
+    background: var(--accent);
+    color: #091224;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    transform: translateX(-50%);
+    background: #22c55e;
+    color: #052e16;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    display: none;
+    z-index: 40;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">INSTAGRAM @ZAELEEZ · 2026-12-27 일괄 정리 보드</div>
+    <h1>어제(12/27) 공유한 인스타 릴스·게시물 전체 27건</h1>
+    <p class="sub">각 카드에서 <b>등록 / 버림 / 보류</b>를 눌러두고 아래 <b>선택 결과 복사</b>를 누르면 바로 디스코드·채팅에 붙여넣어 일괄 반영할 수 있습니다.</p>
+    <div class="stats">
+      <div class="stat"><strong>12건</strong><span>🛍️ 제품·식품 (Discover)</span></div>
+      <div class="stat"><strong>12건</strong><span>🤖 AI 스킬·도구</span></div>
+      <div class="stat"><strong>3건</strong><span>🖨️ 3D 프린팅 (A1 mini)</span></div>
+    </div>
+    <div class="top-links">
+      <a href="../20261201-moving-plan/#discover">📦 ZZEE 통합 보드 (Discover 탭) 열기</a>
+      <a href="./2026-12-27-ig-20261227-6resolved.html">📋 오전 6건 상세 리포트</a>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <button class="fbtn active" data-filter="all">전체 (27)</button>
+    <button class="fbtn" data-filter="prod">🛍️ 제품·식품 (12)</button>
+    <button class="fbtn" data-filter="ai">🤖 AI 스킬·도구 (12)</button>
+    <button class="fbtn" data-filter="3d">🖨️ 3D 프린팅 (3)</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<div class="toast" id="toast">복사되었습니다! 채팅창에 그대로 붙여넣어 주세요.</div>
+
+<div class="dock">
+  <div class="dock-inner">
+    <div class="dock-counts" id="counts">등록 <b>0</b> · 버림 <b>0</b> · 보류 <b>0</b></div>
+    <button class="copy-btn" id="copyBtn">📋 선택 결과 복사</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  // === A. 제품·식품 (Discover 12건) ===
+  {
+    code: "D1", group: "prod", handle: "@sweetshop_s2",
+    title: "부산 구포시장 정가네반찬 양념콩잎 (노란콩잎장아찌 600g)",
+    price: "₩17,000 (+배송비 ₩5,000 / 3만↑ 무배 · 쿠팡 정반식품 공식)",
+    desc: "어제 저녁 '얘가시킨 콩잎먼지 찾아줘' DM 확인 완료! 구포시장 콩잎 맛집 정가네반찬(정반식품) 600g · 리뷰 1,967건.",
+    rec: ["신규 추가", "rec-good"],
+    img: "../20261201-moving-plan/assets/discover/gupo-jeonggane-kongip.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhcXBmRvFDM/"],
+      ["쿠팡 공식 구매", "https://www.coupang.com/vp/products/6386370884"]
+    ]
+  },
+  {
+    code: "D2", group: "prod", handle: "@recipe_ing",
+    title: "코팅 프라이팬 TOP 10 비교 (도루코·PN풍년·모던하우스·해피콜)",
+    price: "₩10,750~29,350 (도루코 28cm ₩10,750+₩3,000 / 모던하우스 28cm ₩16,920 무배)",
+    desc: "교집합 3종(도루코·PN풍년·해피콜) + 추천 최상위(모던하우스). 기존 주방보드 락앤락 핸디 24cm와 겹쳐 28cm 필요 시만 추천.",
+    rec: ["28cm용 참고", "rec-mid"],
+    img: "../20261201-moving-plan/assets/discover/recipe-ing-frying-pan-top10.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhcWBLWAjNZ/"],
+      ["도루코 28cm 다나와", "https://prod.danawa.com/info/?pcode=11722739"],
+      ["모던하우스 28cm", "https://prod.danawa.com/info/?pcode=17183618"],
+      ["상세 리포트", "./2026-12-27-r3106727.html"]
+    ]
+  },
+  {
+    code: "D3", group: "prod", handle: "@bloomingnana05",
+    title: "쉬젤 티에라 IH 만능접시 (2PLY 스텐+세라믹 · 단품/3종/5종)",
+    price: "쿠팡 단품 ₩23,900~26,900 무배 / 오늘(12/28 22시) 인스타 공구 오픈",
+    desc: "조리 후 그대로 플레이팅 가능한 접시형 요리팬. D4 프렘 메종 5종과 용도 100% 중복 → 스텐외장+크림톤 선호 시 택1.",
+    rec: ["D4와 택1", "rec-mid"],
+    img: "../20261201-moving-plan/assets/discover/shizell-tierra-multipan-5set.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhcCGsKRotx/"],
+      ["쿠팡 바로가기", "https://www.coupang.com/vp/products/9871804394"]
+    ]
+  },
+  {
+    code: "D4", group: "prod", handle: "@byeorangshop",
+    title: "프렘 메종 5종 플레이팅팬 세트 (28cm×2 + 30cm 사각 + 뚜껑·손잡이)",
+    price: "12/29(화) 17시~1/1 톡딜 ₩59,900 무배 (현재 상시가 ₩129,000)",
+    desc: "세이지·머스터드·라벤더 파스텔 3컬러 5종 풀세트. 지금 결제 금지, 내일 17시 톡딜 오픈 시 ₩59,900 특가.",
+    rec: ["D3와 택1 · 톡딜가성비", "rec-good"],
+    img: "../20261201-moving-plan/assets/discover/prem-maison-plating-pan-5set.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/Dhccuz6FLJZ/"],
+      ["카카오 톡딜 찜", "https://store.kakao.com/prem/products/830553133"],
+      ["상세 리포트", "./2026-12-27-r1097213.html"]
+    ]
+  },
+  {
+    code: "D5", group: "prod", handle: "@the.homegrid",
+    title: "룸앤홈 지아 폴딩 파티션 행거 (스테인리스 SUS201 · 3단 접이식)",
+    price: "마켓컬리 ₩36,900 무배 / 공식몰 쿠폰 ₩32,500+₩5,000 (쿠팡 품절)",
+    desc: "펼치면 158cm 파티션·건조대, 접으면 두께 4cm 틈새 보관. 본체 2.5kg 경량이라 무거운 겨울 코트 과적재 주의.",
+    rec: ["실용 후보", "rec-good"],
+    img: "../20261201-moving-plan/assets/discover/roomnhome-jia-folding-hanger.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhFsJYtz9cW/"],
+      ["룸앤홈 공식몰", "https://www.roomnhome.com/goods/goods_view.php?goodsNo=186800831"],
+      ["상세 리포트", "./2026-12-27-r0039672.html"]
+    ]
+  },
+  {
+    code: "D6", group: "prod", handle: "@beyo.vintage",
+    title: "Trioh 1960s 덴마크 빈티지 티크 엘리베이터 커피·다이닝 테이블",
+    price: "9,500 SEK (약 ₩1,204,000 · 해당 개체 품절 / 유사 재고 ₩78.5만~ + 해외화물비)",
+    desc: "커피테이블(150×58) → 6~8인 다이닝(150×104) 변신 빈티지 테이블. 직구 화물·관세 부담 커서 인테리어 레퍼런스용.",
+    rec: ["품절·고가 (버림 추천)", "rec-bad"],
+    img: "../20261201-moving-plan/assets/discover/beyo-trioh-convertible-table.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/Dg0NmFUt9n-/"],
+      ["Beyo 공식몰", "https://beyovintage.se/en/products/vintage-teak-coffee-dining-table-by-trioh-denmark-1960s"],
+      ["상세 리포트", "./2026-12-27-r9975056.html"]
+    ]
+  },
+  {
+    code: "D7", group: "prod", handle: "@__heyhome",
+    title: "빈투움 마그네틱 인덕션 튐방지 가드 (VT-GD-MG · 4P 세트)",
+    price: "공구가 ₩36,800 (+₩3,000 = ₩39,800 · 12/29 마감)",
+    desc: "자석으로 붙이는 실리콘 인덕션 기름튐 방지 가드 4장. 인덕션 전용(직화 불가).",
+    rec: ["자취방 주방 추천", "rec-good"],
+    img: "../20261201-moving-plan/assets/discover/vintuum-magnetic-induction-guard.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhQAPEfBISh/"],
+      ["네이버 공구 링크", "https://smartstore.naver.com/vintuum/products/13972127005"],
+      ["상세 리포트", "./2026-12-27-r9936923.html"]
+    ]
+  },
+  {
+    code: "D8", group: "prod", handle: "@kimwood.zip",
+    title: "장미맨숀 클로이 독일 모스크 패브릭 소파 (3인용 · W1620)",
+    price: "오늘의집 ₩702,450 (+착불 ₩40,000 · 제작 3~4주)",
+    desc: "거실 서재 식탁 조합용 3인 소파(좌방석 H440mm). 이사 플랜 확정 바오트 1.5인 소파(120cm · ₩25.4만)와 폭·예산 비교 필요.",
+    rec: ["기존 소파와 비교", "rec-mid"],
+    img: "../20261201-moving-plan/assets/discover/rosamansion-chloe-sofa-3p.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/De9R2fltCAF/"],
+      ["오늘의집 보기", "https://store.ohou.se/goods/614249"],
+      ["상세 리포트", "./2026-12-27-r9137850.html"]
+    ]
+  },
+  {
+    code: "D9", group: "prod", handle: "@kimwood.zip",
+    title: "로맨틱캬바레 1972 타원형 원목 식탁 (1400/1600/1800 · 월넛)",
+    price: "오늘의집 ₩280,000~330,000 (1400 쿠폰가 ₩266,000 + 착불 ₩20,000)",
+    desc: "딥 브라운 월넛 타원형 다이닝·서재 테이블(H730mm). 리뷰 170 · ★4.7.",
+    rec: ["월넛 톤 매칭", "rec-mid"],
+    img: "../20261201-moving-plan/assets/discover/romanticcabaret-1972-table.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/De9R2fltCAF/"],
+      ["오늘의집 보기", "https://store.ohou.se/goods/1206926"],
+      ["상세 리포트", "./2026-12-27-r9137850.html"]
+    ]
+  },
+  {
+    code: "D10", group: "prod", handle: "@kimwood.zip",
+    title: "로맨틱캬바레 1967 빈티지 원목 의자 (딥 브라운 · 월넛)",
+    price: "오늘의집 ₩99,000 (쿠폰가 ₩94,050 · 착불 ₩10,000)",
+    desc: "D9 1972 식탁과 세트 매칭되는 딥 브라운 월넛 체어 (리뷰 34 · ★4.9).",
+    rec: ["D9 세트 옵션", "rec-mid"],
+    img: "../20261201-moving-plan/assets/discover/romanticcabaret-1967-chair.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/De9R2fltCAF/"],
+      ["오늘의집 보기", "https://store.ohou.se/goods/2480222"],
+      ["상세 리포트", "./2026-12-27-r9137850.html"]
+    ]
+  },
+  {
+    code: "D11", group: "prod", handle: "@piko_design___",
+    title: "Piko まるまる(Maru Maru) 원목 스위치 커버 (파나소닉 RISNA 전용)",
+    price: "NT$780~980 (약 ₩31,500~39,600 · 대만 직구 · 파나소닉 RISNA 전용)",
+    desc: "동글동글 원목 스위치 커버. 한국 일반 매입 스위치와 규격이 달라 직구 전 배선함·규격 호환 필수 확인.",
+    rec: ["규격 주의 (버림/보류)", "rec-bad"],
+    img: "../20261201-moving-plan/assets/discover/piko-marumaru-wood.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/De0t9k0zajM/"],
+      ["Switchpapa 공식몰", "https://switchpapa.com/product/r-wood/"],
+      ["상세 리포트", "./2026-12-27-r7797531.html"]
+    ]
+  },
+  {
+    code: "D12", group: "prod", handle: "@beige_ne",
+    title: "시모야마 스테인리스 304 길이조절 인덕션 선반대 (42.5~69.8cm)",
+    price: "₩45,000 (+₩3,000 / 쿠팡 ₩48,000 무배 · 오늘 12/28 10시~12/31 공구)",
+    desc: "인덕션 뒤·조리대 위에 걸쳐 조미료·조리도구를 수납하는 SUS304 확장 선반 (최대 하중 10kg).",
+    rec: ["자취방 주방 추천", "rec-good"],
+    img: "../20261201-moving-plan/assets/discover/shimoyama-induction-shelf.jpg",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhbzwL9uFYm/"],
+      ["시모야마 공식몰", "https://smartstore.naver.com/shimoyamakorea/products/13715634321"],
+      ["상세 리포트", "./2026-12-27-r6454562.html"]
+    ]
+  },
+
+  // === B. AI 스킬·도구·워크플로우 (12건) ===
+  {
+    code: "S1", group: "ai", handle: "@ai.forge.kr",
+    title: "게임이 몰래 봐주는 순간 5가지 (Hidden Forgiveness 전투 체감 규칙)",
+    price: "AI 스킬 등록 강력 추천 · Pupsters / 로블록스 게임 스튜디오 즉시 편입",
+    desc: "체력1 유예 · 첫 발 경고 빗나감 · 명중 보정 · 마지막 탄환 2배 · 동적 추격 완화 5원칙. 실전 게임 설계에 바로 쓰기 좋음.",
+    rec: ["스킬 등록 강추", "rec-good"],
+    icon: "🎮",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaPiMEhZfA/"],
+      ["상세 리포트", "./2026-12-27-ig-20261227-6resolved.html"]
+    ]
+  },
+  {
+    code: "S2", group: "ai", handle: "@mu.it.kr",
+    title: "PhoneBox — 구형 폰 데스크 제어 패널 (MIT · GitHub 20,046⭐)",
+    price: "무료 오픈소스 · Quota Companion / AI 세션 대시보드 연동 참고",
+    desc: "구형 안드로이드 폰을 Wi-Fi/USB로 연결해 160+ 위젯·PC/AI 상태판으로 활용. 루팅·계정 불필요.",
+    rec: ["도구 등록 추천", "rec-good"],
+    icon: "📱",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhbYItyS2S8/"],
+      ["GitHub 공식", "https://github.com/ersinkoc/phonebox"],
+      ["상세 리포트", "./2026-12-27-ig-20261227-6resolved.html"]
+    ]
+  },
+  {
+    code: "S3", group: "ai", handle: "@marketer__john",
+    title: "평면도 1장 → 3D 가구배치·협소동선 시뮬레이션 (floorplan-3d-clearance)",
+    price: "AI 스킬 초안 준비 완료 · 이사 플랜 3D 검증용",
+    desc: "평면도 치수 + 가구 W×D×H로 3D 워크스루와 좁은 통로(빨간 바닥) 여유폭을 미리 검증하는 워크플로우.",
+    rec: ["이사 플랜 추천", "rec-good"],
+    icon: "🏠",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaGEXtpZhy/"],
+      ["상세 리포트", "./2026-12-27-r9569890.html"]
+    ]
+  },
+  {
+    code: "S4", group: "ai", handle: "garycaogan",
+    title: "코드 100% Blender 실사 3D 렌더링 파이프라인 (gary-hometown-3d)",
+    price: "AI 스킬 초안 검증 완료 · Blender Python 파이프라인",
+    desc: "52장 실사 계측 + 11단계 폰카 ISP 후처리 + T4 클라우드 렌더($34) 실전 검증 완료.",
+    rec: ["스킬 등록 추천", "rec-good"],
+    icon: "🎬",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhcIIRsPoOb/"],
+      ["GitHub 공식", "https://github.com/garycaogan/gary-hometown-3d"],
+      ["상세 리포트", "./2026-12-27-r0361491.html"]
+    ]
+  },
+  {
+    code: "S5", group: "ai", handle: "@noventis_ai",
+    title: "클로드 + three.js 한옥: 키워드 하나씩 쌓는 3D 장면 프롬프트법",
+    price: "AI 스킬 초안 정리 완료",
+    desc: "기본 도형 한옥에 11가지 그래픽 기법을 스위치·시드 고정으로 하나씩 추가하는 점진적 3D 프롬프트 패턴.",
+    rec: ["스킬 후보", "rec-mid"],
+    icon: "🏯",
+    links: [
+      ["상세 리포트", "./2026-12-27-r9838471.html"]
+    ]
+  },
+  {
+    code: "S6", group: "ai", handle: "@faber.ai.studio",
+    title: "안드로이드 공기계 홈서버 Homedroid (v2.1.1 · GPL-3.0)",
+    price: "무료 오픈소스 · Jellyfin·Immich·Home Assistant·USB NAS",
+    desc: "안 쓰는 안드로이드 폰을 홈서버로 전환하는 앱. zzome 홈캠/로컬 서버 아이디어로 참고 가능.",
+    rec: ["도구 참고", "rec-mid"],
+    icon: "🖥️",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaRMhohI3A/"],
+      ["상세 리포트", "./2026-12-27-r4824073.html"]
+    ]
+  },
+  {
+    code: "S7", group: "ai", handle: "@captain_kim.ai",
+    title: "AI 로컬 Wi-Fi 속도·간섭·연결 기기 4단계 진단 워크플로우",
+    price: "AI 스킬 후보 · Mac 네트워크 트러블슈팅용",
+    desc: "로컬 Wi-Fi 채널 간섭·속도 저하·연결 기기를 4단계로 점검하는 보안 수칙 포함 가이드.",
+    rec: ["스킬 후보", "rec-mid"],
+    icon: "📶",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhZb-PohLKu/"],
+      ["상세 리포트", "./2026-12-27-ig-20261227-6resolved.html"]
+    ]
+  },
+  {
+    code: "S8", group: "ai", handle: "@bixx_ai",
+    title: "Claude 아이폰 홈 화면 정리 오픈소스 (homescreen-mcp)",
+    price: "참고·보류 (실제 사용성 제한)",
+    desc: "AI로 아이폰 홈 화면 배치를 프리뷰·롤백하는 MCP 워크플로우.",
+    rec: ["보류/버림", "rec-mid"],
+    icon: "📲",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/Dg-JtkcqSp4/"],
+      ["상세 리포트", "./2026-12-27-r4820493.html"]
+    ]
+  },
+  {
+    code: "S9", group: "ai", handle: "@solo.meokttungi",
+    title: "HanjiDeck v1.16.0 (개인 무료 보조 패널 / Claude+Blender 영상)",
+    price: "보류 (S2 PhoneBox와 중복 · 오픈소스인 PhoneBox 우위)",
+    desc: "구형 폰 데스크 보조 패널 앱. PhoneBox(MIT)와 기능이 겹쳐 PhoneBox만 남기는 편이 깔끔함.",
+    rec: ["S2와 중복 (버림 추천)", "rec-bad"],
+    icon: "🎛️",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhR1yOlS_Kw/"],
+      ["상세 리포트", "./2026-12-27-r4944213.html"]
+    ]
+  },
+  {
+    code: "S10", group: "ai", handle: "@daseul.ai",
+    title: "Claude 무료 스킬 5선 (안티알고리즘·스크롤타이드·쇼츠스튜디오 등)",
+    price: "보류 (댓글·DM 유도 배포 · 원본 저장소 미검증)",
+    desc: "5개 스킬 소개 릴스이나 공개 저장소 URL이 없어 미검증 설치 보류.",
+    rec: ["미검증 (버림/보류)", "rec-bad"],
+    icon: "🧩",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaI1wgSzGQ/"],
+      ["상세 리포트", "./2026-12-27-ig-20261227-6resolved.html"]
+    ]
+  },
+  {
+    code: "S11", group: "ai", handle: "@studywithturs",
+    title: "'위험한 웹사이트 3군데' 팩트체크 (Raven · Turbo AI · WindowSwap)",
+    price: "단순 참고 (스킬 비대상)",
+    desc: "Graylark Raven(기관 전용), Turbolearn AI(학습 퀴즈), WindowSwap(창밖 풍경 힐링) 팩트체크 완료.",
+    rec: ["참고 후 버림", "rec-bad"],
+    icon: "🌐",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaAHucBy8t/"],
+      ["상세 리포트", "./2026-12-27-r4608045.html"]
+    ]
+  },
+  {
+    code: "S12", group: "ai", handle: "@ellie.aistudy",
+    title: "Claude 바이브코딩 부업 릴스 (댓글 'X' 유도형 협찬 광고)",
+    price: "스킬 등록 보류 · 광고성 릴스",
+    desc: "댓글 1,649개 유도형 유료 협찬 광고로 구체적 기법 부재.",
+    rec: ["버림 강추", "rec-bad"],
+    icon: "🚫",
+    links: [
+      ["상세 리포트", "./2026-12-27-r5077895.html"]
+    ]
+  },
+
+  // === C. 3D 프린팅 (A1 mini 레퍼런스 3건 · 원본 링크 확보 완료) ===
+  {
+    code: "P1", group: "3d", handle: "@12ttalkkak",
+    title: "3D 프린터 실내 배기 덕트 설치 사례 (\"저는 이렇게 했어요!\")",
+    price: "A1 mini 자취방 창고 배기 계획 직결 · 시판 덕트 부자재 + MakerWorld 어댑터 조합",
+    desc: "3D 프린터 실내 출력 시 냄새·미세먼지를 창문으로 빼는 실전 배기 덕트 세팅 릴스. 이사 후 창고(240×92cm) A1 mini 세팅 레퍼런스로 추천.",
+    rec: ["3Z 배기 레퍼런스 추천", "rec-good"],
+    icon: "💨",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DfCD25KhGtH/"]
+    ]
+  },
+  {
+    code: "P2", group: "3d", handle: "@printqstudio",
+    title: "새 필라멘트 개봉 시 온도 타워(Temperature Tower) 캘리브레이션",
+    price: "OrcaSlicer / Bambu Studio 기본 내장 캘리브레이션 · A1 mini 즉시 적용",
+    desc: "새 필라멘트마다 감으로 맞추지 않고 온도 타워 1회 출력으로 최적 노즐 온도·스트링잉 감소·표면 품질을 찾는 기초 필수 팁.",
+    rec: ["3Z 캘리브레이션 추천", "rec-good"],
+    icon: "🌡️",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DggH0l6of7c/"]
+    ]
+  },
+  {
+    code: "P3", group: "3d", handle: "@3dprint_ideas_",
+    title: "유용한 3D 프린팅 충전기 액세서리 3종 (댓글 STL 유도형)",
+    price: "Gumroad 유료·댓글 유도형 → A1 mini(180mm·비-AMS)용 MakerWorld 무료 대안 탐색 권장",
+    desc: "충전기·케이블 정리용 3D 프린팅 액세서리 3종 릴스. 필요 시 MakerWorld 무료 3MF 대안으로 바로 출력 가능.",
+    rec: ["아이디어 참고", "rec-mid"],
+    icon: "🔌",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DdGcUH6D1q8/"]
+    ]
+  }
+];
+
+const STORAGE_KEY = "zzee-insta-triage-20261227";
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let curFilter = "all";
+
+const GROUP_META = {
+  prod: ["🛍️ 제품·식품 (Discover 12건)", "b-prod"],
+  ai: ["🤖 AI 스킬·도구·워크플로우 (12건)", "b-ai"],
+  "3d": ["🖨️ 3D 프린팅 A1 mini 레퍼런스 (3건)", "b-3d"]
+};
+
+function render() {
+  const root = document.getElementById("list");
+  root.innerHTML = "";
+  const groups = curFilter === "all" ? ["prod", "ai", "3d"] : [curFilter];
+  for (const g of groups) {
+    const arr = ITEMS.filter(x => x.group === g);
+    const [label, cls] = GROUP_META[g];
+    const h = document.createElement("div");
+    h.className = "sec-title";
+    h.innerHTML = `<span class="badge ${cls}">${arr.length}건</span><span>${label}</span>`;
+    root.appendChild(h);
+
+    for (const it of arr) {
+      const state = saved[it.code] || "";
+      const card = document.createElement("div");
+      card.className = "card";
+      if (state) card.dataset.state = state;
+      const thumbHtml = it.img
+        ? `<img class="thumb" src="${it.img}" alt="${it.title}" loading="lazy">`
+        : `<div class="thumb-ph">${it.icon || "📌"}</div>`;
+      const linksHtml = it.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("");
+      card.innerHTML = `
+        <div class="card-top">
+          ${thumbHtml}
+          <div class="meta">
+            <div class="code-row">
+              <span class="code">${it.code}</span>
+              <span class="handle">${it.handle}</span>
+              <span class="rec-tag ${it.rec[1]}">${it.rec[0]}</span>
+            </div>
+            <div class="title">${it.title}</div>
+            <div class="price">${it.price}</div>
+            <p class="desc">${it.desc}</p>
+          </div>
+        </div>
+        <div class="links">${linksHtml}</div>
+        <div class="actions">
+          <button class="abtn" data-act="keep">✅ 등록</button>
+          <button class="abtn" data-act="drop">🗑️ 버림</button>
+          <button class="abtn" data-act="hold">⏸️ 보류</button>
+        </div>
+      `;
+      card.querySelectorAll(".abtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.act;
+          if (saved[it.code] === act) delete saved[it.code];
+          else saved[it.code] = act;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          render();
+        });
+      });
+      root.appendChild(card);
+    }
+  }
+  updateCounts();
+}
+
+function updateCounts() {
+  const keep = [], drop = [], hold = [];
+  for (const it of ITEMS) {
+    if (saved[it.code] === "keep") keep.push(it.code);
+    else if (saved[it.code] === "drop") drop.push(it.code);
+    else if (saved[it.code] === "hold") hold.push(it.code);
+  }
+  document.getElementById("counts").innerHTML =
+    `등록 <b>${keep.length}</b> · 버림 <b>${drop.length}</b> · 보류 <b>${hold.length}</b>`;
+}
+
+document.querySelectorAll(".fbtn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".fbtn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curFilter = b.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const keep = [], drop = [], hold = [];
+  for (const it of ITEMS) {
+    const label = `${it.code}(${it.title.slice(0, 18)})`;
+    if (saved[it.code] === "keep") keep.push(label);
+    else if (saved[it.code] === "drop") drop.push(label);
+    else if (saved[it.code] === "hold") hold.push(label);
+  }
+  const text = [
+    "[12/27 인스타 정리 선별 결과]",
+    keep.length ? `✅ 등록: ${keep.join(", ")}` : "✅ 등록: 없음",
+    drop.length ? `🗑️ 버림: ${drop.join(", ")}` : "🗑️ 버림: 없음",
+    hold.length ? `⏸️ 보류: ${hold.join(", ")}` : ""
+  ].filter(Boolean).join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    prompt("아래 내용을 복사해 붙여넣어 주세요:", text);
+  }
+  const toast = document.getElementById("toast");
+  toast.style.display = "block";
+  setTimeout(() => toast.style.display = "none", 2200);
+});
+
+render();
+</script>
+</body>
+</html>

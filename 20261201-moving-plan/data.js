@@ -11126,6 +11126,31 @@ window.ZZEE_HOME_DATA = {
     ],
     "items": [
       {
+        "id": "gupo-jeonggane-kongip",
+        "title": "부산 구포시장 정가네반찬 양념콩잎 (노란콩잎장아찌 · 정반식품 300g/600g)",
+        "brand": "정가네반찬 / 정반식품(주)",
+        "category": "home",
+        "categoryLabel": "리빙·홈",
+        "wishCategory": "gear",
+        "discoveredAt": "2026-12-27",
+        "sourceHandle": "@sweetshop_s2",
+        "sourceUrl": "https://www.instagram.com/p/DhcXBmRvFDM/",
+        "officialUrl": "https://www.coupang.com/vp/products/6386370884",
+        "officialLabel": "쿠팡 · 정반식품주식회사 공식",
+        "priceLabel": "쿠팡 공식 판매가 (600g 기준)",
+        "price": "₩17,000 (600g · 배송비 ₩5,000 / 같은 판매자 3만원↑ 무료배송)",
+        "priceKrw": 17000,
+        "priceUsd": null,
+        "summary": "@sweetshop_s2 릴스에서 소개된 빨간 양념콩잎. 원문 댓글 교차 확인 결과 부산 구포시장 콩잎 맛집 '정가네반찬(정반식품주식회사)'의 삭힌 노란 단풍콩잎 양념장아찌로 확인됨.",
+        "specs": [
+          "공식 제품명: 양념콩잎(노란콩잎장아찌) 구포시장 콩잎맛집 정가네반찬 정반식품(주) 300g / 600g",
+          "실판매가(2026-12-28): 쿠팡 정반식품주식회사 공식 600g ₩17,000 + 한진택배 배송비 ₩5,000 (3만원 이상 무료배송 · 리뷰 1,967건 · 판매자 평가 98%)",
+          "원본 DM 메모: '얘가시킨 콩잎먼지 찾아줘' (2026-12-27 저녁 공유)"
+        ],
+        "watch": "단품 1개 주문 시 배송비 ₩5,000이 붙으므로 2팩(₩34,000) 또는 정반식품 다른 반찬(파김치·깻잎 등)과 합구매 시 3만원 무료배송 적용. 주문 제작/택배 일정상 배송 소요일(1/7 예정) 확인 필요.",
+        "image": "./assets/discover/gupo-jeonggane-kongip.jpg"
+      },
+      {
         "id": "recipe-ing-frying-pan-top10",
         "title": "코팅 프라이팬 인기·내구성 TOP 10 비교 (도루코·PN풍년·모던하우스·해피콜)",
         "brand": "Multi-brand (도루코·PN풍년·모던하우스·해피콜·락앤락)",
