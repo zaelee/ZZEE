@@ -39,8 +39,8 @@
       'https://images.hardloop.fr/273324-large_default/nemo-ora-20s-sleeping-pad.jpg?h=auto&q=80&w=auto',
     'Barocook 850ml':
       'https://mgadistribution.ca/cdn/shop/products/BC-003.jpg?v=1638834949',
-    'Tierra Alpine Rocket Burner TYB-0402':
-      'https://shopping-phinf.pstatic.net/main_8189359/81893594894.jpg?type=f300',
+    'SOTO Fusion Trek SOD-331':
+      './assets/camping/soto-fusion-trek-sod331.jpg',
     'SUSA MH-1 Peg Hammer':
       'https://sortdays.com/cdn/shop/files/Vancouver-SORT-Design-33_fa28a452-4ad3-4ecb-be1f-56482b74d009_1946x.jpg?v=1746229132',
     'Breeze Moon Steel Carabiner 4mm':
@@ -424,13 +424,13 @@
     [
       "Shared Gear",
       "Cooking",
-      "Tierra",
-      "Tierra Alpine Rocket Burner TYB-0402",
-      "97g",
-      "₩40,000",
+      "SOTO",
+      "SOTO Fusion Trek SOD-331",
+      "182g",
+      "₩114,000",
       "Wishlist",
       1,
-      "https://brand.naver.com/tierra/products/4349072866"
+      "https://smartstore.naver.com/ohseungjapan/products/9423142611"
     ],
     [
       "Shared Gear",
@@ -491,20 +491,33 @@
       "sourcingNote": "QCY 국내 공식 총판 '와이엘사이언스' 네이버 스마트스토어 직링크(19,900원 무료배송, 리뷰 777건, 평점 4.88, 국내 정식 A/S 가능). 네이버 가격비교상 쿠팡도 19,900원 동일가였으나 WAF 차단으로 네이버 공식 총판 링크로 확정.",
       "verifiedAt": "2026-12-22"
     },
-    "base-31-tierra-alpine-rocket-burner-tyb-0402": {
+    "base-31-soto-fusion-trek-sod-331": {
+      "displayName": "SOTO Fusion Trek SOD-331 (백패킹 + 보조 화구)",
+      "roleBadge": "주력 · 백패킹+보조화구",
+      "image": "./assets/camping/soto-fusion-trek-sod331.jpg",
+      "fallbackImage": "https://shopping-phinf.pstatic.net/main_8946447/89464474694.2.jpg?type=f640",
       "purchaseLinks": [
         {
-          "label": "네이버 직링크 (₩40,000)",
-          "url": "https://brand.naver.com/tierra/products/4349072866"
+          "label": "★ 오승재팬 SOD-331 직링크 (₩114,000 무배)",
+          "url": "https://smartstore.naver.com/ohseungjapan/products/9423142611"
         },
         {
-          "label": "백업 판매처 보기",
-          "url": "https://smartstore.naver.com/campinggorea/products/11943042717"
+          "label": "네이버 최저가 비교 (₩97,500~109,500 무배)",
+          "url": "https://search.shopping.naver.com/search/all?query=%EC%86%8C%ED%86%A0+%ED%93%A8%EC%A0%84+%ED%8A%B8%EB%A0%89+SOD-331&sort=price_asc"
+        },
+        {
+          "label": "서브 후보 1 · 소토 윈드마스터 SOD-K310 (87g · ₩115,000 무배)",
+          "url": "https://smartstore.naver.com/camping-farm/products/12982603219"
+        },
+        {
+          "label": "서브 후보 2 · 기존 티에라 알파인 로켓 TYB-0402 (107g · ₩40,000)",
+          "url": "https://brand.naver.com/tierra/products/4349072866"
         }
       ],
-      "shippingNote": "티에라 공식 브랜드스토어 · 배송비 3,000원 (합계 43,000원, 내일 도착 확률 92%)",
-      "sourcingNote": "제조사 공식 네이버 브랜드스토어 '티에라' 라이브 검증 완료(40,000원+3,000원, 리뷰 387건, 최근 6개월 4.9, 단품 재고 있음). 기존 검색 전용 링크 및 35,000원 추정가에서 현행 정가 40,000원으로 업데이트. 무료배송·오늘출발 대안은 캠핑고래 스마트스토어(backup_url, 40,000원, 단 상세 내 '5만원 이상 무료' 조건 혼재로 결제 전 배송비 확인 필요).",
-      "verifiedAt": "2026-12-22"
+      "shippingNote": "해외직배송 무료배송 (오승재팬 스마트스토어 ₩114,000 실재고 확인 · 네이버 최저가 ₩97,500~109,500대 실시간 변동 · 관부가세 면세 범위)",
+      "sourcingNote": "백패킹 + 오토캠핑 테이블 보조 화구 겸용 주력 승격(2026-12-28). 일본 신후지버너(SOTO) 공식 스펙: 본체 182g · 펼침 430×140×H100mm · 수납 110×60×100mm · 발열량 3.5kW(3,000kcal/h) · 내하중 5kg · 오목 300+ 포트 방풍 화구 + 마이크로 레귤레이터. ⚠️ 압전점화 미탑재(라이터/토치 수동 점화 — 고장·습기 불발 리스크 0%, 미니 라이터 동봉 권장). 기존 후보 2종(초경량 직결 윈드마스터 SOD-K310 87g / 가성비 국산 티에라 TYB-0402 107g)은 서브 전환 링크로 보존.",
+      "extraResearch": "최종 결승(SOD-331 vs SOD-K310): 오토캠핑 테이블 위 보조 화구로 쓸 때 직결형 윈드마스터(가스 위 ~190mm 고중심·큰 냄비 복사열 가스캔 과열·CB 어댑터 불가) 대비, 호스형 SOD-331은 ① 테이블 위 100mm 초저중심 전복 0%, ② 가스통 옆 분리로 Ø18~22cm 큰 냄비·찌개·프라이팬 복사열 차단, ③ 3,000kcal/h 고화력, ④ 시중 4~5천 원대 이소→CB 부탄 변환 어댑터 연결 시 오토캠핑 일반 부탄 공용 가능(※ SOTO 공식 권장 연료는 OD 이소가스 전용이므로 어댑터 사용 시 평지 거치·가스 누설 확인 필수).",
+      "verifiedAt": "2026-12-28"
     },
     "base-17-barocook-850ml": {
       "purchaseLinks": [
