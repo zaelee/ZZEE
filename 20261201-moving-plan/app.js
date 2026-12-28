@@ -573,6 +573,7 @@
         watch: v.watch,
         primary: v.primary,
         secondary: v.secondary,
+        extraLinks: v.extraLinks || item.extraLinks || null,
         activeSaveId: v.saveId,
         activeVariantId: v.id,
       };
@@ -2985,7 +2986,7 @@
             ${view.primary && safeHttpUrl(view.primary.href) ? `<a class="primary" href="${esc(view.primary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.primary.label)} ↗</a>` : ''}
             ${view.secondary && safeHttpUrl(view.secondary.href) ? `<a href="${esc(view.secondary.href)}" target="_blank" rel="noopener noreferrer">${esc(view.secondary.label)} ↗</a>` : ''}
             ${(view.extraLinks || [])
-              .filter((l) => safeHttpUrl(l.href))
+              .filter((l) => safeAssetUrl(l.href))
               .map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`)
               .join('')}
             ${item.hasPrinterGuideLink ? '<button type="button" data-jump-printer="1">🖨️ 설치·도면 탭 →</button>' : ''}

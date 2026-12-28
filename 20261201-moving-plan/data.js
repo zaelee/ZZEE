@@ -8290,7 +8290,7 @@ window.ZZEE_HOME_DATA = {
     ]
   },
   "wishlist": {
-    "checkedAt": "2026-07-28",
+    "checkedAt": "2026-12-28",
     "priceGuideTitle": "가격 보는 법",
     "priceGuideText": "굵은 가격은 공식몰 또는 확인 가능한 대표 판매가입니다. 빨간 가격은 2026년 7월 28일에 확인한 비교가라 결제 직전 재확인이 필요해요.",
     "footerNotes": [
@@ -8300,7 +8300,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 21"
+        "label": "전체 23"
       },
       {
         "id": "wear",
@@ -9458,6 +9458,206 @@ window.ZZEE_HOME_DATA = {
         "variantGroup": null,
         "defaultVariant": null,
         "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "canada-goose-expedition-parka",
+        "saveId": "cg-expedition-4660m",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "17 · OUTER",
+        "choice": "오리지널 1위 · 헤리티지",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "canada goose expedition parka heritage 4660m 4660ma 2051m 2051ma black fur coyote faux fur north face mcmurdo nf0a5gjf 캐나다구스 익스페디션 파카 헤리티지 블랙 롱패딩 코요테퍼 인조퍼 에코퍼 퍼수선 퍼추가 노스페이스 맥머도 의류",
+        "image": "./assets/wishlist/canada-goose-expedition-4660m.jpg",
+        "alt": "캐나다구스 익스페디션 파카 헤리티지 블랙 (4660M)",
+        "width": 800,
+        "height": 860,
+        "categoryLabel": "극지 오리지널 롱파카 · 3종 비교",
+        "title": "캐나다구스 익스페디션 파카 (블랙)",
+        "model": "4660M / 4660MA 헤리티지 · 순정 코요테 퍼 지퍼 탈부착",
+        "priceLabel": "KREAM 신품 즉시구매가",
+        "price": "₩2,304,000",
+        "priceKrw": 2304000,
+        "priceUsd": null,
+        "original": "백화점 정가 ₩2,450,000~2,640,000",
+        "compare": "서브1 신형 2051M ₩155.9만(+퍼리폼) · 서브2 맥머도 ₩45~58만",
+        "reason": "1980년대 남극 맥머도 기지 원조 파카(TEI 5 · 4대형 포켓 · 가슴 레드 디스크 · 등판 EXPEDITION 스트랩). 4660M(헤리티지)과 2051M(현행 신형)은 본체 외관이 동일하며 차이는 순정 코요테 퍼 유무! 167/72 운동체형은 퓨전핏 4660MA XS(총장 77.5/가슴 60)가 비율 최상(여유 핏 S / 인터 4660M XXS~XS).",
+        "specs": [
+          "4660MA XS 추천 (여유 S)",
+          "TEI 5 (-30°C↓ 극한)",
+          "순정 코요테 퍼 지퍼 탈부착",
+          "서브: 2051M+고급매장 퍼추가",
+          "퍼 수선 TOP 5 리포트 연동"
+        ],
+        "watch": "체크: 2022년 말 코요테 퍼 단종으로 공홈 신형(2051M)은 무퍼입니다. 순정 퍼와 리셀 가치를 원하면 4660M/4660MA 헤리티지(또는 본사 인증 Generations), 약 70만 원 아끼려면 아래 [서브 1: 2051M + 고급 매장 퍼 추가 리폼]으로 전환해 수선 매장 TOP 5를 확인하세요.",
+        "primary": {
+          "label": "KREAM 4660M 블랙 (₩230.4만)",
+          "href": "https://kream.co.kr/products/43712"
+        },
+        "secondary": {
+          "label": "KREAM 4660MA 퓨전핏",
+          "href": "https://kream.co.kr/products/43720"
+        },
+        "extraLinks": [
+          {
+            "label": "🧵 4660M vs 2051M · 고급 퍼 수선/추가 매장 TOP 5 리포트",
+            "href": "./canada-goose-expedition/index.html"
+          },
+          {
+            "label": "CG Generations (본사 인증 헤리티지 중고)",
+            "href": "https://generations.canadagoose.com/"
+          }
+        ],
+        "variantGroup": "cg-expedition",
+        "defaultVariant": "cg-expedition-4660m",
+        "variants": [
+          {
+            "id": "cg-expedition-4660m",
+            "saveId": "cg-expedition-4660m",
+            "buttonRank": "대표 · 1순위 원조",
+            "buttonTitle": "헤리티지 4660M (순정 퍼)",
+            "buttonPrice": "₩2,304,000",
+            "image": "./assets/wishlist/canada-goose-expedition-4660m.jpg",
+            "alt": "캐나다구스 익스페디션 파카 헤리티지 블랙 (4660M)",
+            "width": 800,
+            "height": 860,
+            "choice": "대표 · 순정 코요테 퍼",
+            "category": "극지 오리지널 1위 · 헤리티지",
+            "title": "캐나다구스 익스페디션 헤리티지 (4660M)",
+            "model": "4660M (인터) / 4660MA (퓨전핏) · 순정 코요테 퍼 지퍼 탈부착",
+            "priceLabel": "KREAM 신품 즉시구매가 (26.12.28)",
+            "price": "₩2,304,000",
+            "priceKrw": 2304000,
+            "priceUsd": null,
+            "original": "백화점 정가 ₩2,450,000~2,640,000",
+            "compare": "Generations 본사 인증 중고 $620~$1,550 (관부가세 포함 ~155~255만)",
+            "reason": "1980년대 남극 맥머도 기지 과학자용으로 탄생한 캐나다구스 절대 상징 원조. 4대형 포켓·좌측 가슴 레드 디스크·등판 EXPEDITION 스트랩 + 순정 코요테 퍼 지퍼 탈부착까지 타협 없는 오리지널리티.",
+            "specs": [
+              "167/72: 4660MA XS (여유 S)",
+              "인터 4660M: XXS~XS 한정",
+              "순정 코요테 퍼 지퍼 탈부착",
+              "TEI 5 · 625FP 덕다운",
+              "4대형 포켓 · 스노우 스커트"
+            ],
+            "watch": "체크: 2022년 말 코요테 퍼 생산 종료로 4660MA(퓨전핏) 블랙 XS/S 매물이 귀합니다. 4660M 인터 판은 매우 크므로 반드시 XXS~XS 실측(총장 77~80 / 가슴 58~60cm) 확인 후 구매하세요.",
+            "primary": {
+              "label": "KREAM 4660M 블랙 (₩230.4만)",
+              "href": "https://kream.co.kr/products/43712"
+            },
+            "secondary": {
+              "label": "KREAM 4660MA 퓨전핏",
+              "href": "https://kream.co.kr/products/43720"
+            },
+            "extraLinks": [
+              {
+                "label": "🧵 4660M vs 2051M · 고급 퍼 수선/추가 매장 TOP 5 리포트",
+                "href": "./canada-goose-expedition/index.html"
+              },
+              {
+                "label": "CG Generations (본사 인증 헤리티지)",
+                "href": "https://generations.canadagoose.com/"
+              }
+            ]
+          },
+          {
+            "id": "cg-expedition-2051m-reform",
+            "saveId": "cg-expedition-2051m-reform",
+            "buttonRank": "서브 1 · 최신형+퍼리폼",
+            "buttonTitle": "신형 2051M + 퍼 추가",
+            "buttonPrice": "₩1,559,000+",
+            "image": "./assets/wishlist/canada-goose-expedition-2051m.jpg",
+            "alt": "캐나다구스 익스페디션 파카 현행 신형 블랙 (2051M)",
+            "width": 800,
+            "height": 860,
+            "choice": "서브 1 · -70만 가성비 루트",
+            "category": "현행 신형 무퍼 + 고급 매장 퍼 추가",
+            "title": "캐나다구스 익스페디션 신형 (2051M) + 퍼 리폼",
+            "model": "2051M (무퍼 신형) + 스냅/지퍼 탈부착 에코퍼·천연퍼 추가",
+            "priceLabel": "KREAM 최저가 (리폼 5~21만 별도)",
+            "price": "₩1,559,000",
+            "priceKrw": 1559000,
+            "priceUsd": null,
+            "original": "백화점 정가 ₩2,450,000~2,640,000",
+            "compare": "S 최근 체결 ₩1,517,000 · 에코퍼 리폼 포함 총 ~158~164만 (4660M 대비 -70만)",
+            "reason": "4660M과 본체 디자인(4포켓·가슴 레드 디스크·등판 스트랩·TEI 5)이 동일한 현행 신형. KREAM 정품 검수로 151.7~155.9만 원에 구매 후 고급 패딩·퍼 전문 수선실(폭스임팩트·크로바·서현사·강남사·BnH/패피스)에서 탈부착 에코퍼(+5~9만) 또는 천연 라쿤/코요테퍼(+13~21만)를 추가하는 최강 가성비 정품 루트!",
+            "specs": [
+              "167/72: 2051M XXS~XS 우선",
+              "퓨전 2051MA XS~S · S는 오버핏",
+              "에코퍼 탈부착 리폼 +5~9만",
+              "천연 라쿤 13만 / 코요테 21만~",
+              "고급 수선 매장 TOP 5 검증 완료"
+            ],
+            "watch": "리폼 체크: 사설 수선실에서 후드 안쪽에 히든 스냅/콘솔 지퍼를 추가하면 캐나다구스 본사 공식 워런티 대상에서 제외될 수 있습니다. 리셀 계획 없이 실착 위주라면 4660M 대비 약 70만 원 절감되는 최강 옵션! 아래 리포트에서 실조회한 강남·성수·분당 고급 매장 TOP 5 리뷰·링크를 바로 확인하세요.",
+            "primary": {
+              "label": "KREAM 2051M 최저가 (₩155.9만)",
+              "href": "https://kream.co.kr/products/99095"
+            },
+            "secondary": {
+              "label": "공식 스펙 확인 (미국 공홈)",
+              "href": "https://www.canadagoose.com/en-us/products/expedition-parka-2051m"
+            },
+            "extraLinks": [
+              {
+                "label": "🧵 고급 퍼 수선·추가 매장 TOP 5 (폭스임팩트·크로바·서현사·강남사·BnH)",
+                "href": "./canada-goose-expedition/index.html#shops"
+              },
+              {
+                "label": "패피스 (최대 7곳 수선 비교견적)",
+                "href": "https://fapis.io/"
+              }
+            ]
+          },
+          {
+            "id": "tnf-mcmurdo-nf0a5gjf",
+            "saveId": "tnf-mcmurdo-nf0a5gjf",
+            "buttonRank": "서브 2 · 인조퍼 실속",
+            "buttonTitle": "노스페이스 맥머도 (US)",
+            "buttonPrice": "₩490,000",
+            "image": "./assets/wishlist/tnf-mcmurdo-nf0a5gjf-black.jpg",
+            "alt": "노스페이스 남성 맥머도 파카 블랙 NF0A5GJF",
+            "width": 800,
+            "height": 860,
+            "choice": "서브 2 · 40~50만 인조퍼 대안",
+            "category": "남극 맥머도 동명 4포켓 · 인조퍼 기본",
+            "title": "노스페이스 맥머도 파카 (NF0A5GJF · US)",
+            "model": "NF0A5GJF TNF Black · DryVent 2L + 600FP + 탈부착 인조퍼",
+            "priceLabel": "미국 세일·직구 실결제 예상가",
+            "price": "₩450,000~580,000",
+            "priceKrw": 490000,
+            "priceUsd": null,
+            "original": "미국 정가 $450 (약 60만)",
+            "compare": "익스페디션 4포켓 싱크로율 1위 · 수선 없이 탈부착 인조퍼 기본 포함",
+            "reason": "캐나다구스 익스페디션과 같은 남극 맥머도 기지 이름의 정통 4포켓 탐험 파카. 별도 퍼 리폼 없이 탈부착 인조퍼(Faux Fur)와 DryVent 2L 완전 방수·600FP 리사이클 다운을 40~50만 원대로 누리는 가장 현실적인 대안.",
+            "specs": [
+              "167/72: 미국판 US XS (총장 80~81)",
+              "탈부착 인조퍼 기본 포함",
+              "DryVent 2L 완전 방수",
+              "600FP 리사이클 다운",
+              "별도 리폼 없이 즉시 착용"
+            ],
+            "watch": "사이즈 체크: 미국 글로벌판(NF0A5GJF)은 크게 나와 167/72 체형에 US XS가 황금 비율(국내판은 95~100). 해외 세일($280~$382)이나 KREAM·병행 관부가세 포함 총액을 비교해 구매하세요.",
+            "primary": {
+              "label": "TNF US 공식 ($450 / XPLR 15%↓)",
+              "href": "https://www.thenorthface.com/en-us/p/mens/mens-jackets-and-vests/mens-parkas-300775/mens-mcmurdo-parka-NF0A5GJF"
+            },
+            "secondary": {
+              "label": "REI 연말 세일 검색",
+              "href": "https://www.rei.com/search?q=The+North+Face+McMurdo+Parka"
+            },
+            "extraLinks": [
+              {
+                "label": "🧵 4660M vs 2051M · 퍼 수선 매장 TOP 5 리포트",
+                "href": "./canada-goose-expedition/index.html"
+              }
+            ]
+          }
+        ],
         "bundle": null,
         "hasPrinterGuideLink": false
       },
