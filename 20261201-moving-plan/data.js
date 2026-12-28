@@ -7199,6 +7199,95 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "선주문",
         "delivShort": "1월중순",
         "unattShort": "문앞 수령 O"
+      },
+      {
+        "id": "woodfair-soopro-walnut-switch",
+        "boardTab": "interior",
+        "planGroup": "planA",
+        "category": "오브제·소품",
+        "label": "★ 우드페어 수프로(SOOPRO) 천연원목 와이드 스위치 [월넛]",
+        "kind": "cart",
+        "selected": true,
+        "confirmed": true,
+        "options": [
+          {
+            "id": "woodfair-soopro-walnut-4room",
+            "name": "★ 우드페어 수프로(SOOPRO) 천연원목 와이드 스위치 [월넛] · 방 4개 기준 (1구×2 + 2구×2 · 합배송 포함 48,400원)",
+            "priceMin": 45400,
+            "priceMax": 45400,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "방 4개 기준 48,400원 (1구 ₩9,900×2 + 2구 ₩12,800×2 = ₩45,400 + 합배송 ₩3,000 · 단품 1구 ₩9,900 / 2구 ₩12,800 / 3구 ₩15,700 / 2구 콘센트 ₩9,900 · 우딕 대비 -68%).",
+            "dimensions": "한국 표준 70×120mm (KSC 8309) · 1~6구 스위치 및 매입형 2구 콘센트 월넛 톤 통일 가능",
+            "deliveryTime": "택배 1~3일",
+            "unattendedDelivery": "문앞 수령 가능",
+            "unattendedType": "parcel",
+            "preferredStore": "다올라이팅 네이버",
+            "preferredUrl": "https://smartstore.naver.com/daollighting/products/4178378938",
+            "buyUrl": "https://smartstore.naver.com/daollighting/products/4178378938",
+            "buyLinkLabel": "다올라이팅 네이버 최저가",
+            "priceSourceUrl": "https://smartstore.naver.com/daollighting/products/4178378938",
+            "priceSourceLabel": "다올라이팅 네이버 스마트스토어 (2026-12-28)",
+            "imageUrl": "./assets/moving/planA_soopro_walnut_switch.jpg",
+            "imageExact": true,
+            "checks": [
+              "방 4개 기준 총 48,400원 (1구 9,900원×2 + 2구 12,800원×2 + 합배송 3,000원) — 우딕(WOODICK) 대비 -68% 절약.",
+              "단품 가격: 1구 9,900원 / 2구 12,800원 / 3구 15,700원 / 2구 콘센트 9,900원 (1~6구 + 매입 콘센트 월넛 원목 톤 통일 가능).",
+              "한국 표준 70×120mm (KSC 8309) 규격 — 입주 후 기존 스위치 구수 확인하고 차단기 OFF 후 드라이버 10분 셀프 교체 가능 (퇴실 시 기존 스위치 원복 보관)."
+            ],
+            "links": [
+              {
+                "label": "다올라이팅 네이버 최저가 (1구 ₩9,900 · 합배송)",
+                "url": "https://smartstore.naver.com/daollighting/products/4178378938"
+              },
+              {
+                "label": "빛나라닷컴 네이버 (★4.92 · 1구 ₩11,900)",
+                "url": "https://smartstore.naver.com/mylux/products/10434692420"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "다올라이팅 (네이버 스마트스토어)",
+                "url": "https://smartstore.naver.com/daollighting/products/4178378938",
+                "price": 45400,
+                "shipping": 3000,
+                "delivered": 48400,
+                "verified": true,
+                "statusLabel": "2026-12-28 최저가 · 방 4개 합배송 기준",
+                "checkedAt": "2026-12-28",
+                "conditions": "단품 1구 9,900원 / 2구 12,800원 / 3구 15,700원 / 2구 콘센트 9,900원 · 합배송 3,000원."
+              },
+              {
+                "seller": "빛나라닷컴 (네이버 스마트스토어)",
+                "url": "https://smartstore.naver.com/mylux/products/10434692420",
+                "price": 11900,
+                "shipping": 3000,
+                "delivered": 14900,
+                "verified": true,
+                "statusLabel": "★4.92 대안 스토어 · 1구 단품 기준",
+                "checkedAt": "2026-12-28",
+                "conditions": "품절 대비 예비 스토어 (1구 단품 11,900원 · ★4.92)."
+              }
+            ],
+            "timingShort": "입주 전후",
+            "delivShort": "택배 1~3일",
+            "unattShort": "문앞 수령 O"
+          }
+        ],
+        "defaultOption": "woodfair-soopro-walnut-4room",
+        "notes": "플랜 A 사용자 확정 픽 · 천연 원목 월넛 와이드 스위치(KSC 8309 · 70×120mm). 방 4개 기준 48,400원(1구×2+2구×2+합배송, 우딕 대비 -68%), 차단기 OFF 후 드라이버 10분 교체.",
+        "budgetRole": "main",
+        "purchaseChannel": "네이버 스마트스토어",
+        "deliveryTime": "택배 1~3일",
+        "unattendedDelivery": "문앞 수령 가능",
+        "unattendedType": "parcel",
+        "orderTiming": "d7",
+        "orderTimingLabel": "구수 확인 후 입주 전후 주문",
+        "purchaseWave": "wave2",
+        "timingShort": "입주 전후",
+        "delivShort": "택배 1~3일",
+        "unattShort": "문앞 수령 O"
       }
     ],
     "priceVerification": "판매 페이지 표시가; 결제창·전시장 최저 보장 없음",
