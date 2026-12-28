@@ -378,7 +378,10 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const srcMoving = unified?.moving || legacyMoving;
+    const PLAN_A_SYNC_VER = '2026-12-28-planA-v1';
+    const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
+    state.planASyncVer = PLAN_A_SYNC_VER;
+    const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);
     for (const item of allMovingItems) {
       const saved = srcMoving[item.id];
       state.moving[item.id] = {
@@ -1335,8 +1338,8 @@
           const selCnt = planBList.filter((i) => eligible(i) && state.moving[i.id].selected).length;
           return `<section class="section" id="moving-planb-items">
             <div class="section-head">
-              <h2>✨ 이사 플랜 B · 작은방 퀸침실 추가 품목</h2>
-              <p>${planBList.length}종 · ${selCnt}개 담김 · 무타공 미닫이 · 건조기 랙 · 160~200cm 월넛옷장</p>
+              <h2>보류 · 기각된 구 플랜 B 참고 품목</h2>
+              <p>${planBList.length}종 · ${selCnt}개 담김 · 무타공 미닫이(→커튼 대체) · 작은방 건조기 랙(→책상 하부 대체)</p>
             </div>
             <div class="gear-grid">${planBList.map(renderMovingCard).join('')}</div>
           </section>`;
@@ -1426,11 +1429,11 @@
     const woodPlanBarHtml = DATA.moving.themePresets
       ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
           <div class="wood-plan-copy">
-            <strong>🪵 나무 가구 4종 원목 톤 플랜</strong>
-            <p>서랍장 · 책상 · Q 침대(국내생산 3단 볼레일) · 리프트업 테이블 4종만 소프트 오크로 통일 · 비원목 유지</p>
+            <strong>🪵 플랜 A 월넛/멀바우 확정 · 4종 원목 톤 전환</strong>
+            <p>트루베 1200 수납장 · 1600×600 책상 · 무헤드 Q 침대 · 헤즈로 접이식 4종 톤 전환 (검은나무 0건 · 패런트 202·엘라인·3곳 커튼 포함)</p>
           </div>
           <div class="wood-plan-btns">
-            <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">🌙 플랜 A · 월넛 (4종)</button>
+            <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">★ 플랜 A · 월넛/멀바우 확정</button>
             <button type="button" class="is-muji ${woodPlan === 'planB' ? 'is-active' : ''}" data-moving-preset="planB">☀️ 플랜 B · 소프트 밝은 오크 (4종)</button>
           </div>
         </section>`
@@ -1483,10 +1486,10 @@
     }
 
     const categoryOrder = [
-      { key: '생활가구', title: '생활가구 · 데스크 · 소파 · 테이블', sub: '공간 핵심 가구' },
-      { key: '드레스룸', title: '드레스룸 · 올블랙 행거 · 건조기 타워', sub: '입주 후 15초 실측 → 확정' },
-      { key: '침실', title: '침실 · 프레임 · 매트리스 · 패브릭', sub: '월넛 & 그린 톤 · 에이스 CA LQ 확정' },
-      { key: '창문·바닥', title: '창문 · 커튼 · 러그 · 마감', sub: '빛·바닥 톤 정리' },
+      { key: '생활가구', title: '생활가구 · 1600책상 · 트루베 1200 · 바오트 2P · 헤즈로 · 듀블', sub: '플랜 A 확정 핵심 가구' },
+      { key: '드레스룸', title: '드레스룸 · 패런트 202 거울장 · 엘라인 원목 코트랙', sub: '큰방 윗벽 284.6cm 확정 (구 올블랙 보류)' },
+      { key: '침실', title: '침실 · 무헤드 Q 프레임 · 에이스 CA LQ · 패브릭', sub: '작은방 가로 200×150 확정' },
+      { key: '창문·바닥', title: '창문 · 리앤룸 3곳 암막커튼 · 하드웨어 · 대형 러그(170×230)', sub: '양면 100% 암막 · 물세탁 · 문 +9.6cm' },
       { key: '오브제·소품', title: '인테리어 오브제 · 향', sub: '디테일 소품' },
     ];
     const extras = [...new Set(list.map((i) => i.category))].filter(

@@ -11,14 +11,153 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "nesino-jena-1200-walnut",
         "category": "생활가구",
-        "label": "네시노 제나 1200 6단 서랍장 (월넛 단품)",
+        "label": "★ 트루베퍼니처 감각 1200 다용도 수납장 (하부장 단독 · 20\" 캐리어 수납 확정)",
         "kind": "cart",
         "selected": true,
         "confirmed": true,
         "options": [
           {
+            "id": "truve-gamgak-1200-walnut",
+            "name": "★ 트루베퍼니처 감각 1200 높은 선반 수납장 · 하부장 단독 월넛 (유일 우칸 탈부착 선반 · D385mm · 20\" 캐리어 3개)",
+            "priceMin": 139000,
+            "priceMax": 139000,
+            "shippingMin": 22000,
+            "shippingMax": 22000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 하부장 단독 139,000원 + 착불 22,000원 = 161,000원 (★4.7 · 리뷰 283 · 국내생산 E0 LPM · 댐핑경첩 · 전선홀).",
+            "dimensions": "하부장 W1200 × D410 × H800mm (내부깊이 385mm · 좌 760 고정 376+376 · 우 380 이동식 탈부착 선반 2개)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 시 협의 가능",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/1247500",
+            "buyUrl": "https://store.ohou.se/goods/1247500",
+            "buyLinkLabel": "오늘의집 트루베 감각 1200",
+            "imageUrl": "./assets/moving/planA_cab_truve.jpg",
+            "imageExact": true,
+            "checks": [
+              "⚠️ 반드시 2단 상부장(H1600) 제외하고 하부장 단독(H800)만 주문해야 아랫벽 창문을 가리지 않음.",
+              "우측 칸 선반 2개 탈부착 시 20\" 기내용 직립 1개 + 좌칸 눕힘 2개 = 최대 3개 수납 (24\"/28\"는 창고·패런트 하단).",
+              "내부에 35×25×18 패브릭 정리함 6~8개 배치 시 기존 1200 서랍장급 의류 수납 + 다용도성 2배!"
+            ],
+            "links": [
+              {
+                "label": "오늘의집 트루베퍼니처 감각 1200 (139,000+착불 22,000)",
+                "url": "https://store.ohou.se/goods/1247500"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 트루베퍼니처",
+                "url": "https://store.ohou.se/goods/1247500",
+                "price": 139000,
+                "shipping": 22000,
+                "delivered": 161000,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인 · ★4.7",
+                "checkedAt": "2026-12-28",
+                "conditions": "하부장 단독(상부장 제외) + 착불 22,000원."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
+          {
+            "id": "balt-sliding-1200-brown",
+            "name": "[대안 · 슬라이딩 0cm 무배] 룸앤홈 발트 슬라이딩수납장 1200 하부장 · 브라운 (완제품 · 리뷰 1,403)",
+            "priceMin": 170100,
+            "priceMax": 189000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 189,000원 (쿠폰가 170,100원) 무료배송 완제품 (상부장 제외 · 1200은 일반 슬라이딩 도어만 판매).",
+            "dimensions": "하부장 W1200 × D400 × H800mm (내부 좌·우 각 W535 × D300 × 상340/하345 · 고정선반)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 시 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/2205096",
+            "buyUrl": "https://store.ohou.se/goods/2205096",
+            "buyLinkLabel": "오늘의집 룸앤홈 발트 1200",
+            "imageUrl": "./assets/moving/planA_cab_balt.jpg",
+            "imageExact": true,
+            "checks": [
+              "슬라이딩 도어라 앞 돌출 0cm + 무료배송 완제품이 최대 강점.",
+              "단 레일 두께로 내부 깊이 300mm·고정선반이라 캐리어(20/24/28\") 수납은 불가."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 룸앤홈 발트 1200 (170,100~189,000원 무배)",
+                "url": "https://store.ohou.se/goods/2205096"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 룸앤홈",
+                "url": "https://store.ohou.se/goods/2205096",
+                "price": 170100,
+                "shipping": 0,
+                "delivered": 170100,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인 · 쿠폰가",
+                "checkedAt": "2026-12-28",
+                "conditions": "하부장 단독 · 무료배송 완제품."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
+          {
+            "id": "gaion-wannabe-1200-merbau",
+            "name": "[참고 · 전칸 고정선반 주의] 가이온 워너비 1200 다용도 수납장 · 멀바우 (18T LPM · 리뷰 1,217)",
+            "priceMin": 116250,
+            "priceMax": 125000,
+            "shippingMin": 22000,
+            "shippingMax": 22000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 쿠폰 116,250원(정가 125,000원) + 착불 22,000원 = 138,250~147,000원.",
+            "dimensions": "W1200 × D400 × H800mm (좌 763×D296 · 우 381×D296 · 상하 368mm · 전칸 고정선반!)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 시 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/914072",
+            "buyUrl": "https://store.ohou.se/goods/914072",
+            "buyLinkLabel": "오늘의집 가이온 워너비 1200",
+            "imageUrl": "./assets/moving/planA_cab_gaion.jpg",
+            "imageExact": true,
+            "checks": [
+              "🚨 공식 도면 확인 결과 좌·우 전부 고정선반(탈착 불가) + 깊이 296mm → 20\" 가로만 아슬아슬, 24\"/28\" 절대 불가.",
+              "패런트 멀바우와 톤 매칭·가성비는 우수하나 캐리어 목적이면 트루베 1200 권장."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 가이온 워너비 1200 (116,250+착불 22,000)",
+                "url": "https://store.ohou.se/goods/914072"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 가이온",
+                "url": "https://store.ohou.se/goods/914072",
+                "price": 116250,
+                "shipping": 22000,
+                "delivered": 138250,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "쿠폰가 + 착불 22,000원."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
+          {
             "id": "nesino-jena-1200-walnut-only",
-            "name": "네시노 제나 E0 1200 6단 서랍장 · 월넛 단품 (ㄱ자 측판 제외 · Type B-1)",
+            "name": "[보류 · 구 6단 서랍장] 네시노 제나 E0 1200 6단 서랍장 · 월넛 단품",
             "priceMin": 99900,
             "priceMax": 99900,
             "shippingMin": 25000,
@@ -187,8 +326,8 @@ window.ZZEE_HOME_DATA = {
             ]
           }
         ],
-        "defaultOption": "nesino-jena-1200-walnut-only",
-        "notes": "Type B-1 확정 · 6단 옷수납 100% 유지 · 침대(보니타 Q 올월넛) 톤 매칭. 왼쪽 벽(250cm)에 제나 1200(120cm) + 워킷 1200(120cm) = 총폭 240cm 완벽 일치 (H780×D400 ㄱ자 측판 제외).",
+        "defaultOption": "truve-gamgak-1200-walnut",
+        "notes": "플랜 A 확정 · 기존 1200 서랍장 대체! 5종 중 유일하게 우측 칸 이동식 탈부착 선반 2개 + 압도적 내부 깊이 385mm로 20인치 기내용 캐리어 최대 3개 수납(24\"/28\"는 창고·패런트 하단). 반드시 상부장 제외 하부장 단독(H800) 구매해야 아랫벽 창문 간섭 0mm! 내부에 35×25×18 패브릭 정리함 6~8개 넣으면 의류 40~60벌 동일 수납.",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "화물 직배송 2.5~3주 (수도권 5~10영업일 · 12/23 기준 1/13 예정 · 지정일 불가)",
@@ -205,11 +344,149 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "allso-workit-1200-walnut",
         "category": "생활가구",
-        "label": "올쏘퍼니처 워킷 1200+2단책장 책상 (월넛)",
+        "label": "★ 1600×600 브라운 멀바우/월넛 메인 책상 (하부 미닉스 · 모니터암 스윗스팟)",
         "kind": "cart",
         "selected": true,
         "confirmed": true,
         "options": [
+          {
+            "id": "bono-merbau-1600x600",
+            "name": "★ 보노 / 이반 멀바우 1600×600 브라운 책상 (하부 ~700mm 미닉스 +69mm 여유 · 무배 · 패런트 톤매칭 1위)",
+            "priceMin": 79960,
+            "priceMax": 127900,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "쿠팡 로켓 79,960원 무료배송 (국산 이반 1600×600 멀바우 대안 127,900원 무배).",
+            "dimensions": "W1600 × D600 × H735mm (슬림 프레임 하부 내경 ~700mm · 미닉스 H631 대비 +69mm 열배출 여유)",
+            "deliveryTime": "쿠팡 로켓 1~2일",
+            "unattendedDelivery": "문앞 수령 가능",
+            "unattendedType": "parcel",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/1928814596",
+            "buyUrl": "https://www.coupang.com/vp/products/1928814596",
+            "buyLinkLabel": "쿠팡 멀바우 1600×600",
+            "imageUrl": "./assets/moving/planA_desk_merbau_1600.jpg",
+            "imageExact": true,
+            "checks": [
+              "잉글랜더 패런트 멀바우 옷장과 브라운 톤 일체감 1위 (검은나무 아님!).",
+              "하부 내경 ~700mm로 미닉스 건조기(H631mm) 진입 + 상부 열방출 여유 +69mm 확보.",
+              "미닉스 좌측 바로 옆(X=106cm)에 모니터암 C-클램프 무간섭 장착 → 맥북 듀얼 + 듀블 당겨보기 완벽!"
+            ],
+            "links": [
+              {
+                "label": "쿠팡 보노 멀바우 1600×600 (79,960원 무배)",
+                "url": "https://www.coupang.com/vp/products/1928814596"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 로켓배송",
+                "url": "https://www.coupang.com/vp/products/1928814596",
+                "price": 79960,
+                "shipping": 0,
+                "delivered": 79960,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인 · 로켓무배",
+                "checkedAt": "2026-12-28",
+                "conditions": "무료배송 · 멀바우 1600×600 옵션."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "1~2일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "sodam-classico-1600x600",
+            "name": "[상위 · 에이프런 0 · 하부 710mm 최강] 소담갤러리 국내제작 클래시코 1600×600 · 아뜰리에오크 (E0 22T · ★4.9)",
+            "priceMin": 154000,
+            "priceMax": 154000,
+            "shippingMin": 27500,
+            "shippingMax": 27500,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 154,000원 + 착불 27,500원 = 181,500원 (리뷰 429).",
+            "dimensions": "W1600 × D600 × H740mm (E0 22T · 상판 밑 에이프런 0mm → 하부 내경 710mm +79mm!)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/4004204",
+            "buyUrl": "https://store.ohou.se/goods/4004204",
+            "buyLinkLabel": "오늘의집 소담 클래시코 1600",
+            "imageUrl": "./assets/moving/planA_desk_sodam_1600.jpg",
+            "imageExact": true,
+            "checks": [
+              "상판 밑 가로 에이프런이 없어 모니터암 C-클램프 100% 직결 + 미닉스 열기 배출 공간 최강(+79mm).",
+              "철제다리 없는 깔끔한 우드 판다리 디자인."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 소담갤러리 클래시코 1600 (154,000+착불 27,500)",
+                "url": "https://store.ohou.se/goods/4004204"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 소담갤러리",
+                "url": "https://store.ohou.se/goods/4004204",
+                "price": 154000,
+                "shipping": 27500,
+                "delivered": 181500,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인 · ★4.9",
+                "checkedAt": "2026-12-28",
+                "conditions": "국내제작 · 착불 27,500원."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
+          {
+            "id": "eco-sorano-1600x500",
+            "name": "[참고 · 원목 감성 · D500 주의] 쿠팡 에코 소라노 엔틱 월넛 원목 1600×500×750mm",
+            "priceMin": 135000,
+            "priceMax": 135000,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "쿠팡 8966056823 라이브 검증(2026-12-28): 135,000원 + 착불 20,000원 = 155,000원.",
+            "dimensions": "W1600 × D500 × H750mm (하부 내경 ~670mm · D500 얕음 & H750 높음 주의)",
+            "deliveryTime": "화물배송 약 1주",
+            "unattendedDelivery": "해피콜 협의",
+            "unattendedType": "call",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+            "buyUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+            "buyLinkLabel": "쿠팡 에코 소라노 1600",
+            "imageUrl": "./assets/moving/planA_desk_sorano_1600.jpg",
+            "imageExact": true,
+            "checks": [
+              "엔틱 월넛 원목 감성은 뛰어나나 D500 얕은 깊이 + 6cm 원목 에이프런(모니터암 클램프 체크) 감안 필요."
+            ],
+            "links": [
+              {
+                "label": "쿠팡 에코 소라노 엔틱 월넛 1600 (135,000+착불 2만)",
+                "url": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡",
+                "url": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+                "price": 135000,
+                "shipping": 20000,
+                "delivered": 155000,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "1600×500×750 + 착불 2만."
+              }
+            ],
+            "timingShort": "1주 전",
+            "delivShort": "5~7일",
+            "unattShort": "해피콜 협의"
+          },
           {
             "id": "allso-workit-1200-walnut-30t",
             "name": "올쏘퍼니처 워킷 1200 책상 + 결합 2단 책장 · 월넛 (30T LPM · Type B-1)",
@@ -381,8 +658,8 @@ window.ZZEE_HOME_DATA = {
             ]
           }
         ],
-        "defaultOption": "allso-workit-1200-walnut-30t",
-        "notes": "Type B-1 확정 · 총폭 240cm 왼쪽벽 완벽일치 · 모니터암 OK · 색감 98% 통일. 1200×600×H725 · 30T LPM 상판 + 결합 2단 책장 포함.",
+        "defaultOption": "bono-merbau-1600x600",
+        "notes": "플랜 A 확정 · 큰방 아랫벽 좌측(뒤 12cm 띄움)에 1600×600 배치! 우측 하단에 보유 미닉스 건조기(W49×D47.5×H63.1cm) 수납 + 좌측 98cm 작업 공간 + 미닉스 바로 좌측(X=106cm) 모니터암 스윗스팟 클램프로 맥북 듀얼작업과 듀블 식사시청(1.4~1.5m) 동시 충족! (🚫 검은나무·블랙오크 제외)",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "업체직접배송 약 1~2주 (12/23 기준 1/5(화) 이내 예정 · DIY 자가조립)",
@@ -399,11 +676,11 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "desk-chair",
         "category": "생활가구",
-        "label": "데스크용 회전 의자 + 발받침 스툴 세트 · 에이비퍼니쳐 듀블",
+        "label": "★ 에이비퍼니쳐 듀블 회전의자 + 발받침 스툴 세트 (그린 확정)",
         "kind": "cart",
         "selected": true,
         "defaultOption": "abfurniture-duvel-chair",
-        "notes": "[쇼파+스툴 세트] 반영: 평소 데스크·라운지 발받침으로 쓰고 손님 올 때 보조 의자로도 활용 가능 (5발 크롬 프레임).",
+        "notes": "플랜 A 확정 · 그린 컬러! 큰방 중앙 러그 위 배치 → 1600 책상 미닉스 좌측(X=106cm) 모니터암 최대 당김 시 거리 1.4~1.5m(32\" 시야각 27~28°)로 밥 먹으면서 유튜브 시청 스윗스팟!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "3~7영업일 (무료배송)",
@@ -479,7 +756,7 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "bed-frame",
         "category": "침실",
-        "label": "Q 침대 프레임 · 보니타 우선 검토",
+        "label": "★ 무헤드 퀸 Q 침대 프레임 (작은방 가로 200×150 · 3단 볼레일 통서랍 확정)",
         "kind": "cart",
         "selected": true,
         "options": [
@@ -621,8 +898,8 @@ window.ZZEE_HOME_DATA = {
             ]
           }
         ],
-        "defaultOption": "mont-bonita-q-all-walnut",
-        "notes": "보니타로 기울었지만 높이에 대한 재검토 요청이므로 우선 후보로만 반영했다. 25cm 매트리스 기준 최종 높이는 받침면 확인 전이다.",
+        "defaultOption": "hapos-lino-q-rail-oak",
+        "notes": "플랜 A 확정 · 작은방(240×210cm) 가로 배치 최적화! 무헤드 Q(200×150)로 발끝 39~40cm 여유 + 하부 3단 금속 볼레일 통서랍 3칸 + 벙커수납 확보 (에이스 CA LQ 25cm 매트리스 호환).",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "수도권 7~10영업일 / 지방 최대 15영업일 (해피콜 후 방문설치)",
@@ -848,14 +1125,14 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "baot-corduroy-sofa-1p",
         "category": "생활가구",
-        "label": "1~1.5인 코듀로이 소파 (120cm · 확정)",
+        "label": "★ 바오트 코듀로이 2인용 소파 (160×100 · 딥그린 확정)",
         "kind": "cart",
         "selected": true,
         "confirmed": true,
         "options": [
           {
             "id": "vaot-of-corduroy-15p-green",
-            "name": "바오트 오브 코듀로이 패브릭 압축 소파 · 1.5인+가드 2P · GREEN (120cm · 확정)",
+            "name": "[제외 · 1.5P 비교용] 바오트 오브 코듀로이 1.5인+가드 2P · GREEN (120cm)",
             "priceMin": 254000,
             "priceMax": 269000,
             "shippingMin": 0,
@@ -926,7 +1203,7 @@ window.ZZEE_HOME_DATA = {
           },
           {
             "id": "vaot-of-corduroy-2p-green",
-            "name": "바오트 오브 코듀로이 패브릭 압축 소파 · 2인+가드 2P · GREEN (160cm · 비교용)",
+            "name": "★ 바오트 오브 코듀로이 패브릭 압축 소파 · 2인+가드 2P · GREEN (160cm · 확정)",
             "priceMin": 309000,
             "priceMax": 309000,
             "shippingMin": 0,
@@ -984,8 +1261,8 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "압축박스 문앞 O"
           }
         ],
-        "defaultOption": "vaot-of-corduroy-15p-green",
-        "notes": "2026-12-23 확정: 2인(160cm · 309,000원)이 방 크기에 커서 바오트 최소 1인 규격인 1.5인+가드 2P(120cm · 254,000~269,000원 무배)로 확정 변경! 침대~소파 여백 75~80cm 확보.",
+        "defaultOption": "vaot-of-corduroy-2p-green",
+        "notes": "플랜 A 확정 · 1.5인용 아닌 2인용(160×100 · 펼침 160×200 퀸급) 영구 확정! 큰방 우측벽 배치 시 좌측 빈 벽 180cm 정면 85인치 빔 투사 치트키 완벽!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "3~5영업일 (진공 압축 박스 택배 무료배송 · 1/4 재고체크)",
@@ -1002,10 +1279,56 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "storage-bench",
         "category": "생활가구",
-        "label": "중앙 테이블 · 낮은 카페형(덕하우스) vs 소파 걸쳐쓰는 높은 테이블 고민",
+        "label": "★ 헤즈로 미스바 원목 접이식 리프트업 테이블 (100×60 · 월넛 확정)",
         "kind": "candidate",
         "selected": true,
         "options": [
+          {
+            "id": "hezro-misba-folding-lift",
+            "name": "★ 헤즈로 미스바 원목 리프트업 높이조절 접이식 소파테이블 · 월넛 (100×60 · 확정)",
+            "priceMin": 125000,
+            "priceMax": 128000,
+            "shippingMin": 20000,
+            "shippingMax": 20000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 쿠폰가 125,000원(정가 128,000원) + 착불 20,000원 = 145,000~148,000원 (리뷰 210 · ★4.7).",
+            "dimensions": "W1000 × D600mm · 높이조절 리프트업 + 납작 접이식 (따뜻한 원목 월넛)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3913302",
+            "buyUrl": "https://store.ohou.se/goods/3913302",
+            "buyLinkLabel": "오늘의집 헤즈로 미스바",
+            "imageUrl": "./assets/moving/planA_hezro_lift.jpg",
+            "imageExact": true,
+            "checks": [
+              "2인용 소파 펼침매트(160×200) 펼칠 때 접어서 벽에 1초 세워 보관 가능!",
+              "좌식 ↔ 소파 식사·노트북 높이 조절 + 듀블 회전의자 식사 테이블 겸용 완벽."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 헤즈로 미스바 접이식 리프트 (125,000+착불 20,000)",
+                "url": "https://store.ohou.se/goods/3913302"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 헤즈로",
+                "url": "https://store.ohou.se/goods/3913302",
+                "price": 125000,
+                "shipping": 20000,
+                "delivered": 145000,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인 · 쿠폰가",
+                "checkedAt": "2026-12-28",
+                "conditions": "쿠폰 할인가 125,000원 + 착불 20,000원."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
           {
             "id": "duckhouse-folding-low-table",
             "name": "덕하우스 접이식 우드 로우테이블 · 브라운",
@@ -1182,8 +1505,8 @@ window.ZZEE_HOME_DATA = {
             ]
           }
         ],
-        "defaultOption": "duckhouse-folding-low-table",
-        "notes": "요즘 카페처럼 중앙에 낮은 테이블(덕하우스 65×57×H28cm)을 둘지, 아니면 더 높은 테이블을 두고 코듀로이 소파 한쪽을 걸쳐 쓸지 평면도에서 드래그로 비교 중.",
+        "defaultOption": "hezro-misba-folding-lift",
+        "notes": "플랜 A 사용자 확정 픽 · 바오트 2인용 소파(160×200 펼침) 앞에서 납작하게 접어 세워 보관 가능 + 식사/노트북 리프트업 높이 조절 지원!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "addedAt": "2026-11-16",
@@ -2214,7 +2537,7 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "monitor-arm",
         "category": "가전·화면",
-        "label": "긴 모니터암 (보유 모니터 선실험 체크)",
+        "label": "긴 모니터암 · 미닉스 좌측 스윗스팟 (MSS2 54.7cm vs 어고트론 LX 64cm)",
         "kind": "candidate",
         "selected": false,
         "options": [
@@ -2300,7 +2623,7 @@ window.ZZEE_HOME_DATA = {
             "shippingMin": 0,
             "shippingMax": 0,
             "priceNote": "2026-12-22 쿠팡 로켓배송 50,150원 무료배송 (기존 59,000원 대비 인하 · 네이버 컴퓨존 화이트 동일 50,150원 무배).",
-            "dimensions": "최대 40형, 평면 2~11kg, VESA 75/100, 상판 10~50mm",
+            "dimensions": "최대 연장 54.7cm(547mm) · 최대 40형 · 2~11kg · 하단 나사식 C클램프(상판 10~50mm · 미닉스 좌측 X=106cm 설치 시 간섭 0mm)",
             "checks": [
               "① 보유 모니터 뒷면 VESA 홀(75×75 또는 100×100mm) 유무 및 오목한 매립형(긴 나사·스페이서 필요) 여부 확인.",
               "② 보유 모니터 무게(스탠드 제외)가 암 최소~최대 지지 하중 안인지 확인(너무 가벼우면 가스스프링이 위로 튕겨 올라감).",
@@ -2377,7 +2700,7 @@ window.ZZEE_HOME_DATA = {
             "shippingMin": 0,
             "shippingMax": 0,
             "priceNote": "2026-12-22 네이버 공식 브랜드스토어 159,000원 무료배송 오늘출발 (리뷰 5,308건 · 4.86, 쿠팡 공식 169,000원 대비 1만원 절감).",
-            "dimensions": "3.2~11.3kg, VESA 75/100, 최대 연장 64cm, 클램프 10~60mm",
+            "dimensions": "최대 연장 64cm · 3.2~11.3kg · 클램프 10~60mm · 듀블 식사거리 1.41m(28.2°) · 소파 2.17m",
             "checks": [
               "① 보유 모니터 뒷면 VESA 홀(75×75 또는 100×100mm) 유무 및 오목한 매립형(긴 나사·스페이서 필요) 여부 확인.",
               "② 보유 모니터 무게(스탠드 제외)가 암 최소~최대 지지 하중 안인지 확인(너무 가벼우면 가스스프링이 위로 튕겨 올라감).",
@@ -2444,7 +2767,7 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "defaultOption": "camel-mss2",
-        "notes": "국내 가격·재고와 설치 조건 확인 후 구매할 후보입니다.",
+        "notes": "플랜 A 1600×600 책상 최적 클램프 = 미닉스 바로 좌측(X=106cm, Y=338cm · 미닉스 8cm 우측 이동 시 하단 나사식 MSS2도 간섭 0mm!). ① 맥북 듀얼작업(38.5cm 여유), ② 듀블 식사·유튜브 최대 당김 시 거리 1.41~1.50m(32\" 시야각 27~28° 완벽!), ③ 소파 가벼운 시청 2.17~2.26m. ⚠️ 최대 연장 시 1.5m 기본선 빠듯 → 2.0m USB-C/HDMI 케이블 필수!",
         "budgetRole": "main",
         "purchaseChannel": "쿠팡",
         "deliveryTime": "1~3영업일 (무료택배 배송)",
@@ -3120,7 +3443,7 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "defaultOption": "projector-status-tbd",
-        "notes": "사용자가 보유한다고 확인. 제레노는 전달받은 명칭이며 세부 모델·투사비는 미확인.",
+        "notes": "보유 재활용 · 플랜 A 우측벽 바오트 2P 소파에서 정면 좌측 빈 벽(180cm)에 85인치 직투사(목 꺾임 0° · 호스 간섭 0mm 영화관!).",
         "budgetRole": "readiness",
         "purchaseChannel": "보유·가족",
         "deliveryTime": "보유 기기 (직접 운반)",
@@ -3138,9 +3461,9 @@ window.ZZEE_HOME_DATA = {
         "id": "dressroom-allblack-plan-b",
         "boardTab": "interior",
         "category": "드레스룸",
-        "label": "드레스룸 올블랙 풀타워 · Plan B (입주 후 15초 실측 → 선택지 확정)",
+        "label": "[플랜B · 보류] 구 드레스룸 올블랙 풀타워 (플랜 A에서 패런트 202로 대체)",
         "kind": "candidate",
-        "selected": true,
+        "selected": false,
         "defaultOption": "tier2a-homedant-coupon",
         "wideGuideHref": "../dressroom-guide/index.html",
         "wideGuideBadge": "DRESSROOM PLAN B · 4단계 예산 아카이브",
@@ -3560,7 +3883,8 @@ window.ZZEE_HOME_DATA = {
             "delivShort": "2~4일",
             "unattShort": "문앞 수령 O"
           }
-        ]
+        ],
+        "planGroup": "planB"
       },
       {
         "id": "dryer-exhaust-hose",
@@ -3614,7 +3938,7 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "defaultOption": "hwangitime-minix-window-s",
-        "notes": "드레스룸 창문 실측 150×120cm(세로 120cm 대응 옵션 선택) + 창문 왼쪽 하단 2구 콘센트 바로 앞에 미닉스 건조기 배치 시 최단 동선.",
+        "notes": "플랜 A 꿀팁: 미닉스 건조기가 아랫벽 좌측 1600 책상 우측 하부(X=110~159cm)에 들어가므로, 환기타임(15cm)을 창문 좌측 끝(X=98cm)에 달면 배기호스 길이 30cm 초단축 직결!",
         "budgetRole": "main",
         "purchaseChannel": "네이버",
         "deliveryTime": "1~2영업일 (오늘출발 택배)",
@@ -3777,10 +4101,61 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "fabric-curtain",
         "category": "창문·바닥",
-        "label": "방쪽 패브릭 커튼 (딥그린 · 오늘의집 인기 2종)",
-        "kind": "optional",
-        "selected": false,
+        "label": "★ 리앤룸 양면 100% 암막 커튼 3곳 원스톱 (큰방·침대창문·작은방문 확정)",
+        "kind": "cart",
+        "selected": true,
         "options": [
+          {
+            "id": "leenroom-3spots-onestop",
+            "name": "★ 리앤룸 원스톱 3곳 양면 100% 암막 아일렛 세트 (큰방 레인포레스트 2장 + 침대·작은방문 포에버 100% 3장 · 무배)",
+            "priceMin": 161500,
+            "priceMax": 161500,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 리앤룸 묶음 무배 기준(2026-12-28): 큰방 레인포레스트 2장(70,500) + 침대창문 포에버 100% 2장(57,000) + 작은방문 포에버 양면 아일렛 1장(34,000) = 161,500원~ (긴 기장 230cm 시 소폭 추가).",
+            "dimensions": "큰방 2장(180×120) + 침대창문 2장(150×120) + 작은방문 1장(75cm) · 3중직 양면 동일색 · 물세탁 가능",
+            "deliveryTime": "3~5영업일 (맞춤 제작)",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/390353",
+            "buyUrl": "https://store.ohou.se/goods/390353",
+            "buyLinkLabel": "오늘의집 리앤룸 포에버",
+            "imageUrl": "./assets/moving/planA_curt_leenroom.jpg",
+            "imageExact": true,
+            "checks": [
+              "앞뒤 양면 동일 컬러 3중직 무코팅 원단 → 작은방 문 안팎 모두 흰 코팅·핀 노출 ZERO!",
+              "아일렛형 선택 시 별도 커튼링·핀 비용 0원 + 탈부착 10초 세탁기 물세탁(음식 냄새 관리 최강).",
+              "하드웨어(77,600원) 합산 총 239,100원~으로 3곳 원스톱 해결!"
+            ],
+            "links": [
+              {
+                "label": "리앤룸 포에버 100% 암막 (침대창문·작은방문)",
+                "url": "https://store.ohou.se/goods/390353"
+              },
+              {
+                "label": "리앤룸 엘리자베스 레인포레스트 (큰방 창문)",
+                "url": "https://store.ohou.se/goods/1250599"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 리앤룸",
+                "url": "https://store.ohou.se/goods/390353",
+                "price": 161500,
+                "shipping": 0,
+                "delivered": 161500,
+                "verified": true,
+                "statusLabel": "2026-12-28 3곳 묶음 무배",
+                "checkedAt": "2026-12-28",
+                "conditions": "3곳 아일렛 원단 5장 기준 (기장 옵션에 따라 소폭 변동)."
+              }
+            ],
+            "timingShort": "1주 전",
+            "delivShort": "3~5일",
+            "unattShort": "문앞 수령 O"
+          },
           {
             "id": "decogio-brownie-linen-264565",
             "name": "데코지오 [맞춤] 브라우니 린넨 암막커튼 · 딥그린 (아일렛/봉용 · 리뷰 2.8만)",
@@ -3844,8 +4219,8 @@ window.ZZEE_HOME_DATA = {
             "unattendedType": "parcel"
           }
         ],
-        "defaultOption": "decogio-brownie-linen-264565",
-        "notes": "큰방 창문 180cm + 노엘리안 8자(240cm) 커튼레일 기준: 핀형(레일용) · 양개 2장(총 가로 280~300cm) 주문 권장. 빔 볼 때 양옆으로 완전히 젖혀 100형 스크린 개방.",
+        "defaultOption": "leenroom-3spots-onestop",
+        "notes": "플랜 A 확정 · 무타공 미닫이문 대체! 세 곳(큰방 창문 180·작은방 침대창문 150·작은방 문 75)을 리앤룸 1곳 원스톱으로 통일. 3중직 무코팅 양면 동일컬러 + 아일렛형으로 앞뒤 마감 깔끔 + 세탁기 물세탁 OK! (원단 161,500 + 하드웨어 77,600 = 총 239,100원~)",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "데코지오 2~3주(맞춤) / 올댓하우스 약 1주",
@@ -3862,10 +4237,64 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "no-drill-window-hardware",
         "category": "창문·바닥",
-        "label": "창틀용 이중 브라켓 · 노엘리안 노피스+롱브라켓 (판매처 확인 완료)",
+        "label": "★ 3곳 무타공 커튼·빔스크린 하드웨어 풀세트 (노엘리안 5+2 + 타이탄 32mm 압착봉)",
         "kind": "candidate",
         "selected": true,
         "options": [
+          {
+            "id": "planA-3spots-nodrill-hw",
+            "name": "★ 3곳 무타공 하드웨어 풀세트 (노엘리안 큰방 5개·롱3·8자봉 + 침대창문 2개·6자봉 + 타이탄 32mm 압착봉 + 지지대)",
+            "priceMin": 74600,
+            "priceMax": 77600,
+            "shippingMin": 3000,
+            "shippingMax": 3000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 2026-12-28 검증 합계: 노엘리안 큰방(38,000) + 침대창문(18,000, 5만↑ 무배) + 타이탄 32mm 1호(16,900 무배) + 제이라이프 지지대(1,700+배송 3,000) = 총 77,600원.",
+            "dimensions": "큰방 8자봉(240cm)·롱12cm 3개 + 침대창문 6자봉(180cm) + 작은방문 32mm 압축봉(70~110cm)",
+            "deliveryTime": "1~3영업일",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/407013",
+            "buyUrl": "https://store.ohou.se/goods/407013",
+            "buyLinkLabel": "오늘의집 노엘리안 407013",
+            "imageUrl": "./assets/moving/planA_hw_noellean.jpg",
+            "imageExact": true,
+            "checks": [
+              "노출 창틀(커튼박스 없음)에 브라켓 5개 좌우 분리 장착 → 하중 100% 분산 + 빔스크린·커튼 독립 운용!",
+              "작은방 75cm 문틀에 타이탄 32mm 강력압축봉 + 제이라이프 추락방지 지지대로 아일렛 커튼 10초 탈부착."
+            ],
+            "links": [
+              {
+                "label": "노엘리안 노피스슬림+롱브라켓+봉 (407013)",
+                "url": "https://store.ohou.se/goods/407013"
+              },
+              {
+                "label": "타이탄 32mm 강력압축봉 1호 (1471905)",
+                "url": "https://store.ohou.se/goods/1471905"
+              },
+              {
+                "label": "제이라이프 추락방지 지지대 2P (2898968)",
+                "url": "https://store.ohou.se/goods/2898968"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 (노엘리안·타이탄·제이라이프)",
+                "url": "https://store.ohou.se/goods/407013",
+                "price": 74600,
+                "shipping": 3000,
+                "delivered": 77600,
+                "verified": true,
+                "statusLabel": "2026-12-28 3곳 풀세트 합계",
+                "checkedAt": "2026-12-28",
+                "conditions": "노엘리안 5만 이상 묶음무배 + 타이탄 무배 + 지지대 배송 3,000원."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "1~3일",
+            "unattShort": "문앞 수령 O"
+          },
           {
             "id": "noelian-nopiece-long-rail-4set",
             "name": "노엘리안 노피스슬림(4개) + 롱브라켓(4개) + 8자 커튼레일 세트 (오늘의집 407013)",
@@ -3993,8 +4422,8 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "문앞 수령 O"
           }
         ],
-        "defaultOption": "noelian-nopiece-long-rail-4set",
-        "notes": "2026-11-23 노엘리안(407013) 판매처 공식 답변 확인: 노피스슬림+롱브라켓(종류당 3~4개)으로 아라크네 빔스크린+커튼 이중 설치 가능. 창틀 조건: 두께 25mm 이하, 깊이 15mm 이상, 문 간격 2mm 이상.",
+        "defaultOption": "planA-3spots-nodrill-hw",
+        "notes": "플랜 A 확정 · 큰방 창틀 5개 분리(짧은 2=빔스크린 · 긴 3=25mm 8자봉) + 침대창문 노엘리안 2개+6자봉 + 작은방 문 75cm 타이탄 32mm 강력압축봉(1호)+추락방지 지지대 2P 풀세트! (원단 161,500 + 하드웨어 77,600 = 239,100원)",
         "budgetRole": "main",
         "purchaseChannel": "네이버",
         "deliveryTime": "1~3영업일 (택배 발송)",
@@ -4149,7 +4578,7 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "defaultOption": "minix-model-tbd",
-        "notes": "MNMD-110 참고 치수를 보유품의 확정 치수로 쓰지 않는다.",
+        "notes": "보유 재활용 · 플랜 A 1600×600 브라운 책상 우측 하부(X=110~159cm, H631mm) 수납 + 창문 좌측 끝 환기타임 30cm 직결.",
         "budgetRole": "main",
         "purchaseChannel": "보유·가족",
         "deliveryTime": "보유 기기 (직접 운반)",
@@ -5420,7 +5849,7 @@ window.ZZEE_HOME_DATA = {
         "kind": "cart",
         "selected": true,
         "defaultOption": "maisondecomma-metric-trolley",
-        "notes": "평소 드레스룸 건조기 옆에 고정해 하단은 빨래바구니, 중간은 검정 수납함으로 세제 보관. 요리·세탁 시 주방으로 끌고 나와 활용.",
+        "notes": "플랜 A 확정 · 엘라인 코트랙(53×29)에 윗벽 82.2cm를 양보하고 큰방 우측하단 빈 코너(트루베 1200 오른쪽 87cm) 또는 주방으로 이동 배치!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "3~5영업일",
@@ -5896,11 +6325,11 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "dark-green-washable-rug",
         "category": "창문·바닥",
-        "label": "빈티지 하운드투스 워셔블 러그 · 바이빔 포레스트그린 (150×200)",
+        "label": "★ 바이빔 하운드투스 워셔블 대형 러그 · 포레스트그린 (170×230 황금비 / 200×250)",
         "kind": "cart",
         "selected": true,
-        "defaultOption": "bybeam-houndstooth-forestgreen-150x200",
-        "notes": "채도 낮은 빈티지 하운드투스 단모 워셔블(포레스트그린 150×200cm). 월넛 가구·코듀로이 소파와 톤온톤 매칭, 소파로 밟아 고정하고 듀블 회전의자와 60cm+ 이격.",
+        "defaultOption": "bybeam-houndstooth-forestgreen-170x230",
+        "notes": "플랜 A 큰 러그 상향 확정 · 2026-12-28 오늘의집 3829451 실옵션 가격 확인(기존 59,800원은 100×100 단가!). 170×230(179,500원 무배 · 가로 230 배치 시 문 여유 +9.6cm 황금비!) 또는 200×250(239,400원 무배 · 단모라 문 +1.6cm 통과).",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "2~4영업일 (무료배송)",
@@ -5914,46 +6343,140 @@ window.ZZEE_HOME_DATA = {
         "unattShort": "문앞 수령 O",
         "options": [
           {
-            "id": "bybeam-houndstooth-forestgreen-150x200",
-            "name": "바이빔 하운드투스 빈티지 워셔블 단모 러그 · 포레스트그린 150×200cm",
-            "priceMin": 59800,
-            "priceMax": 79000,
+            "id": "bybeam-houndstooth-forestgreen-170x230",
+            "name": "★ 바이빔 하운드투스 워셔블 단모 러그 · 포레스트그린 170×230cm (황금비 · 문 여유 +9.6cm · 무배)",
+            "priceMin": 179500,
+            "priceMax": 179500,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceNote": "오늘의집 단독 기본가 59,800원(무료배송 · 리뷰 50개). 150×200cm 옵션 최종가는 결제 직전 옵션창 확인.",
-            "dimensions": "1500 × 2000mm (가로 200 × 세로 150cm 배치 · 워셔블 + 생활방수 단모)",
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 3829451 라이브 옵션 실측(2026-12-28): 포레스트그린 170×230 = 179,500원 무료배송 (10% 쿠폰 적용 시 ~161,550원).",
+            "dimensions": "1700 × 2300mm (큰방 가로 230 배치 · 소파 앞~듀블·스툴 완전 커버 · 문 +9.6cm 여유)",
+            "deliveryTime": "2~4영업일",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3829451",
+            "buyUrl": "https://store.ohou.se/goods/3829451",
+            "buyLinkLabel": "오늘의집 바이빔 170×230",
+            "imageUrl": "https://bucketplace-v2-development.s3.ap-northeast-1.amazonaws.com/uploads/openapi/924921/1763282899956.jpg",
+            "imageExact": true,
             "checks": [
-              "150×200 사각 vs 타원 중 중앙 테이블과 어울리는 형태 선택",
-              "세탁기 통돌이/드럼 용량에 맞춰 울코스 세탁 가능 여부 확인"
+              "소파 앞 60cm + 듀블·스툴 4발 안정 수용 · 큰방 문 열림 구역(90.4cm)과 +9.6cm 간섭 ZERO!",
+              "물세탁 워셔블 + 생활방수 단모로 식사·음료 흘림 관리 편리."
             ],
             "links": [
               {
-                "label": "오늘의집 · 바이빔 하운드투스 (포레스트그린 150×200)",
+                "label": "오늘의집 바이빔 하운드투스 170×230 (179,500원 무배)",
                 "url": "https://store.ohou.se/goods/3829451"
               }
             ],
-            "offers": [],
-            "fitGuide": "오른쪽 벽 기준 가로 200 × 세로 150cm 배치 시 소파가 절반을 눌러 고정 + 듀블 회전의자와 60cm 이상 이격.",
-            "comparisonStatus": "오늘의집 워셔블 방수 다크그린 베스트",
-            "researchCheckedAt": "2026-11-24",
-            "priceCheckedAt": "2026-11-24",
-            "purchaseNote": "생활방수 + 워셔블 단모라 테이블 식사·음료 관리가 쉬움.",
-            "buyLinkLabel": "오늘의집 상품 보기",
-            "buyUrl": "https://store.ohou.se/goods/3829451",
+            "offers": [
+              {
+                "seller": "오늘의집 / 바이빔",
+                "url": "https://store.ohou.se/goods/3829451",
+                "price": 179500,
+                "shipping": 0,
+                "delivered": 179500,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 옵션가 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "포레스트그린 170×230 · 무료배송."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "bybeam-houndstooth-forestgreen-200x250",
+            "name": "[특대 풀라운지] 바이빔 하운드투스 워셔블 단모 러그 · 포레스트그린 200×250cm (문 +1.6cm 초밀착 · 무배)",
+            "priceMin": 239400,
+            "priceMax": 239400,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 3829451 라이브 옵션 실측(2026-12-28): 포레스트그린 200×250 = 239,400원 무료배송 (300cm는 문 -15.4cm 침범으로 제외!).",
+            "dimensions": "2000 × 2500mm (큰방 가로 250 배치 · 단모라 문 하단 간섭 최소)",
+            "deliveryTime": "2~4영업일",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
             "preferredStore": "오늘의집",
             "preferredUrl": "https://store.ohou.se/goods/3829451",
-            "urlKind": "product",
-            "deliveryTime": "2~4영업일 (무료배송)",
-            "unattendedDelivery": "택배 문앞 수령 가능",
-            "unattendedType": "parcel",
-            "orderTiming": "d7",
-            "orderTimingLabel": "입주 1주 전 주문 (D-7)",
-            "timingShort": "1~2일 전",
-            "delivShort": "1~3일",
-            "unattShort": "문앞 수령 O",
+            "buyUrl": "https://store.ohou.se/goods/3829451",
+            "buyLinkLabel": "오늘의집 바이빔 200×250",
             "imageUrl": "https://bucketplace-v2-development.s3.ap-northeast-1.amazonaws.com/uploads/openapi/924921/1763282899956.jpg",
-            "imageSourceUrl": "https://store.ohou.se/goods/3829451",
-            "imageLabel": "바이빔 하운드투스 빈티지 워셔블 단모 러그"
+            "imageExact": true,
+            "checks": [
+              "소파 앞 71cm까지 넉넉히 덮는 특대형. 단, 큰방 문 반경(90.4cm)과 +1.6cm 초밀착이므로 얇은 단모만 통과."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 바이빔 하운드투스 200×250 (239,400원 무배)",
+                "url": "https://store.ohou.se/goods/3829451"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 바이빔",
+                "url": "https://store.ohou.se/goods/3829451",
+                "price": 239400,
+                "shipping": 0,
+                "delivered": 239400,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 옵션가 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "포레스트그린 200×250 · 무료배송."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "bybeam-houndstooth-forestgreen-150x200",
+            "name": "[비교 · 기존 150×200] 바이빔 하운드투스 워셔블 단모 러그 · 포레스트그린 150×200cm (무배)",
+            "priceMin": 119700,
+            "priceMax": 119700,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 3829451 라이브 옵션 실측(2026-12-28): 150×200 = 119,700원 무료배송 (기존 59,800원은 100×100 단가).",
+            "dimensions": "1500 × 2000mm (듀블 의자 반만 걸침)",
+            "deliveryTime": "2~4영업일",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3829451",
+            "buyUrl": "https://store.ohou.se/goods/3829451",
+            "buyLinkLabel": "오늘의집 바이빔 150×200",
+            "imageUrl": "https://bucketplace-v2-development.s3.ap-northeast-1.amazonaws.com/uploads/openapi/924921/1763282899956.jpg",
+            "imageExact": true,
+            "checks": [
+              "기존 검토 사이즈. 플랜 A 넓은 거실 동선엔 170×230 또는 200×250 권장."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 바이빔 하운드투스 150×200 (119,700원 무배)",
+                "url": "https://store.ohou.se/goods/3829451"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 바이빔",
+                "url": "https://store.ohou.se/goods/3829451",
+                "price": 119700,
+                "shipping": 0,
+                "delivered": 119700,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 옵션가 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "포레스트그린 150×200 · 무료배송."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O"
           }
         ],
         "boardTab": "interior"
@@ -5963,7 +6486,7 @@ window.ZZEE_HOME_DATA = {
         "boardTab": "moving",
         "planGroup": "planB",
         "category": "시공·배치",
-        "label": "[플랜B] 작은방 무타공 미닫이 · 접이식 문 (기존 문짝 보관)",
+        "label": "[기각 · 보류] 작은방 무타공 미닫이 (플랜 A에서 리앤룸 32mm 양면암막 커튼으로 대체)",
         "kind": "candidate",
         "selected": false,
         "options": [
@@ -6180,7 +6703,7 @@ window.ZZEE_HOME_DATA = {
         "boardTab": "moving",
         "planGroup": "planB",
         "category": "드레스룸",
-        "label": "[플랜B] 미닉스 건조기 하부오픈 철제 랙 (침대 하단 서랍 개방용)",
+        "label": "[기각 · 보류] 작은방 건조기 하부오픈 철제 랙 (플랜 A에서 1600 책상 하부 배치로 대체)",
         "kind": "candidate",
         "selected": false,
         "options": [
@@ -6294,13 +6817,64 @@ window.ZZEE_HOME_DATA = {
       },
       {
         "id": "planb-walnut-wide-wardrobe",
-        "boardTab": "moving",
+        "boardTab": "interior",
         "planGroup": "planA",
-        "category": "생활가구",
-        "label": "[플랜A] 큰방 윗벽 월넛·멀바우 와이드 옷장 (202거울장 · 160~242cm)",
-        "kind": "candidate",
+        "category": "드레스룸",
+        "label": "★ 잉글랜더 패런트 멀바우 202 옷장 (800×2 + 400 전신거울장 · 확정)",
+        "kind": "cart",
         "selected": true,
         "options": [
+          {
+            "id": "englander-parent-202-mirror",
+            "name": "★ 잉글랜더 패런트 멀바우 202 조합 (800 2단/서랍 ×2통 + 400 전신거울 이불장 · 총 202.4×56×197cm)",
+            "priceMin": 338800,
+            "priceMax": 368800,
+            "shippingMin": 85000,
+            "shippingMax": 85000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 800 옷장×2통(219,800~249,800원) + 400 전신거울장(119,000원) + 착불 배송비 85,000원 = 총 423,800~453,800원.",
+            "dimensions": "W2024 × D560 × H1970mm (808×2 + 408 거울장 · 문 옆 잔여 82.2cm 초여유 · 400 거울 순수 ~34×172cm)",
+            "deliveryTime": "업체직접배송 약 1~2.5주",
+            "unattendedDelivery": "해피콜 시 비번·배치 협의",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/523523",
+            "buyUrl": "https://store.ohou.se/goods/523523",
+            "buyLinkLabel": "오늘의집 패런트 400거울장",
+            "imageUrl": "./assets/moving/planA_parent_202_mirror.jpg",
+            "imageExact": true,
+            "checks": [
+              "800 2단옷장 + 800 3단서랍형 + 400 거울장(이불장형: 긴코트 H1350+하단 H465) = 1인 사계절 155~185벌 충분!",
+              "400 거울장 문에 ~34×172cm 최장 전신거울 내장 → 단독 거울행거 없이 먼지 0%·바닥점유 0cm.",
+              "24\"/28\" 중대형 캐리어는 800 이불장형 하단(770×530×620mm) 또는 창고 보관 가능!"
+            ],
+            "links": [
+              {
+                "label": "오늘의집 패런트 멀바우 800 옷장 (523531)",
+                "url": "https://store.ohou.se/goods/523531"
+              },
+              {
+                "label": "오늘의집 패런트 멀바우 400 거울장 (523523)",
+                "url": "https://store.ohou.se/goods/523523"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 잉글랜더",
+                "url": "https://store.ohou.se/goods/523523",
+                "price": 338800,
+                "shipping": 85000,
+                "delivered": 423800,
+                "verified": true,
+                "statusLabel": "2026-12-28 202 조합 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "800×2 + 400 거울장 + 착불 85,000원."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2.5주",
+            "unattShort": "해피콜 협의"
+          },
           {
             "id": "englander-merbau-800x2",
             "name": "잉글랜더 패런트 멀바우 800 × 2통 (161.6×56×197cm · 진한 브라운우드 · 가성비 1위)",
@@ -6541,8 +7115,8 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "화물 협의"
           }
         ],
-        "defaultOption": "englander-merbau-800x2",
-        "notes": "큰방 윗벽 우측 오마르(186×50cm) 자리 대체용 160~200cm 진한 우드(멀바우·티크·월넛) 옷장 5안 비교. 예산 40만 이하 가성비 1순위는 잉글랜더 패런트 멀바우 800×2통(162×56×197 · 배송포함 ~26~28만), 무조건 슬라이딩이면 티크 140/160(D45cm) 또는 국산 1600+월넛필름, 예산 확장 시 마켓비 벨로인 150.",
+        "defaultOption": "englander-parent-202-mirror",
+        "notes": "플랜 A 확정 · 큰방 윗벽(문 열림 90.4cm 제외 284.6cm)에 800×2통 + 400 전신거울장(총 202.4×56×197cm) 배치 → 왼쪽 82.2cm에 엘라인 코트랙(53×29) 좌우 +15cm 초여유 안착! (구 올블랙 드레스룸 타워 대체)",
         "budgetRole": "planB",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "1~2.5주",
@@ -6554,6 +7128,77 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "2주 전",
         "delivShort": "1~2.5주",
         "unattShort": "해피콜 협의"
+      },
+      {
+        "id": "finlandia-elain-coatrack",
+        "boardTab": "interior",
+        "planGroup": "planA",
+        "category": "드레스룸",
+        "label": "★ 핀란디아 엘라인 원목 선반 코트랙 (49×29 · 핀포함 53×29 · 확정)",
+        "kind": "cart",
+        "selected": true,
+        "options": [
+          {
+            "id": "finlandia-elain-coatrack-brown",
+            "name": "★ 핀란디아 엘라인 원목 선반 코트랙 옷걸이 스탠드 행거 · 브라운 (밑판 49×29 · 핀포함 53×29×164cm · 무배)",
+            "priceMin": 59900,
+            "priceMax": 59900,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 4288346 라이브 검증(2026-12-28): 59,900원 무료배송 (정가 105,000원 42%↓ · ★5.0 · ⚠️ 1월 중순 예약입고 순차출고 확인 필수).",
+            "dimensions": "밑판 W490 × D290 × H1640mm (좌우 65mm 5핀 포함 최대 폭 530mm · 중간선반 320×220 · 20T 고무나무 원목)",
+            "deliveryTime": "예약판매 (1월 중순 입고 후 순차출고)",
+            "unattendedDelivery": "문앞 수령 가능",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/4288346",
+            "buyUrl": "https://store.ohou.se/goods/4288346",
+            "buyLinkLabel": "오늘의집 엘라인 코트랙",
+            "imageUrl": "./assets/moving/planA_elain_coatrack.jpg",
+            "imageExact": true,
+            "checks": [
+              "패런트 202 거울장 왼쪽 82.2cm 공간에 좌우 +14.6cm 초여유 안착 (트롤리는 우측하단 빈코너로 이동!).",
+              "일자 행거봉(내폭 360mm)에 외투 걸면 어깨폭 ~52cm가 패런트 깊이(56cm)와 일자 정렬!",
+              "⚠️ 오늘의집 상세페이지 공지상 1월 중순 예약입고 순차출고이므로 이사일과 출고일 사전 확인 필수."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 핀란디아 엘라인 원목 선반 코트랙 (59,900원 무배)",
+                "url": "https://store.ohou.se/goods/4288346"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 핀란디아",
+                "url": "https://store.ohou.se/goods/4288346",
+                "price": 59900,
+                "shipping": 0,
+                "delivered": 59900,
+                "verified": true,
+                "statusLabel": "2026-12-28 확정 · 무배 · 예약입고",
+                "checkedAt": "2026-12-28",
+                "conditions": "무료배송 · 브라운 고무나무 원목 · 1월 중순 예약출고."
+              }
+            ],
+            "timingShort": "예약확인",
+            "delivShort": "1월중순",
+            "unattShort": "문앞 수령 O"
+          }
+        ],
+        "defaultOption": "finlandia-elain-coatrack-brown",
+        "notes": "플랜 A 사용자 확정 픽 · 패런트 202 왼쪽 82.2cm에 배치하는 데일리 외투·가방·모자 원목 선반 코트랙. 59,900원 무배(1월 중순 예약입고 확인 필수).",
+        "budgetRole": "main",
+        "purchaseChannel": "오늘의집",
+        "deliveryTime": "1월 중순 예약입고",
+        "unattendedDelivery": "문앞 수령 가능",
+        "unattendedType": "parcel",
+        "orderTiming": "d14",
+        "orderTimingLabel": "예약입고 일정 확인 후 선주문",
+        "purchaseWave": "wave1",
+        "timingShort": "선주문",
+        "delivShort": "1월중순",
+        "unattShort": "문앞 수령 O"
       }
     ],
     "priceVerification": "판매 페이지 표시가; 결제창·전시장 최저 보장 없음",
@@ -6574,15 +7219,15 @@ window.ZZEE_HOME_DATA = {
       "policy": "동일 모델·옵션 우선. 지정 판매처 정확 가격 미확인 시 기존 가격 출처와 분리. 검색 링크는 상품 상세로 표시하지 않음."
     },
     "purchaseChannelsNote": "희망 구매처별 정리. 가격 출처는 상품별 별도 표시하며 네이버 검색은 구매가 확인을 뜻하지 않음.",
-    "updatedAt": "2026-11-20",
+    "updatedAt": "2026-12-28",
     "themePresets": {
       "planA": {
-        "label": "플랜 A · 월넛 원목 (4종)",
+        "label": "★ 플랜 A · 월넛/멀바우 확정 (4종)",
         "options": {
-          "nesino-jena-1200-walnut": "nesino-jena-1200-walnut-only",
-          "allso-workit-1200-walnut": "allso-workit-1200-walnut-30t",
-          "bed-frame": "mont-bonita-q-all-walnut",
-          "storage-bench": "duckhouse-folding-low-table"
+          "nesino-jena-1200-walnut": "truve-gamgak-1200-walnut",
+          "allso-workit-1200-walnut": "bono-merbau-1600x600",
+          "bed-frame": "hapos-lino-q-rail-oak",
+          "storage-bench": "hezro-misba-folding-lift"
         }
       },
       "planB": {
@@ -6602,9 +7247,12 @@ window.ZZEE_HOME_DATA = {
         "summary": "작은방(240×210) 가로 퀸 + 32mm 양면암막 커튼, 큰방(375×350) 윗벽 패런트 202 거울장 + 확정 엘라인 선반 코트랙(53×29), 우측벽 바오트 2P + 헤즈로 접이식 + 큰 러그 230×200 + 그린 듀블, 아랫벽 1600×600 책상·하부 미닉스 + 트루베 1200 다용도 수납장 + 우측하단 트롤리.",
         "floorplanUrl": "./real-floorplan-layout.html?preset=planA",
         "enableIds": [
-          "planb-walnut-wide-wardrobe"
+          "planb-walnut-wide-wardrobe",
+          "finlandia-elain-coatrack"
         ],
         "disableIds": [
+          "dressroom-allblack-plan-b",
+          "planb-nodrill-sliding-door",
           "planb-dryer-open-rack"
         ],
         "highlights": [
@@ -6631,11 +7279,14 @@ window.ZZEE_HOME_DATA = {
         "shortLabel": "🏠 플랜 B · 기존 배치",
         "summary": "기존 대안 배치: 큰방에 Q 침대 + 1200 책상 + 소파, 작은방에 OMAR 드레스룸 + 미닉스 건조기 배치 (기존 방문 유지).",
         "floorplanUrl": "./real-floorplan-layout.html?preset=planB",
-        "enableIds": [],
+        "enableIds": [
+          "dressroom-allblack-plan-b"
+        ],
         "disableIds": [
+          "planb-walnut-wide-wardrobe",
+          "finlandia-elain-coatrack",
           "planb-nodrill-sliding-door",
-          "planb-dryer-open-rack",
-          "planb-walnut-wide-wardrobe"
+          "planb-dryer-open-rack"
         ]
       }
     }
