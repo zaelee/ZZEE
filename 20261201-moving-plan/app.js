@@ -298,6 +298,7 @@
   function resolveTabFromHash() {
     const raw = window.location.hash.replace(/^#/, '').trim();
     if (raw === 'interior-planb') return { tab: 'interior', section: 'planb' };
+    if (raw === 'moving-plana') return { tab: 'moving', section: 'moving-plana' };
     if (raw === 'moving-planb') return { tab: 'moving', section: 'moving-planb' };
     if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
     if (['wishlist-brands', 'wishlist-apparel', 'wishlist-general', 'wishlist-washing-guide'].includes(raw)) {
@@ -309,11 +310,11 @@
 
   function getActiveMovingLayoutPlan() {
     const lp = DATA.moving.layoutPlans;
-    const planBIds = lp?.planB?.enableIds || [];
-    if (!planBIds.length) return 'planA';
-    const onCount = planBIds.filter((id) => Boolean(state.moving[id]?.selected)).length;
-    if (onCount === planBIds.length) return 'planB';
-    if (onCount === 0) return 'planA';
+    const planAIds = lp?.planA?.enableIds || [];
+    if (!planAIds.length) return 'planA';
+    const onCount = planAIds.filter((id) => Boolean(state.moving[id]?.selected)).length;
+    if (onCount === planAIds.length) return 'planA';
+    if (onCount === 0) return 'planB';
     return 'mixed';
   }
 
@@ -1247,25 +1248,25 @@
     const layoutPlan = getActiveMovingLayoutPlan();
 
     const layoutPlanBarHtml = lp
-      ? `<section class="moving-plan-bar" id="moving-planb" aria-label="이사 배치 플랜 전환">
-          <div class="moving-plan-copy">
-            <strong>🏠 이사 배치 플랜 A / B (작은방 퀸침실 · 큰방 거실·월넛옷장)</strong>
+      ? `<section class="moving-plan-bar" id="moving-plana" aria-label="이사 배치 플랜 전환">
+          <div class="moving-plan-copy" id="moving-planb">
+            <strong>🏠 이사 배치 플랜 A (최신 확정) / 플랜 B (기존 배치)</strong>
             <p>${esc(layoutPlan === 'planB' ? lp.planB.summary : lp.planA.summary)}</p>
           </div>
           <div class="moving-plan-btns">
-            <button type="button" class="${layoutPlan === 'planA' ? 'is-active' : ''}" data-moving-layout-plan="planA">${esc(lp.planA.shortLabel)}</button>
-            <button type="button" class="is-planb ${layoutPlan === 'planB' ? 'is-active' : ''}" data-moving-layout-plan="planB">${esc(lp.planB.shortLabel)}</button>
+            <button type="button" class="is-planb ${layoutPlan === 'planA' ? 'is-active' : ''}" data-moving-layout-plan="planA">${esc(lp.planA.shortLabel)}</button>
+            <button type="button" class="${layoutPlan === 'planB' ? 'is-active' : ''}" data-moving-layout-plan="planB">${esc(lp.planB.shortLabel)}</button>
             <a class="moving-plan-link" href="${esc(layoutPlan === 'planB' ? lp.planB.floorplanUrl : lp.planA.floorplanUrl)}">📐 실측 평면도 ↗</a>
           </div>
         </section>${
-          layoutPlan === 'planB' && lp.planB?.highlights?.length
-            ? `<section class="moving-planb-brief" aria-label="이사 플랜 B 실측 요약">
+          layoutPlan !== 'planB' && lp.planA?.highlights?.length
+            ? `<section class="moving-planb-brief" aria-label="이사 플랜 A 확정 요약">
                 <div class="moving-planb-brief-head">
-                  <h3>✨ 이사 플랜 B 핵심 정리 · 2026-12-27 실측 반영</h3>
-                  <a href="./real-floorplan-layout.html?preset=planB">모듈러 평면도(360° 회전 · 미닫이 토글) 열기 ↗</a>
+                  <h3>★ 이사 플랜 A 확정 핵심 정리 · 2026-12-28 실측 반영</h3>
+                  <a href="./real-floorplan-layout.html?preset=planA">모듈러 평면도(플랜 A · 큰 러그 · 트루베 1200) 열기 ↗</a>
                 </div>
                 <div class="moving-planb-grid">
-                  ${lp.planB.highlights
+                  ${lp.planA.highlights
                     .map(
                       (h) => `<div class="moving-planb-point">
                         <strong>${esc(h.title)}</strong>
@@ -3749,10 +3750,11 @@
   window.addEventListener('hashchange', () => {
     const info = resolveTabFromHash();
     if (info.section === 'planb') applyWoodPresetKey('planB');
+    if (info.section === 'moving-plana') applyMovingLayoutPlan('planA');
     if (info.section === 'moving-planb') applyMovingLayoutPlan('planB');
     if (info.tab && info.tab !== state.activeTab) {
       setActiveTab(info.tab, { updateHash: false });
-    } else if (info.section === 'planb' || info.section === 'moving-planb') {
+    } else if (info.section === 'planb' || info.section === 'moving-plana' || info.section === 'moving-planb') {
       renderAll();
     }
     if (info.section && info.section !== 'planb') {
@@ -3765,6 +3767,7 @@
   // =========================================================================
   const initHash = resolveTabFromHash();
   if (initHash.section === 'planb') applyWoodPresetKey('planB');
+  if (initHash.section === 'moving-plana') applyMovingLayoutPlan('planA');
   if (initHash.section === 'moving-planb') applyMovingLayoutPlan('planB');
   syncControlsForTab(state.activeTab);
   renderAll();

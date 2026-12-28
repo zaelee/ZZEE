@@ -6295,11 +6295,11 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "planb-walnut-wide-wardrobe",
         "boardTab": "moving",
-        "planGroup": "planB",
+        "planGroup": "planA",
         "category": "생활가구",
-        "label": "[플랜B] 큰방 오마르 자리 월넛·티크 와이드 옷장 (160~200cm · ≤40만)",
+        "label": "[플랜A] 큰방 윗벽 월넛·멀바우 와이드 옷장 (202거울장 · 160~242cm)",
         "kind": "candidate",
-        "selected": false,
+        "selected": true,
         "options": [
           {
             "id": "englander-merbau-800x2",
@@ -6597,45 +6597,45 @@ window.ZZEE_HOME_DATA = {
     },
     "layoutPlans": {
       "planA": {
-        "label": "플랜 A · 기존 배치 (큰방 침실 · 작은방 드레스룸)",
-        "shortLabel": "🏠 플랜 A · 기존 배치",
-        "summary": "큰방에 Q 침대 + 책상 + 소파, 작은방에 OMAR 드레스룸 + 미닉스 건조기 배치 (기존 방문 유지).",
-        "floorplanUrl": "./real-floorplan-layout.html?preset=daily",
+        "label": "★ 플랜 A · 확정 배치 (작은방 퀸 · 우측 바오트2P · 202거울장 · 엘라인 · 큰러그 · 다용도장)",
+        "shortLabel": "★ 플랜 A · 확정 배치",
+        "summary": "작은방(240×210) 가로 퀸 + 32mm 양면암막 커튼, 큰방(375×350) 윗벽 패런트 202 거울장 + 확정 엘라인 선반 코트랙(53×29), 우측벽 바오트 2P + 헤즈로 접이식 + 큰 러그 230×200 + 그린 듀블, 아랫벽 1600×600 책상·하부 미닉스 + 트루베 1200 다용도 수납장 + 우측하단 트롤리.",
+        "floorplanUrl": "./real-floorplan-layout.html?preset=planA",
+        "enableIds": [
+          "planb-walnut-wide-wardrobe"
+        ],
+        "disableIds": [
+          "planb-dryer-open-rack"
+        ],
+        "highlights": [
+          {
+            "title": "작은방 퀸 침실 + 양면암막 압착커튼 (240×210cm)",
+            "desc": "무헤드 퀸(200×150) 가로 배치 + 75cm 문틀에 32mm 강력압착봉 + 양면 동일색 100% 암막 아일렛 커튼으로 원상복구·물세탁·음식냄새 차단 동시 해결."
+          },
+          {
+            "title": "윗벽 패런트 202 거울장 + ★ 확정 엘라인 선반 코트랙",
+            "desc": "800×2통 + 400 전신거울장(202.4×56cm · 문 여유 +82.2cm) 왼쪽에 핀란디아 엘라인 원목 코트랙(밑판 49×29 · 핀포함 53×29 · 59,900원 무배) 배치, 트롤리는 우측하단 빈 코너로 이동."
+          },
+          {
+            "title": "우측벽 바오트 2P + ★ 큰 러그 230×200 황금비",
+            "desc": "바오트 2인용(160×100) + 헤즈로 미스바 접이식(100×60) + 그린 듀블·스툴 아래 230×200 러그 적용(문 반경 +9.6cm 간섭 0 · 좌측 빈 벽 180cm 85인치 정면 빔 투사 치트키!)."
+          },
+          {
+            "title": "아랫벽 1600×600 책상·하부 미닉스 + 트루베 1200 다용도장",
+            "desc": "좌측 1600×600 브라운 책상(뒤 12cm) 하부에 미닉스 건조기(H631) + 우측 트루베 감각 1200 하부장 단독(H800 · 내부깊이 385mm · 우칸 탈부착 선반으로 20인치 캐리어 최대 3개 수납!)."
+          }
+        ]
+      },
+      "planB": {
+        "label": "플랜 B · 기존 배치 (큰방 침실 · 작은방 OMAR 드레스룸)",
+        "shortLabel": "🏠 플랜 B · 기존 배치",
+        "summary": "기존 대안 배치: 큰방에 Q 침대 + 1200 책상 + 소파, 작은방에 OMAR 드레스룸 + 미닉스 건조기 배치 (기존 방문 유지).",
+        "floorplanUrl": "./real-floorplan-layout.html?preset=planB",
         "enableIds": [],
         "disableIds": [
           "planb-nodrill-sliding-door",
           "planb-dryer-open-rack",
           "planb-walnut-wide-wardrobe"
-        ]
-      },
-      "planB": {
-        "label": "플랜 B · 작은방 퀸침실 + 큰방 거실·월넛옷장",
-        "shortLabel": "✨ 플랜 B · 작은방 퀸침실",
-        "summary": "작은방(240×210)에 퀸 침대 가로 배치 + 무타공 미닫이문 + 우하단 건조기 하부오픈 랙(침대 서랍 개방), 큰방(375×350)은 거실·책상·160~200cm 월넛/멀바우 옷장 + 좌하단 벽걸이 에어컨.",
-        "floorplanUrl": "./real-floorplan-layout.html?preset=planB",
-        "enableIds": [
-          "planb-nodrill-sliding-door",
-          "planb-dryer-open-rack",
-          "planb-walnut-wide-wardrobe"
-        ],
-        "disableIds": [],
-        "highlights": [
-          {
-            "title": "작은방 퀸 침실 (240×210cm)",
-            "desc": "무타공 미닫이(안쪽 ~8cm) 적용 시 무헤드 Q(200cm) 발끝 31cm · 헤드형 Q(216cm) 발끝 15cm 여유 + 아래쪽 60cm 통로 확보. (입주 전 '윗벽~문틀 상단 ≥145~150cm' 실측 권장)"
-          },
-          {
-            "title": "미닉스 건조기 하부오픈 랙",
-            "desc": "작은방 우하단 창문·⚡2구 앞 60cm 통로에 H45~50cm 오픈 철제랙(66,500~90,300원) 배치 → 건조기는 허리 높이, 아래로 침대 하단 서랍 개방!"
-          },
-          {
-            "title": "큰방 160~200cm 월넛·티크 옷장 (≤40만)",
-            "desc": "오마르(186cm) 자리에 멀바우 800×2통(162×56 · ~26~28만) / 티크 슬라이딩 140~160(D45 · 24~42.8만) / 월넛 시스템 2000+커튼(~30만) / 1600+월넛필름 비교."
-          },
-          {
-            "title": "실측 평면도 모듈러 업그레이드",
-            "desc": "전 가구 360° 자유 회전 핸들 · 붙박이장/임의공간 실시간 cm 리사이즈 · 바오트 2P(160×100) · 좌하단 이동식 벽걸이 에어컨 반영."
-          }
         ]
       }
     }

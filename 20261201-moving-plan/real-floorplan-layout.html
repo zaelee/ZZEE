@@ -300,18 +300,18 @@
       <div class="sub">작은방(240×210cm) · 큰방(375×350cm) · 창고(240×92cm) · <b>전 가구 360° 자유 회전 핸들 / 더블클릭·R키 90° 회전 / 실시간 문·벽 간섭 체크</b></div>
     </div>
     <div class="btns">
-      <button id="btnSmallDoor" onclick="toggleSmallDoorMode()">🚪 작은방: 무타공 미닫이</button>
+      <button id="btnSmallDoor" onclick="toggleSmallDoorMode()">🚪 작은방: 양면암막 커튼/미닫이</button>
       <button id="btnCables" onclick="toggleCables()">🔌 배선 숨기기</button>
-      <a class="btn primary" href="./index.html#moving-planb">🛒 이사 플랜 B 보드 ↗</a>
+      <a class="btn primary" href="./index.html#moving-plana">🛒 이사 플랜 A 보드 ↗</a>
     </div>
   </header>
 
   <div class="preset-bar">
     <div class="preset-group">
       <span class="group-label">배치 프리셋</span>
-      <button id="pre-planB" onclick="applyPreset('planB')">✨ 이사 플랜 B (작은방 가로 퀸·미닫이)</button>
+      <button id="pre-planA" onclick="applyPreset('planA')">★ 플랜 A 확정안 (우측소파·202거울·코트랙·큰러그·트루베)</button>
+      <button id="pre-planB" onclick="applyPreset('planB')">☀️ 플랜 B · 기존 배치 (큰방 침실·OMAR)</button>
       <button id="pre-smallQueen" onclick="applyPreset('smallQueen')">🛏️ 작은방 세로 퀸 (여닫이 유지)</button>
-      <button id="pre-daily" onclick="applyPreset('daily')">☀️ 플랜 A 기존 배치 (큰방 침실)</button>
       <button id="pre-cinema" onclick="applyPreset('cinema')">🎬 시네마 배치 (소파 2매트)</button>
       <button id="pre-empty" onclick="applyPreset('empty')">🧹 빈 방</button>
     </div>
@@ -576,7 +576,7 @@ const DOORS = [
   { id: 'mainDoor',  name: '큰방 문',   room: 'main',  hx: 228, hy: 540, r: 100,   minX: 228, maxX: 328,    minY: 540,    maxY: 640 },
 ];
 const CANVAS_BOUNDS = { x: 114, y: 150, w: 570, h: 827.5 };
-const STORE_KEY = 'moving-modular-studio-20261227-v1';
+const STORE_KEY = 'moving-modular-studio-20261228-v2';
 
 // Master modular furniture catalog (all real dimensions in cm)
 const CATALOG = [
@@ -584,7 +584,10 @@ const CATALOG = [
   { id: 'bed_headless_q', cat: 'bed', label: '무헤드 퀸 Q', sub: '하포스 리노 · 150×200', wCm: 150, hCm: 200, fill: '#b08968', stroke: '#6c4f35', text: '#fff' },
   { id: 'bed_headed_q',   cat: 'bed', label: '헤드형 퀸 Q', sub: '보니타/유니티 · 150×216', wCm: 150, hCm: 216, fill: '#4a3428', stroke: '#1f1612', text: '#fff' },
   { id: 'bed_ss',         cat: 'bed', label: '슈퍼싱글 SS', sub: '비교용 · 110×200', wCm: 110, hCm: 200, fill: '#7f5539', stroke: '#3e2713', text: '#fff' },
-  // Storage & Closet (OMAR + built-in wardrobe + Plan B walnut/teak/merbau wide wardrobes!)
+  // Storage & Closet (Plan A confirmed 202 mirror wardrobe + Elain coat rack + Truve 1200 + OMAR + alternatives)
+  { id: 'ward_parent_202',cat: 'storage', label: '★ 패런트 202 (800×2+400거울)', sub: '202×56 · 멀바우 거울장', wCm: 202, hCm: 56, fill: '#6b4423', stroke: '#2e1b0b', text: '#fff', styleType: 'closet' },
+  { id: 'elain_coatrack', cat: 'storage', label: '★ 엘라인 선반 코트랙', sub: '밑판49×29 · 핀포함 53×29', wCm: 53, hCm: 29, fill: '#5c371c', stroke: '#2b1608', text: '#fff' },
+  { id: 'cabinet_truve_1200', cat: 'storage', label: '★ 트루베 감각 1200', sub: '120×41 · 우칸탈착(20"캐리어)', wCm: 120, hCm: 41, fill: '#7c4d27', stroke: '#3b210e', text: '#fff', resizable: true },
   { id: 'omar1',          cat: 'storage', label: '이케아 OMAR ①', sub: '93×50 (단독/결합)', wCm: 93,  hCm: 50, fill: '#475569', stroke: '#1e293b', text: '#fff' },
   { id: 'omar2',          cat: 'storage', label: '이케아 OMAR ②', sub: '93×50 (단독/결합)', wCm: 93,  hCm: 50, fill: '#334155', stroke: '#0f172a', text: '#fff' },
   { id: 'ward_merbau_162',cat: 'storage', label: '잉글랜더 멀바우 800×2', sub: '162×56 · ~26~28만', wCm: 162, hCm: 56, fill: '#5c3a21', stroke: '#2c1810', text: '#fff', styleType: 'closet' },
@@ -593,22 +596,25 @@ const CATALOG = [
   { id: 'ward_beloin_150',cat: 'storage', label: '마켓비 벨로인 월넛 150', sub: '150×59 · 54.9만', wCm: 150, hCm: 59, fill: '#3d2817', stroke: '#1c1108', text: '#fff', styleType: 'closet' },
   { id: 'builtin_closet', cat: 'storage', label: '붙박이장 (여닫이)', sub: '180×60 · 치수 조절 가능', wCm: 180, hCm: 60, fill: '#3b4963', stroke: '#0f172a', text: '#fff', styleType: 'closet_swing', resizable: true },
   { id: 'drawer',  cat: 'storage', label: '6단 서랍장 1200', sub: '제나/미스틱 · 120×40', wCm: 120, hCm: 40, fill: '#9c6644', stroke: '#4a2c16', text: '#fff' },
-  { id: 'trolley', cat: 'storage', label: '매트릭 트롤리', sub: '53×35', wCm: 53,  hCm: 35, fill: '#64748b', stroke: '#334155', text: '#fff' },
+  { id: 'trolley', cat: 'storage', label: '매트릭 트롤리', sub: '53×35', wCm: 53,  hCm: 35, fill: '#0e7490', stroke: '#155e75', text: '#fff' },
   // Desk & Living
+  { id: 'desk_1600',   cat: 'living', label: '★ 1600×600 브라운 책상', sub: '아랫벽 좌측 (뒤 12cm)', wCm: 160, hCm: 60, fill: '#784c28', stroke: '#361f0d', text: '#fff' },
   { id: 'desk',        cat: 'living', label: '1200 책상', sub: '워킷/레만 · 120×60', wCm: 120, hCm: 60, fill: '#7c5230', stroke: '#3e2713', text: '#fff' },
-  { id: 'chair',       cat: 'living', label: '듀블 회전의자', sub: '65×83', wCm: 65,  hCm: 83, fill: '#ea580c', stroke: '#9a3412', text: '#fff' },
-  { id: 'stool',       cat: 'living', label: '듀블 스툴', sub: '56×45', wCm: 56,  hCm: 45, fill: '#fb923c', stroke: '#9a3412', text: '#fff' },
-  { id: 'sofa',        cat: 'living', label: '바오트 1~1.5P 소파', sub: '120×100 (25.4~26.9만)', wCm: 120, hCm: 100, fill: '#2d6a4f', stroke: '#1b4332', text: '#fff', styleType: 'sofa' },
-  { id: 'sofa_mat2',   cat: 'living', label: '1.5P 펼침 매트 ②', sub: '시네마용 · 120×100', wCm: 120, hCm: 100, fill: '#40916c', stroke: '#1b4332', text: '#fff', styleType: 'sofa_mat' },
-  { id: 'sofa2p',      cat: 'living', label: '바오트 2P 소파', sub: '160×100 · 2인 (30.9만)', wCm: 160, hCm: 100, fill: '#1b4332', stroke: '#081c15', text: '#fff', styleType: 'sofa' },
+  { id: 'chair',       cat: 'living', label: '듀블 회전의자 (그린)', sub: '63×58 초록 회전의자', wCm: 63,  hCm: 58, fill: '#2e8b57', stroke: '#165231', text: '#fff' },
+  { id: 'stool',       cat: 'living', label: '듀블 스툴 (그린)', sub: '56×45 초록 스툴', wCm: 56,  hCm: 45, fill: '#43a06d', stroke: '#1f633e', text: '#fff' },
+  { id: 'sofa2p',      cat: 'living', label: '★ 바오트 2P 소파', sub: '160×100 · 2인 확정', wCm: 160, hCm: 100, fill: '#1b4332', stroke: '#081c15', text: '#fff', styleType: 'sofa' },
   { id: 'sofa2p_mat2', cat: 'living', label: '2P 펼침 매트 ②', sub: '시네마 2인용 · 160×100', wCm: 160, hCm: 100, fill: '#2d6a4f', stroke: '#081c15', text: '#fff', styleType: 'sofa_mat' },
+  { id: 'hezro_table', cat: 'living', label: '★ 헤즈로 미스바 접이식', sub: '100×60 · 사용자 PICK', wCm: 100, hCm: 60, fill: '#704728', stroke: '#3b210e', text: '#fff' },
+  { id: 'sofa',        cat: 'living', label: '바오트 1~1.5P 소파', sub: '120×100 (비교용)', wCm: 120, hCm: 100, fill: '#2d6a4f', stroke: '#1b4332', text: '#fff', styleType: 'sofa' },
+  { id: 'sofa_mat2',   cat: 'living', label: '1.5P 펼침 매트 ②', sub: '시네마용 · 120×100', wCm: 120, hCm: 100, fill: '#40916c', stroke: '#1b4332', text: '#fff', styleType: 'sofa_mat' },
   { id: 'lift_table',  cat: 'living', label: '리프트업 테이블', sub: '댄디/트랜스 · 120×60', wCm: 120, hCm: 60, fill: '#bc8a5f', stroke: '#6f4518', text: '#fff' },
   { id: 'table_sm',    cat: 'living', label: '소형 중앙 테이블', sub: '57×65', wCm: 57,  hCm: 65, fill: '#a47148', stroke: '#582f0e', text: '#fff' },
   // Appliances & Floor
   { id: 'ac_wall', cat: 'appliance', label: '벽걸이 에어컨', sub: '벽면 자유이동 · 80×22', wCm: 80, hCm: 22, fill: '#e0f2fe', stroke: '#0284c7', text: '#0369a1', isWallMount: true },
-  { id: 'dryer',   cat: 'appliance', label: '미닉스 건조기', sub: '+배기구S · 54×42', wCm: 54,  hCm: 42, fill: '#fef3c7', stroke: '#d97706', text: '#92400e' },
+  { id: 'dryer',   cat: 'appliance', label: '미닉스 건조기', sub: '책상 하부 · 49×48', wCm: 49,  hCm: 48, fill: '#fef3c7', stroke: '#d97706', text: '#92400e' },
   { id: 'beam',    cat: 'appliance', label: '제레노 빔', sub: '프로젝터 · 32×20', wCm: 32,  hCm: 20, fill: '#18181b', stroke: '#facc15', text: '#fde047' },
-  { id: 'rug',     cat: 'appliance', label: '러그 200×150', sub: '바닥 레이어 · 겹침 허용', wCm: 200, hCm: 150, fill: 'rgba(20,83,45,0.20)', stroke: '#166534', text: '#14532d', isFloor: true },
+  { id: 'rug_230', cat: 'appliance', label: '★ 큰 러그 230×200', sub: '황금비 · 문 +9.6cm (치수 조절 가능)', wCm: 230, hCm: 200, fill: 'rgba(20,83,45,0.16)', stroke: '#166534', text: '#14532d', isFloor: true, resizable: true },
+  { id: 'rug',     cat: 'appliance', label: '러그 200×150', sub: '기존 바닥 레이어', wCm: 200, hCm: 150, fill: 'rgba(20,83,45,0.20)', stroke: '#166534', text: '#14532d', isFloor: true, resizable: true },
 ];
 
 // Helper: normalize angle to 0..359
@@ -644,30 +650,58 @@ function placeIn(roomId, id, leftCm, topCm, rot = 0) {
   };
 }
 
+const PLAN_B_CLASSIC_PLACED = [
+  placeIn('main', 'bed_headed_q', 155, 5, 90),
+  placeIn('main', 'desk', 2, 95, 270),
+  placeIn('main', 'drawer', 2, 220, 270),
+  placeIn('main', 'chair', 68, 126, 90),
+  placeIn('main', 'stool', 68, 225, 0),
+  placeIn('main', 'rug', 170, 185, 0),
+  placeIn('main', 'sofa', 270, 215, 90),
+  placeIn('main', 'table_sm', 198, 232, 0),
+  placeIn('main', 'beam', 175, 162, 0),
+  placeIn('main', 'ac_wall', 2, 326, 180),
+  placeIn('small', 'omar1', 4, 4, 0),
+  placeIn('small', 'omar2', 97, 4, 0),
+  placeIn('small', 'trolley', 118, 168, 0),
+  placeIn('small', 'dryer', 180, 160, 180),
+];
+
 const PRESETS = {
-  // 0) ✨ 이사 플랜 B: 작은방 가로 퀸 + 무타공 미닫이 + 건조기 하부오픈 랙 + 큰방 좌하단 에어컨 & 거실·월넛옷장
-  planB: {
+  // 0) ★ 플랜 A (확정 승격!): 작은방 가로 퀸 + 32mm 양면암막 커튼 + 큰방 우측벽 바오트 2P + 202 거울장 + 엘라인 코트랙 + 큰 러그 230×200 + 1600 책상·하부 미닉스 + 트루베 1200 + 우측하단 트롤리
+  planA: {
     cinemaMode: false,
     smallDoorSliding: true,
     placed: [
-      // 작은방 (240×210): 가로 퀸(200×150 · 발끝 40cm 여유, 아래 60cm 통로) + 우하단 창문앞 미닉스 건조기(H45~50 하부오픈 랙 위)
-      placeIn('small', 'bed_headless_q', 40, 2, 90),
-      placeIn('small', 'dryer', 184, 164, 0),
-      // 큰방 (375×350): 윗벽 우측 월넛/멀바우 옷장(또는 OMAR 교체 가능), 좌하단 에어컨 + 6단서랍장, 왼벽 책상+의자+스툴+트롤리, 우하단 소파+리프트업+러그+빔
-      placeIn('main', 'ward_merbau_162', 208, 4, 0),
-      placeIn('main', 'trolley', 20, 110, 0),
-      placeIn('main', 'desk', 2, 185, 270),
-      placeIn('main', 'drawer', 2, 308, 180),
-      placeIn('main', 'ac_wall', 2, 326, 180),
-      placeIn('main', 'chair', 70, 210, 90),
-      placeIn('main', 'stool', 82, 156, 0),
-      placeIn('main', 'rug', 220, 140, 90),
-      placeIn('main', 'sofa', 265, 178, 90),
-      placeIn('main', 'lift_table', 190, 182, 90),
-      placeIn('main', 'beam', 200, 122, 0),
+      placeIn('small', 'bed_headless_q', 39, 2, 90),
+      placeIn('main', 'rug_230', 100, 75, 0),
+      placeIn('main', 'ward_parent_202', 172, 0, 0),
+      placeIn('main', 'elain_coatrack', 105, 13, 0),
+      placeIn('main', 'sofa2p', 273, 95, 90),
+      placeIn('main', 'hezro_table', 192, 122, 90),
+      placeIn('main', 'chair', 112, 105, 90),
+      placeIn('main', 'stool', 122, 178, 90),
+      placeIn('main', 'desk_1600', 2, 278, 0),
+      placeIn('main', 'dryer', 102, 286, 0),
+      placeIn('main', 'cabinet_truve_1200', 168, 297, 0),
+      placeIn('main', 'trolley', 304, 295, 0),
+      placeIn('main', 'ac_wall', 6, 326, 0),
+      placeIn('main', 'beam', 125, 278, 0),
     ],
   },
-  // 1) 작은방 세로 무헤드 퀸 침실 (기존 여닫이문 유지) + 큰방 거실/옷장/작업실
+  // 1) 플랜 B · 기존 배치 (큰방 침실 · 작은방 OMAR 드레스룸)
+  planB: {
+    cinemaMode: false,
+    smallDoorSliding: false,
+    placed: PLAN_B_CLASSIC_PLACED,
+  },
+  // Legacy alias for ?preset=daily
+  daily: {
+    cinemaMode: false,
+    smallDoorSliding: false,
+    placed: PLAN_B_CLASSIC_PLACED,
+  },
+  // 2) 작은방 세로 무헤드 퀸 침실 (기존 여닫이문 유지) + 큰방 거실/옷장/작업실
   smallQueen: {
     cinemaMode: false,
     smallDoorSliding: false,
@@ -686,27 +720,6 @@ const PRESETS = {
       placeIn('main', 'trolley', 110, 52, 0),
       placeIn('main', 'beam', 200, 110, 0),
       placeIn('main', 'ac_wall', 2, 326, 180),
-    ],
-  },
-  // 2) 플랜 A 기존 배치 (큰방 침실 · 작은방 드레스룸)
-  daily: {
-    cinemaMode: false,
-    smallDoorSliding: false,
-    placed: [
-      placeIn('main', 'bed_headed_q', 155, 5, 90),
-      placeIn('main', 'desk', 2, 95, 270),
-      placeIn('main', 'drawer', 2, 220, 270),
-      placeIn('main', 'chair', 68, 126, 90),
-      placeIn('main', 'stool', 68, 225, 0),
-      placeIn('main', 'rug', 170, 185, 0),
-      placeIn('main', 'sofa', 270, 215, 90),
-      placeIn('main', 'table_sm', 198, 232, 0),
-      placeIn('main', 'beam', 175, 162, 0),
-      placeIn('main', 'ac_wall', 2, 326, 180),
-      placeIn('small', 'omar1', 4, 4, 0),
-      placeIn('small', 'omar2', 97, 4, 0),
-      placeIn('small', 'trolley', 118, 168, 0),
-      placeIn('small', 'dryer', 180, 160, 180),
     ],
   },
   // 3) 시네마 배치
@@ -746,7 +759,7 @@ let dragState = null; // { mode: 'move'|'rotate', id, ... }
 let lastTap = { id: null, time: 0 };
 let cinemaMode = false;
 let smallDoorSliding = true;
-let activePreset = 'planB';
+let activePreset = 'planA';
 let paletteCat = 'all';
 
 const svg = document.getElementById('planSvg');
@@ -965,7 +978,7 @@ function evaluateLayout() {
     itemIssues.set(it.id, info);
   }
 
-  // Exact SAT pairwise furniture overlap (excluding floor rugs/zones, wall-mounted AC, and small projector)
+  // Exact SAT pairwise furniture overlap (excluding floor rugs/zones, wall-mounted AC, under-desk dryer, and small projector)
   for (let i = 0; i < placedItems.length; i++) {
     const a = placedItems[i], da = getDef(a.id);
     if (!da || da.isFloor || da.isWallMount || a.id === 'beam') continue;
@@ -973,6 +986,7 @@ function evaluateLayout() {
     for (let j = i + 1; j < placedItems.length; j++) {
       const b = placedItems[j], db = getDef(b.id);
       if (!db || db.isFloor || db.isWallMount || b.id === 'beam') continue;
+      if ((a.id === 'dryer' && (b.id === 'desk_1600' || b.id === 'desk')) || (b.id === 'dryer' && (a.id === 'desk_1600' || a.id === 'desk'))) continue;
       const obbB = obbMap.get(b.id);
       if (obbsOverlap(obbA, obbB, 3)) {
         itemIssues.get(a.id).overlaps.push(db.label);
@@ -1026,12 +1040,12 @@ function loadState() {
         placedItems = parsed.placedItems.map(normalizeItem);
         cinemaMode = !!parsed.cinemaMode;
         smallDoorSliding = typeof parsed.smallDoorSliding === 'boolean' ? parsed.smallDoorSliding : false;
-        activePreset = parsed.activePreset || 'planB';
+        activePreset = parsed.activePreset || 'planA';
         return;
       }
     }
   } catch {}
-  applyPreset('planB', false);
+  applyPreset('planA', false);
 }
 
 function refreshSlotButtons() {
@@ -1330,9 +1344,10 @@ function renderPalette(itemIssues) {
 }
 
 function updateTopUI(itemIssues, summaryIssues) {
-  ['planB', 'smallQueen', 'daily', 'cinema', 'empty'].forEach(k => {
+  const effectivePreset = activePreset === 'daily' ? 'planB' : activePreset;
+  ['planA', 'planB', 'smallQueen', 'cinema', 'empty'].forEach(k => {
     const el = document.getElementById('pre-' + k);
-    if (el) el.classList.toggle('active-preset', activePreset === k);
+    if (el) el.classList.toggle('active-preset', effectivePreset === k);
   });
   const swEl = document.getElementById('smallDoorSwing');
   const slEl = document.getElementById('smallDoorSlide');
