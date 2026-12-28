@@ -1790,6 +1790,10 @@
         .includes(q);
     });
 
+    if (!discoverItems.length) {
+      return '<div class="empty-box"><strong>발견 인박스가 비어 있습니다</strong>기존 발견 항목을 정리 완료했습니다. 새 공유 제품이 들어오면 이곳에 표시됩니다.</div>';
+    }
+
     if (!list.length) {
       return '<div class="empty-box"><strong>표시할 발견 제품이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
     }
