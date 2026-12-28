@@ -7101,59 +7101,136 @@ window.ZZEE_HOME_DATA = {
         "watch": "킨토 카코미 IH 1.2L 메인 확정으로 기본 예산 합계에서 제외한 서브 대안입니다. 2~3인 넉넉한 전골이나 뚜껑째 오븐 조리가 필요할 때 예산에 담아 전환하세요."
       },
       {
-        "id": "ibra18",
+        "id": "locknlock-daekket-cookplate",
         "category": "냄비·팬",
-        "brand": "담음공방",
-        "name": "이브라 도자기 내열 양수냄비",
-        "size": "18cm · 1.6L · 블랙",
-        "role": "디자인 우선 선택 · 열원 확인",
-        "price": 51800,
+        "brand": "락앤락",
+        "name": "데켓 주물 IH 원형 쿡플레이트 28cm + 유리뚜껑 (어스)",
+        "size": "28cm · 1.7L · Ø270×H93mm",
+        "role": "[주방 위시 · 손님용 1번 타자] 그릇 겸 냄비 · 2~3인 파스타·전골·오븐 그라탱",
+        "price": 56550,
         "qty": 1,
-        "qtyLabel": "1개",
-        "url": "https://www.coupang.com/vp/products/7851895200?itemId=21403614206",
-        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/01/23/16/2/b6a744ed-7184-4c5f-ab43-25ba41184777.jpg",
-        "status": "selected",
-        "specs": [
-          "도자기·세라믹",
-          "인덕션 불가",
-          "리뷰 44개"
-        ],
-        "priceLabel": "쿠팡 표시가",
-        "priceNote": "",
-        "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
-        "verification": "2026.10.06 상품 화면 직접 확인. 회원·쿠폰·배송 혜택은 결제 조건에 따라 달라질 수 있습니다.",
+        "qtyLabel": "1세트 (유리뚜껑+손잡이2P)",
+        "url": "https://www.29cm.co.kr/products/3746031",
+        "secondary": {
+          "label": "쿠팡 로켓 28cm 세트 (61,180원)",
+          "url": "https://www.coupang.com/vp/products/9501226739"
+        },
+        "shopLabel": "29CM 39% 세일 (무배)",
+        "image": "./assets/kitchen/daekket-round-28.jpg",
+        "status": "proposed",
         "include": false,
-        "reason": "사용자가 가장 선호한 디자인의 18cm·1.6L 이브라입니다. 인덕션 플레이트는 요청에 따라 구매 계획에서 제외했습니다.",
-        "watch": "인덕션에 직접 사용할 수 없습니다. 사용할 열원이 확인되지 않아 제품은 선호 목록에 남기고 구매 합계에서는 제외했습니다. 플레이트를 추가하면 호환된다고 보장하지 않습니다.",
-        "excludeReason": "열원 확인",
-        "floorplanAlert": "도면 열원: 인덕션 확정 → 직접 사용 불가"
-      },
-      {
-        "id": "ih-dasoni",
-        "category": "냄비·팬",
-        "brand": "다소니",
-        "name": "IH 도자기 뚝배기 · 대",
-        "size": "대 · 아이보리 · 용량 확인 필요",
-        "role": "인덕션 뚝배기 예비 후보",
-        "price": 96500,
-        "qty": 1,
-        "qtyLabel": "예비 1개",
-        "url": "https://store.ohou.se/goods/1112577",
-        "image": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/166562237311272439.jpg?w=640&h=640&c=c",
-        "status": "reserve",
-        "include": false,
-        "priceLabel": "오늘의집 확인가",
-        "shipping": "배송 2,500원 · 도착가 99,000원",
+        "defaultOption": "daekket-round-28",
         "specs": [
-          "도자기",
-          "IH 판매자 확인",
-          "리뷰 16개"
+          "용량 1.7L · 실측 W270×L270×H93mm",
+          "나비엔 광파오븐 회전 통과 OK (Ø288mm)",
+          "국내 알루미늄 통주물 + 7세대 올세라믹 (50만회)",
+          "흡착 분리 노브 유리뚜껑 + 실리콘 손잡이 2P 증정",
+          "IH·가스·오븐 OK(뚜껑 제외) / 전자레인지 불가"
         ],
-        "reason": "이브라를 우선으로 두고, 인덕션에 직접 사용할 뚝배기가 필요할 때를 위한 예비 후보로 남겼습니다.",
-        "watch": "판매자 답변으로 IH 가능 확인. 정확한 용량·하이라이트·쿠팡 동일 옵션은 미확인입니다. 예비 품목이라 기본 합계에서 제외했습니다.",
-        "verification": "오늘의집 아이보리 대 옵션96,500원, 배송2,500원 확인. 판매자 Q&A의 인덕션 전기레인지 가능 답변 확인. 상세 규격은 미검증.",
-        "shopLabel": "예비 후보 · 오늘의집",
-        "excludeReason": "예비"
+        "priceLabel": "29CM 세일가 (정가 92,000원 · 39%↓)",
+        "priceNote": "유리뚜껑+실리콘 손잡이 2P 포함 무료배송 (본체 순수 체감 ~31,950원 · 후보 상태라 기본 예산 미합산)",
+        "shipping": "무료배송 (29CM · 손잡이 2P 기본 증정)",
+        "verification": "2026-12-28 29CM·쿠팡·네이버 데켓 공식몰 실가격 및 공식 스펙시트(CAL2863IH/CAL3163IH/CAL2763IH) 검증 완료.",
+        "reason": "손님용 큰 접시·그릇 겸 냄비 1번 타자! 2~3인 파스타·감바스·전골·오븐 그라탱까지 1개로 해결. 실측 Ø270mm라 나비엔 광파오븐(폭 301·회전 Ø288mm)을 통과하며, 흡착분리 노브 유리뚜껑으로 포개 수납 가능. 먼저 원형 28cm 1개만 써보고 손님상 확장 시 오발 31cm(순수 대접시) 또는 오발 27cm(오븐 겸용) 추가 추천!",
+        "watch": "용사 IH 바닥이 미세하게 거칠어 인덕션 보호패드 권장 · 아이보리 착색 예방을 위해 식세기 대신 손세척 권장. 제조사 공식 무게(g) 미공시(무쇠 대비 가벼운 알루미늄 주물). 오발 31cm(가로 310mm)은 광파오븐(폭 301mm) 진입 불가!",
+        "options": [
+          {
+            "id": "daekket-round-28",
+            "optionTag": "대표 · 1번 타자 (오븐 OK)",
+            "optionTitle": "원형 28cm + 뚜껑 (1.7L)",
+            "optionPrice": "56,550원 (29CM 무배)",
+            "brand": "락앤락",
+            "name": "데켓 주물 IH 원형 쿡플레이트 28cm + 유리뚜껑 (어스)",
+            "size": "28cm · 1.7L · Ø270×H93mm",
+            "role": "[주방 위시 · 손님용 1번 타자] 그릇 겸 냄비 · 2~3인 파스타·전골·오븐 그라탱",
+            "price": 56550,
+            "qty": 1,
+            "qtyLabel": "1세트 (유리뚜껑+손잡이2P)",
+            "url": "https://www.29cm.co.kr/products/3746031",
+            "secondary": {
+              "label": "쿠팡 로켓 28cm 세트 (61,180원)",
+              "url": "https://www.coupang.com/vp/products/9501226739"
+            },
+            "shopLabel": "29CM 39% 세일 (무배)",
+            "image": "./assets/kitchen/daekket-round-28.jpg",
+            "specs": [
+              "용량 1.7L · 실측 W270×L270×H93mm",
+              "나비엔 광파오븐 회전 통과 OK (Ø288mm)",
+              "국내 알루미늄 통주물 + 7세대 올세라믹 (50만회)",
+              "흡착 분리 노브 유리뚜껑 + 실리콘 손잡이 2P 증정",
+              "IH·가스·오븐 OK(뚜껑 제외) / 전자레인지 불가"
+            ],
+            "priceLabel": "29CM 세일가 (정가 92,000원 · 39%↓)",
+            "priceNote": "쿠팡 61,180원 · 뚜껑+손잡이 가치 차감 시 본체 순수 체감 ~31,950원",
+            "shipping": "무료배송 (29CM · 손잡이 2P 기본 증정)",
+            "reason": "무조건 첫 구매 1번 타자! 2~3인 손님용 파스타·감바스·전골·오븐 그라탱까지 '냄비+큰 서빙 그릇' 1개로 해결. 기존 스키야키팬(24,420원·뚜껑X)을 대체하면 순증 단 32,130원!",
+            "watch": "용사 IH 바닥 보호패드 권장 · 아이보리 착색 예방 위해 손세척 권장. 제조사 공식 무게(g) 미공시."
+          },
+          {
+            "id": "daekket-oval-31",
+            "optionTag": "서브 1 · 손님용 대접시",
+            "optionTitle": "오발 31cm + 뚜껑 (1.6L)",
+            "optionPrice": "60,040원 (쿠팡 무배)",
+            "brand": "락앤락",
+            "name": "데켓 주물 IH 오발 쿡플레이트 31cm + 유리뚜껑 (어스)",
+            "size": "31cm · 1.6L · W310×L220×H73mm",
+            "role": "[2번 타자 A · 손님상 대형 플래터] 보쌈·스테이크·샐러드 인덕션/서빙 전용",
+            "price": 60040,
+            "qty": 1,
+            "qtyLabel": "1세트 (유리뚜껑 포함)",
+            "url": "https://www.coupang.com/vp/products/9501226739?itemId=28305600907&vendorItemId=95258301411",
+            "secondary": {
+              "label": "29CM 31cm + 손잡이2P (65,180원)",
+              "url": "https://www.29cm.co.kr/products/3746032"
+            },
+            "shopLabel": "쿠팡 로켓 43% (무배)",
+            "image": "./assets/kitchen/daekket-oval-31.jpg",
+            "specs": [
+              "공식 용량 1.6L · 실측 W310×L220×H73mm",
+              "⚠️ 나비엔 광파오븐 진입 불가 (폭 301mm 초과)",
+              "인덕션 조리 + 손님용 대형 서빙 플래터 전용",
+              "흡착 분리 노브 강화유리뚜껑 포함 (쿠팡 손잡이 별매)",
+              "국내 알루미늄 통주물 + 7세대 올세라믹 (50만회)"
+            ],
+            "priceLabel": "쿠팡 로켓 쿠폰가 (정가 106,000원 · 43%↓)",
+            "priceNote": "29CM 65,180원(+손잡이2P) · 네이버 공식몰 74,200원 · 원형28+오발31 총 116,590원",
+            "shipping": "쿠팡 로켓 무료배송 · 무료반품",
+            "reason": "순수 '손님용 큰 접시' 비주얼 최강! 보쌈·스테이크·생선찜·대형 샐러드 서빙에 압도적. 원형 28cm(29CM)에서 손잡이 2P를 이미 챙겼다면 쿠팡(60,040원)으로 추가해 대형 2종 총 116,590원 완성!",
+            "watch": "필수 주의: 가로 실측 310mm라 나비엔 광파오븐(조리실 폭 301mm) 문이 닫히지 않습니다! 오븐 겸용이 필요하면 서브 2(오발 27cm)를 선택하세요."
+          },
+          {
+            "id": "daekket-oval-27",
+            "optionTag": "서브 2 · 오븐 겸용 서브",
+            "optionTitle": "오발 27cm 단품 (0.9L)",
+            "optionPrice": "48,590원 (29CM 무배)",
+            "brand": "락앤락",
+            "name": "데켓 주물 IH 오발 쿡플레이트 27cm 단품 + 손잡이 2P (어스)",
+            "size": "27cm · 0.9L · W270×L190×H60mm",
+            "role": "[2번 타자 B · 광파오븐 호환] 오븐 그라탱·리조또·사이드 서브 접시",
+            "price": 48590,
+            "qty": 1,
+            "qtyLabel": "단품 + 손잡이 2P",
+            "url": "https://www.29cm.co.kr/products/3680936",
+            "secondary": {
+              "label": "쿠팡 오발 27cm+뚜껑 (62,510원)",
+              "url": "https://www.coupang.com/vp/products/9501226739"
+            },
+            "shopLabel": "29CM 30% 세일 (무배)",
+            "image": "./assets/kitchen/daekket-oval-27.jpg",
+            "specs": [
+              "용량 0.9L · 실측 W270×L190×H60mm",
+              "나비엔 광파오븐 통과 OK (폭 301mm 이내)",
+              "전용 실리콘 손잡이 2P 무료 증정 (유리뚜껑 미포함)",
+              "리조또·그라탱·감바스·사이드 서빙 최적",
+              "IH·가스·오븐 OK / 전자레인지 불가 · 손세척 권장"
+            ],
+            "priceLabel": "29CM 세일가 (정가 69,000원 · 30%↓)",
+            "priceNote": "쿠팡(+뚜껑) 62,510원 · 원형28+오발27 총 105,140원(손잡이 4P)",
+            "shipping": "무료배송 (29CM · 손잡이 2P 기본 증정)",
+            "reason": "광파오븐에서도 쓰고 싶은 손님상 2번째 타원 접시! 폭 270mm로 광파오븐 통과 + 원형 28cm 세트와 합쳐 105,140원 실속 2종 완성.",
+            "watch": "높이 60mm·0.9L의 얕은 타원 접시라 메인 큰 그릇은 원형 28cm(1.7L)부터 시작하세요."
+          }
+        ]
       },
       {
         "id": "reborn18",
@@ -8240,6 +8317,39 @@ window.ZZEE_HOME_DATA = {
             "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
           }
         ]
+      },
+      {
+        "id": "ninja-nutri-pro-bn500kr",
+        "category": "주방 위시 · 소형가전",
+        "brand": "닌자",
+        "name": "닌자 뉴트리 프로 Auto-iQ (BN500KR)",
+        "size": "1,000W · 900/700/500ml 3컵",
+        "role": "[주방 위시] 콤팩트 믹서기 · 6중날 · PULSE 거친 다지기",
+        "price": 135280,
+        "qty": 1,
+        "qtyLabel": "본체 + 3컵 (900/700/500ml)",
+        "url": "https://www.coupang.com/vp/products/9070109585",
+        "secondary": {
+          "label": "다나와 최저가 (120,930원~)",
+          "url": "https://prod.danawa.com/info/?pcode=29959148"
+        },
+        "shopLabel": "쿠팡 로켓 (135,280원)",
+        "image": "./assets/kitchen/ninja-bn500kr.jpg",
+        "status": "proposed",
+        "include": false,
+        "specs": [
+          "1,000W 고출력 · 6중날",
+          "900 / 700 / 500ml 3컵 분리 (양파·과일 냄새 차단)",
+          "PULSE 버튼 1~2초 끊어치기 → 덜 갈기·거친 다지기 OK",
+          "컵·칼날 식기세척기 세척 가능",
+          "Auto-iQ 2종 자동 + 수동 PULSE"
+        ],
+        "priceLabel": "쿠팡 로켓배송가 (다나와 최저 120,930원~)",
+        "priceNote": "주방 위시리스트 후보 · 예산 미합산 (공식몰 10194274261 비교)",
+        "shipping": "쿠팡 로켓 무료배송",
+        "verification": "위시리스트에서 주방 탭으로 이관 (2026-12-28) · 쿠팡 로켓·다나와 최저가 기준.",
+        "reason": "1,000W · 6중날 · 900/700/500ml 3컵(양파·블루베리 완벽 분리) · 컵/칼날 식세기 O · PULSE 버튼으로 1~2초씩 끊어 치면 덜 갈기/거친 다지기 정밀 조절 가능.",
+        "watch": "소음(약 95dB)이 있는 편이라 심야 원룸 사용 시 주의. 양파·마늘 다지기처럼 덜 갈고 싶을 땐 Auto-iQ 대신 PULSE 버튼을 1~2초씩 2~3회 끊어 치면 거친 다지기·반갈기 정밀 조절 가능!"
       }
     ],
     "budgetNotes": [
@@ -8247,7 +8357,7 @@ window.ZZEE_HOME_DATA = {
       "다이소 6품목 상품가 12,000원. 실리콘 미니 요리 스푼은 택배배송 가능하며, 국자는 택배 일시품절입니다. 가능한 상품을 택배로 주문하면 30,000원 미만 배송비 3,000원이 추가됩니다.",
       "잘라가위는 배송 2,500원 별도. IKEA 배송비는 주소·주문 조건에 따라 미확인. 비WOW 쿠팡 배송비와 쿠폰 미적용 차액은 아직 확정할 수 없습니다.",
       "밥 용기 총 12개 확정: 4개입 세트 3개 × 기존 확인 쿠폰가 19,630원 = 계획액 58,890원. 세 세트에 동일 쿠폰가가 적용되는지는 미확인입니다. 기존 단가에서 쿠폰 1,500원을 전혀 차감하지 않는 계산은 63,390원으로, 아래 계획액보다 4,500원 많습니다.",
-      "이브라 18cm는 디자인 우선 선택으로 남겼지만 인덕션 직접 사용은 불가합니다. 사용 열원 확인 전까지 소계에서 제외했습니다. 인덕션 플레이트와 손이야기 제품은 목록에서 제외했고, 다소니는 예비 후보로만 남겨 중복 합산하지 않았습니다.",
+      "2026.12.28 주방 정리: 담음공방 이브라 18cm·다소니 IH 뚝배기 2종 삭제, 위시리스트의 주방 품목(락앤락 데켓 3종 스위처·닌자 뉴트리 프로 믹서기)을 주방 탭 후보(예산 미합산)로 이관했습니다.",
       "대형 용기는 요청 2L 대신 2.4L 근사 대안 + 3L를 추천 예산에 포함했습니다. 정확히 2L가 필요하면 2.4L 31,580원을 빼고 다시 선택해야 합니다.",
       "기본 상품가 391,570원 + 확인된 가위 배송 2,500원 = 394,070원. 다이소 택배 이용 시 추가 3,000원, IKEA·비WOW 배송비는 별도 미확정. 밥 용기 12개는 포함하고 뚝배기는 제외한 조건부 계획액입니다."
     ],
@@ -8300,7 +8410,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 24"
+        "label": "전체 22"
       },
       {
         "id": "wear",
@@ -8697,243 +8807,6 @@ window.ZZEE_HOME_DATA = {
         "bundle": null,
         "hasPrinterGuideLink": false,
         "wishlistGroup": "위시리스트"
-      },
-      {
-        "id": "ninja-nutri-pro-bn500kr",
-        "saveId": "ninja-nutri-pro-bn500kr",
-        "saveLabel": "",
-        "rank": "22 · KITCHEN GEAR",
-        "choice": "BLENDER 1PICK",
-        "featured": false,
-        "mediaDark": false,
-        "categories": [
-          "gear"
-        ],
-        "searchText": "ninja 닌자 뉴트리 프로 auto-iq bn500kr 믹서기 블렌더 1000w 6중날 900 700 500 3컵 pulse 덜갈기 다지기 양파 블루베리",
-        "image": "./assets/wishlist/ninja-bn500kr.jpg",
-        "alt": "닌자 뉴트리 프로 Auto-iQ (BN500KR) 콤팩트 믹서기",
-        "width": 640,
-        "height": 640,
-        "categoryLabel": "주방 가전 · 콤팩트 믹서기",
-        "title": "닌자 뉴트리 프로 Auto-iQ (BN500KR)",
-        "model": "Ninja Nutri Pro Auto-iQ BN500KR (1,000W · 6중날 · 900/700/500ml 3컵)",
-        "priceLabel": "쿠팡 로켓배송가 (다나와 최저 120,930원~)",
-        "price": "₩135,280",
-        "priceKrw": 135280,
-        "priceUsd": null,
-        "original": "",
-        "compare": "쿠팡 로켓 135,280원 · 다나와 최저 120,930원~ · 공식몰 10194274261",
-        "reason": "1,000W · 6중날 · 900/700/500ml 3컵(양파·블루베리 완벽 분리) · 컵/칼날 식세기 O · PULSE 버튼으로 1~2초씩 끊어 치면 덜 갈기/거친 다지기 정밀 조절 가능.",
-        "specs": [
-          "1,000W 고출력 · 6중날",
-          "900 / 700 / 500ml 3컵 분리 (양파·과일 냄새 차단)",
-          "PULSE 버튼 1~2초 끊어치기 → 덜 갈기·거친 다지기 OK",
-          "컵·칼날 식기세척기 세척 가능",
-          "Auto-iQ 2종 자동 + 수동 PULSE"
-        ],
-        "watch": "체크: 소음(약 95dB)이 있는 편이라 심야 원룸 사용 시 주의. 양파·마늘 다지기처럼 덜 갈고 싶을 땐 Auto-iQ 대신 PULSE 버튼을 1~2초씩 2~3회 끊어 치면 거친 다지기·반갈기 정밀 조절 가능!",
-        "primary": {
-          "label": "쿠팡 로켓 (135,280원)",
-          "href": "https://www.coupang.com/vp/products/9070109585"
-        },
-        "secondary": {
-          "label": "다나와 최저가 (120,930원~)",
-          "href": "https://prod.danawa.com/info/?pcode=29959148"
-        },
-        "variantGroup": null,
-        "defaultVariant": null,
-        "variants": null,
-        "bundle": null,
-        "hasPrinterGuideLink": false,
-        "wishlistGroup": "위시리스트"
-      },
-      {
-        "id": "locknlock-daekket-cookplate",
-        "saveId": "daekket-round-28",
-        "saveLabel": "",
-        "wishlistGroup": "위시리스트",
-        "rank": "23 · KITCHEN GEAR",
-        "choice": "손님용 1번 타자 · 어스",
-        "featured": true,
-        "mediaDark": false,
-        "categories": [
-          "gear"
-        ],
-        "searchText": "locknlock daekket 락앤락 데켓 주물 ih 쿡플레이트 어스 아이보리 그릇 겸 냄비 원형 28cm 오발 31cm 27cm 유리뚜껑 실리콘 손잡이 손님용 큰 접시 파스타 감바스 전골 광파오븐",
-        "image": "./assets/wishlist/daekket-round-28.jpg",
-        "alt": "락앤락 데켓 주물 IH 원형 쿡플레이트 28cm 어스 아이보리 + 유리뚜껑 + 실리콘 손잡이 2P",
-        "width": 700,
-        "height": 700,
-        "categoryLabel": "그릇 겸 냄비 · 손님용 큰 접시 3종",
-        "title": "락앤락 데켓 주물 IH 쿡플레이트 (어스 아이보리)",
-        "model": "대표 원형 28cm(1.7L · 뚜껑+손잡이2P) / 서브 오발 31cm(1.6L) · 오발 27cm(0.9L)",
-        "priceLabel": "29CM 세일가 (39%↓ · 무배 · 손잡이2P 증정)",
-        "price": "₩56,550",
-        "priceKrw": 56550,
-        "priceUsd": null,
-        "original": "₩92,000",
-        "compare": "쿠팡 ₩61,180 · 서브1 오발31 ₩60,040(쿠팡) · 서브2 오발27 ₩48,590(29CM)",
-        "reason": "손님용 큰 접시·그릇 겸 냄비 1번 타자! 2~3인 파스타·감바스·전골·오븐 그라탱까지 원형 28cm(1.7L) 1개로 만능 해결. 실측 Ø270mm라 나비엔 광파오븐(회전 Ø288mm·폭 301mm)에 쏙 들어가며, 흡착분리 노브 유리뚜껑으로 포개 수납 가능. 먼저 1개만 써보고 손님상 확장 시 오발 31cm(순수 대접시) 또는 오발 27cm(오븐 겸용) 추가 추천!",
-        "specs": [
-          "1번 타자: 원형 28cm (1.7L · Ø270×H93mm)",
-          "나비엔 광파오븐 통과 OK (28·27cm / 31cm 불가)",
-          "국내 알루미늄 통주물 + 7세대 올세라믹 (50만회)",
-          "흡착 분리 노브 유리뚜껑 + 실리콘 손잡이 2P",
-          "IH·가스·오븐 OK(뚜껑 제외) / 전자레인지 불가"
-        ],
-        "watch": "체크: 용사 IH 바닥이 미세하게 거칠어 인덕션 상판 보호패드 권장 · 아이보리 착색 방지 위해 식세기보다 손세척 권장. 제조사 공식 무게(g) 미공시(무쇠 대비 가벼운 알루미늄 주물). 오발 31cm(가로 310mm)은 광파오븐(폭 301mm)에 안 들어가니 인덕션·서빙 전용으로만 선택하세요.",
-        "primary": {
-          "label": "29CM 원형 28cm 세트 (₩56,550 · 무배)",
-          "href": "https://www.29cm.co.kr/products/3746031"
-        },
-        "secondary": {
-          "label": "쿠팡 로켓 28cm 세트 (₩61,180)",
-          "href": "https://www.coupang.com/vp/products/9501226739"
-        },
-        "extraLinks": [
-          {
-            "label": "29CM 데켓 전체 라인업",
-            "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
-          }
-        ],
-        "variantGroup": "daekket-cookplate",
-        "defaultVariant": "daekket-round-28",
-        "variants": [
-          {
-            "id": "daekket-round-28",
-            "saveId": "daekket-round-28",
-            "buttonRank": "대표 · 1번 타자",
-            "buttonTitle": "원형 28cm + 뚜껑 (1.7L)",
-            "buttonPrice": "₩56,550",
-            "image": "./assets/wishlist/daekket-round-28.jpg",
-            "alt": "락앤락 데켓 주물 IH 원형 쿡플레이트 28cm 어스 아이보리 + 유리뚜껑 + 실리콘 손잡이 2P",
-            "width": 700,
-            "height": 700,
-            "choice": "대표 · 손님용 만능 1순위",
-            "category": "손님용 큰 그릇 겸 냄비 · 1번 타자",
-            "title": "락앤락 데켓 원형 28cm + 유리뚜껑 (어스)",
-            "model": "CAL2863IH · 1.7L · W270×L270×H93mm · 흡착노브 유리뚜껑 + 실리콘 손잡이 2P",
-            "priceLabel": "29CM 세일가 (26.12.28 · 39%↓ · 무배)",
-            "price": "₩56,550",
-            "priceKrw": 56550,
-            "priceUsd": null,
-            "original": "₩92,000",
-            "compare": "쿠팡 로켓 ₩61,180 · 뚜껑+손잡이 가치 차감 시 본체 순수 체감 ~₩31,950",
-            "reason": "무조건 첫 구매 1번 타자! 2~3인 손님용 파스타·감바스·전골·오븐 그라탱까지 '냄비+큰 서빙 그릇' 1개로 해결. 실측 Ø270mm로 나비엔 광파오븐(회전 Ø288mm·폭 301mm)에 쏙 들어가고, 기존 주방 리스트 스키야키팬(24,420원·뚜껑X)을 대체하면 순증 비용 단 32,130원!",
-            "specs": [
-              "용량 1.7L · 실측 W270×L270×H93mm",
-              "나비엔 광파오븐 회전 통과 OK (Ø288mm)",
-              "국내 알루미늄 통주물 + 7세대 올세라믹 (50만회)",
-              "흡착 분리 노브 유리뚜껑 + 실리콘 손잡이 2P 증정",
-              "IH·가스·오븐 OK(뚜껑 제외) / 전자레인지 불가"
-            ],
-            "watch": "체크: 용사 IH 바닥 보호를 위해 인덕션 보호패드 권장 · 아이보리 착색 예방을 위해 식세기 대신 손세척 권장. 제조사 공식 무게(g) 미공시(무쇠보다 가벼운 다이캐스팅). 먼저 이 1개로 실사용해 본 뒤 손님상이 잦으면 아래 서브 1/2를 추가해도 단품 세일가라 손해가 없습니다.",
-            "primary": {
-              "label": "29CM 원형 28cm 세트 (₩56,550 · 무배)",
-              "href": "https://www.29cm.co.kr/products/3746031"
-            },
-            "secondary": {
-              "label": "쿠팡 로켓 28cm 세트 (₩61,180)",
-              "href": "https://www.coupang.com/vp/products/9501226739"
-            },
-            "extraLinks": [
-              {
-                "label": "29CM 데켓 전체 라인업",
-                "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
-              }
-            ]
-          },
-          {
-            "id": "daekket-oval-31",
-            "saveId": "daekket-oval-31",
-            "buttonRank": "서브 1 · 손님용 대접시",
-            "buttonTitle": "오발 31cm + 뚜껑 (1.6L)",
-            "buttonPrice": "₩60,040",
-            "image": "./assets/wishlist/daekket-oval-31.jpg",
-            "alt": "락앤락 데켓 주물 IH 오발 쿡플레이트 31cm 어스 아이보리 + 유리뚜껑 세트",
-            "width": 700,
-            "height": 700,
-            "choice": "서브 1 · 손님상 대형 플래터",
-            "category": "손님용 보쌈·스테이크 대접시 · 2번 타자 A",
-            "title": "락앤락 데켓 오발 31cm + 유리뚜껑 (어스)",
-            "model": "CAL3163IH · 공식 1.6L · W310×L220×H73mm · 인덕션·서빙 전용 대접시",
-            "priceLabel": "쿠팡 로켓 쿠폰가 (26.12.28 · 43%↓ · 무배)",
-            "price": "₩60,040",
-            "priceKrw": 60040,
-            "priceUsd": null,
-            "original": "₩106,000",
-            "compare": "29CM ₩65,180(+손잡이2P) · 네이버 공식몰 ₩74,200 · 원형28+오발31 총 ₩116,590",
-            "reason": "순수 '손님용 큰 접시' 비주얼 최강! 보쌈·스테이크·생선찜·대형 샐러드·파스타를 도자기 타원 플래터처럼 근사하게 세팅하는 2번 타자. 1순위 원형 28cm(29CM)에서 실리콘 손잡이 2P를 이미 챙겼다면 오발 31cm은 쿠팡 로켓(60,040원)으로 추가해 합계 116,590원(공식 대콤비 대비 -1.2~1.8만) 완성!",
-            "specs": [
-              "공식 용량 1.6L · 실측 W310×L220×H73mm",
-              "⚠️ 나비엔 광파오븐 진입 불가 (폭 301mm 초과)",
-              "인덕션 조리 + 손님용 대형 서빙 접시 전용",
-              "흡착 분리 노브 강화유리뚜껑 포함 (쿠팡 손잡이 별매)",
-              "국내 알루미늄 통주물 + 7세대 올세라믹 (50만회)"
-            ],
-            "watch": "필수 주의: 가로 실측 310mm라 나비엔 광파오븐(조리실 폭 301mm)에 들어가지 않습니다! 오븐 조리까지 겸하려면 서브 2(오발 27cm)를, 오븐 없이 순수 인덕션·손님용 대형 대접시 비주얼이 목적이면 오발 31cm을 선택하세요.",
-            "primary": {
-              "label": "쿠팡 로켓 31cm 세트 (₩60,040 · 무배)",
-              "href": "https://www.coupang.com/vp/products/9501226739?itemId=28305600907&vendorItemId=95258301411"
-            },
-            "secondary": {
-              "label": "29CM 31cm + 손잡이2P (₩65,180)",
-              "href": "https://www.29cm.co.kr/products/3746032"
-            },
-            "extraLinks": [
-              {
-                "label": "29CM 데켓 전체 라인업",
-                "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
-              }
-            ]
-          },
-          {
-            "id": "daekket-oval-27",
-            "saveId": "daekket-oval-27",
-            "buttonRank": "서브 2 · 오븐 겸용 서브",
-            "buttonTitle": "오발 27cm 단품 (0.9L)",
-            "buttonPrice": "₩48,590",
-            "image": "./assets/wishlist/daekket-oval-27.jpg",
-            "alt": "락앤락 데켓 주물 IH 오발 쿡플레이트 27cm 어스 아이보리 단품",
-            "width": 700,
-            "height": 700,
-            "choice": "서브 2 · 광파오븐 통과 타원 접시",
-            "category": "오븐 그라탱·사이드 서브 접시 · 2번 타자 B",
-            "title": "락앤락 데켓 오발 27cm 단품 + 손잡이 2P (어스)",
-            "model": "CAL2763IH · 0.9L · W270×L190×H60mm · 광파오븐 호환 서브 플레이트",
-            "priceLabel": "29CM 세일가 (26.12.28 · 30%↓ · 무배)",
-            "price": "₩48,590",
-            "priceKrw": 48590,
-            "priceUsd": null,
-            "original": "₩69,000",
-            "compare": "29CM 첫구매 ₩48,030 · 쿠팡(+뚜껑) ₩62,510 · 원형28+오발27 총 ₩105,140",
-            "reason": "광파오븐에서도 쓰고 싶은 손님상 2번째 타원 접시! 실측 W270×L190mm로 나비엔 광파오븐(폭 301mm)을 통과해 그라탱·리조또·생선구이·사이드 디쉬에 딱 맞으며, 원형 28cm 세트(56,550원)와 합쳐도 105,140원(손잡이 4P)으로 가장 실속 있는 2개 조합!",
-            "specs": [
-              "용량 0.9L · 실측 W270×L190×H60mm",
-              "나비엔 광파오븐 통과 OK (폭 301mm 이내)",
-              "전용 실리콘 손잡이 2P 무료 증정 (유리뚜껑 미포함)",
-              "리조또·그라탱·감바스·사이드 서빙 최적",
-              "IH·가스·오븐 OK / 전자레인지 불가 · 손세척 권장"
-            ],
-            "watch": "체크: 높이 60mm·용량 0.9L의 얕은 타원 접시라 2~3인 메인 큰 그릇보다는 사이드·오븐 그라탱 서브 용도입니다. 첫 구매 1번 타자는 반드시 대표 [원형 28cm 세트(1.7L)]부터 시작하세요!",
-            "primary": {
-              "label": "29CM 오발 27cm 단품 (₩48,590 · 무배)",
-              "href": "https://www.29cm.co.kr/products/3680936"
-            },
-            "secondary": {
-              "label": "쿠팡 오발 27cm+뚜껑 (₩62,510)",
-              "href": "https://www.coupang.com/vp/products/9501226739"
-            },
-            "extraLinks": [
-              {
-                "label": "29CM 데켓 전체 라인업",
-                "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
-              }
-            ]
-          }
-        ],
-        "bundle": null,
-        "hasPrinterGuideLink": false
       },
       {
         "id": "lululemon-ltt",
