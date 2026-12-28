@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 스킬 플레이북 10선 · 활용성 매트릭스 · ZZEE</title>
+<meta name="description" content="2026-12-27 선별 AI 스킬·도구 10종(S8·S11 제외)의 핵심 원리, 보안 가드레일 및 3대 워크플로우 축 활용성 감사 보드." />
+<style>
+  :root {
+    --canvas: #f3f5f8;
+    --surface: #ffffff;
+    --surface-soft: #f7f8fb;
+    --surface-hover: #eef2f7;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #64748b;
+    --hairline: rgba(15, 23, 42, 0.08);
+    --input-border: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #e8f0fe;
+    --accent-ink: #1d4ed8;
+    --s-bg: #e6f7ee;
+    --s-ink: #15803d;
+    --a-bg: #fef3dc;
+    --a-ink: #b45309;
+    --b-bg: #eceff4;
+    --b-ink: #475569;
+    --excl-bg: #fee9e9;
+    --excl-ink: #b91c1c;
+    --ax1-bg: #e8f0fe;
+    --ax1-ink: #1d4ed8;
+    --ax2-bg: #f3e8ff;
+    --ax2-ink: #7e22ce;
+    --ax3-bg: #e0f7f4;
+    --ax3-ink: #0f766e;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  body { overflow-x: clip; }
+
+  a { color: inherit; text-decoration: none; }
+
+  code {
+    background: var(--surface-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--ink);
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 24px 80px;
+  }
+
+  .back-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .15s, color .15s;
+  }
+  .back-link:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  /* 1. Group separation: 24px whitespace, zero outer group dividers */
+  section, header {
+    margin-bottom: 24px;
+  }
+  section:last-of-type {
+    margin-bottom: 0;
+  }
+
+  /* 2. Cards & containers: elevated tonal white surface on light canvas, zero outer border */
+  .card-surface {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 6. Badges & tags: borderless filled pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    border: none;
+    white-space: nowrap;
+  }
+  .pill-s { background: var(--s-bg); color: var(--s-ink); }
+  .pill-a { background: var(--a-bg); color: var(--a-ink); }
+  .pill-b { background: var(--b-bg); color: var(--b-ink); }
+  .pill-excl { background: var(--excl-bg); color: var(--excl-ink); }
+  .pill-ax1 { background: var(--ax1-bg); color: var(--ax1-ink); }
+  .pill-ax2 { background: var(--ax2-bg); color: var(--ax2-ink); }
+  .pill-ax3 { background: var(--ax3-bg); color: var(--ax3-ink); }
+  .pill-dark { background: #1e293b; color: #f8fafc; }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 920px;
+  }
+  .hero-sub strong { color: var(--ink-2); font-weight: 700; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .kpi {
+    background: var(--surface-soft);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .kpi-val.tone-s { color: var(--s-ink); }
+  .kpi-val.tone-a { color: var(--a-ink); }
+  .kpi-val.tone-b { color: var(--b-ink); }
+  .kpi-note {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sec-desc {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* TOP 4 Action Cards */
+  .top4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .action-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .action-card h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .action-body {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .action-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: auto;
+  }
+  .mini-box {
+    background: var(--surface-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .mini-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fbtn {
+    border: none;
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .fbtn:hover { background: var(--surface-hover); }
+  .fbtn.active {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  /* 7. Functional border exception & WCAG >= 3:1 contrast on input */
+  .search-input {
+    min-width: 240px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--input-border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input::placeholder { color: #64748b; }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+
+  /* 5. Clean Table: zero outer border, zero vertical dividers, single 8% hairline below header & rows */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 760px;
+  }
+  table.matrix th {
+    text-align: left;
+    padding: 10px 12px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  table.matrix td {
+    padding: 13px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink-2);
+  }
+  table.matrix tbody tr:last-child td {
+    border-bottom: none;
+  }
+  table.matrix tbody tr:hover {
+    background: var(--surface-soft);
+  }
+  .skill-cell-title {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .skill-cell-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .fit-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .fit-high { background: var(--s-bg); color: var(--s-ink); }
+  .fit-mid { background: var(--a-bg); color: var(--a-ink); }
+  .fit-low { background: var(--b-bg); color: var(--b-ink); }
+  .fit-no { background: var(--excl-bg); color: var(--excl-ink); }
+
+  /* Detailed 10-Skill Cards */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .skill-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .skill-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .skill-principle {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .tri-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tri-item {
+    background: var(--surface-soft);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .tri-item .k {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-right: 6px;
+    text-transform: uppercase;
+  }
+  .tri-item.risk-box {
+    background: #fdf6f6;
+    color: #7f1d1d;
+  }
+  .tri-item.risk-box .k {
+    color: var(--excl-ink);
+  }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .link-pill:hover {
+    background: var(--accent-soft);
+  }
+
+  /* 3 & 4. Inset List Dividers (56px left inset for icon/badge rows, single 8% hairline) */
+  .inset-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .inset-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+  }
+  .inset-row + .inset-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 56px;
+    right: 0;
+    height: 1px;
+    background: var(--hairline);
+  }
+  .row-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .rb-excl { background: var(--excl-bg); color: var(--excl-ink); }
+  .rb-main { background: var(--s-bg); color: var(--s-ink); }
+  .rb-game { background: var(--ax2-bg); color: var(--ax2-ink); }
+  .rb-design { background: var(--ax1-bg); color: var(--ax1-ink); }
+
+  .row-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .row-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .row-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .empty-note {
+    padding: 28px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+  }
+
+  .page-foot {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .top4-grid, .detail-grid, .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 16px 14px 60px; }
+    .card-surface { padding: 20px 18px; }
+    .action-meta { grid-template-columns: 1fr; }
+    .search-input { width: 100%; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="back-bar" aria-label="상위 이동">
+    <a class="back-link" href="../index.html">← ZZEE 인덱스</a>
+    <div class="pill-row">
+      <a class="back-link" href="../20261201-moving-plan/index.html">ZZAE Inventory ↗</a>
+      <a class="back-link" href="../design-effects/index.html">Design Effects ↗</a>
+      <a class="back-link" href="../3z-creator/index.html">3Z Creator ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="card-surface hero">
+    <div class="hero-top">
+      <div class="pill-row">
+        <span class="pill pill-dark">ZZEE · AI Playbook</span>
+        <span class="pill pill-s">10종 스킬 등록 완료</span>
+        <span class="pill pill-excl">S8 · S11 명시 제외</span>
+      </div>
+      <span style="font-size:12.5px;color:var(--muted);font-weight:600;">Updated 2026-12-28</span>
+    </div>
+    <h1>AI 스킬 플레이북 10선 &amp; 3대 워크플로우 활용성 감사</h1>
+    <p class="hero-sub">
+      2026-12-27 선별한 AI 스킬·도구 12종(<code>S1~S12</code>) 중 <strong>S8·S11을 제외</strong>하고
+      <strong>10종을 글로벌 AI 스킬(<code>ig-ai-playbook-202612</code>)로 등록</strong>했습니다.
+      <strong>디자인·브랜드·숏폼 제작</strong>, <strong>게임·3D 인터랙티브 개발(KIAURA: UNITE)</strong>, <strong>개인 공간·홈 자동화(3D 평면도·A1 mini)</strong> 3대 축에 대입한 실전 판정입니다.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">글로벌 스킬 등록 / 제외</div>
+        <div class="kpi-val">10종 <span style="font-size:14px;color:var(--muted);font-weight:700;">/ 2종 제외</span></div>
+        <div class="kpi-note">S8·S11 제외, 10종 체크리스트 영구 등록</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">S등급 · 즉시 적용 강추</div>
+        <div class="kpi-val tone-s">4종</div>
+        <div class="kpi-note">S1 · S3 · S4 · S5 (게임·3D·공간·숏폼 직결)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">A등급 · 선택 적용</div>
+        <div class="kpi-val tone-a">4종</div>
+        <div class="kpi-note">S2 · S6 · S7 · S10 (홈 전용·개념 자체 구현)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">B등급 · 참고 보관</div>
+        <div class="kpi-val tone-b">2종</div>
+        <div class="kpi-note">S9 · S12 (앱·광고 폐기, 설계 패턴만 보관)</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP 4 IMMEDIATE ACTIONS -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">프로젝트 축별 즉시 써먹을 TOP 4 액션</h2>
+        <p class="sec-desc">추상적 일반론을 배제하고, 진행 중인 실제 작업에 바로 투입할 핵심 조합 4건만 추렸습니다.</p>
+      </div>
+    </div>
+    <div class="top4-grid">
+      <article class="action-card">
+        <div class="pill-row">
+          <span class="pill pill-ax2">축 2 · 게임·3D 개발 (KIAURA: UNITE)</span>
+          <span class="pill pill-s">S1 + S5 결합</span>
+        </div>
+        <h3>1. PvE 전투 체감 보정 + WebGL 훈련장 셰이더 규율</h3>
+        <p class="action-body">
+          <code>MatchEngine</code> PvE 웨이브·보스 및 모바일·비관통 원거리 전투에 <strong>첫 발 경고 빗나감 · HP 1 생존 유예(0.3s, PvE 한정) · 3타 클러치 계수</strong>를 서버 권위로 적용합니다. 동시에 3D WebGL 훈련장에 <strong><code>features.*</code> 토글 · 단일 셰이더 컴포저 · 고정 시드</strong>를 도입해 VFX 회귀 버그를 차단합니다.
+        </p>
+        <div class="action-meta">
+          <div class="mini-box"><strong>예상 효과</strong>초반 60초 이탈률(First-Play Bounce) 감소 및 모바일 30~60fps 안정화</div>
+          <div class="mini-box"><strong>리스크·제약</strong>₩0 · PvP 5v5에는 숨은 유예 금지(입력 버퍼링·3타 계수만 투명 적용)</div>
+        </div>
+      </article>
+
+      <article class="action-card">
+        <div class="pill-row">
+          <span class="pill pill-ax3">축 3 · 공간·3D 프린팅 (이사 플랜 &amp; A1 mini)</span>
+          <span class="pill pill-s">S3 + S7 결합</span>
+        </div>
+        <h3>2. 3D 평면도 협소동선 히트맵 + 입주 당일 창고 Wi-Fi 4단계 점검</h3>
+        <p class="action-body">
+          기존 3D 평면도·창고 뷰어에 <strong>&lt;60cm 빨강 / 60~80cm 노랑</strong> 바닥 히트맵을 얹어 <strong>3인 소파(W1620) vs 1.5인 소파(W1200) · 타원 식탁(의자 인출 60cm) · 창고 수납장·A1 mini 타워</strong> 간섭을 사전 검증하고, 입주 직후 <strong>창고 문 닫은 상태 2.4GHz 채널(1/6/11)</strong>을 10분 진단합니다.
+        </p>
+        <div class="action-meta">
+          <div class="mini-box"><strong>예상 효과</strong>대형 가구 오구매·반품비(4~10만 원) 및 A1 mini 무선 전송 끊김 차단</div>
+          <div class="mini-box"><strong>리스크·제약</strong>₩0 · 추정 천장고(230cm) 맹신 금지, 입주 당일 줄자 실측 필수</div>
+        </div>
+      </article>
+
+      <article class="action-card">
+        <div class="pill-row">
+          <span class="pill pill-ax1">축 1 · 디자인·브랜드·숏폼 제작 워크플로우</span>
+          <span class="pill pill-s">S4 + S10 결합</span>
+        </div>
+        <h3>3. 제품·숏폼 3D 실사 캘리브레이션 + '안티알고리즘' 시안 규칙</h3>
+        <p class="action-body">
+          제품 3D 비주얼과 10초 숏폼 렌더에 <strong>실사 사진 계측(그림자 0.7~1.8스톱·암부 12~46%) + 폰카 ISP 후처리 + 독립 블라인드 QA</strong>를 적용해 인위적인 CG 광택을 지웁니다. 기획전 배너·AI 피드 시안은 <strong>뻔한 AI 레이아웃 3종 금지(S10)</strong> 규칙으로 차별화합니다.
+        </p>
+        <div class="action-meta">
+          <div class="mini-box"><strong>예상 효과</strong>제품·F&amp;B 리얼리즘 원칙의 정량화 및 브랜드 배너 시안 변주력 향상</div>
+          <div class="mini-box"><strong>리스크·제약</strong>₩0(로컬 Blender 4.5 모듈 발췌 · 유료 클라우드 및 미검증 DM 파일 금지)</div>
+        </div>
+      </article>
+
+      <article class="action-card">
+        <div class="pill-row">
+          <span class="pill pill-ax3">축 3 · 개인 홈 데스크 · 자취방 자동화</span>
+          <span class="pill pill-a">S2 + S6 선택 도입</span>
+        </div>
+        <h3>4. 구형 안드로이드 폰 → 책상 상태판(PhoneBox) 또는 창고 감시캠(Homedroid)</h3>
+        <p class="action-body">
+          남는 안드로이드 공기계가 있다면 <strong>집 책상에서는 S2 PhoneBox(MIT)</strong>로 AI 세션·PC 리소스·3D 출력 경과를 띄우고, <strong>창고에서는 S6 Homedroid 초경량 IPCam(RAM 50~120MB)</strong>으로 A1 mini 출력 보조 모니터링과 Syncthing 로컬 백업을 구성합니다.
+        </p>
+        <div class="action-meta">
+          <div class="mini-box"><strong>예상 효과</strong>보조 모니터·홈캠 구매비 및 월 클라우드 백업 구독료 ₩0 절감</div>
+          <div class="mini-box"><strong>리스크·제약</strong>개인 홈 전용(업무용·공용망 금지) · 배터리 80% 충전 제한 &amp; Tailscale 필수</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MATRIX TABLE + FILTER -->
+  <section class="card-surface">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">등록 10종 × 3대 워크플로우 축 적합성 매트릭스</h2>
+        <p class="sec-desc">등급·축 필터와 검색은 아래 매트릭스와 상세 감사 카드에 동시에 적용됩니다.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-pills" id="filterBar">
+        <button class="fbtn active" data-filter="all">전체 (10)</button>
+        <button class="fbtn" data-filter="S">S등급 강추 (4)</button>
+        <button class="fbtn" data-filter="A">A등급 선택 (4)</button>
+        <button class="fbtn" data-filter="B">B등급 보관 (2)</button>
+        <button class="fbtn" data-filter="ax1">축1 · 디자인·숏폼</button>
+        <button class="fbtn" data-filter="ax2">축2 · 게임·3D</button>
+        <button class="fbtn" data-filter="ax3">축3 · 공간·홈자동화</button>
+      </div>
+      <input type="search" id="searchInput" class="search-input" placeholder="스킬명·워크플로우·키워드 검색..." aria-label="스킬 검색">
+    </div>
+
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>코드 · 스킬명</th>
+            <th>등급</th>
+            <th>축 1 · 디자인·브랜드·숏폼</th>
+            <th>축 2 · 게임·3D 개발</th>
+            <th>축 3 · 개인 공간·자동화</th>
+            <th>보안·도입 가드레일</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10 DETAILED AUDIT CARDS -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">10종별 구체 활용 시나리오 · 예상 효과 · 리스크 상세 감사</h2>
+        <p class="sec-desc">각 항목의 원본 출처, 당장 써먹을 구체 시나리오 1건, 도입 비용과 보안 제약을 분리 기록했습니다.</p>
+      </div>
+    </div>
+    <div class="detail-grid" id="detailGrid"></div>
+    <div class="empty-note" id="emptyNote" style="display:none;">조건에 맞는 항목이 없습니다. 필터를 '전체 (10)'로 초기화해 보세요.</div>
+  </section>
+
+  <!-- EXCLUDED 2 + PUBLIC REGISTRY SUMMARY -->
+  <section class="two-col">
+    <div class="card-surface">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">명시 제외 2종 확인 (미등록)</h2>
+          <p class="sec-desc">선별 기준에 따라 영구 제외하고 재등록 방지 목록에 기록 완료</p>
+        </div>
+      </div>
+      <ul class="inset-list">
+        <li class="inset-row">
+          <div class="row-badge rb-excl">S8</div>
+          <div class="row-body">
+            <div class="row-title">Claude 아이폰 홈 화면 정리 오픈소스 (<code>homescreen-mcp</code>) · <code>@bixx_ai</code></div>
+            <p class="row-desc">저장소명 미공개 + iOS Configurator/MDM 제약으로 실사용성 제한 → 영구 제외.</p>
+            <div class="card-links">
+              <a class="link-pill" href="https://www.instagram.com/p/Dg-JtkcqSp4/" target="_blank" rel="noopener noreferrer">인스타 원본 ↗</a>
+            </div>
+          </div>
+        </li>
+        <li class="inset-row">
+          <div class="row-badge rb-excl">S11</div>
+          <div class="row-body">
+            <div class="row-title">'위험한 웹사이트 3군데' 팩트체크 (Raven · Turbo AI · WindowSwap) · <code>@studywithturs</code></div>
+            <p class="row-desc">단순 웹사이트 진위 확인 콘텐츠로 재사용 가능한 AI 스킬/도구 비대상 → 영구 제외.</p>
+            <div class="card-links">
+              <a class="link-pill" href="https://www.instagram.com/p/DhaAHucBy8t/" target="_blank" rel="noopener noreferrer">인스타 원본 ↗</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card-surface">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">글로벌 스킬 구성 &amp; 검증된 공개 저장소</h2>
+          <p class="sec-desc">AI 에이전트 전역 스킬 <code>ig-ai-playbook-202612</code> 등록 완료 · 공개 오픈소스 3종 검증</p>
+        </div>
+      </div>
+      <ul class="inset-list">
+        <li class="inset-row">
+          <div class="row-badge rb-main">스킬</div>
+          <div class="row-body">
+            <div class="row-title">글로벌 스킬 <code>ig-ai-playbook-202612</code> (10종 통합 라우터)</div>
+            <p class="row-desc">S1~S7·S9·S10·S12 트리거 키워드, 핵심 체크리스트, 보안 가드레일을 모든 에이전트 세션에서 자동 발견 가능하게 등록.</p>
+          </div>
+        </li>
+        <li class="inset-row">
+          <div class="row-badge rb-game">게임</div>
+          <div class="row-body">
+            <div class="row-title">전투 체감(<code>S1</code>) · WebGL 점진적 셰이더(<code>S5</code>) 연계</div>
+            <p class="row-desc">PvE/PvP 분리 서버 권위 체크리스트와 Three.js 단일 셰이더 컴포저·고정 시드 규칙을 게임·3D 개발 문서에 연결.</p>
+          </div>
+        </li>
+        <li class="inset-row">
+          <div class="row-badge rb-design">OSS</div>
+          <div class="row-body">
+            <div class="row-title">검증된 공식 GitHub 오픈소스 3종 (<code>S2</code> · <code>S4</code> · <code>S6</code>)</div>
+            <p class="row-desc">미검증 DM 배포본은 전면 차단하고, 코드가 공개 검증된 공식 저장소만 채택했습니다.</p>
+            <div class="card-links">
+              <a class="link-pill" href="https://github.com/garycaogan/gary-hometown-3d" target="_blank" rel="noopener noreferrer">gary-hometown-3d (MIT) ↗</a>
+              <a class="link-pill" href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">PhoneBox (MIT) ↗</a>
+              <a class="link-pill" href="https://github.com/sudiptacmd/homedroid" target="_blank" rel="noopener noreferrer">Homedroid (GPL-3.0) ↗</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>ZZEE · AI Skills Playbook (Public Edition · Sanitized)</span>
+    <span><a href="../index.html" style="font-weight:700;color:var(--accent-ink);">← ZZEE Project Index로 돌아가기</a></span>
+  </footer>
+</div>
+
+<script>
+const SKILLS = [
+  {
+    code: "S1",
+    tier: "S",
+    tierLabel: "S등급 · 즉시 강추",
+    verify: "방법론 완결 (업계 검증)",
+    handle: "@ai.forge.kr",
+    title: "게임이 몰래 봐주는 순간 5가지 (Hidden Forgiveness)",
+    principle: "체력 1 생존 유예 · 첫 발 경고 빗나감 · 명중 관용 보정 · 막탄/마무리 2배 · 동적 추격 완화 5원칙.",
+    axes: ["ax2"],
+    ax1: ["비대상", "fit-low", "게임 전투 전용 규칙"],
+    ax2: ["핵심 직결", "fit-high", "KIAURA: UNITE PvE 웨이브·모바일 아레나·비관통 원거리 전투"],
+    ax3: ["비대상", "fit-low", "개인 공간/자동화 해당 없음"],
+    guardrail: "PvE 한정 유예 적용 · PvP는 입력 버퍼링·3타 계수만 허용 · 서버 권위 검증",
+    scenario: "KIAURA: UNITE MatchEngine PvE 몹/포탑 첫 원거리 발사에 경고 빗나감 추가 + PvE 전용 HP 1 유예(0.3s 무적, 쿨다운 40s) + 모바일 비관통 투사체 히트박스 +10% 관용 적용.",
+    impact: "초보 60초 이탈률(First-Play Bounce) 완화, 모바일 터치 손맛과 극적 역전 체감 대폭 상승.",
+    costRisk: "비용 ₩0 (Luau 30~50줄) · PvP 5v5에 숨은 유예를 켜면 불공정 논란이 발생하므로 모드 분기 및 헤드리스 테스트 필수.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaPiMEhZfA/"]
+    ]
+  },
+  {
+    code: "S3",
+    tier: "S",
+    tierLabel: "S등급 · 즉시 강추",
+    verify: "방법론 완결 (자체 HTML)",
+    handle: "@marketer__john",
+    title: "평면도 1장 → 3D 가구배치·협소동선 시뮬레이션 (floorplan-3d-clearance)",
+    principle: "실치수 가구 W×D×H + 문 여닫이 반경 + <60cm 빨강 / 60~80cm 노랑 / 80cm+ 초록 바닥 히트맵.",
+    axes: ["ax3"],
+    ax1: ["참고 가능", "fit-low", "팝업·촬영 공간 동선 사전 점검 시 활용"],
+    ax2: ["보조 참고", "fit-low", "실내 맵 통로폭 기준 참고"],
+    ax3: ["핵심 직결", "fit-high", "자취방 이사 플랜 3D 평면도 & 북향 창고 A1 mini 수직 타워 동선"],
+    guardrail: "임의 가상 가구 금지 · 미측정 천장고(230cm) 추정 표기 · 입주 당일 줄자 실측 필수",
+    scenario: "기존 3D 평면도 뷰어에 바닥 여유폭 히트맵을 얹어 3인 소파(W1620) vs 1.5인 소파(W1200) + 타원 식탁(1400+의자인출 60cm) 검증, 창고 입구 수납장·A1 mini 통로 60cm+ 확인.",
+    impact: "대형 가구 오구매·착불/반품비(건당 4~10만 원)와 창고 문·수납장 간섭 사고를 구매 전에 차단.",
+    costRisk: "비용 ₩0 (단일 HTML Three.js 로컬 실행) · 사진 역산 추정 치수를 그대로 믿고 발주하지 않도록 병목 TOP 5 줄자 실측 필수.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaGEXtpZhy/"]
+    ]
+  },
+  {
+    code: "S4",
+    tier: "S",
+    tierLabel: "S등급 · 즉시 강추",
+    verify: "오픈소스 검증 (MIT)",
+    handle: "garycaogan",
+    title: "코드 100% Blender 실사 3D 파이프라인 (gary-hometown-3d)",
+    principle: "DESIGN.md cm 좌표 분업 + 실사 52장 조명 계측 + 11단계 폰카 ISP 후처리 + 독립 블라인드 QA + video-to-scene(glTF).",
+    axes: ["ax1", "ax2"],
+    ax1: ["핵심 직결", "fit-high", "제품 3D 비주얼·10초 숏폼 실사 조명 캘리브레이션·블라인드 QA"],
+    ax2: ["핵심 직결", "fit-high", "KIAURA 3D 메시·몹 리디자인 좌표 분업·AI 영상→glTF 맵 역산"],
+    ax3: ["보조 참고", "fit-low", "3D 프린팅 출력물 실사 쇼케이스 렌더 참고"],
+    guardrail: "모듈 4종만 경량 발췌 · 유료 클라우드 GPU 미사용 · 공식 mcp-for-blender 외 ZIP 차단",
+    scenario: "① 제품·숏폼 3D 컷에 그림자 0.7~1.8스톱·암부 12~46% + 폰카 ISP 후처리 적용 / ② 게임 3D 몹·로비 리디자인 시 DESIGN.md 좌표 분업 + 독립 블라인드 QA 루프 가동.",
+    impact: "CG/AI 특유의 인위적 광택 제거(제품·음식 사진 리얼리즘 정량화) 및 3D 멀티에이전트 품질 편차 축소.",
+    costRisk: "모듈 발췌 ₩0 (로컬 Blender 4.5 활용) · 전체 46초 실사 렌더는 VRAM 10GB+ 한계로 생략, 공급망 보안 엄수.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhcIIRsPoOb/"],
+      ["GitHub 공식", "https://github.com/garycaogan/gary-hometown-3d"]
+    ]
+  },
+  {
+    code: "S5",
+    tier: "S",
+    tierLabel: "S등급 · 즉시 강추",
+    verify: "방법론 완결 (자체 HTML)",
+    handle: "@noventis_ai",
+    title: "클로드 + Three.js 점진적 키워드 3D 씬 (threejs-incremental-scene)",
+    principle: "기본 도형 시작 → 1턴 1키워드 → features 토글(lil-gui) + 단일 셰이더 컴포저 + 고정 시드 + 모바일 성능 예산.",
+    axes: ["ax2", "ax1"],
+    ax1: ["선택 활용", "fit-mid", "기획전·브랜드 웹 Three.js 인터랙티브 히어로"],
+    ax2: ["핵심 직결", "fit-high", "KIAURA WebGL 3D 훈련장 VFX·셰이더 단계 확장"],
+    ax3: ["보조 참고", "fit-low", "A1 mini 디오라마 STLExporter 참고(가지 ≥0.8mm)"],
+    guardrail: "onBeforeCompile 덮어쓰기 방지 컴포저 · pixelRatio≤2 · 모바일 실배포 과후처리 금지",
+    scenario: "KIAURA WebGL 3D 훈련장에서 영웅별 신규 VFX·안개·블룸 추가 시 features.* 토글 + 단일 셰이더 컴포저 + 토글 전후 스크린샷 비교 규율 적용.",
+    impact: "새 셰이더 추가 시 기존 효과가 조용히 사라지는 회귀 버그 차단 + 모바일 아레나 FPS 저하 예방.",
+    costRisk: "비용 ₩0 · 기존 Three.js 및 Design Effects 워크플로우와 100% 호환, 리스크 극소.",
+    links: []
+  },
+  {
+    code: "S2",
+    tier: "A",
+    tierLabel: "A등급 · 선택 적용",
+    verify: "오픈소스 검증 (MIT · 20k⭐)",
+    handle: "@mu.it.kr",
+    title: "PhoneBox — 구형 안드로이드 폰 데스크 제어 패널",
+    principle: "루팅·클라우드 없이 구형 폰을 Wi-Fi/USB로 연결해 160+ 위젯·PC/AI 상태·미디어를 표시하는 오픈소스 패널.",
+    axes: ["ax3"],
+    ax1: ["설치 금지", "fit-no", "업무용·공용 PC 보안망 및 외부 바이너리 제약으로 제외"],
+    ax2: ["보조 참고", "fit-low", "개인 개발 PC에서 게임 테스트 리소스 모니터링 보조"],
+    ax3: ["선택 적용", "fit-mid", "집 책상 AI 세션 할당량·PC 상태·A1 mini 출력 타이머 표시판"],
+    guardrail: "개인 홈 PC 전용 · 공식 GitHub Releases만 설치 · 로컬 Wi-Fi 전용 · 배터리 80% 제한",
+    scenario: "집 책상에 남는 안드로이드 폰을 거치해 AI 코딩 세션 상태, 3D 출력 경과 및 CPU/RAM 리소스를 상시 표시.",
+    impact: "창 전환(Alt-Tab) 없이 백그라운드 작업과 3D 출력 상태를 한눈에 모니터링.",
+    costRisk: "비용 ₩0(공기계 보유 시) · 공용/업무 PC 설치 금지, 포트포워딩 금지 및 민감 토큰/계정명 노출 금지.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhbYItyS2S8/"],
+      ["GitHub 공식", "https://github.com/ersinkoc/phonebox"]
+    ]
+  },
+  {
+    code: "S6",
+    tier: "A",
+    tierLabel: "A등급 · 선택 적용",
+    verify: "오픈소스 검증 (GPL-3.0)",
+    handle: "@faber.ai.studio",
+    title: "안드로이드 공기계 홈서버 Homedroid (v2.1.1)",
+    principle: "APK 하나로 64비트 공기계를 IPCam·Jellyfin·Immich·USB NAS/Syncthing·Home Assistant·로컬 AI(MCP) 서버로 전환.",
+    axes: ["ax3"],
+    ax1: ["사용 금지", "fit-no", "업무·기밀 원본 자료 저장 절대 금지"],
+    ax2: ["비대상", "fit-low", "게임 본개발과 무관"],
+    ax3: ["선택 적용", "fit-mid", "북향 창고 A1 mini 초경량 IPCam(50~120MB) + 개인 Syncthing 백업"],
+    guardrail: "64비트/Android 10+ · 배터리 스웰링 방지(80% 제한/스마트플러그) · Tailscale 전용",
+    scenario: "이사 후 64비트 공기계에 IPCam 모듈(RAM 50~120MB)만 경량 구동해 북향 창고 A1 mini 출력 보조 감시캠 + 개인 Syncthing 로컬 백업 서버 구축.",
+    impact: "별도 홈캠 구매비와 월 클라우드 백업 구독료 ₩0 절감.",
+    costRisk: "비용 ₩0 · 24시간 충전 시 배터리 팽창(스웰링) 위험이 가장 큰 리스크 → 80% 충전 제한·스마트플러그 + Keep logs in memory only 필수.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaRMhohI3A/"],
+      ["GitHub 공식", "https://github.com/sudiptacmd/homedroid"]
+    ]
+  },
+  {
+    code: "S7",
+    tier: "A",
+    tierLabel: "A등급 · 선택 적용",
+    verify: "방법론 완결 (Win/Mac)",
+    handle: "@captain_kim.ai",
+    title: "AI 로컬 Wi-Fi 속도·간섭·연결 기기 4단계 진단 워크플로우",
+    principle: "① Ping/Jitter 측정 → ② 백그라운드 점유 앱 탐지 → ③ 주변 채널 간섭 스캔 → ④ 연결 기기 점검 4단계 체크.",
+    axes: ["ax3"],
+    ax1: ["실행 금지", "fit-no", "공용·업무망 네트워크 스캔 금지 → 개인 집 Wi-Fi 전용"],
+    ax2: ["보조 참고", "fit-low", "집 PC 멀티플레이 테스트 핑 지연 점검 시 참고"],
+    ax3: ["선택 적용", "fit-mid", "입주 체크리스트(창고 문 닫고 2.4GHz A1 mini 신호·채널 진단)"],
+    guardrail: "공유기 비밀번호 AI 입력 절대 금지 · 공용망 스캔 금지 · Windows netsh wlan 병행",
+    scenario: "이사 입주 직후 공유기 설치 시 Windows netsh wlan / Mac wdutil 진단으로 창고 문 닫은 상태의 2.4GHz 채널(1·6·11) 간섭과 A1 mini 전송 안정성을 10분 내 점검.",
+    impact: "A1 mini 원격 .3mf 전송 끊김 방지 및 불필요한 Wi-Fi 증폭기 오구매 사전 예방.",
+    costRisk: "비용 ₩0 · 공유기 관리자 비밀번호는 AI 채팅창에 절대 입력하지 말고 라우터 웹 UI에서 직접 입력.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhZb-PohLKu/"]
+    ]
+  },
+  {
+    code: "S10",
+    tier: "A",
+    tierLabel: "A등급 · 선택 적용",
+    verify: "개념 채택 · 외부 설치 금지",
+    handle: "@daseul.ai",
+    title: "Claude 무료 스킬 5선 개념 카탈로그 (안티알고리즘·스크롤타이드 등)",
+    principle: "안티알고리즘(뻔한 AI 레이아웃 금지) · 스크롤타이드 · 비주얼라이즈 · 쇼츠 스튜디오 · 스프라이트 스태킹 5종 개념.",
+    axes: ["ax1"],
+    ax1: ["선택 적용", "fit-mid", "기획전 배너·AI 피드·브랜드 웹진 시안 변주(안티알고리즘)"],
+    ax2: ["보조 참고", "fit-low", "스프라이트 스태킹은 향후 2.5D 웹 미니게임 참고"],
+    ax3: ["보조 참고", "fit-low", "보유 Design Effects(GSAP+Lenis / Three.js)로 자체 대체"],
+    guardrail: "원본 댓글·DM 미검증 파일 절대 설치 금지 · 기존 검증된 웹 모션 도구로 자체 구현",
+    scenario: "기획전 배너·AI 피드 시안 제작 시 프롬프트 상단에 '전형적 중앙정렬·보라 그라데이션·균일 3열 카드 금지(안티알고리즘)'를 명시해 차별화하고, 스크롤·3D 효과는 GSAP+Lenis/Three.js로 구현.",
+    impact: "AI 특유의 뻔한 템플릿 느낌 탈피 + 외부 미검증 파일 설치에 따른 보안 리스크 0 유지.",
+    costRisk: "비용 ₩0 · 댓글/DM 배포 파일은 출처 미검증이므로 다운로드·실행 전면 금지.",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhaI1wgSzGQ/"]
+    ]
+  },
+  {
+    code: "S9",
+    tier: "B",
+    tierLabel: "B등급 · 참고 보관",
+    verify: "앱 금지 · 패턴 2종 보관",
+    handle: "@solo.meokttungi",
+    title: "HanjiDeck v1.16.0 → 2대 아키텍처 패턴 발췌 (앱 설치 보류)",
+    principle: "비공개 DM 앱은 배제하고 ① 로컬 Python http.server 읽기 전용 폰 뷰, ② 패치노트 JSON→Blender 4.5 업데이트 쇼츠 개념만 보관.",
+    axes: ["ax3", "ax2"],
+    ax1: ["비대상", "fit-low", "브랜드 디자인 업무 해당 없음"],
+    ax2: ["참고 보관", "fit-low", "게임 패치노트 → Blender 3D 업데이트 쇼츠 아이디어"],
+    ax3: ["참고 보관", "fit-low", "무설치 폰 브라우저 읽기 전용 로컬 상태판 패턴"],
+    guardrail: "HanjiDeck 앱 설치 금지(DM 비공개 배포 · 인증 파일 접근 우려 · S2 PhoneBox 중복)",
+    scenario: "별도 앱 설치 없이 iOS/Android 브라우저 공통으로 로컬 작업 상태나 할당량 퍼센트만 띄울 때 표준 http.server + LAN 토큰 인증 읽기 전용 뷰를 붙이는 설계 참고.",
+    impact: "플랫폼 무관 무설치 상태판 패턴 확보 및 기존 Blender 4.5 환경의 홍보 쇼츠 확장성 확보.",
+    costRisk: "앱 미설치로 리스크 0 · LAN 노출 시 반드시 접속 토큰 적용 및 퍼센트·상태만 응답(계정명·토큰 배제).",
+    links: [
+      ["인스타 원본", "https://www.instagram.com/p/DhR1yOlS_Kw/"]
+    ]
+  },
+  {
+    code: "S12",
+    tier: "B",
+    tierLabel: "B등급 · 참고 보관",
+    verify: "광고 폐기 · 대안 초안 보관",
+    handle: "@ellie.aistudy",
+    title: "바이브코딩 부업 릴스 → 광고 필터링 & micro-product-validation 초안",
+    principle: "댓글 'X' 유도형 협찬 광고 판별 3신호 + 대안 린 검증(아이디어 3종→1일 MVP→무광고 반응→사전 Kill-switch).",
+    axes: ["ax2", "ax3"],
+    ax1: ["비대상", "fit-low", "부업 광고 비대상(SNS 댓글 유도 퍼널 역분석 참고만)"],
+    ax2: ["참고 보관", "fit-low", "신작 미니게임 1일 MVP + Kill-switch 검증 프레임"],
+    ax3: ["참고 보관", "fit-low", "3D 프린팅·소형 디지털 에셋 아이디어 빠른 반응 검증"],
+    guardrail: "원본 협찬 릴스·DM 자료 폐기 · 결제 연동·외부 게시·계정 생성 시 매번 사용자 승인 필수",
+    scenario: "차기 미니게임이나 소형 3D 디지털 에셋을 본격 개발하기 전, 1일 최소 시제품 + 무광고 채널 검증 + 사전 중단 기준(Kill-switch)으로 매몰 비용을 차단하는 게이트로 활용.",
+    impact: "장기 매몰 개발 방지 및 댓글·DM 유도형 바이럴 광고를 즉시 걸러내는 기준 확보.",
+    costRisk: "비용 ₩0 · 플랫폼 AI 콘텐츠 공개 정책 확인 및 유료 결제/계정 생성 자동화 금지.",
+    links: []
+  }
+];
+
+let currentFilter = "all";
+let currentQuery = "";
+
+function tierPillClass(t) {
+  return t === "S" ? "pill-s" : t === "A" ? "pill-a" : "pill-b";
+}
+
+function matches(item) {
+  if (currentFilter === "S" || currentFilter === "A" || currentFilter === "B") {
+    if (item.tier !== currentFilter) return false;
+  } else if (currentFilter.startsWith("ax")) {
+    if (!item.axes.includes(currentFilter)) return false;
+  }
+  if (currentQuery) {
+    const q = currentQuery.toLowerCase();
+    const hay = [
+      item.code, item.handle, item.title, item.principle,
+      item.ax1[2], item.ax2[2], item.ax3[2],
+      item.scenario, item.impact, item.costRisk, item.guardrail
+    ].join(" ").toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function render() {
+  const filtered = SKILLS.filter(matches);
+  const tbody = document.getElementById("matrixBody");
+  const grid = document.getElementById("detailGrid");
+  const empty = document.getElementById("emptyNote");
+
+  tbody.innerHTML = filtered.map(s => `
+    <tr>
+      <td>
+        <div class="skill-cell-title"><span class="pill pill-dark" style="padding:2px 7px;margin-right:6px;font-size:11px;">${s.code}</span>${s.title}</div>
+        <div class="skill-cell-sub">${s.handle} · ${s.verify}</div>
+      </td>
+      <td><span class="pill ${tierPillClass(s.tier)}">${s.tierLabel}</span></td>
+      <td><span class="fit-chip ${s.ax1[1]}">${s.ax1[0]}</span><div class="skill-cell-sub">${s.ax1[2]}</div></td>
+      <td><span class="fit-chip ${s.ax2[1]}">${s.ax2[0]}</span><div class="skill-cell-sub">${s.ax2[2]}</div></td>
+      <td><span class="fit-chip ${s.ax3[1]}">${s.ax3[0]}</span><div class="skill-cell-sub">${s.ax3[2]}</div></td>
+      <td style="font-size:12.5px;">${s.guardrail}</td>
+    </tr>
+  `).join("");
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">일치하는 항목이 없습니다.</td></tr>`;
+    grid.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  grid.innerHTML = filtered.map(s => {
+    const linksHtml = s.links.map(([label, url]) =>
+      `<a class="link-pill" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+    ).join("");
+    return `
+      <article class="skill-card">
+        <div class="skill-head">
+          <div class="pill-row">
+            <span class="pill pill-dark">${s.code}</span>
+            <span class="pill ${tierPillClass(s.tier)}">${s.tierLabel}</span>
+            <span class="pill pill-b">${s.verify}</span>
+          </div>
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">${s.handle}</span>
+        </div>
+        <h3 class="skill-title">${s.title}</h3>
+        <p class="skill-principle">${s.principle}</p>
+        <div class="tri-blocks">
+          <div class="tri-item"><span class="k">즉시 시나리오</span>${s.scenario}</div>
+          <div class="tri-item"><span class="k">예상 효과</span>${s.impact}</div>
+          <div class="tri-item risk-box"><span class="k">비용 · 리스크</span>${s.costRisk}</div>
+        </div>
+        <div class="card-links">
+          ${linksHtml}
+          <span class="pill pill-b" style="font-weight:600;">글로벌 스킬 등록: ig-ai-playbook-202612 #${s.code}</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+document.getElementById("filterBar").addEventListener("click", (e) => {
+  const btn = e.target.closest(".fbtn");
+  if (!btn) return;
+  document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  render();
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  currentQuery = e.target.value.trim();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
