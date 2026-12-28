@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#060a14">
-<title>KIAURA ⚡ · v11.15 모바일·PC 3D 체험 아레나 (24영웅 · LOCK/AIM · 4단계 VFX)</title>
+<title>KIAURA ⚡ · v11.16 모바일·PC 3D 체험 아레나 (24영웅 · 비관통 원거리 개편 · LOCK/AIM)</title>
 <style>
   :root {
     --bg: #060a14;
@@ -597,6 +597,7 @@
   .tgt-pill { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; font-size:9.5px; font-weight:900; letter-spacing:0.03em; margin-left:4px; vertical-align:middle; line-height:1.35; white-space:nowrap; flex-shrink:0; }
   .tgt-pill.lock { background: rgba(245,158,11,0.26); color: #fde68a; }
   .tgt-pill.aim  { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+  .pierce-pill { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; font-size:9.5px; font-weight:900; letter-spacing:0.03em; margin-left:4px; vertical-align:middle; line-height:1.35; white-space:nowrap; flex-shrink:0; background: rgba(236,72,153,0.28); color: #fbcfe8; }
   .target-lock-chip {
     position: absolute; top: 58px; left: 50%; transform: translateX(-50%); z-index: 16;
     display: none; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
@@ -1142,7 +1143,7 @@
 <header class="topbar">
   <div class="brand">
     <span class="brand-dot" id="brandDot"></span>
-    <span class="brand-title">KIAURA ⚡ v11.15 모바일·PC 아레나</span>
+    <span class="brand-title">KIAURA ⚡ v11.16 모바일·PC 아레나</span>
     <span class="pill pill-mag">⚔ 근거리 13 · 🎯 원거리 11</span>
   </div>
   <div class="top-controls">
@@ -1239,7 +1240,7 @@
   <section class="viewport-wrap">
     <canvas id="webglCanvas"></canvas>
     <div id="loadingOverlay">
-      <div style="font-size:16px;font-weight:900;color:#6ee7b7;">KIAURA v11.15 모바일·PC 3D 체험 아레나 초기화 중...</div>
+      <div style="font-size:16px;font-weight:900;color:#6ee7b7;">KIAURA v11.16 모바일·PC 3D 체험 아레나 초기화 중...</div>
       <div style="font-size:12px;color:#94a3b8;">60×44m 훈련장 · 어태커8/브루저5/탱커4/컨트롤러7 · 근접6/중거리10/원거리8 · 무한CC 0건 감사</div>
     </div>
     <div class="vp-overlay-top">
@@ -1351,7 +1352,7 @@
         </div>
         <button class="skill-btn q-btn" id="btnSkillQ" data-skill="Q" type="button">
           <span class="key" id="keyQ">Q-A</span>
-          <span class="s-txt"><b><span id="lblQ">성검 삼각장판</span><span class="tgt-pill aim" id="tgtQ">AIM</span><span class="mech-tag" id="tagQ">지연낙하</span></b><small><span id="subQ">근중삼각장판 5.4m</span><span class="cd-tag" id="cdQ"></span></small></span>
+          <span class="s-txt"><b><span id="lblQ">성검 삼각장판</span><span class="tgt-pill aim" id="tgtQ">AIM</span><span class="pierce-pill" id="pierceQ" style="display:none;">관통 PIERCE</span><span class="mech-tag" id="tagQ">지연낙하</span></b><small><span id="subQ">근중삼각장판 5.4m</span><span class="cd-tag" id="cdQ"></span></small></span>
           <span class="cd-curtain" id="cdOvQ"></span><span class="cd-center" id="cdNumQ"></span>
         </button>
       </div>
@@ -1363,14 +1364,14 @@
         </div>
         <button class="skill-btn e-btn" id="btnSkillE" data-skill="E" type="button">
           <span class="key" id="keyE">E-A</span>
-          <span class="s-txt"><b><span id="lblE">와이드가드 패링</span><span class="tgt-pill aim" id="tgtE">AIM</span><span class="mech-tag" id="tagE">카운터</span></b><small><span id="subE">방어돔R4.5m+리셋!</span><span class="cd-tag" id="cdE"></span></small></span>
+          <span class="s-txt"><b><span id="lblE">와이드가드 패링</span><span class="tgt-pill aim" id="tgtE">AIM</span><span class="pierce-pill" id="pierceE" style="display:none;">관통 PIERCE</span><span class="mech-tag" id="tagE">카운터</span></b><small><span id="subE">방어돔R4.5m+리셋!</span><span class="cd-tag" id="cdE"></span></small></span>
           <span class="cd-curtain" id="cdOvE"></span><span class="cd-center" id="cdNumE"></span>
         </button>
       </div>
 
       <button class="skill-btn r-btn" id="btnSkillR" data-skill="R" type="button">
         <span class="key">R</span>
-        <span class="s-txt"><b><span id="lblR">심검 해방 · 6검난무</span><span class="tgt-pill aim" id="tgtR">AIM</span><span class="mech-tag" id="tagR">유나이트</span></b><small id="subR">유나이트 6검강하</small></span>
+        <span class="s-txt"><b><span id="lblR">심검 해방 · 6검난무</span><span class="tgt-pill aim" id="tgtR">AIM</span><span class="pierce-pill" id="pierceR" style="display:none;">관통 PIERCE</span><span class="mech-tag" id="tagR">유나이트</span></b><small id="subR">유나이트 6검강하</small></span>
         <span class="cd-curtain" id="cdOvR"></span><span class="cd-center" id="cdNumR"></span>
       </button>
 
@@ -19435,7 +19436,109 @@ const BALANCE_REPORT_24 = (function applyV113StatusAndBalanceTuning() {
   };
 })();
 
-return { ROLE_META, V115_KIT_PROFILES, RANGE_META, ANTI_KITE_META, STATUS_META, COMBAT_STATUS_20, BALANCE_RULES_V113, BALANCE_REPORT_24, V114_ULT_SPECS_24, PASSIVES_24, AA_ANIM_META, V111_KIT_AA_PROFILES, VFX_SIGNATURES_24, UNITE_KITS_24, UNITE_KITS_25, getRecommendedCombo };
+// =========================================================================
+// v11.16 — NON-PIERCING RANGED PROJECTILE OVERHAUL (STRICT CONCEPT PIERCE ONLY!)
+//   - 100% of Ranged / Mid-Ranged LMB (13/13): pierce = false (front-line body-block!)
+//   - ~90%+ of Ranged Q/E/R projectile/line skills: pierce = false (stops on 1st enemy hit; explosive ones detonate locally via explodeOnStop!)
+//   - ONLY 4 ultra-rare concept-piercing ranged skills across all 24 heroes (4/41 = 9.8% < 10%) with 0.75 pierceFalloff!
+// =========================================================================
+const V1116_CONCEPT_PIERCE_SKILLS = {
+  'light:qA': { pierce: true, maxPierce: 4, pierceFalloff: 0.75, reasonKr: '3면 거울 수렴 고에너지 광선 캐논 (차징 선딜 대가)' },
+  'light:r':  { pierce: true, maxPierce: 5, pierceFalloff: 0.75, reasonKr: '3면 프리즘 반사 광학 레이저망 궁극기' },
+  'gunner:r': { pierce: true, maxPierce: 5, pierceFalloff: 0.75, reasonKr: '23m 좁은 폭(1.8m) 궤도 레일건 관통 저격 궁극기' },
+  'sense:r':  { pierce: true, maxPierce: 4, pierceFalloff: 0.75, reasonKr: '0.65s 약점 스캔 예고 후 일렬 급소 정밀 관통 궁극기' },
+};
+const V1116_EXPLODE_ON_STOP_SKILLS = {
+  'flame:boosted':     { explodeOnStop: true, explodeRadius: 2.2 },
+  'flame:qB':          { explodeOnStop: true, explodeRadius: 3.0 },
+  'mage:r':            { explodeOnStop: true, explodeRadius: 3.4 },
+  'ice:qB':            { explodeOnStop: true, explodeRadius: 2.8 },
+  'alchemist:boosted': { explodeOnStop: true, explodeRadius: 2.0 },
+  'alchemist:qB':      { explodeOnStop: true, explodeRadius: 2.4 },
+};
+const V1116_RANGED_HERO_IDS = new Set([
+  'flame', 'thunder', 'light', 'gunner', 'mage', 'sense', 'ice', 'magnet', 'time', 'psionic', 'life', 'priest', 'alchemist',
+]);
+
+const PIERCE_AUDIT_V1116 = (function applyV1116NonPiercingOverhaul() {
+  // Clean misleading legacy "관통" labels on non-piercing basic attacks
+  if (UNITE_KITS_24.gunner && UNITE_KITS_24.gunner.boosted) {
+    UNITE_KITS_24.gunner.boosted.nameKr = '헤드샷 확정 치명탄';
+  }
+  if (UNITE_KITS_24.light && UNITE_KITS_24.light.boosted) {
+    UNITE_KITS_24.light.boosted.nameKr = '분광 프리즘 집중광 (연쇄 굴절)';
+  }
+
+  let rangedLmbTotal = 0;
+  let rangedLmbPiercing = 0;
+  let rangedProjectileTotal = 0;
+  let rangedConceptPiercing = 0;
+  let explodeOnStopCount = 0;
+  const conceptPierceList = [];
+  const rows24 = [];
+
+  for (const [id, k] of Object.entries(UNITE_KITS_24)) {
+    const isRangedHero = V1116_RANGED_HERO_IDS.has(id);
+    const slotSummary = {};
+    for (const sl of ['lmb', 'boosted', 'qA', 'qB', 'eA', 'eB', 'r']) {
+      const m = k[sl];
+      if (!m) continue;
+      const key = `${id}:${sl}`;
+      const pCfg = V1116_CONCEPT_PIERCE_SKILLS[key] || null;
+      const eCfg = V1116_EXPLODE_ON_STOP_SKILLS[key] || null;
+      m.pierce = !!(pCfg && pCfg.pierce);
+      m.maxPierce = pCfg ? pCfg.maxPierce : 1;
+      m.pierceFalloff = pCfg ? pCfg.pierceFalloff : 1.0;
+      m.pierceReasonKr = pCfg ? pCfg.reasonKr : null;
+      m.explodeOnStop = !!(eCfg && eCfg.explodeOnStop);
+      m.explodeRadius = eCfg ? eCfg.explodeRadius : 0;
+      if (m.shape) {
+        m.shape.pierce = m.pierce;
+        m.shape.maxPierce = m.maxPierce;
+        m.shape.pierceFalloff = m.pierceFalloff;
+        m.shape.explodeOnStop = m.explodeOnStop;
+        m.shape.explodeRadius = m.explodeRadius;
+      }
+      if (m.explodeOnStop) explodeOnStopCount++;
+      if (isRangedHero && sl === 'lmb') {
+        rangedLmbTotal++;
+        if (m.pierce) rangedLmbPiercing++;
+        rangedProjectileTotal++;
+      } else if (isRangedHero && sl !== 'boosted' && m.shape && (m.shape.type === 'line' || m.shape.type === 'homing' || m.shape.type === 'guard')) {
+        rangedProjectileTotal++;
+        if (m.pierce) {
+          rangedConceptPiercing++;
+          conceptPierceList.push({
+            kitId: id, slot: sl, nameKr: m.nameKr,
+            maxPierce: m.maxPierce, pierceFalloff: m.pierceFalloff, reasonKr: m.pierceReasonKr,
+          });
+        }
+      }
+      if (sl !== 'boosted') {
+        slotSummary[sl] = m.pierce ? 'PIERCE' : (m.explodeOnStop ? 'STOP_EXPLODE' : ((m.shape && (m.shape.type === 'line' || m.shape.type === 'homing' || m.shape.type === 'guard')) ? 'STOP_1ST' : (m.shape ? m.shape.type.toUpperCase() : '-')));
+      }
+    }
+    rows24.push({ id, isRangedHero, rangeTier: k.attackRangeType, aaRange: k.aaRange, slots: slotSummary });
+  }
+
+  const out = {
+    version: 'v11.16',
+    rangedHeroCount: V1116_RANGED_HERO_IDS.size,
+    rangedLmbTotal,
+    rangedLmbPiercing,
+    rangedProjectileTotal,
+    rangedConceptPiercing,
+    rangedNonPiercingCount: rangedProjectileTotal - rangedConceptPiercing,
+    pierceRatioPct: Number(((rangedConceptPiercing / Math.max(1, rangedProjectileTotal)) * 100).toFixed(1)),
+    explodeOnStopCount,
+    conceptPierceList,
+    rows24,
+  };
+  window.KIAURA_PIERCE_V1116 = out;
+  return out;
+})();
+
+return { ROLE_META, V115_KIT_PROFILES, RANGE_META, ANTI_KITE_META, STATUS_META, COMBAT_STATUS_20, BALANCE_RULES_V113, BALANCE_REPORT_24, V114_ULT_SPECS_24, PASSIVES_24, AA_ANIM_META, V111_KIT_AA_PROFILES, VFX_SIGNATURES_24, UNITE_KITS_24, UNITE_KITS_25, V1116_CONCEPT_PIERCE_SKILLS, V1116_EXPLODE_ON_STOP_SKILLS, PIERCE_AUDIT_V1116, getRecommendedCombo };
 })();
 </script>
 <script>
@@ -24239,6 +24342,54 @@ function toLocalProxy(d, origin) {
 function getDummiesInShape(dummyArena, rawShape, chargeFrac = 1.0, origin = null) {
   const s = resolveShapeParams(rawShape, chargeFrac);
   const hits = [];
+  if (s.type === 'line') {
+    // v11.16 Non-Piercing Line Resolution: sort front-to-back along ray; stop on 1st enemy unless s.pierce === true!
+    const lineCands = [];
+    const halfW = ((s.width || 2.0) * 0.5) + 0.75;
+    for (const d of dummyArena.list) {
+      const lp = worldToLocal(d.x, d.z, origin);
+      if (lp.z >= -0.35 && lp.z <= (s.range || 10.0) + 0.75 && Math.abs(lp.x) <= halfW) {
+        lineCands.push({ d, lz: lp.z, lx: lp.x });
+      }
+    }
+    lineCands.sort((a, b) => a.lz - b.lz);
+    if (s.pierce === true) {
+      const lim = Math.max(1, s.maxPierce || 5);
+      for (let i = 0; i < Math.min(lim, lineCands.length); i++) hits.push(lineCands[i].d);
+    } else if (lineCands.length > 0) {
+      const first = lineCands[0].d;
+      hits.push(first);
+      if (s.explodeOnStop === true && (s.explodeRadius || 0) > 0) {
+        const expR = s.explodeRadius;
+        for (const d of dummyArena.list) {
+          if (d !== first && Math.hypot(d.x - first.x, d.z - first.z) <= expR + 0.55) {
+            hits.push(d);
+          }
+        }
+      }
+    }
+    return hits;
+  }
+  if (s.type === 'guard') {
+    const cr = s.counterRange || 7.2, cw = s.counterWidth || 3.4;
+    const beamCands = [];
+    for (const d of dummyArena.list) {
+      const lp = worldToLocal(d.x, d.z, origin);
+      const dist = Math.hypot(lp.x, lp.z);
+      if (dist <= (s.radius || 4.6) + 0.5) {
+        hits.push(d);
+      } else if (lp.z >= -0.35 && lp.z <= cr + 0.75 && Math.abs(lp.x) <= cw * 0.5 + 0.75) {
+        beamCands.push({ d, lz: lp.z });
+      }
+    }
+    beamCands.sort((a, b) => a.lz - b.lz);
+    if (s.pierce === true) {
+      for (const c of beamCands) hits.push(c.d);
+    } else if (beamCands.length > 0) {
+      hits.push(beamCands[0].d);
+    }
+    return hits;
+  }
   for (const d of dummyArena.list) {
     const lp = worldToLocal(d.x, d.z, origin);
     const lx = lp.x, lz = lp.z;
@@ -24248,14 +24399,11 @@ function getDummiesInShape(dummyArena, rawShape, chargeFrac = 1.0, origin = null
         const ang = Math.abs(Math.atan2(lx, Math.max(0.01, lz)) * (180 / Math.PI));
         if (ang <= (s.angleDeg * 0.5) + 8) hits.push(d);
       }
-    } else if (s.type === 'line' || s.type === 'dash') {
+    } else if (s.type === 'dash') {
       if (lz >= -0.35 && lz <= s.range + 0.75 && Math.abs(lx) <= ((s.width || 2.0) * 0.5) + 0.75) hits.push(d);
     } else if (s.type === 'circle' || s.type === 'ring') {
       const cz = s.centerZ || 0;
       if (Math.hypot(lx, lz - cz) <= (s.radius || 5.0) + 0.75) hits.push(d);
-    } else if (s.type === 'guard') {
-      const cr = s.counterRange || 7.2, cw = s.counterWidth || 3.4;
-      if ((lz >= -0.35 && lz <= cr + 0.75 && Math.abs(lx) <= cw * 0.5 + 0.75) || dist <= (s.radius || 4.6) + 0.5) hits.push(d);
     } else if (s.type === 'homing') {
       if (dist <= (s.range || 13.5) + 0.75) hits.push(d);
     }
@@ -24379,8 +24527,8 @@ const ATTACK_PATTERNS_12 = [
   { id: 'chain',       key: '5', kr: '연쇄',      en: 'CHAIN',       cat: '번지고 퍼지기', desc: '첫 타격 → 주변 적 최대 4회 지그재그 아크 점프' },
   { id: 'split',       key: '6', kr: '분열',      en: 'SPLIT',       cat: '번지고 퍼지기', desc: '모체 탄환 착탄 시 5발 방사형 자탄 분열' },
   { id: 'spread',      key: '7', kr: '산탄',      en: 'SPREAD',      cat: '번지고 퍼지기', desc: '7발 ±26° 부채꼴 동시 발사 · 근접 다탄 폭딜' },
-  { id: 'beam',        key: '8', kr: '빔',        en: 'BEAM',        cat: '쏘는 방법',    desc: '3겹 코어+아우라 연속 관통 광선 · 다단 틱' },
-  { id: 'charge',      key: '9', kr: '모아 쏘기', en: 'CHARGE',      cat: '쏘는 방법',    desc: '응축 코어 팽창 → 대형 관통 충격파 해방' },
+  { id: 'beam',        key: '8', kr: '빔',        en: 'BEAM',        cat: '쏘는 방법',    desc: '3겹 코어+아우라 연속 광선 · 집중 다단 틱' },
+  { id: 'charge',      key: '9', kr: '모아 쏘기', en: 'CHARGE',      cat: '쏘는 방법',    desc: '응축 코어 팽창 → 대형 집중 충격파 (첫 적 정지)' },
   { id: 'orbit',       key: '0', kr: '회전',      en: 'ORBIT',       cat: '내 가까이',    desc: '4개 에너지 오브제 5.0초 공전 · 접촉 적 실시간 타격' },
   { id: 'melee_sweep', key: '-', kr: '휘두르기',  en: 'MELEE SWEEP', cat: '내 가까이',    desc: '실제 3D 무기 전방 120° 호 베기 · 7겹 슬래시' },
   { id: 'turret',      key: '=', kr: '자동 포탑', en: 'TURRET',      cat: '내 가까이',    desc: '3D 포신 실시간 조준(lookAt) · 0.55s 탄환 자동 사격' },
@@ -24388,28 +24536,28 @@ const ATTACK_PATTERNS_12 = [
 const ATTACK_PATTERN_BY_ID = Object.fromEntries(ATTACK_PATTERNS_12.map(p => [p.id, p]));
 const ATTACK_PATTERN_BY_KEY = Object.fromEntries(ATTACK_PATTERNS_12.map(p => [p.key, p]));
 
-// Natural 24-Kit -> 12-Pattern Mapping (All 12 patterns live across 24 kits; B-branches power new physics with ZERO v11.7 regressions!)
+// v11.16 Natural 24-Kit -> 12-Pattern Mapping (ZERO ranged LMB pierce! 'pierce' reserved STRICTLY for the 4 concept-piercing skills!)
 const KIT_PATTERN_MAP_24 = {
-  flame:     { LMB: 'pierce',      Q_A: 'split',       Q_B: 'split',     E_A: 'beam',        E_B: 'spread',    R: 'split' },
-  thunder:   { LMB: 'chain',       Q_A: 'homing',      Q_B: 'turret',    E_A: 'bounce',      E_B: 'beam',      R: 'chain' },
-  light:     { LMB: 'pierce',      Q_A: 'beam',        Q_B: 'bounce',    E_A: 'beam',        E_B: 'bounce',    R: 'beam' },
-  gunner:    { LMB: 'pierce',      Q_A: 'charge',      Q_B: 'spread',    E_A: 'spread',      E_B: 'turret',    R: 'pierce' },
+  flame:     { LMB: 'split',       Q_A: 'split',       Q_B: 'split',     E_A: 'spread',      E_B: 'spread',    R: 'split' },
+  thunder:   { LMB: 'chain',       Q_A: 'homing',      Q_B: 'turret',    E_A: 'bounce',      E_B: 'chain',     R: 'chain' },
+  light:     { LMB: 'bounce',      Q_A: 'pierce',      Q_B: 'bounce',    E_A: 'beam',        E_B: 'bounce',    R: 'pierce' },
+  gunner:    { LMB: 'homing',      Q_A: 'charge',      Q_B: 'spread',    E_A: 'spread',      E_B: 'turret',    R: 'pierce' },
   phoenix:   { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'spread',    E_A: 'spread',      E_B: 'orbit',     R: 'charge' },
-  mage:      { LMB: 'homing',      Q_A: 'split',       Q_B: 'beam',      E_A: 'homing',      E_B: 'orbit',     R: 'beam' },
-  sense:     { LMB: 'pierce',      Q_A: 'pierce',      Q_B: 'spread',    E_A: 'boomerang',   E_B: 'bounce',    R: 'pierce' },
-  wind:      { LMB: 'melee_sweep', Q_A: 'pierce',      Q_B: 'boomerang', E_A: 'boomerang',   E_B: 'orbit',     R: 'melee_sweep' },
+  mage:      { LMB: 'homing',      Q_A: 'split',       Q_B: 'homing',    E_A: 'homing',      E_B: 'orbit',     R: 'split' },
+  sense:     { LMB: 'homing',      Q_A: 'homing',      Q_B: 'spread',    E_A: 'boomerang',   E_B: 'bounce',    R: 'pierce' },
+  wind:      { LMB: 'melee_sweep', Q_A: 'charge',      Q_B: 'boomerang', E_A: 'boomerang',   E_B: 'orbit',     R: 'melee_sweep' },
   shadow:    { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'boomerang', E_A: 'chain',       E_B: 'chain',     R: 'chain' },
-  assassin:  { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'boomerang', E_A: 'boomerang',   E_B: 'spread',    R: 'pierce' },
+  assassin:  { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'boomerang', E_A: 'boomerang',   E_B: 'spread',    R: 'melee_sweep' },
   berserker: { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'charge',    E_A: 'melee_sweep', E_B: 'orbit',     R: 'charge' },
   tiger:     { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'spread',    E_A: 'melee_sweep', E_B: 'charge',    R: 'melee_sweep' },
   vampire:   { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'boomerang', E_A: 'beam',        E_B: 'orbit',     R: 'orbit' },
   sword:     { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'boomerang', E_A: 'melee_sweep', E_B: 'charge',    R: 'melee_sweep' },
-  ice:       { LMB: 'pierce',      Q_A: 'pierce',      Q_B: 'split',     E_A: 'spread',      E_B: 'spread',    R: 'split' },
-  magnet:    { LMB: 'chain',       Q_A: 'beam',        Q_B: 'bounce',    E_A: 'bounce',      E_B: 'orbit',     R: 'orbit' },
+  ice:       { LMB: 'split',       Q_A: 'homing',      Q_B: 'split',     E_A: 'spread',      E_B: 'spread',    R: 'split' },
+  magnet:    { LMB: 'chain',       Q_A: 'homing',      Q_B: 'bounce',    E_A: 'bounce',      E_B: 'orbit',     R: 'orbit' },
   earth:     { LMB: 'melee_sweep', Q_A: 'charge',      Q_B: 'split',     E_A: 'charge',      E_B: 'orbit',     R: 'charge' },
-  shark:     { LMB: 'melee_sweep', Q_A: 'pierce',      Q_B: 'melee_sweep', E_A: 'melee_sweep', E_B: 'orbit',   R: 'orbit' },
-  fist:      { LMB: 'melee_sweep', Q_A: 'charge',      Q_B: 'pierce',    E_A: 'melee_sweep', E_B: 'bounce',    R: 'charge' },
-  time:      { LMB: 'pierce',      Q_A: 'boomerang',   Q_B: 'split',     E_A: 'orbit',       E_B: 'orbit',     R: 'orbit' },
+  shark:     { LMB: 'melee_sweep', Q_A: 'melee_sweep', Q_B: 'melee_sweep', E_A: 'melee_sweep', E_B: 'orbit',   R: 'orbit' },
+  fist:      { LMB: 'melee_sweep', Q_A: 'charge',      Q_B: 'melee_sweep', E_A: 'melee_sweep', E_B: 'bounce',  R: 'charge' },
+  time:      { LMB: 'orbit',       Q_A: 'boomerang',   Q_B: 'split',     E_A: 'orbit',       E_B: 'orbit',     R: 'orbit' },
   psionic:   { LMB: 'chain',       Q_A: 'homing',      Q_B: 'split',     E_A: 'spread',      E_B: 'charge',    R: 'orbit' },
   life:      { LMB: 'homing',      Q_A: 'homing',      Q_B: 'split',     E_A: 'orbit',       E_B: 'spread',    R: 'orbit' },
   priest:    { LMB: 'beam',        Q_A: 'charge',      Q_B: 'beam',      E_A: 'turret',      E_B: 'orbit',     R: 'beam' },
@@ -25362,7 +25510,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     });
   }
 
-  function spawnPattern12Shot(spec, patId, originOverride = null) {
+  function spawnPattern12Shot(spec, patId, originOverride = null, opts = {}) {
     if (!spec) return null;
     const meta = ATTACK_PATTERN_BY_ID[patId] || ATTACK_PATTERNS_12[0];
     const kit = UNITE_KITS_24[spec.id] || UNITE_KITS_24.sword;
@@ -25738,7 +25886,8 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
 
     // 6) SPLIT — Large Parent Orb Detonating Mid-Flight/Hit into 5 Radial Child Sub-Projectiles!
     } else if (meta.id === 'split') {
-      const splitZ = fwdEnemies.length > 0 && fwdEnemies[0].lp.z > 0.8 && fwdEnemies[0].lp.z <= 8.8 ? fwdEnemies[0].lp.z : 5.2;
+      const splitCapZ = (opts && opts.isLiveSkill && opts.maxRange > 0) ? opts.maxRange : 8.8;
+      const splitZ = fwdEnemies.length > 0 && fwdEnemies[0].lp.z > 0.8 && fwdEnemies[0].lp.z <= splitCapZ ? fwdEnemies[0].lp.z : 5.2;
       const p0 = toWorld(0, 2.25, 0.9), pSplit = toWorld(0, 2.25, splitZ);
       const parentOrb = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.62, 1),
@@ -25755,9 +25904,10 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       shotGroup.add(parentOrb, burstRing);
 
       const children = [];
+      const childSpan = (opts && opts.isLiveSkill && opts.explodeRadius > 0) ? Math.max(1.4, opts.explodeRadius - 0.8) : 5.8;
       for (let i = 0; i < 5; i++) {
         const ang = origin.yaw + ((i - 2) * 0.34); // -39° .. +39° fan!
-        const cEnd = new THREE.Vector3(pSplit.x + Math.sin(ang) * 5.8, 2.0, pSplit.z + Math.cos(ang) * 5.8);
+        const cEnd = new THREE.Vector3(pSplit.x + Math.sin(ang) * childSpan, 2.0, pSplit.z + Math.cos(ang) * childSpan);
         const cOrb = new THREE.Mesh(
           new THREE.OctahedronGeometry(0.30, 0),
           new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? a1Hex : a2Hex, transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false })
@@ -25768,7 +25918,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
         );
         cOrb.visible = false; cTrail.visible = false;
         shotGroup.add(cOrb, cTrail);
-        children.push({ orb: cOrb, trail: cTrail, end: cEnd, hitSet: new Set() });
+        children.push({ orb: cOrb, trail: cTrail, end: cEnd, hitSet: new Set(), stopped: false });
       }
       patternRoot.add(shotGroup);
       metrics.splitChildren = children.length;
@@ -25798,6 +25948,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
               }
             }
             for (const ch of children) {
+              if (ch.stopped) { ch.orb.visible = false; ch.trail.material.opacity = fade * 0.5; continue; }
               ch.orb.visible = su < 0.92;
               ch.trail.visible = true;
               ch.orb.position.lerpVectors(pSplit, ch.end, Math.min(1, su * 1.25));
@@ -25807,6 +25958,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
                 if (!ch.hitSet.has(d) && Math.hypot(ch.orb.position.x - d.x, ch.orb.position.z - d.z) <= 1.85) {
                   ch.hitSet.add(d); metrics.hits++;
                   d.triggerHit(115, '✦ 자탄 분열!', a1Hex, 0.28, false, false);
+                  if (opts && opts.isLiveSkill) { ch.stopped = true; ch.orb.visible = false; break; }
                 }
               }
             }
@@ -25814,7 +25966,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
         },
       });
 
-    // 7) SPREAD — 7 Simultaneous Pellets Firing Across ±26° Fan Cone + Muzzle Burst!
+    // 7) SPREAD — 7 Simultaneous Pellets Firing Across ±26° Fan Cone + Muzzle Burst (each pellet stops on 1st enemy hit!)
     } else if (meta.id === 'spread') {
       const p0 = toWorld(0, 2.2, 1.0);
       const fanFlash = new THREE.Mesh(
@@ -25845,7 +25997,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
           new THREE.MeshBasicMaterial({ color: a1Hex, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })
         );
         shotGroup.add(wrap, tracer);
-        pellets.push({ wrap, tracer, endP, hitSet: new Set() });
+        pellets.push({ wrap, tracer, endP, hitSet: new Set(), stopped: false });
       }
       patternRoot.add(shotGroup);
       metrics.pelletCount = nPellets;
@@ -25856,13 +26008,16 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
           const fade = u < 0.56 ? 1.0 : Math.max(0, 1 - (u - 0.56) / 0.44);
           fanFlash.material.opacity = Math.max(0, 1 - u * 3.2) * 0.92;
           for (const pl of pellets) {
+            if (pl.stopped) { pl.wrap.visible = false; pl.tracer.material.opacity = fade * 0.45; continue; }
             pl.wrap.position.lerpVectors(p0, pl.endP, flyU);
             pl.wrap.visible = flyU < 0.98;
             pl.tracer.material.opacity = fade * 0.72;
             for (const d of liveEnemies) {
               if (!pl.hitSet.has(d) && Math.hypot(pl.wrap.position.x - d.x, pl.wrap.position.z - d.z) <= 1.75) {
                 pl.hitSet.add(d); metrics.hits++;
+                pl.stopped = true; pl.wrap.visible = false;
                 d.triggerHit(78, '🔥 산탄 명중', mainHex, 0.22, false, false);
+                break;
               }
             }
           }
@@ -26213,12 +26368,24 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     vfxRoot.rotation.y = origin.yaw;
 
     const shape = resolveShapeParams(effMv.shape, chargeFrac);
+    if (normKey === 'LMB' && isBoosted && kit.boosted) {
+      if (kit.boosted.explodeOnStop) {
+        shape.explodeOnStop = true;
+        shape.explodeRadius = kit.boosted.explodeRadius || 2.2;
+      }
+      if (kit.boosted.pierce !== undefined) shape.pierce = !!kit.boosted.pierce;
+    }
     if (spec.id === 'earth' && normKey === 'LMB') {
       // v11.5 Giant Earth Warhammer: wide multi-target cleave hitting 2~3 nearby enemies simultaneously!
       shape.type = 'circle'; shape.centerZ = 2.8; shape.radius = isBoosted ? 6.0 : 5.4;
     } else if (isBoosted && kit.attackRangeType === 'melee' && shape.type === 'cone') {
       shape.type = 'line'; shape.range = 5.4; shape.width = 2.2;
     }
+    const effPierce = !!(shape.pierce === true || (effMv && effMv.pierce === true));
+    const effMaxPierce = Math.max(1, shape.maxPierce || (effMv && effMv.maxPierce) || (effPierce ? 4 : 1));
+    const effPierceFalloff = effPierce ? (shape.pierceFalloff || (effMv && effMv.pierceFalloff) || 0.75) : 1.0;
+    const effExplodeOnStop = !!(shape.explodeOnStop === true || (effMv && effMv.explodeOnStop === true));
+    const effExplodeRadius = effExplodeOnStop ? (shape.explodeRadius || (effMv && effMv.explodeRadius) || 2.4) : 0;
     if (effMv.mech === 'CHARGE') baseDmg = Math.round(baseDmg * (0.60 + chargeFrac * 0.60));
     if (isAmbushCrit) {
       baseDmg = Math.round(baseDmg * 1.60);
@@ -26270,14 +26437,17 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       }
     }
     // v11.10 #03 LUMINA (light) — Cyphers Claire Prism Refraction Detection (LMB or Q-A hits active Prism -> 5.2m Multi-Target + Chain Refraction!)
+    // v11.16: Non-piercing LMB is body-blocked if a front-line enemy stands strictly in front of the Prism; concept-piercing Q-A passes through!
     let prismRefractionInfo = null;
     if (spec.id === 'light' && (normKey === 'LMB' || (normKey === 'Q' && branchQ === 'A'))) {
       const activePrisms = deployables.filter(dep => dep.shape && dep.shape.deployKind === 'prism');
       if (activePrisms.length > 0) {
         const maxBeamR = Math.max(shape.range || 0, kit.baseAttackRange || 11.4) + 2.2;
+        const firstBlockLocalZ = (!effPierce && hitDummies.length > 0) ? worldToLocal(hitDummies[0].x, hitDummies[0].z, origin).z : Infinity;
         let hitPrism = null, bestScore = 999;
         for (const pr of activePrisms) {
           const lp = worldToLocal(pr.worldCenter.x, pr.worldCenter.z, origin);
+          if (!effPierce && firstBlockLocalZ < lp.z - 0.55) continue;
           const rayMatch = lp.z >= 0.3 && lp.z <= maxBeamR && Math.abs(lp.x) <= 2.15;
           const cursorMatch = aimCtx && Number.isFinite(aimCtx.cursorX) && Number.isFinite(aimCtx.cursorZ)
             && Math.hypot(pr.worldCenter.x - aimCtx.cursorX, pr.worldCenter.z - aimCtx.cursorZ) <= 2.45;
@@ -26327,6 +26497,13 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       }
     }
     const localHits = hitDummies.map(d => toLocalProxy(d, origin));
+    // v11.16 Visual Beam/Projectile Stop on 1st Enemy for Non-Piercing Line/Guard Attacks!
+    const origShapeRange = shape.range || kit.baseAttackRange || 10.6;
+    const stoppedOnFirstTarget = (shape.type === 'line' || shape.type === 'guard') && !effPierce && localHits.length > 0 && !(prismRefractionInfo && prismRefractionInfo.prismRefracted);
+    const stopLocalZ = stoppedOnFirstTarget ? Math.max(0.85, localHits[0].z) : null;
+    if (stoppedOnFirstTarget && shape.type === 'line') {
+      shape.range = stopLocalZ;
+    }
     dummyArena.clearHighlights();
     for (const d of hitDummies) d.setInRangeHighlight(true, spec.colors.mainHex);
 
@@ -26382,6 +26559,25 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       resetBanner = { text: '🎯 LOCKED · ' + effMv.nameKr + ' (' + modeLbl + ')', timer: 1.9, key: 'LOCKED' };
     }
 
+    // v11.16 Per-Target Damage Breakdown (Concept Pierce 0.75 Falloff / ExplodeOnStop 0.65 Splash)
+    const hitDmgList = hitDummies.map((d, idx) => {
+      if (effPierce && idx > 0) {
+        const mult = Math.max(0.40, Math.pow(effPierceFalloff, idx));
+        return Math.max(1, Math.round(finalDmg * mult));
+      }
+      if (effExplodeOnStop && stoppedOnFirstTarget && idx > 0) {
+        return Math.max(1, Math.round(finalDmg * 0.65));
+      }
+      return finalDmg;
+    });
+    const hitDmgBreakdown = hitDummies.map((d, idx) => ({
+      id: d.id,
+      order: idx + 1,
+      dmg: hitDmgList[idx],
+      mult: Number((hitDmgList[idx] / Math.max(1, finalDmg)).toFixed(3)),
+      role: idx === 0 ? 'primary' : (effPierce ? 'pierce_falloff' : (effExplodeOnStop && stoppedOnFirstTarget ? 'stop_splash' : 'aoe')),
+    }));
+
     const mech = effMv.mech;
     const isLmbCast = normKey === 'LMB' && effMv.deliveryType !== 'SUBMERGE_ERUPT';
     const isAerialDive = effMv.deliveryType === 'AERIAL_LEAP_DIVE';
@@ -26414,7 +26610,15 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     setPatternBadge(resolvedPatternId, mainHex);
     const slotKeyForPat = normKey === 'Q' ? (spec.id + ':Q_' + branchQ) : (normKey === 'E' ? (spec.id + ':E_' + branchE) : '');
     const liveBranchPat = LIVE_PATTERN_DISPATCH_SLOTS[slotKeyForPat] || null;
-    if (liveBranchPat) spawnPattern12Shot(spec, liveBranchPat, origin);
+    if (liveBranchPat) {
+      spawnPattern12Shot(spec, liveBranchPat, origin, {
+        isLiveSkill: true,
+        pierce: effPierce,
+        explodeOnStop: effExplodeOnStop,
+        explodeRadius: effExplodeRadius,
+        maxRange: origShapeRange,
+      });
+    }
     const choreography = buildMechPoseTrack(kit.arch, mech, isBoosted, shape, aaAnimStyle, spec.id, lmbSwingCount);
 
     // 1) Ground Telegraph — v11.7: ZERO LMB ground telegraph AND 100% Kit Native Color (NO hardcoded yellow/rose!)
@@ -26662,7 +26866,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       customUpdaters.push((t) => jawsVfx.update(t));
     } else if (effMv.deliveryType === 'PARABOLIC_LOB') {
       parabolicThisCast = true;
-      projMaxZ = Math.max(0.8, Math.min(maxSpotRange, resolvedSpotZ));
+      projMaxZ = stoppedOnFirstTarget ? stopLocalZ : Math.max(0.8, Math.min(maxSpotRange, resolvedSpotZ));
       rangedFx = createStylizedRangedAttack('alchemist', projMaxZ, spec.colors, isBoosted || normKey !== 'LMB', normKey === 'LMB' ? comboStepThisCast : 3, normKey !== 'LMB' ? 'skill_qe' : (isBoosted ? 'lmb_finisher' : 'lmb_light'));
       projectileCountThisCast = rangedFx.projectileCount || 1;
       addNode(rangedFx.group);
@@ -26723,7 +26927,8 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
         enemyOrb.material.color.set(a2Hex);
         enemyOrb.position.set(0, 2.25, 4.4);
         if (spec.id === 'light') {
-          beamFx = makeAaaBeam(new THREE.Vector3(0, 2.25, 1.4), new THREE.Vector3(0, 2.25, shape.counterRange || 12.6), 1.05, mainHex, a1Hex, true);
+          const cBeamEndZ = stoppedOnFirstTarget ? stopLocalZ : (shape.counterRange || 12.6);
+          beamFx = makeAaaBeam(new THREE.Vector3(0, 2.25, 1.4), new THREE.Vector3(0, 2.25, cBeamEndZ), 1.05, mainHex, a1Hex, true);
           beamObj = addNode(beamFx.group);
           beamObj.visible = false;
         } else {
@@ -26990,6 +27195,22 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
         { hitConfirmOnly: hasBespokePrimaryVfx, slimLmb: isLmbCast && !isBoosted, slimFinisher: isLmbCast && isBoosted }
       );
       addNode(aaaImpact.group);
+      // v11.16 Explode-On-Stop Local Detonation Ring (visually confirms 1st-target stop + local AoE without piercing!)
+      if (effExplodeOnStop && stoppedOnFirstTarget && effExplodeRadius > 0) {
+        const stopRingMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(a1Hex || mainHex), transparent: true, opacity: 0.65,
+          side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+        });
+        const stopRing = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.92, 32), stopRingMat);
+        stopRing.rotation.x = -Math.PI / 2;
+        stopRing.position.set(localHits[0].x, 0.16, localHits[0].z);
+        addNode(stopRing);
+        customUpdaters.push((t, uNorm) => {
+          const p = Math.min(1, uNorm * 1.35);
+          stopRing.scale.setScalar(0.45 + p * effExplodeRadius);
+          stopRingMat.opacity = Math.max(0, 0.65 * (1 - p));
+        });
+      }
     }
 
     // PULL / GRAB CHAIN (Zero Non-Mage Runes!)
@@ -27118,6 +27339,16 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       v1113DensityMeta: (rangedFx && rangedFx.v1113DensityMeta)
         ? rangedFx.v1113DensityMeta
         : ((slashFx && slashFx.v1113DensityMeta) ? slashFx.v1113DensityMeta : (qeDensityAccent ? qeDensityAccent.v1113DensityMeta : null)),
+      // v11.16 Non-Piercing Ranged Overhaul Telemetry
+      pierce: effPierce,
+      maxPierce: effMaxPierce,
+      pierceFalloff: effPierceFalloff,
+      explodeOnStop: effExplodeOnStop,
+      explodeRadius: effExplodeRadius,
+      stoppedOnFirstTarget,
+      stopLocalZ: stopLocalZ !== null ? Number(stopLocalZ.toFixed(3)) : null,
+      hitIds: hitDummies.map(d => d.id),
+      hitDmgBreakdown,
     };
 
     activeCast = {
@@ -27125,7 +27356,8 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       isLmb: isLmbCast, aaAnimStyle, comboStep: comboStepThisCast, vfxSignatureId: activeVfxSigId,
       windup: aaWindupVal, motionLock: aaMotionLockVal, moveScale: aaMoveScaleVal,
       kitingCanceled: false,
-      skillNameKr: skillTitle, dmg: finalDmg, hitDummies, comboDetonated,
+      skillNameKr: skillTitle, dmg: finalDmg, hitDummies, hitDmgList, comboDetonated,
+      effPierce, effMaxPierce, effPierceFalloff, effExplodeOnStop, effExplodeRadius, stoppedOnFirstTarget, stopLocalZ,
       activeApplies, activeExtraStatus, activeDashCc, activeDetonates, activeResets, activeCdReduce, resetTriggeredKey,
       mainHex, a1Hex, a2Hex, totalDur, impactT, hitstopDur, isAerialDive, isUltStomp, isSwordOmnislash, isV114CustomUlt, ultMechId, swordOmniFx, v114UltFx, lastOmniSlashIdx: -1, magnetFlipped: false, psionicLifted: false,
       aerialPeakY: shape.aerialPeakY || 3.8, spawnPoolDur: shape.spawnPoolDur || 0,
@@ -27302,7 +27534,8 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     const primaryDur = c.isLmb ? (c.mv.aaStatusDur || 1.0) : 5.2;
     const extraDur = c.isLmb ? (c.mv.aaExtraStatusDur || 1.0) : 4.2;
     // Expand hit targets for large-area Ultimates (Sword Omnislash, Magnet, Time, Psionic, Life, Priest, Earth, Ice, Wind)!
-    if (c.isSwordOmnislash || c.isV114CustomUlt) {
+    // v11.16: NEVER override line-shaped Ultimates (mage:R non-pierce explodeOnStop, gunner/light/sense:R concept pierce) with 360-deg AoE!
+    if (c.isSwordOmnislash || (c.isV114CustomUlt && c.shape && c.shape.type !== 'line')) {
       const rSearch = c.isSwordOmnislash ? 7.8 : Math.max(6.5, (c.mv.ultRangeM || 8.0) + 1.5);
       for (const d of dummyArena.list) {
         if (!c.hitDummies.includes(d) && Math.hypot(d.x - c.origin.x, d.z - c.origin.z) <= rSearch) {
@@ -27895,7 +28128,18 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     if (!c.impactTriggered && c.elapsed >= c.impactT && prevT < c.impactT) {
       c.impactTriggered = true; c.elapsed = c.impactT; c.flashFramesLeft = 1; c.hitstopRemaining = c.hitstopDur;
       const { isDet, lbl } = applyImpactEffects(c);
-      for (const d of c.hitDummies) d.triggerHit(c.dmg, lbl, c.a1Hex, isDet ? 1.05 : 0.78, true, isDet || c.isAmbushCrit);
+      for (let hi = 0; hi < c.hitDummies.length; hi++) {
+        const d = c.hitDummies[hi];
+        const perDmg = (c.hitDmgList && c.hitDmgList[hi] !== undefined) ? c.hitDmgList[hi] : c.dmg;
+        let perLbl = lbl;
+        if (c.effPierce && hi > 0) {
+          const pct = Math.round((perDmg / Math.max(1, c.dmg)) * 100);
+          perLbl = `⚡ 관통 #${hi + 1} (${pct}%)`;
+        } else if (c.effExplodeOnStop && c.stoppedOnFirstTarget && hi > 0) {
+          perLbl = '💥 착탄 폭발!';
+        }
+        d.triggerHit(perDmg, perLbl, c.a1Hex, isDet ? 1.05 : 0.78, true, isDet || c.isAmbushCrit);
+      }
       applyVisualAtTime(c, c.impactT, true, false);
       c.flashFramesLeft = 0;
       return Object.assign({ phase: isDet ? `COMBO DETONATE! +45% (${c.skillNameKr})` : `명중 ${c.hitDummies.length}체 · ${c.skillNameKr}`, active: true, charging: false, chargeFrac: 0 }, hudSnap());
@@ -29874,21 +30118,35 @@ window.__KIAURA_EMBEDDED__ = {
       el.title = isLock ? ('타겟형 확정 · 사거리 ' + (mvObj.lockRange || '') + 'm · ' + (mvObj.counterplayKr || '')) : '논타겟 스킬샷 (100% 계수 · 장사거리)';
     }
 
+    function paintPiercePill(elId, mvObj) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const isP = !!(mvObj && mvObj.pierce === true);
+      el.style.display = isP ? 'inline-flex' : 'none';
+      if (isP) {
+        const fo = Math.round((mvObj.pierceFalloff || 0.75) * 100);
+        el.title = `관통(PIERCE) · 최대 ${mvObj.maxPierce || 4}체 · 후속 피해 ${fo}% 감쇠 · ${mvObj.pierceReasonKr || ''}`;
+      }
+    }
+
     document.getElementById('keyQ').textContent = 'Q-' + branchQ;
     document.getElementById('lblQ').textContent = qMv.nameKr;
     document.getElementById('subQ').textContent = qMv.rangeLabel;
     paintTgtPill('tgtQ', qMv);
+    paintPiercePill('pierceQ', qMv);
     paintDockTagWithAntiKite('tagQ', qMv);
 
     document.getElementById('keyE').textContent = 'E-' + branchE;
     document.getElementById('lblE').textContent = eMv.nameKr;
     document.getElementById('subE').textContent = eMv.rangeLabel;
     paintTgtPill('tgtE', eMv);
+    paintPiercePill('pierceE', eMv);
     paintDockTagWithAntiKite('tagE', eMv);
 
     document.getElementById('lblR').textContent = kit.r.nameKr;
     document.getElementById('subR').textContent = kit.r.rangeLabel;
     paintTgtPill('tgtR', kit.r);
+    paintPiercePill('pierceR', kit.r);
     paintDockTag('tagR', kit.r.mech, '유나이트');
 
     document.getElementById('subComboBuild').textContent = 'Q-' + branchQ + '+E-' + branchE + ' 자동연계';
@@ -30024,14 +30282,18 @@ window.__KIAURA_EMBEDDED__ = {
       const pct = mv.dmgMult ? Math.round((mv.dmgMult - 1.0) * 100) : 0;
       const dCls = pct > 0 ? 'up' : (mv.ccTier === 'HARD_CC' || mv.ccTier === 'MEDIUM_CC' ? 'down' : 'soft');
       const dTxt = (pct >= 0 ? '+' : '') + pct + '%';
-      return '<div class="branch-card' + selCls + '" data-slot="' + slot + '" data-choice="' + choice + '" title="보정 전 ' + (mv.baseDmgPreV113 || mv.dmg) + ' → 보정 후 ' + mv.dmg + ' (CD ' + mv.cd + 's · ' + (mv.ccTier || '') + ')">' +
+      const pierceChip = mv.pierce === true
+        ? `<span class="pierce-pill" title="최대 ${mv.maxPierce || 4}체 관통 · 후속 ${Math.round((mv.pierceFalloff || 0.75) * 100)}% 감쇠">관통 PIERCE</span>`
+        : '';
+      return '<div class="branch-card' + selCls + '" data-slot="' + slot + '" data-choice="' + choice + '" title="보정 전 ' + (mv.baseDmgPreV113 || mv.dmg) + ' → 보정 후 ' + mv.dmg + ' (CD ' + mv.cd + 's · ' + (mv.ccTier || '') + (mv.pierce === true ? ' · 관통 PIERCE' : '') + ')">' +
         '<div class="bc-top">' +
           '<span class="sk-k ' + slot.toLowerCase() + '">' + slot + '-' + choice + (selected ? ' ✓' : '') + '</span>' +
           '<span class="tgt-pill ' + (mv.targeting === 'targeted' ? 'lock' : 'aim') + '">' + (mv.targeting === 'targeted' ? ('LOCK ' + mv.lockRange + 'm') : 'AIM') + '</span>' +
+          pierceChip +
           '<span class="mech-tag" style="background:' + mm.bg + ';color:' + mm.color + '">' + mm.label + ' · ' + mv.cd + 's</span>' +
         '</div>' +
         '<div class="bc-name">' + mv.nameKr + '</div>' +
-        '<div class="bc-sub">' + mv.rangeLabel + (mv.counterplayKr ? (' · ' + mv.counterplayKr) : '') + '</div>' +
+        '<div class="bc-sub">' + mv.rangeLabel + (mv.pierce === true ? (' · 관통 ' + Math.round((mv.pierceFalloff || 0.75) * 100) + '% 감쇠') : (mv.explodeOnStop ? (' · 첫 적 착탄 폭발 ' + mv.explodeRadius + 'm') : '')) + (mv.counterplayKr ? (' · ' + mv.counterplayKr) : '') + '</div>' +
         '<div class="bc-foot"><span style="color:#fde047;">' + (badgeTags.join(' ') || mm.tag) + '</span><span style="color:#fb7185;font-family:ui-monospace,Consolas,monospace;">' + mv.dmg + '<i class="dmg-delta-pill ' + dCls + '">' + dTxt + '</i></span></div>' +
       '</div>';
     }
@@ -30041,13 +30303,16 @@ window.__KIAURA_EMBEDDED__ = {
       '<div class="skill-row" data-fire="LMB_BOOST">' +
         '<div class="sk-l"><span class="sk-k">★3타</span>' +
         '<div><div class="sk-n">' + kit.boosted.nameKr + '</div>' +
-        '<div class="sk-e">' + kit.boosted.effectTag + ' · ' + kit.stackName + ' Max ' + kit.maxStacks + '</div></div></div>' +
+        '<div class="sk-e">' + kit.boosted.effectTag + ' · ' + kit.stackName + ' Max ' + kit.maxStacks + (kit.boosted.explodeOnStop ? (' · 착탄 폭발 ' + kit.boosted.explodeRadius + 'm') : '') + '</div></div></div>' +
         '<span class="sk-d">' + kit.boosted.bonusDmg + '</span></div>';
+    const rPierceChip = kit.r && kit.r.pierce === true
+      ? `<span class="pierce-pill" style="margin-left:5px;" title="최대 ${kit.r.maxPierce || 4}체 관통 · 후속 ${Math.round((kit.r.pierceFalloff || 0.75) * 100)}% 감쇠">관통 PIERCE</span>`
+      : '';
     const uniteRow =
       '<div class="skill-row" data-fire="R">' +
         '<div class="sk-l"><span class="sk-k f">R</span>' +
-        '<div><div class="sk-n">' + kit.r.nameKr + '<span class="mech-tag" style="background:rgba(244,63,94,0.26);color:#fda4af;">유나이트</span></div>' +
-        '<div class="sk-e">' + kit.r.rangeLabel + (kitVfx ? ' · ' + kitVfx.styleId : '') + '</div></div></div>' +
+        '<div><div class="sk-n">' + kit.r.nameKr + '<span class="mech-tag" style="background:rgba(244,63,94,0.26);color:#fda4af;">유나이트</span>' + rPierceChip + '</div>' +
+        '<div class="sk-e">' + kit.r.rangeLabel + (kit.r.pierce === true ? (' · 직선 관통 ' + Math.round((kit.r.pierceFalloff || 0.75) * 100) + '% 감쇠') : (kit.r.explodeOnStop ? (' · 첫 적 착탄 폭발 ' + kit.r.explodeRadius + 'm') : '')) + (kitVfx ? ' · ' + kitVfx.styleId : '') + '</div></div></div>' +
         '<span class="sk-d">' + kit.r.dmg + '</span></div>';
 
     document.getElementById('inspector').innerHTML =
@@ -30720,10 +30985,11 @@ window.__KIAURA_EMBEDDED__ = {
 
     function branchHtml(slot, ch, mv, sel) {
       const isLock = mv.targeting === 'targeted';
+      const isP = mv.pierce === true;
       const cls = sel ? (slot === 'Q' ? ' sel-q' : ' sel-e') : '';
       return `<button type="button" class="mob-branch-btn${cls}" data-mbranch="${slot}:${ch}">` +
-        `<b>${slot}-${ch} · ${mv.nameKr} <span class="tgt-pill ${isLock ? 'lock' : 'aim'}">${isLock ? 'LOCK' : 'AIM'}</span></b>` +
-        `<small>${mv.rangeLabel} · CD ${mv.cd}s · ${mv.dmg} dmg</small>` +
+        `<b>${slot}-${ch} · ${mv.nameKr} <span class="tgt-pill ${isLock ? 'lock' : 'aim'}">${isLock ? 'LOCK' : 'AIM'}</span>${isP ? ' <span class="pierce-pill">관통 PIERCE</span>' : ''}</b>` +
+        `<small>${mv.rangeLabel} · CD ${mv.cd}s · ${mv.dmg} dmg${isP ? ' · 75% 감쇠' : (mv.explodeOnStop ? ' · 첫적폭발' : '')}</small>` +
       `</button>`;
     }
 
@@ -30752,6 +31018,13 @@ window.__KIAURA_EMBEDDED__ = {
       `<div class="mob-set-sec">` +
         `<div class="mob-set-lbl">E 스킬 분기 선택 (탭하면 전환)</div>` +
         `<div class="mob-branch-grid">${branchHtml('E', 'A', kit.eA, branchE === 'A')}${branchHtml('E', 'B', kit.eB, branchE === 'B')}</div>` +
+      `</div>` +
+      `<div class="mob-set-sec">` +
+        `<div class="mob-set-lbl">R 유나이트 기술</div>` +
+        `<div class="mob-branch-btn" style="cursor:default;width:100%;">` +
+          `<b>R · ${kit.r.nameKr} <span class="tgt-pill ${kit.r.targeting === 'targeted' ? 'lock' : 'aim'}">${kit.r.targeting === 'targeted' ? 'LOCK' : 'AIM'}</span>${kit.r.pierce === true ? ' <span class="pierce-pill">관통 PIERCE</span>' : ''}</b>` +
+          `<small>${kit.r.rangeLabel} · CD ${kit.r.cd}s · ${kit.r.dmg} dmg${kit.r.pierce === true ? ' · 75% 감쇠' : (kit.r.explodeOnStop ? ' · 첫적폭발 ' + kit.r.explodeRadius + 'm' : '')}</small>` +
+        `</div>` +
       `</div>` +
       `<div class="mob-set-sec">` +
         `<div class="mob-set-lbl">전투 · 카메라 · 모드 빠른 제어</div>` +
@@ -31229,11 +31502,11 @@ window.__KIAURA_EMBEDDED__ = {
 
   let simT = 0.85;
   window.__KIAURA_3D__ = {
-    getVersion() { return 'v11.15'; },
+    getVersion() { return 'v11.16'; },
     getMobileUiState() {
       const cr = canvas.getBoundingClientRect();
       return {
-        version: 'v11.15',
+        version: 'v11.16',
         isMobileUi, isPortrait: isPortraitView, touchPadEnabled, activeDrawer: activeMobileDrawer,
         orientHintVisible: !!(document.getElementById('mobOrientHint') && document.getElementById('mobOrientHint').classList.contains('show')),
         stickVec: { x: Number(stickVecX.toFixed(3)), y: Number(stickVecY.toFixed(3)), mag: Number(stickMag.toFixed(3)) },
@@ -31247,6 +31520,237 @@ window.__KIAURA_EMBEDDED__ = {
     setMobileDrawer(name) { if (!name) closeMobileDrawers(); else openMobileDrawer(name); return activeMobileDrawer; },
     setVirtualStick(nx, ny) { if (nx === 0 && ny === 0) resetVirtualStick(); else setVirtualStickNormalized(nx, ny); return { x: stickVecX, y: stickVecY, mag: stickMag }; },
     getVfxRootCount() { return combat.getVfxRoot().children.length; },
+
+    // === v11.16 NON-PIERCING RANGED PROJECTILE OVERHAUL & 2-DUMMY BODY-BLOCK VERIFY ===
+    runV1116NonPierceVerify() {
+      const prevIdx = activeIdx, prevX = playerX, prevZ = playerZ, prevYaw = playerYaw;
+      const prevZero = combat.isZeroCooldown();
+      const prevPlayable = playableMode;
+      if (!playableMode) setArenaMode('playable');
+      combat.setZeroCooldown(true);
+      const failures = [];
+
+      const audit = window.KIAURA_PIERCE_V1116 || {};
+      if (audit.rangedLmbTotal !== 13 || audit.rangedLmbPiercing !== 0) {
+        failures.push(`rangedLmbAudit:${audit.rangedLmbPiercing}/${audit.rangedLmbTotal}`);
+      }
+      if (audit.rangedConceptPiercing !== 4 || audit.pierceRatioPct > 10.0) {
+        failures.push(`conceptPierceAudit:${audit.rangedConceptPiercing}/${audit.rangedProjectileTotal}(${audit.pierceRatioPct}%)`);
+      }
+
+      const stepCast = (n, dt = 0.03) => {
+        for (let i = 0; i < n; i++) {
+          simT += dt;
+          stepPlayableWorld(dt, simT);
+          const st = combat.update(dt, specs[activeIdx], simT, false);
+          updateBoostAndCooldownUI(specs[activeIdx], st);
+        }
+        composer.render();
+      };
+
+      // Helper: line up Front Dummy #0 at (0, -4.5) and Back Dummy #1 at (0, -10.0) directly behind it from Player at (0, +1.0) aiming -Z (yaw = PI)
+      function runLineTest(kitId, key, branchQVal, branchEVal, opts = {}) {
+        const idx = specs.findIndex(x => x.id === kitId);
+        selectKit(idx, true);
+        combat.setBranch('Q', branchQVal || 'A');
+        combat.setBranch('E', branchEVal || 'A');
+        combat.cancel(true);
+        if (kitId === 'priest') combat.setPriestTargetAlly(false);
+        dummy.resetIdle();
+        const pz = opts.playerZ !== undefined ? opts.playerZ : 1.0;
+        const d0z = opts.d0z !== undefined ? opts.d0z : -3.5;
+        const d1z = opts.d1z !== undefined ? opts.d1z : -9.0;
+        dummy.list[0].setWorldPos(0, d0z);
+        dummy.list[1].setWorldPos(0, d1z);
+        for (let i = 2; i < dummy.list.length; i++) dummy.list[i].setWorldPos(24.0, -16.0);
+        applyPlayerWorldPos(0, pz, Math.PI);
+        cursorX = 0; cursorZ = d1z; aimYaw = Math.PI;
+        combat.setManualLockTarget(dummy.list[0].id);
+        combat.setLmbComboStep(opts.comboStep || 1);
+        const hp0Before = dummy.list[0].getHp();
+        const hp1Before = dummy.list[1].getHp();
+        fireSkill(key, false);
+        if (combat.isCharging()) {
+          // Step charge to full range for CHARGE skills (e.g. Lumina Q-A 14.5m / Gunner Q-A 22m)
+          combat.update(0.55, specs[activeIdx], simT + 0.55, false);
+          combat.update(0.55, specs[activeIdx], simT + 1.10, false);
+          simT += 1.10;
+          combat.releaseCharge();
+        }
+        stepCast(opts.steps || 36, 0.03);
+        const dbg = combat.getLastCastDebug();
+        const dmg0 = Math.max(0, Math.round(hp0Before - dummy.list[0].getHp()));
+        const dmg1 = Math.max(0, Math.round(hp1Before - dummy.list[1].getHp()));
+        return { kitId, key, branchQ: branchQVal || 'A', branchE: branchEVal || 'A', dmg0, dmg1, dbg };
+      }
+
+      // 1) Test ALL 13 Ranged/Mid LMBs with 2 lined-up dummies (front @ 4.5m, back @ 10.0m -> back MUST take 0 DMG!)
+      const lmbResults = [];
+      for (const rid of ['flame', 'thunder', 'light', 'gunner', 'mage', 'sense', 'ice', 'magnet', 'time', 'psionic', 'life', 'priest', 'alchemist']) {
+        const k = UNITE_KITS_24[rid];
+        const maxR = k.baseAttackRange || 9.0;
+        // Place both inside hero's LMB range when possible (at least 4.6m apart so non-piercing stops cleanly at d0)
+        const d0z = 1.0 - Math.min(4.2, maxR * 0.45);
+        const d1z = 1.0 - Math.min(maxR - 0.6, Math.min(4.2, maxR * 0.45) + 4.4);
+        const r = runLineTest(rid, 'LMB', 'A', 'A', { playerZ: 1.0, d0z, d1z, comboStep: 1, steps: 26 });
+        const ok = r.dmg0 > 0 && r.dmg1 === 0 && r.dbg.pierce === false;
+        if (!ok) failures.push(`lmbBodyBlock:${rid}(dmg0=${r.dmg0},dmg1=${r.dmg1},pierce=${r.dbg.pierce})`);
+        lmbResults.push({ kitId: rid, dmg0: r.dmg0, dmg1: r.dmg1, stopLocalZ: r.dbg.stopLocalZ, stoppedOnFirstTarget: r.dbg.stoppedOnFirstTarget, passed: ok });
+      }
+
+      // 2) Test Non-Piercing Ranged Skills (Gunner Q-A, Magnet E-A, Flame Q-B explodeOnStop far vs near, Mage R explodeOnStop far vs near)
+      const gunnerQA = runLineTest('gunner', 'Q', 'A', 'A', { playerZ: 1.0, d0z: -4.0, d1z: -10.5, steps: 32 });
+      const gunnerQAOk = gunnerQA.dmg0 > 0 && gunnerQA.dmg1 === 0 && gunnerQA.dbg.stoppedOnFirstTarget === true;
+      if (!gunnerQAOk) failures.push(`gunnerQA:${gunnerQA.dmg0}/${gunnerQA.dmg1}`);
+
+      const flameQBFar = runLineTest('flame', 'Q', 'B', 'A', { playerZ: 1.0, d0z: -3.5, d1z: -10.5, steps: 38 });
+      const flameQBFarOk = flameQBFar.dmg0 > 0 && flameQBFar.dmg1 === 0 && flameQBFar.dbg.explodeOnStop === true;
+      if (!flameQBFarOk) failures.push(`flameQBFar:${flameQBFar.dmg0}/${flameQBFar.dmg1}`);
+
+      const flameQBNear = runLineTest('flame', 'Q', 'B', 'A', { playerZ: 1.0, d0z: -3.5, d1z: -5.5, steps: 38 });
+      const flameQBNearOk = flameQBNear.dmg0 > 0 && flameQBNear.dmg1 > 0 && flameQBNear.dbg.explodeOnStop === true;
+      if (!flameQBNearOk) failures.push(`flameQBNear:${flameQBNear.dmg0}/${flameQBNear.dmg1}`);
+
+      const mageRFar = runLineTest('mage', 'R', 'A', 'A', { playerZ: 1.0, d0z: -3.5, d1z: -11.0, steps: 45 });
+      const mageRFarOk = mageRFar.dmg0 > 0 && mageRFar.dmg1 === 0 && mageRFar.dbg.explodeOnStop === true;
+      if (!mageRFarOk) failures.push(`mageRFar:${mageRFar.dmg0}/${mageRFar.dmg1}`);
+
+      // 3) Test ALL 4 Ultra-Rare Concept-Piercing Skills (MUST hit BOTH front & back dummies with ~0.75 pierceFalloff!)
+      const pierceTests = [
+        { kitId: 'light', key: 'Q', bq: 'A', be: 'A', d0z: -3.5, d1z: -9.5, steps: 36 },
+        { kitId: 'light', key: 'R', bq: 'A', be: 'A', d0z: -3.5, d1z: -9.5, steps: 46 },
+        { kitId: 'gunner', key: 'R', bq: 'A', be: 'A', d0z: -4.0, d1z: -11.5, steps: 46 },
+        { kitId: 'sense', key: 'R', bq: 'A', be: 'A', d0z: -3.5, d1z: -9.5, steps: 46 },
+      ];
+      const pierceResults = [];
+      for (const pt of pierceTests) {
+        const r = runLineTest(pt.kitId, pt.key, pt.bq, pt.be, { playerZ: 1.0, d0z: pt.d0z, d1z: pt.d1z, steps: pt.steps });
+        const ratio = r.dmg0 > 0 ? Number((r.dmg1 / r.dmg0).toFixed(3)) : 0;
+        const ok = r.dbg.pierce === true && r.dmg0 > 0 && r.dmg1 > 0 && ratio >= 0.70 && ratio <= 0.80;
+        if (!ok) failures.push(`conceptPierce:${pt.kitId}:${pt.key}(dmg0=${r.dmg0},dmg1=${r.dmg1},ratio=${ratio})`);
+        pierceResults.push({ kitId: pt.kitId, key: pt.key, dmg0: r.dmg0, dmg1: r.dmg1, falloffRatio: ratio, maxPierce: r.dbg.maxPierce, passed: ok });
+      }
+
+      // 4) UI Badge Check: PIERCE badge visible ONLY on piercing skill (light Q-A & R, gunner R, sense R), hidden on gunner Q-A!
+      selectKit(specs.findIndex(x => x.id === 'light'), true);
+      combat.setBranch('Q', 'A');
+      refreshDockFromBranches(specs[activeIdx]);
+      const lightQBadgeVisible = document.getElementById('pierceQ')?.style.display !== 'none';
+      const lightRBadgeVisible = document.getElementById('pierceR')?.style.display !== 'none';
+      selectKit(specs.findIndex(x => x.id === 'gunner'), true);
+      combat.setBranch('Q', 'A');
+      refreshDockFromBranches(specs[activeIdx]);
+      const gunnerQBadgeHidden = document.getElementById('pierceQ')?.style.display === 'none';
+      const gunnerRBadgeVisible = document.getElementById('pierceR')?.style.display !== 'none';
+      const badgeUiOk = lightQBadgeVisible && lightRBadgeVisible && gunnerQBadgeHidden && gunnerRBadgeVisible;
+      if (!badgeUiOk) failures.push(`badgeUi:${lightQBadgeVisible}/${lightRBadgeVisible}/${gunnerQBadgeHidden}/${gunnerRBadgeVisible}`);
+
+      // Memory-leak check
+      combat.cancel(true);
+      combat.update(0.5, specs[activeIdx], simT + 0.5, false);
+      const leakedVfxChildren = combat.getVfxRoot().children.length;
+      if (leakedVfxChildren !== 0) failures.push('leakedVfxChildren=' + leakedVfxChildren);
+
+      // Restore
+      combat.cancel(true);
+      combat.setZeroCooldown(prevZero);
+      if (!prevPlayable) setArenaMode('showcase');
+      dummy.resetIdle();
+      selectKit(prevIdx, true);
+      applyPlayerWorldPos(prevX, prevZ, prevYaw);
+      composer.render();
+
+      return {
+        passed: failures.length === 0,
+        failures,
+        audit: {
+          rangedHeroCount: audit.rangedHeroCount,
+          rangedLmbTotal: audit.rangedLmbTotal,
+          rangedLmbPiercing: audit.rangedLmbPiercing,
+          rangedProjectileTotal: audit.rangedProjectileTotal,
+          rangedConceptPiercing: audit.rangedConceptPiercing,
+          rangedNonPiercingCount: audit.rangedNonPiercingCount,
+          pierceRatioPct: audit.pierceRatioPct,
+          explodeOnStopCount: audit.explodeOnStopCount,
+          conceptPierceList: audit.conceptPierceList,
+        },
+        lmbBodyBlockPassed: lmbResults.filter(x => x.passed).length + '/' + lmbResults.length,
+        lmbResults,
+        nonPierceSkillChecks: {
+          gunnerQA: { dmg0: gunnerQA.dmg0, dmg1: gunnerQA.dmg1, stopLocalZ: gunnerQA.dbg.stopLocalZ, passed: gunnerQAOk },
+          flameQBFar: { dmg0: flameQBFar.dmg0, dmg1: flameQBFar.dmg1, explodeRadius: flameQBFar.dbg.explodeRadius, passed: flameQBFarOk },
+          flameQBNear: { dmg0: flameQBNear.dmg0, dmg1: flameQBNear.dmg1, explodeRadius: flameQBNear.dbg.explodeRadius, passed: flameQBNearOk },
+          mageRFar: { dmg0: mageRFar.dmg0, dmg1: mageRFar.dmg1, explodeRadius: mageRFar.dbg.explodeRadius, passed: mageRFarOk },
+        },
+        pierceResults,
+        badgeUiOk,
+        leakedVfxChildren,
+      };
+    },
+
+    setupBodyBlockCompareShot(mode = 'bodyblock') {
+      playing = false;
+      if (!playableMode) setArenaMode('playable');
+      combat.setZeroCooldown(true);
+      const isPierceMode = mode === 'pierce';
+      const kitId = 'gunner';
+      const skillKey = isPierceMode ? 'R' : 'Q';
+      selectKit(specs.findIndex(x => x.id === kitId), true);
+      combat.setBranch('Q', 'A');
+      combat.setBranch('E', 'A');
+      combat.cancel(true);
+      dummy.resetIdle();
+      // Line up on clean dark court floor (z = -2.8): Player (-6.2) -> Front Tank #0 (-1.2) -> Back Carry #1 (+4.4)
+      const laneZ = -2.8;
+      const px = -6.2, pz = laneZ;
+      const d0x = -1.2, d0z = laneZ;
+      const d1x = 4.4, d1z = laneZ;
+      dummy.list[0].setWorldPos(d0x, d0z);
+      dummy.list[1].setWorldPos(d1x, d1z);
+      for (let i = 2; i < dummy.list.length; i++) dummy.list[i].setWorldPos(24.0, -16.0);
+      if (dummy.allies) for (const a of dummy.allies) a.setWorldPos(24.0, 16.0);
+      const yaw = Math.atan2(d1x - px, d1z - pz); // +PI/2 (facing +X)
+      applyPlayerWorldPos(px, pz, yaw);
+      cursorX = d1x; cursorZ = d1z; aimYaw = yaw;
+      combat.setManualLockTarget(dummy.list[0].id);
+      const hp0Before = dummy.list[0].getHp();
+      const hp1Before = dummy.list[1].getHp();
+      fireSkill(skillKey, false);
+      if (combat.isCharging()) {
+        combat.update(0.55, specs[activeIdx], simT + 0.55, false);
+        combat.update(0.55, specs[activeIdx], simT + 1.10, false);
+        simT += 1.10;
+        combat.releaseCharge();
+      }
+      const targetSec = isPierceMode ? 0.90 : 0.36;
+      const steps = Math.max(1, Math.round(targetSec / 0.02));
+      for (let i = 0; i < steps; i++) {
+        simT += 0.02;
+        stepPlayableWorld(0.02, simT);
+        const st = combat.update(0.02, specs[activeIdx], simT, false);
+        updateBoostAndCooldownUI(specs[activeIdx], st);
+      }
+      if (isPierceMode) {
+        const dock = document.querySelector('.combat-dock');
+        if (dock) dock.scrollLeft = dock.scrollWidth;
+        const insp = document.getElementById('inspector');
+        if (insp) insp.scrollTop = 640;
+      } else {
+        const dock = document.querySelector('.combat-dock');
+        if (dock) dock.scrollLeft = 0;
+        const insp = document.getElementById('inspector');
+        if (insp) insp.scrollTop = 440;
+      }
+      statusShowcaseCam = { x: -0.7, y: 12.0, z: laneZ + 18.0, lx: -0.7, ly: 1.85, lz: laneZ };
+      updateCamera(1);
+      composer.render();
+      return {
+        mode, kitId, skillKey,
+        dmg0: Math.max(0, Math.round(hp0Before - dummy.list[0].getHp())),
+        dmg1: Math.max(0, Math.round(hp1Before - dummy.list[1].getHp())),
+        dbg: combat.getLastCastDebug(),
+      };
+    },
 
 
     // === v11.14 VISUAL HIERARCHY & LMB DIET VERIFY (LMB 1-2 <= 15 < LMB 3 < Q/E < R + 0 WHITEOUT!) ===
