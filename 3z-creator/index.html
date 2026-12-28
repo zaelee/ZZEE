@@ -7,9 +7,9 @@
     <title>3Z Creator — Bambu Lab A1 mini 워크벤치</title>
     <meta
       name="description"
-      content="Bambu Lab A1 mini(180×180×180mm · Non-AMS)용 베드 크기·브림 검사기, 공차 계산·실측 기록기, 비-AMS 플레이트 준비표, 기초 세팅 및 문제 해결 허브."
+      content="Bambu Lab A1 mini(180×180×180mm · Non-AMS)용 베드 크기·브림 검사기, 공차 계산·실측 기록기, 비-AMS 플레이트 준비표, 지원 소재·다색 출력·단품 vs 콤보·실전 꿀팁 TOP 10 및 P1~P3 레퍼런스 허브."
     />
-    <link rel="stylesheet" href="./styles.css?v=20261218" />
+    <link rel="stylesheet" href="./styles.css?v=20261228" />
   </head>
   <body>
     <a class="skip" href="#bed">본문으로 바로가기</a>
@@ -27,7 +27,9 @@
           <a href="#bed">01 베드</a>
           <a href="#tolerance">02 공차·실측</a>
           <a href="#prep">03 출력 준비</a>
-          <a class="desktop-only" href="#guides">기초 세팅 · 도구 · 해결</a>
+          <a href="#materials">04 소재·다색</a>
+          <a href="#tips">05 꿀팁·P1~P3</a>
+          <a class="desktop-only" href="#guides">세팅·도구·해결</a>
         </nav>
       </div>
     </header>
@@ -81,7 +83,8 @@
         <a href="#bed"><span>01</span>베드에 들어갈까?</a>
         <a href="#tolerance"><span>02</span>얼마나 띄울까?</a>
         <a href="#prep"><span>03</span>비-AMS 출력 준비</a>
-        <a href="#guides"><span>04</span>세팅 · 도구 · 문제 해결</a>
+        <a href="#materials"><span>04</span>소재 · 다색 · 콤보</a>
+        <a href="#tips"><span>05</span>꿀팁 TOP 10 · P1~P3</a>
       </nav>
 
       <!-- 01 BED CHECKER -->
@@ -459,7 +462,499 @@
         </div>
       </section>
 
-      <!-- 04 COLLAPSIBLE REFERENCE GUIDES -->
+      <!-- 04 MATERIALS, MULTI-COLOR & COMBO GUIDE -->
+      <section id="materials" class="section" aria-labelledby="materials-title">
+        <div class="section-head">
+          <span class="sec-num">04</span>
+          <div>
+            <h2 id="materials-title">지원 소재 · 단품 다색 출력 · 단품 vs 콤보</h2>
+            <p>
+              A1 mini(오픈 프레임 · 히트베드 최대 <strong>80°C</strong> · 기본 <strong>0.4mm 스테인리스 노즐</strong>) 기준
+              추천 필라멘트 3종, 금지 소재, ₩0 다색 출력 3방법과 AMS Lite 콤보 선택 기준을 정리했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="picker-bar" role="group" aria-label="용도별 소재 필터">
+          <span class="picker-label">무엇을 뽑을 건가요?</span>
+          <button class="pbtn active" type="button" data-mat-filter="all" aria-pressed="true">전체 비교</button>
+          <button class="pbtn" type="button" data-mat-filter="pla" aria-pressed="false">피규어 · 데스크 소품 · 입문</button>
+          <button class="pbtn" type="button" data-mat-filter="petg" aria-pressed="false">충전기 거치대 · 주방/욕실 · 내열 부품</button>
+          <button class="pbtn" type="button" data-mat-filter="tpu" aria-pressed="false">말랑한 범퍼 · 케이블타이 · 발패드</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="mat-card" data-mat-card="pla">
+            <span class="pill-fill green">입문 주력 90% · 최우선</span>
+            <h3>PLA / PLA Matte / PLA+</h3>
+            <p class="mat-sub">옥수수 전분 유래 · 냄새 최소 · 출력 성공률 1위</p>
+            <div class="temp-strip">
+              <div><span>노즐 온도</span><strong>190~220°C</strong></div>
+              <div><span>베드 온도</span><strong>55~65°C</strong></div>
+              <div><span>열변형 한계</span><strong>55~60°C</strong></div>
+            </div>
+            <ul class="pros-cons">
+              <li><span class="tag-ok">장점</span> 냄새가 거의 없고 수축·뒤틀림 최소 — 첫 출력에 가장 안전</li>
+              <li><span class="tag-ok">장점</span> <strong>PLA Matte(무광)</strong>는 결이 덜 보여 피규어·오브제에 최강, <strong>PLA+</strong>는 덜 부러져 실용 소품에 적합</li>
+              <li><span class="tag-warn">단점</span> <strong>55~60°C 이상 열 변형</strong> — 여름 차 안, 뜨거운 물 근처, 발열 충전기 밀착 파츠 비추</li>
+              <li><span class="tag-warn">단점</span> 충격에는 톡 부러지는 편(탄성 부족)</li>
+            </ul>
+          </article>
+
+          <article class="mat-card" data-mat-card="petg">
+            <span class="pill-fill blue">실용 · 내열 · 생활부품</span>
+            <h3>PETG</h3>
+            <p class="mat-sub">페트병 계열 · 물·열·충격에 강한 실전 소재</p>
+            <div class="temp-strip">
+              <div><span>노즐 온도</span><strong>230~255°C</strong></div>
+              <div><span>베드 온도</span><strong>70~80°C</strong></div>
+              <div><span>열변형 한계</span><strong>75~80°C</strong></div>
+            </div>
+            <ul class="pros-cons">
+              <li><span class="tag-ok">장점</span> <strong>75~80°C 내열 + 적당한 탄성 + 내수성</strong> — 충전기 거치대(<code>P3</code>), 주방·욕실 홀더, 배기 덕트 어댑터(<code>P1</code>)에 최적</li>
+              <li><span class="tag-ok">장점</span> PLA보다 잘 안 부러지고 스냅핏·클립 복원력이 좋음</li>
+              <li><span class="tag-warn">단점</span> <strong>습기 흡수 매우 빠름</strong> — 밀폐 보관 + 건조기 PTFE 직결 출력 필수</li>
+              <li><span class="tag-warn">단점</span> 거미줄(스트링잉) 세팅 필요 · 매끈한 PEI 판 과접착 주의(기본 텍스처 PEI 판 권장)</li>
+            </ul>
+          </article>
+
+          <article class="mat-card" data-mat-card="tpu">
+            <span class="pill-fill orange">고무 · 탄성 · 충격흡수</span>
+            <h3>TPU 95A</h3>
+            <p class="mat-sub">스마트폰 케이스 질감 · 휠수록 안 부러지는 유연 소재</p>
+            <div class="temp-strip">
+              <div><span>노즐 온도</span><strong>220~240°C</strong></div>
+              <div><span>베드 온도</span><strong>35~50°C</strong></div>
+              <div><span>경도 · 특성</span><strong>95A (유연)</strong></div>
+            </div>
+            <ul class="pros-cons">
+              <li><span class="tag-ok">장점</span> 충격 흡수·미끄럼 방지 최강 — 가구/노트북 발패드, 케이블 타이, 범퍼, 개스킷</li>
+              <li><span class="tag-ok">장점</span> <strong>단품(외부 직결 스풀)이 오히려 유리</strong> — 일반 TPU 95A는 AMS Lite에서 꼬여 사용 불가</li>
+              <li><span class="tag-warn">단점</span> <strong>저속 출력 필수</strong> + 수분 흡수 매우 빠름(출력 전 50~55°C 건조)</li>
+              <li><span class="tag-warn">단점</span> <strong>0.2mm 노즐 절대 금지</strong>(반드시 0.4mm 이상 노즐 전용)</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="danger-surface">
+          <h3>⚠️ A1 mini 금지 / 비권장 소재 &amp; 스테인리스 노즐 주의</h3>
+          <p>
+            <strong>1. ABS · ASA · PA(나일론) · PC 금지:</strong>
+            A1 mini는 <strong>오픈 프레임(밀폐 챔버 없음) + 히트베드 최대 80°C</strong> 한계입니다. 베드 100~110°C와 고온 챔버가 필요한 ABS/ASA는 심한 수축·뒤틀림(워핑)과 함께 <strong>스티렌 등 유해 VOC 가스·악취</strong>를 발생시키므로 실내 작업 공간에서 절대 비추천합니다.
+          </p>
+          <p>
+            <strong>2. 기본 스테인리스 노즐 금지 — CF(카본) · GF(유리섬유) · 야광(Glow) · 메탈/우드 입자:</strong>
+            기본 <code>0.4mm</code>·<code>0.2mm</code> 노즐은 스테인리스 스틸이라 연마성 입자가 노즐을 마모시키거나 막습니다. 사용 시 <strong>0.4mm/0.6mm 경화강(Hardened Steel) 핫엔드</strong>로 먼저 교체하세요.
+          </p>
+        </div>
+
+        <div class="soft-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+            <div>
+              <h3>국내 입문 가성비 필라멘트 브랜드 비교 (1kg 기준)</h3>
+              <p class="panel-sub" style="margin: 0">1kg 1롤이면 주먹 크기 소품 15~25개, 스마트폰 거치대 20~30개 분량입니다.</p>
+            </div>
+            <span class="pill-fill warn">단품은 RFID 미작동 → 가성비 브랜드 자유 선택</span>
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table">
+              <caption class="sr-only">국내 입문 필라멘트 브랜드 및 가격대 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">브랜드 · 라인업</th>
+                  <th scope="col">1kg 체감 가격대</th>
+                  <th scope="col">강점</th>
+                  <th scope="col">단품(비-AMS) 실전 팁</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bambu Lab 정품</strong><br /><small>PLA Basic · PLA Matte</small></td>
+                  <td><strong>₩17,000 ~ 22,000</strong><br /><small>리필 ~1.8만 / 스풀 ~2.2만</small></td>
+                  <td>Bambu Studio 전용 프로파일 최적화 · 매트 색감 우수</td>
+                  <td><strong>RFID 자동인식은 AMS Lite 전용</strong>입니다. 단품은 수동 선택이므로 첫 1~2롤 기준점 잡기용으로만 써도 충분합니다.</td>
+                </tr>
+                <tr>
+                  <td><strong>eSUN</strong><br /><small>PLA+ · PLA Matte · PETG</small></td>
+                  <td><strong>₩18,000 ~ 22,000</strong><br /><small>국내 최다 유통</small></td>
+                  <td>Bambu Studio 기본 프리셋 내장 · 품질 균일 · 국내 빠른 수급</td>
+                  <td>종이 스풀 제품이 많아 습기 노출 시 테두리 변형만 주의(단품 외부 거치대는 무관).</td>
+                </tr>
+                <tr>
+                  <td><strong>SUNLU / Jayo</strong><br /><small>PLA+ · PETG · Silk</small></td>
+                  <td><strong>₩12,000 ~ 23,000</strong><br /><small>멀티팩/직구 1.2~1.6만대</small></td>
+                  <td>묶음 행사 시 <strong>최고 가성비</strong> · Jayo 1.1kg 스풀 인기</td>
+                  <td>개봉 직후 <code>P2 온도 타워</code> 1회로 최적 온도를 맞추면 정품급 출력 품질 확보.</td>
+                </tr>
+                <tr>
+                  <td><strong>국산 가성비</strong><br /><small>에스엠필라멘트 등</small></td>
+                  <td><strong>₩15,000 ~ 22,000</strong><br /><small>빠른 국내 배송</small></td>
+                  <td>소량 1~2롤 급할 때 국내 수급 편리 · 시제품 부담 적음</td>
+                  <td><code>Generic PLA</code> 기본값 + 온도 타워 1회 확인 후 커스텀 프리셋 저장 권장.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top: 14px">
+            <strong>입문 첫 3롤 추천 조합 (약 5~6만 원):</strong>
+            ① <strong>매트 화이트/웜그레이 PLA Matte 1롤</strong>(피규어·정리함) + ② <strong>블랙 PLA+ 1롤</strong>(데스크·풒 바스켓·공구) + ③ <strong>블랙/그레이 PETG 1롤</strong>(충전기 거치대·주방/욕실 실용품).
+          </div>
+        </div>
+
+        <!-- Part B: Single Color vs Multi-Color -->
+        <div class="sub-block" id="multicolor">
+          <h3 class="sub-block-title">색은 섞어 쓸 수 있을까? — 단품(0.4mm) ₩0 다색 출력 3방법 + AMS Lite 비교</h3>
+          <p class="sub-block-desc">
+            A1 mini <strong>단품</strong>은 노즐 1개·스풀 1개라서 기본은 <strong>한 번에 한 색(단색)</strong> 출력입니다.
+            가정용 FDM은 물감처럼 노즐 안에서 색을 섞지 않고 색별 필라멘트를 교체·조합하며, 단품으로도 아래 <strong>3가지 ₩0 방법</strong>으로 다색을 구현할 수 있습니다.
+          </p>
+
+          <div class="diagram-panel">
+            <svg
+              class="diagram-svg"
+              viewBox="0 0 980 278"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Bambu Lab A1 mini 단품 다색 3방법 및 AMS Lite 비교 도해"
+            >
+              <defs>
+                <linearGradient id="z3-rainbow" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#173b32" />
+                  <stop offset="35%" stop-color="#3b8268" />
+                  <stop offset="70%" stop-color="#e09f3e" />
+                  <stop offset="100%" stop-color="#d74f29" />
+                </linearGradient>
+                <linearGradient id="z3-silk" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#173b32" />
+                  <stop offset="50%" stop-color="#4e7a69" />
+                  <stop offset="100%" stop-color="#d74f29" />
+                </linearGradient>
+              </defs>
+
+              <!-- 1. Part Splitting -->
+              <rect x="6" y="6" width="230" height="264" rx="16" fill="#f4f3eb" />
+              <rect x="20" y="20" width="84" height="22" rx="11" fill="#dce9b8" />
+              <text x="62" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#173b32">폐기물 0% · 강추</text>
+              <text x="20" y="62" font-size="15" font-weight="800" fill="#173b32">① 부품별 분할 조립</text>
+              <text x="20" y="80" font-size="11.5" fill="#53645d">색별 판 분리 출력 → 끼워·접착</text>
+              <rect x="22" y="98" width="76" height="58" rx="10" fill="#fffefa" />
+              <rect x="38" y="110" width="44" height="34" rx="7" fill="#173b32" />
+              <circle cx="60" cy="127" r="8" fill="#f4f3eb" />
+              <text x="60" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#265146">판 1 (본체)</text>
+              <rect x="110" y="98" width="52" height="58" rx="10" fill="#fffefa" />
+              <circle cx="136" cy="127" r="11" fill="#d74f29" />
+              <text x="136" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#265146">판 2 (포인트)</text>
+              <text x="172" y="132" font-size="15" font-weight="800" fill="#53645d">→</text>
+              <rect x="190" y="110" width="32" height="34" rx="7" fill="#173b32" />
+              <circle cx="206" cy="127" r="8" fill="#d74f29" />
+              <text x="206" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="#173b32">조립!</text>
+              <rect x="20" y="192" width="202" height="64" rx="10" fill="#fffefa" />
+              <text x="32" y="212" font-size="11.5" font-weight="700" fill="#173b32">✔ 똥(폐기물) 0g · 속도 최단</text>
+              <text x="32" y="230" font-size="11" fill="#53645d">피규어·스위치 그립·카드 프레임</text>
+              <text x="32" y="246" font-size="11" font-weight="800" fill="#1c5b2a">추가비용 ₩0 · 03 준비표 연동</text>
+
+              <!-- 2. Pause at Layer -->
+              <rect x="250" y="6" width="230" height="264" rx="16" fill="#f4f3eb" />
+              <rect x="264" y="20" width="78" height="22" rx="11" fill="#e4eafa" />
+              <text x="303" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#1f3c88">추가비용 ₩0</text>
+              <text x="264" y="62" font-size="15" font-weight="800" fill="#173b32">② 층 정지(Add Pause)</text>
+              <text x="264" y="80" font-size="11.5" fill="#53645d">지정 층에서 멈춰 색만 수동 교체</text>
+              <rect x="280" y="140" width="128" height="22" rx="5" fill="#173b32" />
+              <text x="344" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fffefa">1~15층 · 베이스 색</text>
+              <line x1="270" y1="134" x2="462" y2="134" stroke="#d74f29" stroke-width="2" stroke-dasharray="5 3" />
+              <rect x="414" y="121" width="52" height="20" rx="6" fill="#fff4dd" />
+              <text x="440" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#7f4405">PAUSE</text>
+              <rect x="292" y="110" width="104" height="18" rx="4" fill="#fffefa" stroke="#cfd7ca" stroke-width="1" />
+              <text x="344" y="123" text-anchor="middle" font-size="10.5" font-weight="800" fill="#173b32">16~20층 · 양각 글자</text>
+              <text x="344" y="178" text-anchor="middle" font-size="10.5" fill="#53645d">슬라이서 우측 층 바 → Add Pause</text>
+              <rect x="264" y="192" width="202" height="64" rx="10" fill="#fffefa" />
+              <text x="276" y="212" font-size="11.5" font-weight="700" fill="#173b32">✔ 2~3색 로고·명판·코스터</text>
+              <text x="276" y="230" font-size="11" fill="#53645d">Unload → 새 색 Load → 재개</text>
+              <text x="276" y="246" font-size="11" font-weight="800" fill="#1f3c88">평면 층별 색 전환에 완벽</text>
+
+              <!-- 3. Multicolor Filament -->
+              <rect x="494" y="6" width="230" height="264" rx="16" fill="#f4f3eb" />
+              <rect x="508" y="20" width="74" height="22" rx="11" fill="#fdeae5" />
+              <text x="545" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#972512">세팅 0초</text>
+              <text x="508" y="62" font-size="15" font-weight="800" fill="#173b32">③ 멀티컬러 필라멘트</text>
+              <text x="508" y="80" font-size="11.5" fill="#53645d">듀얼 실크 · 레인보우 · 마블 1롤</text>
+              <rect x="522" y="98" width="78" height="66" rx="12" fill="url(#z3-rainbow)" />
+              <text x="561" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#fffefa">레인보우</text>
+              <rect x="614" y="98" width="78" height="66" rx="12" fill="url(#z3-silk)" />
+              <text x="653" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#fffefa">듀얼 실크</text>
+              <text x="609" y="180" text-anchor="middle" font-size="10.5" fill="#53645d">단색 출력 그대로 각도·높이별 변화</text>
+              <rect x="508" y="192" width="202" height="64" rx="10" fill="#fffefa" />
+              <text x="520" y="212" font-size="11.5" font-weight="700" fill="#173b32">✔ 추가 장비 없이 화려한 질감</text>
+              <text x="520" y="230" font-size="11" fill="#53645d">화분·오브제·조명·대리석 마블</text>
+              <text x="520" y="246" font-size="11" font-weight="800" fill="#972512">1kg ₩1.8~2.8만 · 낭비 0%</text>
+
+              <!-- 4. AMS Lite -->
+              <rect x="738" y="6" width="236" height="264" rx="16" fill="#173b32" />
+              <rect x="752" y="20" width="84" height="22" rx="11" fill="#dce9b8" />
+              <text x="794" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#173b32">하드웨어 추가</text>
+              <text x="752" y="62" font-size="15" font-weight="800" fill="#fffefa">④ AMS Lite 4색 자동</text>
+              <text x="752" y="80" font-size="11.5" fill="#b7cac3">같은 층 안 4색 자동 전환</text>
+              <circle cx="774" cy="118" r="13" fill="#d74f29" />
+              <circle cx="808" cy="118" r="13" fill="#dce9b8" />
+              <circle cx="842" cy="118" r="13" fill="#f3c969" />
+              <circle cx="876" cy="118" r="13" fill="#fffefa" />
+              <path d="M774 132 L825 148 M808 132 L825 148 M842 132 L825 148 M876 132 L825 148" stroke="#85a699" stroke-width="2" />
+              <rect x="807" y="148" width="36" height="18" rx="5" fill="#265146" />
+              <text x="825" y="161" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fffefa">노즐</text>
+              <rect x="902" y="106" width="56" height="58" rx="8" fill="#214c41" />
+              <text x="930" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#ffd78a">FLUSH</text>
+              <text x="930" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fdeae5">교체 똥 증가</text>
+              <text x="930" y="157" text-anchor="middle" font-size="9" fill="#b7cac3">시간 2~4배</text>
+              <rect x="752" y="192" width="208" height="64" rx="10" fill="#214c41" />
+              <text x="764" y="212" font-size="11.5" font-weight="700" fill="#dce9b8">콤보 구매 시 +₩16~18만</text>
+              <text x="764" y="230" font-size="11" fill="#ffd78a">나중 별도 구매 ₩32.9만 (비쌈!)</text>
+              <text x="764" y="246" font-size="11" fill="#c7d9d2">일반 TPU 95A 불가 · 설치 폭 증가</text>
+            </svg>
+            <p class="diagram-cap">A1 mini 단품 다색 3방법(①~③ · ₩0) vs AMS Lite(④ · 4색 자동 전환) 구조·낭비 비교</p>
+          </div>
+
+          <div class="grid-4">
+            <article class="method-card">
+              <span class="method-num">1</span>
+              <h4>부품별 분할 → 조립·접착</h4>
+              <p>몸통·눈·받침을 색별 판으로 나눠 단색 출력 후 끼워 조립하거나 접착합니다. <strong>폐기물 0g · 최고 품질</strong> (위 <code>03 출력 준비표</code>와 직결).</p>
+              <div class="method-tags">
+                <span class="pill-fill green">폐기물 0%</span>
+                <span class="pill-fill soft">피규어·케이스</span>
+              </div>
+            </article>
+            <article class="method-card">
+              <span class="method-num">2</span>
+              <h4>층 정지 (Add Pause) 교체</h4>
+              <p>Bambu Studio 미리보기 층 슬라이더 우클릭 → <code>Add Pause</code>! 멈추면 Unload 후 새 색을 넣고 재개해 <strong>로고·명판·키링 2~3색</strong>을 뽑습니다.</p>
+              <div class="method-tags">
+                <span class="pill-fill blue">추가비용 ₩0</span>
+                <span class="pill-fill soft">키링·코스터</span>
+              </div>
+            </article>
+            <article class="method-card">
+              <span class="method-num">3</span>
+              <h4>멀티컬러 필라멘트</h4>
+              <p>각도에 따라 색이 바뀌는 <strong>듀얼/트리컬러 실크</strong>, 높이별 그라데이션 <strong>레인보우</strong>, 돌 질감 <strong>마블 PLA</strong>로 단색 출력 그대로 다색 연출.</p>
+              <div class="method-tags">
+                <span class="pill-fill orange">난이도 최하</span>
+                <span class="pill-fill soft">화분·오브제</span>
+              </div>
+            </article>
+            <article class="method-card">
+              <span class="method-num">4</span>
+              <h4>AMS Lite 4색 자동 전환</h4>
+              <p>한 층 내 4색 자동 교체 + Auto-Refill 이어찍기 지원. 단, <strong>색 교체가 잦으면 필라멘트 똥(Flush)과 출력 시간이 2~4배 급증</strong>합니다.</p>
+              <div class="method-tags">
+                <span class="pill-fill warn">콤보 유리</span>
+                <span class="pill-fill err">똥·시간 폭증</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Part C: Standalone vs Combo -->
+        <div class="sub-block" id="combo">
+          <h3 class="sub-block-title">구매 전 선택 가이드: A1 mini 단품 vs 콤보 (AMS Lite 포함)</h3>
+          <p class="sub-block-desc">
+            단품 구매 후 나중에 AMS Lite만 따로 사면 정가 <strong>₩329,000</strong>으로 콤보 대비 약 <strong>₩16~18만 손해</strong>입니다. 구매 전 용도를 먼저 확정하세요.
+          </p>
+          <div class="grid-2">
+            <article class="combo-card">
+              <span class="pill-fill green">실속형 · 콤팩트 작업 공간</span>
+              <h4>Bambu Lab A1 mini 단품</h4>
+              <div class="combo-price">₩279,000 ~ ₩319,000</div>
+              <ul>
+                <li><strong>추천 대상:</strong> 정리함·거치대·공구 등 <strong>실용품 위주</strong>이거나, <strong>부품 분할 조립 · 후가공 도색 · TPU 출력</strong>이 주력일 때</li>
+                <li><strong>공간·건조 이점:</strong> 설치 면적이 작아 50×50cm급 선반/방진 텐트와 <strong>필라멘트 건조기 직결</strong> 구성에 깔끔하게 맞음</li>
+                <li><strong>주의:</strong> 추후 AMS Lite 단품 별도 구매(₩329,000) 시 합계 ₩63만+로 콤보보다 비쌈</li>
+              </ul>
+            </article>
+            <article class="combo-card dark">
+              <span class="pill-fill green">자동 4색 · 편의성 올인</span>
+              <h4>Bambu Lab A1 mini Combo (AMS Lite 포함)</h4>
+              <div class="combo-price">₩469,000 ~ ₩479,000 <small style="font-size: 13px; font-weight: 600; color: #b7cac3">(단품 +₩16~18만)</small></div>
+              <ul>
+                <li><strong>추천 대상:</strong> 다색 캐릭터·키링·로고를 손 안 대고 자동 출력하거나, <strong>자주 쓰는 4색을 걸어두고 앱에서 색만 골라 원격 출력</strong>하고 싶을 때</li>
+                <li><strong>숨은 장점:</strong> 1롤 소진 시 같은 색 예비 롤로 <strong>Auto-Refill 자동 이어찍기</strong> + Bambu 정품 RFID 자동 인식 + 이종 서포트 경계면</li>
+                <li><strong>체크:</strong> 본체 옆 배치 시 폭 60cm+ 필요(상단 거치 마운트 출력 가능) · 일반 TPU 95A는 AMS 제외 외부 스풀 필수</li>
+              </ul>
+            </article>
+          </div>
+          <div class="callout">
+            <strong>3줄 선택 공식:</strong>
+            ① 자동 4색 전환·원격 색 선택이 조금이라도 끌리면 <strong>처음부터 콤보</strong>가 16~18만 원 절약 ·
+            ② 콤팩트 공간 + 실용품·분할 조립·건조기 직결(PETG/TPU) 중심이면 <strong>단품</strong> 선택 후 차액으로 필라멘트 8~10롤 확보 ·
+            ③ 단품이어도 부품 분할 + <code>Add Pause</code> + 멀티컬러 필라멘트로 다색 니즈 대부분을 해결할 수 있습니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 PRACTICAL TIPS TOP 10 & P1~P3 COMMUNITY REFERENCES -->
+      <section id="tips" class="section" aria-labelledby="tips-title">
+        <div class="section-head">
+          <span class="sec-num">05</span>
+          <div>
+            <h2 id="tips-title">A1 mini 실전 꿀팁 TOP 10 &amp; 인스타 레퍼런스 (P1~P3)</h2>
+            <p>
+              첫 달 출력 실패를 90% 줄여주는 핵심 습관 10가지와 실전 커뮤니티 레퍼런스 <code>P1~P3</code>를 한곳에 모았습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="tip-list">
+          <div class="tip-row">
+            <div class="tip-num">01</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">PEI 빌드플레이트는 알코올보다 <strong>주방세제 + 미온수</strong> 세척이 최강</span>
+                <span class="pill-fill green">접착력 1위</span>
+              </div>
+              <p class="tip-desc">바닥 탈락 원인 대부분은 손가락 유분입니다. IPA는 기름을 얇게 펴 바를 뿐이므로 중성 주방세제로 씻어 키친타월로 닦고 출력 면엔 맨손을 대지 마세요.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">02</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">필라멘트 습기 관리 = <strong>건조기(PTFE 직결) + 실리카겔 밀폐함</strong></span>
+                <span class="pill-fill warn">고습 환경 필수</span>
+              </div>
+              <p class="tip-desc">장마철 고습 환경에선 PLA도 1~3일 만에 눅눅해져 부러지고 거미줄이 생깁니다. 미사용 롤은 실리카겔 밀폐함(습도 25~30%↓)에 보관하고, 거미줄이 나면 설정보다 <strong>4~6시간 건조가 먼저</strong>입니다.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">03</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">새 필라멘트 개봉 시 <strong><code>P2 온도 타워</code> 1회 출력</strong>으로 최적 온도 확정</span>
+                <span class="pill-fill blue">P2 연계</span>
+              </div>
+              <p class="tip-desc">브랜드·무광·실크마다 최적 온도가 10~15°C씩 다릅니다. 새 스풀 첫 개봉 시 OrcaSlicer 또는 MakerWorld의 A1 mini 온도 타워를 1회 뽑아 최적 온도를 커스텀 프리셋에 저장하세요.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">04</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title"><code>0.4mm</code> ↔ <code>0.2mm</code> 노즐 <strong>30초 원터치 교체</strong> &amp; 양쪽 동기화</span>
+                <span class="pill-fill orange">피규어 초정밀</span>
+              </div>
+              <p class="tip-desc">자석 클립으로 공구 없이 30초 교체 가능합니다. 실용품은 <code>0.4mm</code>, 50mm 이하 피규어·작은 글자는 <code>0.2mm</code>를 쓰되, <strong>프린터 화면 + Bambu Studio 양쪽 노즐 직경</strong>을 반드시 맞추세요(0.2mm엔 TPU·입자 소재 금지).</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">05</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">조립품 전 <strong><code>0.2mm</code> 공차 키트 v2</strong> 1회 출력 후 실측 기록</span>
+                <span class="pill-fill green">02 공차기 연동</span>
+              </div>
+              <p class="tip-desc">수축 때문에 8.0mm 구멍에 8.0mm 핀은 안 들어갑니다. 공차 키트 v2(0.10~0.30mm 6홀)를 한 번 뽑아 내 프린터의 빡빡함·적당함 간극을 위 <code>02 공차·실측</code>에 저장해 두면 조립 실패가 사라집니다.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">06</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">오버행 서포트는 <strong><code>Tree(Auto) / Slim</code> + 빌드플레이트 전용</strong></span>
+                <span class="pill-fill soft">후가공 최소화</span>
+              </div>
+              <p class="tip-desc">45° 초과 허공 구간엔 기본 격자 대신 <code>Tree(Auto)</code>(소형 피규어는 <code>Tree Slim</code>) + <code>On build plate only</code>를 켜면 나뭇가지처럼 깔끔하게 떼어지고 자국이 줄어듭니다.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">07</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title"><strong>MakerWorld + <code>Bambu Handy</code></strong> 1클릭 출력 &amp; 첫 레이어 확인</span>
+                <span class="pill-fill blue">Gate 0</span>
+              </div>
+              <p class="tip-desc">직접 모델링 전에 MakerWorld의 A1 mini 검증 프로파일부터 검색하세요(<code>P3</code> 충전기 액세서리도 무료 대안 풍부). 스마트폰 앱으로 원격 전송 후 내장 카메라로 <strong>첫 1~2층 안착</strong>만 확인하면 성공률이 크게 올라갑니다.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">08</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">진동·소음(<code>~48dB</code>) 제어 = <strong>석재 판석 + 고밀도 EVA 방진패드</strong></span>
+                <span class="pill-fill soft">공진 차단</span>
+              </div>
+              <p class="tip-desc">모터 소음 캔슬링으로 자체 소음은 조용하지만 고속 가감속 진동이 철제 선반을 울립니다. 무바퀴 강체 선반 위에 <strong>EVA 방진패드 → 무거운 석재 판석(40×40) → A1 mini</strong> 순으로 두면 공진이 크게 줄어듭니다.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">09</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">실내 배기·열 관리 — <strong>여름 텐트 완전 밀폐 금지</strong> + <code>P1</code> 2단계 배기</span>
+                <span class="pill-fill err">P1 연계 · 과열 주의</span>
+              </div>
+              <p class="tip-desc">A1 mini 메인보드는 팬이 없는 패시브 쿨링이라 <strong>여름에 텐트를 닫고 PLA를 뽑으면 내부 35~40°C 초과로 노즐 막힘·보드 과열</strong>이 납니다. 공기청정기(출력 중 약풍 → 종료 후 강풍)+창문 환기로 시작하고, PETG 냄새가 거슬리면 <code>P1</code>처럼 단거리 직선 배기 덕트+인라인 팬을 연결하세요.</p>
+            </div>
+          </div>
+
+          <div class="tip-row">
+            <div class="tip-num">10</div>
+            <div class="tip-body">
+              <div class="tip-head">
+                <span class="tip-title">첫 출력 <strong>풒 바스켓</strong> + 월 1회 레일 방청 + 멀티 STL <strong>"아니오(No)"</strong></span>
+                <span class="pill-fill warn">초보 함정 예방</span>
+              </div>
+              <p class="tip-desc">① 시작 시 좌측으로 청소 똥을 튕겨내므로 첫 실용 출력은 풒 바스켓(Poop Bucket) 권장. ② 고습 환경 녹 방지를 위해 월 1회 X/Y 레일 오일 + Z축 그리스 도포. ③ Bambu Studio에 여러 STL을 동시에 넣을 때 "단일 오브젝트?" 팝업은 비-AMS 기준 반드시 <strong>"아니오(No)"</strong>를 선택하세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-block" id="refs">
+          <h3 class="sub-block-title">등록된 커뮤니티 3D 레퍼런스 (P1~P3)</h3>
+          <p class="sub-block-desc">A1 mini(180mm · 비-AMS) 실전 운영 기준에 맞춰 선별·정리한 인스타그램 레퍼런스입니다.</p>
+          <div class="grid-3">
+            <article class="ref-card">
+              <div class="ref-head">
+                <span class="ref-code">P1</span>
+                <span class="pill-fill green">배기 덕트</span>
+                <span class="ref-handle">@12ttalkkak</span>
+              </div>
+              <h4>3D 프린터 실내 배기 덕트 설치 사례</h4>
+              <p>시판 자바라 덕트·인라인 배기팬·창문 키트에 MakerWorld 어댑터를 결합하는 실내 배기 사례. 공청기+자연 환기로 우선 운영 후, PETG 냄새가 거슬릴 때 단거리 직선 배관 + <strong>PETG 어댑터</strong>로 업그레이드할 때 참고합니다(텐트 완전 밀폐 과열 주의).</p>
+              <a class="ref-link" href="https://www.instagram.com/p/DfCD25KhGtH/" target="_blank" rel="noopener noreferrer">인스타 원본 보기 ↗</a>
+            </article>
+
+            <article class="ref-card">
+              <div class="ref-head">
+                <span class="ref-code">P2</span>
+                <span class="pill-fill blue">캘리브레이션</span>
+                <span class="ref-handle">@printqstudio</span>
+              </div>
+              <h4>새 필라멘트 개봉 시 온도 타워 캘리브레이션</h4>
+              <p>새 브랜드·무광/실크·PETG 개봉 시 감으로 맞추지 않고 OrcaSlicer 내장 캘리브레이션 또는 MakerWorld A1 mini 온도 타워(층별 온도 G-code 포함)를 1회 출력해 거미줄 최소·표면 최상 온도를 찾아 프리셋으로 저장하는 기초 필수 루틴.</p>
+              <a class="ref-link" href="https://www.instagram.com/p/DggH0l6of7c/" target="_blank" rel="noopener noreferrer">인스타 원본 보기 ↗</a>
+            </article>
+
+            <article class="ref-card">
+              <div class="ref-head">
+                <span class="ref-code">P3</span>
+                <span class="pill-fill orange">Gate 0 · PETG</span>
+                <span class="ref-handle">@3dprint_ideas_</span>
+              </div>
+              <h4>유용한 3D 프린팅 충전기 액세서리 3종</h4>
+              <p>충전기·케이블 정리 아이디어 3종. 유료·댓글 유도 STL 결제 전 <strong>Gate 0(MakerWorld 무료 3MF)</strong> 대안을 먼저 찾고, 발열이 있는 고속충전기 밀착 거치대는 PLA(55~60°C 연화) 대신 <strong>PETG(75~80°C)</strong>로 출력하는 것을 권장합니다.</p>
+              <a class="ref-link" href="https://www.instagram.com/p/DdGcUH6D1q8/" target="_blank" rel="noopener noreferrer">인스타 원본 보기 ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 COLLAPSIBLE REFERENCE GUIDES -->
       <section id="guides" class="guides" aria-label="기초 세팅, 모델링 도구 선택, 문제 해결 안내">
         <!-- Drawer 1: Foundation Setup -->
         <details class="drawer" open>
@@ -661,12 +1156,12 @@
     <footer class="wrap">
       <div class="footer-row">
         <span>3Z Creator · Bambu Lab A1 mini Standalone Workbench · Static Offline-First (Zero CDN)</span>
-        <span>브라우저 저장 키: <code>3z-creator:v1:*</code> · Updated 2026-12-22</span>
+        <span>브라우저 저장 키: <code>3z-creator:v1:*</code> · Updated 2026-12-28</span>
       </div>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js?v=20261218b"></script>
+    <script src="./app.js?v=20261228"></script>
   </body>
 </html>

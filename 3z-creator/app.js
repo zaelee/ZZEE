@@ -758,6 +758,25 @@
       renderMaintenance();
     });
 
+    const matBtns = document.querySelectorAll("[data-mat-filter]");
+    const matCards = document.querySelectorAll("[data-mat-card]");
+    matBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.matFilter;
+        matBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        matCards.forEach((card) => {
+          card.classList.remove("hl", "dim");
+          if (target === "all") return;
+          if (card.dataset.matCard === target) card.classList.add("hl");
+          else card.classList.add("dim");
+        });
+      });
+    });
+
     initChecklist("preprint-checklist", STORAGE.preprint, state.preprint, "check-progress");
     initChecklist("setup-checklist", STORAGE.setup, state.setup, null);
     renderParts();
