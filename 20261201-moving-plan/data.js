@@ -8771,7 +8771,7 @@ window.ZZEE_HOME_DATA = {
         "price": "₩56,550",
         "priceKrw": 56550,
         "priceUsd": null,
-        "original": "정가 ₩92,000",
+        "original": "₩92,000",
         "compare": "쿠팡 ₩61,180 · 서브1 오발31 ₩60,040(쿠팡) · 서브2 오발27 ₩48,590(29CM)",
         "reason": "손님용 큰 접시·그릇 겸 냄비 1번 타자! 2~3인 파스타·감바스·전골·오븐 그라탱까지 원형 28cm(1.7L) 1개로 만능 해결. 실측 Ø270mm라 나비엔 광파오븐(회전 Ø288mm·폭 301mm)에 쏙 들어가며, 흡착분리 노브 유리뚜껑으로 포개 수납 가능. 먼저 1개만 써보고 손님상 확장 시 오발 31cm(순수 대접시) 또는 오발 27cm(오븐 겸용) 추가 추천!",
         "specs": [
@@ -8792,12 +8792,8 @@ window.ZZEE_HOME_DATA = {
         },
         "extraLinks": [
           {
-            "label": "쿠팡 오발 31cm+뚜껑 (₩60,040)",
-            "href": "https://www.coupang.com/vp/products/9501226739?itemId=28305600907&vendorItemId=95258301411"
-          },
-          {
-            "label": "29CM 오발 27cm 단품 (₩48,590)",
-            "href": "https://www.29cm.co.kr/products/3680936"
+            "label": "29CM 데켓 전체 라인업",
+            "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
           }
         ],
         "variantGroup": "daekket-cookplate",
@@ -8821,7 +8817,7 @@ window.ZZEE_HOME_DATA = {
             "price": "₩56,550",
             "priceKrw": 56550,
             "priceUsd": null,
-            "original": "정가 ₩92,000",
+            "original": "₩92,000",
             "compare": "쿠팡 로켓 ₩61,180 · 뚜껑+손잡이 가치 차감 시 본체 순수 체감 ~₩31,950",
             "reason": "무조건 첫 구매 1번 타자! 2~3인 손님용 파스타·감바스·전골·오븐 그라탱까지 '냄비+큰 서빙 그릇' 1개로 해결. 실측 Ø270mm로 나비엔 광파오븐(회전 Ø288mm·폭 301mm)에 쏙 들어가고, 기존 주방 리스트 스키야키팬(24,420원·뚜껑X)을 대체하면 순증 비용 단 32,130원!",
             "specs": [
@@ -8865,7 +8861,7 @@ window.ZZEE_HOME_DATA = {
             "price": "₩60,040",
             "priceKrw": 60040,
             "priceUsd": null,
-            "original": "정가 ₩106,000",
+            "original": "₩106,000",
             "compare": "29CM ₩65,180(+손잡이2P) · 네이버 공식몰 ₩74,200 · 원형28+오발31 총 ₩116,590",
             "reason": "순수 '손님용 큰 접시' 비주얼 최강! 보쌈·스테이크·생선찜·대형 샐러드·파스타를 도자기 타원 플래터처럼 근사하게 세팅하는 2번 타자. 1순위 원형 28cm(29CM)에서 실리콘 손잡이 2P를 이미 챙겼다면 오발 31cm은 쿠팡 로켓(60,040원)으로 추가해 합계 116,590원(공식 대콤비 대비 -1.2~1.8만) 완성!",
             "specs": [
@@ -8883,7 +8879,13 @@ window.ZZEE_HOME_DATA = {
             "secondary": {
               "label": "29CM 31cm + 손잡이2P (₩65,180)",
               "href": "https://www.29cm.co.kr/products/3746032"
-            }
+            },
+            "extraLinks": [
+              {
+                "label": "29CM 데켓 전체 라인업",
+                "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
+              }
+            ]
           },
           {
             "id": "daekket-oval-27",
@@ -8903,7 +8905,7 @@ window.ZZEE_HOME_DATA = {
             "price": "₩48,590",
             "priceKrw": 48590,
             "priceUsd": null,
-            "original": "정가 ₩69,000",
+            "original": "₩69,000",
             "compare": "29CM 첫구매 ₩48,030 · 쿠팡(+뚜껑) ₩62,510 · 원형28+오발27 총 ₩105,140",
             "reason": "광파오븐에서도 쓰고 싶은 손님상 2번째 타원 접시! 실측 W270×L190mm로 나비엔 광파오븐(폭 301mm)을 통과해 그라탱·리조또·생선구이·사이드 디쉬에 딱 맞으며, 원형 28cm 세트(56,550원)와 합쳐도 105,140원(손잡이 4P)으로 가장 실속 있는 2개 조합!",
             "specs": [
@@ -8921,7 +8923,13 @@ window.ZZEE_HOME_DATA = {
             "secondary": {
               "label": "쿠팡 오발 27cm+뚜껑 (₩62,510)",
               "href": "https://www.coupang.com/vp/products/9501226739"
-            }
+            },
+            "extraLinks": [
+              {
+                "label": "29CM 데켓 전체 라인업",
+                "href": "https://www.29cm.co.kr/search?keyword=%EB%8D%B0%EC%BC%93"
+              }
+            ]
           }
         ],
         "bundle": null,
