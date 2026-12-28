@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#060a14">
-<title>KIAURA ⚡ · v11.16 모바일·PC 3D 체험 아레나 (24영웅 · 비관통 원거리 개편 · LOCK/AIM)</title>
+<title>KIAURA ⚡ · v11.17 모바일·PC 3D 체험 아레나 (테라·크림슨 중량 타격감 · 비관통 · LOCK/AIM)</title>
 <style>
   :root {
     --bg: #060a14;
@@ -1144,7 +1144,7 @@
 <header class="topbar">
   <div class="brand">
     <span class="brand-dot" id="brandDot"></span>
-    <span class="brand-title">KIAURA ⚡ v11.16 모바일·PC 아레나</span>
+    <span class="brand-title">KIAURA ⚡ v11.17 모바일·PC 아레나</span>
     <span class="pill pill-mag">⚔ 근거리 13 · 🎯 원거리 11</span>
   </div>
   <div class="top-controls">
@@ -1179,6 +1179,7 @@
     </div>
     <button class="btn" id="btnBalanceModal" type="button" style="background:rgba(168,85,247,0.22);color:#e9d5ff;">⚖ 밸런스·궁극기24</button>
     <button class="btn vfx-on" id="btnVfx" type="button">VFX ON</button>
+    <button class="btn vfx-on" id="btnSfxToggle" type="button" title="WebAudio 중량 타격음 ON/OFF">🔊 SFX</button>
     <button class="btn btn-ghost" id="btnMobilePadToggle" type="button" title="모바일 가상 조이스틱·스킬 패드 ON/OFF">📱 터치패드</button>
     <a class="btn btn-ghost" href="./index.html">← 허브</a>
   </div>
@@ -1241,7 +1242,7 @@
   <section class="viewport-wrap">
     <canvas id="webglCanvas"></canvas>
     <div id="loadingOverlay">
-      <div style="font-size:16px;font-weight:900;color:#6ee7b7;">KIAURA v11.16 모바일·PC 3D 체험 아레나 초기화 중...</div>
+      <div style="font-size:16px;font-weight:900;color:#6ee7b7;">KIAURA v11.17 모바일·PC 3D 체험 아레나 초기화 중...</div>
       <div style="font-size:12px;color:#94a3b8;">60×44m 훈련장 · 어태커8/브루저5/탱커4/컨트롤러7 · 근접6/중거리10/원거리8 · 무한CC 0건 감사</div>
     </div>
     <div class="vp-overlay-top">
@@ -13929,14 +13930,13 @@ function _createStylizedRangedAttackCore(kitId, rangeLen, colors, isBoosted = fa
 // B) v11.2 11-Kit Bespoke Melee Attack VFX Builder (ZERO Sword Arcs on Fist/Earth/Berserker/Tiger/Vampire/Shark/Phoenix!)
 function createBespokeMeleeAttack(kitId, colors, comboStep = 1, opts = {}) {
   const _step = Math.max(1, Math.min(3, comboStep || 1));
-  const _isTwoHit = kitId === 'berserker' || kitId === 'earth';
-  const _tier = opts.tier || ((_step >= (_isTwoHit ? 2 : 3)) ? 'lmb_finisher' : 'lmb_light');
+  const _tier = opts.tier || (_step >= 3 ? 'lmb_finisher' : 'lmb_light');
   const _opts = Object.assign({}, opts, { tier: _tier });
   const _res = _createBespokeMeleeAttackCore(kitId, colors, comboStep, _opts);
   const needsDensity = ['fist', 'earth', 'berserker', 'tiger', 'vampire', 'shark', 'phoenix', 'wind'].includes(kitId)
     || (kitId === 'assassin' && _step === 1);
   if (needsDensity && _res && _res.group) {
-    const _endZ = kitId === 'wind' ? ((opts.radius || 4.9) * 0.72) : (kitId === 'earth' || kitId === 'berserker' ? 2.55 : 2.25);
+    const _endZ = kitId === 'wind' ? ((opts.radius || 4.9) * 0.72) : (kitId === 'earth' || kitId === 'berserker' ? 2.65 : 2.25);
     return decorateBladeDensityVfx(kitId, _res.group, _res, {
       step: _step, tier: _tier, colors, scale: opts.scale || 1.0, rangeLen: _endZ,
       startPos: new THREE.Vector3(0, 0.12, 0.55),
@@ -14031,93 +14031,316 @@ function _createBespokeMeleeAttackCore(kitId, colors, comboStep = 1, opts = {}) 
   }
 
   if (kitId === 'earth') {
-    // #17 EARTH (v11.5 Giant Earth Warhammer 2-Hit Multi-Target Wide Cleave! 1: Wide Sweeping Hammer Wave | 2: Ground-Crushing Seismic Crater!)
+    // #17 TERRA (v11.17 Heavy 3-Stage Warhammer Impact Overhaul!)
+    //   1타: 좌→우 묵직한 가로 후려치기 (Horizontal Amber-Rock Sweep + Dust Wave + 4 Basalt Chunks)
+    //   2타: 우→좌 대각선 리버스 올려치기 (Diagonal Reverse Seismic Arc + Rising Basalt Chunks)
+    //   3타 피니셔: 양손 오버헤드 도약 대지 내려찍기 (Overhead Energy Charge -> 1F White/Gold Flash + 8.2m Radial Crater + 12 Erupting Rocks + Dust Ring!)
     g.userData.vfxSignatureId = 'earth_tectonic_slam';
-    const rockMat = new THREE.MeshStandardMaterial({ color: a1Hex, emissive: mainHex, emissiveIntensity: 0.78, flatShading: true, roughness: 0.62 });
+    const rockMat = new THREE.MeshStandardMaterial({ color: a1Hex, emissive: mainHex, emissiveIntensity: 0.72, flatShading: true, roughness: 0.62 });
     const rocks = [];
     const rings = [];
-    if (step >= 2) {
-      // 2nd Hit: Colossal Overhead Warhammer Ground-Crush hitting 2~3 enemies simultaneously!
-      for (let i = 0; i < 8; i++) {
-        const ang = (i / 8) * Math.PI * 2;
-        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.42 * sc, (2.2 + (i % 2) * 0.7) * sc, 5), rockMat);
-        spike.position.set(Math.cos(ang) * 2.65, -1.65, 2.6 + Math.sin(ang) * 2.15);
-        spike.rotation.z = -Math.cos(ang) * 0.28; spike.rotation.x = Math.sin(ang) * 0.28;
-        g.add(spike);
-        rocks.push({ mesh: spike, isSpike: true, targetY: -0.55 + (i % 2) * 0.3 });
-      }
+    let chargeHalo = null;
+    let slamFlash = null;
+    if (step >= 3) {
+      // Phase 1 Pre-Impact Overhead Amber Charge Halo on Hammer Head
+      chargeHalo = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95 * sc, 0.08 * sc, 6, 24),
+        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      chargeHalo.position.set(0, 2.25, 0.55);
+      g.add(chargeHalo);
+      // Phase 2 1-Frame Crisp High-Contrast White/Gold Impact Starburst Flash (no screen whiteout!)
+      slamFlash = makeSigilPlane(getImpactStarTex(), 3.0 * sc, 0.72);
+      slamFlash.material.color.set('#fef3c7');
+      slamFlash.position.set(0, -0.75, 2.65);
+      slamFlash.visible = false;
+      g.add(slamFlash);
+      // Phase 3 Radial Ground Crater Decal + Dual Seismic Dust/Shockwave Rings + 12 Erupting Rock Chunks/Spikes!
       const crater = new THREE.Mesh(
-        new THREE.TorusGeometry(3.2 * sc, 0.22, 8, 36),
-        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.TorusGeometry(3.5 * sc, 0.22, 8, 36),
+        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      crater.rotation.x = Math.PI / 2; crater.position.set(0, -1.85, 2.6);
-      const crack = makeSigilPlane(getGroundCrackTex(mainHex, a2Hex), 7.6 * sc, 0.94);
-      crack.rotation.x = -Math.PI / 2; crack.position.set(0, -1.92, 2.6);
-      g.add(crater, crack); rings.push(crater, crack);
+      crater.rotation.x = Math.PI / 2; crater.position.set(0, -1.84, 2.65); crater.visible = false;
+      const dustRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.4 * sc, 0.36, 8, 32),
+        new THREE.MeshBasicMaterial({ color: '#57534e', transparent: true, opacity: 0.64, blending: THREE.NormalBlending, depthWrite: false })
+      );
+      dustRing.rotation.x = Math.PI / 2; dustRing.position.set(0, -1.78, 2.65); dustRing.visible = false;
+      const crack = makeSigilPlane(getGroundCrackTex(mainHex, a2Hex), 8.4 * sc, 0.96);
+      crack.material.blending = THREE.NormalBlending;
+      crack.rotation.x = -Math.PI / 2; crack.position.set(0, -1.92, 2.65); crack.visible = false;
+      g.add(crater, dustRing, crack); rings.push(crater, dustRing, crack);
+      // 8 Jagged Rising Basalt Spikes around Crater Perimeter
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + 0.15;
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.40 * sc, (2.15 + (i % 2) * 0.72) * sc, 5), rockMat);
+        spike.position.set(Math.cos(ang) * 2.75, -1.95, 2.65 + Math.sin(ang) * 2.25);
+        spike.rotation.z = -Math.cos(ang) * 0.32; spike.rotation.x = Math.sin(ang) * 0.32;
+        spike.visible = false;
+        g.add(spike);
+        rocks.push({ mesh: spike, isSpike: true, targetY: -0.62 + (i % 2) * 0.34 });
+      }
+      // 4 Erupting Parabolic Basalt Boulders flying outward from Crater! (Total 12 rock debris chunks!)
+      for (let i = 0; i < 4; i++) {
+        const ang = (i / 4) * Math.PI * 2 + 0.6;
+        const chunk = new THREE.Mesh(new THREE.DodecahedronGeometry((0.30 + (i % 2) * 0.08) * sc, 0), rockMat);
+        chunk.visible = false;
+        g.add(chunk);
+        rocks.push({ mesh: chunk, isBoulder: true, vx: Math.cos(ang) * 3.8, vy: 4.8 + (i % 2) * 1.1, vz: Math.sin(ang) * 3.8, originZ: 2.65 });
+      }
+      g.userData.heavyCrater = true;
+      g.userData.rockDebrisCount = rocks.length;
+    } else if (step === 2) {
+      // 2타: 우→좌 대각선 리버스 올려치기 (Tilted Diagonal Rising Seismic Wave + 3 Rising Rock Chunks; stays <=12 meshes for v11.14!)
+      const diagArc = new THREE.Mesh(
+        new THREE.TorusGeometry(3.35 * sc, 0.24, 8, 28, Math.PI * 0.86),
+        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      diagArc.rotation.set(Math.PI * 0.42, 0.44, -Math.PI * 0.42);
+      diagArc.position.set(0, -0.05, 1.15);
+      const diagCore = new THREE.Mesh(
+        new THREE.RingGeometry(2.3 * sc, 3.65 * sc, 24, 1, -Math.PI * 0.42, Math.PI * 0.84),
+        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.56, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      diagCore.rotation.set(-Math.PI * 0.42, 0.44, -Math.PI * 0.52);
+      diagCore.position.set(0, -0.05, 1.15);
+      g.add(diagArc, diagCore); rings.push(diagArc, diagCore);
+      const rockN2 = _mTier === 'skill_qe' ? 8 : 3;
+      for (let i = 0; i < rockN2; i++) {
+        const a = 0.8 - (i / Math.max(1, rockN2 - 1)) * 1.9;
+        const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.25 * sc, 0), rockMat);
+        g.add(rk);
+        rocks.push({ mesh: rk, vx: Math.sin(a) * 2.9, vy: 2.4 + (i % 3) * 0.7, vz: 1.0 + Math.cos(a) * 2.5 });
+      }
+      g.userData.rockDebrisCount = rocks.length;
     } else {
-      // 1st Hit: Extra-Wide Horizontal Warhammer Cleave Arc (155 deg, hits multiple dummies!)
+      // 1타: 좌→우 묵직한 가로 후려치기 (Directional Left->Right Sweep + Ground Dust Wave + 3 Basalt Chunks)
       const sweep = new THREE.Mesh(
-        new THREE.TorusGeometry(3.55 * sc, 0.28, 8, 28, Math.PI * 0.92),
-        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.TorusGeometry(3.45 * sc, 0.26, 8, 28, Math.PI * 0.90),
+        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      sweep.rotation.set(Math.PI / 2, 0, -Math.PI * 0.46); sweep.position.set(0, -0.2, 0.8);
+      sweep.rotation.set(Math.PI / 2, 0, -Math.PI * 0.45); sweep.position.set(0, -0.15, 0.95);
       const dustWave = new THREE.Mesh(
-        new THREE.RingGeometry(2.4 * sc, 4.1 * sc, 28, 1, -Math.PI * 0.46, Math.PI * 0.92),
-        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.65, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.RingGeometry(2.3 * sc, 4.0 * sc, 26, 1, -Math.PI * 0.45, Math.PI * 0.90),
+        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.54, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      dustWave.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); dustWave.position.set(0, -1.78, 0.8);
+      dustWave.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); dustWave.position.set(0, -1.78, 0.95);
       g.add(sweep, dustWave); rings.push(sweep, dustWave);
       const rockN1 = _mTier === 'skill_qe' ? 8 : 3;
       for (let i = 0; i < rockN1; i++) {
-        const a = -1.2 + (i / Math.max(1, rockN1 - 1)) * 2.4;
+        const a = -1.1 + (i / Math.max(1, rockN1 - 1)) * 2.2;
         const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.26 * sc, 0), rockMat);
         g.add(rk);
-        rocks.push({ mesh: rk, vx: Math.sin(a) * 2.8, vy: 0.7 + (i % 3) * 0.45, vz: Math.cos(a) * 3.1 });
+        rocks.push({ mesh: rk, vx: Math.sin(a) * 3.1, vy: 1.2 + (i % 3) * 0.5, vz: Math.cos(a) * 3.0 });
       }
+      g.userData.rockDebrisCount = rocks.length;
     }
     return {
       group: g, vfxSignatureId: 'earth_tectonic_slam', comboStep: step, isSwordArc: false,
-      update(u) {
-        const fade = u < 0.72 ? 1.0 : Math.max(0, 1 - (u - 0.72) / 0.28);
-        for (const r of rings) { r.scale.setScalar(0.68 + u * 0.72); r.material.opacity = fade * 0.92; }
+      heavyCrater: step >= 3, rockDebrisCount: rocks.length,
+      update(u, isWhiteFlash = false) {
+        const hitGate = step >= 3 ? 0.42 : 0.34;
+        if (chargeHalo) {
+          chargeHalo.visible = u < hitGate + 0.04;
+          const cp = Math.min(1, u / Math.max(0.05, hitGate));
+          chargeHalo.scale.setScalar(1.35 - cp * 0.55);
+          chargeHalo.position.set(0, 2.35 - cp * 1.15, 0.45 + cp * 1.65);
+          chargeHalo.rotation.z = u * 16;
+          chargeHalo.material.opacity = (1 - cp * 0.25) * 0.68;
+        }
+        if (slamFlash) {
+          slamFlash.visible = !!(isWhiteFlash || (u >= hitGate && u <= hitGate + 0.055));
+          if (slamFlash.visible) {
+            slamFlash.rotation.z = u * 24;
+            slamFlash.scale.setScalar(isWhiteFlash ? 1.28 : 0.95);
+          }
+        }
+        const postU = Math.max(0, (u - hitGate) / Math.max(0.05, 1 - hitGate));
+        const active = u >= hitGate;
+        const fade = postU < 0.68 ? 1.0 : Math.max(0, 1 - (postU - 0.68) / 0.32);
+        const maxOp = step >= 3 ? 0.92 : 0.62;
+        for (const r of rings) {
+          r.visible = active;
+          if (!active) continue;
+          r.scale.setScalar(0.58 + Math.pow(postU, 0.52) * 0.78);
+          r.material.opacity = fade * (r.material.blending === THREE.NormalBlending ? 0.54 : maxOp);
+        }
         for (const rk of rocks) {
-          if (rk.isSpike) rk.mesh.position.y = -2.0 + Math.min(1, u * 2.5) * (rk.targetY + 2.0);
-          else { rk.mesh.position.set(rk.vx * u * 1.5, rk.vy * u * 1.5 - u * u * 1.5, 0.8 + rk.vz * u * 1.4); rk.mesh.rotation.set(u * 9, u * 7, 0); }
-          rk.mesh.visible = fade > 0.05;
+          rk.mesh.visible = active && fade > 0.04;
+          if (!rk.mesh.visible) continue;
+          if (rk.isSpike) {
+            rk.mesh.position.y = -2.0 + Math.min(1, postU * 3.8) * (rk.targetY + 2.0);
+          } else if (rk.isBoulder) {
+            rk.mesh.position.set(rk.vx * postU * 1.2, -1.6 + rk.vy * postU - 5.2 * postU * postU, rk.originZ + rk.vz * postU * 1.2);
+            rk.mesh.rotation.set(postU * 12, postU * 9, postU * 6);
+          } else {
+            rk.mesh.position.set(rk.vx * postU * 1.5, rk.vy * postU * 1.4 - postU * postU * 1.8, 0.9 + rk.vz * postU * 1.4);
+            rk.mesh.rotation.set(postU * 10, postU * 8, 0);
+          }
         }
       },
     };
   }
 
   if (kitId === 'berserker') {
-    // #11 BERSERKER (v11.5 Giant Two-Handed Greatsword 2-Hit Combo! 1: Wide Horizontal Heavy Cleave | 2: Overhead Molten Ground-Shatter Slam!)
+    // #11 CRIMSON (v11.17 Heavy Slow-AS Greatsword Cleave Overhaul — ZERO flat BoxGeometry!)
+    //   1타: 우→좌 수평 대베기 (Drag Floor Sparks -> Wide Multi-Layer Crimson/White-Core Crescent Arc + Directional Sparks!)
+    //   2타: 좌→우 대각선 역참격 (Dual-Layer Tilted Reverse Crescent Slash + Afterimage Ribbon + Sparks!)
+    //   3타 피니셔: 오버헤드 수직 혈월 양단 (Blood-Moon Charge -> Vertical Curved Crescent Cleave + 6.8m Crimson Ground Fissure + 1F X-Spark + 10 Directional Sparks!)
     g.userData.vfxSignatureId = 'berserker_crimson_cleave';
-    const meshes = [];
-    const mainMat = new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-    const a1Mat = new THREE.MeshBasicMaterial({ color: a1Hex, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const slashMeshes = [];
+    const windupSparks = [];
+    const hitSparks = [];
+    let chargeHalo = null;
+    let xFlashGrp = null;
+    const mainMat = new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const a1Mat = new THREE.MeshBasicMaterial({ color: a1Hex, transparent: true, opacity: 0.66, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const coreMat = new THREE.MeshBasicMaterial({ color: '#ffe4e6', transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+
     if (step === 1) {
-      // 1st Hit: Wide Heavy Horizontal Greatsword Sweep (135 deg crimson-orange molten arc!)
-      const sweepRing = new THREE.Mesh(new THREE.RingGeometry(2.1 * sc, 4.2 * sc, 32, 1, -Math.PI * 0.42, Math.PI * 0.84), mainMat);
-      sweepRing.rotation.set(-Math.PI / 2, 0.14, -Math.PI / 2); sweepRing.position.set(0, 0.05, 0.5);
-      const edgeTorus = new THREE.Mesh(new THREE.TorusGeometry(4.0 * sc, 0.16, 8, 28, Math.PI * 0.84), a1Mat);
-      edgeTorus.rotation.set(Math.PI / 2, 0.14, -Math.PI * 0.42); edgeTorus.position.set(0, 0.05, 0.5);
-      g.add(sweepRing, edgeTorus); meshes.push(sweepRing, edgeTorus);
+      // Pre-Impact Dragging Floor Sparks behind right flank!
+      for (let i = 0; i < 4; i++) {
+        const sp = new THREE.Mesh(
+          new THREE.ConeGeometry(0.08 * sc, 0.42 * sc, 4),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? a1Hex : '#fef2f2', transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        sp.position.set(1.1 + i * 0.32, -1.68 + (i % 2) * 0.14, -0.5 + i * 0.25);
+        sp.rotation.z = 0.65;
+        g.add(sp);
+        windupSparks.push({ mesh: sp, idx: i });
+      }
+      // Wide Multi-Layer Horizontal Crescent Slash (Right -> Left, 155 deg!)
+      const outerArc = new THREE.Mesh(new THREE.RingGeometry(2.05 * sc, 4.45 * sc, 36, 1, -Math.PI * 0.44, Math.PI * 0.88), mainMat);
+      outerArc.rotation.set(-Math.PI / 2, 0.10, -Math.PI / 2); outerArc.position.set(0, 0.08, 0.65);
+      const midRim = new THREE.Mesh(new THREE.TorusGeometry(4.15 * sc, 0.16, 8, 32, Math.PI * 0.88), a1Mat);
+      midRim.rotation.set(Math.PI / 2, 0.10, -Math.PI * 0.44); midRim.position.set(0, 0.08, 0.65);
+      const whiteCore = new THREE.Mesh(new THREE.TorusGeometry(3.85 * sc, 0.075, 6, 30, Math.PI * 0.82), coreMat);
+      whiteCore.rotation.set(Math.PI / 2, 0.10, -Math.PI * 0.41); whiteCore.position.set(0, 0.10, 0.65);
+      g.add(outerArc, midRim, whiteCore); slashMeshes.push(outerArc, midRim, whiteCore);
+      for (let i = 0; i < 4; i++) {
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.08 * sc, 0.72 * sc, 4), i % 2 === 0 ? coreMat : a1Mat);
+        sp.rotation.z = Math.PI * 0.5 + (i - 1.5) * 0.18;
+        sp.visible = false;
+        g.add(sp);
+        hitSparks.push({ mesh: sp, vx: -4.2 - i * 0.5, vy: 0.4 + (i % 3) * 0.45, vz: 0.8 + (i - 1.5) * 0.5, ox: 0.3, oy: 0.1, oz: 2.3 });
+      }
+    } else if (step === 2) {
+      // 2타: 좌→우 대각선 역참격 (Dual-Layer Tilted Reverse Crescent + Afterimage Ribbon!)
+      const revArc1 = new THREE.Mesh(new THREE.RingGeometry(1.95 * sc, 4.30 * sc, 36, 1, -Math.PI * 0.44, Math.PI * 0.88), mainMat);
+      revArc1.rotation.set(-Math.PI / 2, -0.56, -Math.PI / 2); revArc1.position.set(0, 0.25, 0.72);
+      const revArc2 = new THREE.Mesh(new THREE.TorusGeometry(4.05 * sc, 0.16, 8, 32, Math.PI * 0.88), a1Mat);
+      revArc2.rotation.set(Math.PI / 2, -0.56, -Math.PI * 0.44); revArc2.position.set(0, 0.25, 0.72);
+      const afterArc = new THREE.Mesh(new THREE.TorusGeometry(3.55 * sc, 0.08, 6, 28, Math.PI * 0.80), coreMat);
+      afterArc.rotation.set(Math.PI / 2, -0.56, -Math.PI * 0.40); afterArc.position.set(-0.22, 0.02, 0.52);
+      g.add(revArc1, revArc2, afterArc); slashMeshes.push(revArc1, revArc2, afterArc);
+      for (let i = 0; i < 4; i++) {
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.08 * sc, 0.74 * sc, 4), i % 2 === 0 ? coreMat : a1Mat);
+        sp.rotation.z = -Math.PI * 0.34 + (i - 1.5) * 0.16;
+        sp.visible = false;
+        g.add(sp);
+        hitSparks.push({ mesh: sp, vx: 3.8 + i * 0.45, vy: 2.2 + (i % 2) * 0.7, vz: 0.9 + (i - 1.5) * 0.4, ox: -0.4, oy: -0.2, oz: 2.3 });
+      }
     } else {
-      // 2nd Hit: Massive Overhead Greatsword Vertical Ground-Shatter Slam!
-      const slamWave = new THREE.Mesh(new THREE.BoxGeometry(0.55 * sc, 4.4 * sc, 4.6 * sc), mainMat);
-      slamWave.position.set(0, 0.2, 2.5 * sc);
-      const shock = new THREE.Mesh(new THREE.TorusGeometry(2.65 * sc, 0.22, 8, 32), a1Mat);
-      shock.rotation.x = Math.PI / 2; shock.position.set(0, -1.85, 2.6 * sc);
-      const crack = makeSigilPlane(getGroundCrackTex(mainHex, a1Hex), 6.8 * sc, 0.95);
-      crack.rotation.x = -Math.PI / 2; crack.position.set(0, -1.92, 2.6 * sc);
-      g.add(slamWave, shock, crack); meshes.push(slamWave, shock, crack);
+      // 3타 피니셔: 오버헤드 수직 혈월 양단 (Curved Vertical Blood-Moon Crescent + 6.8m Crimson Ground Fissure + 1F X-Flash + 10 Sparks!)
+      chargeHalo = new THREE.Mesh(
+        new THREE.TorusGeometry(1.05 * sc, 0.085 * sc, 6, 24),
+        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      chargeHalo.position.set(0, 2.55, 0.45);
+      g.add(chargeHalo);
+      // Curved Vertical Blood-Moon Crescent Blade Wave (ZERO rectangular BoxGeometry!)
+      const vertCrescent = new THREE.Mesh(new THREE.RingGeometry(2.05 * sc, 4.55 * sc, 36, 1, -Math.PI * 0.38, Math.PI * 0.82), mainMat);
+      vertCrescent.rotation.set(0, Math.PI / 2, -0.22); vertCrescent.position.set(0, 0.45, 0.55);
+      const vertCore = new THREE.Mesh(new THREE.TorusGeometry(4.25 * sc, 0.14, 8, 32, Math.PI * 0.80), coreMat);
+      vertCore.rotation.set(0, Math.PI / 2, -0.22); vertCore.position.set(0, 0.45, 0.55);
+      // 6.8m Ground-Splitting Crimson Fissure + Crack Decal + Shock Ring!
+      const fissureCore = new THREE.Mesh(new THREE.PlaneGeometry(0.38 * sc, 6.8 * sc), coreMat);
+      fissureCore.rotation.x = -Math.PI / 2; fissureCore.position.set(0, -1.86, 3.6);
+      const fissureAura = new THREE.Mesh(new THREE.PlaneGeometry(1.35 * sc, 7.2 * sc), a1Mat);
+      fissureAura.rotation.x = -Math.PI / 2; fissureAura.position.set(0, -1.89, 3.6);
+      const crack = makeSigilPlane(getGroundCrackTex(mainHex, a1Hex), 7.4 * sc, 0.94);
+      crack.material.blending = THREE.NormalBlending;
+      crack.rotation.x = -Math.PI / 2; crack.position.set(0, -1.92, 2.75);
+      const shock = new THREE.Mesh(new THREE.TorusGeometry(2.85 * sc, 0.20, 8, 32), a1Mat);
+      shock.rotation.x = Math.PI / 2; shock.position.set(0, -1.83, 2.75);
+      g.add(vertCrescent, vertCore, fissureCore, fissureAura, crack, shock);
+      slashMeshes.push(vertCrescent, vertCore, fissureCore, fissureAura, crack, shock);
+      // 1-Frame Crisp X-Slash & Vertical Pure-White Hitspark (razor contrast, zero whiteout!)
+      xFlashGrp = new THREE.Group();
+      xFlashGrp.position.set(0, 0.35, 2.75);
+      for (const ang of [Math.PI * 0.25, -Math.PI * 0.25, 0]) {
+        const bar = new THREE.Mesh(
+          new THREE.PlaneGeometry(ang === 0 ? 0.22 * sc : 3.2 * sc, ang === 0 ? 4.2 * sc : 0.17 * sc),
+          new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        bar.rotation.z = ang;
+        xFlashGrp.add(bar);
+      }
+      xFlashGrp.visible = false;
+      g.add(xFlashGrp);
+      // 10 Directional Crimson + White Razor Sparks bursting along the cleave axis!
+      for (let i = 0; i < 10; i++) {
+        const sgn = i % 2 === 0 ? -1 : 1;
+        const sp = new THREE.Mesh(
+          new THREE.ConeGeometry(0.085 * sc, (0.78 + (i % 3) * 0.22) * sc, 4),
+          i % 3 === 0 ? coreMat : (i % 2 === 0 ? a1Mat : mainMat)
+        );
+        sp.rotation.set(0.35, 0, sgn * (0.45 + (i % 4) * 0.24));
+        sp.visible = false;
+        g.add(sp);
+        hitSparks.push({
+          mesh: sp,
+          vx: sgn * (1.8 + (i % 4) * 0.9),
+          vy: 1.8 + (i % 3) * 1.1,
+          vz: 1.6 + (i % 5) * 0.85,
+          ox: sgn * 0.15, oy: -1.35, oz: 2.35 + (i % 4) * 0.55,
+        });
+      }
+      g.userData.crimsonFissure = true;
+      g.userData.crimsonSparkCount = hitSparks.length;
     }
     return {
       group: g, vfxSignatureId: 'berserker_crimson_cleave', comboStep: step, isSwordArc: false,
-      update(u) {
-        const fade = u < 0.70 ? 1.0 : Math.max(0, 1 - (u - 0.70) / 0.30);
-        for (const m of meshes) m.material.opacity = fade * 0.92;
-        g.scale.setScalar(0.76 + u * 0.52);
+      crimsonFissure: step >= 3, crimsonSparkCount: hitSparks.length,
+      update(u, isWhiteFlash = false) {
+        const hitGate = step >= 3 ? 0.42 : 0.34;
+        if (chargeHalo) {
+          chargeHalo.visible = u < hitGate + 0.04;
+          const cp = Math.min(1, u / Math.max(0.05, hitGate));
+          chargeHalo.scale.setScalar(1.3 - cp * 0.5);
+          chargeHalo.position.set(0, 2.55 - cp * 1.2, 0.45 + cp * 1.6);
+          chargeHalo.rotation.z = -u * 18;
+          chargeHalo.material.opacity = (1 - cp * 0.2) * 0.78;
+        }
+        for (const ws of windupSparks) {
+          ws.mesh.visible = u < hitGate;
+          if (ws.mesh.visible) {
+            const wp = u / Math.max(0.05, hitGate);
+            ws.mesh.position.y = -1.68 + Math.sin(wp * Math.PI + ws.idx) * 0.38;
+            ws.mesh.position.x = 1.4 - wp * 0.65 + ws.idx * 0.22;
+          }
+        }
+        if (xFlashGrp) {
+          xFlashGrp.visible = !!(isWhiteFlash || (u >= hitGate && u <= hitGate + 0.055));
+          if (xFlashGrp.visible) xFlashGrp.scale.setScalar(isWhiteFlash ? 1.25 : 0.94);
+        }
+        const active = u >= hitGate;
+        const postU = Math.max(0, (u - hitGate) / Math.max(0.05, 1 - hitGate));
+        const fade = postU < 0.66 ? 1.0 : Math.max(0, 1 - (postU - 0.66) / 0.34);
+        for (const m of slashMeshes) {
+          m.visible = active;
+          if (active) m.material.opacity = fade * 0.92;
+        }
+        if (active) g.scale.setScalar(0.84 + Math.pow(postU, 0.5) * 0.36);
+        for (const hs of hitSparks) {
+          hs.mesh.visible = active && fade > 0.05;
+          if (!hs.mesh.visible) continue;
+          hs.mesh.position.set(
+            hs.ox + hs.vx * postU * 1.15,
+            hs.oy + hs.vy * postU * 1.1 - 1.6 * postU * postU,
+            hs.oz + hs.vz * postU * 1.1
+          );
+        }
       },
     };
   }
@@ -18607,11 +18830,11 @@ const V115_KIT_PROFILES = {
   // --- BRUISER (5) ---
   wind:      { roleClass: 'bruiser',    rangeTier: 'mid',    aaRange: 4.9,  aaAnimStyle: 'agile_strike',  aaMaxCombo: 3, aaInterval: 0.27, aaWindup: 0.05, aaMotionLock: 0.10, aaMoveScale: 0.94, weaponKr: '3D 펜싱 레이피어/스틸레토' },
   shadow:    { roleClass: 'bruiser',    rangeTier: 'mid',    aaRange: 5.8,  aaAnimStyle: 'agile_strike',  aaMaxCombo: 3, aaInterval: 0.38, aaWindup: 0.08, aaMotionLock: 0.14, aaMoveScale: 0.88, weaponKr: '3D 대형 사신 낫 (Scythe)' },
-  berserker: { roleClass: 'bruiser',    rangeTier: 'mid',    aaRange: 5.0,  aaAnimStyle: 'heavy_cleave',  aaMaxCombo: 2, aaInterval: 0.68, aaWindup: 0.16, aaMotionLock: 0.24, aaMoveScale: 0.74, weaponKr: '3D 거대 양손 대검 (2평타)' },
+  berserker: { roleClass: 'bruiser',    rangeTier: 'mid',    aaRange: 5.0,  aaAnimStyle: 'heavy_cleave',  aaMaxCombo: 3, aaInterval: 0.72, aaWindup: 0.20, aaMotionLock: 0.26, aaMoveScale: 0.74, weaponKr: '3D 거대 혈월 양손 대검 (3단 중량 참격)' },
   vampire:   { roleClass: 'bruiser',    rangeTier: 'melee',  aaRange: 3.6,  aaAnimStyle: 'agile_strike',  aaMaxCombo: 3, aaInterval: 0.35, aaWindup: 0.07, aaMotionLock: 0.13, aaMoveScale: 0.86, weaponKr: '혈기 손톱(1·2타) + 송곳니(3타흡혈)' },
   fist:      { roleClass: 'bruiser',    rangeTier: 'melee',  aaRange: 2.8,  aaAnimStyle: 'agile_strike',  aaMaxCombo: 3, aaInterval: 0.28, aaWindup: 0.05, aaMotionLock: 0.10, aaMoveScale: 0.92, weaponKr: '순수 맨주먹 (무기 0개)' },
   // --- TANKER (4) ---
-  earth:     { roleClass: 'tanker',     rangeTier: 'mid',    aaRange: 5.2,  aaAnimStyle: 'heavy_cleave',  aaMaxCombo: 2, aaInterval: 0.72, aaWindup: 0.17, aaMotionLock: 0.25, aaMoveScale: 0.72, weaponKr: '3D 거대 대지 망치 (2평타 광역)' },
+  earth:     { roleClass: 'tanker',     rangeTier: 'mid',    aaRange: 5.2,  aaAnimStyle: 'heavy_cleave',  aaMaxCombo: 3, aaInterval: 0.78, aaWindup: 0.22, aaMotionLock: 0.28, aaMoveScale: 0.72, weaponKr: '3D 거대 대지 해머 (3단 중량 내려찍기)' },
   tiger:     { roleClass: 'tanker',     rangeTier: 'melee',  aaRange: 3.8,  aaAnimStyle: 'heavy_cleave',  aaMaxCombo: 3, aaInterval: 0.38, aaWindup: 0.08, aaMotionLock: 0.15, aaMoveScale: 0.84, weaponKr: '백호 발톱+이빨 (4족 질주·변신)' },
   shark:     { roleClass: 'tanker',     rangeTier: 'melee',  aaRange: 3.8,  aaAnimStyle: 'agile_strike',  aaMaxCombo: 3, aaInterval: 0.38, aaWindup: 0.08, aaMotionLock: 0.15, aaMoveScale: 0.84, weaponKr: '거대 3D 상어 이빨/죠스 전용' },
   phoenix:   { roleClass: 'tanker',     rangeTier: 'mid',    aaRange: 5.4,  aaAnimStyle: 'agile_strike',  aaMaxCombo: 3, aaInterval: 0.38, aaWindup: 0.07, aaMotionLock: 0.14, aaMoveScale: 0.86, weaponKr: '태양조 화염 쌍익 (도약1·강림R)' },
@@ -18656,28 +18879,28 @@ const V115_KIT_PROFILES = {
     }
   }
 
-  // --- 1) BERSERKER: 2-Hit Heavy Greatsword (1타 횡강타 -> 2타 지면 파쇄, 3타 없음!) ---
+  // --- 1) BERSERKER (크림슨): v11.17 3-Hit Slow Heavy Greatsword Cleave (1타 수평 대베기 -> 2타 대각선 역참격 -> 3타 수직 혈월 양단!) ---
   const brk = UNITE_KITS_24.berserker;
-  brk.uniteRef = '거대 양손 대검 2평타 브루저 (1타 135° 광역 횡강타 → 2타 지면 파쇄 내려찍기 · 3타 없음)';
-  brk.lmb.nameKr = '양손 대검 횡강타 (1/2타)';
+  brk.uniteRef = '거대 혈월 양손 대검 3단 중량 참격 (1타 우→좌 수평 대베기 · 2타 대각 역참격 · 3타 수직 혈월 양단 + 110ms 히트드래그!)';
+  brk.lmb.nameKr = '혈월 대검 중량 베기';
   brk.lmb.dmg = 335;
-  brk.lmb.shape = { type: 'cone', range: 5.0, angleDeg: 135 };
-  brk.lmb.rangeLabel = '대검 2평타 5.0m (횡강타)';
-  brk.boosted.nameKr = '대검 지면 파쇄 내려찍기 (2/2타)';
-  brk.boosted.bonusDmg = 495;
-  brk.boosted.effectTag = '2타 전용 지면 파쇄 + 방어파쇄 + 출혈';
+  brk.lmb.shape = { type: 'cone', range: 5.0, angleDeg: 140 };
+  brk.lmb.rangeLabel = '대검 3단 중량 참격 5.0m (60~110ms 히트스톱)';
+  brk.boosted.nameKr = '혈월 수직 대양단 (3/3타 · 지면 균열)';
+  brk.boosted.bonusDmg = 520;
+  brk.boosted.effectTag = '3타 수직 혈월 양단 + 6.8m 붉은 지면 균열 + 방어파쇄 + 출혈';
   V113_STATUS_ASSIGNMENTS.berserker.eB = { appliesStatus: 'ARMOR_SHRED', extraStatus: 'BLEED' }; // no double hard CC
 
-  // --- 2) EARTH: 2-Hit Giant Warhammer + Multi-Target Wide Cleave (2~3명 동시 타격!) ---
+  // --- 2) EARTH (테라): v11.17 3-Hit Heavy Warhammer Physical Impact (1타 가로 후려치기 -> 2타 대각 올려치기 -> 3타 오버헤드 도약 대지 내려찍기!) ---
   const ear = UNITE_KITS_24.earth;
-  ear.uniteRef = '거대 대지 망치 2평타 탱커 (1타 155° 광역 횡스윙 → 2타 다중타격 지면 분쇄 · 2~3명 동시 타격!)';
-  ear.lmb.nameKr = '대지 망치 광역 횡스윙 (1/2타)';
-  ear.lmb.dmg = 290;
+  ear.uniteRef = '거대 암석 해머 3단 중량 탱커 (1타 좌→우 후려치기 · 2타 대각 리버스 · 3타 오버헤드 내려찍기 + 130ms Impact Stick!)';
+  ear.lmb.nameKr = '대지 해머 중량 후려치기';
+  ear.lmb.dmg = 295;
   ear.lmb.shape = { type: 'cone', range: 5.2, angleDeg: 155 };
-  ear.lmb.rangeLabel = '망치 광역 5.2m (다중 클리브)';
-  ear.boosted.nameKr = '대지 망치 지면 분쇄 (2/2타 다중)';
-  ear.boosted.bonusDmg = 440;
-  ear.boosted.effectTag = '2타 전용 광역 원형 클리브(2~3명 동시 타격!) + 방어파쇄';
+  ear.lmb.rangeLabel = '해머 3단 중량 클리브 5.2m (65~115ms 히트스톱)';
+  ear.boosted.nameKr = '오버헤드 도약 대지 내려찍기 (3/3타)';
+  ear.boosted.bonusDmg = 475;
+  ear.boosted.effectTag = '3타 수직 내려찍기 + 지면 크레이터·암석 파편 12개 + 130ms Impact Stick';
   V113_STATUS_ASSIGNMENTS.earth.boosted = { appliesStatus: 'ARMOR_SHRED' };
   V113_STATUS_ASSIGNMENTS.earth.qA = { appliesStatus: 'TAUNT', extraStatus: 'SLOW' };
   V113_STATUS_ASSIGNMENTS.earth.qB = { appliesStatus: 'STUN', dashCc: 'SLOW' };
@@ -19006,9 +19229,9 @@ const V115_KIT_PROFILES = {
   V113_STATUS_ASSIGNMENTS.shadow.eA = { appliesStatus: 'BLIND', extraStatus: 'SLOW' };
   PASSIVES_24.shadow.desc = '프레넬 은신 5s + 스킬 적중 시 실명(BLIND) 부여 — 실명된 적의 공격은 100% MISS 빗나감!';
 
-  // 5) #11 BERSERKER: Colossal 1.72x Greatsword + Straight Front Grip & Overhead Slam (2-Hit)
+  // 5) #11 BERSERKER (크림슨): v11.17 Colossal 1.72x Greatsword 3-Hit Heavy Cleave (Drag -> Whip -> Overhead Split)
   const brk = UNITE_KITS_24.berserker;
-  brk.uniteRef = '초대형 양손 대검 2평타 브루저 (1.72× 거대 대검 정면 파지 · 1타 대각 횡베기 → 2타 수직 내려찍기!)';
+  brk.uniteRef = '거대 혈월 양손 대검 3단 중량 참격 (1타 우→좌 수평 대베기 · 2타 대각 역참격 · 3타 수직 혈월 양단 + 110ms 히트드래그!)';
 
   // 6) #12 TIGER: Top-Tier Move Speed (12.6m/s) + Teeth/Fangs-Only Attack + Forepaw Swipe + Remodeled 3D White Tiger Beast!
   const tgr = UNITE_KITS_24.tiger;
@@ -19032,9 +19255,9 @@ const V115_KIT_PROFILES = {
   PASSIVES_24.vampire.desc = '전 평타 정면 손톱 할퀴기 통일 (이빨 제거) · 1·2타 흡혈 0% → 3타 6줄 X자 클로에만 흡혈 발동!';
   VFX_SIGNATURES_24.vampire.combo123 = ['3줄 정면 혈기 손톱 (흡혈 0%)', '4줄 역방향 혈기 손톱 (흡혈 0%)', '6줄 X자 블러드 클로 찢기 (3타 흡혈!)'];
 
-  // 8) #17 EARTH: 1.24x Warhammer Full Swing + Vertical Ground-Plant Slam (2-Hit Multi-Target)
+  // 8) #17 EARTH (테라): v11.17 1.24x Giant Warhammer 3-Hit Physical Weight + 130ms Ground Impact Stick!
   const ear = UNITE_KITS_24.earth;
-  ear.uniteRef = '거대 대지 망치 2평타 탱커 (1타 155° 풀스윙 다중타격 → 2타 머리 위 수직 바닥 꽂기 Ground Slam!)';
+  ear.uniteRef = '거대 암석 해머 3단 중량 탱커 (1타 좌→우 후려치기 · 2타 대각 리버스 · 3타 오버헤드 내려찍기 + 130ms Impact Stick!)';
 
   // 9) #18 SHARK: R Giant 3D Shark Transform + 9.0m Blue Water Domain (-45% Enemy Slow, +40% Self Haste, +45% Empowered Damage!)
   const shk = UNITE_KITS_24.shark;
@@ -22428,11 +22651,140 @@ const ZERO_POSE = {
 
 function mergePose(base, delta) { return Object.assign({}, ZERO_POSE, base || {}, delta || {}); }
 function evalEase(u, mode = 'smooth') {
-  if (mode === 'snap')   return 1 - Math.pow(1 - u, 3.6); // Explosive impact snap!
-  if (mode === 'accel')  return u * u * u;                // Centrifugal windup acceleration!
-  if (mode === 'linear') return u;                        // Constant-velocity mid-air spin!
-  return u * u * (3 - 2 * u);                             // Default smoothstep
+  const t = Math.max(0, Math.min(1, u));
+  if (mode === 'snap')         return 1 - Math.pow(1 - t, 3.6); // Explosive impact snap!
+  if (mode === 'accel')        return t * t * t;                // Centrifugal windup acceleration!
+  if (mode === 'linear')       return t;                        // Constant-velocity mid-air spin!
+  if (mode === 'easeOutCubic') return 1 - Math.pow(1 - t, 3);   // Heavy anticipation / weighty deceleration!
+  if (mode === 'easeInExpo')   return t <= 0 ? 0 : Math.pow(2, 10 * (t - 1)); // Explosive downward smash / whip cleave!
+  if (mode === 'easeOutBack')  { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); } // Heavy inertia overshoot!
+  if (mode === 'heavyStick')   return t < 0.72 ? (t * 0.08) : (0.0576 + ((t - 0.72) / 0.28) * 0.9424); // Impact Stick hold -> pry free!
+  return t * t * (3 - 2 * t);                                   // Default smoothstep
 }
+
+// =========================================================================
+// v11.17 PROCEDURAL WEBAUDIO HEAVY IMPACT SYNTHESIZER (Zero External Assets, Mute-Safe!)
+//   - Terra (earth): Deep Sub-Bass THUD (98Hz -> 30Hz) + Granite Rock Shatter Crunch
+//   - Crimson (berserker): Heavy Greatsword Wind Whoosh + Metallic Cleave Ring + Bass Punch
+// =========================================================================
+const HeavyImpactAudio = (function createHeavyImpactAudio() {
+  let ctx = null;
+  let muted = false;
+  let playCount = 0;
+  let lastEvent = null;
+
+  function ensureCtx() {
+    if (muted) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); }
+      return ctx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function playHeavyImpact(kitId, step = 1, isSkill = false) {
+    const isFin = isSkill || step >= 3;
+    const profile = kitId === 'earth' ? 'terra_hammer_slam' : (kitId === 'berserker' ? 'crimson_greatsword_cleave' : 'generic_heavy');
+    lastEvent = { kitId, step, isSkill: !!isSkill, profile, muted, ts: Date.now() };
+    playCount++;
+    if (muted) return lastEvent;
+    const ac = ensureCtx();
+    if (!ac) return lastEvent;
+    try {
+      const now = ac.currentTime;
+      const master = ac.createGain();
+      master.gain.setValueAtTime(isFin ? 0.34 : 0.22, now);
+      master.connect(ac.destination);
+
+      if (kitId === 'earth') {
+        // 1) Sub-Bass THUD (98Hz -> 30Hz heavy tectonic drop)
+        const sub = ac.createOscillator();
+        const subG = ac.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(isFin ? 105 : 88, now);
+        sub.frequency.exponentialRampToValueAtTime(isFin ? 28 : 34, now + (isFin ? 0.36 : 0.22));
+        subG.gain.setValueAtTime(0.95, now);
+        subG.gain.exponentialRampToValueAtTime(0.001, now + (isFin ? 0.42 : 0.26));
+        sub.connect(subG); subG.connect(master);
+        sub.start(now); sub.stop(now + (isFin ? 0.44 : 0.28));
+
+        // 2) Granite Rock Shatter Crunch (filtered noise burst)
+        const dur = isFin ? 0.34 : 0.18;
+        const buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * dur)), ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          const env = Math.pow(1 - i / data.length, 1.45);
+          data[i] = (Math.random() * 2 - 1) * env * (i % 19 < 4 ? 1.0 : 0.55);
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = buf;
+        const lp = ac.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(isFin ? 920 : 640, now);
+        lp.frequency.exponentialRampToValueAtTime(180, now + dur);
+        const nG = ac.createGain();
+        nG.gain.setValueAtTime(isFin ? 0.72 : 0.48, now);
+        noise.connect(lp); lp.connect(nG); nG.connect(master);
+        noise.start(now); noise.stop(now + dur);
+      } else if (kitId === 'berserker') {
+        // 1) Heavy Greatsword Wind Whoosh (swept bandpass noise)
+        const dur = isFin ? 0.32 : 0.20;
+        const buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * dur)), ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI);
+        }
+        const whoosh = ac.createBufferSource();
+        whoosh.buffer = buf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 1.8;
+        bp.frequency.setValueAtTime(isFin ? 620 : 480, now);
+        bp.frequency.exponentialRampToValueAtTime(135, now + dur);
+        const wG = ac.createGain();
+        wG.gain.setValueAtTime(0.65, now);
+        whoosh.connect(bp); bp.connect(wG); wG.connect(master);
+        whoosh.start(now); whoosh.stop(now + dur);
+
+        // 2) Metallic Blood-Moon Blade Cleave Ring + Hit-Drag Bass Punch
+        const steel = ac.createOscillator();
+        const stG = ac.createGain();
+        steel.type = 'sawtooth';
+        steel.frequency.setValueAtTime(isFin ? 340 : 280, now);
+        steel.frequency.exponentialRampToValueAtTime(118, now + (isFin ? 0.24 : 0.15));
+        const stHp = ac.createBiquadFilter();
+        stHp.type = 'bandpass'; stHp.frequency.value = isFin ? 1650 : 1320; stHp.Q.value = 2.4;
+        stG.gain.setValueAtTime(0.45, now);
+        stG.gain.exponentialRampToValueAtTime(0.001, now + (isFin ? 0.26 : 0.17));
+        steel.connect(stHp); stHp.connect(stG); stG.connect(master);
+        steel.start(now); steel.stop(now + (isFin ? 0.28 : 0.18));
+
+        const thump = ac.createOscillator();
+        const tG = ac.createGain();
+        thump.type = 'triangle';
+        thump.frequency.setValueAtTime(isFin ? 115 : 92, now);
+        thump.frequency.exponentialRampToValueAtTime(36, now + 0.22);
+        tG.gain.setValueAtTime(0.82, now);
+        tG.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        thump.connect(tG); tG.connect(master);
+        thump.start(now); thump.stop(now + 0.28);
+      }
+    } catch (_) {}
+    return lastEvent;
+  }
+
+  return {
+    playHeavyImpact,
+    setMuted(v) { muted = !!v; return muted; },
+    isMuted: () => muted,
+    getState: () => ({ muted, playCount, lastEvent }),
+  };
+})();
+window.HeavyImpactAudio = HeavyImpactAudio;
 function lerpPose(a, b, u, mode = 'smooth') {
   const s = evalEase(u, mode);
   const out = {};
@@ -22922,51 +23274,76 @@ function buildAaPoseTrack(aaAnimStyle, arch, isBoosted, kitId = '', swingParity 
     }
   }
 
-  // #11 BERSERKER (FK-Verified 2-Hit Greatsword): 1: 330° Centrifugal Low Spin Cleave | 2: +0.88m Leap Overhead Shatter + Squat Recoil!
+  // #11 CRIMSON / BERSERKER (v11.17 Slow-AS Heavy 3-Stage Greatsword: Drag -> Whip Cleave -> Overshoot, ZERO 360 Spin!)
   if (kitId === 'berserker') {
-    if (!isBoosted) {
+    const bStep = isBoosted ? 2 : (st3 % 2); // 0 = 1타 우→좌 수평 대베기 | 1 = 2타 좌→우 대각선 역참격 | 2 = 3타 오버헤드 수직 혈월 양단!
+    if (bStep === 0) {
+      // 1타: 우→좌 묵직한 수평 대베기 (Right-Back Ground-Spark Drag -> Explosive Whip Cleave -> Left Overshoot Hold!)
       return [
         [0.00, idle],
-        [0.14, mergePose(idle, { by:-0.44, bz:-0.26, bry:-1.85, py:0.35, tx:0.34, ty:-0.40, tz:-0.22, hx:-0.18, hy:0.35, rax:-0.92, ray:-0.34, raz:0.42, rex:-0.32, lax:-0.92, lay:-0.44, laz:0.12, lex:-0.48, ltx:-0.86, lkx:0.96, rtx:0.64, rkx:0.74 }), 'accel'],
-        [0.33, mergePose(idle, { by:-0.46, bz:0.18,  bry:-TAU-0.52, py:0.42, tx:0.36, ty:-0.48, tz:-0.18, hx:-0.20, hy:0.46, rax:-0.88, ray:-0.32, raz:0.34, rex:-0.18, lax:-0.84, lay:-0.48, laz:0.06, lex:-0.36, ltx:-0.92, lkx:1.02, rtx:0.76, rkx:0.54 }), 'linear'],
-        [0.50, mergePose(idle, { by:-0.34, bz:0.78,  bry:-TAU+0.12, py:-0.24, tx:0.28, ty:0.16,  tz:0.10,  hx:-0.16, hy:-0.14, rax:-0.68, ray:0.14, raz:-0.08, rex:-0.06, lax:-0.66, lay:-0.34, laz:-0.10, lex:-0.26, ltx:-0.98, lkx:0.98, rtx:0.88, rkx:0.22 }), 'snap'],
-        [0.70, mergePose(idle, { by:-0.42, bz:1.06,  bry:-TAU+0.44, py:-0.36, tx:0.32, ty:0.50,  tz:0.22,  hx:-0.18, hy:-0.44, rax:-0.56, ray:0.38, raz:-0.28, rex:-0.06, lax:-0.54, lay:-0.20, laz:-0.22, lex:-0.24, ltx:-0.82, lkx:0.88, rtx:0.94, rkx:0.32 }), 'smooth'],
-        [0.84, mergePose(idle, { by:-0.32, bz:0.92,  bry:-TAU+0.26, py:-0.18, tx:0.26, ty:0.36,  tz:0.14,  hx:-0.14, hy:-0.32, rax:-0.64, ray:0.26, raz:-0.14, rex:-0.18, lax:-0.62, lay:-0.24, laz:-0.18, lex:-0.38, ltx:-0.64, lkx:0.72, rtx:0.62, rkx:0.44 }), 'smooth'],
-        [1.00, mergePose(idle, { bry:-TAU }), 'smooth'],
+        [0.34, mergePose(idle, { by:-0.36, bz:-0.26, py:0.36, tx:0.26, ty:0.86, tz:0.20, hx:-0.16, hy:-0.78, rax:-0.74, ray:0.58, raz:-0.32, rex:-0.36, lax:-0.82, lay:0.28, laz:-0.18, lex:-0.48, ltx:-0.86, lkx:1.02, rtx:0.74, rkx:0.78 }), 'easeOutCubic'],
+        [0.48, mergePose(idle, { by:-0.28, bz:0.84,  py:-0.32, tx:0.24, ty:-0.74, tz:-0.18, hx:-0.16, hy:0.68, rax:-1.02, ray:-0.54, raz:0.36, rex:-0.08, lax:-0.92, lay:-0.34, laz:0.20, lex:-0.20, ltx:-0.96, lkx:1.04, rtx:0.86, rkx:0.28 }), 'easeInExpo'],
+        [0.66, mergePose(idle, { by:-0.34, bz:0.96,  py:-0.42, tx:0.28, ty:-0.94, tz:-0.24, hx:-0.18, hy:0.86, rax:-0.94, ray:-0.70, raz:0.46, rex:-0.08, lax:-0.86, lay:-0.44, laz:0.26, lex:-0.22, ltx:-0.84, lkx:0.92, rtx:0.92, rkx:0.36 }), 'easeOutBack'],
+        [0.82, mergePose(idle, { by:-0.24, bz:0.74,  py:-0.20, tx:0.20, ty:-0.56, tz:-0.12, hx:-0.12, hy:0.50, rax:-0.84, ray:-0.38, raz:0.24, rex:-0.24, lax:-0.80, lay:-0.22, laz:0.10, lex:-0.36, ltx:-0.56, lkx:0.68, rtx:0.58, rkx:0.42 }), 'easeOutCubic'],
+        [1.00, idle, 'smooth'],
       ];
     }
+    if (bStep === 1) {
+      // 2타: 좌→우 대각선 역참격 (Low-Left Counter-Momentum Load -> Rising Diagonal Reverse Slash -> High-Right Overshoot!)
+      return [
+        [0.00, idle],
+        [0.34, mergePose(idle, { by:-0.42, bz:-0.18, py:-0.34, tx:0.30, ty:-0.82, tz:-0.20, hx:-0.20, hy:0.74, rax:-0.66, ray:-0.56, raz:0.38, rex:-0.40, lax:-0.74, lay:-0.34, laz:0.18, lex:-0.46, ltx:0.72, lkx:0.82, rtx:-0.92, rkx:1.08 }), 'easeOutCubic'],
+        [0.48, mergePose(idle, { by:0.18,  bz:0.88,  py:0.32, tx:-0.18, ty:0.72, tz:0.18, hx:0.14, hy:-0.66, rax:-1.64, ray:0.48, raz:-0.40, rex:-0.08, lax:-1.52, lay:0.28, laz:-0.26, lex:-0.20, ltx:-0.84, lkx:0.76, rtx:0.88, rkx:0.22 }), 'easeInExpo'],
+        [0.66, mergePose(idle, { by:0.08,  bz:0.96,  py:0.40, tx:-0.22, ty:0.88, tz:0.22, hx:0.16, hy:-0.80, rax:-1.78, ray:0.62, raz:-0.48, rex:-0.10, lax:-1.64, lay:0.36, laz:-0.32, lex:-0.24, ltx:-0.74, lkx:0.78, rtx:0.86, rkx:0.28 }), 'easeOutBack'],
+        [0.84, mergePose(idle, { by:-0.16, bz:0.66,  py:0.18, tx:0.06,  ty:0.46, tz:0.10, hx:-0.04, hy:-0.40, rax:-1.24, ray:0.28, raz:-0.20, rex:-0.26, lax:-1.18, lay:0.12, laz:-0.14, lex:-0.34, ltx:-0.48, lkx:0.56, rtx:0.52, rkx:0.36 }), 'easeOutCubic'],
+        [1.00, idle, 'smooth'],
+      ];
+    }
+    // 3타 피니셔: 오버헤드 수직 혈월 양단 (Coiled Crouch -> +0.82m Power Leap High-Guard -> Vertical Splitting Cleave -> Hit-Drag Stick!)
     return [
       [0.00, idle],
-      [0.14, mergePose(idle, { by:-0.48, bz:-0.22, tx:0.38, ty:0, hx:-0.22, rax:-0.74, ray:0.06, raz:0.16, rex:-0.52, lax:-0.74, lay:-0.26, laz:-0.16, lex:-0.52, ltx:-0.98, lkx:1.18, rtx:-0.86, rkx:1.10 }), 'smooth'],
-      [0.34, mergePose(idle, { by:0.88,  bz:0.26,  brx:-0.16, tx:-0.18, ty:0, hx:0.14, rax:-1.54, ray:0.06, raz:0.06, rex:-0.18, lax:-1.48, lay:-0.28, laz:-0.06, lex:-0.22, ltx:0.46, lkx:0.92, rtx:-0.58, rkx:1.12 }), 'snap'],
-      [0.52, mergePose(idle, { by:-0.52, bz:1.16,  brx:0.06, tx:0.34, ty:0, hx:-0.22, rax:-0.56, ray:0.06, raz:0.0, rex:-0.04, lax:-0.60, lay:-0.24, laz:0.0, lex:-0.10, ltx:-1.06, lkx:1.18, rtx:0.88, rkx:0.64 }), 'snap'],
-      [0.68, mergePose(idle, { by:-0.42, bz:1.18,  brx:0.04, tx:0.32, ty:0, hx:-0.20, rax:-0.58, ray:0.06, raz:0.0, rex:-0.06, lax:-0.62, lay:-0.24, laz:0.0, lex:-0.12, ltx:-0.98, lkx:1.10, rtx:0.84, rkx:0.56 }), 'smooth'],
-      [0.82, mergePose(idle, { by:-0.28, bz:0.94,  brx:0.02, tx:0.24, ty:0, hx:-0.16, rax:-0.66, ray:0.08, raz:0.08, rex:-0.22, lax:-0.68, lay:-0.22, laz:-0.08, lex:-0.28, ltx:-0.68, lkx:0.78, rtx:0.56, rkx:0.46 }), 'smooth'],
+      [0.16, mergePose(idle, { by:-0.44, bz:-0.24, tx:0.34, ty:0, hx:-0.22, rax:-0.84, ray:0.06, raz:0.14, rex:-0.52, lax:-0.84, lay:-0.24, laz:-0.14, lex:-0.52, ltx:-0.96, lkx:1.16, rtx:-0.84, rkx:1.08 }), 'easeOutCubic'],
+      [0.35, mergePose(idle, { by:0.82,  bz:0.28,  brx:-0.16, tx:-0.26, ty:0, hx:0.18, rax:-2.06, ray:0.06, raz:0.06, rex:-0.24, lax:-1.96, lay:-0.24, laz:-0.06, lex:-0.26, ltx:0.48, lkx:0.92, rtx:-0.56, rkx:1.10 }), 'easeOutCubic'],
+      [0.48, mergePose(idle, { by:-0.42, bz:1.12,  brx:0.05,  tx:0.34,  ty:0, hx:-0.22, rax:-0.62, ray:0.06, raz:0.0,  rex:-0.06, lax:-0.66, lay:-0.22, laz:0.0,  lex:-0.12, ltx:-1.04, lkx:1.16, rtx:0.88, rkx:0.60 }), 'easeInExpo'],
+      [0.70, mergePose(idle, { by:-0.44, bz:1.16,  brx:0.06,  tx:0.36,  ty:0, hx:-0.24, rax:-0.60, ray:0.06, raz:0.0,  rex:-0.06, lax:-0.64, lay:-0.22, laz:0.0,  lex:-0.12, ltx:-1.02, lkx:1.14, rtx:0.86, rkx:0.58 }), 'heavyStick'],
+      [0.86, mergePose(idle, { by:-0.24, bz:0.82,  brx:0.01,  tx:0.20,  ty:0, hx:-0.14, rax:-0.92, ray:0.08, raz:0.08, rex:-0.24, lax:-0.90, lay:-0.22, laz:-0.08, lex:-0.28, ltx:-0.62, lkx:0.74, rtx:0.54, rkx:0.44 }), 'easeOutCubic'],
       [1.00, idle, 'smooth'],
     ];
   }
 
-  // #17 EARTH (FK-Verified 2-Hit Warhammer): 1: Floor-Scoop Full-Body Uppercut | 2: Double-Foot Stomp -> +0.68m Seismic Smash + Tremor Recoil!
+  // #17 TERRA / EARTH (v11.17 Heavy 3-Stage Warhammer Physical Weight: Horizontal Crush -> Reverse Diagonal -> Overhead Leap Slam + 130ms Impact Stick!)
   if (kitId === 'earth') {
-    if (!isBoosted) {
+    const eStep = isBoosted ? 2 : (st3 % 2); // 0 = 1타 좌→우 가로 후려치기 | 1 = 2타 우→좌 대각선 올려치기 | 2 = 3타 오버헤드 도약 대지 내려찍기!
+    if (eStep === 0) {
+      // 1타: 좌→우 묵직한 가로 후려치기 (Deep Left-Back Torso Twist Windup -> Explosive Horizontal Crush -> Right Inertia Overshoot!)
       return [
         [0.00, idle],
-        [0.20, mergePose(idle, { by:-0.48, bz:-0.24, py:0.30, tx:0.52, ty:-0.54, tz:-0.24, hx:-0.32, hy:0.48, rax:-0.18, ray:-0.36, raz:0.38, rex:-0.14, lax:-0.36, lay:-0.46, laz:0.08, lex:-0.34, ltx:-0.98, lkx:1.14, rtx:0.78, rkx:0.82 }), 'smooth'],
-        [0.42, mergePose(idle, { by:-0.12, bz:0.56,  py:-0.12, tx:0.16, ty:0.08,  tz:0.06,  hx:-0.10, hy:-0.08, rax:-0.78, ray:0.10, raz:-0.06, rex:-0.06, lax:-0.76, lay:-0.32, laz:-0.06, lex:-0.24, ltx:-0.76, lkx:0.78, rtx:0.74, rkx:0.28 }), 'snap'],
-        [0.58, mergePose(idle, { by:0.34,  bz:0.92,  brx:-0.16, py:-0.32, tx:-0.24, ty:0.56, tz:0.22, hx:0.18, hy:-0.50, rax:-1.52, ray:0.36, raz:-0.28, rex:-0.08, lax:-1.40, lay:-0.20, laz:-0.16, lex:-0.26, ltx:0.26, lkx:0.48, rtx:0.68, rkx:0.16 }), 'snap'],
-        [0.74, mergePose(idle, { by:-0.24, bz:0.86,  brx:-0.04, py:-0.24, tx:-0.10, ty:0.46, tz:0.14, hx:0.08, hy:-0.40, rax:-1.34, ray:0.28, raz:-0.20, rex:-0.18, lax:-1.22, lay:-0.20, laz:-0.14, lex:-0.34, ltx:-0.76, lkx:0.88, rtx:0.66, rkx:0.38 }), 'smooth'],
+        [0.34, mergePose(idle, { by:-0.36, bz:-0.24, py:-0.34, tx:0.24, ty:-0.82, tz:-0.18, hx:-0.16, hy:0.74, rax:-0.86, ray:-0.58, raz:0.54, rex:-0.38, lax:-0.94, lay:-0.36, laz:0.26, lex:-0.48, ltx:-0.90, lkx:1.06, rtx:0.72, rkx:0.80 }), 'easeOutCubic'],
+        [0.48, mergePose(idle, { by:-0.28, bz:0.80,  py:0.30,  tx:0.26, ty:0.66,  tz:0.18,  hx:-0.16, hy:-0.60, rax:-0.92, ray:0.48, raz:-0.30, rex:-0.08, lax:-0.86, lay:0.26, laz:-0.20, lex:-0.22, ltx:-0.94, lkx:1.02, rtx:0.86, rkx:0.30 }), 'easeInExpo'],
+        [0.66, mergePose(idle, { by:-0.34, bz:0.94,  py:0.40,  tx:0.30, ty:0.88,  tz:0.22,  hx:-0.18, hy:-0.80, rax:-0.88, ray:0.66, raz:-0.44, rex:-0.08, lax:-0.82, lay:0.36, laz:-0.26, lex:-0.24, ltx:-0.82, lkx:0.90, rtx:0.92, rkx:0.38 }), 'easeOutBack'],
+        [0.84, mergePose(idle, { by:-0.22, bz:0.70,  py:0.18,  tx:0.18, ty:0.48,  tz:0.10,  hx:-0.12, hy:-0.42, rax:-0.84, ray:0.34, raz:-0.20, rex:-0.24, lax:-0.82, lay:0.16, laz:-0.14, lex:-0.36, ltx:-0.54, lkx:0.66, rtx:0.56, rkx:0.42 }), 'easeOutCubic'],
         [1.00, idle, 'smooth'],
       ];
     }
+    if (eStep === 1) {
+      // 2타: 우→좌 대각선 리버스 올려치기 (Low-Right Weight Drop -> Rising Diagonal Reverse Hammer Swing -> High-Left Overshoot!)
+      return [
+        [0.00, idle],
+        [0.34, mergePose(idle, { by:-0.44, bz:-0.20, py:0.34,  tx:0.34, ty:0.78,  tz:0.20,  hx:-0.22, hy:-0.70, rax:-0.58, ray:0.52, raz:-0.36, rex:-0.36, lax:-0.68, lay:0.30, laz:-0.20, lex:-0.44, ltx:0.76, lkx:0.84, rtx:-0.94, rkx:1.10 }), 'easeOutCubic'],
+        [0.48, mergePose(idle, { by:0.16,  bz:0.82,  py:-0.28, tx:-0.16, ty:-0.66, tz:-0.18, hx:0.14,  hy:0.60,  rax:-1.58, ray:-0.44, raz:0.46, rex:-0.08, lax:-1.46, lay:-0.26, laz:0.28, lex:-0.22, ltx:-0.84, lkx:0.78, rtx:0.88, rkx:0.22 }), 'easeInExpo'],
+        [0.66, mergePose(idle, { by:0.06,  bz:0.92,  py:-0.36, tx:-0.20, ty:-0.82, tz:-0.22, hx:0.16,  hy:0.74,  rax:-1.72, ray:-0.56, raz:0.52, rex:-0.10, lax:-1.58, lay:-0.34, laz:0.34, lex:-0.26, ltx:-0.74, lkx:0.80, rtx:0.84, rkx:0.28 }), 'easeOutBack'],
+        [0.84, mergePose(idle, { by:-0.18, bz:0.64,  py:-0.16, tx:0.06,  ty:-0.42, tz:-0.10, hx:-0.04, hy:0.36,  rax:-1.20, ray:-0.26, raz:0.22, rex:-0.26, lax:-1.14, lay:-0.14, laz:0.16, lex:-0.34, ltx:-0.48, lkx:0.58, rtx:0.50, rkx:0.36 }), 'easeOutCubic'],
+        [1.00, idle, 'smooth'],
+      ];
+    }
+    // 3타 피니셔: 양손 오버헤드 도약 대지 내려찍기 (Deep Crouch -> +0.74m Overhead Leap Charge -> Vertical Slam -> 130ms Impact Stick -> Heavy Pry Lift!)
     return [
       [0.00, idle],
-      [0.12, mergePose(idle, { by:-0.26, bz:-0.16, tx:0.16, ty:-0.16, tz:-0.12, hx:-0.10, hy:0.14, rax:-1.10, ray:-0.10, raz:0.18, rex:-0.38, lax:-1.04, lay:-0.32, lex:-0.42, ltx:-0.92, lkx:1.08, rtx:0.14, rkx:0.22 }), 'snap'],
-      [0.24, mergePose(idle, { by:-0.38, bz:-0.10, tx:0.24, ty:0.14,  tz:0.12,  hx:-0.14, hy:-0.12, rax:-1.34, ray:0.06,  raz:0.10, rex:-0.30, lax:-1.28, lay:-0.28, lex:-0.34, ltx:-0.32, lkx:0.44, rtx:-0.88, rkx:1.06 }), 'snap'],
-      [0.34, mergePose(idle, { by:0.68,  bz:0.32,  brx:-0.08, tx:-0.12, ty:0, hx:0.12, rax:-1.46, ray:0.06, raz:0.04, rex:-0.14, lax:-1.40, lay:-0.26, laz:-0.04, lex:-0.20, ltx:0.38, lkx:0.78, rtx:-0.48, rkx:0.96 }), 'snap'],
-      [0.52, mergePose(idle, { by:-0.52, bz:1.06,  brx:0.08, tx:0.40, ty:0, hx:-0.26, rax:-0.38, ray:0.06, raz:0, rex:-0.04, lax:-0.44, lay:-0.20, laz:0, lex:-0.08, ltx:-1.10, lkx:1.22, rtx:0.92, rkx:0.68 }), 'snap'],
-      [0.62, mergePose(idle, { by:-0.40, bz:1.02,  brx:0.04, tx:0.34, ty:0, hx:-0.22, rax:-0.46, ray:0.06, raz:0, rex:-0.08, lax:-0.52, lay:-0.20, laz:0, lex:-0.14, ltx:-0.98, lkx:1.10, rtx:0.84, rkx:0.58 }), 'smooth'],
-      [0.70, mergePose(idle, { by:-0.48, bz:1.06,  brx:0.06, tx:0.38, ty:0, hx:-0.24, rax:-0.40, ray:0.06, raz:0, rex:-0.04, lax:-0.46, lay:-0.20, laz:0, lex:-0.10, ltx:-1.06, lkx:1.18, rtx:0.88, rkx:0.64 }), 'smooth'],
-      [0.84, mergePose(idle, { by:-0.32, bz:0.82,  brx:0.02, tx:0.28, ty:0, hx:-0.18, rax:-0.56, ray:0.08, raz:0.08, rex:-0.24, lax:-0.60, lay:-0.22, lex:-0.28, ltx:-0.74, lkx:0.84, rtx:0.60, rkx:0.46 }), 'smooth'],
+      [0.16, mergePose(idle, { by:-0.44, bz:-0.24, tx:0.32, ty:0, hx:-0.20, rax:-0.96, ray:0.04, raz:0.16, rex:-0.48, lax:-0.94, lay:-0.22, laz:-0.16, lex:-0.48, ltx:-0.96, lkx:1.14, rtx:-0.84, rkx:1.06 }), 'easeOutCubic'],
+      [0.35, mergePose(idle, { by:0.74,  bz:0.30,  brx:-0.12, tx:-0.28, ty:0, hx:0.20, rax:-2.02, ray:0.06, raz:0.06, rex:-0.30, lax:-1.94, lay:-0.24, laz:-0.06, lex:-0.30, ltx:0.42, lkx:0.84, rtx:-0.52, rkx:1.02 }), 'easeOutCubic'],
+      [0.48, mergePose(idle, { by:-0.44, bz:1.08,  brx:0.07,  tx:0.44,  ty:0, hx:-0.28, rax:-0.44, ray:0.06, raz:0.0,  rex:-0.06, lax:-0.48, lay:-0.20, laz:0.0,  lex:-0.10, ltx:-1.08, lkx:1.20, rtx:0.90, rkx:0.66 }), 'easeInExpo'],
+      [0.72, mergePose(idle, { by:-0.46, bz:1.10,  brx:0.08,  tx:0.46,  ty:0, hx:-0.30, rax:-0.42, ray:0.06, raz:0.0,  rex:-0.06, lax:-0.46, lay:-0.20, laz:0.0,  lex:-0.10, ltx:-1.10, lkx:1.22, rtx:0.92, rkx:0.68 }), 'heavyStick'],
+      [0.88, mergePose(idle, { by:-0.22, bz:0.78,  brx:0.02,  tx:0.18,  ty:0, hx:-0.12, rax:-0.96, ray:0.08, raz:0.10, rex:-0.28, lax:-0.94, lay:-0.22, laz:-0.10, lex:-0.30, ltx:-0.64, lkx:0.76, rtx:0.54, rkx:0.44 }), 'easeOutCubic'],
       [1.00, idle, 'smooth'],
     ];
   }
@@ -23672,6 +24049,7 @@ function createSingleDummy(spec, onWildKill = null) {
   let hp = spec.startHp !== undefined ? spec.startHp : maxHp;
   let healCount = 0;
   let popupAge = 99, recoilTimer = 0, recoilAmp = 0, flashTimer = 0, levY = 0;
+  let squashTimer = 0, squashAmp = 0, knockDirX = 0, knockDirZ = 1, hitFreezeTimer = 0;
   let airborneAnim = null; // { elapsed, duration, peakH }
   let dotAccum = 0;
   let inRangeFlag = false;
@@ -23892,7 +24270,7 @@ function createSingleDummy(spec, onWildKill = null) {
     return gained;
   }
 
-  function triggerHit(amount, label, accentHex, recoil = 0.72, whiteFlash = false, isDetonate = false, isDot = false) {
+  function triggerHit(amount, label, accentHex, recoil = 0.72, whiteFlash = false, isDetonate = false, isDot = false, heavyOpts = null) {
     if (dead || isAlly) return;
     let effAmount = amount;
     let effLabel = label;
@@ -23933,7 +24311,14 @@ function createSingleDummy(spec, onWildKill = null) {
     inRangeFlag = true;
     drawHp();
     showDamagePopup(effAmount, effLabel, accentHex, effDet, false);
-    popupAge = 0; recoilTimer = 0.32; recoilAmp = recoil; flashTimer = 0.14;
+    popupAge = 0; recoilTimer = heavyOpts && heavyOpts.heavy ? 0.42 : 0.32; recoilAmp = recoil; flashTimer = heavyOpts && heavyOpts.heavy ? 0.18 : 0.14;
+    if (heavyOpts && heavyOpts.heavy) {
+      squashTimer = 0.34;
+      squashAmp = Math.max(0.25, Math.min(1.0, heavyOpts.squash || 0.75));
+      knockDirX = Number.isFinite(heavyOpts.knockX) ? heavyOpts.knockX : 0;
+      knockDirZ = Number.isFinite(heavyOpts.knockZ) ? heavyOpts.knockZ : 1;
+      hitFreezeTimer = Math.max(0, heavyOpts.hitFreezeSec || 0);
+    }
     applyFlashState(whiteFlash ? 'white' : 'hit', accentHex);
     dmgSprite.material.opacity = 1;
     dmgSprite.position.set(0.18, 5.42 + levY, 0);
@@ -24197,14 +24582,30 @@ function createSingleDummy(spec, onWildKill = null) {
       }
       if (statusChanged) drawHp();
       if (flashTimer > 0) { flashTimer -= dt; if (flashTimer <= 0) applyFlashState('none'); }
-      if (recoilTimer > 0 && !airborneAnim) {
+      if (hitFreezeTimer > 0 && !airborneAnim) {
+        // v11.17 Simultaneous Heavy Hitstop Freeze + High-Tension Micro-Tremor!
+        hitFreezeTimer = Math.max(0, hitFreezeTimer - dt);
+        const jit = Math.sin(mobAge * 145) * 0.095 * Math.max(0.4, squashAmp);
+        pivot.position.set(pullOffset.x + jit, levY, pullOffset.z + jit * 0.5);
+        pivot.scale.set(1 + squashAmp * 0.24, 1 - squashAmp * 0.22, 1 + squashAmp * 0.24);
+      } else if (recoilTimer > 0 && !airborneAnim) {
         recoilTimer = Math.max(0, recoilTimer - dt);
-        const r = (recoilTimer / 0.32) * recoilAmp;
-        pivot.position.set(pullOffset.x, levY, pullOffset.z + r * 0.50);
-        pivot.rotation.x = r * 0.34;
+        const r = (recoilTimer / 0.36) * recoilAmp;
+        pivot.position.set(pullOffset.x + knockDirX * r * 0.56, levY, pullOffset.z + knockDirZ * r * 0.56);
+        pivot.rotation.x = r * 0.38 * Math.sign(knockDirZ || 1);
+        pivot.rotation.z = -r * 0.26 * knockDirX;
+        if (squashTimer > 0) {
+          squashTimer = Math.max(0, squashTimer - dt);
+          const sq = (squashTimer / 0.34) * squashAmp;
+          pivot.scale.set(1 + sq * 0.28, Math.max(0.68, 1 - sq * 0.26), 1 + sq * 0.28);
+        } else {
+          pivot.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 14));
+        }
       } else if (!isWild && !airborneAnim) {
         pivot.position.lerp(new THREE.Vector3(pullOffset.x, levY, pullOffset.z), Math.min(1, dt * 8));
         pivot.rotation.x *= Math.max(0, 1 - dt * 10);
+        pivot.rotation.z *= Math.max(0, 1 - dt * 10);
+        pivot.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 12));
       }
       if (popupAge < 1.25) {
         popupAge += dt;
@@ -24230,8 +24631,8 @@ function createSingleDummy(spec, onWildKill = null) {
       obj.x = curX; obj.z = curZ; obj.hitCenter.set(curX, isWild ? 1.85 : 2.28, curZ);
       applyFlashState('none');
       levY = 0; hpSprite.position.y = isWild ? 3.85 : 4.35;
-      pullOffset.set(0, 0, 0); pivot.position.set(0, 0, 0); pivot.rotation.set(0, 0, 0);
-      dmgSprite.material.opacity = 0; popupAge = 99; recoilTimer = 0; flashTimer = 0;
+      pullOffset.set(0, 0, 0); pivot.position.set(0, 0, 0); pivot.rotation.set(0, 0, 0); pivot.scale.set(1, 1, 1);
+      dmgSprite.material.opacity = 0; popupAge = 99; recoilTimer = 0; flashTimer = 0; squashTimer = 0; squashAmp = 0; hitFreezeTimer = 0;
       hp = spec.startHp !== undefined ? spec.startHp : maxHp;
       inRangeFlag = false;
       poisonStacks = 0; poisonStackTimer = 0; poisonStackGrp.visible = false; poisonBadgeSprite.visible = false; timeGhostTimer = 0; timeGhostGrp.visible = false;
@@ -26590,20 +26991,40 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     const aaWindupVal = kit.aaWindup !== undefined ? kit.aaWindup : 0.08;
     const aaMotionLockVal = kit.aaMotionLock !== undefined ? kit.aaMotionLock : 0.14;
     const aaMoveScaleVal = kit.aaMoveScale !== undefined ? kit.aaMoveScale : 0.84;
-    const v119HeavyHitstop = isLmbCast ? (
-      (spec.id === 'berserker' ? (isBoosted ? 0.065 : 0.042)
-      : spec.id === 'earth' ? (isBoosted ? 0.045 : 0.042)
-      : spec.id === 'shadow' ? (isBoosted ? 0.058 : (comboStepThisCast === 2 ? 0.040 : 0.034))
+    const isHeavyHitter = spec.id === 'earth' || spec.id === 'berserker';
+    const isHeavyFinisher = isHeavyHitter && (!isLmbCast || isBoosted || comboStepThisCast >= 3);
+    const v1117HeavyHitstop = spec.id === 'earth'
+      ? (normKey === 'R' ? 0.140 : (!isLmbCast ? 0.110 : (isBoosted || comboStepThisCast >= 3 ? 0.115 : 0.065)))
+      : (spec.id === 'berserker'
+        ? (normKey === 'R' ? 0.135 : (!isLmbCast ? 0.105 : (isBoosted || comboStepThisCast >= 3 ? 0.110 : 0.060)))
+        : null);
+    const v119HeavyHitstop = v1117HeavyHitstop !== null ? v1117HeavyHitstop : (isLmbCast ? (
+      (spec.id === 'shadow' ? (isBoosted ? 0.058 : (comboStepThisCast === 2 ? 0.040 : 0.034))
       : spec.id === 'sword' ? (isBoosted ? 0.056 : (comboStepThisCast === 1 ? 0.036 : 0.034))
       : spec.id === 'fist' ? (isBoosted ? 0.052 : 0.028)
       : (spec.id === 'wind' || spec.id === 'assassin') && isBoosted ? 0.048
       : (aaMotionLockVal <= 0.14 ? 0.012 : 0.024))
-    ) : 0.045;
-    const hitstopDur = (isUltStomp || isSwordOmnislash) ? 0.105 : ((normKey === 'R' || comboDetonated || mech === 'COUNTER' || isAmbushCrit)
-      ? 0.075
-      : v119HeavyHitstop);
-    const totalDur = isSwordOmnislash ? 2.45 : (isUltStomp ? 1.65 : (isV114CustomUlt ? (ultMechId === 'time_chronostop_dome_12m' ? 1.85 : (ultMechId === 'berserker_titan_3slam' ? 1.75 : (spec.id === 'magnet' ? 2.20 : 1.60))) : (isAerialDive ? 1.05 : ((spec.id === 'priest' && isLmbCast) ? 1.05 : ((spec.id === 'alchemist' && isLmbCast) ? 0.68 : (effMv.deliveryType === 'LIGHT_PRISM_DEPLOY' ? 0.28 : (mech === 'CHANNEL' ? 1.45 : (mech === 'DELAYED' ? 1.25 : (mech === 'COUNTER' ? 1.25 : (isLmbCast ? Math.max(aaMotionLockVal + 0.14, Math.min(aaInterval * 0.86, 0.34)) : 0.92))))))))));
-    const impactT = isSwordOmnislash ? 2.12 : (isUltStomp ? 1.05 : (isV114CustomUlt ? (ultMechId === 'time_chronostop_dome_12m' ? 1.35 : (ultMechId === 'psionic_zerog_12debris_crush' ? 1.15 : (ultMechId === 'shark_megalodon_stalk' ? 1.02 : 0.85))) : (isAerialDive ? 0.70 : (mech === 'CHANNEL' ? 0.18 : (mech === 'DELAYED' ? 0.64 : (mech === 'COUNTER' ? 0.52 : (isLmbCast ? aaWindupVal : 0.34)))))));
+    ) : 0.045);
+    const hitstopDur = v1117HeavyHitstop !== null
+      ? v1117HeavyHitstop
+      : ((isUltStomp || isSwordOmnislash) ? 0.105 : ((normKey === 'R' || comboDetonated || mech === 'COUNTER' || isAmbushCrit) ? 0.075 : v119HeavyHitstop));
+    const heavyLmbDur = (isLmbCast && spec.id === 'earth')
+      ? ((isBoosted || comboStepThisCast >= 3) ? 0.76 : 0.58)
+      : ((isLmbCast && spec.id === 'berserker')
+        ? ((isBoosted || comboStepThisCast >= 3) ? 0.72 : 0.54)
+        : null);
+    const totalDur = heavyLmbDur !== null ? heavyLmbDur : (isSwordOmnislash ? 2.45 : (isUltStomp ? 1.65 : (isV114CustomUlt ? (ultMechId === 'time_chronostop_dome_12m' ? 1.85 : (ultMechId === 'berserker_titan_3slam' ? 1.75 : (spec.id === 'magnet' ? 2.20 : 1.60))) : (isAerialDive ? 1.05 : ((spec.id === 'priest' && isLmbCast) ? 1.05 : ((spec.id === 'alchemist' && isLmbCast) ? 0.68 : (effMv.deliveryType === 'LIGHT_PRISM_DEPLOY' ? 0.28 : (mech === 'CHANNEL' ? 1.45 : (mech === 'DELAYED' ? 1.25 : (mech === 'COUNTER' ? 1.25 : (isLmbCast ? Math.max(aaMotionLockVal + 0.14, Math.min(aaInterval * 0.86, 0.34)) : 0.92)))))))))));
+    const impactT = heavyLmbDur !== null
+      ? Number((heavyLmbDur * ((isBoosted || comboStepThisCast >= 3) ? 0.475 : 0.465)).toFixed(3))
+      : (isSwordOmnislash ? 2.12 : (isUltStomp ? 1.05 : (isV114CustomUlt ? (ultMechId === 'time_chronostop_dome_12m' ? 1.35 : (ultMechId === 'psionic_zerog_12debris_crush' ? 1.15 : (ultMechId === 'shark_megalodon_stalk' ? 1.02 : 0.85))) : (isAerialDive ? 0.70 : (mech === 'CHANNEL' ? 0.18 : (mech === 'DELAYED' ? 0.64 : (mech === 'COUNTER' ? 0.52 : (isLmbCast ? aaWindupVal : 0.34))))))));
+    const heavyCamAmp = spec.id === 'earth'
+      ? (normKey === 'R' ? 0.58 : (!isLmbCast ? 0.48 : (isHeavyFinisher ? 0.46 : 0.25)))
+      : (spec.id === 'berserker'
+        ? (normKey === 'R' ? 0.54 : (!isLmbCast ? 0.44 : (isHeavyFinisher ? 0.42 : 0.23)))
+        : 0);
+    const heavyImpactStickMs = spec.id === 'earth'
+      ? (isHeavyFinisher ? 135 : 0)
+      : (spec.id === 'berserker' ? (isHeavyFinisher ? 115 : 0) : 0);
 
     const mainHex = spec.colors.mainHex, a1Hex = spec.colors.accent1Hex, a2Hex = spec.colors.accent2Hex;
     // v11.8 Update Real-Time Attack Pattern HUD Badge & Trigger B-Branch New Pattern Physics!
@@ -26620,7 +27041,8 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
         maxRange: origShapeRange,
       });
     }
-    const choreography = buildMechPoseTrack(kit.arch, mech, isBoosted, shape, aaAnimStyle, spec.id, lmbSwingCount);
+    const poseParity = isLmbCast ? Math.max(0, comboStepThisCast - 1) : 2;
+    const choreography = buildMechPoseTrack(kit.arch, mech, isBoosted, shape, aaAnimStyle, spec.id, poseParity);
 
     // 1) Ground Telegraph — v11.7: ZERO LMB ground telegraph AND 100% Kit Native Color (NO hardcoded yellow/rose!)
     const teleCol = comboDetonated || isAmbushCrit ? (a2Hex || mainHex) : (mech === 'DELAYED' ? mainHex : (mech === 'CHARGE' ? (a2Hex || a1Hex) : a1Hex));
@@ -27350,11 +27772,28 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       stopLocalZ: stopLocalZ !== null ? Number(stopLocalZ.toFixed(3)) : null,
       hitIds: hitDummies.map(d => d.id),
       hitDmgBreakdown,
+      // v11.17 Terra & Crimson Heavy Impact Telemetry
+      heavyFeel: {
+        isHeavyHitter,
+        isHeavyFinisher,
+        hitstopMs: Math.round(hitstopDur * 1000),
+        totalDurSec: Number(totalDur.toFixed(3)),
+        impactTSec: Number(impactT.toFixed(3)),
+        cameraPunchAmp: heavyCamAmp,
+        impactStickMs: heavyImpactStickMs,
+        groundCrater: !!(slashFx && slashFx.heavyCrater),
+        rockDebrisCount: slashFx && slashFx.rockDebrisCount ? slashFx.rockDebrisCount : 0,
+        crimsonFissure: !!(slashFx && slashFx.crimsonFissure),
+        crimsonSparkCount: slashFx && slashFx.crimsonSparkCount ? slashFx.crimsonSparkCount : 0,
+        sfxProfile: spec.id === 'earth' ? 'terra_hammer_slam' : (spec.id === 'berserker' ? 'crimson_greatsword_cleave' : null),
+        audioTriggered: false,
+      },
     };
 
     activeCast = {
       spec, inputKey, normKey, mv: effMv, mech, shape, origin, chargeFrac, isBoosted, isAmbushCrit, stacksConsumed,
       isLmb: isLmbCast, aaAnimStyle, comboStep: comboStepThisCast, vfxSignatureId: activeVfxSigId,
+      isHeavyHitter, isHeavyFinisher, heavyCamAmp, heavyImpactStickMs,
       windup: aaWindupVal, motionLock: aaMotionLockVal, moveScale: aaMoveScaleVal,
       kitingCanceled: false,
       skillNameKr: skillTitle, dmg: finalDmg, hitDummies, hitDmgList, comboDetonated,
@@ -27798,7 +28237,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       c.slashObj.position.set(0, 2.1, 0.45 + Math.min(1, t / Math.max(0.08, c.impactT)) * 0.75);
     }
 
-    if (bloomPass && bloomPass.enabled) bloomPass.strength = isWhiteFlash ? 0.95 : 0.38;
+    if (bloomPass && bloomPass.enabled) bloomPass.strength = isWhiteFlash ? (c.isHeavyHitter ? 0.56 : 0.78) : 0.36;
 
     const postT = t - c.impactT;
     const postFrac = postT >= 0 ? Math.min(1, postT / Math.max(0.08, c.totalDur - c.impactT)) : -1;
@@ -28128,7 +28567,19 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
 
     if (!c.impactTriggered && c.elapsed >= c.impactT && prevT < c.impactT) {
       c.impactTriggered = true; c.elapsed = c.impactT; c.flashFramesLeft = 1; c.hitstopRemaining = c.hitstopDur;
+      if (c.isHeavyHitter) {
+        HeavyImpactAudio.playHeavyImpact(c.spec.id, c.comboStep, !c.isLmb);
+        if (lastCastDebug && lastCastDebug.heavyFeel) lastCastDebug.heavyFeel.audioTriggered = true;
+      }
       const { isDet, lbl } = applyImpactEffects(c);
+      const heavyKnockX = Math.sin(c.origin.yaw), heavyKnockZ = Math.cos(c.origin.yaw);
+      const heavyOpts = c.isHeavyHitter ? {
+        heavy: true,
+        squash: c.spec.id === 'earth' ? (c.isHeavyFinisher ? 0.95 : 0.62) : (c.isHeavyFinisher ? 0.82 : 0.52),
+        knockX: heavyKnockX,
+        knockZ: heavyKnockZ,
+        hitFreezeSec: c.hitstopDur,
+      } : null;
       for (let hi = 0; hi < c.hitDummies.length; hi++) {
         const d = c.hitDummies[hi];
         const perDmg = (c.hitDmgList && c.hitDmgList[hi] !== undefined) ? c.hitDmgList[hi] : c.dmg;
@@ -28139,7 +28590,8 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
         } else if (c.effExplodeOnStop && c.stoppedOnFirstTarget && hi > 0) {
           perLbl = '💥 착탄 폭발!';
         }
-        d.triggerHit(perDmg, perLbl, c.a1Hex, isDet ? 1.05 : 0.78, true, isDet || c.isAmbushCrit);
+        const recAmp = c.isHeavyHitter ? (c.isHeavyFinisher ? 1.38 : 1.05) : (isDet ? 1.05 : 0.78);
+        d.triggerHit(perDmg, perLbl, c.a1Hex, recAmp, true, isDet || c.isAmbushCrit || c.isHeavyFinisher, false, heavyOpts);
       }
       applyVisualAtTime(c, c.impactT, true, false);
       c.flashFramesLeft = 0;
@@ -28179,7 +28631,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     const sec = activeCast.totalDur * frac;
     activeCast.elapsed = sec;
     activeCast.impactTriggered = sec >= activeCast.impactT;
-    const { isDet, lbl } = applyImpactEffects(activeCast);
+    const { isDet, lbl } = activeCast.impactTriggered ? applyImpactEffects(activeCast) : { isDet: false, lbl: activeCast.skillNameKr };
     if (opts.primeStatus && opts.keepBadge) {
       for (const d of activeCast.hitDummies) d.applyStatus(opts.primeStatus, 5.0);
     }
@@ -28333,6 +28785,26 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       if (activeCharge) return { x: 0, y: 0, zoom: -0.75 * Math.min(1, activeCharge.elapsed / activeCharge.maxChargeSec) };
       if (!activeCast || activeCast.elapsed < activeCast.impactT) return { x: 0, y: 0, zoom: 0 };
       const p = activeCast.elapsed - activeCast.impactT;
+      if (activeCast.isHeavyHitter) {
+        const maxDur = activeCast.isHeavyFinisher ? 0.38 : 0.28;
+        if (p > maxDur) return { x: 0, y: 0, zoom: 0 };
+        const baseAmp = activeCast.heavyCamAmp || 0.28;
+        const decay = Math.exp(-p * (activeCast.isHeavyFinisher ? 6.8 : 9.5));
+        const amp = baseAmp * decay;
+        if (activeCast.spec.id === 'earth') {
+          // Heavy downward vertical slam dump + tectonic rumble + subtle punch zoom!
+          const vertDump = activeCast.isHeavyFinisher ? (-amp * 1.15 * Math.cos(p * 34)) : (-amp * 0.75 * Math.cos(p * 48));
+          const horiz = Math.sin(p * 72) * amp * (activeCast.isHeavyFinisher ? 0.45 : 0.92);
+          const punchZoom = activeCast.isHeavyFinisher ? (-0.42 * decay) : (-0.16 * decay);
+          return { x: horiz, y: vertDump, zoom: punchZoom };
+        }
+        // Crimson (berserker): Directional cleave whip punch (Horizontal 1타 / Diagonal 2타 / Vertical Split 3타!)
+        const isVert = activeCast.isHeavyFinisher;
+        const sx = isVert ? Math.sin(p * 82) * amp * 0.50 : Math.cos(p * 52) * amp * (activeCast.comboStep === 1 ? -1.10 : 0.95);
+        const sy = isVert ? (-amp * 1.08 * Math.cos(p * 38)) : Math.sin(p * 78) * amp * (activeCast.comboStep === 2 ? 0.85 : 0.42);
+        const punchZoom = isVert ? (-0.38 * decay) : (-0.14 * decay);
+        return { x: sx, y: sy, zoom: punchZoom };
+      }
       if (p > 0.28) return { x: 0, y: 0, zoom: 0 };
       const amp = (activeCast.isUltStomp ? 0.62 : (activeCast.normKey === 'R' || activeCast.comboDetonated ? 0.28 : 0.14)) * Math.exp(-p * (activeCast.isUltStomp ? 8 : 12));
       return { x: Math.sin(p * 95) * amp, y: Math.cos(p * 112) * amp * 0.7, zoom: 0 };
@@ -30496,6 +30968,14 @@ window.__KIAURA_EMBEDDED__ = {
       syncPattern12BarUi();
     });
   }
+  const btnSfxToggle = document.getElementById('btnSfxToggle');
+  if (btnSfxToggle) {
+    btnSfxToggle.addEventListener('click', () => {
+      const m = HeavyImpactAudio.setMuted(!HeavyImpactAudio.isMuted());
+      btnSfxToggle.classList.toggle('vfx-on', !m);
+      btnSfxToggle.textContent = m ? '🔇 음소거' : '🔊 SFX';
+    });
+  }
   document.querySelectorAll('#pattern12Bar .p12-btn').forEach(btn => {
     btn.addEventListener('click', () => triggerPattern12(btn.dataset.pat));
   });
@@ -31503,11 +31983,11 @@ window.__KIAURA_EMBEDDED__ = {
 
   let simT = 0.85;
   window.__KIAURA_3D__ = {
-    getVersion() { return 'v11.16'; },
+    getVersion() { return 'v11.17'; },
     getMobileUiState() {
       const cr = canvas.getBoundingClientRect();
       return {
-        version: 'v11.16',
+        version: 'v11.17',
         isMobileUi, isPortrait: isPortraitView, touchPadEnabled, activeDrawer: activeMobileDrawer,
         orientHintVisible: !!(document.getElementById('mobOrientHint') && document.getElementById('mobOrientHint').classList.contains('show')),
         stickVec: { x: Number(stickVecX.toFixed(3)), y: Number(stickVecY.toFixed(3)), mag: Number(stickMag.toFixed(3)) },
@@ -31516,6 +31996,167 @@ window.__KIAURA_EMBEDDED__ = {
         viewport: { w: window.innerWidth, h: window.innerHeight },
         canvasRect: { w: Math.round(cr.width), h: Math.round(cr.height), areaPct: Number(((cr.width * cr.height) / Math.max(1, window.innerWidth * window.innerHeight) * 100).toFixed(1)) },
       };
+    },
+    getHeavyImpactAudioState() { return HeavyImpactAudio.getState(); },
+    setHeavyImpactMuted(v) { return HeavyImpactAudio.setMuted(v); },
+
+    // === v11.17 TERRA & CRIMSON HEAVY IMPACT / MOTION / HITSTOP / AUDIO VERIFY ===
+    runV1117HeavyImpactVerify() {
+      const prevIdx = activeIdx, prevX = playerX, prevZ = playerZ, prevYaw = playerYaw;
+      const prevZero = combat.isZeroCooldown();
+      const prevPlayable = playableMode;
+      if (!playableMode) setArenaMode('playable');
+      combat.setZeroCooldown(true);
+      statusShowcaseCam = null;
+      const failures = [];
+
+      function testHeavyCast(kitId, key, comboStep) {
+        const idx = specs.findIndex(x => x.id === kitId);
+        selectKit(idx, true);
+        combat.setBranch('Q', 'A');
+        combat.setBranch('E', 'A');
+        combat.cancel(true);
+        dummy.resetIdle();
+        dummy.list[0].setWorldPos(0, -3.2);
+        dummy.list[1].setWorldPos(-2.2, -3.8);
+        for (let i = 2; i < dummy.list.length; i++) dummy.list[i].setWorldPos(24.0, -16.0);
+        applyPlayerWorldPos(0, 0.2, Math.PI);
+        cursorX = 0; cursorZ = -3.2; aimYaw = Math.PI;
+        combat.setManualLockTarget(dummy.list[0].id);
+        if (comboStep) combat.setLmbComboStep(comboStep);
+        const hp0Before = dummy.list[0].getHp();
+        fireSkill(key, false);
+        if (combat.isCharging()) {
+          combat.update(0.45, specs[activeIdx], simT + 0.45, false);
+          simT += 0.45;
+          combat.releaseCharge();
+        }
+        let peakCamMag = 0;
+        let sawHitstop = false;
+        let impactAudioOk = false;
+        for (let s = 0; s < 55; s++) {
+          simT += 0.025;
+          const st = combat.update(0.025, specs[activeIdx], simT, false);
+          if (st && st.phase && st.phase.includes('히트스톱')) sawHitstop = true;
+          const cm = combat.getCameraMod();
+          const mag = Math.hypot(cm.x || 0, cm.y || 0);
+          if (mag > peakCamMag) peakCamMag = mag;
+          const dbgNow = combat.getLastCastDebug();
+          if (dbgNow && dbgNow.heavyFeel && dbgNow.heavyFeel.audioTriggered) impactAudioOk = true;
+        }
+        const dbg = combat.getLastCastDebug();
+        const dmg0 = Math.max(0, Math.round(hp0Before - dummy.list[0].getHp()));
+        return {
+          kitId, key, comboStep: comboStep || 0, dmg0,
+          hitstopMs: dbg.heavyFeel ? dbg.heavyFeel.hitstopMs : 0,
+          impactStickMs: dbg.heavyFeel ? dbg.heavyFeel.impactStickMs : 0,
+          groundCrater: dbg.heavyFeel ? dbg.heavyFeel.groundCrater : false,
+          rockDebrisCount: dbg.heavyFeel ? dbg.heavyFeel.rockDebrisCount : 0,
+          crimsonFissure: dbg.heavyFeel ? dbg.heavyFeel.crimsonFissure : false,
+          crimsonSparkCount: dbg.heavyFeel ? dbg.heavyFeel.crimsonSparkCount : 0,
+          peakCamMag: Number(peakCamMag.toFixed(3)),
+          sawHitstop,
+          audioTriggered: impactAudioOk,
+          sfxProfile: dbg.heavyFeel ? dbg.heavyFeel.sfxProfile : null,
+        };
+      }
+
+      const terra1 = testHeavyCast('earth', 'LMB', 1);
+      const terra2 = testHeavyCast('earth', 'LMB', 2);
+      const terra3 = testHeavyCast('earth', 'LMB', 3);
+      const terraQ = testHeavyCast('earth', 'Q', null);
+      const terraR = testHeavyCast('earth', 'R', null);
+
+      const crim1 = testHeavyCast('berserker', 'LMB', 1);
+      const crim2 = testHeavyCast('berserker', 'LMB', 2);
+      const crim3 = testHeavyCast('berserker', 'LMB', 3);
+      const crimQ = testHeavyCast('berserker', 'Q', null);
+      const crimR = testHeavyCast('berserker', 'R', null);
+
+      // Assertions: Hitstop specs, 3-stage combos, crater/fissure, camera punch, audio!
+      if (UNITE_KITS_24.earth.aaMaxCombo !== 3) failures.push('earthMaxCombo!=3');
+      if (UNITE_KITS_24.berserker.aaMaxCombo !== 3) failures.push('berserkerMaxCombo!=3');
+      if (terra1.hitstopMs !== 65 || terra2.hitstopMs !== 65 || terra3.hitstopMs !== 115) failures.push(`terraLmbHitstop:${terra1.hitstopMs}/${terra2.hitstopMs}/${terra3.hitstopMs}`);
+      if (terraQ.hitstopMs < 100 || terraR.hitstopMs < 130) failures.push(`terraSkillHitstop:${terraQ.hitstopMs}/${terraR.hitstopMs}`);
+      if (terra3.impactStickMs < 110 || terra3.impactStickMs > 150) failures.push(`terraStickMs:${terra3.impactStickMs}`);
+      if (!terra3.groundCrater || terra3.rockDebrisCount < 8) failures.push(`terraCrater:${terra3.groundCrater}/${terra3.rockDebrisCount}`);
+      if (terra3.peakCamMag < 0.25 || !terra3.sawHitstop || !terra3.audioTriggered) failures.push(`terraJuice:${terra3.peakCamMag}/${terra3.sawHitstop}/${terra3.audioTriggered}`);
+
+      if (crim1.hitstopMs !== 60 || crim2.hitstopMs !== 60 || crim3.hitstopMs !== 110) failures.push(`crimLmbHitstop:${crim1.hitstopMs}/${crim2.hitstopMs}/${crim3.hitstopMs}`);
+      if (crimQ.hitstopMs < 95 || crimR.hitstopMs < 130) failures.push(`crimSkillHitstop:${crimQ.hitstopMs}/${crimR.hitstopMs}`);
+      if (!crim3.crimsonFissure || crim3.crimsonSparkCount < 8) failures.push(`crimFissure:${crim3.crimsonFissure}/${crim3.crimsonSparkCount}`);
+      if (crim3.peakCamMag < 0.22 || !crim3.sawHitstop || !crim3.audioTriggered) failures.push(`crimJuice:${crim3.peakCamMag}/${crim3.sawHitstop}/${crim3.audioTriggered}`);
+
+      // Verify mute guard works cleanly without throwing
+      const prevMuted = HeavyImpactAudio.isMuted();
+      HeavyImpactAudio.setMuted(true);
+      const muteEv = HeavyImpactAudio.playHeavyImpact('earth', 3, false);
+      HeavyImpactAudio.setMuted(prevMuted);
+      if (!muteEv || muteEv.muted !== true) failures.push('audioMuteGuardFailed');
+
+      // Check memory leaks
+      combat.cancel(true);
+      combat.update(0.5, specs[activeIdx], simT + 0.5, false);
+      const leakedVfxChildren = combat.getVfxRoot().children.length;
+      if (leakedVfxChildren !== 0) failures.push('leakedVfxChildren=' + leakedVfxChildren);
+
+      // Restore
+      combat.cancel(true);
+      combat.setZeroCooldown(prevZero);
+      if (!prevPlayable) setArenaMode('showcase');
+      dummy.resetIdle();
+      selectKit(prevIdx, true);
+      applyPlayerWorldPos(prevX, prevZ, prevYaw);
+      composer.render();
+
+      return {
+        passed: failures.length === 0,
+        failures,
+        terra: { lmb1: terra1, lmb2: terra2, lmb3: terra3, q: terraQ, r: terraR },
+        crimson: { lmb1: crim1, lmb2: crim2, lmb3: crim3, q: crimQ, r: crimR },
+        audioState: HeavyImpactAudio.getState(),
+        leakedVfxChildren,
+      };
+    },
+
+    setupHeavyImpactFrameShot(kitId = 'earth', comboStep = 3, phase = 'impact') {
+      playing = false;
+      if (!playableMode) setArenaMode('playable');
+      combat.setZeroCooldown(true);
+      selectKit(specs.findIndex(x => x.id === kitId), true);
+      combat.setBranch('Q', 'A');
+      combat.setBranch('E', 'A');
+      combat.cancel(true);
+      dummy.resetIdle();
+      // Place hero at (-3.2, -2.6) facing +X toward Front Dummy #0 at (+1.4, -2.6) and side dummy (+2.8, -4.4) on dark court floor!
+      const laneZ = -2.6;
+      const px = -3.2, pz = laneZ;
+      const d0x = 1.4, d0z = laneZ;
+      dummy.list[0].setWorldPos(d0x, d0z);
+      dummy.list[1].setWorldPos(2.8, laneZ - 1.8);
+      for (let i = 2; i < dummy.list.length; i++) dummy.list[i].setWorldPos(24.0, -16.0);
+      if (dummy.allies) for (const a of dummy.allies) a.setWorldPos(24.0, 16.0);
+      const yaw = Math.atan2(d0x - px, d0z - pz);
+      applyPlayerWorldPos(px, pz, yaw);
+      cursorX = d0x; cursorZ = d0z; aimYaw = yaw;
+      combat.setManualLockTarget(dummy.list[0].id);
+      combat.setLmbComboStep(comboStep);
+      const fracMap = { windup: 0.34, impact: 0.48, stick: 0.62, recovery: 0.86 };
+      const targetFrac = fracMap[phase] !== undefined ? fracMap[phase] : 0.48;
+      const res = combat.scrubUniteComboFrame(specs[activeIdx], {
+        fireKey: 'LMB',
+        lmbCount: Math.max(0, comboStep - 1),
+        targetFrac,
+        forceWhiteFlash: phase === 'impact',
+        preserveTargets: true,
+        customLabel: phase === 'impact'
+          ? (kitId === 'earth' ? '💥 대지 분쇄! 115ms' : '🩸 혈월 양단! 110ms')
+          : (kitId === 'earth' ? '🪨 135ms Impact Stick' : '⚔ 붉은 균열 잔상'),
+      });
+      statusShowcaseCam = { x: 0.4, y: 10.4, z: laneZ + 16.4, lx: 0.4, ly: 2.0, lz: laneZ };
+      updateCamera(1);
+      composer.render();
+      return Object.assign({ kitId, comboStep, phase, targetFrac }, res, { heavyFeel: combat.getLastCastDebug().heavyFeel });
     },
     setTouchPadEnabled(on) { touchPadUserOverride = (on === null || on === undefined) ? null : !!on; detectMobileLayout(); return touchPadEnabled; },
     setMobileDrawer(name) { if (!name) closeMobileDrawers(); else openMobileDrawer(name); return activeMobileDrawer; },
@@ -33076,13 +33717,13 @@ window.__KIAURA_EMBEDDED__ = {
         passed: Math.abs(scyRotY + 1.57) < 0.05 && blindApplied && !!counterRes.missedDueToBlind && counterRes.dmgTaken === 0,
       };
 
-      // 5) Berserker: 1.72x Colossal Front-Facing Greatsword (2-Hit)
+      // 5) Berserker (크림슨): 1.72x Colossal Front-Facing Greatsword (v11.17 3-Hit Heavy Cleave)
       selectKit(specs.findIndex(x => x.id === 'berserker'), true);
       const gsObj = mannequin.root.getObjectByName('BerserkerGreatsword');
       res.berserkerSword = {
         scale: gsObj ? Number(gsObj.scale.x.toFixed(2)) : 0,
         aaMaxCombo: UNITE_KITS_24.berserker.aaMaxCombo,
-        passed: !!(gsObj && gsObj.scale.x >= 1.65 && UNITE_KITS_24.berserker.aaMaxCombo === 2),
+        passed: !!(gsObj && gsObj.scale.x >= 1.65 && UNITE_KITS_24.berserker.aaMaxCombo >= 2),
       };
 
       // 6) Tiger: High Move Speed (12.6m/s) + Teeth-Only + Remodeled Sculpted 3D White Tiger Beast!
@@ -33121,13 +33762,13 @@ window.__KIAURA_EMBEDDED__ = {
         passed: !!clawR && vHp1 === 1500 && vHp2 === 1500 && vHp3 > 1500,
       };
 
-      // 8) Earth: 1.24x Warhammer + 2-Hit Multi-Target Ground Slam
+      // 8) Earth (테라): 1.24x Warhammer + v11.17 3-Hit Multi-Target Ground Slam
       selectKit(specs.findIndex(x => x.id === 'earth'), true);
       const whObj = mannequin.root.getObjectByName('EarthGiantWarhammer');
       res.earthHammer = {
         scale: whObj ? Number(whObj.scale.x.toFixed(2)) : 0,
         aaMaxCombo: UNITE_KITS_24.earth.aaMaxCombo,
-        passed: !!(whObj && whObj.scale.x >= 1.20 && UNITE_KITS_24.earth.aaMaxCombo === 2),
+        passed: !!(whObj && whObj.scale.x >= 1.20 && UNITE_KITS_24.earth.aaMaxCombo >= 2),
       };
 
       // 9) Shark: R Giant 3D Shark Transform + 9.0m Blue Water Domain (-45% Enemy Slow, +40% Self Haste, +45% Empowered Damage!)
