@@ -6,16 +6,117 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-28",
-    "priceAsOf": "2026-12-28 최신화: 이사 탭에 세탁기 상부 슬라이딩 선반(이사 후 높이 실측 대기 · 3단계 보강 15~30kg · 평판 대안 6종 & 높이 mm 계산기) 이관 + 이사 플랜 B & Type B-1 유지",
+    "priceAsOf": "2026-12-28 최신화: 플랜 A 확정 인테리어 16종 (트루베 1200 하부+800 하부·상부 장식장 348,800원 · 노스바유 NB F100A 65cm 롱암 57,900원 · 우드페어 수프로 월넛 스위치 48,400원 포함 · 총 2,775,220원)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
         "category": "생활가구",
-        "label": "★ 트루베퍼니처 감각 1200 다용도 수납장 (하부장 단독 · 20\" 캐리어 수납 확정)",
+        "label": "★ 트루베퍼니처 감각 2000 세트 (좌 1200 하부 + 우 800 하부·상부 장식장 · 월넛 확정)",
         "kind": "cart",
         "selected": true,
         "confirmed": true,
         "options": [
+          {
+            "id": "truve-gamgak-2000-hutch800-walnut",
+            "name": "★ 트루베 감각 2000 세트 (좌 1200 하부 + 우 800 하부 + 우 800 상부 장식장 · 월넛 · 창문 0mm)",
+            "priceMin": 297800,
+            "priceMax": 297800,
+            "shippingMin": 51000,
+            "shippingMax": 51000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 1200 하부(139,000+착불 22,000) + 800 하부(99,000+착불 17,000) + 800 상부 선반장 추가상품 런칭가(59,800+착불 12,000) = 총 348,800원 (비례착불 포함 최대가 · 합배송 시 소폭 절감 가능).",
+            "dimensions": "총폭 W2000 × D410 × H800/1600mm (좌 1200×410×H800 D385 + 우 800×410×H800 + 우상부 800×240×H800 오픈백 · 앞 17cm 단차 데크)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 시 협의 가능",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/1247500",
+            "buyUrl": "https://store.ohou.se/goods/1247500",
+            "buyLinkLabel": "오늘의집 트루베 1200+800상부",
+            "imageUrl": "./assets/moving/planA_cab_truve_hutch800.jpg",
+            "imageExact": true,
+            "checks": [
+              "✅ 우측 콘크리트 벽 97.5cm 안에 800 상부장(80cm)이 +17.5cm 여유로 들어가 창문 가림 0mm · 220cm 커튼 간섭 0mm!",
+              "✅ 좌측 1200 하부장이 소파 바깥 구역이라 우칸 선반 탈부착 시 20\" 캐리어 3개 수시 출입이 편함.",
+              "✅ 우측 800 하부(소파 안쪽)에 잘 안 움직이는 계절짐, 위 H80~160(D240) 오픈 장식장에 소파 옆 조명·책·커피 거치!",
+              "⚠️ 주문 시 1200(하부장 단독 월넛) + 800(하부장 월넛 + 추가상품 감각 800 상부 선반장 월넛 59,800원) 3품목 조합."
+            ],
+            "links": [
+              {
+                "label": "① 1200 하부장 단독 · 월넛 (139,000+착불 22,000)",
+                "url": "https://store.ohou.se/goods/1247500"
+              },
+              {
+                "label": "② 800 하부장 + 800 상부장 추가상품 · 월넛 (99,000+59,800+착불)",
+                "url": "https://store.ohou.se/goods/1247498"
+              },
+              {
+                "label": "③ 감각 800 2단 상부 선반장 단품 상세 (W800×D240×H800)",
+                "url": "https://store.ohou.se/goods/3615327"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 트루베퍼니처 (3품목 조합)",
+                "url": "https://store.ohou.se/goods/1247500",
+                "price": 297800,
+                "shipping": 51000,
+                "delivered": 348800,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인 · 창문 0mm",
+                "checkedAt": "2026-12-28",
+                "conditions": "1200하부(139,000+22,000) + 800하부(99,000+17,000) + 800상부 추가상품(59,800+12,000)."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
+          {
+            "id": "truve-gamgak-2000-hutch1200-walnut",
+            "name": "[대안 · 넓은 1200 장식장] 트루베 감각 좌 800 하부 + 우 1200 하부·상부 장식장 (월넛 · 창문 22.5cm 겹침)",
+            "priceMin": 327300,
+            "priceMax": 327300,
+            "shippingMin": 56000,
+            "shippingMax": 56000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "800하부(99,000+17,000) + 1200하부(139,000+22,000) + 1200상부 추가상품(89,300+17,000) = 총 383,300원.",
+            "dimensions": "총폭 W2000 × D410 × H800/1600mm (우상부 W1200×D240×H800 오픈백)",
+            "deliveryTime": "업체직접배송 약 1~2주",
+            "unattendedDelivery": "해피콜 시 협의 가능",
+            "unattendedType": "call",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/3615359",
+            "buyUrl": "https://store.ohou.se/goods/3615359",
+            "buyLinkLabel": "오늘의집 1200 상부장",
+            "imageUrl": "./assets/moving/planA_cab_truve_hutch1200.jpg",
+            "imageExact": true,
+            "checks": [
+              "1200 넓은 진열이 가능하나 창문 우측 끝과 22.5cm 겹쳐 240cm 커튼봉 → 190cm 축소 필요 (입주 실측 시 우측 기둥 120cm+면 무간섭)."
+            ],
+            "links": [
+              {
+                "label": "감각 1200 2단 상부 선반장 (추가상품 89,300원)",
+                "url": "https://store.ohou.se/goods/3615359"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 트루베퍼니처 (3품목 조합)",
+                "url": "https://store.ohou.se/goods/3615359",
+                "price": 327300,
+                "shipping": 56000,
+                "delivered": 383300,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 확인",
+                "checkedAt": "2026-12-28",
+                "conditions": "800하부 + 1200하부 + 1200상부 추가상품 비례착불 포함."
+              }
+            ],
+            "timingShort": "2주 전",
+            "delivShort": "1~2주",
+            "unattShort": "해피콜 협의"
+          },
           {
             "id": "truve-gamgak-1200-walnut",
             "name": "★ 트루베퍼니처 감각 1200 높은 선반 수납장 · 하부장 단독 월넛 (유일 우칸 탈부착 선반 · D385mm · 20\" 캐리어 3개)",
@@ -326,8 +427,8 @@ window.ZZEE_HOME_DATA = {
             ]
           }
         ],
-        "defaultOption": "truve-gamgak-1200-walnut",
-        "notes": "플랜 A 확정 · 기존 1200 서랍장 대체! 5종 중 유일하게 우측 칸 이동식 탈부착 선반 2개 + 압도적 내부 깊이 385mm로 20인치 기내용 캐리어 최대 3개 수납(24\"/28\"는 창고·패런트 하단). 반드시 상부장 제외 하부장 단독(H800) 구매해야 아랫벽 창문 간섭 0mm! 내부에 35×25×18 패브릭 정리함 6~8개 넣으면 의류 40~60벌 동일 수납.",
+        "defaultOption": "truve-gamgak-2000-hutch800-walnut",
+        "notes": "플랜 A 확정 · 큰방 아랫벽 책상 우측 잔여 215cm 풀충전! 좌측 1200 하부장 단독(H800 · 소파 밖 오픈 구역 → 내부깊이 385mm + 우칸 탈부착 선반으로 20\" 기내용 캐리어 3개 자유 출입!) + 우측 800 하부장(안쪽 계절짐 보관) + 우측 800 2단 상부 선반장(W800×D240×H800 · 뒷판 완전 오픈형 · 총 H1600mm). 우측 콘크리트 기둥(97.5cm) 안에 80cm 상부장이 +17.5cm 여유로 쏙 들어가 창문 가림 0mm · 220cm 암막 커튼 간섭 0mm!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "화물 직배송 2.5~3주 (수도권 5~10영업일 · 12/23 기준 1/13 예정 · 지정일 불가)",
@@ -2537,10 +2638,126 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "monitor-arm",
         "category": "가전·화면",
-        "label": "긴 모니터암 · 미닉스 좌측 스윗스팟 (MSS2 54.7cm vs 어고트론 LX 64cm)",
-        "kind": "candidate",
-        "selected": false,
+        "label": "★ 노스바유 NB F100A 롱리치 싱글 모니터암 (65.0cm · 3~12kg · USB 3.0 확정)",
+        "kind": "cart",
+        "selected": true,
         "options": [
+          {
+            "id": "nb-f100a",
+            "name": "★ 노스바유 NB F100A 롱리치 싱글 모니터암 (65.0cm · 3~12kg · USB 3.0 · 22~35형)",
+            "priceMin": 57900,
+            "priceMax": 68300,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "2026-12-28 라이브 재고 검증: 쿠팡 해외배송 57,900원 무료배송(1/14 도착) / 네이버 국내재고 최저 64,800원 + 배송 3,500원 = 68,300원(★4.91 · 리뷰 1,027). (오늘의집 49,000원은 품절 상태).",
+            "dimensions": "최대 연장 65.0cm(650mm · MSS2 대비 +10.3cm!) · 엘리베이션 345mm(최대 530mm) · 3~12kg · 클램프 10~90mm · VESA 75/100 · USB 3.0 내장",
+            "checks": [
+              "원래 골랐던 카멜 MSS2(54.7cm)보다 +10.3cm 더 길어 어고트론 LX(64cm)보다도 1cm 긺!",
+              "바오트 2P 소파(B2) 기준 중앙 1.40m(28.4°) · 아래좌석 1.20m(33.1°).",
+              "최대 인출 시 1.5m 기본선 빠듯 → 2.0m USB-C/HDMI 케이블 권장.",
+              "쿠팡 57,900원 해외배송(1/14 도착) vs 네이버 68,300원 국내재고 vs 대안 NB G40(63cm·15kg·오늘출발 34,800원) 중 일정에 맞게 선택."
+            ],
+            "links": [
+              {
+                "label": "쿠팡 NB F100A (57,900원 무배 · 해외배송)",
+                "url": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958"
+              },
+              {
+                "label": "네이버 국내재고 최저가 검색 (64,800+3,500 · ★4.91 리뷰 1,027)",
+                "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%EB%B8%94%EB%9E%99"
+              },
+              {
+                "label": "오늘의집 참고 (49,000원 무배 · 현재 품절)",
+                "url": "https://store.ohou.se/goods/1496223"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 (해외배송 무료배송)",
+                "url": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958",
+                "price": 57900,
+                "shipping": 0,
+                "delivered": 57900,
+                "verified": true,
+                "statusLabel": "2026-12-28 라이브 재고 최저가",
+                "checkedAt": "2026-12-28",
+                "conditions": "무료배송 · 해외배송 1/14 도착 예정."
+              },
+              {
+                "seller": "네이버 쇼핑 국내재고 (올데이 올웨이즈)",
+                "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%EB%B8%94%EB%9E%99",
+                "price": 64800,
+                "shipping": 3500,
+                "delivered": 68300,
+                "verified": true,
+                "statusLabel": "국내 재고 · ★4.91 (1,027)",
+                "checkedAt": "2026-12-28",
+                "conditions": "64,800원 + 배송비 3,500원 = 68,300원."
+              }
+            ],
+            "fitGuide": "원래 골랐던 MSS2(54.7cm) 대비 +10.3cm 긴 65.0cm 리치 + 12kg 지지 + USB 3.0 내장. 32\" 모니터(5~7kg) 끝까지 빼도 안정적이며 10~90mm 광폭 클램프로 1600 책상 에이프런 대응력 우수.",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958",
+            "buyUrl": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958",
+            "buyLinkLabel": "쿠팡 NB F100A (57,900원)",
+            "imageUrl": "./assets/moving/planA_arm_f100a.jpg",
+            "imageExact": true,
+            "deliveryTime": "해외 2주 / 네이버 국내 2~3일",
+            "unattendedDelivery": "문앞 비대면 수령 가능",
+            "unattendedType": "parcel",
+            "orderTiming": "d2",
+            "orderTimingLabel": "입주 1~2주 전 주문 (해외배송 시)",
+            "timingShort": "1~2주 전",
+            "delivShort": "2~14일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "nb-g40",
+            "name": "[초가성비 대안 · 오늘출발] 노스바유 NB G40 고중량 롱암 (63.0cm · 2~15kg · 34,800원)",
+            "priceMin": 29800,
+            "priceMax": 39500,
+            "shippingMin": 5000,
+            "shippingMax": 5000,
+            "priceCheckedAt": "2026-12-28",
+            "priceNote": "2026-12-28 네이버 라이브 검증: 지아이엘 29,800원 + 배송비 5,000원 = 34,800원 오늘출발(★4.78 리뷰 146). F100A보다 단 2cm 짧지만 15kg 고중량 & 2.3~3.3만원 더 저렴!",
+            "dimensions": "최대 연장 63.0cm(630mm · MSS2 대비 +8.3cm) · 2~15kg 고중량 · 22~40형 · VESA 75/100 · USB 내장",
+            "checks": [
+              "F100A(65cm)와 거리 차이 단 2cm(소파 중앙 1.42m vs 1.40m)인데 국내 오늘출발 34,800원 + 최대 15kg 고중량!",
+              "빠른 배송·최강 가성비를 원하면 G40이 실전 대안 1순위."
+            ],
+            "links": [
+              {
+                "label": "네이버 NB G40 블랙 최저가 (29,800+5,000 · 오늘출발)",
+                "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+G40+%EB%B8%94%EB%9E%99"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "네이버 지아이엘 (오늘출발)",
+                "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+G40+%EB%B8%94%EB%9E%99",
+                "price": 29800,
+                "shipping": 5000,
+                "delivered": 34800,
+                "verified": true,
+                "statusLabel": "2026-12-28 오늘출발 최저가",
+                "checkedAt": "2026-12-28",
+                "conditions": "29,800원 + 배송비 5,000원 = 34,800원."
+              }
+            ],
+            "preferredStore": "네이버",
+            "preferredUrl": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+G40+%EB%B8%94%EB%9E%99",
+            "buyUrl": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+G40+%EB%B8%94%EB%9E%99",
+            "buyLinkLabel": "네이버 NB G40 (34,800원)",
+            "imageUrl": "./assets/moving/planA_arm_g40.jpg",
+            "imageExact": true,
+            "deliveryTime": "1~2영업일 (오늘출발)",
+            "unattendedDelivery": "문앞 비대면 수령 가능",
+            "unattendedType": "parcel",
+            "timingShort": "1~2일 전",
+            "delivShort": "1~2일",
+            "unattShort": "문앞 수령 O"
+          },
           {
             "id": "lx-pro-45-682-292-plus-98-731-292",
             "name": "Ergotron LX Pro 45-682-292 + Extension 98-731-292",
@@ -2617,7 +2834,7 @@ window.ZZEE_HOME_DATA = {
           },
           {
             "id": "camel-mss2",
-            "name": "카멜마운트 이지밸런스 싱글 모니터암 MSS2 (블랙/화이트)",
+            "name": "[원래 골랐던 모델 · 54.7cm] 카멜마운트 이지밸런스 싱글 모니터암 MSS2 (블랙/화이트)",
             "priceMin": 50150,
             "priceMax": 50150,
             "shippingMin": 0,
@@ -2766,8 +2983,8 @@ window.ZZEE_HOME_DATA = {
             ]
           }
         ],
-        "defaultOption": "camel-mss2",
-        "notes": "플랜 A 1600×600 책상 최적 클램프 = 미닉스 바로 좌측(X=106cm, Y=338cm · 미닉스 8cm 우측 이동 시 하단 나사식 MSS2도 간섭 0mm!). ① 맥북 듀얼작업(38.5cm 여유), ② 듀블 식사·유튜브 최대 당김 시 거리 1.41~1.50m(32\" 시야각 27~28° 완벽!), ③ 소파 가벼운 시청 2.17~2.26m. ⚠️ 최대 연장 시 1.5m 기본선 빠듯 → 2.0m USB-C/HDMI 케이블 필수!",
+        "defaultOption": "nb-f100a",
+        "notes": "플랜 A 확정 · 원래 골랐던 카멜마운트 MSS2(54.7cm · 50,150원) 대비 최대 뻗음 +10.3cm 긴 65.0cm 롱리치! 바오트 2P 소파(B2) 기준 시청 거리 1.50m → 1.40m(아래좌석 1.20m · 32\" 28.4~33.1°)로 손 한 뼘 더 가까이 당겨지고, 지지 하중 12kg(+1kg) · 클램프 두께 10~90mm · USB 3.0 연장포트까지 우세! (※ 2026-12-28 기준 오늘의집 4.9만 품절 → 쿠팡 해외배송 57,900원 무배 / 네이버 국내재고 68,300원. 오늘출발+고중량 15kg 초가성비 대안 NB G40 63cm 34,800원도 함께 수록 · 2.0m USB-C/HDMI 케이블 권장)",
         "budgetRole": "main",
         "purchaseChannel": "쿠팡",
         "deliveryTime": "1~3영업일 (무료택배 배송)",
@@ -2779,7 +2996,8 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
-        "boardTab": "moving"
+        "boardTab": "interior",
+        "confirmed": true
       },
       {
         "id": "pc-room-speaker",
@@ -5849,7 +6067,7 @@ window.ZZEE_HOME_DATA = {
         "kind": "cart",
         "selected": true,
         "defaultOption": "maisondecomma-metric-trolley",
-        "notes": "플랜 A 확정 · 엘라인 코트랙(53×29)에 윗벽 82.2cm를 양보하고 큰방 우측하단 빈 코너(트루베 1200 오른쪽 87cm) 또는 주방으로 이동 배치!",
+        "notes": "플랜 A 확정 · 아랫벽 200cm 풀충전(트루베 1200+800상부) 확정으로 주방(냉장고 옆) 이동 배치 · 커피/조리 보조 카트로 활용!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "3~5영업일",

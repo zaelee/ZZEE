@@ -576,7 +576,7 @@ const DOORS = [
   { id: 'mainDoor',  name: '큰방 문',   room: 'main',  hx: 228, hy: 540, r: 100,   minX: 228, maxX: 328,    minY: 540,    maxY: 640 },
 ];
 const CANVAS_BOUNDS = { x: 114, y: 150, w: 570, h: 827.5 };
-const STORE_KEY = 'moving-modular-studio-20261228-v2';
+const STORE_KEY = 'moving-modular-studio-20261228-v3';
 
 // Master modular furniture catalog (all real dimensions in cm)
 const CATALOG = [
@@ -584,10 +584,11 @@ const CATALOG = [
   { id: 'bed_headless_q', cat: 'bed', label: '무헤드 퀸 Q', sub: '하포스 리노 · 150×200', wCm: 150, hCm: 200, fill: '#b08968', stroke: '#6c4f35', text: '#fff' },
   { id: 'bed_headed_q',   cat: 'bed', label: '헤드형 퀸 Q', sub: '보니타/유니티 · 150×216', wCm: 150, hCm: 216, fill: '#4a3428', stroke: '#1f1612', text: '#fff' },
   { id: 'bed_ss',         cat: 'bed', label: '슈퍼싱글 SS', sub: '비교용 · 110×200', wCm: 110, hCm: 200, fill: '#7f5539', stroke: '#3e2713', text: '#fff' },
-  // Storage & Closet (Plan A confirmed 202 mirror wardrobe + Elain coat rack + Truve 1200 + OMAR + alternatives)
+  // Storage & Closet (Plan A confirmed 202 mirror wardrobe + Elain coat rack + Truve 1200+800hutch + OMAR + alternatives)
   { id: 'ward_parent_202',cat: 'storage', label: '★ 패런트 202 (800×2+400거울)', sub: '202×56 · 멀바우 거울장', wCm: 202, hCm: 56, fill: '#6b4423', stroke: '#2e1b0b', text: '#fff', styleType: 'closet' },
   { id: 'elain_coatrack', cat: 'storage', label: '★ 엘라인 선반 코트랙', sub: '밑판49×29 · 핀포함 53×29', wCm: 53, hCm: 29, fill: '#5c371c', stroke: '#2b1608', text: '#fff' },
-  { id: 'cabinet_truve_1200', cat: 'storage', label: '★ 트루베 감각 1200', sub: '120×41 · 우칸탈착(20"캐리어)', wCm: 120, hCm: 41, fill: '#7c4d27', stroke: '#3b210e', text: '#fff', resizable: true },
+  { id: 'cabinet_truve_2000', cat: 'storage', label: '★ 트루베 1200+800상부', sub: '200×41 · 우800 장식장(창문0mm)', wCm: 200, hCm: 41, fill: '#6f4320', stroke: '#2e1b0b', text: '#fff', resizable: true },
+  { id: 'cabinet_truve_1200', cat: 'storage', label: '트루베 감각 1200 단독', sub: '120×41 · 우칸탈착(20"캐리어)', wCm: 120, hCm: 41, fill: '#7c4d27', stroke: '#3b210e', text: '#fff', resizable: true },
   { id: 'omar1',          cat: 'storage', label: '이케아 OMAR ①', sub: '93×50 (단독/결합)', wCm: 93,  hCm: 50, fill: '#475569', stroke: '#1e293b', text: '#fff' },
   { id: 'omar2',          cat: 'storage', label: '이케아 OMAR ②', sub: '93×50 (단독/결합)', wCm: 93,  hCm: 50, fill: '#334155', stroke: '#0f172a', text: '#fff' },
   { id: 'ward_merbau_162',cat: 'storage', label: '잉글랜더 멀바우 800×2', sub: '162×56 · ~26~28만', wCm: 162, hCm: 56, fill: '#5c3a21', stroke: '#2c1810', text: '#fff', styleType: 'closet' },
@@ -683,8 +684,8 @@ const PRESETS = {
       placeIn('main', 'stool', 122, 178, 90),
       placeIn('main', 'desk_1600', 2, 278, 0),
       placeIn('main', 'dryer', 102, 286, 0),
-      placeIn('main', 'cabinet_truve_1200', 168, 297, 0),
-      placeIn('main', 'trolley', 304, 295, 0),
+      placeIn('main', 'cabinet_truve_2000', 175, 309, 0),
+      placeIn('kitchen', 'trolley', 114, 145, 0),
       placeIn('main', 'ac_wall', 6, 326, 0),
       placeIn('main', 'beam', 125, 278, 0),
     ],
