@@ -1,0 +1,2214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZZARM · 스마트폰 + A1 mini 5축 시네마 로봇팔</title>
+<style>
+  :root {
+    --canvas: #f3f4f6;
+    --surface: #ffffff;
+    --surface-sub: #f7f8fa;
+    --surface-tint: #edf1f6;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #64748b;
+    --hairline: rgba(15, 23, 42, 0.08);
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --orange: #ea580c;
+    --orange-soft: #fff7ed;
+    --ok: #15803d;
+    --ok-soft: #ecfdf5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.035);
+    --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Clean Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--hairline);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .back-btn:hover { background: #1e293b; }
+  .brand-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-title strong {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .brand-title span {
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-pills a {
+    text-decoration: none;
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .nav-pills a:hover { background: var(--accent-soft); color: var(--accent); }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* Borderless Surface Cards */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .subcard {
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+  }
+
+  /* Hero harmonizing with ZZAE dark slate aesthetic */
+  .hero {
+    background: linear-gradient(135deg, #0d0e10 0%, #171c24 55%, #1e2d42 100%);
+    color: #f8fafc;
+    border-radius: 24px;
+    padding: 34px 36px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(207, 178, 107, 0.16);
+    color: #e5ca87;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.22;
+    color: #ffffff;
+  }
+  .hero p {
+    margin: 0 0 20px;
+    color: #cbd5e1;
+    font-size: 14.8px;
+    line-height: 1.65;
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f97316;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .cta-primary:hover { background: #ea580c; }
+  .cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.11);
+    color: #f1f5f9;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .cta-ghost:hover { background: rgba(255,255,255,0.20); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .h-stat {
+    background: rgba(255,255,255,0.07);
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .h-stat .k { font-size: 11.5px; color: #94a3b8; font-weight: 600; }
+  .h-stat .v { font-size: 21px; font-weight: 800; color: #ffffff; margin: 4px 0 3px; letter-spacing: -0.02em; }
+  .h-stat .s { font-size: 11.8px; color: #cbd5e1; }
+  .h-stat.hi { background: rgba(249, 115, 22, 0.16); }
+  .h-stat.hi .v { color: #fdba74; }
+
+  /* Section Titles */
+  .sec-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sec-sub {
+    margin: 4px 0 0 38px;
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+
+  /* Borderless Filled Pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.8px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-blue { background: var(--accent-soft); color: var(--accent); }
+  .pill-orange { background: var(--orange-soft); color: var(--orange); }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-purple { background: var(--purple-soft); color: var(--purple); }
+  .pill-gray { background: var(--surface-tint); color: var(--ink-2); }
+
+  /* Beginner 30s Cards + Collapsible Glossary */
+  .easy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .easy-card {
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+  .easy-card .ek { font-size: 11.8px; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+  .easy-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; line-height: 1.35; }
+  .easy-card p { margin: 0; font-size: 13.2px; color: var(--ink-2); line-height: 1.55; }
+
+  details.gloss-box {
+    margin-top: 16px;
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+  }
+  details.gloss-box summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.gloss-box summary::-webkit-details-marker { display: none; }
+  details.gloss-box summary::after {
+    content: "펼치기 ▾";
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  details.gloss-box[open] summary::after { content: "접기 ▴"; }
+  .gloss-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .gloss-item {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.8px;
+    color: var(--ink-2);
+  }
+  .gloss-item > strong:first-child {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .gloss-item code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    background: var(--surface-sub);
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-left: 4px;
+  }
+
+  /* =====================================================
+     INTERACTIVE 3D VIEWER WORKSPACE (INLINE, ZERO IFRAME)
+     ===================================================== */
+  .viewer-grid {
+    display: grid;
+    grid-template-columns: 336px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .v-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ctrl-box {
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .sec-mini-lbl {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .range-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .range-head strong { font-size: 13.8px; }
+  .range-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .quick-row { display: flex; gap: 6px; margin-top: 8px; }
+  .chip-btn {
+    flex: 1;
+    border: none;
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 7px 6px;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .chip-btn.active { background: var(--accent); color: #fff; }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .step-btn {
+    border: none;
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 7px 4px;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .step-btn.active { background: #0f172a; color: #fff; }
+  .step-btn.play-btn { background: var(--orange-soft); color: var(--orange); }
+  .step-btn.play-btn.playing { background: var(--orange); color: #fff; }
+
+  .guide-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guide-card h3 { margin: 0; font-size: 14.8px; font-weight: 800; line-height: 1.35; }
+  .guide-card p { margin: 0; font-size: 12.8px; color: var(--ink-2); }
+  .guide-meta {
+    background: var(--surface-sub);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12.2px;
+    color: var(--ink-2);
+  }
+  .guide-meta strong { display: block; font-size: 11px; color: var(--ink-3); margin-bottom: 2px; }
+  .tip-box {
+    background: var(--warn-soft);
+    color: #78350f;
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 12.2px;
+    line-height: 1.48;
+  }
+
+  .inspector {
+    background: var(--accent-soft);
+    border-radius: var(--radius-md);
+    padding: 13px 15px;
+  }
+  .inspector .p-name { font-size: 14px; font-weight: 800; color: #1e3a8a; margin: 4px 0 2px; }
+  .inspector .p-tech { font-size: 11px; color: #3b82f6; font-family: var(--font-mono); margin-bottom: 5px; }
+  .inspector .p-desc { margin: 0; font-size: 12.5px; color: #1e40af; line-height: 1.48; }
+
+  .v-stage-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .canvas-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cam-pills, .toggle-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cam-btn, .tog-btn {
+    border: none;
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cam-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .cam-btn.active { background: var(--accent); color: #fff; }
+  .tog-btn.on { background: var(--purple-soft); color: var(--purple); }
+
+  #viewport-wrap {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e7ecf3 100%);
+  }
+  #three-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+  #three-canvas:active { cursor: grabbing; }
+  .hud-status {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #f8fafc;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.8px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .hud-hint {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 11.8px;
+    color: var(--ink-2);
+    pointer-events: none;
+  }
+
+  .pose-wrap {
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .pose-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .pose-item {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .pose-item .pt {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.8px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pose-item .pv { font-family: var(--font-mono); color: var(--accent); }
+  .pose-item .ps { font-size: 10.8px; color: var(--ink-3); }
+
+  /* =====================================================
+     4K STUDIO 3D RENDERS GALLERY + LIGHTBOX
+     ===================================================== */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .studio-card {
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .studio-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .studio-head h3 { margin: 0; font-size: 15.2px; font-weight: 800; }
+  .studio-img-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e9edf3;
+    cursor: zoom-in;
+  }
+  .studio-img-wrap img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .studio-img-wrap:hover img { transform: scale(1.02); }
+  .zoom-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .spin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.92), 0 3px 10px rgba(0,0,0,0.2);
+    pointer-events: none;
+  }
+  .spin.blue { background: #2563eb; }
+  .spin.orange { background: #ea580c; }
+  .mini-leg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    font-size: 12.4px;
+    color: var(--ink-2);
+  }
+  .mini-leg div {
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 8px 10px;
+    line-height: 1.45;
+  }
+  .mini-leg strong { color: var(--ink); }
+
+  /* Lightbox Modal */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    max-width: 1120px;
+    width: 100%;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lb-top strong { font-size: 16px; font-weight: 800; }
+  .lb-close {
+    border: none;
+    background: var(--surface-sub);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .lb-inner img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #eef1f5;
+  }
+
+  /* =====================================================
+     INTERACTIVE SHOPPING BOM CHECKLIST
+     ===================================================== */
+  .bom-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .tier-tabs {
+    display: inline-flex;
+    background: var(--surface-sub);
+    padding: 4px;
+    border-radius: 13px;
+    gap: 4px;
+  }
+  .tier-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-3);
+    cursor: pointer;
+  }
+  .tier-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+  }
+  .bom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .act-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .act-btn:hover { background: #1d4ed8; }
+  .act-btn.ghost {
+    background: var(--surface-sub);
+    color: var(--ink-2);
+  }
+  .act-btn.ghost:hover { background: var(--surface-tint); color: var(--ink); }
+
+  .bom-summary-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .bs-card {
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 15px 17px;
+  }
+  .bs-card.primary { background: var(--accent-soft); }
+  .bs-card .k { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .bs-card.primary .k { color: #1e40af; }
+  .bs-card .v {
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    margin: 3px 0;
+  }
+  .bs-card.primary .v { color: #1d4ed8; }
+  .bs-card .s { font-size: 12px; color: var(--ink-3); }
+  .prog-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(15,23,42,0.08);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .bom-cat {
+    margin-top: 18px;
+  }
+  .bom-cat:first-of-type { margin-top: 0; }
+  .bom-cat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .bom-cat-head h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+
+  /* Borderless Clean Tables (DEFAULT_UI_DESIGN_RULES) */
+  .tbl-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  th:first-child { border-radius: 10px 0 0 10px; }
+  th:last-child { border-radius: 0 10px 10px 0; }
+  td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: middle;
+    color: var(--ink-2);
+  }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td strong { color: var(--ink); }
+  .bom-chk, .wbs-chk {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--ok);
+    cursor: pointer;
+    border: 1.5px solid #64748b;
+  }
+  tr.is-done td { opacity: 0.45; text-decoration: line-through; }
+  tr.is-done td:first-child, tr.is-done td:last-child { text-decoration: none; }
+  a.buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 10px;
+    margin: 2px 3px 2px 0;
+    border-radius: 8px;
+    background: var(--surface-tint);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  a.buy-btn:hover { background: var(--accent-soft); }
+
+  /* Print & Build Checklist */
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+  .wbs-list { display: flex; flex-direction: column; gap: 10px; }
+  .wbs-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface-sub);
+    border-radius: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+  }
+  .wbs-item.is-done { opacity: 0.55; }
+  .wbs-item.is-done .wt { text-decoration: line-through; }
+  .wbs-item .wt { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .wbs-item .wd { font-size: 12.8px; color: var(--ink-2); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center;
+    color: var(--ink-3);
+    font-size: 12px;
+    padding-top: 8px;
+  }
+
+  /* Responsive Mobile (390x844 verified) */
+  @media (max-width: 1040px) {
+    .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+    .easy-grid { grid-template-columns: repeat(2, 1fr); }
+    .gloss-grid { grid-template-columns: repeat(2, 1fr); }
+    .viewer-grid { grid-template-columns: 1fr; }
+    .studio-grid { grid-template-columns: 1fr; }
+    .bom-summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 16px 12px 56px; gap: 18px; }
+    .card { padding: 18px 16px; border-radius: 16px; }
+    .topbar-inner { padding: 10px 12px; }
+    .brand-title span { display: none; }
+    .nav-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    .easy-grid, .gloss-grid, .mini-leg, .bom-summary-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .h-stat .v { font-size: 17px; }
+    #viewport-wrap { height: 340px; }
+    .pose-grid { grid-template-columns: repeat(2, 1fr); }
+    .sec-sub { margin-left: 0; }
+    th, td { padding: 9px 8px; font-size: 12.6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-left">
+      <a class="back-btn" href="../index.html">← ZZAE INDEX</a>
+      <div class="brand-title">
+        <strong>ZZARM</strong>
+        <span>스마트폰 · A1 mini 시네마 카메라 로봇팔</span>
+      </div>
+    </div>
+    <nav class="nav-pills" aria-label="섹션 이동">
+      <a href="#sec-easy">30초 요약</a>
+      <a href="#sec-3d">3D 분해·조립</a>
+      <a href="#sec-renders">4K 분해도</a>
+      <a href="#sec-bom">실구매 목록</a>
+      <a href="#sec-print">출력·제작</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-kicker">ZZARM · DIY 5-DOF CINEMA CAMERA ARM</div>
+      <h1>내 스마트폰 + A1 mini로 만드는<br>책상 위 시네마 카메라 로봇팔</h1>
+      <p>
+        손으로 한 번 움직여 가르쳐주면 영화 카메라처럼 똑같이 반복 촬영해 주는 DIY 로봇팔 최종 제작 패키지입니다.
+        <strong>실시간 3D 분해·조립 뷰어</strong>, <strong>고퀄 스튜디오 분해도 4종</strong>, <strong>쿠팡 실구매 체크리스트</strong>까지 한 곳에 정리했습니다.
+      </p>
+      <div class="hero-cta-row">
+        <a class="cta-primary" href="#sec-3d">3D 분해·조립 바로 보기 ↓</a>
+        <a class="cta-ghost" href="#sec-bom">구매목록 체크하기 ↓</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat hi">
+        <div class="k">입문 MVP 총예산 (5축)</div>
+        <div class="v">₩322,580</div>
+        <div class="s">서보 직구 시 ₩283,330</div>
+      </div>
+      <div class="h-stat">
+        <div class="k">완성도 프로 예산 (6축)</div>
+        <div class="v">₩648,330</div>
+        <div class="s">감속기·서보 직구 시 ~₩549,780</div>
+      </div>
+      <div class="h-stat">
+        <div class="k">Bambu Lab A1 mini 출력</div>
+        <div class="v">5판 · 550g</div>
+        <div class="s">비-AMS · 172mm 무분할 · ~12.5h</div>
+      </div>
+      <div class="h-stat">
+        <div class="k">조종 방식</div>
+        <div class="v">앱 설치 ZERO</div>
+        <div class="s">Wi-Fi 웹버튼 · 손 티칭 재생</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 30-SECOND BEGINNER SUMMARY + COLLAPSIBLE GLOSSARY -->
+  <section class="card" id="sec-easy">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-badge" style="background:var(--ok-soft); color:var(--ok);">1</span> 기계 잘 몰라도 30초 만에 이해하는 핵심 요약</h2>
+        <p class="sec-sub">어려운 공학 용어 없이 핵심 4가지만 먼저 파악하세요</p>
+      </div>
+      <span class="pill pill-ok">초보자 눈높이 정리</span>
+    </div>
+
+    <div class="easy-grid">
+      <div class="easy-card">
+        <div class="ek">01 · 이게 뭐예요?</div>
+        <h3>손동작을 외우는 촬영 로봇팔</h3>
+        <p>로봇팔을 손으로 잡고 원하는 앵글을 <strong>한 번만 쓱 움직여 가르쳐주면</strong>, 그 경로를 기억해 몇 번이고 똑같이 부드럽게 재촬영합니다.</p>
+      </div>
+      <div class="easy-card">
+        <div class="ek">02 · 왜 이 부품 구성인가요?</div>
+        <h3>폰 무게(240g)를 버티는 힘 + 기억력</h3>
+        <p>장난감 모터는 폰을 뻗자마자 주저앉습니다. <strong>각도를 기억하는 똑똑한 모터 + 자전거 기어식 고무벨트(어깨 힘 2배) + 책상 고정 집게</strong>가 핵심입니다.</p>
+      </div>
+      <div class="easy-card">
+        <div class="ek">03 · 얼마나 드나요?</div>
+        <h3>약 28~32만 원 · A1 mini 5판</h3>
+        <p>200~350만 원대 상용 모터를 대체해 <strong>쿠팡 부품 + A1 mini 3D출력(~12.5시간, PETG 1롤)</strong>만으로 1/9 가격에 완성합니다.</p>
+      </div>
+      <div class="easy-card">
+        <div class="ek">04 · 앱 설치나 코딩이 필요한가요?</div>
+        <h3>와이파이 연결 → 웹버튼 클릭 끝</h3>
+        <p>로봇팔 미니 두뇌 칩(ESP32)이 와이파이를 띄웁니다. 아이폰·갤럭시 브라우저에서 <strong>[가르치기] → [재생]</strong>만 누르면 바로 움직입니다.</p>
+      </div>
+    </div>
+
+    <details class="gloss-box">
+      <summary>일상 비유 1초 용어 사전 (모르는 부품 이름 바로 찾기)</summary>
+      <div class="gloss-grid">
+        <div class="gloss-item">
+          <strong>똑똑한 관절 모터 <code>STS3215</code></strong>
+          선 하나로 5개를 줄줄이 연결하고, 힘을 푼 채 손으로 팔을 움직이면 내장 자석 센서가 각도를 그대로 기억합니다.
+        </div>
+        <div class="gloss-item">
+          <strong>어깨 힘 2배 증폭기 <code>2:1 GT2 벨트</code></strong>
+          자전거 기어처럼 작은 바퀴(20T)→큰 바퀴(40T)를 고무벨트로 이어, 폰 무게를 가볍게 버티고 움직임이 2배 부드러워집니다.
+        </div>
+        <div class="gloss-item">
+          <strong>책상 고정 집게 <code>알루미늄 C-클램프</code></strong>
+          모니터암처럼 책상에 꽉 물리는 집게입니다. 이게 없으면 팔을 뻗는 순간 앞으로 쓰러지므로 반드시 필요합니다.
+        </div>
+        <div class="gloss-item">
+          <strong>부드러운 회전 바퀴 <code>608ZZ 베어링</code></strong>
+          인라인 바퀴 속 동그란 쇠링입니다. 관절 반대편을 받쳐줘 뻑뻑하지 않고 3D프린트 뼈대가 휘지 않게 보호합니다.
+        </div>
+        <div class="gloss-item">
+          <strong>플라스틱 속 쇠 나사구멍 <code>M3 황동 인서트</code></strong>
+          플라스틱 구멍에 인두기로 녹여 박는 금색 너트입니다. 볼트를 여러 번 풀었다 조여도 헐거워지지 않습니다.
+        </div>
+        <div class="gloss-item">
+          <strong>3가지 프린터 재료 <code>PETG · PLA · TPU</code></strong>
+          <strong>PETG</strong>=열에 안 휘는 뼈대 / <strong>PLA</strong>=주황색 겉장식 / <strong>TPU</strong>=말랑 고무(스마트폰 미끄럼·추락 방지 안전 턱).
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2. INTERACTIVE 3D EXPLODED & 6-STEP ASSEMBLY VIEWER (INLINE) -->
+  <section class="card" id="sec-3d">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-badge" style="background:var(--orange-soft); color:var(--orange);">2</span> 실시간 3D 분해도 &amp; 레고식 6단계 조립 뷰어</h2>
+        <p class="sec-sub">마우스/터치로 360° 돌려보고, 0~100% 분해·투명 X-Ray·6단계 조립 순서를 직접 확인하세요 (22개 부품 클릭 가능)</p>
+      </div>
+      <span class="pill pill-blue">실측 1:1 비례 · Three.js 3D</span>
+    </div>
+
+    <div class="viewer-grid">
+      <!-- Left Controls & Step Guide -->
+      <aside class="v-sidebar">
+        <div class="ctrl-box">
+          <div class="sec-mini-lbl"><span>분해도 슬라이더</span><span class="pill pill-blue">축선 점선 가이드</span></div>
+          <div class="range-head">
+            <strong>완성 조립 ↔ 완전 분해</strong>
+            <span class="range-val" id="explode-pct">0%</span>
+          </div>
+          <input type="range" id="explode-slider" min="0" max="100" step="1" value="0">
+          <div class="quick-row">
+            <button class="chip-btn active" id="exp-0" onclick="setExplodePct(0)">0% 조립</button>
+            <button class="chip-btn" id="exp-50" onclick="setExplodePct(50)">50% 반분해</button>
+            <button class="chip-btn" id="exp-100" onclick="setExplodePct(100)">100% 분해</button>
+          </div>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="sec-mini-lbl"><span>레고식 6단계 조립 순서</span><span class="pill pill-orange">슬라이드-인 연출</span></div>
+          <div class="step-grid">
+            <button class="step-btn active" id="st-0" onclick="selectStep(0)">전체</button>
+            <button class="step-btn" id="st-1" onclick="selectStep(1)">Step 1</button>
+            <button class="step-btn" id="st-2" onclick="selectStep(2)">Step 2</button>
+            <button class="step-btn" id="st-3" onclick="selectStep(3)">Step 3</button>
+            <button class="step-btn" id="st-4" onclick="selectStep(4)">Step 4</button>
+            <button class="step-btn" id="st-5" onclick="selectStep(5)">Step 5</button>
+            <button class="step-btn" id="st-6" onclick="selectStep(6)">Step 6</button>
+            <button class="step-btn play-btn" id="st-play" onclick="toggleAutoPlay()">자동 ▶</button>
+          </div>
+          <div class="guide-card">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="pill pill-blue" id="g-badge">전체 완성 보기</span>
+              <span class="pill pill-gray" id="g-plate">Plate 01~05</span>
+            </div>
+            <h3 id="g-title">스마트폰 시네마 로봇팔 완성 상태</h3>
+            <p id="g-summary">책상에 집게로 단단히 고정하고, 5개의 똑똑한 관절 모터로 스마트폰을 영화 카메라처럼 부드럽게 움직이는 장치입니다.</p>
+            <div class="guide-meta"><strong>준비 부품 · 체결</strong><span id="g-parts">3D출력 뼈대(5판) · 관절 모터 5개 · 어깨 벨트 세트 · 608ZZ 베어링 · 책상 집게 · 미니 두뇌 박스</span></div>
+            <div class="tip-box" id="g-tip"><strong>꿀팁:</strong> 위 <strong>Step 1~6</strong>을 순서대로 눌러 조립 과정을 보거나, <strong>분해 슬라이더</strong>를 밀어 속 구조를 확인하세요!</div>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill pill-blue" id="pi-plate">3D 부품 클릭 탐색기</span>
+            <span style="font-size:11px; color:#2563eb; font-weight:700;" id="pi-step">22개 부품 선택 가능</span>
+          </div>
+          <div class="p-name" id="pi-name">3D 화면의 부품을 클릭해 보세요</div>
+          <div class="p-tech" id="pi-tech">드래그: 360° 회전 · 휠: 확대/축소 · 클릭: 부품 설명</div>
+          <p class="p-desc" id="pi-desc">어느 부품을 눌러도 초보자 눈높이의 역할 설명과 출력 판 번호가 바로 표시됩니다.</p>
+        </div>
+      </aside>
+
+      <!-- Right 3D Canvas & Joint Sliders -->
+      <div class="v-stage-col">
+        <div class="canvas-toolbar">
+          <div class="cam-pills">
+            <button class="cam-btn active" id="cam-iso" onclick="setCameraPreset('iso')">아이소메트릭</button>
+            <button class="cam-btn" id="cam-j2" onclick="setCameraPreset('j2')">어깨 벨트(J2)</button>
+            <button class="cam-btn" id="cam-wrist" onclick="setCameraPreset('wrist')">손목·거치대</button>
+            <button class="cam-btn" id="cam-front" onclick="setCameraPreset('front')">정면</button>
+            <button class="cam-btn" id="cam-side" onclick="setCameraPreset('side')">측면</button>
+          </div>
+          <div class="toggle-pills">
+            <button class="tog-btn" id="btn-xray" onclick="toggleXRay()">투명 X-Ray</button>
+            <button class="tog-btn on" id="btn-lines" onclick="toggleGuideLines()">점선 ON</button>
+            <button class="tog-btn" id="btn-demo" onclick="toggleCinemaDemo()">무빙 데모 ▶</button>
+          </div>
+        </div>
+
+        <div id="viewport-wrap">
+          <canvas id="three-canvas"></canvas>
+          <div class="hud-status" id="hud-status">완성 조립 상태 (0%)</div>
+          <div class="hud-hint">드래그: 회전 · 휠/핀치: 확대 · 클릭: 부품 설명</div>
+        </div>
+
+        <div class="pose-wrap">
+          <div class="sec-mini-lbl" style="margin-bottom:2px;">
+            <span>실시간 관절 움직임 테스트 (J1~J5)</span>
+            <button class="cam-btn" onclick="resetPose()" style="padding:4px 10px; font-size:11.5px;">기본 자세</button>
+          </div>
+          <div class="pose-grid">
+            <div class="pose-item"><div class="pt"><span>J1 좌우</span><span class="pv" id="jv-1">0°</span></div><input type="range" id="js-1" min="-140" max="140" value="0" oninput="onJointInput()"><div class="ps">바닥 패닝</div></div>
+            <div class="pose-item"><div class="pt"><span>J2 어깨</span><span class="pv" id="jv-2">-18°</span></div><input type="range" id="js-2" min="-65" max="65" value="-18" oninput="onJointInput()"><div class="ps">2:1 벨트 축</div></div>
+            <div class="pose-item"><div class="pt"><span>J3 팔꿈치</span><span class="pv" id="jv-3">42°</span></div><input type="range" id="js-3" min="-85" max="95" value="42" oninput="onJointInput()"><div class="ps">앞뒤 뻗기</div></div>
+            <div class="pose-item"><div class="pt"><span>J4 손목</span><span class="pv" id="jv-4">-22°</span></div><input type="range" id="js-4" min="-80" max="80" value="-22" oninput="onJointInput()"><div class="ps">상하 틸트</div></div>
+            <div class="pose-item"><div class="pt"><span>J5 회전</span><span class="pv" id="jv-5">0°</span></div><input type="range" id="js-5" min="-180" max="180" value="0" oninput="onJointInput()"><div class="ps">가로↔세로·롤</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 4K STUDIO 3D RENDERS GALLERY -->
+  <section class="card" id="sec-renders">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-badge">3</span> 고퀄리티 스튜디오 3D 분해도 · 핵심 조립도 4종</h2>
+        <p class="sec-sub">이미지를 클릭하면 큰 화면으로 확대됩니다 · 번호를 따라 부품 역할을 바로 확인하세요</p>
+      </div>
+      <span class="pill pill-purple">클릭 확대 라이트박스 지원</span>
+    </div>
+
+    <div class="studio-grid">
+      <article class="studio-card">
+        <div class="studio-head"><h3>01. 완성 조립 3D 아이소메트릭 뷰</h3><span class="pill pill-ok">전체 완성</span></div>
+        <div class="studio-img-wrap" onclick="openLightbox('./assets/01_assembled_hero_3d.webp', '01. 완성 조립 3D 아이소메트릭 뷰')">
+          <img src="./assets/01_assembled_hero_3d.webp" alt="완성 조립 3D 아이소메트릭 뷰" loading="lazy">
+          <span class="spin" style="left:45%; top:84%;">1</span>
+          <span class="spin blue" style="left:60%; top:24%;">2</span>
+          <span class="spin orange" style="left:31%; top:33%;">3</span>
+          <span class="spin" style="left:67%; top:76%;">4</span>
+          <span class="zoom-tag">클릭 확대 ⤢</span>
+        </div>
+        <div class="mini-leg">
+          <div><strong>① 책상 고정 집게</strong>: 모니터암처럼 책상을 꽉 물어 전복 차단</div>
+          <div><strong>② 어깨 힘 2배 벨트</strong>: 20T→40T 기어비로 폰 무게 거뜬히 지지</div>
+          <div><strong>③ 말랑 고무 안전 거치대</strong>: 자석 + 위아래 TPU 턱 2중 낙하방지</div>
+          <div><strong>④ 미니 두뇌 박스</strong>: 와이파이 무선 조종 + 빨간 비상스위치</div>
+        </div>
+      </article>
+
+      <article class="studio-card">
+        <div class="studio-head"><h3>02. 전체 부품 3D 테크니컬 분해도</h3><span class="pill pill-blue">축선 분해</span></div>
+        <div class="studio-img-wrap" onclick="openLightbox('./assets/02_full_exploded_3d.webp', '02. 전체 부품 3D 테크니컬 분해도')">
+          <img src="./assets/02_full_exploded_3d.webp" alt="전체 부품 3D 테크니컬 분해도" loading="lazy">
+          <span class="spin" style="left:29%; top:78%;">1</span>
+          <span class="spin blue" style="left:16%; top:43%;">2</span>
+          <span class="spin orange" style="left:47%; top:18%;">3</span>
+          <span class="spin" style="left:82%; top:31%;">4</span>
+          <span class="zoom-tag">클릭 확대 ⤢</span>
+        </div>
+        <div class="mini-leg">
+          <div><strong>① 바닥 회전 쇠링(608ZZ)</strong>: 팔 전체 하중을 대신 받쳐 부드럽게 회전</div>
+          <div><strong>② 직렬 모터 5개</strong>: 선 1가닥 줄줄이 연결 · 손 티칭 각도 기억</div>
+          <div><strong>③ PETG 뼈대+황동 너트</strong>: 열에 강하고 반복 조립해도 튼튼함</div>
+          <div><strong>④ 2축 손목+폰 도킹부</strong>: 위아래 틸트와 360° 화면 회전 담당</div>
+        </div>
+      </article>
+
+      <article class="studio-card">
+        <div class="studio-head"><h3>03. 어깨 힘 2배 증폭기 (J2 벨트부) 확대</h3><span class="pill pill-orange">조립 핵심</span></div>
+        <div class="studio-img-wrap" onclick="openLightbox('./assets/03_j2_belt_gearbox_closeup_3d.webp', '03. 어깨 힘 2배 증폭기 (J2 2:1 GT2 벨트 감속기) 확대')">
+          <img src="./assets/03_j2_belt_gearbox_closeup_3d.webp" alt="어깨 힘 2배 증폭기 확대 조립도" loading="lazy">
+          <span class="spin" style="left:25%; top:58%;">1</span>
+          <span class="spin blue" style="left:57%; top:39%;">2</span>
+          <span class="spin blue" style="left:69%; top:58%;">3</span>
+          <span class="spin orange" style="left:36%; top:27%;">4</span>
+          <span class="zoom-tag">클릭 확대 ⤢</span>
+        </div>
+        <div class="mini-leg">
+          <div><strong>① 어깨 모터(STS3215)</strong>: 12V 고힘 + 12-bit 자석 각도 센서 내장</div>
+          <div><strong>② 20T→40T 은색 풀리</strong>: 힘 2배(52.8kg·cm), 움직임 정밀도 2배</div>
+          <div><strong>③ 톱니 고무벨트(GT2)</strong>: 미끄럼·덜컹거림 없이 부드럽게 동력 전달</div>
+          <div><strong>④ 양쪽 608ZZ+황동너트</strong>: 양단 지지로 뼈대 뒤틀림 완전 방지</div>
+        </div>
+      </article>
+
+      <article class="studio-card">
+        <div class="studio-head"><h3>04. 손목 2축 &amp; 스마트폰 안전 거치대 확대</h3><span class="pill pill-purple">2중 보호</span></div>
+        <div class="studio-img-wrap" onclick="openLightbox('./assets/04_wrist_phone_mount_exploded_3d.webp', '04. 손목 2축 & 스마트폰 낙하방지 거치대 확대')">
+          <img src="./assets/04_wrist_phone_mount_exploded_3d.webp" alt="손목 2축 및 스마트폰 안전 거치대 확대" loading="lazy">
+          <span class="spin" style="left:28%; top:43%;">1</span>
+          <span class="spin" style="left:47%; top:47%;">2</span>
+          <span class="spin blue" style="left:60%; top:49%;">3</span>
+          <span class="spin orange" style="left:74%; top:43%;">4</span>
+          <span class="zoom-tag">클릭 확대 ⤢</span>
+        </div>
+        <div class="mini-leg">
+          <div><strong>① 손목 상하 모터(J4)</strong>: 카메라 고개를 위아래로 까딱이는 틸트 축</div>
+          <div><strong>② 손목 회전 모터(J5)</strong>: 세로↔가로 전환 및 360° 배럴롤 샷 연출</div>
+          <div><strong>③ 맥세이프 자석판</strong>: 1초 만에 폰을 착 붙이고 떼어내는 편리한 마운트</div>
+          <div><strong>④ 말랑 TPU 안전 턱</strong>: 급회전·거꾸로 촬영 시 폰 이탈을 막는 필수 가드</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. REAL SHOPPING BOM CHECKLIST (LOCALSTORAGE + COPY UNBOUGHT) -->
+  <section class="card" id="sec-bom">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-badge" style="background:var(--ok-soft); color:var(--ok);">4</span> 실구매 부품 목록 (장바구니 체크리스트)</h2>
+        <p class="sec-sub">이미 가지고 있거나 구매한 품목을 체크하면 남은 금액과 진행률이 브라우저에 자동 저장됩니다</p>
+      </div>
+      <span class="pill pill-ok">쿠팡 · 엘레파츠 실측 링크</span>
+    </div>
+
+    <div class="bom-top">
+      <div class="tier-tabs" role="tablist">
+        <button class="tier-btn active" id="tab-t1" onclick="switchTier(1)" role="tab" aria-selected="true">Tier 1 · 입문 MVP (5축 · 11품목)</button>
+        <button class="tier-btn" id="tab-t2" onclick="switchTier(2)" role="tab" aria-selected="false">Tier 2 · 완성도 프로 (6축 · 13품목)</button>
+      </div>
+      <div class="bom-actions">
+        <button class="act-btn" onclick="copyRemainingBom()">미구매 목록 일괄 복사</button>
+        <button class="act-btn ghost" onclick="resetTierChecks()">체크 초기화</button>
+      </div>
+    </div>
+
+    <div class="bom-summary-grid">
+      <div class="bs-card primary">
+        <div class="k" id="bs-rem-lbl">남은 구매 예상 금액</div>
+        <div class="v" id="bs-rem-amt">₩322,580</div>
+        <div class="s" id="bs-alt-note">서보 쿠팡직구 선택 시 ₩283,330 (-₩39,250)</div>
+      </div>
+      <div class="bs-card">
+        <div class="k">전체 총예산</div>
+        <div class="v" id="bs-full-amt">₩322,580</div>
+        <div class="s" id="bs-full-sub">국내 빠른배송 실측 기준</div>
+      </div>
+      <div class="bs-card">
+        <div class="k">보유 · 구매 완료 금액</div>
+        <div class="v" id="bs-done-amt" style="color:var(--ok);">₩0</div>
+        <div class="s" id="bs-done-sub">체크 시 자동 차감</div>
+      </div>
+      <div class="bs-card">
+        <div class="k">준비 진행률</div>
+        <div class="v" id="bs-prog-txt">0 / 11 (0%)</div>
+        <div class="prog-track"><div class="prog-fill" id="bs-prog-bar"></div></div>
+      </div>
+    </div>
+
+    <div id="bom-container"></div>
+  </section>
+
+  <!-- 5. A1 MINI 5-PLATE PRINT SUMMARY & 6-STEP BUILD CHECKLIST -->
+  <section class="card" id="sec-print">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-badge">5</span> A1 mini 출력 5플레이트 &amp; 6단계 제작 체크리스트</h2>
+        <p class="sec-sub">AMS 없이 0.4mm 노즐 하나로 5판 나눠 출력(총 ~12.5시간 · ~550g) 후 순서대로 조립하세요</p>
+      </div>
+      <span class="pill pill-blue">Bambu Lab A1 mini · 172mm 안전베드</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin:0 0 12px; font-size:15.5px; font-weight:800;">색상·소재별 5판 출력표 (비-AMS 무찌꺼기)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>판</th>
+                <th>출력 부품</th>
+                <th>재료 · 색</th>
+                <th>권장 설정</th>
+                <th class="num">시간 / 무게</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P01</strong></td>
+                <td>바닥 기둥통 · 회전 받침대</td>
+                <td><strong>PETG</strong> <span class="pill pill-gray">블랙</span></td>
+                <td>0.20mm · 벽 4루프 · 25%</td>
+                <td class="num">3h 40m<br>175g</td>
+              </tr>
+              <tr>
+                <td><strong>P02</strong></td>
+                <td>위팔(150mm) · 벨트 텐셔너</td>
+                <td><strong>PETG</strong> <span class="pill pill-gray">블랙</span></td>
+                <td>수평 눕힘 · 벽 4루프 · 30%</td>
+                <td class="num">3h 10m<br>145g</td>
+              </tr>
+              <tr>
+                <td><strong>P03</strong></td>
+                <td>아래팔(130mm) · 손목 꺾쇠</td>
+                <td><strong>PETG</strong> <span class="pill pill-gray">블랙</span></td>
+                <td>0.16mm Fine · 벽 4루프</td>
+                <td class="num">2h 50m<br>120g</td>
+              </tr>
+              <tr>
+                <td><strong>P04</strong></td>
+                <td>포인트 링 4개 · 두뇌 박스 뚜껑</td>
+                <td><strong>PLA</strong> <span class="pill pill-orange">오렌지</span></td>
+                <td>0.16mm · 벽 3루프 · 무서포트</td>
+                <td class="num">1h 35m<br>65g</td>
+              </tr>
+              <tr>
+                <td><strong>P05</strong></td>
+                <td>폰 안전 턱 · 바닥 패드 · 그로밋</td>
+                <td><strong>TPU 95A</strong> <span class="pill pill-gray">블랙</span></td>
+                <td>0.4mm 전용 · 저속 30mm/s</td>
+                <td class="num">1h 15m<br>45g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <h3 style="margin:0; font-size:15.5px; font-weight:800;">6단계 제작·세팅 체크리스트</h3>
+          <span class="pill pill-ok" id="wbs-prog">0 / 6 완료</span>
+        </div>
+        <div class="wbs-list" id="wbs-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>ZZARM · Smartphone + Bambu Lab A1 mini DIY Cinema Robot Arm · Built for ZZEE Index</footer>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-inner">
+    <div class="lb-top">
+      <strong id="lb-title">3D 스튜디오 분해도</strong>
+      <button class="lb-close" onclick="closeLightbox()">닫기 ✕</button>
+    </div>
+    <img id="lb-img" src="" alt="확대 이미지">
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./vendor/three.min.js"></script>
+<script>
+// ============================================================
+// 0. TOAST & LIGHTBOX
+// ============================================================
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function openLightbox(src, title) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-title').textContent = title;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ============================================================
+// 1. REAL SHOPPING BOM DATA & LOCALSTORAGE CHECKLIST
+// ============================================================
+const BOM_DATA = {
+  1: {
+    name: 'Tier 1 입문 MVP (5축 직렬서보)',
+    altSaveLabel: '서보 쿠팡직구 선택 시',
+    altSaveItemId: 't1_servo',
+    altSaveDiff: 39250,
+    categories: [
+      {
+        title: '핵심 관절 · 어깨 힘 2배 감속',
+        items: [
+          { id: 't1_servo', name: '똑똑한 관절 모터 (Feetech STS3215 12V)', easy: '손으로 움직여 각도 기억 · 전선 1가닥 직렬 연결', spec: '30kg·cm · 12-bit 자석인코더', qty: '5개', unit: 35000, subtotal: 175000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9504093035' }, { t: '직구 ₩27,150 ↗', u: 'https://www.coupang.com/vp/products/9558380081' }] },
+          { id: 't1_gt2', name: '어깨 힘 2배 고무벨트·풀리 세트 (GT2 20T+40T)', easy: '자전거 기어 원리로 어깨 힘 52.8kg·cm 증폭', spec: '2GT 20T→40T + 폐루프 벨트', qty: '1세트', unit: 12900, subtotal: 12900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9774745436' }] }
+        ]
+      },
+      {
+        title: '미니 두뇌 · 안정 전원',
+        items: [
+          { id: 't1_esp', name: '로봇팔 미니 두뇌 보드 (Waveshare ESP32 서보 드라이버)', easy: '와이파이 웹조종 + OLED + 모터 드라이버 올인원', spec: 'ESP32 · ST3215 직결 · 5V 내장', qty: '1개', unit: 32000, subtotal: 32000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8383133917' }] },
+          { id: 't1_psu', name: '고출력 전원 어댑터 (DC 12V 10A 120W)', easy: '모터 5개 동시 가동 시 전원 꺼짐(리셋) 방지', spec: 'KC인증 3구 접지 · 전원선 포함', qty: '1개', unit: 26900, subtotal: 26900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9768422361' }] },
+          { id: 't1_elec', name: '전원 보호 소모품 묶음 (콘덴서·비상스위치·슬리브)', easy: '2200µF 전류 완충 + 빨간 즉시정지 스위치', spec: '2200µF 25V · 로커스위치 · 슬리브', qty: '1식', unit: 8000, subtotal: 8000, badge: '추정', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=2200uF+25V+%EC%BD%98%EB%8D%B4%EC%84%9C' }] }
+        ]
+      },
+      {
+        title: '베어링 · 볼트 · 책상 고정',
+        items: [
+          { id: 't1_bearing', name: '부드러운 회전 바퀴 (NSK 608ZZ 볼베어링)', easy: '인라인 바퀴 속 쇠링 · 관절 양쪽 지지용', spec: '8×22×7mm 금속 실드 10개입', qty: '1팩', unit: 8500, subtotal: 8500, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8721344567' }] },
+          { id: 't1_insert', name: '플라스틱 속 쇠 나사구멍 (M3 황동 인서트 너트)', easy: '3D프린트 구멍에 인두기로 녹여 박는 황동 너트', spec: 'M3×5mm 널링 100개입', qty: '1팩', unit: 13000, subtotal: 13000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }] },
+          { id: 't1_bolt', name: '검정 육각 조립 볼트 세트 (M3 합금강 300pcs)', easy: '전 관절 및 뼈대 체결용 육각 볼트 모음', spec: 'M3 라운드헤드 10.9강도 300개', qty: '1팩', unit: 7480, subtotal: 7480, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9810212577' }] },
+          { id: 't1_clamp', name: '책상 고정 집게 (메탈 C-클램프)', easy: '모니터암처럼 책상을 물어 전복 사고 원천 차단', spec: '최대 책상 두께 60mm 지원', qty: '1개', unit: 14200, subtotal: 14200, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/7425261797' }] }
+        ]
+      },
+      {
+        title: '스마트폰 거치 · 3D 프린터 재료',
+        items: [
+          { id: 't1_magsafe', name: '맥세이프 자석 마운트 헤드 (1/4" 나사)', easy: '1초 탈착 자석판 (Plate 05 TPU 안전턱과 결합)', spec: 'N52 자석링 · 1/4" 카메라 나사', qty: '1개', unit: 8900, subtotal: 8900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9417111598' }] },
+          { id: 't1_petg', name: '튼튼 뼈대용 PETG 필라멘트 1kg (블랙)', easy: '모터 발열(50°C)에도 휘지 않는 구조용 재료', spec: '1.75mm 1kg · A1 mini 호환', qty: '1롤', unit: 15700, subtotal: 15700, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] }
+        ]
+      }
+    ]
+  },
+  2: {
+    name: 'Tier 2 완성도 프로 (6축 초저진동 FOC)',
+    altSaveLabel: '감속기·서보 직구 병행 시',
+    altSaveItems: [{ id: 't2_gear', diff: 75000 }, { id: 't2_servo', diff: 23550 }],
+    categories: [
+      {
+        title: '핵심 관절 · 초저진동 6축 감속',
+        items: [
+          { id: 't2_foc', name: '하부 3축 초저진동 FOC 모터 (MKS SERVO42D CAN)', easy: '256마이크로스텝으로 미세 떨림·소음까지 해결', spec: 'NEMA17 + 14-bit 인코더 일체형', qty: '3개', unit: 56460, subtotal: 169380, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9437694159' }] },
+          { id: 't2_gear', name: '하부 3축 메탈 유성감속기 (42각 PC42)', easy: '어깨 출력토크 85.1kg·cm 영화급 스무딩', spec: '10:1~19:1 (직구 ~₩30,000/개)', qty: '3개', unit: 55000, subtotal: 165000, badge: '실측', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=16887528' }] },
+          { id: 't2_servo', name: '상부 손목 3축 똑똑한 모터 (STS3215 12V)', easy: '전완 롤·손목 틸트·카메라 롤 완전 6축 경량화', spec: '30kg·cm · 12-bit 인코더', qty: '3개', unit: 35000, subtotal: 105000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9504093035' }, { t: '직구 ↗', u: 'https://www.coupang.com/vp/products/9558380081' }] },
+          { id: 't2_gt2', name: '팔꿈치 이설용 GT2 풀리·벨트 세트', easy: '팔꿈치 모터를 어깨 쪽으로 옮겨 무게중심 최적화', spec: '2GT 20T+40T + 벨트', qty: '1세트', unit: 12900, subtotal: 12900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9774745436' }] }
+        ]
+      },
+      {
+        title: '미니 두뇌 · 24V 산업용 전원',
+        items: [
+          { id: 't2_s3', name: '고성능 미니 두뇌 보드 (ESP32-S3 DevKitC-1)', easy: 'CAN + 직렬서보 듀얼 버스 & Wi-Fi 웹서버', spec: 'N16R8 USB-C 공식 모듈', qty: '1개', unit: 24200, subtotal: 24200, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9249635733' }] },
+          { id: 't2_can', name: 'CAN 통신 모듈 (Waveshare SN65HVD230)', easy: 'ESP32와 하부 FOC 모터 3축을 고속 CAN 연결', spec: '3.3V · ESD 보호 내장', qty: '1개', unit: 6860, subtotal: 6860, badge: '실측', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=1024348' }] },
+          { id: 't2_buck', name: '전압 강압 컨버터 4개입 (LM2596S)', easy: '24V 메인 전원을 손목용 12V·두뇌용 5V로 분리', spec: '입력 3.2~30V 가변 4개입', qty: '1팩', unit: 9170, subtotal: 9170, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9622228161' }] },
+          { id: 't2_psu24', name: '24V 10A 산업용 전원 (민웰 NDR-240-24)', easy: 'FOC 스테퍼 + 손목 6축 통합 고신뢰 전원공급기', spec: 'DC 24V 10A 240W', qty: '1개', unit: 56190, subtotal: 56190, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/4329329613' }] },
+          { id: 't2_elec', name: '비상스위치 · 콘덴서 · 직조 슬리브', easy: '24V 안전 차단 및 6축 깔끔 배선 소모품', spec: '고전류 로커스위치·보호소자', qty: '1식', unit: 12000, subtotal: 12000, badge: '추정', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%BB%A4%EC%8A%A4%EC%9C%84%EC%B9%98+2200uF' }] }
+        ]
+      },
+      {
+        title: '베어링 · 볼트 · 책상 고정',
+        items: [
+          { id: 't2_bearing', name: '608ZZ 베어링(10개) + 대형 베이스 베어링', easy: '고하중 6축 암의 부드러운 회전·축방향 하중 분산', spec: '608ZZ(₩8,500) + 대형링(₩12,000 추정)', qty: '1식', unit: 20500, subtotal: 20500, badge: '일부추정', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8721344567' }] },
+          { id: 't2_fast', name: 'M3 황동 인서트(100개) + M3 육각볼트(300개)', easy: 'PETG 뼈대 고강도 반복 체결용 쇠 나사 세트', spec: '인서트 ₩13,000 + 볼트 ₩7,480', qty: '1식', unit: 20480, subtotal: 20480, badge: '실측', links: [{ t: '인서트 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }, { t: '볼트 ↗', u: 'https://www.coupang.com/vp/products/9810212577' }] },
+          { id: 't2_clamp', name: '책상 고정 메탈 C-클램프', easy: '6축 확장 리치(380mm) 전복 방지 필수 고정부', spec: '최대 폭 60mm 알루미늄/스틸', qty: '1개', unit: 14200, subtotal: 14200, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/7425261797' }] }
+        ]
+      },
+      {
+        title: '스마트폰 거치 · 필라멘트',
+        items: [
+          { id: 't2_mount_fil', name: '맥세이프 1/4" 마운트 + PETG 1.5kg 환산', easy: '1초 자석 거치대(₩8,900) + 고강성 PETG(₩23,550)', spec: '마운트 실측 + 필라멘트 1.5롤 환산', qty: '1식', unit: 32450, subtotal: 32450, badge: '일부추정', links: [{ t: '마운트 ↗', u: 'https://www.coupang.com/vp/products/9417111598' }, { t: 'PETG ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] }
+        ]
+      }
+    ]
+  }
+};
+
+const BOM_KEY = 'zzarm:bom:v1';
+let activeTier = 1;
+let bomState = {};
+try { bomState = JSON.parse(localStorage.getItem(BOM_KEY) || '{}'); } catch {}
+
+function saveBomState() {
+  try { localStorage.setItem(BOM_KEY, JSON.stringify(bomState)); } catch {}
+}
+function krw(n) { return '₩' + n.toLocaleString('ko-KR'); }
+
+function renderBom() {
+  const tier = BOM_DATA[activeTier];
+  const container = document.getElementById('bom-container');
+  container.innerHTML = tier.categories.map(cat => `
+    <div class="bom-cat">
+      <div class="bom-cat-head">
+        <h3>${cat.title}</h3>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">완료</th>
+              <th>품목명 (쉬운 설명)</th>
+              <th>규격 · 수량</th>
+              <th class="num">소계</th>
+              <th>구매 링크</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cat.items.map(it => {
+              const checked = !!bomState[it.id];
+              const badgeCls = it.badge === '실측' ? 'pill-ok' : 'pill-warn';
+              return `
+                <tr class="${checked ? 'is-done' : ''}" data-id="${it.id}">
+                  <td><input type="checkbox" class="bom-chk" ${checked ? 'checked' : ''} onchange="toggleBomItem('${it.id}', this.checked)"></td>
+                  <td><strong>${it.name}</strong><br><span style="font-size:12.2px; color:var(--ink-3);">${it.easy}</span></td>
+                  <td>${it.spec}<br><span style="font-size:12px; color:var(--ink-3);">${it.qty} · 단가 ${krw(it.unit)}</span></td>
+                  <td class="num"><strong>${krw(it.subtotal)}</strong></td>
+                  <td><span class="pill ${badgeCls}" style="margin-right:4px;">${it.badge}</span>${it.links.map(l => `<a class="buy-btn" href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join('')}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `).join('');
+  updateBomSummary();
+}
+
+function toggleBomItem(id, val) {
+  if (val) bomState[id] = true; else delete bomState[id];
+  saveBomState();
+  const tr = document.querySelector(`tr[data-id="${id}"]`);
+  if (tr) tr.classList.toggle('is-done', val);
+  updateBomSummary();
+}
+
+function updateBomSummary() {
+  const tier = BOM_DATA[activeTier];
+  const allItems = tier.categories.flatMap(c => c.items);
+  let full = 0, doneAmt = 0, doneCnt = 0;
+  allItems.forEach(it => {
+    full += it.subtotal;
+    if (bomState[it.id]) { doneAmt += it.subtotal; doneCnt++; }
+  });
+  const rem = full - doneAmt;
+  const pct = Math.round((doneCnt / allItems.length) * 100);
+  document.getElementById('bs-rem-amt').textContent = krw(rem);
+  document.getElementById('bs-full-amt').textContent = krw(full);
+  document.getElementById('bs-done-amt').textContent = krw(doneAmt);
+  document.getElementById('bs-prog-txt').textContent = `${doneCnt} / ${allItems.length} (${pct}%)`;
+  document.getElementById('bs-prog-bar').style.width = pct + '%';
+
+  let saveDiff = 0;
+  if (activeTier === 1 && !bomState[tier.altSaveItemId]) saveDiff = tier.altSaveDiff;
+  if (activeTier === 2) {
+    tier.altSaveItems.forEach(x => { if (!bomState[x.id]) saveDiff += x.diff; });
+  }
+  document.getElementById('bs-alt-note').textContent = saveDiff > 0
+    ? `${tier.altSaveLabel} ${krw(Math.max(0, rem - saveDiff))} (-${krw(saveDiff)})`
+    : '남은 직구 절감 대상 품목 없음';
+}
+
+function switchTier(t) {
+  activeTier = t;
+  document.getElementById('tab-t1').classList.toggle('active', t === 1);
+  document.getElementById('tab-t2').classList.toggle('active', t === 2);
+  document.getElementById('tab-t1').setAttribute('aria-selected', t === 1 ? 'true' : 'false');
+  document.getElementById('tab-t2').setAttribute('aria-selected', t === 2 ? 'true' : 'false');
+  renderBom();
+}
+
+function resetTierChecks() {
+  const tier = BOM_DATA[activeTier];
+  tier.categories.flatMap(c => c.items).forEach(it => delete bomState[it.id]);
+  saveBomState();
+  renderBom();
+  showToast('체크 상태를 초기화했습니다.');
+}
+
+async function copyRemainingBom() {
+  const tier = BOM_DATA[activeTier];
+  const unbought = tier.categories.flatMap(c => c.items).filter(it => !bomState[it.id]);
+  if (!unbought.length) { showToast('모든 부품 구매가 완료되었습니다!'); return; }
+  const total = unbought.reduce((a, b) => a + b.subtotal, 0);
+  const lines = [
+    `[ZZARM 미구매 목록 · ${tier.name}]`,
+    `총 ${unbought.length}개 품목 · 합계 ${krw(total)}`,
+    '',
+    ...unbought.map((it, i) => `${i + 1}. ${it.name} (${it.qty}) — ${krw(it.subtotal)}\n   ${it.links[0].u}`)
+  ];
+  try {
+    await navigator.clipboard.writeText(lines.join('\n'));
+    showToast(`미구매 ${unbought.length}개 품목을 복사했습니다.`);
+  } catch {
+    showToast('클립보드 복사 권한을 확인해 주세요.');
+  }
+}
+
+renderBom();
+
+// ============================================================
+// 2. 6-STEP BUILD & SETUP CHECKLIST (LOCALSTORAGE)
+// ============================================================
+const WBS_ITEMS = [
+  { id: 'w1', title: '1단계 · 모터 ID(1~5) 지정 & 전원 테스트', desc: 'STS3215 5개에 번호를 부여하고 12V 10A 어댑터 + 비상스위치 연결 후 정상 회전 확인' },
+  { id: 'w2', title: '2단계 · A1 mini 공차 테스트 & 5판 출력', desc: 'PETG 공차 테스트 1회 선출력 후 Plate 01~05(~12.5시간, 550g) 순차 출력' },
+  { id: 'w3', title: '3단계 · 황동 인서트 압입 & C-클램프 고정', desc: '인두기로 M3 황동 너트를 녹여 박고, 알루미늄 책상 집게에 바닥통 단단히 체결' },
+  { id: 'w4', title: '4단계 · 어깨 2:1 고무벨트 & 베어링 조립', desc: '20T→40T 풀리와 GT2 벨트를 팽팽히 걸고, 전 관절 반대편에 608ZZ 쇠링 삽입' },
+  { id: 'w5', title: '5단계 · ESP32 와이파이 웹앱 업로드', desc: 'ESP32에 100Hz 부드러운 보간 펌웨어와 웹 UI를 올린 뒤 스마트폰 와이파이 접속 확인' },
+  { id: 'w6', title: '6단계 · 240g 더미 추 안전 테스트 → 실촬영', desc: 'TPU 안전 턱에 더미 추를 끼우고 50회 무이탈 검증 후 스마트폰 4K60 액션모드로 첫 촬영!' }
+];
+const WBS_KEY = 'zzarm:wbs:v1';
+let wbsState = {};
+try { wbsState = JSON.parse(localStorage.getItem(WBS_KEY) || '{}'); } catch {}
+
+function renderWbs() {
+  const el = document.getElementById('wbs-list');
+  el.innerHTML = WBS_ITEMS.map(w => {
+    const done = !!wbsState[w.id];
+    return `
+      <label class="wbs-item ${done ? 'is-done' : ''}">
+        <input type="checkbox" class="wbs-chk" ${done ? 'checked' : ''} onchange="toggleWbs('${w.id}', this.checked)">
+        <div><div class="wt">${w.title}</div><div class="wd">${w.desc}</div></div>
+      </label>
+    `;
+  }).join('');
+  const cnt = WBS_ITEMS.filter(w => wbsState[w.id]).length;
+  document.getElementById('wbs-prog').textContent = `${cnt} / ${WBS_ITEMS.length} 완료`;
+}
+function toggleWbs(id, val) {
+  if (val) wbsState[id] = true; else delete wbsState[id];
+  try { localStorage.setItem(WBS_KEY, JSON.stringify(wbsState)); } catch {}
+  renderWbs();
+}
+renderWbs();
+
+// ============================================================
+// 3. INTERACTIVE THREE.JS PBR 3D EXPLODED & 6-STEP VIEWER
+// ============================================================
+const STEPS = [
+  { badge: '전체 완성 보기', plate: 'Plate 01~05 전체', title: '스마트폰 시네마 로봇팔 완성 상태', summary: '책상에 집게로 단단히 고정하고, 5개의 똑똑한 관절 모터로 스마트폰을 영화 카메라처럼 부드럽게 움직입니다.', parts: '3D출력 뼈대(5판) · 관절 모터 5개 · 어깨 벨트 세트 · 608ZZ 베어링 · 책상 집게 · 미니 두뇌 박스', tip: '위 Step 1~6을 순서대로 눌러 조립 과정을 보거나, 분해 슬라이더를 밀어 속 구조를 확인하세요!', cam: 'iso' },
+  { badge: 'Step 1 · 바닥 기초', plate: 'Plate 01 (PETG) + Plate 05 (TPU)', title: '책상 고정 집게 & 둥근 바닥통 조립', summary: '모니터암처럼 알루미늄 집게를 책상에 물리고, 로봇팔이 앞으로 쓰러지지 않게 바닥통을 볼트로 꽉 고정합니다.', parts: '책상 집게(C-클램프) · 바닥통(Ø158mm) · TPU 미끄럼방지 패드 · 황동 인서트 4개 + M3 볼트', tip: '3D프린트 바닥통만 올려두면 팔을 뻗는 순간 넘어집니다. 반드시 책상 집게로 고정하세요!', cam: 'iso' },
+  { badge: 'Step 2 · 좌우 회전(J1)', plate: 'Plate 01 (PETG) + Plate 04 (오렌지)', title: '바닥 회전 베어링 & 좌우 회전 모터 넣기', summary: '몸통 전체를 좌우로 돌려주는 바닥 모터와, 무게를 대신 받아주는 동그란 608ZZ 회전 쇠링을 끼웁니다.', parts: '관절 모터 1번(J1) · 608ZZ 회전 베어링 링 · 회전 받침대(터렛 요크) · 오렌지 장식 링', tip: '조립 전 모터 1번에 전원을 잠깐 연결해 중앙 각도(0°)로 맞춰두면 나중에 회전이 꼬이지 않습니다.', cam: 'iso' },
+  { badge: 'Step 3 · 어깨 힘 2배(J2)', plate: 'Plate 02 (PETG) · 핵심 단계!', title: '어깨 2:1 고무벨트 감속기 & 베어링 조립', summary: '자전거 기어 원리로 작은 바퀴(20T)→큰 바퀴(40T)를 고무벨트로 연결해 어깨 힘을 2배(52.8kg·cm)로 키웁니다.', parts: '어깨 모터 2번(J2) · 은색 풀리 20T & 40T · 톱니 GT2 벨트 · 608ZZ 베어링 2개 · 황동 인서트 4개', tip: '벨트를 눌렀을 때 기타 줄처럼 탄탄하게(1~2mm만 들어가게) 팽팽히 맞춰야 영상 떨림이 사라집니다.', cam: 'j2' },
+  { badge: 'Step 4 · 위팔(L1) & 팔꿈치(J3)', plate: 'Plate 02 (PETG 150mm) + Plate 04', title: '위팔 뼈대(15cm) & 팔꿈치 모터 연결', summary: 'A1 mini 베드에 분할 없이 통째로 뽑은 위팔(15cm)을 어깨 큰 바퀴에 달고, 끝에 팔꿈치 모터를 장착합니다.', parts: '위팔 PETG 뼈대(150mm) · 팔꿈치 모터 3번(J3) · 반대편 지지용 608ZZ 베어링 · 오렌지 링 2개', tip: '반대쪽 608ZZ 쇠링 베어링을 꼭 끼워 양쪽에서 받쳐야 플라스틱이 휘지 않습니다.', cam: 'side' },
+  { badge: 'Step 5 · 아래팔(L2) & 2축 손목', plate: 'Plate 03 (PETG 130mm + 손목)', title: '아래팔(13cm) & 카메라 틸트/회전 손목', summary: '카메라 고개를 위아래로 끄덕이는 모터(J4)와 화면을 가로↔세로·360° 돌리는 모터(J5)를 십자 모양으로 결합합니다.', parts: '아래팔 뼈대(130mm) · 손목 모터 4·5번 · U자 손목 꺾쇠 · 608ZZ 베어링 · M3 볼트 8개', tip: '조립 전 모터 5개에 모두 다른 번호(ID 1~5)가 들어갔는지 확인하면 분해할 일이 없습니다.', cam: 'wrist' },
+  { badge: 'Step 6 · 스마트폰 안전 거치 & 두뇌', plate: 'Plate 04 (박스) + Plate 05 (TPU)', title: '맥세이프 + 고무 안전 턱 & 미니 두뇌 연결', summary: '자석 거치대 위에 말랑한 고무 안전 턱(TPU)을 덧씌워 낙하를 2중 차단하고, 책상 옆 미니 두뇌 박스를 연결해 완성합니다.', parts: '맥세이프 자석판 · 말랑 TPU 안전 가드 · 미니 두뇌 박스(ESP32+빨간 비상스위치) · 12V 10A 어댑터', tip: '첫 테스트는 진짜 폰 대신 240g 생수병/더미 추를 끼우고 먼저 움직여 보며 안전 각도를 확인하세요!', cam: 'wrist' }
+];
+
+const canvas = document.getElementById('three-canvas');
+const wrap = document.getElementById('viewport-wrap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.94;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, wrap.clientWidth / wrap.clientHeight, 0.05, 50);
+
+const hemi = new THREE.HemisphereLight(0xf8fafc, 0x94a3b8, 0.58);
+hemi.position.set(0, 8, 0);
+scene.add(hemi);
+
+const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.30);
+keyLight.position.set(4.5, 6.8, 5.0);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 20;
+const sd = 4.2;
+keyLight.shadow.camera.left = -sd; keyLight.shadow.camera.right = sd;
+keyLight.shadow.camera.top = sd; keyLight.shadow.camera.bottom = -sd;
+keyLight.shadow.bias = -0.0004;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
+fillLight.position.set(-5.0, 3.2, -2.5);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.65);
+rimLight.position.set(-2.5, 5.5, -5.0);
+scene.add(rimLight);
+
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShadowMaterial({ opacity: 0.11 }));
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.position.y = -0.85;
+floorMesh.receiveShadow = true;
+scene.add(floorMesh);
+
+const grid = new THREE.GridHelper(10, 24, 0xcbd5e1, 0xe2e8f0);
+grid.position.y = -0.848;
+grid.material.opacity = 0.45;
+grid.material.transparent = true;
+scene.add(grid);
+
+const xrayMats = [];
+function makeShellMat(hex, rough = 0.52) {
+  const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: 0.08 });
+  xrayMats.push(m);
+  return m;
+}
+const matPETG = makeShellMat(0x161920, 0.52);
+const matPETGDark = makeShellMat(0x0f1217, 0.56);
+const matOrange = new THREE.MeshStandardMaterial({ color: 0xea4c00, roughness: 0.42, metalness: 0.05 });
+const matAlum = new THREE.MeshStandardMaterial({ color: 0xd4dbe4, roughness: 0.24, metalness: 0.88 });
+const matSteel = new THREE.MeshStandardMaterial({ color: 0x8e99a8, roughness: 0.20, metalness: 0.92 });
+const matBrass = new THREE.MeshStandardMaterial({ color: 0xd19412, roughness: 0.24, metalness: 0.88 });
+const matServo = new THREE.MeshStandardMaterial({ color: 0x101318, roughness: 0.38, metalness: 0.28 });
+const matBelt = new THREE.MeshStandardMaterial({ color: 0x141619, roughness: 0.86, metalness: 0.05 });
+const matTPU = new THREE.MeshStandardMaterial({ color: 0x333a45, roughness: 0.78, metalness: 0.04 });
+const matDesk = new THREE.MeshStandardMaterial({ color: 0xe6d6bc, roughness: 0.68, metalness: 0.02 });
+const matPhone = new THREE.MeshStandardMaterial({ color: 0x454952, roughness: 0.28, metalness: 0.72 });
+const matGlass = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.10, metalness: 0.25 });
+const matLens = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.08, metalness: 0.60 });
+const matPCB = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45, metalness: 0.15 });
+const matRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35, metalness: 0.10 });
+const matOLED = new THREE.MeshStandardMaterial({ color: 0x0b1220, emissive: 0x38bdf8, emissiveIntensity: 0.38, roughness: 0.2 });
+
+function addMesh(parent, geo, mat, pos = [0,0,0], rot = [0,0,0]) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(pos[0], pos[1], pos[2]);
+  m.rotation.set(rot[0], rot[1], rot[2]);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+function buildSTS3215() {
+  const g = new THREE.Group();
+  addMesh(g, new THREE.BoxGeometry(0.40, 0.40, 0.21), matServo);
+  for (let i = -2; i <= 2; i++) addMesh(g, new THREE.BoxGeometry(0.415, 0.022, 0.218), matPETGDark, [0, i * 0.055, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.52, 0.045, 0.21), matServo, [0, 0.11, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.085, 0.085, 0.05, 24), matAlum, [0.09, 0.22, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.032, 0.032, 0.07, 16), matSteel, [0.09, 0.235, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.08, 0.05, 0.04), matOrange, [-0.12, -0.14, 0.105]);
+  return g;
+}
+function buildBearing608(scale = 1.0) {
+  const g = new THREE.Group();
+  const s = new THREE.Shape(); s.absarc(0, 0, 0.11 * scale, 0, Math.PI * 2, false);
+  const h = new THREE.Path(); h.absarc(0, 0, 0.042 * scale, 0, Math.PI * 2, true);
+  s.holes.push(h);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.07 * scale, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.005, bevelSegments: 2 });
+  geo.center();
+  addMesh(g, geo, matSteel);
+  const sh = new THREE.TorusGeometry(0.076 * scale, 0.015 * scale, 8, 28);
+  addMesh(g, sh, matPETGDark, [0, 0, 0.025 * scale]);
+  addMesh(g, sh, matPETGDark, [0, 0, -0.025 * scale]);
+  return g;
+}
+function buildGT2Pulley(radius, width, teeth) {
+  const g = new THREE.Group();
+  addMesh(g, new THREE.CylinderGeometry(radius, radius, width, teeth), matAlum, [0,0,0], [Math.PI/2,0,0]);
+  addMesh(g, new THREE.CylinderGeometry(radius+0.022, radius+0.022, 0.016, 36), matAlum, [0,0,width*0.52], [Math.PI/2,0,0]);
+  addMesh(g, new THREE.CylinderGeometry(radius+0.022, radius+0.022, 0.016, 36), matAlum, [0,0,-width*0.52], [Math.PI/2,0,0]);
+  addMesh(g, new THREE.CylinderGeometry(radius*0.45, radius*0.45, width*1.45, 24), matAlum, [0,0,-width*0.12], [Math.PI/2,0,0]);
+  addMesh(g, new THREE.CylinderGeometry(0.038, 0.038, width*1.55, 16), matPETGDark, [0,0,-width*0.12], [Math.PI/2,0,0]);
+  for (let i = 0; i < teeth; i++) {
+    const a = (i / teeth) * Math.PI * 2;
+    addMesh(g, new THREE.BoxGeometry(0.012, 0.012, width*0.92), matSteel, [Math.cos(a)*radius, Math.sin(a)*radius, 0], [0,0,a]);
+  }
+  return g;
+}
+function buildGT2Belt(y1, r1, y2, r2, width) {
+  const outer = new THREE.Shape();
+  outer.absarc(0, y2, r2+0.026, 0, Math.PI, false);
+  outer.absarc(0, y1, r1+0.026, Math.PI, Math.PI*2, false);
+  outer.closePath();
+  const inner = new THREE.Path();
+  inner.absarc(0, y2, r2+0.004, 0, Math.PI, false);
+  inner.absarc(0, y1, r1+0.004, Math.PI, Math.PI*2, false);
+  inner.closePath();
+  outer.holes.push(inner);
+  const geo = new THREE.ExtrudeGeometry(outer, { depth: width, bevelEnabled: false, curveSegments: 32 });
+  geo.translate(0, 0, -width/2);
+  const m = new THREE.Mesh(geo, matBelt);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function buildBoltAndInsert(len = 0.14) {
+  const g = new THREE.Group();
+  addMesh(g, new THREE.CylinderGeometry(0.026, 0.026, 0.055, 16), matBrass, [0,0,0], [Math.PI/2,0,0]);
+  addMesh(g, new THREE.CylinderGeometry(0.015, 0.015, len, 12), matSteel, [0,0,0.09], [Math.PI/2,0,0]);
+  addMesh(g, new THREE.CylinderGeometry(0.028, 0.028, 0.032, 16), matServo, [0,0,0.09+len/2], [Math.PI/2,0,0]);
+  return g;
+}
+function buildAccentRing(rOut, rIn, depth = 0.055) {
+  const s = new THREE.Shape(); s.absarc(0, 0, rOut, 0, Math.PI*2, false);
+  const h = new THREE.Path(); h.absarc(0, 0, rIn, 0, Math.PI*2, true);
+  s.holes.push(h);
+  const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2, curveSegments: 32 });
+  geo.center();
+  const m = new THREE.Mesh(geo, matOrange);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+const partsRegistry = [];
+function registerPart(obj, meta) {
+  obj.userData.partMeta = meta;
+  obj.traverse(ch => { if (ch.isMesh) ch.userData.partMeta = meta; });
+  const home = obj.position.clone();
+  const offset = new THREE.Vector3(...meta.explodeOffset);
+  const lineGeo = new THREE.BufferGeometry().setFromPoints([home.clone(), home.clone().add(offset)]);
+  const lineMat = new THREE.LineDashedMaterial({ color: meta.lineColor || 0x2563eb, dashSize: 0.06, gapSize: 0.04, transparent: true, opacity: 0.55 });
+  const line = new THREE.Line(lineGeo, lineMat);
+  line.computeLineDistances();
+  line.visible = false;
+  if (obj.parent) obj.parent.add(line);
+  partsRegistry.push({ obj, home, offset, line, meta });
+  return obj;
+}
+
+const root = new THREE.Group();
+scene.add(root);
+
+// Desk slab
+const deskGroup = new THREE.Group();
+root.add(deskGroup);
+addMesh(deskGroup, new THREE.BoxGeometry(3.4, 0.24, 2.5), matDesk, [0.45, -0.12, 0.2]);
+addMesh(deskGroup, new THREE.BoxGeometry(3.4, 0.02, 2.5), matPETGDark, [0.45, -0.245, 0.2]);
+
+// Step 1
+const cClamp = new THREE.Group(); root.add(cClamp);
+addMesh(cClamp, new THREE.BoxGeometry(0.95, 0.09, 0.68), matAlum, [-0.36, 0.045, 0]);
+addMesh(cClamp, new THREE.BoxGeometry(0.11, 0.72, 0.68), matAlum, [-1.25, -0.27, 0]);
+addMesh(cClamp, new THREE.BoxGeometry(0.45, 0.09, 0.68), matAlum, [-1.03, 0.045, 0]);
+addMesh(cClamp, new THREE.BoxGeometry(1.10, 0.10, 0.68), matAlum, [-0.75, -0.58, 0]);
+addMesh(cClamp, new THREE.CylinderGeometry(0.045, 0.045, 0.50, 20), matSteel, [-0.55, -0.48, 0]);
+addMesh(cClamp, new THREE.CylinderGeometry(0.16, 0.16, 0.04, 24), matPETGDark, [-0.55, -0.25, 0]);
+addMesh(cClamp, new THREE.CylinderGeometry(0.15, 0.15, 0.11, 24), matAlum, [-0.55, -0.76, 0]);
+registerPart(cClamp, { id:'c_clamp', step:1, plate:'구매품 (₩14,200)', easyName:'책상 고정 집게 (알루미늄 C-클램프)', techName:'Aluminum Desk C-Clamp (60mm)', desc:'모니터암처럼 책상에 꽉 물려 팔을 뻗어도 앞으로 쓰러지지 않게 막아줍니다.', explodeOffset:[-0.55,-0.65,0], lineColor:0x15803d });
+
+const basePad = new THREE.Group(); root.add(basePad);
+addMesh(basePad, new THREE.CylinderGeometry(0.77, 0.77, 0.03, 40), matTPU, [0, 0.095, 0]);
+registerPart(basePad, { id:'base_pad', step:1, plate:'Plate 05 · TPU 95A', easyName:'바닥 진동흡수 고무패드', techName:'TPU 95A Base Pad (Ø154×3mm)', desc:'책상 흠집을 막고 모터 진동이 책상으로 울리는 소음을 줄여줍니다.', explodeOffset:[0,-0.22,0] });
+
+const baseHousing = new THREE.Group(); root.add(baseHousing);
+addMesh(baseHousing, new THREE.CylinderGeometry(0.76, 0.80, 0.52, 42), matPETG, [0, 0.37, 0]);
+addMesh(baseHousing, new THREE.CylinderGeometry(0.86, 0.86, 0.07, 42), matPETGDark, [0, 0.145, 0]);
+for (let i = 0; i < 4; i++) { const a = i*Math.PI/2 + Math.PI/4; addMesh(baseHousing, new THREE.CylinderGeometry(0.035, 0.035, 0.06, 12), matSteel, [Math.cos(a)*0.78, 0.19, Math.sin(a)*0.78]); }
+addMesh(baseHousing, new THREE.BoxGeometry(0.18, 0.16, 0.22), matPETGDark, [0.76, 0.24, 0]);
+registerPart(baseHousing, { id:'base_housing', step:1, plate:'Plate 01 · PETG', easyName:'둥근 바닥 기둥통 (베이스)', techName:'PETG Base Cylinder (Ø158×58mm)', desc:'팔 전체 하중을 받아 책상 집게로 전달하는 원통 기둥입니다.', explodeOffset:[0,0.12,0] });
+
+// Step 2
+const j1YawGroup = new THREE.Group(); j1YawGroup.position.set(0, 0.64, 0); root.add(j1YawGroup);
+
+const j1Bearing = new THREE.Group(); j1YawGroup.add(j1Bearing);
+for (let i = 0; i < 6; i++) { const a = (i/6)*Math.PI*2; const b = buildBearing608(0.85); b.position.set(Math.cos(a)*0.48, 0.02, Math.sin(a)*0.48); b.rotation.set(Math.PI/2, 0, a); j1Bearing.add(b); }
+const bCenter = buildBearing608(1.55); bCenter.rotation.x = Math.PI/2; bCenter.position.y = 0.02; j1Bearing.add(bCenter);
+registerPart(j1Bearing, { id:'j1_bearing', step:2, plate:'구매품 (608ZZ ₩8,500)', easyName:'바닥 회전 바퀴 (608ZZ 베어링 링)', techName:'608ZZ Steel Ball Bearings', desc:'인라인 바퀴 속 쇠링이 팔 전체 무게를 대신 받쳐 모터가 뻑뻑해지지 않습니다.', explodeOffset:[0,0.36,0] });
+
+const j1Orange = new THREE.Group(); j1YawGroup.add(j1Orange);
+const r1 = buildAccentRing(0.77, 0.68, 0.055); r1.rotation.x = Math.PI/2; r1.position.y = 0.05; j1Orange.add(r1);
+registerPart(j1Orange, { id:'j1_orange', step:2, plate:'Plate 04 · PLA 오렌지', easyName:'바닥 오렌지 디자인 링', techName:'PLA Accent Ring (Non-AMS)', desc:'AMS 없이 투톤 디자인을 내기 위해 별도 판으로 뽑는 외장 링입니다.', explodeOffset:[0,0.58,0], lineColor:0xea580c });
+
+const j1Servo = buildSTS3215(); j1Servo.position.set(-0.09, -0.18, 0); j1YawGroup.add(j1Servo);
+registerPart(j1Servo, { id:'j1_servo', step:2, plate:'관절 모터 #1 (STS3215)', easyName:'바닥 좌우 회전 모터 (J1 요)', techName:'Feetech STS3215 12V 30kg·cm', desc:'몸통 전체를 좌우로 돌려줍니다. 자석 센서가 있어 손으로 돌려도 위치를 기억합니다.', explodeOffset:[0,0.22,0.65] });
+
+const j1Turret = new THREE.Group(); j1YawGroup.add(j1Turret);
+addMesh(j1Turret, new THREE.CylinderGeometry(0.72, 0.75, 0.14, 38), matPETG, [0, 0.14, 0]);
+addMesh(j1Turret, new THREE.BoxGeometry(0.54, 0.72, 0.13), matPETG, [0, 0.54, 0.31]);
+addMesh(j1Turret, new THREE.BoxGeometry(0.54, 0.72, 0.13), matPETG, [0, 0.54, -0.31]);
+addMesh(j1Turret, new THREE.CylinderGeometry(0.27, 0.27, 0.13, 28), matPETG, [0, 0.90, 0.31], [Math.PI/2,0,0]);
+addMesh(j1Turret, new THREE.CylinderGeometry(0.27, 0.27, 0.13, 28), matPETG, [0, 0.90, -0.31], [Math.PI/2,0,0]);
+registerPart(j1Turret, { id:'j1_turret', step:2, plate:'Plate 01 · PETG', easyName:'회전 어깨 받침대 (터렛 요크)', techName:'PETG Double-Shear Turret Yoke', desc:'어깨 관절을 양쪽 벽으로 튼튼하게 감싸 지지하는 중심 몸통입니다.', explodeOffset:[0,0.75,0] });
+
+// Step 3
+const j2Box = new THREE.Group(); j2Box.position.set(0, 0.90, 0); j1YawGroup.add(j2Box);
+
+const j2Servo = buildSTS3215(); j2Servo.rotation.set(Math.PI/2, 0, 0); j2Servo.position.set(-0.09, -0.44, 0.02); j2Box.add(j2Servo);
+registerPart(j2Servo, { id:'j2_servo', step:3, plate:'관절 모터 #2 (STS3215)', easyName:'어깨 구동 모터 (J2 피치)', techName:'Feetech STS3215 (2:1 벨트 입력)', desc:'팔 전체를 들어 올리는 가장 힘든 관절로, 고무벨트로 힘을 2배 증폭해 전달합니다.', explodeOffset:[0,-0.15,-0.78] });
+
+const pulley20 = buildGT2Pulley(0.115, 0.11, 20); pulley20.position.set(0, -0.44, 0.46); j2Box.add(pulley20);
+registerPart(pulley20, { id:'j2_pulley_20t', step:3, plate:'구매품 (GT2 세트)', easyName:'어깨 작은 알루미늄 바퀴 (20T)', techName:'CNC Aluminum GT2 20T Pulley', desc:'자전거 앞 작은 기어처럼 모터 축에 꽂혀 벨트를 힘차게 끌어당깁니다.', explodeOffset:[0,-0.10,0.72], lineColor:0x2563eb });
+
+const pulley40 = buildGT2Pulley(0.23, 0.11, 36); pulley40.position.set(0, 0, 0.46); j2Box.add(pulley40);
+registerPart(pulley40, { id:'j2_pulley_40t', step:3, plate:'구매품 (GT2 세트)', easyName:'어깨 큰 알루미늄 바퀴 (40T · 힘 2배)', techName:'CNC Aluminum GT2 40T Pulley (2:1)', desc:'어깨 힘을 30→52.8kg·cm로 2배 키우고 움직임 정밀도도 2배(0.044°) 부드럽게 만듭니다.', explodeOffset:[0,0.12,0.72], lineColor:0x2563eb });
+
+const gt2Belt = new THREE.Group(); gt2Belt.add(buildGT2Belt(-0.44, 0.115, 0, 0.23, 0.085)); gt2Belt.position.set(0, 0, 0.46); j2Box.add(gt2Belt);
+registerPart(gt2Belt, { id:'j2_gt2_belt', step:3, plate:'구매품 (GT2 폐루프 벨트)', easyName:'어깨 힘 2배 증폭 고무벨트 (GT2)', techName:'GT2 Closed-Loop Timing Belt', desc:'톱니가 맞물려 헛돌거나 덜컹거림 없이 매끈한 촬영 무빙을 만들어줍니다.', explodeOffset:[0,0.05,1.15], lineColor:0x2563eb });
+
+const j2Hardware = new THREE.Group();
+const j2b1 = buildBearing608(1.1); j2b1.position.set(0,0,0.32); j2Hardware.add(j2b1);
+const j2b2 = buildBearing608(1.1); j2b2.position.set(0,0,-0.32); j2Hardware.add(j2b2);
+addMesh(j2Hardware, new THREE.CylinderGeometry(0.042, 0.042, 1.05, 20), matSteel, [0,0,0.06], [Math.PI/2,0,0]);
+for (const [bx,by] of [[-0.19,0.16],[0.19,0.16],[-0.19,-0.22],[0.19,-0.22]]) { const bi = buildBoltAndInsert(0.12); bi.position.set(bx,by,-0.40); bi.rotation.y = Math.PI; j2Hardware.add(bi); }
+j2Box.add(j2Hardware);
+registerPart(j2Hardware, { id:'j2_hardware', step:3, plate:'구매품 (608ZZ + 황동 인서트·볼트)', easyName:'어깨 양쪽 베어링 & 황동 나사구멍', techName:'Dual 608ZZ + Ø8 Shaft + Brass M3 Inserts', desc:'중심축 양쪽을 쇠링으로 받치고 황동 너트로 조여 뼈대 뒤틀림을 막습니다.', explodeOffset:[0,0.18,-0.95], lineColor:0xd9a326 });
+
+// Step 4
+const j2PitchGroup = new THREE.Group(); j2Box.add(j2PitchGroup);
+const upperArm = new THREE.Group(); j2PitchGroup.add(upperArm);
+addMesh(upperArm, new THREE.CylinderGeometry(0.24, 0.24, 0.44, 28), matPETG, [0,0,0], [Math.PI/2,0,0]);
+addMesh(upperArm, new THREE.BoxGeometry(0.30, 1.50, 0.34), matPETG, [0,0.75,0]);
+addMesh(upperArm, new THREE.BoxGeometry(0.16, 0.96, 0.365), matPETGDark, [0,0.75,0]);
+addMesh(upperArm, new THREE.CylinderGeometry(0.21, 0.21, 0.44, 26), matPETG, [0,1.50,0], [Math.PI/2,0,0]);
+registerPart(upperArm, { id:'upper_arm_l1', step:4, plate:'Plate 02 · PETG (168mm)', easyName:'위팔 뼈대 L1 (15cm · 무분할)', techName:'PETG Hollow Upper Arm (L1=150mm)', desc:'A1 mini 안전 베드(172mm) 안에 자르지 않고 통째로 수평 출력해 부러지지 않습니다.', explodeOffset:[0,0.65,0] });
+
+const l1Rings = new THREE.Group();
+const rJ2 = buildAccentRing(0.255, 0.185, 0.045); rJ2.position.set(0,0,-0.24); l1Rings.add(rJ2);
+const rJ3 = buildAccentRing(0.225, 0.16, 0.045); rJ3.position.set(0,1.50,0.24); l1Rings.add(rJ3);
+j2PitchGroup.add(l1Rings);
+registerPart(l1Rings, { id:'l1_rings', step:4, plate:'Plate 04 · PLA 오렌지', easyName:'어깨·팔꿈치 오렌지 포인트 링', techName:'PLA Joint Trim Rings (×2)', desc:'관절 회전 중심을 돋보이게 하고 나사 머리를 가려주는 포인트 링입니다.', explodeOffset:[0,0.45,0.55], lineColor:0xea580c });
+
+const j3PitchGroup = new THREE.Group(); j3PitchGroup.position.set(0, 1.50, 0); j2PitchGroup.add(j3PitchGroup);
+const j3Servo = new THREE.Group();
+const s3 = buildSTS3215(); s3.rotation.set(Math.PI/2,0,0); s3.position.set(-0.09,0,-0.10); j3Servo.add(s3);
+const j3b = buildBearing608(1.0); j3b.position.set(0,0,0.22); j3Servo.add(j3b);
+j3PitchGroup.add(j3Servo);
+registerPart(j3Servo, { id:'j3_servo', step:4, plate:'관절 모터 #3 + 608ZZ', easyName:'팔꿈치 굽힘 모터 (J3 엘보)', techName:'Feetech STS3215 Direct (SF 4.39×)', desc:'카메라를 앞으로 뻗거나 책상 바로 위까지 숙이는 동작을 담당합니다.', explodeOffset:[0,0.25,-0.75] });
+
+// Step 5
+const forearm = new THREE.Group(); j3PitchGroup.add(forearm);
+addMesh(forearm, new THREE.BoxGeometry(1.30, 0.24, 0.28), matPETG, [0.65,0,0]);
+addMesh(forearm, new THREE.BoxGeometry(0.84, 0.13, 0.305), matPETGDark, [0.65,0,0]);
+addMesh(forearm, new THREE.CylinderGeometry(0.16, 0.16, 0.34, 24), matPETG, [1.30,0,0], [Math.PI/2,0,0]);
+const rJ4 = buildAccentRing(0.175, 0.125, 0.04); rJ4.position.set(1.30,0,0.19); forearm.add(rJ4);
+registerPart(forearm, { id:'forearm_l2', step:5, plate:'Plate 03 · PETG (152mm)', easyName:'아래팔 뼈대 L2 (13cm)', techName:'PETG Hollow Forearm (L2=130mm)', desc: '속이 비어 있어 모터 선이 바깥에 걸리지 않고 깔끔하게 통과합니다.', explodeOffset:[0.55,0.30,0] });
+
+const j4PitchGroup = new THREE.Group(); j4PitchGroup.position.set(1.30, 0, 0); j3PitchGroup.add(j4PitchGroup);
+const j4Servo = new THREE.Group();
+const s4 = buildSTS3215(); s4.scale.set(0.86,0.86,0.86); s4.rotation.set(Math.PI/2,0,0); s4.position.set(-0.07,0,-0.05); j4Servo.add(s4);
+const j4b = buildBearing608(0.85); j4b.position.set(0,0,0.17); j4Servo.add(j4b);
+j4PitchGroup.add(j4Servo);
+registerPart(j4Servo, { id:'j4_servo', step:5, plate:'관절 모터 #4 (STS3215)', easyName:'손목 위아래 끄덕임 모터 (J4 틸트)', techName:'Feetech STS3215 Wrist Pitch', desc:'카메라가 위를 보거나 책상 위 피사체를 내려다보도록 각도를 조절합니다.', explodeOffset:[0.40,0.35,-0.62] });
+
+const wristClevis = new THREE.Group(); j4PitchGroup.add(wristClevis);
+addMesh(wristClevis, new THREE.BoxGeometry(0.32, 0.08, 0.38), matPETG, [0.16, 0.21, 0]);
+addMesh(wristClevis, new THREE.BoxGeometry(0.32, 0.08, 0.38), matPETG, [0.16, -0.21, 0]);
+addMesh(wristClevis, new THREE.BoxGeometry(0.09, 0.48, 0.38), matPETG, [0.30, 0, 0]);
+for (const by of [-0.12, 0.12]) {
+  addMesh(wristClevis, new THREE.CylinderGeometry(0.025, 0.025, 0.095, 14), matBrass, [0.30, by, 0.11], [0,0,Math.PI/2]);
+  addMesh(wristClevis, new THREE.CylinderGeometry(0.025, 0.025, 0.095, 14), matBrass, [0.30, by, -0.11], [0,0,Math.PI/2]);
+}
+const s5 = buildSTS3215(); s5.scale.set(0.86,0.86,0.86); s5.rotation.set(0,0,-Math.PI/2); s5.position.set(0.16,0.06,0); wristClevis.add(s5);
+registerPart(wristClevis, { id:'wrist_clevis', step:5, plate:'Plate 03 + 관절 모터 #5 (J5)', easyName:'손목 꺾쇠 & 360° 화면 회전 모터', techName:'PETG Wrist Clevis + J5 Roll Servo', desc:'세로 릴스↔가로 촬영 전환과 영화 같은 360° 배럴롤 회전을 담당합니다.', explodeOffset:[0.85,0.15,0] });
+
+// Step 6
+const j5RollGroup = new THREE.Group(); j5RollGroup.position.set(0.42, 0, 0); j4PitchGroup.add(j5RollGroup);
+const magsafePlate = new THREE.Group(); j5RollGroup.add(magsafePlate);
+addMesh(magsafePlate, new THREE.CylinderGeometry(0.28, 0.28, 0.07, 36), matPETGDark, [0.06,0,0], [0,0,Math.PI/2]);
+const magRing = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.018, 10, 36), matAlum); magRing.rotation.y = Math.PI/2; magRing.position.set(0.095,0,0); magsafePlate.add(magRing);
+addMesh(magsafePlate, new THREE.CylinderGeometry(0.032, 0.032, 0.12, 16), matSteel, [0,0,0], [0,0,Math.PI/2]);
+registerPart(magsafePlate, { id:'magsafe_plate', step:6, plate:'구매품 (₩8,900)', easyName:'맥세이프 자석 마운트 원판', techName:'N52 MagSafe 1/4" Mount Head', desc:'자석으로 1초 만에 스마트폰을 착 붙이고 떼어내는 편리한 마운트입니다.', explodeOffset:[0.55,0,0], lineColor:0x2563eb });
+
+const tpuLip = new THREE.Group(); j5RollGroup.add(tpuLip);
+addMesh(tpuLip, new THREE.BoxGeometry(0.04, 1.56, 0.78), matTPU, [0.125,0,0]);
+addMesh(tpuLip, new THREE.BoxGeometry(0.14, 0.08, 0.78), matTPU, [0.18,0.76,0]);
+addMesh(tpuLip, new THREE.BoxGeometry(0.14, 0.08, 0.78), matTPU, [0.18,-0.76,0]);
+addMesh(tpuLip, new THREE.BoxGeometry(0.035, 0.10, 0.42), matTPU, [0.245,0.72,0]);
+addMesh(tpuLip, new THREE.BoxGeometry(0.035, 0.10, 0.42), matTPU, [0.245,-0.72,0]);
+addMesh(tpuLip, new THREE.BoxGeometry(0.12, 0.44, 0.055), matTPU, [0.175,0,0.39]);
+addMesh(tpuLip, new THREE.BoxGeometry(0.12, 0.44, 0.055), matTPU, [0.175,0,-0.39]);
+registerPart(tpuLip, { id:'tpu_lip', step:6, plate:'Plate 05 · 말랑한 TPU 95A', easyName:'스마트폰 낙하방지 고무 안전 턱', techName:'TPU 95A Mechanical Safety-Lip Guard', desc:'자석만 믿고 거꾸로 돌리다 폰이 떨어지는 사고를 막아주는 2중 안전가드입니다.', explodeOffset:[1.05,0,0], lineColor:0xea580c });
+
+const phone = new THREE.Group(); j5RollGroup.add(phone);
+addMesh(phone, new THREE.BoxGeometry(0.085, 1.48, 0.72), matPhone, [0.19,0,0]);
+addMesh(phone, new THREE.BoxGeometry(0.012, 1.40, 0.66), matGlass, [0.146,0,0]);
+addMesh(phone, new THREE.BoxGeometry(0.035, 0.36, 0.34), matPETGDark, [0.24,0.46,0.14]);
+for (const [cy,cz] of [[0.54,0.21],[0.38,0.21],[0.46,0.07]]) {
+  addMesh(phone, new THREE.CylinderGeometry(0.062, 0.062, 0.03, 22), matAlum, [0.26,cy,cz], [0,0,Math.PI/2]);
+  addMesh(phone, new THREE.CylinderGeometry(0.044, 0.044, 0.035, 20), matLens, [0.265,cy,cz], [0,0,Math.PI/2]);
+}
+registerPart(phone, { id:'smartphone', step:6, plate:'보유 스마트폰 (≤240g)', easyName:'내 스마트폰 (카메라+손떨방+리모컨)', techName:'Smartphone 4K60 + OIS / Action Mode', desc:'비싼 액션캠과 PC를 한 번에 대체하며, 자체 손떨림 보정이 미세 진동을 지워줍니다.', explodeOffset:[1.65,0,0], lineColor:0x0f172a });
+
+const espBox = new THREE.Group(); espBox.position.set(1.22, 0.14, 0.65); espBox.rotation.y = -0.35; root.add(espBox);
+addMesh(espBox, new THREE.BoxGeometry(0.98, 0.24, 0.66), matPETG, [0,0,0]);
+addMesh(espBox, new THREE.BoxGeometry(0.84, 0.03, 0.54), matPCB, [0,0.05,0]);
+addMesh(espBox, new THREE.BoxGeometry(0.24, 0.05, 0.20), matAlum, [-0.18,0.08,0]);
+addMesh(espBox, new THREE.BoxGeometry(1.00, 0.06, 0.68), matOrange, [0,0.14,0]);
+addMesh(espBox, new THREE.BoxGeometry(0.32, 0.12, 0.03), matOLED, [-0.18,0,0.33]);
+addMesh(espBox, new THREE.BoxGeometry(0.14, 0.13, 0.05), matRed, [0.26,0,0.335]);
+registerPart(espBox, { id:'esp32_box', step:6, plate:'Plate 04 + ESP32 보드 (₩32,000)', easyName:'미니 두뇌 박스 (와이파이+비상스위치)', techName:'ESP32-S3 Wi-Fi WebSocket Hub + E-Stop', desc:'앱 없이 와이파이로 조종하는 두뇌 박스이며, 빨간 스위치로 0.1초 만에 정지합니다.', explodeOffset:[0.55,0.45,0.55], lineColor:0xea580c });
+
+// Camera Orbit / Pan / Zoom
+const camState = {
+  theta: 0.58, phi: 1.18, radius: 7.7, target: new THREE.Vector3(0.58, 1.72, 0.05),
+  goalTheta: 0.58, goalPhi: 1.18, goalRadius: 7.7, goalTarget: new THREE.Vector3(0.58, 1.72, 0.05)
+};
+const CAM_PRESETS = {
+  iso:   { theta: 0.58, phi: 1.18, radius: 7.7, target: [0.58, 1.72, 0.05] },
+  j2:    { theta: 0.48, phi: 1.30, radius: 2.65, target: [0.05, 1.45, 0.20] },
+  wrist: { theta: 0.55, phi: 1.24, radius: 3.10, target: [1.55, 2.75, 0.05] },
+  front: { theta: 0.02, phi: 1.42, radius: 7.6, target: [0.65, 1.72, 0.05] },
+  side:  { theta: 1.56, phi: 1.38, radius: 7.4, target: [0.30, 1.75, 0.05] }
+};
+function setCameraPreset(name) {
+  const p = CAM_PRESETS[name] || CAM_PRESETS.iso;
+  camState.goalTheta = p.theta; camState.goalPhi = p.phi; camState.goalRadius = p.radius;
+  camState.goalTarget.set(...p.target);
+  document.querySelectorAll('.cam-btn[id^="cam-"]').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('cam-' + name);
+  if (el) el.classList.add('active');
+}
+
+let isDrag = false, dragBtn = 0, prevX = 0, prevY = 0, movedDist = 0;
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => {
+  isDrag = true; dragBtn = e.button; prevX = e.clientX; prevY = e.clientY; movedDist = 0;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!isDrag) return;
+  const dx = e.clientX - prevX, dy = e.clientY - prevY;
+  prevX = e.clientX; prevY = e.clientY; movedDist += Math.hypot(dx, dy);
+  if (dragBtn === 2 || e.shiftKey) {
+    const s = camState.goalRadius * 0.0014;
+    const right = new THREE.Vector3(Math.cos(camState.theta), 0, -Math.sin(camState.theta));
+    camState.goalTarget.addScaledVector(right, -dx * s);
+    camState.goalTarget.y += dy * s;
+  } else {
+    camState.goalTheta -= dx * 0.007;
+    camState.goalPhi = Math.max(0.20, Math.min(Math.PI * 0.49, camState.goalPhi - dy * 0.007));
+  }
+});
+canvas.addEventListener('pointerup', e => { isDrag = false; if (movedDist < 6) handlePartClick(e); });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  camState.goalRadius = Math.max(1.5, Math.min(11.5, camState.goalRadius * (1 + e.deltaY * 0.001)));
+}, { passive: false });
+
+const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+let selectedEntry = null;
+const origMats = new Map();
+function highlightEntry(entry) {
+  if (selectedEntry) {
+    selectedEntry.obj.traverse(ch => { if (ch.isMesh && origMats.has(ch)) ch.material = origMats.get(ch); });
+    origMats.clear();
+  }
+  selectedEntry = entry;
+  entry.obj.traverse(ch => {
+    if (ch.isMesh && ch.material) {
+      origMats.set(ch, ch.material);
+      const cl = ch.material.clone();
+      cl.emissive = new THREE.Color(0x2563eb); cl.emissiveIntensity = 0.35;
+      ch.material = cl;
+    }
+  });
+  const m = entry.meta;
+  document.getElementById('pi-plate').textContent = m.plate;
+  document.getElementById('pi-step').textContent = '조립 Step ' + m.step;
+  document.getElementById('pi-name').textContent = m.easyName;
+  document.getElementById('pi-tech').textContent = m.techName;
+  document.getElementById('pi-desc').textContent = m.desc;
+}
+function handlePartClick(e) {
+  const r = canvas.getBoundingClientRect();
+  pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+  pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const targets = [];
+  partsRegistry.forEach(p => { if (p.obj.visible) p.obj.traverse(c => { if (c.isMesh) targets.push(c); }); });
+  const hits = raycaster.intersectObjects(targets, false);
+  if (hits.length) {
+    const entry = partsRegistry.find(p => p.meta.id === hits[0].object.userData.partMeta.id);
+    if (entry) highlightEntry(entry);
+  }
+}
+
+let explodeTarget = 0, explodeCurrent = 0, activeStep = 0, showGuideLines = true, xrayOn = false, cinemaDemo = false, autoPlayTimer = null, stepSlideTime = 1.0;
+const explodeSlider = document.getElementById('explode-slider');
+explodeSlider.addEventListener('input', () => setExplodePct(Number(explodeSlider.value)));
+
+function setExplodePct(pct) {
+  explodeTarget = Math.max(0, Math.min(1, pct / 100));
+  explodeSlider.value = pct;
+  document.getElementById('explode-pct').textContent = pct + '%';
+  ['exp-0', 'exp-50', 'exp-100'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (pct === 0) document.getElementById('exp-0').classList.add('active');
+  if (pct === 50) document.getElementById('exp-50').classList.add('active');
+  if (pct === 100) document.getElementById('exp-100').classList.add('active');
+  if (activeStep === 0) {
+    camState.goalRadius = 7.7 + (pct / 100) * 2.2;
+    camState.goalTarget.set(0.58 + (pct / 100) * 0.42, 1.72 + (pct / 100) * 0.25, 0.05);
+  }
+  updateHudStatus();
+}
+function selectStep(n, keepAuto = false) {
+  if (!keepAuto && autoPlayTimer) toggleAutoPlay();
+  activeStep = n; stepSlideTime = 0.0;
+  for (let i = 0; i <= 6; i++) document.getElementById('st-' + i).classList.toggle('active', i === n);
+  const info = STEPS[n];
+  document.getElementById('g-badge').textContent = info.badge;
+  document.getElementById('g-plate').textContent = info.plate;
+  document.getElementById('g-title').textContent = info.title;
+  document.getElementById('g-summary').textContent = info.summary;
+  document.getElementById('g-parts').textContent = info.parts;
+  document.getElementById('g-tip').innerHTML = '<strong>꿀팁:</strong> ' + info.tip;
+  if (n > 0) { setExplodePct(0); setCameraPreset(info.cam); } else setCameraPreset('iso');
+  updateHudStatus();
+}
+function toggleAutoPlay() {
+  const btn = document.getElementById('st-play');
+  if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; btn.classList.remove('playing'); btn.textContent = '자동 ▶'; return; }
+  btn.classList.add('playing'); btn.textContent = '정지 ■';
+  let cur = activeStep >= 6 ? 1 : Math.max(1, activeStep + 1);
+  selectStep(cur, true);
+  autoPlayTimer = setInterval(() => { cur = cur >= 6 ? 1 : cur + 1; selectStep(cur, true); }, 3000);
+}
+function toggleXRay(forceVal) {
+  xrayOn = typeof forceVal === 'boolean' ? forceVal : !xrayOn;
+  document.getElementById('btn-xray').classList.toggle('on', xrayOn);
+  xrayMats.forEach(m => { m.transparent = xrayOn; m.opacity = xrayOn ? 0.26 : 1.0; m.depthWrite = !xrayOn; m.needsUpdate = true; });
+  updateHudStatus();
+}
+function toggleGuideLines() {
+  showGuideLines = !showGuideLines;
+  const b = document.getElementById('btn-lines');
+  b.classList.toggle('on', showGuideLines);
+  b.textContent = showGuideLines ? '점선 ON' : '점선 OFF';
+}
+function toggleCinemaDemo() {
+  cinemaDemo = !cinemaDemo;
+  const b = document.getElementById('btn-demo');
+  b.classList.toggle('on', cinemaDemo);
+  b.textContent = cinemaDemo ? '정지 ■' : '무빙 데모 ▶';
+  if (cinemaDemo) { if (activeStep !== 0) selectStep(0); setExplodePct(0); }
+}
+function onJointInput() {
+  const d2r = Math.PI / 180;
+  const vals = [1,2,3,4,5].map(i => { const v = Number(document.getElementById('js-'+i).value); document.getElementById('jv-'+i).textContent = v + '°'; return v; });
+  j1YawGroup.rotation.y = vals[0]*d2r;
+  j2PitchGroup.rotation.z = vals[1]*d2r;
+  j3PitchGroup.rotation.z = vals[2]*d2r;
+  j4PitchGroup.rotation.z = vals[3]*d2r;
+  j5RollGroup.rotation.x = vals[4]*d2r;
+}
+function resetPose() {
+  cinemaDemo = false;
+  document.getElementById('btn-demo').classList.remove('on');
+  document.getElementById('btn-demo').textContent = '무빙 데모 ▶';
+  [0, -18, 42, -22, 0].forEach((v, i) => document.getElementById('js-' + (i+1)).value = v);
+  onJointInput();
+}
+function updateHudStatus() {
+  const el = document.getElementById('hud-status');
+  const pct = Math.round(explodeTarget * 100);
+  const xr = xrayOn ? ' · 투명 X-Ray' : '';
+  el.textContent = activeStep > 0 ? `조립 Step ${activeStep} / 6${xr}` : (pct === 0 ? `완성 조립 상태 (0%)${xr}` : `3D 분해도 (${pct}%)${xr}`);
+}
+resetPose();
+
+function onResize() {
+  const w = wrap.clientWidth || 720, h = wrap.clientHeight || 520;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+window.addEventListener('resize', onResize);
+onResize();
+
+let lastTs = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  const damp = 1 - Math.exp(-8 * dt);
+  camState.theta += (camState.goalTheta - camState.theta) * damp;
+  camState.phi += (camState.goalPhi - camState.phi) * damp;
+  camState.radius += (camState.goalRadius - camState.radius) * damp;
+  camState.target.lerp(camState.goalTarget, damp);
+  camera.position.set(
+    camState.target.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta),
+    camState.target.y + camState.radius * Math.cos(camState.phi),
+    camState.target.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta)
+  );
+  camera.lookAt(camState.target);
+
+  explodeCurrent += (explodeTarget - explodeCurrent) * (1 - Math.exp(-9 * dt));
+  if (stepSlideTime < 1.0) stepSlideTime = Math.min(1.0, stepSlideTime + dt * 1.15);
+  const easeOut = 1 - Math.pow(1 - stepSlideTime, 3);
+
+  partsRegistry.forEach(p => {
+    const ok = activeStep === 0 || p.meta.step <= activeStep;
+    p.obj.visible = ok;
+    if (!ok) { p.line.visible = false; return; }
+    let f = explodeCurrent;
+    if (activeStep > 0 && p.meta.step === activeStep) f = Math.max(explodeCurrent, (1 - easeOut) * 0.85);
+    p.obj.position.copy(p.home).addScaledVector(p.offset, f);
+    p.line.visible = showGuideLines && f > 0.03;
+    if (p.line.visible) {
+      const a = p.line.geometry.attributes.position;
+      a.setXYZ(0, p.home.x, p.home.y, p.home.z);
+      a.setXYZ(1, p.obj.position.x, p.obj.position.y, p.obj.position.z);
+      a.needsUpdate = true;
+      p.line.computeLineDistances();
+    }
+  });
+
+  if (cinemaDemo) {
+    const t = now * 0.001;
+    document.getElementById('js-1').value = Math.round(Math.sin(t * 0.7) * 55);
+    document.getElementById('js-2').value = Math.round(-15 + Math.sin(t * 1.1) * 18);
+    document.getElementById('js-3').value = Math.round(40 + Math.cos(t * 1.1) * 20);
+    document.getElementById('js-4').value = Math.round(-22 - Math.cos(t * 1.1) * 14);
+    document.getElementById('js-5').value = Math.round(Math.sin(t * 0.5) * 45);
+    onJointInput();
+  }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
