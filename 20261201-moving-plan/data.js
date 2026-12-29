@@ -6606,7 +6606,7 @@ window.ZZEE_HOME_DATA = {
     ]
   },
   "wishlist": {
-    "checkedAt": "2026-12-28",
+    "checkedAt": "2026-12-29",
     "priceGuideTitle": "가격 보는 법",
     "priceGuideText": "굵은 가격은 공식몰 또는 확인 가능한 대표 판매가입니다. 빨간 가격은 2026년 7월 28일에 확인한 비교가라 결제 직전 재확인이 필요해요.",
     "footerNotes": [
@@ -6616,7 +6616,7 @@ window.ZZEE_HOME_DATA = {
     "categories": [
       {
         "id": "all",
-        "label": "전체 23"
+        "label": "전체 24"
       },
       {
         "id": "wear",
@@ -8204,6 +8204,69 @@ window.ZZEE_HOME_DATA = {
           {
             "label": "무신사 크림 II 컬러 (HV0592-236)",
             "href": "https://www.musinsa.com/products/7284447"
+          }
+        ],
+        "variantGroup": null,
+        "defaultVariant": null,
+        "variants": null,
+        "bundle": null,
+        "hasPrinterGuideLink": false
+      },
+      {
+        "id": "merrell-jungle-moc-gunsmoke",
+        "saveId": "merrell-jungle-moc-gunsmoke",
+        "saveLabel": "",
+        "wishlistGroup": "의류",
+        "rank": "19 · SHOES",
+        "choice": "릴스 발굴 · 41%↓",
+        "featured": true,
+        "mediaDark": false,
+        "categories": [
+          "wear"
+        ],
+        "searchText": "merrell jungle moc gunsmoke j60787 m26a1-mol503gns j63787w 머렐 남성 정글목 건스모크 슬립온 피그 스웨이드 스티키 러버 방한화 트레킹화 신발 의류",
+        "image": "./assets/wishlist/merrell-jungle-moc-gunsmoke.jpg",
+        "alt": "머렐 남성 정글목 건스모크 (J60787)",
+        "width": 680,
+        "height": 680,
+        "categoryLabel": "신발 · 스웨이드 슬립온",
+        "title": "머렐 남성 정글목 — 건스모크 (J60787)",
+        "model": "J60787 · 국내 M26A1-MOL503GNS · 피그 스웨이드 슬립온",
+        "priceLabel": "네이버 비블루 최저가",
+        "price": "₩94,180",
+        "priceKrw": 94180,
+        "priceUsd": null,
+        "original": "공식몰 ₩159,000",
+        "compare": "와이드 J63787W ₩75,750 · 쿠팡직구 ₩134,430 · 공식몰 ₩159,000",
+        "reason": "인스타 릴스(@mwohaneunjinado) 1년 실착 추천 슬립온. 천연 돈피(피그) 스웨이드 생활발수 어퍼 + 이중 고무밴드 + 뒤꿈치 Merrell Air Cushion + 스티키 러버 아웃솔 조합으로 착탈이 편하고 375g(270mm) · 굽높이 36mm로 데님·워크팬츠에 두루 어울립니다.",
+        "specs": [
+          "J60787 / M26A1-MOL503GNS",
+          "돈피 스웨이드 생활발수 · 375g",
+          "굽 36mm · 스티키 러버 3mm",
+          "브러시드 골지 메쉬 안감",
+          "와이드핏 J63787W ₩75,750"
+        ],
+        "watch": "체크 포인트: 릴스에서 '기모'로 언급된 안감은 털(퍼)이 아닌 도톰한 브러시드 골지 메쉬이며, 완전 방수·빙판 전용이 아니므로 착용 전 방수 스프레이 도포 권장. 보통 발볼은 정사이즈, 발볼 넓음·두꺼운 양말 착용 시 반업(+5mm) 또는 와이드핏 J63787W(₩75,750) 추천(슬립온이라 +10mm 업 비추천). 쿠팡 검색 상단 ₩126,370(9745465981) 기본 옵션은 건스모크가 아닌 토프(J60801)이므로 옵션 품번 주의.",
+        "primary": {
+          "label": "네이버 최저가 비블루 (₩94,180 · 송료포함)",
+          "href": "https://smartstore.naver.com/bblue/products/12314475874"
+        },
+        "secondary": {
+          "label": "와이드핏 J63787W (₩75,750 · 송료포함)",
+          "href": "https://smartstore.naver.com/bblue/products/12314476145"
+        },
+        "extraLinks": [
+          {
+            "label": "쿠팡 일본직구 (₩134,430 무배·무료반품)",
+            "href": "https://www.coupang.com/vp/products/9833067908?itemId=29452600961&vendorItemId=96361797491"
+          },
+          {
+            "label": "머렐 코리아 공식몰 (₩159,000 · 공식 A/S)",
+            "href": "https://www.merrellkorea.co.kr/product/detail.html?product_no=2935"
+          },
+          {
+            "label": "원본 인스타 릴스 (@mwohaneunjinado)",
+            "href": "https://www.instagram.com/reel/DherkGAPDIz/"
           }
         ],
         "variantGroup": null,
