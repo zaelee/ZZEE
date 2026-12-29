@@ -854,6 +854,158 @@
     white-space: nowrap;
   }
   a.buy-btn:hover { background: var(--accent-soft); }
+  a.buy-btn.ali { background: var(--orange-soft); color: #c2410c; }
+  a.buy-btn.ali:hover { background: #ffedd5; }
+
+  /* 3-Strategy Switcher (Borderless Surface Emphasis) */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .strat-card {
+    text-align: left;
+    border: none;
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 15px 17px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .strat-card:hover { background: var(--surface-tint); }
+  .strat-card.active {
+    background: #0f172a;
+    color: #f8fafc;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  }
+  .strat-card.active.is-rec {
+    background: linear-gradient(135deg, #0f172a 0%, #14362b 100%);
+  }
+  .strat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .strat-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .strat-card.active .strat-name { color: #ffffff; }
+  .strat-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .strat-price {
+    font-size: 20px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .strat-card.active .strat-price { color: #ffffff; }
+  .strat-save {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ok);
+  }
+  .strat-card.active .strat-save { color: #6ee7b7; }
+  .strat-meta {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.45;
+  }
+  .strat-card.active .strat-meta { color: #cbd5e1; }
+  .strat-card.active .pill-ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+  .strat-card.active .pill-warn { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
+  .strat-card.active .pill-gray { background: rgba(255, 255, 255, 0.14); color: #e2e8f0; }
+
+  .sku-hint {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 11.4px;
+    color: #9a3412;
+    background: var(--orange-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .sku-hint.warn-safe {
+    color: #166534;
+    background: var(--ok-soft);
+  }
+
+  /* Compact AliExpress 3-Point Warning Box */
+  .ali-warn-box {
+    margin-top: 22px;
+    background: var(--warn-soft);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+  .ali-warn-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ali-warn-head strong { font-size: 14px; font-weight: 800; color: #78350f; }
+  .ali-warn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .ali-warn-item {
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12.4px;
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .ali-warn-item strong { display: block; color: #451a03; margin-bottom: 3px; font-size: 12.8px; }
+
+  /* QDD BLDC Benchmark Strip */
+  .qdd-box {
+    margin-top: 16px;
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+  .qdd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .qdd-head strong { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .qdd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .qdd-card {
+    background: var(--surface);
+    border-radius: 11px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .qdd-card.hi { background: var(--ok-soft); }
+  .qdd-card .qk { font-size: 11.2px; font-weight: 700; color: var(--ink-3); }
+  .qdd-card.hi .qk { color: var(--ok); }
+  .qdd-card .qt { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .qdd-card .qv { font-size: 15.5px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .qdd-card .qs { font-size: 11.6px; color: var(--ink-2); line-height: 1.4; }
+  .qdd-card a.buy-btn { align-self: flex-start; margin-top: 4px; }
 
   /* Print & Build Checklist */
   .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
@@ -906,6 +1058,9 @@
     .v-stage-col { order: -1; }
     .studio-grid { grid-template-columns: 1fr; }
     .bom-summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .ali-warn-grid { grid-template-columns: 1fr; }
+    .qdd-grid { grid-template-columns: repeat(2, 1fr); }
     .grid-2 { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
@@ -915,7 +1070,7 @@
     .brand-title span { display: none; }
     .nav-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
     .nav-pills::-webkit-scrollbar { display: none; }
-    .easy-grid, .gloss-grid, .mini-leg, .bom-summary-grid { grid-template-columns: 1fr; }
+    .easy-grid, .gloss-grid, .mini-leg, .bom-summary-grid, .qdd-grid { grid-template-columns: 1fr; }
     .hero-stats { grid-template-columns: 1fr 1fr; }
     .h-stat .v { font-size: 17px; }
     #viewport-wrap { height: 340px; }
@@ -955,7 +1110,7 @@
       <h1>내 스마트폰 + A1 mini로 만드는<br>책상 위 시네마 카메라 로봇팔</h1>
       <p>
         손으로 한 번 움직여 가르쳐주면 영화 카메라처럼 똑같이 반복 촬영해 주는 DIY 로봇팔 최종 제작 패키지입니다.
-        <strong>실시간 3D 분해·조립 뷰어</strong>, <strong>고퀄 스튜디오 분해도 4종</strong>, <strong>쿠팡 실구매 체크리스트</strong>까지 한 곳에 정리했습니다.
+        <strong>실시간 3D 분해·조립 뷰어</strong>, <strong>고퀄 스튜디오 분해도 4종</strong>, <strong>쿠팡·알리 실측 비교 체크리스트</strong>까지 한 곳에 정리했습니다.
       </p>
       <div class="hero-cta-row">
         <a class="cta-primary" href="#sec-3d">3D 분해·조립 바로 보기 ↓</a>
@@ -964,14 +1119,14 @@
     </div>
     <div class="hero-stats">
       <div class="h-stat hi">
-        <div class="k">입문 MVP 총예산 (5축)</div>
-        <div class="v">₩322,580</div>
-        <div class="s">서보 직구 시 ₩283,330</div>
+        <div class="k">입문 MVP (5축 · 가성비 혼합)</div>
+        <div class="v">₩248,994</div>
+        <div class="s">국내 ₩322,580 · 알리 올인 ₩236,497</div>
       </div>
       <div class="h-stat">
-        <div class="k">완성도 프로 예산 (6축)</div>
-        <div class="v">₩648,330</div>
-        <div class="s">감속기·서보 직구 시 ~₩549,780</div>
+        <div class="k">완성도 프로 (6축 · 알리 혼합)</div>
+        <div class="v">₩447,190</div>
+        <div class="s">국내 ₩648,330 · 구동부 -₩183,680</div>
       </div>
       <div class="h-stat">
         <div class="k">Bambu Lab A1 mini 출력</div>
@@ -1009,8 +1164,8 @@
       </div>
       <div class="easy-card">
         <div class="ek">03 · 얼마나 드나요?</div>
-        <h3>약 28~32만 원 · A1 mini 5판</h3>
-        <p>200~350만 원대 상용 모터를 대체해 <strong>쿠팡 부품 + A1 mini 3D출력(~12.5시간, PETG 1롤)</strong>만으로 1/9 가격에 완성합니다.</p>
+        <h3>약 24~32만 원 · A1 mini 5판</h3>
+        <p>200~350만 원대 상용 모터를 대체해 <strong>알리+쿠팡 혼합 ₩24.9만(국내만 ₩32.3만) + A1 mini 5판(~12.5시간)</strong>으로 완성합니다.</p>
       </div>
       <div class="easy-card">
         <div class="ek">04 · 앱 설치나 코딩이 필요한가요?</div>
@@ -1237,14 +1392,14 @@
     </div>
   </section>
 
-  <!-- 4. REAL SHOPPING BOM CHECKLIST (LOCALSTORAGE + COPY UNBOUGHT) -->
+  <!-- 4. REAL SHOPPING BOM CHECKLIST (LOCALSTORAGE + 3-STRATEGY SWITCHER + COPY UNBOUGHT) -->
   <section class="card" id="sec-bom">
     <div class="sec-head">
       <div>
         <h2 class="sec-title"><span class="sec-badge" style="background:var(--ok-soft); color:var(--ok);">4</span> 실구매 부품 목록 (장바구니 체크리스트)</h2>
-        <p class="sec-sub">이미 가지고 있거나 구매한 품목을 체크하면 남은 금액과 진행률이 브라우저에 자동 저장됩니다</p>
+        <p class="sec-sub">국내 빠른배송 · 가성비 혼합 · 알리 올인 3가지 전략을 즉시 비교하고, 체크 시 남은 금액이 자동 저장됩니다</p>
       </div>
-      <span class="pill pill-ok">쿠팡 · 엘레파츠 실측 링크</span>
+      <span class="pill pill-ok">쿠팡 · 알리 · 엘레파츠 실측 링크</span>
     </div>
 
     <div class="bom-top">
@@ -1258,16 +1413,55 @@
       </div>
     </div>
 
+    <!-- 3-Strategy Interactive Switcher -->
+    <div class="strategy-grid" role="radiogroup" aria-label="구매 전략 선택">
+      <button type="button" class="strat-card" id="strat-domestic" onclick="switchStrategy('domestic')" aria-pressed="false">
+        <div class="strat-top">
+          <span class="strat-name">① 국내 빠른배송</span>
+          <span class="pill pill-gray">1~2일 도착</span>
+        </div>
+        <div class="strat-price-row">
+          <span class="strat-price" id="sp-domestic">₩322,580</span>
+          <span class="strat-save" id="ss-domestic" style="color:var(--ink-3);">기준가</span>
+        </div>
+        <div class="strat-meta" id="sm-domestic">쿠팡·엘레파츠 국내 수급 · 익일 도착 · 간편 교환/반품</div>
+      </button>
+
+      <button type="button" class="strat-card active is-rec" id="strat-hybrid" onclick="switchStrategy('hybrid')" aria-pressed="true">
+        <div class="strat-top">
+          <span class="strat-name">② ★ 가성비 혼합 추천</span>
+          <span class="pill pill-ok">최적 밸런스</span>
+        </div>
+        <div class="strat-price-row">
+          <span class="strat-price" id="sp-hybrid">₩248,994</span>
+          <span class="strat-save" id="ss-hybrid">-₩73,586 (-22.8%)</span>
+        </div>
+        <div class="strat-meta" id="sm-hybrid">알리 ₩185,394($150 면세 안전) + 국내 KC 어댑터·PETG 선출력</div>
+      </button>
+
+      <button type="button" class="strat-card" id="strat-ali" onclick="switchStrategy('ali')" aria-pressed="false">
+        <div class="strat-top">
+          <span class="strat-name">③ 알리 최저가 올인</span>
+          <span class="pill pill-warn" id="sb-ali">⚠️ 비KC·$150 주의</span>
+        </div>
+        <div class="strat-price-row">
+          <span class="strat-price" id="sp-ali">₩236,497</span>
+          <span class="strat-save" id="ss-ali">-₩86,083 (-26.7%)</span>
+        </div>
+        <div class="strat-meta" id="sm-ali">7~14일 최저가 · 비KC EU 어댑터 &amp; $150 초과(2회 분할주문 필수)</div>
+      </button>
+    </div>
+
     <div class="bom-summary-grid">
       <div class="bs-card primary">
         <div class="k" id="bs-rem-lbl">남은 구매 예상 금액</div>
-        <div class="v" id="bs-rem-amt">₩322,580</div>
-        <div class="s" id="bs-alt-note">서보 쿠팡직구 선택 시 ₩283,330 (-₩39,250)</div>
+        <div class="v" id="bs-rem-amt">₩248,994</div>
+        <div class="s" id="bs-alt-note">알리 결제분 ₩185,394 ($150 면세 안전) · 국내 ₩63,600</div>
       </div>
       <div class="bs-card">
-        <div class="k">전체 총예산</div>
-        <div class="v" id="bs-full-amt">₩322,580</div>
-        <div class="s" id="bs-full-sub">국내 빠른배송 실측 기준</div>
+        <div class="k" id="bs-full-lbl">전체 총예산 (가성비 혼합)</div>
+        <div class="v" id="bs-full-amt">₩248,994</div>
+        <div class="s" id="bs-full-sub">국내 대비 ₩73,586 (-22.8%) 절감</div>
       </div>
       <div class="bs-card">
         <div class="k">보유 · 구매 완료 금액</div>
@@ -1282,6 +1476,65 @@
     </div>
 
     <div id="bom-container"></div>
+
+    <!-- Compact 3-Point AliExpress Ordering Warning Box -->
+    <div class="ali-warn-box" id="ali-warn-box">
+      <div class="ali-warn-head">
+        <strong>알리익스프레스 직구 시 필수 확인 3가지 (오주문·소손 방지)</strong>
+        <span class="pill pill-warn">실제 SKU 클릭 검증 완료</span>
+      </div>
+      <div class="ali-warn-grid">
+        <div class="ali-warn-item">
+          <strong>① 반드시 12V 30kg (ST-3215-C018) 선택</strong>
+          ₩17,650 단품·₩130,300 6팩·<code>C001/C044/C046</code>은 <strong>7.4V(19.5kg)</strong> 리더암용입니다. 12V 전원 연결 시 즉시 소손되니 꼭 <code>12V 30kg</code> 또는 <code>ST-3215-C018</code>만 고르세요.
+        </div>
+        <div class="ali-warn-item">
+          <strong>② 미끼 옵션(SKU) 가격 함정 주의</strong>
+          검색 최저가는 대부분 <code>Bracket(₩11,650)</code> · <code>CAN MB 보드단품(₩23,200)</code> · <code>623zz(₩2,800)</code> · <code>M2(₩5,370)</code> · <code>1A 어댑터(₩3,500)</code>입니다. 상세에서 본품 옵션을 직접 클릭해 확인하세요.
+        </div>
+        <div class="ali-warn-item">
+          <strong>③ 6팩 예비 팁 &amp; $150 면세 한도</strong>
+          <code>STS3215 12V 6팩(₩145,400)</code>은 쿠팡 5개보다 ₩29,600 싸면서 예비 1개가 남습니다. 중국발 직구는 <strong>$150(약 ₩21만) 이하 면세</strong>이므로 혼합(₩18.5만)은 1회 안전 통과, 올인·Tier 2는 입항일 분리 2회 주문이 필수입니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Tier 2 & Original-Class QDD BLDC Benchmark Strip -->
+    <div class="qdd-box" id="qdd-bench">
+      <div class="qdd-head">
+        <strong>참고 · 알리 직구 기준 프로급(FOC / QDD BLDC) 모터 가격 비교</strong>
+        <span class="pill pill-blue">왜 DIY Tier 1·2가 압도적 가성비인지 한눈에</span>
+      </div>
+      <div class="qdd-grid">
+        <div class="qdd-card hi">
+          <span class="qk">Tier 2 프로 추천 (6축 구동부)</span>
+          <span class="qt">MKS SERVO42D CAN MT + 10:1 유성감속기</span>
+          <span class="qv">6축 합계 ₩255,700</span>
+          <span class="qs">국내 ₩439,380 대비 <strong>-₩183,680 (-41.8%)</strong> · 프로 전체 ₩44.7만대</span>
+        </div>
+        <div class="qdd-card">
+          <span class="qk">입문 QDD BLDC 벤치마크</span>
+          <span class="qt">Damiao DM-J4310-2EC V1.1 (3Nm)</span>
+          <span class="qv">개당 ₩197,400</span>
+          <span class="qs">24V 듀얼엔코더 CAN · 6축 모터만 <strong>₩118.4만+</strong> (무배)</span>
+          <a class="buy-btn ali" href="https://ko.aliexpress.com/item/1005008012684745.html" target="_blank" rel="noopener">알리 ↗</a>
+        </div>
+        <div class="qdd-card">
+          <span class="qk">준산업용 QDD BLDC</span>
+          <span class="qt">MyActuator RMD-X6 1:6 V2</span>
+          <span class="qv">개당 ₩352,399</span>
+          <span class="qs">₩344,200+배송 ₩8,199 · 6축 모터만 <strong>₩211.4만+</strong></span>
+          <a class="buy-btn ali" href="https://ko.aliexpress.com/item/1005012766025349.html" target="_blank" rel="noopener">알리 ↗</a>
+        </div>
+        <div class="qdd-card">
+          <span class="qk">원본(@robot_o_0)급 QDD</span>
+          <span class="qt">CubeMars AK60-6 V1.1 (24V)</span>
+          <span class="qv">개당 ₩667,980</span>
+          <span class="qs">₩652,000+배송 ₩15,980 · 6축 모터만 <strong>₩400.8만+</strong></span>
+          <a class="buy-btn ali" href="https://ko.aliexpress.com/item/1005013614378396.html" target="_blank" rel="noopener">알리 ↗</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 5. A1 MINI 5-PLATE PRINT SUMMARY & 6-STEP BUILD CHECKLIST -->
@@ -1399,84 +1652,359 @@ function closeLightbox() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 // ============================================================
-// 1. REAL SHOPPING BOM DATA & LOCALSTORAGE CHECKLIST
+// 1. REAL SHOPPING BOM DATA (3 STRATEGIES) & LOCALSTORAGE CHECKLIST
 // ============================================================
+const STRATEGY_META = {
+  domestic: { label: '국내 빠른배송', short: '국내 1~2일' },
+  hybrid:   { label: '가성비 혼합 추천', short: '혼합 추천' },
+  ali:      { label: '알리 최저가 올인', short: '알리 올인' }
+};
+
 const BOM_DATA = {
   1: {
     name: 'Tier 1 입문 MVP (5축 직렬서보)',
-    altSaveLabel: '서보 쿠팡직구 선택 시',
-    altSaveItemId: 't1_servo',
-    altSaveDiff: 39250,
+    strategyNotes: {
+      domestic: '쿠팡 국내 빠른배송 실측 기준 (서보 쿠팡직구 병행 시 ₩283,330)',
+      hybrid:   '알리 ₩185,394($150 면세 안전) + 국내 KC 어댑터·PETG 선출력 · Choice ₩15,600 무배',
+      ali:      '7~14일 최저가 · 비KC EU 어댑터 주의 & $150 초과(입항일 분리 2회 주문 필수)'
+    },
     categories: [
       {
         title: '핵심 관절 · 어깨 힘 2배 감속',
         items: [
-          { id: 't1_servo', name: '똑똑한 관절 모터 (Feetech STS3215 12V)', easy: '손으로 움직여 각도 기억 · 전선 1가닥 직렬 연결', spec: '30kg·cm · 12-bit 자석인코더', qty: '5개', unit: 35000, subtotal: 175000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9504093035' }, { t: '직구 ₩27,150 ↗', u: 'https://www.coupang.com/vp/products/9558380081' }] },
-          { id: 't1_gt2', name: '어깨 힘 2배 고무벨트·풀리 세트 (GT2 20T+40T)', easy: '자전거 기어 원리로 어깨 힘 52.8kg·cm 증폭', spec: '2GT 20T→40T + 폐루프 벨트', qty: '1세트', unit: 12900, subtotal: 12900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9774745436' }] }
+          {
+            id: 't1_servo',
+            name: '똑똑한 관절 모터 (Feetech STS3215 12V 30kg)',
+            easy: '손으로 움직여 각도 기억 · 전선 1가닥 직렬 연결',
+            spec: '30kg·cm · ST-3215-C018 · 12-bit 인코더',
+            qty: '5개',
+            variants: {
+              domestic: { unit: 35000, subtotal: 175000, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9504093035' }, { t: '쿠팡직구 ₩27,150 ↗', u: 'https://www.coupang.com/vp/products/9558380081' }] },
+              hybrid:   { unit: 24740, subtotal: 123700, aliAmt: 123700, badge: '알리 실측', badgeCls: 'pill-orange', hint: '옵션: 4 ST-3215-C018(₩94,600) + 단품 Servo(₩29,100) · 7.4V 금지', links: [{ t: '알리 4팩 ↗', u: 'https://ko.aliexpress.com/item/1005012092354748.html', ali: true }, { t: '알리 단품 ↗', u: 'https://ko.aliexpress.com/item/1005008284773473.html', ali: true }, { t: '6팩 ₩145,400(예비1) ↗', u: 'https://ko.aliexpress.com/item/1005011698568054.html', ali: true }] },
+              ali:      { unit: 24740, subtotal: 123700, aliAmt: 123700, badge: '알리 실측', badgeCls: 'pill-orange', hint: '옵션: 4 ST-3215-C018(₩94,600) + 단품 Servo(₩29,100) · 7.4V 금지', links: [{ t: '알리 4팩 ↗', u: 'https://ko.aliexpress.com/item/1005012092354748.html', ali: true }, { t: '알리 단품 ↗', u: 'https://ko.aliexpress.com/item/1005008284773473.html', ali: true }, { t: '6팩 ₩145,400(예비1) ↗', u: 'https://ko.aliexpress.com/item/1005011698568054.html', ali: true }] }
+            }
+          },
+          {
+            id: 't1_gt2',
+            name: '어깨 힘 2배 고무벨트·풀리 세트 (GT2 20T+40T)',
+            easy: '자전거 기어 원리로 어깨 힘 52.8kg·cm 증폭',
+            spec: '40T(8mm) + 20T(5mm) + 2GT-200-6mm',
+            qty: '1세트',
+            variants: {
+              domestic: { unit: 12900, subtotal: 12900, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9774745436' }] },
+              hybrid:   { unit: 3820, subtotal: 3820, aliAmt: 3820, badge: '알리 Choice', badgeCls: 'pill-orange', hint: '국내 대비 -70.4% · 베어링+맥세이프 합배 무배', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005008878601983.html', ali: true }] },
+              ali:      { unit: 3820, subtotal: 3820, aliAmt: 3820, badge: '알리 Choice', badgeCls: 'pill-orange', hint: '국내 대비 -70.4% · Choice ₩10,000+ 합배 무배', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005008878601983.html', ali: true }] }
+            }
+          }
         ]
       },
       {
         title: '미니 두뇌 · 안정 전원',
         items: [
-          { id: 't1_esp', name: '로봇팔 미니 두뇌 보드 (Waveshare ESP32 서보 드라이버)', easy: '와이파이 웹조종 + OLED + 모터 드라이버 올인원', spec: 'ESP32 · ST3215 직결 · 5V 내장', qty: '1개', unit: 32000, subtotal: 32000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8383133917' }] },
-          { id: 't1_psu', name: '고출력 전원 어댑터 (DC 12V 10A 120W)', easy: '모터 5개 동시 가동 시 전원 꺼짐(리셋) 방지', spec: 'KC인증 3구 접지 · 전원선 포함', qty: '1개', unit: 26900, subtotal: 26900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9768422361' }] },
-          { id: 't1_elec', name: '전원 보호 소모품 묶음 (콘덴서·비상스위치·슬리브)', easy: '2200µF 전류 완충 + 빨간 즉시정지 스위치', spec: '2200µF 25V · 로커스위치 · 슬리브', qty: '1식', unit: 8000, subtotal: 8000, badge: '추정', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=2200uF+25V+%EC%BD%98%EB%8D%B4%EC%84%9C' }] }
+          {
+            id: 't1_esp',
+            name: '로봇팔 미니 두뇌 보드 (Waveshare ESP32 서보 드라이버)',
+            easy: '와이파이 웹조종 + 직렬 모터 드라이버 올인원',
+            spec: 'ESP32 · ST3215 직결 · 5V 내장',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 32000, subtotal: 32000, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: 'OLED 포함 · 익일배송', hintSafe: true, links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8383133917' }] },
+              hybrid:   { unit: 27174, subtotal: 27174, aliAmt: 27174, badge: '알리 실측', badgeCls: 'pill-orange', hint: '₩22,700 + 배송 ₩4,474 (₩9,400 USB 어댑터는 Wi-Fi 없음!)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005011569196798.html', ali: true }, { t: '쿠팡(OLED) ↗', u: 'https://www.coupang.com/vp/products/8383133917' }] },
+              ali:      { unit: 27174, subtotal: 27174, aliAmt: 27174, badge: '알리 실측', badgeCls: 'pill-orange', hint: '₩22,700 + 배송 ₩4,474 (₩9,400 USB 어댑터는 Wi-Fi 없음!)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005011569196798.html', ali: true }] }
+            }
+          },
+          {
+            id: 't1_psu',
+            name: '고출력 전원 어댑터 (DC 12V 10A 120W)',
+            easy: '모터 5개 동시 가동 시 전원 꺼짐(리셋) 방지',
+            spec: 'DC 12V 10A · 120W 출력',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 26900, subtotal: 26900, aliAmt: 0, badge: 'KC 국내', badgeCls: 'pill-ok', hint: 'KC 전기안전인증 3구 접지 (안전 필수)', hintSafe: true, links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9768422361' }] },
+              hybrid:   { unit: 26900, subtotal: 26900, aliAmt: 0, badge: 'KC 국내추천', badgeCls: 'pill-ok', hint: '고전류 120W 화재·스파크 방지 위해 KC 국내 강력 추천', hintSafe: true, links: [{ t: '쿠팡 KC ↗', u: 'https://www.coupang.com/vp/products/9768422361' }] },
+              ali:      { unit: 16800, subtotal: 16800, aliAmt: 16800, badge: '⚠️ 비KC EU', badgeCls: 'pill-warn', hint: '옵션: EU Plug+12V+10A급 (₩3,500은 1A 미끼 · 비KC/얇은핀 주의)', links: [{ t: '알리(주의) ↗', u: 'https://ko.aliexpress.com/item/1005005763465796.html', ali: true }, { t: '쿠팡 KC ↗', u: 'https://www.coupang.com/vp/products/9768422361' }] }
+            }
+          },
+          {
+            id: 't1_elec',
+            name: '전원 보호 소모품 묶음 (콘덴서·비상스위치·슬리브)',
+            easy: '2200µF 전류 완충 + 빨간 즉시정지 스위치',
+            spec: '2200µF 25V · 로커스위치 · 슬리브',
+            qty: '1식',
+            variants: {
+              domestic: { unit: 8000, subtotal: 8000, aliAmt: 0, badge: '국내 추정', badgeCls: 'pill-warn', hint: '', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=2200uF+25V+%EC%BD%98%EB%8D%B4%EC%84%9C' }] },
+              hybrid:   { unit: 8000, subtotal: 8000, aliAmt: 0, badge: '국내 추정', badgeCls: 'pill-warn', hint: '소량 다품목 · 국내 일괄 구매 간편', hintSafe: true, links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=2200uF+25V+%EC%BD%98%EB%8D%B4%EC%84%9C' }] },
+              ali:      { unit: 5000, subtotal: 5000, aliAmt: 5000, badge: '알리 추정', badgeCls: 'pill-warn', hint: 'Choice 소품 합배송 추정가', links: [{ t: '알리 검색 ↗', u: 'https://ko.aliexpress.com/w/wholesale-2200uF-25V-capacitor-rocker-switch.html', ali: true }] }
+            }
+          }
         ]
       },
       {
         title: '베어링 · 볼트 · 책상 고정',
         items: [
-          { id: 't1_bearing', name: '부드러운 회전 바퀴 (NSK 608ZZ 볼베어링)', easy: '인라인 바퀴 속 쇠링 · 관절 양쪽 지지용', spec: '8×22×7mm 금속 실드 10개입', qty: '1팩', unit: 8500, subtotal: 8500, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8721344567' }] },
-          { id: 't1_insert', name: '플라스틱 속 쇠 나사구멍 (M3 황동 인서트 너트)', easy: '3D프린트 구멍에 인두기로 녹여 박는 황동 너트', spec: 'M3×5mm 널링 100개입', qty: '1팩', unit: 13000, subtotal: 13000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }] },
-          { id: 't1_bolt', name: '검정 육각 조립 볼트 세트 (M3 합금강 300pcs)', easy: '전 관절 및 뼈대 체결용 육각 볼트 모음', spec: 'M3 라운드헤드 10.9강도 300개', qty: '1팩', unit: 7480, subtotal: 7480, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9810212577' }] },
-          { id: 't1_clamp', name: '책상 고정 집게 (메탈 C-클램프)', easy: '모니터암처럼 책상을 물어 전복 사고 원천 차단', spec: '최대 책상 두께 60mm 지원', qty: '1개', unit: 14200, subtotal: 14200, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/7425261797' }] }
+          {
+            id: 't1_bearing',
+            name: '부드러운 회전 바퀴 (608ZZ 볼베어링 10개)',
+            easy: '인라인 바퀴 속 쇠링 · 관절 양쪽 지지용',
+            spec: '8×22×7mm 금속 실드 10개입',
+            qty: '1팩',
+            variants: {
+              domestic: { unit: 8500, subtotal: 8500, aliAmt: 0, badge: '쿠팡 NSK', badgeCls: 'pill-ok', hint: '정품 NSK 저소음', hintSafe: true, links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8721344567' }] },
+              hybrid:   { unit: 4180, subtotal: 4180, aliAmt: 4180, badge: '알리 Choice', badgeCls: 'pill-orange', hint: '옵션: 10개 + 608zz (₩2,800은 623zz 미끼 · -50.8%)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005005321486587.html', ali: true }] },
+              ali:      { unit: 4180, subtotal: 4180, aliAmt: 4180, badge: '알리 Choice', badgeCls: 'pill-orange', hint: '옵션: 10개 + 608zz (₩2,800은 623zz 미끼 · -50.8%)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005005321486587.html', ali: true }] }
+            }
+          },
+          {
+            id: 't1_insert',
+            name: '플라스틱 속 쇠 나사구멍 (M3 황동 인서트 너트)',
+            easy: '3D프린트 구멍에 인두기로 녹여 박는 황동 너트',
+            spec: 'M3 널링 열삽입 너트',
+            qty: '1팩',
+            variants: {
+              domestic: { unit: 13000, subtotal: 13000, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '100개입 · 1회 제작 최적', hintSafe: true, links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }] },
+              hybrid:   { unit: 13000, subtotal: 13000, aliAmt: 0, badge: '국내 추천', badgeCls: 'pill-ok', hint: '1회 제작엔 쿠팡 100개가 더 저렴(다작 시 알리 480개 ₩14,750)', hintSafe: true, links: [{ t: '쿠팡 100개 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }, { t: '알리 480개 ↗', u: 'https://ko.aliexpress.com/item/1005007830491580.html', ali: true }] },
+              ali:      { unit: 14750, subtotal: 14750, aliAmt: 14750, badge: '알리 480개', badgeCls: 'pill-orange', hint: '옵션: M3 480pcs (₩7,840은 M1.4 미끼 · 대용량 개당 ₩31)', links: [{ t: '알리 480개 ↗', u: 'https://ko.aliexpress.com/item/1005007830491580.html', ali: true }] }
+            }
+          },
+          {
+            id: 't1_bolt',
+            name: '검정 육각 조립 볼트 세트 (M3 300pcs)',
+            easy: '전 관절 및 뼈대 체결용 육각 볼트 모음',
+            spec: 'M3 DIN912 육각 소켓 300개',
+            qty: '1팩',
+            variants: {
+              domestic: { unit: 7480, subtotal: 7480, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9810212577' }] },
+              hybrid:   { unit: 6370, subtotal: 6370, aliAmt: 6370, badge: '알리 무배', badgeCls: 'pill-orange', hint: '옵션: Color M3 선택 (₩5,370은 M2 미끼)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005007203611390.html', ali: true }] },
+              ali:      { unit: 6370, subtotal: 6370, aliAmt: 6370, badge: '알리 무배', badgeCls: 'pill-orange', hint: '옵션: Color M3 선택 (₩5,370은 M2 미끼)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005007203611390.html', ali: true }] }
+            }
+          },
+          {
+            id: 't1_clamp',
+            name: '책상 고정 집게 (알루미늄 C-클램프)',
+            easy: '모니터암처럼 책상을 물어 전복 사고 원천 차단',
+            spec: '1/4" 나사산 · 알루미늄 합금',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 14200, subtotal: 14200, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/7425261797' }] },
+              hybrid:   { unit: 12550, subtotal: 12550, aliAmt: 12550, badge: '알리 무배', badgeCls: 'pill-orange', hint: '단독 무료배송 (평점 5.0 · 659판매)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005006494384563.html', ali: true }] },
+              ali:      { unit: 12550, subtotal: 12550, aliAmt: 12550, badge: '알리 무배', badgeCls: 'pill-orange', hint: '단독 무료배송 (평점 5.0 · 659판매)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005006494384563.html', ali: true }] }
+            }
+          }
         ]
       },
       {
         title: '스마트폰 거치 · 3D 프린터 재료',
         items: [
-          { id: 't1_magsafe', name: '맥세이프 자석 마운트 헤드 (1/4" 나사)', easy: '1초 탈착 자석판 (Plate 05 TPU 안전턱과 결합)', spec: 'N52 자석링 · 1/4" 카메라 나사', qty: '1개', unit: 8900, subtotal: 8900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9417111598' }] },
-          { id: 't1_petg', name: '튼튼 뼈대용 PETG 필라멘트 1kg (블랙)', easy: '모터 발열(50°C)에도 휘지 않는 구조용 재료', spec: '1.75mm 1kg · A1 mini 호환', qty: '1롤', unit: 15700, subtotal: 15700, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] }
+          {
+            id: 't1_magsafe',
+            name: '맥세이프 자석 마운트 헤드 (1/4" 나사)',
+            easy: '1초 탈착 자석판 (Plate 05 TPU 안전턱과 결합)',
+            spec: 'N52 자석링 · 1/4" 카메라 나사',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 8900, subtotal: 8900, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9417111598' }] },
+              hybrid:   { unit: 7600, subtotal: 7600, aliAmt: 7600, badge: '알리 Choice', badgeCls: 'pill-orange', hint: 'GT2+608ZZ 합계 ₩15,600 → Choice 무료배송 충족', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005009913572586.html', ali: true }] },
+              ali:      { unit: 7600, subtotal: 7600, aliAmt: 7600, badge: '알리 Choice', badgeCls: 'pill-orange', hint: 'Choice ₩10,000+ 합배송 무료', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005009913572586.html', ali: true }] }
+            }
+          },
+          {
+            id: 't1_petg',
+            name: '튼튼 뼈대용 PETG 필라멘트 1kg (블랙)',
+            easy: '모터 발열(50°C)에도 휘지 않는 구조용 재료',
+            spec: '1.75mm 1kg · A1 mini 호환',
+            qty: '1롤',
+            variants: {
+              domestic: { unit: 15700, subtotal: 15700, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] },
+              hybrid:   { unit: 15700, subtotal: 15700, aliAmt: 0, badge: '국내 추천', badgeCls: 'pill-ok', hint: '알리 대비 ₩1,147 차이 · 모터 대기 중 A1 mini 선출력!', hintSafe: true, links: [{ t: '쿠팡 익일 ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] },
+              ali:      { unit: 14553, subtotal: 14553, aliAmt: 14553, badge: '알리 무배', badgeCls: 'pill-orange', hint: 'KINGROON Black (진공포장·습기 주의, 국내와 ₩1,147 차이)', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005004895787583.html', ali: true }] }
+            }
+          }
         ]
       }
     ]
   },
   2: {
     name: 'Tier 2 완성도 프로 (6축 초저진동 FOC)',
-    altSaveLabel: '감속기·서보 직구 병행 시',
-    altSaveItems: [{ id: 't2_gear', diff: 75000 }, { id: 't2_servo', diff: 23550 }],
+    strategyNotes: {
+      domestic: '쿠팡·엘레파츠 국내 수급 실측 기준 (6축 구동부 ₩439,380)',
+      hybrid:   '6축 구동부 알리 직구로 -₩183,680(-41.8%) 절감! · 알리분 ₩29만 → 2회 분할주문 권장',
+      ali:      '구동부·기구 알리 최대 절감 (민웰 24V 정품·제어모듈은 안전/실측 기준 국내 유지)'
+    },
     categories: [
       {
-        title: '핵심 관절 · 초저진동 6축 감속',
+        title: '핵심 관절 · 초저진동 6축 감속 (알리 절감 핵심!)',
         items: [
-          { id: 't2_foc', name: '하부 3축 초저진동 FOC 모터 (MKS SERVO42D CAN)', easy: '256마이크로스텝으로 미세 떨림·소음까지 해결', spec: 'NEMA17 + 14-bit 인코더 일체형', qty: '3개', unit: 56460, subtotal: 169380, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9437694159' }] },
-          { id: 't2_gear', name: '하부 3축 메탈 유성감속기 (42각 PC42)', easy: '어깨 출력토크 85.1kg·cm 영화급 스무딩', spec: '10:1~19:1 (직구 ~₩30,000/개)', qty: '3개', unit: 55000, subtotal: 165000, badge: '실측', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=16887528' }] },
-          { id: 't2_servo', name: '상부 손목 3축 똑똑한 모터 (STS3215 12V)', easy: '전완 롤·손목 틸트·카메라 롤 완전 6축 경량화', spec: '30kg·cm · 12-bit 인코더', qty: '3개', unit: 35000, subtotal: 105000, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9504093035' }, { t: '직구 ↗', u: 'https://www.coupang.com/vp/products/9558380081' }] },
-          { id: 't2_gt2', name: '팔꿈치 이설용 GT2 풀리·벨트 세트', easy: '팔꿈치 모터를 어깨 쪽으로 옮겨 무게중심 최적화', spec: '2GT 20T+40T + 벨트', qty: '1세트', unit: 12900, subtotal: 12900, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9774745436' }] }
+          {
+            id: 't2_foc',
+            name: '하부 3축 초저진동 FOC 모터 (MKS SERVO42D CAN MT)',
+            easy: '256마이크로스텝으로 미세 떨림·소음까지 해결',
+            spec: 'NEMA17 모터+14-bit 인코더 일체형',
+            qty: '3개',
+            variants: {
+              domestic: { unit: 56460, subtotal: 169380, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9437694159' }] },
+              hybrid:   { unit: 37800, subtotal: 113400, aliAmt: 113400, badge: '알리 실측', badgeCls: 'pill-orange', hint: '옵션: SERVO42D CAN MT 필수! (₩23,200 CAN MB는 PCB 단품 · -₩55,980)', links: [{ t: '알리 무배 ↗', u: 'https://ko.aliexpress.com/item/1005010202913740.html', ali: true }] },
+              ali:      { unit: 37800, subtotal: 113400, aliAmt: 113400, badge: '알리 실측', badgeCls: 'pill-orange', hint: '옵션: SERVO42D CAN MT 필수! (₩23,200 CAN MB는 PCB 단품 · -₩55,980)', links: [{ t: '알리 무배 ↗', u: 'https://ko.aliexpress.com/item/1005010202913740.html', ali: true }] }
+            }
+          },
+          {
+            id: 't2_gear',
+            name: '하부 3축 메탈 유성감속기 (NEMA17 42각 10:1)',
+            easy: '어깨 출력토크 85.1kg·cm 영화급 스무딩',
+            spec: 'HLTNC FLE42-SW 10:1 (Input 5mm)',
+            qty: '3개',
+            variants: {
+              domestic: { unit: 55000, subtotal: 165000, aliAmt: 0, badge: '엘레파츠', badgeCls: 'pill-ok', hint: '', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=16887528' }] },
+              hybrid:   { unit: 20200, subtotal: 60600, aliAmt: 60600, badge: '알리 -63%', badgeCls: 'pill-orange', hint: '3개 이상 개당 ₩20,200 자동할인 (20:1은 ₩23,200) · -₩104,400 절감!', links: [{ t: '알리 무배 ↗', u: 'https://ko.aliexpress.com/item/1005007987401160.html', ali: true }] },
+              ali:      { unit: 20200, subtotal: 60600, aliAmt: 60600, badge: '알리 -63%', badgeCls: 'pill-orange', hint: '3개 이상 개당 ₩20,200 자동할인 (20:1은 ₩23,200) · -₩104,400 절감!', links: [{ t: '알리 무배 ↗', u: 'https://ko.aliexpress.com/item/1005007987401160.html', ali: true }] }
+            }
+          },
+          {
+            id: 't2_servo',
+            name: '상부 손목 3축 똑똑한 모터 (STS3215 12V 30kg)',
+            easy: '전완 롤·손목 틸트·카메라 롤 완전 6축 경량화',
+            spec: '30kg·cm · 12-bit 인코더',
+            qty: '3개',
+            variants: {
+              domestic: { unit: 35000, subtotal: 105000, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9504093035' }, { t: '쿠팡직구 ↗', u: 'https://www.coupang.com/vp/products/9558380081' }] },
+              hybrid:   { unit: 27233, subtotal: 81700, aliAmt: 81700, badge: '알리 실측', badgeCls: 'pill-orange', hint: '옵션: 2pcs servo(₩52,600) + Servo 1개(₩29,100) · -₩23,300', links: [{ t: '알리 무배 ↗', u: 'https://ko.aliexpress.com/item/1005008284773473.html', ali: true }] },
+              ali:      { unit: 27233, subtotal: 81700, aliAmt: 81700, badge: '알리 실측', badgeCls: 'pill-orange', hint: '옵션: 2pcs servo(₩52,600) + Servo 1개(₩29,100) · -₩23,300', links: [{ t: '알리 무배 ↗', u: 'https://ko.aliexpress.com/item/1005008284773473.html', ali: true }] }
+            }
+          },
+          {
+            id: 't2_gt2',
+            name: '팔꿈치 이설용 GT2 풀리·벨트 세트',
+            easy: '팔꿈치 모터를 어깨 쪽으로 옮겨 무게중심 최적화',
+            spec: '2GT 20T+40T + 200mm 벨트',
+            qty: '1세트',
+            variants: {
+              domestic: { unit: 12900, subtotal: 12900, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9774745436' }] },
+              hybrid:   { unit: 3820, subtotal: 3820, aliAmt: 3820, badge: '알리 Choice', badgeCls: 'pill-orange', hint: 'Choice 합배송 무배 · -₩9,080', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005008878601983.html', ali: true }] },
+              ali:      { unit: 3820, subtotal: 3820, aliAmt: 3820, badge: '알리 Choice', badgeCls: 'pill-orange', hint: 'Choice 합배송 무배 · -₩9,080', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005008878601983.html', ali: true }] }
+            }
+          }
         ]
       },
       {
         title: '미니 두뇌 · 24V 산업용 전원',
         items: [
-          { id: 't2_s3', name: '고성능 미니 두뇌 보드 (ESP32-S3 DevKitC-1)', easy: 'CAN + 직렬서보 듀얼 버스 & Wi-Fi 웹서버', spec: 'N16R8 USB-C 공식 모듈', qty: '1개', unit: 24200, subtotal: 24200, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9249635733' }] },
-          { id: 't2_can', name: 'CAN 통신 모듈 (Waveshare SN65HVD230)', easy: 'ESP32와 하부 FOC 모터 3축을 고속 CAN 연결', spec: '3.3V · ESD 보호 내장', qty: '1개', unit: 6860, subtotal: 6860, badge: '실측', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=1024348' }] },
-          { id: 't2_buck', name: '전압 강압 컨버터 4개입 (LM2596S)', easy: '24V 메인 전원을 손목용 12V·두뇌용 5V로 분리', spec: '입력 3.2~30V 가변 4개입', qty: '1팩', unit: 9170, subtotal: 9170, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9622228161' }] },
-          { id: 't2_psu24', name: '24V 10A 산업용 전원 (민웰 NDR-240-24)', easy: 'FOC 스테퍼 + 손목 6축 통합 고신뢰 전원공급기', spec: 'DC 24V 10A 240W', qty: '1개', unit: 56190, subtotal: 56190, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/4329329613' }] },
-          { id: 't2_elec', name: '비상스위치 · 콘덴서 · 직조 슬리브', easy: '24V 안전 차단 및 6축 깔끔 배선 소모품', spec: '고전류 로커스위치·보호소자', qty: '1식', unit: 12000, subtotal: 12000, badge: '추정', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%BB%A4%EC%8A%A4%EC%9C%84%EC%B9%98+2200uF' }] }
+          {
+            id: 't2_s3',
+            name: '고성능 미니 두뇌 보드 (ESP32-S3 DevKitC-1)',
+            easy: 'CAN + 직렬서보 듀얼 버스 & Wi-Fi 웹서버',
+            spec: 'N16R8 USB-C 공식 모듈',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 24200, subtotal: 24200, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9249635733' }] },
+              hybrid:   { unit: 24200, subtotal: 24200, aliAmt: 0, badge: '국내 유지', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9249635733' }] },
+              ali:      { unit: 24200, subtotal: 24200, aliAmt: 0, badge: '국내 실측', badgeCls: 'pill-ok', hint: '정품 모듈 기준 국내가 유지', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9249635733' }] }
+            }
+          },
+          {
+            id: 't2_can',
+            name: 'CAN 통신 모듈 (Waveshare SN65HVD230)',
+            easy: 'ESP32와 하부 FOC 모터 3축을 고속 CAN 연결',
+            spec: '3.3V · ESD 보호 내장',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 6860, subtotal: 6860, aliAmt: 0, badge: '엘레파츠', badgeCls: 'pill-ok', hint: '', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=1024348' }] },
+              hybrid:   { unit: 6860, subtotal: 6860, aliAmt: 0, badge: '국내 유지', badgeCls: 'pill-ok', hint: '', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=1024348' }] },
+              ali:      { unit: 6860, subtotal: 6860, aliAmt: 0, badge: '국내 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '엘레파츠 ↗', u: 'https://www.eleparts.co.kr/goods/view?no=1024348' }] }
+            }
+          },
+          {
+            id: 't2_buck',
+            name: '전압 강압 컨버터 4개입 (LM2596S)',
+            easy: '24V 메인 전원을 손목용 12V·두뇌용 5V로 분리',
+            spec: '입력 3.2~30V 가변 4개입',
+            qty: '1팩',
+            variants: {
+              domestic: { unit: 9170, subtotal: 9170, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9622228161' }] },
+              hybrid:   { unit: 9170, subtotal: 9170, aliAmt: 0, badge: '국내 유지', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9622228161' }] },
+              ali:      { unit: 9170, subtotal: 9170, aliAmt: 0, badge: '국내 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/9622228161' }] }
+            }
+          },
+          {
+            id: 't2_psu24',
+            name: '24V 10A 산업용 전원 (민웰 NDR-240-24)',
+            easy: 'FOC 스테퍼 + 손목 6축 통합 고신뢰 전원공급기',
+            spec: 'DC 24V 10A 240W 정품',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 56190, subtotal: 56190, aliAmt: 0, badge: '쿠팡 정품', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/4329329613' }] },
+              hybrid:   { unit: 56190, subtotal: 56190, aliAmt: 0, badge: '국내 안전', badgeCls: 'pill-ok', hint: '240W 고전류 안전 위해 정품 국내 구매 유지', hintSafe: true, links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/4329329613' }] },
+              ali:      { unit: 56190, subtotal: 56190, aliAmt: 0, badge: '국내 안전', badgeCls: 'pill-ok', hint: '240W 고전류 안전 위해 정품 국내 구매 유지', hintSafe: true, links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/4329329613' }] }
+            }
+          },
+          {
+            id: 't2_elec',
+            name: '비상스위치 · 콘덴서 · 직조 슬리브',
+            easy: '24V 안전 차단 및 6축 깔끔 배선 소모품',
+            spec: '고전류 로커스위치·보호소자',
+            qty: '1식',
+            variants: {
+              domestic: { unit: 12000, subtotal: 12000, aliAmt: 0, badge: '추정', badgeCls: 'pill-warn', hint: '', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%BB%A4%EC%8A%A4%EC%9C%84%EC%B9%98+2200uF' }] },
+              hybrid:   { unit: 12000, subtotal: 12000, aliAmt: 0, badge: '추정', badgeCls: 'pill-warn', hint: '', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%BB%A4%EC%8A%A4%EC%9C%84%EC%B9%98+2200uF' }] },
+              ali:      { unit: 12000, subtotal: 12000, aliAmt: 0, badge: '추정', badgeCls: 'pill-warn', hint: '', links: [{ t: '쿠팡 검색 ↗', u: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%BB%A4%EC%8A%A4%EC%9C%84%EC%B9%98+2200uF' }] }
+            }
+          }
         ]
       },
       {
         title: '베어링 · 볼트 · 책상 고정',
         items: [
-          { id: 't2_bearing', name: '608ZZ 베어링(10개) + 대형 베이스 베어링', easy: '고하중 6축 암의 부드러운 회전·축방향 하중 분산', spec: '608ZZ(₩8,500) + 대형링(₩12,000 추정)', qty: '1식', unit: 20500, subtotal: 20500, badge: '일부추정', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/8721344567' }] },
-          { id: 't2_fast', name: 'M3 황동 인서트(100개) + M3 육각볼트(300개)', easy: 'PETG 뼈대 고강도 반복 체결용 쇠 나사 세트', spec: '인서트 ₩13,000 + 볼트 ₩7,480', qty: '1식', unit: 20480, subtotal: 20480, badge: '실측', links: [{ t: '인서트 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }, { t: '볼트 ↗', u: 'https://www.coupang.com/vp/products/9810212577' }] },
-          { id: 't2_clamp', name: '책상 고정 메탈 C-클램프', easy: '6축 확장 리치(380mm) 전복 방지 필수 고정부', spec: '최대 폭 60mm 알루미늄/스틸', qty: '1개', unit: 14200, subtotal: 14200, badge: '실측', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/7425261797' }] }
+          {
+            id: 't2_bearing',
+            name: '608ZZ 베어링(10개) + 대형 베이스 베어링',
+            easy: '고하중 6축 암의 부드러운 회전·축방향 하중 분산',
+            spec: '608ZZ + 대형링(₩12,000 추정)',
+            qty: '1식',
+            variants: {
+              domestic: { unit: 20500, subtotal: 20500, aliAmt: 0, badge: '일부추정', badgeCls: 'pill-warn', hint: '', links: [{ t: '쿠팡 608ZZ ↗', u: 'https://www.coupang.com/vp/products/8721344567' }] },
+              hybrid:   { unit: 16180, subtotal: 16180, aliAmt: 4180, badge: '알리+추정', badgeCls: 'pill-orange', hint: '알리 608ZZ(₩4,180) + 대형링(₩12,000 추정)', links: [{ t: '알리 608ZZ ↗', u: 'https://ko.aliexpress.com/item/1005005321486587.html', ali: true }] },
+              ali:      { unit: 16180, subtotal: 16180, aliAmt: 4180, badge: '알리+추정', badgeCls: 'pill-orange', hint: '알리 608ZZ(₩4,180) + 대형링(₩12,000 추정)', links: [{ t: '알리 608ZZ ↗', u: 'https://ko.aliexpress.com/item/1005005321486587.html', ali: true }] }
+            }
+          },
+          {
+            id: 't2_fast',
+            name: 'M3 황동 인서트 + M3 육각볼트(300개)',
+            easy: 'PETG 뼈대 고강도 반복 체결용 쇠 나사 세트',
+            spec: 'M3 인서트 + DIN912 M3 300pcs',
+            qty: '1식',
+            variants: {
+              domestic: { unit: 20480, subtotal: 20480, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '인서트 ₩13,000 + 볼트 ₩7,480', links: [{ t: '인서트 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }, { t: '볼트 ↗', u: 'https://www.coupang.com/vp/products/9810212577' }] },
+              hybrid:   { unit: 19370, subtotal: 19370, aliAmt: 6370, badge: '혼합 실측', badgeCls: 'pill-ok', hint: '국내 인서트 ₩13,000 + 알리 볼트 ₩6,370(M3 선택)', links: [{ t: '국내 인서트 ↗', u: 'https://www.coupang.com/vp/products/9601517431' }, { t: '알리 볼트 ↗', u: 'https://ko.aliexpress.com/item/1005007203611390.html', ali: true }] },
+              ali:      { unit: 21120, subtotal: 21120, aliAmt: 21120, badge: '알리 대용량', badgeCls: 'pill-orange', hint: '알리 인서트 480개 ₩14,750 + 볼트 ₩6,370', links: [{ t: '알리 480개 ↗', u: 'https://ko.aliexpress.com/item/1005007830491580.html', ali: true }, { t: '알리 볼트 ↗', u: 'https://ko.aliexpress.com/item/1005007203611390.html', ali: true }] }
+            }
+          },
+          {
+            id: 't2_clamp',
+            name: '책상 고정 메탈 C-클램프',
+            easy: '6축 확장 리치(380mm) 전복 방지 필수 고정부',
+            spec: '알루미늄 합금 · 1/4" 나사산',
+            qty: '1개',
+            variants: {
+              domestic: { unit: 14200, subtotal: 14200, aliAmt: 0, badge: '쿠팡 실측', badgeCls: 'pill-ok', hint: '', links: [{ t: '쿠팡 ↗', u: 'https://www.coupang.com/vp/products/7425261797' }] },
+              hybrid:   { unit: 12550, subtotal: 12550, aliAmt: 12550, badge: '알리 무배', badgeCls: 'pill-orange', hint: '', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005006494384563.html', ali: true }] },
+              ali:      { unit: 12550, subtotal: 12550, aliAmt: 12550, badge: '알리 무배', badgeCls: 'pill-orange', hint: '', links: [{ t: '알리 ↗', u: 'https://ko.aliexpress.com/item/1005006494384563.html', ali: true }] }
+            }
+          }
         ]
       },
       {
         title: '스마트폰 거치 · 필라멘트',
         items: [
-          { id: 't2_mount_fil', name: '맥세이프 1/4" 마운트 + PETG 1.5kg 환산', easy: '1초 자석 거치대(₩8,900) + 고강성 PETG(₩23,550)', spec: '마운트 실측 + 필라멘트 1.5롤 환산', qty: '1식', unit: 32450, subtotal: 32450, badge: '일부추정', links: [{ t: '마운트 ↗', u: 'https://www.coupang.com/vp/products/9417111598' }, { t: 'PETG ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] }
+          {
+            id: 't2_mount_fil',
+            name: '맥세이프 1/4" 마운트 + PETG 1.5kg 환산',
+            easy: '1초 자석 거치대 + 고강성 PETG 뼈대 재료',
+            spec: '마운트 실측 + 필라멘트 1.5롤 환산',
+            qty: '1식',
+            variants: {
+              domestic: { unit: 32450, subtotal: 32450, aliAmt: 0, badge: '일부추정', badgeCls: 'pill-warn', hint: '쿠팡 마운트 ₩8,900 + PETG 1.5kg ₩23,550', links: [{ t: '마운트 ↗', u: 'https://www.coupang.com/vp/products/9417111598' }, { t: 'PETG ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] },
+              hybrid:   { unit: 31150, subtotal: 31150, aliAmt: 7600, badge: '혼합 실측', badgeCls: 'pill-ok', hint: '알리 마운트 ₩7,600(Choice) + 국내 PETG 1.5kg ₩23,550', links: [{ t: '알리 마운트 ↗', u: 'https://ko.aliexpress.com/item/1005009913572586.html', ali: true }, { t: '국내 PETG ↗', u: 'https://www.coupang.com/vp/products/9320420246' }] },
+              ali:      { unit: 29430, subtotal: 29430, aliAmt: 29430, badge: '알리 실측', badgeCls: 'pill-orange', hint: '알리 마운트 ₩7,600 + 알리 PETG 1.5kg 환산 ₩21,830', links: [{ t: '알리 마운트 ↗', u: 'https://ko.aliexpress.com/item/1005009913572586.html', ali: true }, { t: '알리 PETG ↗', u: 'https://ko.aliexpress.com/item/1005004895787583.html', ali: true }] }
+            }
+          }
         ]
       }
     ]
@@ -1484,16 +2012,63 @@ const BOM_DATA = {
 };
 
 const BOM_KEY = 'zzarm:bom:v1';
+const STRAT_KEY = 'zzarm:strat:v1';
 let activeTier = 1;
+let activeStrategy = 'hybrid';
 let bomState = {};
 try { bomState = JSON.parse(localStorage.getItem(BOM_KEY) || '{}'); } catch {}
+try {
+  const savedS = localStorage.getItem(STRAT_KEY);
+  if (savedS && STRATEGY_META[savedS]) activeStrategy = savedS;
+} catch {}
 
 function saveBomState() {
   try { localStorage.setItem(BOM_KEY, JSON.stringify(bomState)); } catch {}
 }
-function krw(n) { return '₩' + n.toLocaleString('ko-KR'); }
+function krw(n) { return '₩' + Math.round(n).toLocaleString('ko-KR'); }
+
+function getTierTotals(tierNum, strat) {
+  const items = BOM_DATA[tierNum].categories.flatMap(c => c.items);
+  let full = 0, aliFull = 0;
+  items.forEach(it => {
+    const v = it.variants[strat];
+    full += v.subtotal;
+    aliFull += v.aliAmt || 0;
+  });
+  return { full, aliFull, domFull: full - aliFull };
+}
+
+function updateStrategyCards() {
+  const domBase = getTierTotals(activeTier, 'domestic').full;
+  const hyb = getTierTotals(activeTier, 'hybrid');
+  const ali = getTierTotals(activeTier, 'ali');
+  const hybSave = domBase - hyb.full;
+  const hybPct = ((hybSave / domBase) * 100).toFixed(1);
+  const aliSave = domBase - ali.full;
+  const aliPct = ((aliSave / domBase) * 100).toFixed(1);
+
+  document.getElementById('sp-domestic').textContent = krw(domBase);
+  document.getElementById('sp-hybrid').textContent = krw(hyb.full);
+  document.getElementById('ss-hybrid').textContent = `-${krw(hybSave)} (-${hybPct}%)`;
+  document.getElementById('sp-ali').textContent = krw(ali.full);
+  document.getElementById('ss-ali').textContent = `-${krw(aliSave)} (-${aliPct}%)`;
+
+  const notes = BOM_DATA[activeTier].strategyNotes;
+  document.getElementById('sm-domestic').textContent = notes.domestic;
+  document.getElementById('sm-hybrid').textContent = notes.hybrid;
+  document.getElementById('sm-ali').textContent = notes.ali;
+  document.getElementById('sb-ali').textContent = activeTier === 1 ? '⚠️ 비KC·$150 주의' : '⚠️ $150 분할주문';
+
+  ['domestic', 'hybrid', 'ali'].forEach(k => {
+    const el = document.getElementById('strat-' + k);
+    const on = k === activeStrategy;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 
 function renderBom() {
+  updateStrategyCards();
   const tier = BOM_DATA[activeTier];
   const container = document.getElementById('bom-container');
   container.innerHTML = tier.categories.map(cat => `
@@ -1515,14 +2090,17 @@ function renderBom() {
           <tbody>
             ${cat.items.map(it => {
               const checked = !!bomState[it.id];
-              const badgeCls = it.badge === '실측' ? 'pill-ok' : 'pill-warn';
+              const v = it.variants[activeStrategy];
+              const hintHtml = v.hint
+                ? `<br><span class="sku-hint ${v.hintSafe ? 'warn-safe' : ''}">${v.hint}</span>`
+                : '';
               return `
                 <tr class="${checked ? 'is-done' : ''}" data-id="${it.id}">
                   <td><input type="checkbox" class="bom-chk" ${checked ? 'checked' : ''} onchange="toggleBomItem('${it.id}', this.checked)"></td>
-                  <td><strong>${it.name}</strong><br><span style="font-size:12.2px; color:var(--ink-3);">${it.easy}</span></td>
-                  <td>${it.spec}<br><span style="font-size:12px; color:var(--ink-3);">${it.qty} · 단가 ${krw(it.unit)}</span></td>
-                  <td class="num"><strong>${krw(it.subtotal)}</strong></td>
-                  <td><span class="pill ${badgeCls}" style="margin-right:4px;">${it.badge}</span>${it.links.map(l => `<a class="buy-btn" href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join('')}</td>
+                  <td><strong>${it.name}</strong><br><span style="font-size:12.2px; color:var(--ink-3);">${it.easy}</span>${hintHtml}</td>
+                  <td>${it.spec}<br><span style="font-size:12px; color:var(--ink-3);">${it.qty} · 단가 ${krw(v.unit)}</span></td>
+                  <td class="num"><strong>${krw(v.subtotal)}</strong></td>
+                  <td><span class="pill ${v.badgeCls}" style="margin-right:4px;">${v.badge}</span>${v.links.map(l => `<a class="buy-btn ${l.ali ? 'ali' : ''}" href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join('')}</td>
                 </tr>
               `;
             }).join('')}
@@ -1545,27 +2123,51 @@ function toggleBomItem(id, val) {
 function updateBomSummary() {
   const tier = BOM_DATA[activeTier];
   const allItems = tier.categories.flatMap(c => c.items);
-  let full = 0, doneAmt = 0, doneCnt = 0;
+  const domFull = getTierTotals(activeTier, 'domestic').full;
+  let full = 0, doneAmt = 0, doneCnt = 0, remAli = 0, remDom = 0;
   allItems.forEach(it => {
-    full += it.subtotal;
-    if (bomState[it.id]) { doneAmt += it.subtotal; doneCnt++; }
+    const v = it.variants[activeStrategy];
+    full += v.subtotal;
+    if (bomState[it.id]) {
+      doneAmt += v.subtotal;
+      doneCnt++;
+    } else {
+      remAli += v.aliAmt || 0;
+      remDom += v.subtotal - (v.aliAmt || 0);
+    }
   });
   const rem = full - doneAmt;
   const pct = Math.round((doneCnt / allItems.length) * 100);
+  const saveVsDom = domFull - full;
+  const savePct = ((saveVsDom / domFull) * 100).toFixed(1);
+
   document.getElementById('bs-rem-amt').textContent = krw(rem);
+  document.getElementById('bs-full-lbl').textContent = `전체 총예산 (${STRATEGY_META[activeStrategy].short})`;
   document.getElementById('bs-full-amt').textContent = krw(full);
+  document.getElementById('bs-full-sub').textContent = saveVsDom > 0
+    ? `국내 빠른배송 대비 -${krw(saveVsDom)} (-${savePct}%) 절감`
+    : (activeTier === 1 ? '국내 빠른배송 기준 (쿠팡직구 서보 시 ₩283,330)' : '쿠팡·엘레파츠 국내 빠른배송 실측 기준');
   document.getElementById('bs-done-amt').textContent = krw(doneAmt);
   document.getElementById('bs-prog-txt').textContent = `${doneCnt} / ${allItems.length} (${pct}%)`;
   document.getElementById('bs-prog-bar').style.width = pct + '%';
 
-  let saveDiff = 0;
-  if (activeTier === 1 && !bomState[tier.altSaveItemId]) saveDiff = tier.altSaveDiff;
-  if (activeTier === 2) {
-    tier.altSaveItems.forEach(x => { if (!bomState[x.id]) saveDiff += x.diff; });
+  const noteEl = document.getElementById('bs-alt-note');
+  if (rem === 0) {
+    noteEl.textContent = '모든 부품 준비 완료! 바로 조립 시작 가능';
+  } else if (activeStrategy === 'domestic') {
+    const hybTotal = getTierTotals(activeTier, 'hybrid').full;
+    noteEl.textContent = `가성비 혼합 전환 시 ${krw(hybTotal)} (-${krw(domFull - hybTotal)} 절감)`;
+  } else {
+    const dutyTxt = remAli <= 210000 ? '$150 면세 안전' : '$150 초과·2회 분할 권장';
+    noteEl.textContent = `남은 알리 ${krw(remAli)} (${dutyTxt}) · 국내 ${krw(remDom)}`;
   }
-  document.getElementById('bs-alt-note').textContent = saveDiff > 0
-    ? `${tier.altSaveLabel} ${krw(Math.max(0, rem - saveDiff))} (-${krw(saveDiff)})`
-    : '남은 직구 절감 대상 품목 없음';
+}
+
+function switchStrategy(s) {
+  if (!STRATEGY_META[s]) return;
+  activeStrategy = s;
+  try { localStorage.setItem(STRAT_KEY, s); } catch {}
+  renderBom();
 }
 
 function switchTier(t) {
@@ -1589,16 +2191,21 @@ async function copyRemainingBom() {
   const tier = BOM_DATA[activeTier];
   const unbought = tier.categories.flatMap(c => c.items).filter(it => !bomState[it.id]);
   if (!unbought.length) { showToast('모든 부품 구매가 완료되었습니다!'); return; }
-  const total = unbought.reduce((a, b) => a + b.subtotal, 0);
+  const total = unbought.reduce((a, b) => a + b.variants[activeStrategy].subtotal, 0);
+  const aliTotal = unbought.reduce((a, b) => a + (b.variants[activeStrategy].aliAmt || 0), 0);
   const lines = [
-    `[ZZARM 미구매 목록 · ${tier.name}]`,
-    `총 ${unbought.length}개 품목 · 합계 ${krw(total)}`,
+    `[ZZARM 미구매 목록 · ${tier.name} · ${STRATEGY_META[activeStrategy].label}]`,
+    `총 ${unbought.length}개 품목 · 합계 ${krw(total)}` + (aliTotal > 0 ? ` (알리 ${krw(aliTotal)} / 국내 ${krw(total - aliTotal)})` : ''),
     '',
-    ...unbought.map((it, i) => `${i + 1}. ${it.name} (${it.qty}) — ${krw(it.subtotal)}\n   ${it.links[0].u}`)
+    ...unbought.map((it, i) => {
+      const v = it.variants[activeStrategy];
+      const tag = v.aliAmt > 0 ? (v.aliAmt < v.subtotal ? '[혼합]' : '[알리]') : '[국내]';
+      return `${i + 1}. ${tag} ${it.name} (${it.qty}) — ${krw(v.subtotal)}\n   ${v.links.map(l => `${l.t.replace(' ↗','')}: ${l.u}`).join(' | ')}`;
+    })
   ];
   try {
     await navigator.clipboard.writeText(lines.join('\n'));
-    showToast(`미구매 ${unbought.length}개 품목을 복사했습니다.`);
+    showToast(`미구매 ${unbought.length}개 품목(${STRATEGY_META[activeStrategy].short})을 복사했습니다.`);
   } catch {
     showToast('클립보드 복사 권한을 확인해 주세요.');
   }
