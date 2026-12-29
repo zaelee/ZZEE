@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Picki Óstrich — 컵·키링 SNS 이벤트 &amp; 브랜드 마케팅 기획안</title>
+  <style>
+    :root {
+      /* Picki Ostrich Ceramic Glaze Palette */
+      --bg-canvas: #F6F4F0;        /* Warm Eggshell / WEGG Matte Base */
+      --bg-surface: #FFFFFF;       /* Pure Ceramic White */
+      --bg-inset: #EFECE5;         /* Unfired Bisque Clay */
+      --bg-obsidian: #1C1D1D;      /* Glossy BK Obsidian */
+      --bg-obsidian-soft: #282A2A; /* Elevated Dark Surface */
+
+      --ink-primary: #1C1D1D;
+      --ink-secondary: #585A56;
+      --ink-muted: #84857F;
+      --ink-inverse: #F6F4F0;
+
+      /* Glaze & Leather Accents */
+      --accent-olive: #566143;     /* Olive Leather Cord (O) */
+      --accent-olive-bg: #E9EDE2;
+      --accent-peach: #B86F5B;     /* Peach Ceramic Glaze (P) */
+      --accent-peach-bg: #F6E9E4;
+      --accent-butter: #8F7A28;    /* Butter Ceramic Glaze (다) */
+      --accent-butter-bg: #F6F0D8;
+      --accent-espresso: #5A4133;  /* Brown Leather / Espresso Ball (B) */
+      --accent-espresso-bg: #EFE9E4;
+      --accent-slate: #3F5266;
+      --accent-slate-bg: #E7EDF2;
+
+      /* Hairline ~8% opacity per borderless surface system */
+      --hairline: rgba(28, 29, 29, 0.08);
+      --hairline-strong: rgba(28, 29, 29, 0.14);
+      --control-border: rgba(28, 29, 29, 0.28);
+
+      /* Radii & Spacing */
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-pill: 999px;
+
+      --font-sans: "SUIT", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Georgia", "Times New Roman", "Batang", serif;
+      --font-mono: "Consolas", "SFMono-Regular", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      letter-spacing: -0.012em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    code {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92em;
+      background: rgba(28, 29, 29, 0.065);
+      color: var(--ink-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .card-dark code {
+      background: rgba(246, 244, 240, 0.14);
+      color: #F6F4F0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Sticky Top Navigation (Borderless Surface Blur) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 244, 240, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-doc-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-inset);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .btn-print {
+      background: var(--bg-obsidian);
+      color: var(--ink-inverse);
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.18s ease;
+    }
+    .btn-print:hover { opacity: 0.86; }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+    }
+
+    /* Section Spacing (Whitespace-driven, no heavy section rules) */
+    section.block {
+      margin-top: 72px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-olive);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: var(--ink-primary);
+    }
+
+    .section-lead {
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+
+    /* Hero Editorial Banner */
+    .hero {
+      background: var(--bg-surface);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0;
+    }
+
+    .hero-copy {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .pill-dark { background: var(--bg-obsidian); color: var(--ink-inverse); }
+    .pill-olive { background: var(--accent-olive-bg); color: var(--accent-olive); }
+    .pill-peach { background: var(--accent-peach-bg); color: var(--accent-peach); }
+    .pill-butter { background: var(--accent-butter-bg); color: var(--accent-butter); }
+    .pill-espresso { background: var(--accent-espresso-bg); color: var(--accent-espresso); }
+    .pill-slate { background: var(--accent-slate-bg); color: var(--accent-slate); }
+    .pill-neutral { background: var(--bg-inset); color: var(--ink-secondary); }
+
+    .hero h1 {
+      font-size: clamp(28px, 3.3vw, 42px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      margin: 14px 0 14px;
+    }
+
+    .hero-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--bg-canvas);
+      padding: 18px;
+      border-radius: var(--r-md);
+    }
+
+    .hero-meta-item .label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-meta-item .val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .hero-visual {
+      position: relative;
+      background: var(--bg-obsidian);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 420px;
+    }
+
+    .hero-visual-top {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-visual-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--bg-obsidian);
+    }
+
+    .hero-visual-strip figure {
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-obsidian-soft);
+      position: relative;
+    }
+
+    .hero-visual-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-visual-strip figcaption {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(28, 29, 29, 0.72);
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+    }
+
+    /* Surface Cards & Grids (Borderless luminance stepping) */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+    .grid-2 > *, .grid-3 > *, .grid-4 > *,
+    .manifesto-grid > *, .pos-layout > *, .lookbook-strip > *,
+    .hero > *, .critique-panel > * {
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .card-inset {
+      background: var(--bg-inset);
+      border-radius: var(--r-md);
+      padding: 22px;
+    }
+
+    .card-dark {
+      background: var(--bg-obsidian);
+      color: var(--ink-inverse);
+      border-radius: var(--r-lg);
+      padding: 30px;
+    }
+
+    .card-dark .muted { color: rgba(246, 244, 240, 0.72); }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border-radius: var(--r-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .kpi-num { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink-primary); line-height: 1.15; }
+    .kpi-sub { font-size: 12.5px; color: var(--ink-secondary); }
+
+    /* Interactive Tabs & Filter Controls (Accessible functional outline) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--control-border);
+      border-radius: var(--r-pill);
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+      background: var(--bg-inset);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-obsidian);
+      color: var(--ink-inverse);
+      border-color: var(--bg-obsidian);
+    }
+
+    /* 4-Round Critique Panel */
+    .critique-panel {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+    .critique-panel.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .critique-all .critique-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .critique-box {
+      border-radius: var(--r-md);
+      padding: 24px;
+    }
+    .critique-red {
+      background: var(--accent-peach-bg);
+    }
+    .critique-fix {
+      background: var(--accent-olive-bg);
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .clean-list li {
+      position: relative;
+      padding: 10px 0 10px 18px;
+      font-size: 14.5px;
+      color: var(--ink-primary);
+    }
+    .clean-list li + li {
+      border-top: 1px solid var(--hairline);
+    }
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 19px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      opacity: 0.45;
+    }
+
+    /* Inset-divider icon list (Rule 4: 56px inset divider) */
+    .icon-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .icon-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      position: relative;
+    }
+    .icon-list li + li::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: 1px;
+      background: var(--hairline);
+    }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-inset);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      color: var(--ink-primary);
+    }
+
+    /* Editorial Brand Showcase */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .lookbook-strip {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr 0.85fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .photo-card {
+      background: var(--bg-surface);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card .photo-frame {
+      background: var(--bg-inset);
+      overflow: hidden;
+    }
+
+    .photo-card .photo-caption {
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .photo-card .photo-caption strong {
+      display: block;
+      color: var(--ink-primary);
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    /* Product Catalog Cards */
+    .sku-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .sku-card {
+      background: var(--bg-surface);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease;
+    }
+    .sku-card:hover { transform: translateY(-3px); }
+    .sku-card.hidden { display: none; }
+
+    .sku-img-wrap {
+      aspect-ratio: 4 / 5;
+      background: #F4F3F1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sku-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sku-badge-float {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+    }
+
+    .sku-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .sku-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .sku-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .sku-alias {
+      font-size: 12.5px;
+      color: var(--accent-olive);
+      font-weight: 700;
+    }
+
+    .sku-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .sku-price .sale { font-size: 16.5px; font-weight: 800; color: var(--ink-primary); }
+    .sku-price .orig { font-size: 12.5px; color: var(--ink-muted); text-decoration: line-through; }
+
+    .sku-spec {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Clean Borderless Tables (Rule 5: No outer border, no vertical lines) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    table.clean-table thead th {
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    table.clean-table tbody td {
+      padding: 14px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink-primary);
+    }
+
+    table.clean-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.clean-table tbody tr:hover {
+      background: rgba(239, 236, 229, 0.45);
+    }
+
+    /* SVG Positioning Map */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .svg-box {
+      background: var(--bg-surface);
+      border-radius: var(--r-lg);
+      padding: 24px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-node {
+      cursor: pointer;
+      transition: transform 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .brand-node:hover {
+      transform: scale(1.08);
+    }
+
+    .bench-card {
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: var(--bg-inset);
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .bench-card + .bench-card { margin-top: 12px; }
+    .bench-card.active {
+      background: var(--bg-obsidian);
+      color: var(--ink-inverse);
+    }
+    .bench-card.active .bench-sub {
+      color: rgba(246, 244, 240, 0.75);
+    }
+    .bench-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+    .bench-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Copy-ready script blocks */
+    .copy-block {
+      background: var(--bg-canvas);
+      border-radius: var(--r-md);
+      padding: 20px;
+      position: relative;
+    }
+
+    .copy-block pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-primary);
+    }
+
+    .btn-copy {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--control-border);
+      border-radius: var(--r-pill);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-copy:hover { background: var(--bg-obsidian); color: #fff; border-color: var(--bg-obsidian); }
+
+    /* Budget Bar */
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--r-pill);
+      background: var(--bg-inset);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--r-pill);
+      background: var(--bg-obsidian);
+      transition: width 0.3s ease;
+    }
+
+    /* WBS & Gantt Styles */
+    .wbs-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-surface);
+      border-radius: var(--r-md);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+    }
+
+    .progress-bar-outer {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-inset);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      background: var(--accent-olive);
+      border-radius: var(--r-pill);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .wbs-table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .wbs-table th {
+      padding: 12px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: left;
+      border-bottom: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    .wbs-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: middle;
+    }
+
+    .wbs-table tr.wbs-done td.task-cell {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .wbs-table tr.hidden-row {
+      display: none;
+    }
+
+    .wbs-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-olive);
+      cursor: pointer;
+    }
+
+    .gantt-cell {
+      width: 260px;
+      min-width: 220px;
+    }
+
+    .gantt-track {
+      position: relative;
+      height: 22px;
+      background: var(--bg-canvas);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .gantt-d0-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(184, 111, 91, 0.55);
+      z-index: 2;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 4px;
+      z-index: 1;
+    }
+
+    .gantt-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Top 5 Action Cards */
+    .action-item {
+      background: var(--bg-surface);
+      border-radius: var(--r-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: background 0.16s ease;
+    }
+    .action-item + .action-item { margin-top: 12px; }
+    .action-item.checked {
+      background: var(--accent-olive-bg);
+    }
+    .action-item.checked .action-title {
+      text-decoration: line-through;
+      color: var(--accent-olive);
+    }
+    .action-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--accent-olive);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer.doc-footer {
+      margin-top: 84px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .manifesto-grid, .pos-layout { grid-template-columns: 1fr; }
+      .sku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .lookbook-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 10px 14px; gap: 10px; }
+      .brand-doc-tag { display: none; }
+      .btn-print { padding: 7px 12px; font-size: 12px; }
+      .container { padding: 20px 16px 64px; }
+      section.block { margin-top: 52px; }
+      .hero-copy { padding: 26px 20px; gap: 20px; }
+      .hero-meta-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hero-visual { min-height: 280px; }
+      .grid-2, .critique-panel.active, .critique-all .critique-panel { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .sku-grid { grid-template-columns: 1fr; }
+      .card, .card-dark { padding: 20px; }
+      .copy-block { padding-top: 48px; }
+      .progress-wrap { min-width: 0; width: 100%; }
+      .pill { white-space: normal; }
+      .bench-title { flex-wrap: wrap; }
+      .card-dark .grid-2 { grid-template-columns: 1fr; }
+      .card-dark [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+
+    /* Print / PDF Styling */
+    @media print {
+      .topbar, .tab-bar, .btn-print, .btn-copy, #wbs-filter-bar { display: none !important; }
+      body { background: #fff; color: #000; }
+      .container { max-width: 100%; padding: 0; }
+      .card, .kpi-card, .hero, .svg-box, .action-item { break-inside: avoid; box-shadow: none; }
+      .critique-panel { display: grid !important; grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+      .sku-card.hidden, .wbs-table tr.hidden-row { display: revert !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mark">
+        <img src="assets/logo.png" alt="Picki Óstrich 공식 워드마크" />
+        <span class="brand-doc-tag">SNS 이벤트 &amp; 브랜드 전략 기획안</span>
+      </a>
+      <nav class="nav-links" aria-label="섹션 이동">
+        <a href="#sec-summary">요약·4회검토</a>
+        <a href="#sec-brand">브랜드·제품</a>
+        <a href="#sec-positioning">포지셔닝</a>
+        <a href="#sec-event">SNS 이벤트</a>
+        <a href="#sec-wbs">WBS·간트</a>
+        <a href="#sec-today">Top 5 액션</a>
+      </nav>
+      <button type="button" class="btn-print" onclick="window.print()">PDF / 인쇄</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <div class="hero-copy">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-dark">Picki Óstrich</span>
+            <span class="pill pill-olive">2026.12 실조회 기반 기획</span>
+            <span class="pill pill-peach">4회 적대적 자체 검토 반영</span>
+          </div>
+          <h1>귀여운 소품에 지친 취향가들의<br />「#깐깐한도피」 SNS 캠페인 기획안</h1>
+          <p class="hero-quote">"May everything we've escaped from be blessed."</p>
+          <p class="hero-desc">
+            노셈스튜디오(nosmstudio)가 전개하는 세라믹 오브제 브랜드 <strong>Picki Óstrich(피키오스트리치)</strong>의
+            <strong>세라믹 에그 고블렛(컵)</strong>과 <strong>세라믹 트리오볼 백참(키링)</strong>을 하나의 서사
+            — <em>집 안의 도피(Indoor Escape) × 집 밖의 도피(Outdoor Escape)</em> — 로 엮어,
+            팔로워 166명·리뷰 0건의 런칭 초기 병목을 돌파하고 첫 매출·UGC·편집숍 입점 레퍼런스까지 연결하는 4주 실행 기획서입니다.
+          </p>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <div class="label">정식 브랜드 / 운영사</div>
+            <div class="val">Picki Óstrich · 노셈스튜디오</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">핵심 대상 SKU</div>
+            <div class="val">에그 고블렛 3종 · 트리오볼 백참 5종</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">실행 기간 / 권장 예산</div>
+            <div class="val">총 4주 (D-14~D+14) · 145만 원(표준)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-top" style="background:#FAF8F7;">
+          <img src="assets/editorial_3.jpg" alt="Picki Óstrich 세라믹 에그 고블렛 BK 에디토리얼 룩북" style="object-position: center 22%;" />
+        </div>
+        <div class="hero-visual-strip">
+          <figure>
+            <img src="assets/cup_set.jpg" alt="세라믹 에그 고블렛 2EA 세트와 스페클 기프트 박스" />
+            <figcaption>EGG Goblet 2EA</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/charm_lbrp.jpg" alt="세라믹 트리오볼 백참 리브르피(B)" />
+            <figcaption>Trioball Charm</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/editorial_1.jpg" alt="국내 공방 도자기 고블렛 수작업 연마 공정" />
+            <figcaption>Craft Process</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SECTION 1: EXECUTIVE SUMMARY & 4-ROUND SELF-CRITIQUE LOOP -->
+    <!-- ========================================================== -->
+    <section id="sec-summary" class="block">
+      <div class="section-kicker">01 · Executive Summary &amp; Self-Review Loop</div>
+      <h2 class="section-title">전략 한눈에 보기 &amp; 4회 자체 심층 검토 고도화</h2>
+      <p class="section-lead">
+        단순 경품 추첨 초안(v0)에서 출발해 브랜드 핏 · 소비자 행동심리 · 소규모 실행 현실성 · 구매 전환 리텐션까지
+        <strong>4차례 적대적 비평(Red-Team Critique)</strong>을 거쳐 모든 결함을 기획안과 WBS에 실질 반영했습니다.
+      </p>
+
+      <div class="grid-4" style="margin-bottom: 24px;">
+        <div class="kpi-card">
+          <span class="kpi-label">캠페인 핵심 컨셉</span>
+          <span class="kpi-num" style="font-size:21px;">#깐깐한도피 키트</span>
+          <span class="kpi-sub">집 안(고블렛) × 집 밖(백참) 10분의 미학적 도피</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">타깃 포지션 공백</span>
+          <span class="kpi-num" style="font-size:21px;">2~3만 원대 아트 오브제</span>
+          <span class="kpi-sub">에디토리얼 감도 × 합리적 데일리 가격대 점유</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">초기 병목 돌파 엔진</span>
+          <span class="kpi-num" style="font-size:21px;">프리시딩 20명 + 픽셀</span>
+          <span class="kpi-sub">166명 한계 극복 + 기설치 Meta Pixel 리타겟팅</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">4주 핵심 달성 목표 (추정*)</span>
+          <span class="kpi-num" style="font-size:21px;">팔로워 1K · 리뷰 20+</span>
+          <span class="kpi-sub">유효응모 350+ · 시크릿코드 전환 45건+</span>
+        </div>
+      </div>
+
+      <!-- Interactive 4-Round Self-Review Module -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px;">
+          <div>
+            <h3 style="margin-bottom:4px;">4회 적대적 자체 검토 → 버전업 이력 (v0 → v4 Final)</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">각 라운드를 눌러 비평 원문과 실제 기획안 수정 반영 내역을 확인하세요.</p>
+          </div>
+          <button type="button" class="tab-btn" id="btn-toggle-all-rounds" onclick="toggleAllRounds()">4라운드 한꺼번에 펼치기</button>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="자체 검토 라운드 선택">
+          <button type="button" class="tab-btn active" data-round="r1" onclick="selectRound('r1')">Round 1 · 브랜드 핏</button>
+          <button type="button" class="tab-btn" data-round="r2" onclick="selectRound('r2')">Round 2 · 행동심리·마찰</button>
+          <button type="button" class="tab-btn" data-round="r3" onclick="selectRound('r3')">Round 3 · 실행·예산·법무</button>
+          <button type="button" class="tab-btn" data-round="r4" onclick="selectRound('r4')">Round 4 · 전환·리텐션</button>
+        </div>
+
+        <div id="critique-container">
+          <!-- Round 1 -->
+          <div class="critique-panel active" data-panel="r1">
+            <div class="critique-box critique-red">
+              <div class="pill pill-peach" style="margin-bottom:12px;">Round 1 비평 · 브랜드 핏 &amp; 시장 매력도</div>
+              <h4>"아무 소품샵에나 붙여도 되는 뻔한 팔로우·친구태그 이벤트 아닌가?"</h4>
+              <ul class="clean-list">
+                <li><strong>세계관 소실:</strong> 피키오스트리치만의 독보적 자산인 <em>'깐깐한 도피(Picki Óstrich)'</em>, <em>'계획된 쓰레기를 거부하는 도자기'</em> 친필 매니페스토, 하이패션 에디토리얼 톤이 초안(v0)에 전무함.</li>
+                <li><strong>인지도 0의 함정:</strong> 팔로워 166명 상태에서 '원하는 제품명을 적으세요'라고 하면, 처음 본 유저는 <em>리브르피(B)·다피리(B)</em>가 무슨 색인지조차 몰라 이탈함.</li>
+                <li><strong>브랜드 격 훼손 위험:</strong> 하이엔드 에디토리얼 피드가 "당첨기원!! @친구1 @친구2" 댓글로 도배되면 신생 디자인 브랜드의 첫인상이 저가 경품 브랜드로 굳어짐.</li>
+              </ul>
+            </div>
+            <div class="critique-box critique-fix">
+              <div class="pill pill-olive" style="margin-bottom:12px;">v1 수정 반영 · 기획안 적용 완료</div>
+              <h4>컨셉 전면 재설계: 「#깐깐한도피 — 오늘, 무엇에서 도망치고 싶나요?」</h4>
+              <ul class="clean-list">
+                <li><strong>철학의 참여화:</strong> 브랜드 슬로건(<em>May everything we've escaped from be blessed</em>)을 그대로 질문으로 번역 — "내가 10분만 도피하고 싶은 현실"을 댓글로 공유하는 공감형 아카이브로 격상.</li>
+                <li><strong>컵×백참 서사 결합:</strong> 고블렛은 <em>집 안의 도피(Indoor Escape)</em>, 트리오볼 백참은 <em>집 밖의 도피(Outdoor Escape)</em>로 두 제품을 하나의 라이프스타일 듀오로 통합.</li>
+                <li><strong>컬러 별칭(Color Persona) 도입:</strong> 난해한 5종 백참 코드(피피피·리브르피·다다다·리브리·다피리)에 직관적 무드명(블러쉬 피치·크림 에스프레소·버터 올리브 등)을 병기해 3초 선택 가능하게 개선.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Round 2 -->
+          <div class="critique-panel" data-panel="r2">
+            <div class="critique-box critique-red">
+              <div class="pill pill-peach" style="margin-bottom:12px;">Round 2 비평 · 소비자 행동심리 &amp; 참여 마찰</div>
+              <h4>"1.5초 안에 멈추고 10초 안에 참여할까? 166명 계정을 누가 보는데?"</h4>
+              <ul class="clean-list">
+                <li><strong>작성 마찰 과다:</strong> 에디토리얼 감성을 살리겠다고 '도피하고 싶은 사연'을 길게 쓰라고 하면, 출퇴근길 릴스 시청자의 90%가 귀찮아서 이탈함.</li>
+                <li><strong>도달 모수 병목:</strong> 현재 오가닉 좋아요 10~15개(댓글 0~1개) 계정에서 단독 게시물만 올리면 이벤트 자체가 200~300명에게만 노출되고 묻힘.</li>
+                <li><strong>공유 동기 부재:</strong> 친구 태그를 기본 필수 조건으로 걸면 민폐 심리로 이탈하고, 반대로 공유 장치가 아예 없으면 바이럴 계수(K-factor)가 0에 수렴함.</li>
+              </ul>
+            </div>
+            <div class="critique-box critique-fix">
+              <div class="pill pill-olive" style="margin-bottom:12px;">v2 수정 반영 · 기획안 적용 완료</div>
+              <h4>10초 컷 2단 구조 + 1.5초 감각 훅 + 프리시딩 웨이브 결합</h4>
+              <ul class="clean-list">
+                <li><strong>2단 저마찰 참여 설계:</strong> 기본 응모(단품 경품)는 <em>팔로우 + 저장 + 이모지 선택지(A/B) + 5자 도피 키워드</em>로 10초 완료. <strong>풀키트(고블렛+백참) 당첨 트랙</strong>만 '도피 메이트 1명 태그 or 스토리 공유' 보너스로 분리해 강제성 없이 자발 확산 유도.</li>
+                <li><strong>1.5초 스크롤 스톱 훅 3종:</strong> ① 도자기 구슬 찰랑 ASMR &amp; 사각 블록 묵직한 착지음 ② <em>"먼지 타는 인형 키링 vs 닦아 쓰는 세라믹 백참"</em> 대비 ③ 공방 사포질 + 친필 매니페스토 릴스.</li>
+                <li><strong>D-5 프리시딩 웨이브:</strong> 이벤트 오픈 5일 전부터 홈카페·데스크테리어·미니멀 백꾸 마이크로 크리에이터(3K~30K) 15~20명이 순차 업로드해, 오픈 시점에 비팔로워 유입·검색 신뢰도를 동시 점화.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Round 3 -->
+          <div class="critique-panel" data-panel="r3">
+            <div class="critique-box critique-red">
+              <div class="pill pill-peach" style="margin-bottom:12px;">Round 3 비평 · 실행 현실성 · 예산 · WBS · 법적 리스크</div>
+              <h4>"1인 디자이너가 돌릴 수 있나? 자사몰 구멍과 제세공과금·파손은?"</h4>
+              <ul class="clean-list">
+                <li><strong>자사몰 치명적 누수 방치:</strong> 실조회 결과 ① 백참 소재 표기에 '도자기' 누락(<em>스테인리스, 스테인레스</em> 오타) ② 관련상품에 <em>0원 상품</em> 노출 ③ 리뷰 0건 ④ 푸터 죽은 인스타 링크 존재 — 트래픽 유입 전 미수정 시 전환율 붕괴.</li>
+                <li><strong>제세공과금 함정:</strong> 5만 원 초과 경품(2EA 세트 59,800원 / 풀키트 60,000원)은 기타소득세 22% 원천징수 및 주민번호 수집·신고 업무가 발생해 소규모 브랜드에 과도한 행정 부담.</li>
+                <li><strong>체리피커·도자기 파손·사칭 리스크:</strong> 이벤트 헌터 계정의 당첨 독점, 도자기 택배 파손 시 재발송 재고 부재, 사칭 계정 DM 피싱 대응이 누락됨.</li>
+              </ul>
+            </div>
+            <div class="critique-box critique-fix">
+              <div class="pill pill-olive" style="margin-bottom:12px;">v3 수정 반영 · 기획안 &amp; WBS 전면 보강</div>
+              <h4>Phase 0 자사몰 사전정비 신설 + 5만 원 세무 최적화 + 4중 방어 프로토콜</h4>
+              <ul class="clean-list">
+                <li><strong>WBS Phase 0 강제 편성(D-14~D-10):</strong> 광고 1원 쓰기 전 백참 소재 오타·0원 상품·푸터 링크 수정 및 시딩 1차 포토리뷰 자사몰 선등록을 최우선 게이트로 설정.</li>
+                <li><strong>경품 세무·재고 설계:</strong> 단품 경품(33,000원 / 27,000원)은 5만 원 이하 비과세(주민번호 수집 無)로 행정 제로화, 풀키트(60,000원)는 소수(2명)만 브랜드 22% 부담 또는 <em>5만 원 이하 에디션</em> 선택 옵션 제시 + 파손 대비 <strong>+15% 버퍼 재고</strong> 확보.</li>
+                <li><strong>체리피커 4중 차단 &amp; 사칭 방어:</strong> 비공개·게시물 0건·헌터 계정 제외 명시, 풀키트 당첨자 UGC 인증 동의 우대, 추첨 녹화 스토리 공개, <em>개인정보 발송+14일 후 파기</em> 및 사칭 경고 고정 문구 탑재.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Round 4 -->
+          <div class="critique-panel" data-panel="r4">
+            <div class="critique-box critique-red">
+              <div class="pill pill-peach" style="margin-bottom:12px;">Round 4 추가 심층 비평 · 구매 전환 &amp; 리텐션 연결</div>
+              <h4>"발표 다음 날 언팔 25% 쏟아지고 매출 0원으로 끝나면 무슨 소용인가?"</h4>
+              <ul class="clean-list">
+                <li><strong>97% 탈락자 방치:</strong> 경품 당첨자 10여 명만 만족하고 나머지 300+명의 관심 참여자가 빈손으로 떠나면 브랜드 호감이 구매로 전환되지 않음.</li>
+                <li><strong>기설치 Meta Pixel 방치:</strong> 자사몰 실조회 시 이미 <code>Meta Pixel (1795598881733835)</code>과 <code>ViewContent</code> 트래킹이 작동 중인데, 이를 리타겟팅에 연결하지 않으면 고관여 방문자를 모두 흘려보냄.</li>
+                <li><strong>단발성 종료 한계:</strong> 이벤트 종료 후 1주일 안에 다음 콘텐츠·커뮤니티 훅이 없으면 신규 팔로워가 빠르게 이탈하고 29CM·오늘의집 입점 자산도 쌓이지 않음.</li>
+              </ul>
+            </div>
+            <div class="critique-box critique-fix">
+              <div class="pill pill-olive" style="margin-bottom:12px;">v4 최종 고도화 · 매출 전환 &amp; 자산화 루프 완성</div>
+              <h4>미당첨자 72h 시크릿 코드 + 픽셀 리타겟팅 + 29CM 입점 포트폴리오화</h4>
+              <ul class="clean-list">
+                <li><strong>72시간 도피 구제 코드(<code>ESCAPE15</code>):</strong> 발표 직후 참여자 전원에게 15% 할인 + 한정 번들(<em>고블렛+백참 53,900원 무배</em> / <em>2EA세트+백참 74,900원 무배</em> — 기존 7만 원 무배 기준 자연 돌파!) 제공으로 첫 매출 견인.</li>
+                <li><strong>Meta Pixel 리타겟팅:</strong> D+1~D+7 기간 자사몰 조회자 대상 72h 마감 리타겟팅 릴스 광고 집중 집행(전체 광고비의 25% 배정).</li>
+                <li><strong>리뷰 0→20+ &amp; 언팔 방어 루프:</strong> 택배 동봉 <em>손글씨 도피 인증 QR 카드</em>로 자사몰 포토리뷰 적립금(3,000원) 유도 → D+3 <em>'한국인의 도피 순간 TOP 5'</em> 카드뉴스 &amp; <em>'Next 백참 컬러 투표'</em> 스토리로 팬덤 고착화 → 수집 UGC를 29CM·오늘의집 입점 제안서 룩북으로 자산화!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- SECTION 2: BRAND & PRODUCT (CUP & KEYRING) REAL AUDIT      -->
+    <!-- ========================================================== -->
+    <section id="sec-brand" class="block">
+      <div class="section-kicker">02 · Brand &amp; Product Reality Audit</div>
+      <h2 class="section-title">피키오스트리치 브랜드 &amp; 컵·키링 실조회 분석</h2>
+      <p class="section-lead">
+        공식 자사몰(<code>pickiostrich.com</code>) 및 공식 인스타그램(<code>@pickiostrich</code>), 주요 편집숍·포털 실조회(2026.12.29 기준)를 통해
+        확인된 100% 실제 브랜드 철학, 전 품목 8 SKU 스펙, 그리고 반드시 고쳐야 할 운영 누수를 정리했습니다.
+      </p>
+
+      <!-- Brand Identity & Manifesto -->
+      <div class="manifesto-grid">
+        <div class="card">
+          <div class="pill pill-dark" style="margin-bottom:12px;">브랜드 정체성 · Brand Essence</div>
+          <h3>Picki Óstrich — "새로운 방식의 깐깐한 도피"</h3>
+          <p style="font-size:14.5px; color:var(--ink-secondary); margin:0 0 18px;">
+            영문 표기는 <strong>Picki Óstrich</strong>(노셈스튜디오 · 대표 디자이너 노수민, 서울 마포구 합정·망원 기반)입니다.
+            서양 문화에서 현실 도피를 은유하는 타조(<em>Ostrich</em>)를 부정적 회피가 아닌 <strong>"새로운 염원의 시작"</strong>으로 재해석해,
+            대량 공산품 대신 정교한 조형 과정을 거친 국내 제작 도자기 오브제로 일상의 미학을 제안합니다.
+          </p>
+          <ul class="icon-list">
+            <li>
+              <div class="icon-badge">01</div>
+              <div>
+                <h4 style="margin:0 0 3px;">핵심 철학 — 반(反) '계획된 쓰레기' 지속가능 세라믹</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">디자이너 친필 매니페스토(2026.12): <em>"디자인은 계획된 쓰레기를 만드는 일이라는 말에 맞서, 잘 쓰인 이후 잘 돌아갈 수 있는 무언가"</em> — 플라스틱·봉제 인형과 대척점에 선 흙(도자기)의 가치.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon-badge">02</div>
+              <div>
+                <h4 style="margin:0 0 3px;">조형 언어 — 유기적 곡선(Egg/Ball) × 절제된 직선(Block/Strap)</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">둥근 타조알 몸체에 각진 사각 블록 받침을 얹은 고블렛, 매끄러운 도자기 볼 3개에 정사각 비례 가죽끈과 각인 스테인리스 링을 조합한 백참이 완벽한 시각적 통일감을 이룸.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon-badge">03</div>
+              <div>
+                <h4 style="margin:0 0 3px;">비주얼 아트 디렉션 — 에디토리얼 미니멀 &amp; 언박싱 강점</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">화이트 린넨·모노크롬 실루엣·블리치드 브로우 모델 등 하이패션 룩북 감도 보유. 2EA 세트의 <strong>스페클 블랙 리본 기프트 박스</strong>는 별도 포장 없이도 즉시 선물·언박싱 릴스 소재로 완성도 최상.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame" style="background:#fff; padding:14px; flex:1; display:flex; align-items:center;">
+            <img src="assets/editorial_2.jpg" alt="2026.12 피키오스트리치 디자이너 친필 매니페스토" style="border-radius:10px;" />
+          </div>
+          <div class="photo-caption">
+            <strong>디자이너 친필 매니페스토 (2026.12 · 공식 컬렉션 실물)</strong>
+            "지금은 잘 쓰인 이후, 잘 돌아갈 수 있는 무언가를 만들고 싶습니다." — 이벤트 스토리텔링 릴스에서 가장 높은 저장(Save)을 이끌 핵심 진정성 에셋.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Editorial Asset Strip -->
+      <div class="lookbook-strip">
+        <div class="photo-card">
+          <div class="photo-frame" style="aspect-ratio:16/10;">
+            <img src="assets/hero_banner_1.jpg" alt="세라믹 에그 고블렛 WEGG 흑백 실루엣 에디토리얼" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div class="photo-caption">
+            <strong>에디토리얼 톤앤매너</strong>
+            귀여운 홈카페 소품이 아닌 '취향과 응시의 오브제' 무드.
+          </div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-frame" style="aspect-ratio:16/10;">
+            <img src="assets/cup_wegg_detail.jpg" alt="세라믹 에그 고블렛 정면 및 상단 구조" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div class="photo-caption">
+            <strong>고블렛 조형 디테일</strong>
+            원형 300mL 바디 + 사각 블록 받침(67mm)의 건축적 비례.
+          </div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-frame" style="aspect-ratio:16/10;">
+            <img src="assets/charm_ppp_detail.jpg" alt="트리오볼 백참 스테인리스 카라비너 로고 각인" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div class="photo-caption">
+            <strong>백참 하드웨어 마감</strong>
+            <code>picki óstrich</code> 레이저 각인 스테인리스 원형 링(45mm).
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Real Product Catalog (8 SKUs) -->
+      <div style="margin-top: 36px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:21px; font-weight:800; margin:0 0 4px;">실존 전 품목 8 SKU 라인업 (컵 3종 · 백참/키링 5종)</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">공식몰 실제 판매가·스펙 기준 + SNS 이벤트 초면 고객을 위한 <strong>직관적 무드 별칭</strong>을 함께 제안합니다.</p>
+          </div>
+          <div class="tab-bar" style="margin-bottom:0;" id="sku-filter-bar">
+            <button type="button" class="tab-btn active" onclick="filterSku('all', this)">전체 (8)</button>
+            <button type="button" class="tab-btn" onclick="filterSku('cup', this)">에그 고블렛 컵 (3)</button>
+            <button type="button" class="tab-btn" onclick="filterSku('charm', this)">트리오볼 백참 (5)</button>
+          </div>
+        </div>
+
+        <div class="sku-grid" id="sku-grid">
+          <!-- Cup 1 -->
+          <article class="sku-card" data-sku-cat="cup">
+            <div class="sku-img-wrap">
+              <span class="pill pill-olive sku-badge-float">Indoor · 대표컵</span>
+              <img src="assets/cup_wegg.jpg" alt="세라믹 에그 고블렛 WEGG" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Ceramic EGG Goblet</div>
+              <h4 class="sku-name">세라믹 에그 고블렛 WEGG</h4>
+              <div class="sku-alias">무드 별칭: 매트 스페클 화이트에그</div>
+              <div class="sku-price"><span class="sale">33,000원</span><span class="orig">37,000원</span></div>
+              <div class="sku-spec">도자기재(국내 제작) · 300mL · 60×95×H128mm(받침 67mm) · 자연 철점 유약 · 식기세척기 불가</div>
+            </div>
+          </article>
+
+          <!-- Cup 2 -->
+          <article class="sku-card" data-sku-cat="cup">
+            <div class="sku-img-wrap">
+              <span class="pill pill-dark sku-badge-float">Indoor · 시크</span>
+              <img src="assets/cup_bk.jpg" alt="세라믹 에그 고블렛 BK" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Ceramic EGG Goblet</div>
+              <h4 class="sku-name">세라믹 에그 고블렛 BK</h4>
+              <div class="sku-alias">무드 별칭: 글로시 옵시디언 블랙</div>
+              <div class="sku-price"><span class="sale">33,000원</span><span class="orig">37,000원</span></div>
+              <div class="sku-spec">도자기재(국내 제작) · 300mL · 60×95×H128mm · 거울 광택 블랙 유약 · 데스크·바 오브제 최적</div>
+            </div>
+          </article>
+
+          <!-- Cup 3 -->
+          <article class="sku-card" data-sku-cat="cup">
+            <div class="sku-img-wrap">
+              <span class="pill pill-peach sku-badge-float">기프트 에이스</span>
+              <img src="assets/cup_set.jpg" alt="세라믹 에그 고블렛 세트 (2EA)" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Ceramic EGG Goblet Set</div>
+              <h4 class="sku-name">세라믹 에그 고블렛 세트 (2EA)</h4>
+              <div class="sku-alias">무드 별칭: 흑백 듀오 리본 기프트</div>
+              <div class="sku-price"><span class="sale">59,800원</span><span class="orig">70,000원</span></div>
+              <div class="sku-spec">BK/WEGG 조합 자유 선택(개당 29,900원) · 스페클 블랙 리본 전용 박스 포함 · 집들이/신혼 선물 주력</div>
+            </div>
+          </article>
+
+          <!-- Charm 1 -->
+          <article class="sku-card" data-sku-cat="charm">
+            <div class="sku-img-wrap">
+              <span class="pill pill-peach sku-badge-float">Outdoor · 시그니처</span>
+              <img src="assets/charm_ppp.jpg" alt="세라믹 트리오볼 백참 피피피(P)" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Trioball Bag Charm</div>
+              <h4 class="sku-name">트리오볼 백참 피피피(P)</h4>
+              <div class="sku-alias">제안 별칭: 블러쉬 피치 올톤</div>
+              <div class="sku-price"><span class="sale">27,000원</span><span class="orig">29,000원</span></div>
+              <div class="sku-spec">피치 세라믹 볼×3 + 피치베이지 끈 + 각인 스틸 링 · 총장 168~173mm · 무채색 가방 톤업 포인트</div>
+            </div>
+          </article>
+
+          <!-- Charm 2 -->
+          <article class="sku-card" data-sku-cat="charm">
+            <div class="sku-img-wrap">
+              <span class="pill pill-espresso sku-badge-float">Outdoor · 베스트 후보</span>
+              <img src="assets/charm_lbrp.jpg" alt="세라믹 트리오볼 백참 리브르피(B)" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Trioball Bag Charm</div>
+              <h4 class="sku-name">트리오볼 백참 리브르피(B)</h4>
+              <div class="sku-alias">제안 별칭: 크림·모카·피치 트리오</div>
+              <div class="sku-price"><span class="sale">27,000원</span><span class="orig">29,000원</span></div>
+              <div class="sku-spec">린넨크림·에스프레소·피치 볼 + 브라운 끈 · 블랙/브라운 레더백에 가장 세련된 배색 밸런스</div>
+            </div>
+          </article>
+
+          <!-- Charm 3 -->
+          <article class="sku-card" data-sku-cat="charm">
+            <div class="sku-img-wrap">
+              <span class="pill pill-butter sku-badge-float">Outdoor · 프레시</span>
+              <img src="assets/charm_ddd.jpg" alt="세라믹 트리오볼 백참 다다다(O)" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Trioball Bag Charm</div>
+              <h4 class="sku-name">트리오볼 백참 다다다(O)</h4>
+              <div class="sku-alias">제안 별칭: 버터 레몬 &amp; 올리브</div>
+              <div class="sku-price"><span class="sale">27,000원</span><span class="orig">29,000원</span></div>
+              <div class="sku-spec">버터옐로우 볼×3 + 올리브 가죽끈 · 나일론/캔버스백·데님 룩에 경쾌한 계절감 포인트</div>
+            </div>
+          </article>
+
+          <!-- Charm 4 -->
+          <article class="sku-card" data-sku-cat="charm">
+            <div class="sku-img-wrap">
+              <span class="pill pill-olive sku-badge-float">Outdoor · 유니섹스</span>
+              <img src="assets/charm_lbl.jpg" alt="세라믹 트리오볼 백참 리브리(O)" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Trioball Bag Charm</div>
+              <h4 class="sku-name">트리오볼 백참 리브리(O)</h4>
+              <div class="sku-alias">제안 별칭: 크림 에스프레소 샌드</div>
+              <div class="sku-price"><span class="sale">27,000원</span><span class="orig">29,000원</span></div>
+              <div class="sku-spec">린넨크림·브라운·린넨크림 볼 + 올리브 끈 · 성별·계절 안 타는 미니멀리스트 입문 최적 컬러</div>
+            </div>
+          </article>
+
+          <!-- Charm 5 -->
+          <article class="sku-card" data-sku-cat="charm">
+            <div class="sku-img-wrap">
+              <span class="pill pill-espresso sku-badge-float">리뉴얼 에디션</span>
+              <img src="assets/charm_dpl.jpg" alt="세라믹 트리오볼 백참 다피리(B) 리뉴얼" />
+            </div>
+            <div class="sku-body">
+              <div class="sku-cat">Trioball Bag Charm</div>
+              <h4 class="sku-name">트리오볼 백참 다피리(B) (리뉴얼)</h4>
+              <div class="sku-alias">제안 별칭: 버터·피치·크림 파스텔</div>
+              <div class="sku-price"><span class="sale">27,000원</span><span class="orig">29,000원</span></div>
+              <div class="sku-spec">버터·피치·린넨크림 3색 파스텔 조합 + 브라운 끈 · 부드럽고 따뜻한 톤온톤 스타일링</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Current SNS & D2C Diagnostic Audit + SWOT -->
+      <div class="grid-2" style="margin-top: 28px;">
+        <div class="card">
+          <div class="pill pill-peach" style="margin-bottom:10px;">실조회 채널 &amp; 자사몰 진단 (2026.12.29)</div>
+          <h3>이벤트 전 반드시 막아야 할 전환 누수 &amp; 숨은 자산</h3>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>진단 영역</th>
+                  <th>실조회 현황</th>
+                  <th>전략 처방</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>공식 인스타<br /><code>@pickiostrich</code></strong></td>
+                  <td>팔로워 <strong>166명</strong> · 게시물 19건(11/15~12/21) · 좋아요 평균 10~15개 · 댓글 0~1개 · <code>#Cramic</code> 오타</td>
+                  <td>오가닉 단독 진행 불가 → <strong>프리시딩 20명 + 유료 부스팅</strong> 필수 결합, 카테고리 해시태그 체계 재정비</td>
+                </tr>
+                <tr>
+                  <td><strong>브랜드 vs 카피 괴리</strong></td>
+                  <td>웹사이트는 문학적·하이패션 철학인데, 인스타 카피는 <em>"크리스마스 머스트 아이템✨"</em> 수준으로 평범</td>
+                  <td>피드 보이스를 <strong>'깐깐한 도피' 에디토리얼 톤</strong>으로 일원화(이모지 남발 중단)</td>
+                </tr>
+                <tr>
+                  <td><strong>외부 유통 채널</strong></td>
+                  <td>29CM · 오늘의집 · 무신사 · 스마트스토어 · 카카오선물하기 <strong>전부 미입점</strong> (자사몰 단독)</td>
+                  <td>자사몰 D2C 전환 집중 + 이번 이벤트 UGC를 <strong>29CM/오늘의집 입점 포트폴리오</strong>로 즉시 활용</td>
+                </tr>
+                <tr>
+                  <td><strong>자사몰 UX 누수</strong></td>
+                  <td>리뷰 <strong>0건</strong> · 백참 소재에 도자기 누락(<em>스테인리스, 스테인레스</em> 오타) · 관련상품 <strong>0원 노출</strong> · <code>@nosmstudio</code> 죽은 링크</td>
+                  <td>WBS <strong>Phase 0</strong>에서 이벤트 시작 전 100% 수정 및 시딩 리뷰 5~10건 선등록</td>
+                </tr>
+                <tr>
+                  <td><strong>숨은 기술 자산</strong></td>
+                  <td>자사몰에 <strong>Meta Pixel (<code>1795598881733835</code>)</strong> <code>ViewContent</code> 트래킹 <strong>기설치 확인!</strong></td>
+                  <td>추가 개발 없이 이벤트 유입 방문자 대상 <strong>72h 시크릿 쿠폰 리타겟팅</strong> 즉시 가동</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="pill pill-olive" style="margin-bottom:10px;">SWOT 전략 매트릭스</div>
+          <h3>강점은 뾰족하게, 초기 약점은 구조로 우회</h3>
+          <div class="grid-2" style="gap:14px; margin-top:14px;">
+            <div class="card-inset">
+              <span class="pill pill-olive" style="margin-bottom:8px;">Strength 강점</span>
+              <ul class="clean-list">
+                <li><strong>독보적 조형·철학:</strong> 사각 블록 에그 고블렛 + '깐깐한 도피' 세계관 + 친필 지속가능 매니페스토</li>
+                <li><strong>가격 경쟁력:</strong> 수작업 세라믹·에디토리얼 감도 대비 27,000~33,000원의 낮은 첫 구매 허들</li>
+                <li><strong>완성된 선물 패키지:</strong> 2EA 스페클 블랙 리본 박스의 높은 언박싱 비주얼</li>
+              </ul>
+            </div>
+            <div class="card-inset">
+              <span class="pill pill-peach" style="margin-bottom:8px;">Weakness 약점</span>
+              <ul class="clean-list">
+                <li><strong>극초기 인지도:</strong> 팔로워 166명 · 리뷰 0건 · 카카오채널 3명 · 외부 플랫폼 검색 0건</li>
+                <li><strong>네이밍 학습 장벽:</strong> <code>Picki</code> 철자 혼동(Picky 검색 이탈) 및 백참 컬러명(다피리·리브르피) 난해</li>
+                <li><strong>관리 제약:</strong> 고블렛 식세척기 불가, 도자기 백참 파손 주의 우려</li>
+              </ul>
+            </div>
+            <div class="card-inset">
+              <span class="pill pill-butter" style="margin-bottom:8px;">Opportunity 기회</span>
+              <ul class="clean-list">
+                <li><strong>'어른의 백꾸' 수요 이동:</strong> 봉제 인형 키링 피로감 → 세라믹·스틸·레더 등 미니멀 오브제 백참 부상</li>
+                <li><strong>감도형 집들이/생일 기프트:</strong> 3~6만 원대 '안 흔한 센스 선물' 시장 급성장</li>
+                <li><strong>1인 브랜드 진정성 선호:</strong> 공방 제작·디자이너 철학 릴스의 높은 저장·공유율</li>
+              </ul>
+            </div>
+            <div class="card-inset">
+              <span class="pill pill-slate" style="margin-bottom:8px;">Threat 위협</span>
+              <ul class="clean-list">
+                <li><strong>초저가 카피·공산품 범람:</strong> 알리·테무류 1만 원대 저가 고블렛/구슬 키링과의 표면 비교</li>
+                <li><strong>이벤트 체리피커 유입:</strong> 단순 추첨 시 가성비 낮은 헌터 계정 유입 후 대규모 언팔</li>
+                <li><strong>배송 파손 CS:</strong> 세라믹 2종 모두 충격 파손 시 초기 신뢰도 타격 가능</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- SECTION 3: MARKET POSITIONING MAP (SVG) & TARGET PERSONAS  -->
+    <!-- ========================================================== -->
+    <section id="sec-positioning" class="block">
+      <div class="section-kicker">03 · Market Attractiveness &amp; Positioning</div>
+      <h2 class="section-title">시장 매력도 전략 &amp; 2×2 포지셔닝 맵</h2>
+      <p class="section-lead">
+        실제 국내 컵·오브제·백참 시장의 대표 4개 브랜드(실조회 가격·팔로워 기준)와 비교했을 때,
+        피키오스트리치는 <strong>'하이패션 에디토리얼 감도 × 2~3만 원대 데일리 접근성'</strong>이라는 가장 매력적인 공백지대를 선점할 수 있습니다.
+      </p>
+
+      <div class="pos-layout">
+        <!-- SVG Positioning Map -->
+        <div class="svg-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <h3 style="margin:0; font-size:17px;">경쟁 브랜드 대비 포지셔닝 좌표 (클릭해 상세 보기)</h3>
+            <span class="pill pill-olive">공략 공백: Accessible Sculptural Escapism</span>
+          </div>
+          <svg viewBox="0 0 680 460" role="img" aria-label="피키오스트리치 및 경쟁 4개 브랜드 2x2 포지셔닝 맵">
+            <defs>
+              <radialGradient id="sweetSpot" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#566143" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#566143" stop-opacity="0.02" />
+              </radialGradient>
+            </defs>
+
+            <!-- Soft Quadrant Backgrounds -->
+            <rect x="64" y="42" width="278" height="184" rx="14" fill="#F6F4F0" />
+            <rect x="348" y="42" width="278" height="184" rx="14" fill="#F2F0EC" />
+            <rect x="64" y="232" width="278" height="184" rx="14" fill="#F2F0EC" />
+            <rect x="348" y="232" width="278" height="184" rx="14" fill="#EDF1E6" />
+
+            <!-- Target Whitespace Highlight Halo (Bottom-Right: Sculptural/Editorial + Accessible 2~3만 원대) -->
+            <ellipse cx="508" cy="316" rx="108" ry="72" fill="url(#sweetSpot)" />
+            <text x="508" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#566143">★ 황금 공백: 2~3만 원대 에디토리얼 세라믹 오브제</text>
+
+            <!-- Axes -->
+            <line x1="64" y1="229" x2="626" y2="229" stroke="#1C1D1D" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="345" y1="42" x2="345" y2="416" stroke="#1C1D1D" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4" />
+
+            <!-- Axis Titles -->
+            <text x="345" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C1D1D">▲ 하이엔드 · 소장용 오브제 (5만~30만 원대)</text>
+            <text x="345" y="446" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C1D1D">▼ 일상 접근 · 데일리 기프트 (1.8만~3.5만 원대)</text>
+            <text x="20" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#585A56" transform="rotate(-90 20 229)">◀ 친근 · 공예 · 캐릭터</text>
+            <text x="660" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#585A56" transform="rotate(90 660 229)">조형 · 에디토리얼 · 아트 ▶</text>
+
+            <!-- Quadrant Subtle Labels -->
+            <text x="80" y="64" font-size="11" font-weight="600" fill="#84857F">Q1. 프리미엄 공예 · 리미티드 팬덤</text>
+            <text x="612" y="64" text-anchor="end" font-size="11" font-weight="600" fill="#84857F">Q2. 하이엔드 아트 오브제</text>
+            <text x="80" y="404" font-size="11" font-weight="600" fill="#84857F">Q3. 대중 홈카페 · 담백한 데일리</text>
+
+            <!-- Competitor Nodes -->
+            <!-- 1. SAY TOUCHE (High Price, High Art/Wit) -->
+            <g class="brand-node" onclick="selectBench('saytouche')">
+              <circle cx="545" cy="108" r="24" fill="#3F5266" fill-opacity="0.16" />
+              <circle cx="545" cy="108" r="10" fill="#3F5266" />
+              <text x="545" y="144" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C1D1D">세이투셰 (SAY TOUCHÉ)</text>
+              <text x="545" y="160" text-anchor="middle" font-size="10.5" fill="#585A56">12.9만 · 6만~39만 원대</text>
+            </g>
+
+            <!-- 2. MONAMHEE (Mid-High Keyring Price, Character/Cute) -->
+            <g class="brand-node" onclick="selectBench('monamhee')">
+              <circle cx="176" cy="162" r="22" fill="#B86F5B" fill-opacity="0.18" />
+              <circle cx="176" cy="162" r="9.5" fill="#B86F5B" />
+              <text x="176" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C1D1D">모남희 (MNH)</text>
+              <text x="176" y="212" text-anchor="middle" font-size="10.5" fill="#585A56">10.6만 · 키링 3.2~4.6만 원</text>
+            </g>
+
+            <!-- 3. MUJAGI (Accessible Craft Ceramic) -->
+            <g class="brand-node" onclick="selectBench('mujagi')">
+              <circle cx="246" cy="292" r="20" fill="#5A4133" fill-opacity="0.16" />
+              <circle cx="246" cy="292" r="9" fill="#5A4133" />
+              <text x="246" y="324" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C1D1D">무자기 (MUJAGI)</text>
+              <text x="246" y="340" text-anchor="middle" font-size="10.5" fill="#585A56">4.5만 · 컵 2.1~2.8만 원</text>
+            </g>
+
+            <!-- 4. SAME.D (Accessible Romantic Homecafe) -->
+            <g class="brand-node" onclick="selectBench('samed')">
+              <circle cx="136" cy="316" r="20" fill="#8F7A28" fill-opacity="0.18" />
+              <circle cx="136" cy="316" r="9" fill="#8F7A28" />
+              <text x="136" y="348" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C1D1D">세임디 (Same.D)</text>
+              <text x="136" y="364" text-anchor="middle" font-size="10.5" fill="#585A56">3.9만 · 잔 1.8~2.4만 원</text>
+            </g>
+
+            <!-- HERO BRAND: Picki Ostrich -->
+            <g class="brand-node" onclick="selectBench('picki')">
+              <circle cx="508" cy="312" r="34" fill="#1C1D1D" fill-opacity="0.10" />
+              <circle cx="508" cy="312" r="15" fill="#1C1D1D" />
+              <circle cx="508" cy="312" r="5" fill="#F6F4F0" />
+              <text x="508" y="268" text-anchor="middle" font-size="14" font-weight="800" fill="#1C1D1D">Picki Óstrich</text>
+              <text x="508" y="360" text-anchor="middle" font-size="11.5" font-weight="700" fill="#566143">컵 3.3만 · 백참 2.7만 원 (D2C)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Benchmark Interactive Legend -->
+        <div class="card" style="padding:22px;">
+          <h3 style="font-size:16.5px; margin-bottom:14px;">벤치마크 4개사 실조회 비교 &amp; 차별화 포인트</h3>
+          <div id="bench-list">
+            <div class="bench-card active" data-bench="picki" onclick="selectBench('picki')">
+              <div class="bench-title">
+                <span>Picki Óstrich (자사 · 공략 포지션)</span>
+                <span class="pill pill-olive">2.7~3.3만 원</span>
+              </div>
+              <div class="bench-sub"><strong>에디토리얼 세라믹 도피 오브제.</strong> 세이투셰급의 조형 감도와 스토리텔링을 3만 원 안팎 가격으로 낮추고, 컵(집 안)+백참(집 밖)을 동일 도자기 언어로 묶는 독보적 포지션.</div>
+            </div>
+            <div class="bench-card" data-bench="monamhee" onclick="selectBench('monamhee')">
+              <div class="bench-title">
+                <span>모남희 (MNH · @mnh.kor)</span>
+                <span class="pill pill-neutral">10.6만 · 3.2~4.6만</span>
+              </div>
+              <div class="bench-sub">인형 백꾸 시장의 3~4만 원대 지불 의사를 증명. 단, 봉제 인형은 오피스·미니멀 룩에 부담 및 오염 우려 → 피키오스트리치의 <strong>'닦아 쓰는 어른의 세라믹 백참(2.7만)'</strong>이 정면 대체!</div>
+            </div>
+            <div class="bench-card" data-bench="saytouche" onclick="selectBench('saytouche')">
+              <div class="bench-title">
+                <span>세이투셰 (@say_touche)</span>
+                <span class="pill pill-neutral">12.9만 · 6~39만</span>
+              </div>
+              <div class="bench-sub">'작품과 제품의 경계' 아트 리빙 정점. 키치·맥시멀 톤 및 높은 가격 장벽 존재 → 피키오스트리치는 <strong>더 절제되고 정적인 미니멀 에디토리얼 톤</strong>과 선물 진입가로 차별화.</div>
+            </div>
+            <div class="bench-card" data-bench="mujagi" onclick="selectBench('mujagi')">
+              <div class="bench-title">
+                <span>무자기 (@mujagi_official)</span>
+                <span class="pill pill-neutral">4.5만 · 2.1~2.8만</span>
+              </div>
+              <div class="bench-sub">담백한 한국 공예 도자기의 기준(플리츠 고블렛 2.8만). 온화한 리빙·신혼 톤이 강점이나, <strong>패션 액세서리(백참)와 결합된 위트·도피 서사</strong>는 피키오스트리치만의 영역.</div>
+            </div>
+            <div class="bench-card" data-bench="samed" onclick="selectBench('samed')">
+              <div class="bench-title">
+                <span>세임디 (@same.d_official)</span>
+                <span class="pill pill-neutral">3.9만 · 1.8~2.4만</span>
+              </div>
+              <div class="bench-sub">파리지앵 로맨틱 무드·2P 선물포장으로 29CM·오늘의집 강세. 달콤하고 귀여운 일러스트 취향과 달리, <strong>시크·모노크롬·조각적 실루엣</strong> 선호층은 세임디에서 이탈해 피키오스트리치로 유입 가능.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Personas -->
+      <div class="grid-3" style="margin-top: 24px;">
+        <div class="card">
+          <div class="pill pill-dark" style="margin-bottom:10px;">Persona 1 · 핵심 구매·확산층 (50%)</div>
+          <h3>"인형 키링은 졸업한 2834 미니멀 취향가"</h3>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 14px;">브랜드 디자이너·마케터·기획자 / 서울·수도권 직장인 / 무채색·린넨·COS·르메르풍 데일리룩 선호</p>
+          <ul class="clean-list">
+            <li><strong>페인포인트:</strong> 가방에 포인트는 주고 싶은데 캐릭터 인형 키링은 유치하고 먼지가 탐. 책상 위 머그도 다 비슷해 보임.</li>
+            <li><strong>후킹 포인트:</strong> 세라믹 구슬의 맑은 찰랑임 + 각인 스틸 링 + 사각 받침 고블렛의 조각 같은 존재감.</li>
+            <li><strong>타깃 SKU:</strong> <code>BK 고블렛</code> + <code>리브리(O)</code> / <code>리브르피(B)</code></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="pill pill-peach" style="margin-bottom:10px;">Persona 2 · 객단가 견인층 (30%)</div>
+          <h3>"3~6만 원대 안 흔한 선물을 찾는 센스 기프터"</h3>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 14px;">25~33세 / 친구 집들이·생일·연인 기념일에 카카오톡 선물하기·29CM에서 늘 '남들 다 아는 브랜드 말고'를 검색</p>
+          <ul class="clean-list">
+            <li><strong>페인포인트:</strong> 이솝 핸드크림·오설록·스타벅스 머그는 성의 없어 보이고, 10만 원 이상 오브제는 부담스러움.</li>
+            <li><strong>후킹 포인트:</strong> 스페클 블랙 리본 기프트 박스(59,800원) + "현실 도피를 축복한다"는 위트 있는 선물 명분!</li>
+            <li><strong>타깃 SKU:</strong> <code>에그 고블렛 2EA 세트</code> + <code>피피피(P)</code></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="pill pill-olive" style="margin-bottom:10px;">Persona 3 · UGC·팬덤 코어층 (20%)</div>
+          <h3>"가치소비·홈카페 리추얼러"</h3>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 14px;">26~35세 / 프리랜서·1인 가구 / 아침 말차·드립커피와 데스크 기록을 인스타 릴스·스토리로 자주 아카이빙</p>
+          <ul class="clean-list">
+            <li><strong>페인포인트:</strong> 대량생산 플라스틱·트렌드 소비에 피로감을 느끼며, 오래 쓸 수 있는 작가·스튜디오 스토리를 중시.</li>
+            <li><strong>후킹 포인트:</strong> 디자이너 친필 매니페스토("잘 쓰인 이후 잘 돌아갈 수 있는 무언가") + 국내 공방 핸드메이드 사포질 스토리.</li>
+            <li><strong>타깃 SKU:</strong> <code>WEGG 고블렛</code> + <code>다다다(O)</code> / <code>다피리(B)</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Brand Voice DO vs DON'T -->
+      <div class="card" style="margin-top:24px;">
+        <div class="pill pill-espresso" style="margin-bottom:10px;">브랜드 보이스 &amp; 카피 톤앤매너 리셋 가이드</div>
+        <h3>기존 일반 소품샵 톤을 버리고 '에디토리얼 깐깐한 도피' 보이스로 통일</h3>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card-inset" style="background:var(--accent-olive-bg);">
+            <h4 style="color:var(--accent-olive);">DO · 피키오스트리치다운 언어</h4>
+            <ul class="clean-list">
+              <li><strong>절제된 위트와 여백:</strong> "현실 도피도 깐깐하게. 오늘 10분은 이 잔 뒤에 숨으세요."</li>
+              <li><strong>소재·조형 감각 언어:</strong> "털 인형 대신 흙으로 구운 구슬", "사각 블록 위에 앉은 타조알 300mL"</li>
+              <li><strong>철학적 선물 명분:</strong> "도망치고 싶은 날을 위한 가장 우아한 핑계 — May everything we've escaped from be blessed."</li>
+              <li><strong>절제된 시각 기호:</strong> 이모지는 1문단 최대 1개(<code>🥚</code> <code>⚪</code> <code>🖤</code>), <code>Picki Óstrich</code> 정식 철자 일관 유지.</li>
+            </ul>
+          </div>
+          <div class="card-inset" style="background:var(--accent-peach-bg);">
+            <h4 style="color:var(--accent-peach);">DON'T · 브랜드 격을 깎는 기존/흔한 표현</h4>
+            <ul class="clean-list">
+              <li><strong>뻔한 쇼핑몰 문구 금지:</strong> "크리스마스 머스트 아이템✨", "받는 순간 행복감 전달🕺", "스타일의 톤업!" 같은 일반 문구 지양.</li>
+              <li><strong>저가 경품 톤 금지:</strong> "초대박 공짜 이벤트!! 친구 3명 소환하고 컵 받아가세요!!" (에디토리얼 룩북과 충돌).</li>
+              <li><strong>오타·불일치 방치 금지:</strong> <code>#Cramic</code> 해시태그 오타, <code>Picky</code> 혼용(검색 유입용 해시태그 외 본문은 <code>Picki Óstrich</code> 통일).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- SECTION 4: SNS EVENT & VIRAL MARKETING CAMPAIGN PLAN       -->
+    <!-- ========================================================== -->
+    <section id="sec-event" class="block">
+      <div class="section-kicker">04 · Cup × Keyring SNS Event &amp; Viral Plan</div>
+      <h2 class="section-title">「#깐깐한도피」 SNS 이벤트 &amp; 바이럴 마케팅 실행안</h2>
+      <p class="section-lead">
+        컵(데스크·홈카페)과 키링(백꾸·외출)의 사용 맥락을 <strong>'하루 24시간의 두 가지 도피'</strong>로 연결하고,
+        10초 컷 참여 설계 · 프리시딩 웨이브 · 체리피커 방어 · Meta Pixel 리타겟팅까지 원스톱 퍼널로 설계했습니다.
+      </p>
+
+      <!-- Main Concept Banner -->
+      <div class="card-dark" style="margin-bottom:24px;">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div class="pill" style="background:rgba(246,244,240,0.14); color:#F6F4F0; margin-bottom:12px;">MAIN CAMPAIGN CONCEPT</div>
+            <h3 style="font-size:26px; line-height:1.25; margin-bottom:12px; color:#fff;">#깐깐한도피 — The Picky Escape Kit<br /><span style="font-size:16px; font-weight:400; color:rgba(246,244,240,0.75);">"오늘, 딱 10분만 도망치고 싶은 현실은 무엇인가요?"</span></h3>
+            <p class="muted" style="font-size:14.5px; margin:0;">
+              타조가 모래에 고개를 묻듯, 완벽한 하루 대신 잠시 숨 고를 <strong>나만의 작은 은신처</strong>를 고르는 캠페인입니다.
+              집 안에서는 <strong>세라믹 에그 고블렛</strong> 한 잔으로, 집 밖에서는 가방 위 <strong>세라믹 트리오볼 백참</strong>의
+              찰랑임으로 도피의 감각을 이어갑니다.
+            </p>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div style="background:var(--bg-obsidian-soft); border-radius:var(--r-md); padding:18px;">
+              <span class="pill pill-olive" style="margin-bottom:8px;">Track A · Indoor Escape</span>
+              <h4 style="margin:0 0 6px; color:#fff;">집 안의 도피 — 에그 고블렛</h4>
+              <p class="muted" style="font-size:13px; margin:0;">오후 3시 슬랙 알림, 야근 후 침대 옆, 주말 오전 드립커피. 사각 블록 위 300mL 세라믹 오브제로 공기를 바꾸는 10분.</p>
+            </div>
+            <div style="background:var(--bg-obsidian-soft); border-radius:var(--r-md); padding:18px;">
+              <span class="pill pill-peach" style="margin-bottom:8px;">Track B · Outdoor Escape</span>
+              <h4 style="margin:0 0 6px; color:#fff;">집 밖의 도피 — 트리오볼 백참</h4>
+              <p class="muted" style="font-size:13px; margin:0;">무채색 출근길, 지루한 통근 가방, 카페 테이블 위. 인형 키링 대신 도자기 구슬과 각인 스틸 링으로 챙기는 어른의 취향.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Tier Participation & Anti-Cherry-Picker -->
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="pill pill-olive" style="margin-bottom:10px;">저마찰 2단 참여 메커니즘</div>
+          <h3>10초 컷 진입 + 자발 확산 풀키트 보너스</h3>
+          <ul class="icon-list">
+            <li>
+              <div class="icon-badge" style="background:var(--accent-olive-bg); color:var(--accent-olive);">1단</div>
+              <div>
+                <h4 style="margin:0 0 4px;">기본 응모 (10초 완료 · 단품 경품 10명)</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+                  ① <code>@pickiostrich</code> 팔로우 + 이벤트 릴스 <strong>저장(Save)</strong><br />
+                  ② 댓글에 <strong>선택지(A/B) + 5자 이내 도피 키워드</strong> 남기기<br />
+                  <em>예) "A / 오후3시회의", "B / 무채색출근길"</em><br />
+                  → 추첨 10명: <strong>에그 고블렛 1EA (5명)</strong> 또는 <strong>트리오볼 백참 1EA (5명)</strong><br />
+                  <span style="color:var(--accent-olive); font-weight:700;">※ 1인당 5만 원 이하 → 제세공과금·주민번호 수집 無!</span>
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="icon-badge" style="background:var(--accent-peach-bg); color:var(--accent-peach);">2단</div>
+              <div>
+                <h4 style="margin:0 0 4px;">보너스 확산 트랙 (풀키트 특별상 2~3명)</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+                  ① 댓글에 <strong>함께 도피하고 싶은 친구 1명 태그</strong> 또는 <strong>본 게시물 스토리 공유(<code>@pickiostrich</code> 태그)</strong><br />
+                  ② 수령 후 14일 내 실사용 스토리/피드 1회 인증 동의<br />
+                  → 선정 2~3명: <strong>The Picky Escape 풀키트 (고블렛 1EA + 트리오볼 백참 1EA, 정가 60,000원 상당)</strong><br />
+                  <span style="color:var(--ink-muted);">※ 세무 간소화 필요 시 '고블렛 1EA + 브랜드 엽서·패키지(5만 원 이하)' 또는 브랜드 22% 부담 선택 가능</span>
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="pill pill-peach" style="margin-bottom:10px;">체리피커 4중 방어 &amp; 진성 팬 필터</div>
+          <h3>이벤트 헌터를 거르고 '살 사람'만 남기는 규칙</h3>
+          <ul class="clean-list">
+            <li><strong>1중 · 계정 품질 컷오프 명시:</strong> 본문 유의사항에 <em>"비공개 계정, 게시물 0건, 이벤트 리그램 전용 계정은 추첨에서 자동 제외됩니다"</em>를 명확히 고지.</li>
+            <li><strong>2중 · 저장(Save) + 맥락 키워드 필터:</strong> 단순 이모지·"참여완료!" 복붙 댓글을 제외하고, <em>도피 키워드 + A/B 선택</em>을 적은 참여자만 모수 인정(알고리즘 체류시간·저장률 동반 상승).</li>
+            <li><strong>3중 · 풀키트 UGC 하이브리드 선정:</strong> 고가 풀키트(2~3명)는 단순 랜덤이 아닌 <em>"가장 공감이 가는 도피 한 줄 + 공개 피드 톤이 브랜드와 어울리는 참여자"</em> 베스트 댓글 선정으로 2차 확산 보장.</li>
+            <li><strong>4중 · 공정성 공개 &amp; 사칭 원천 차단:</strong> 단품 10명 추첨 과정을 화면 녹화해 발표일 스토리에 24시간 공개. 당첨 DM은 오직 <code>@pickiostrich</code>에서만 발송하며 결제·링크 클릭 요구 없음을 상단 고정.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Content Mix: Reels Hooks, Carousel, Story Stickers -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="pill pill-dark" style="margin-bottom:10px;">콘텐츠 믹스 설계 (1.5초 스크롤 스톱)</div>
+        <h3>릴스 · 피드 카드뉴스 · 스토리 인터랙션 &amp; 복붙 카피 키트</h3>
+
+        <div class="grid-3" style="margin-top:16px; margin-bottom:24px;">
+          <div class="card-inset">
+            <span class="pill pill-olive" style="margin-bottom:8px;">릴스 #1 · 본 이벤트 메인 (15~20초)</span>
+            <h4>촉각·ASMR 대비 훅 (D-Day 오픈)</h4>
+            <ul class="clean-list">
+              <li><strong>0~1.5초 (훅):</strong> 가방 위 세라믹 트리오볼이 <code>찰랑-</code> 부딪히는 클로즈업 + 자막 <em>"인형 키링 졸업한 어른의 백참"</em></li>
+              <li><strong>1.5~6초:</strong> 장면 전환 — 사각 블록 에그 고블렛이 테이블에 <code>탁-</code> 놓이고 에스프레소/말차가 채워지는 컷</li>
+              <li><strong>6~13초:</strong> WEGG·BK + 백참 5종 빠른 컷 편집 + <em>"집 안의 도피 vs 집 밖의 도피"</em></li>
+              <li><strong>13~18초 (CTA):</strong> 스페클 리본 박스 클로즈업 + <em>"오늘 무엇에서 도망치고 싶나요? 댓글 남기고 도피 키트 받기"</em></li>
+            </ul>
+          </div>
+
+          <div class="card-inset">
+            <span class="pill pill-peach" style="margin-bottom:8px;">릴스 #2 · 브랜드 진정성 (D-3 티징)</span>
+            <h4>"계획된 쓰레기를 거부하는 흙"</h4>
+            <ul class="clean-list">
+              <li><strong>0~1.5초 (훅):</strong> 공방에서 생도자기 고블렛을 사포로 연마하는 손 클로즈업(<code>editorial_1</code>) + <em>"디자인은 계획된 쓰레기일까?"</em></li>
+              <li><strong>1.5~8초:</strong> 디자이너 친필 매니페스토(<code>editorial_2</code>) 스캔 연출 + <em>"잘 쓰인 이후 잘 돌아갈 수 있는 무언가"</em></li>
+              <li><strong>8~15초:</strong> 가마 소성 완성품(WEGG 철점, BK 광택, 각인 스틸 링) 교차 노출 + <em>"D-3, #깐깐한도피 키트 오픈 예고"</em></li>
+            </ul>
+          </div>
+
+          <div class="card-inset">
+            <span class="pill pill-butter" style="margin-bottom:8px;">피드 카드뉴스 &amp; 스토리 4종</span>
+            <h4>취향 선택 &amp; 알고리즘 리텐션</h4>
+            <ul class="clean-list">
+              <li><strong>카드뉴스 6장(D+2):</strong> ① 표지(도피 유형 테스트) ② 집 안 도피 WEGG vs BK ③ 집 밖 도피 5컬러 무드 매칭(직관 별칭 표기!) ④ 2EA 기프트 박스 ⑤ 10초 참여법 ⑥ 유의사항</li>
+              <li><strong>스토리 인터랙션 4종:</strong> ① <em>투표</em>(매트 WEGG vs 글로시 BK) ② <em>질문 스티커</em>("지금 도피하고 싶은 것 3글자") ③ <em>이모지 슬라이더</em>(트리오볼 최애 배색) ④ <em>카운트다운</em>(D-1 마감 &amp; 시크릿코드 오픈)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copy-ready scripts -->
+        <div class="grid-2">
+          <div class="copy-block">
+            <button type="button" class="btn-copy" onclick="copyText('copy-main-post', this)">카피 복사</button>
+            <div class="pill pill-dark" style="margin-bottom:10px;">본 이벤트 메인 피드/릴스 복붙 카피</div>
+            <pre id="copy-main-post">오늘, 딱 10분만 도망치고 싶은 현실은 무엇인가요? 🥚
+
+서양에서 타조(Óstrich)는 현실을 도피하는 사람을 뜻합니다.
+피키오스트리치는 그 도피가 새로운 취향의 시작이라 믿습니다.
+계획된 쓰레기 대신, 흙에서 구워 오래 곁에 두는 두 가지 도피 오브제.
+
+[Picki Óstrich #깐깐한도피 이벤트]
+당신의 하루를 바꿔줄 도피 키트를 선물합니다.
+
+▪ Track A. 집 안의 도피 — 세라믹 에그 고블렛 (5명)
+사각 블록 위 둥근 300mL 도자기 잔 (WEGG / BK 택1)
+
+▪ Track B. 집 밖의 도피 — 세라믹 트리오볼 백참 (5명)
+먼지 타는 인형 대신, 맑게 찰랑이는 수작업 도자기 볼 백참 (5컬러 택1)
+
+▪ Bonus Track. 완벽한 도피 풀키트 — 고블렛 + 백참 세트 (2명)
+
+[10초 참여 방법]
+1. @pickiostrich 팔로우 + 이 게시물 저장
+2. 댓글에 [A 또는 B + 5자 이내 도피 키워드] 남기기
+   예) "A / 오후3시회의", "B / 무채색출근길"
+* 보너스 풀키트 응모: 댓글에 함께 도피할 친구 1명 태그 또는 스토리 공유(@pickiostrich)
+
+▪ 기간: OO월 OO일(수) ~ OO월 OO일(금) 23:59 (10일간)
+▪ 발표: OO월 OO일(월) 스토리 및 개별 DM (오직 @pickiostrich 공식 계정 발송)
+* 비공개·게시물 0건·이벤트 전용 계정은 추첨에서 제외됩니다.
+* 참여자 전원에게 발표 직후 72시간 시크릿 혜택을 드립니다.
+
+May everything we've escaped from be blessed.
+
+#피키오스트리치 #pickiostrich #깐깐한도피 #세라믹고블렛 #에그고블렛 #세라믹백참 #도자기키링 #어른의백꾸 #미니멀백참 #데스크테리어 #홈카페컵 #집들이선물추천 #오브제컵 #노셈스튜디오</pre>
+          </div>
+
+          <div class="copy-block">
+            <button type="button" class="btn-copy" onclick="copyText('copy-seeding-dm', this)">DM 복사</button>
+            <div class="pill pill-olive" style="margin-bottom:10px;">마이크로 크리에이터 시딩 섭외 DM 템플릿</div>
+            <pre id="copy-seeding-dm">안녕하세요, OOO님!
+평소 OOO님의 [홈카페 무드 / 미니멀 백 스타일링 / 데스크 기록]을 눈여겨보고 연락드립니다.
+
+국내 공방에서 도자기로 오브제를 만드는 디자인 스튜디오
+Picki Óstrich(피키오스트리치 · @pickiostrich)입니다.
+
+"현실 도피도 깐깐하게"라는 세계관으로
+사각 블록 받침의 [세라믹 에그 고블렛]과
+인형 키링 대신 맑게 찰랑이는 [세라믹 트리오볼 백참]을 선보이고 있어요.
+
+OOO님의 담백하고 세련된 감도와 정말 잘 어울릴 것 같아,
+다가오는 #깐깐한도피 캠페인에 앞서
+[세라믹 에그 고블렛 1종 + 트리오볼 백참 1종]을 선물로 보내드리고 싶습니다.
+
+▪ 조건: 수령 후 10일 이내 릴스(15초 내외) 또는 피드 1회 + @pickiostrich 태그
+▪ 가이드: 과한 홍보 문구 없이 OOO님 일상의 '10분 도피 순간'을 자연스럽게 담아주시면 됩니다.
+▪ 선택 협의: 브랜드 공식 계정 리포스트 및 광고 2차 활용 동의 여부
+
+관심 있으시면 성함/연락처/배송지/원하시는 컬러(WEGG·BK / 백참 5종 중 택1)를 편히 남겨주세요!</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seeding Cluster Strategy -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="pill pill-slate" style="margin-bottom:10px;">시딩 · 크리에이터 협업 전략 (초기 166명 돌파 엔진)</div>
+        <h3>대형 인플루언서 1명 대신, 진성 마이크로 크리에이터 20명 (3K~30K) 분산 타격</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0 0 18px;">
+          초기 브랜드가 팔로워 10만+ 메가 인플루언서 1명에게 150만 원을 쓰면 1회 노출로 증발합니다.
+          반면 참여율 4% 이상·팔로워 3,000~30,000명 구간의 마이크로 크리에이터 20명에게 <strong>제품 협찬(또는 소액 2차 활용권 5만 원)</strong>으로
+          3개 취향 클러스터에 동시 배포하면, 인스타 탐색 탭과 해시태그 검색에 <strong>"요즘 감도 있는 사람들이 다 쓰는 브랜드"</strong>라는 사회적 증거(Social Proof)가 형성됩니다.
+        </p>
+        <div class="grid-3">
+          <div class="card-inset">
+            <span class="pill pill-olive" style="margin-bottom:8px;">Cluster 1 · 홈카페 &amp; 데스크테리어 (8명)</span>
+            <h4>에그 고블렛 WEGG / BK 집중</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin:0;">말차·아이스라떼·와인 붓는 소리 ASMR 릴스 특화. 사각 받침 조형이 돋보이는 무채색/우드 테이블 계정 선별. → <strong>자사몰 상세페이지/리뷰 2차 활용</strong>.</p>
+          </div>
+          <div class="card-inset">
+            <span class="pill pill-peach" style="margin-bottom:8px;">Cluster 2 · 미니멀 OOTD &amp; 백꾸 (8명)</span>
+            <h4>트리오볼 백참 5종 집중</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin:0;">블랙 레더백·나일론백·캔버스백에 다는 착장 릴스. "인형 키링 말고 세라믹 백참" 훅으로 2834 직장인 여성 저장률 극대화.</p>
+          </div>
+          <div class="card-inset">
+            <span class="pill pill-espresso" style="margin-bottom:8px;">Cluster 3 · 선물 큐레이션 &amp; 공간 기록 (4명)</span>
+            <h4>2EA 기프트 세트 + 백참 풀키트</h4>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin:0;">"3~6만 원대 29CM 감성 집들이·생일 선물" 큐레이션 계정. 스페클 리본 박스 언박싱으로 <strong>선물 목적 고전환 트래픽</strong> 견인.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3-Tier Budget & KPI Table -->
+      <div class="card" style="margin-bottom:24px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+          <div>
+            <div class="pill pill-butter" style="margin-bottom:8px;">예산 3티어 시뮬레이터 &amp; KPI 목표</div>
+            <h3 style="margin:0;">1인/소규모 브랜드 현실에 맞춘 실행 예산 선택</h3>
+          </div>
+          <div class="tab-bar" style="margin-bottom:0;">
+            <button type="button" class="tab-btn" data-tier="slim" onclick="selectBudget('slim', this)">Tier 1 · 슬림 (58만 원)</button>
+            <button type="button" class="tab-btn active" data-tier="standard" onclick="selectBudget('standard', this)">Tier 2 · 표준 권장 (145만 원)</button>
+            <button type="button" class="tab-btn" data-tier="scale" onclick="selectBudget('scale', this)">Tier 3 · 확장 (290만 원)</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="budget-view">
+          <!-- Budget Breakdown Dynamic -->
+          <div>
+            <div class="card-inset" style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <span style="font-size:13px; font-weight:700; color:var(--ink-secondary);" id="b-title">Tier 2 · 표준 권장안 (초기 성장 + 전환 균형)</span>
+                <span style="font-size:24px; font-weight:800;" id="b-total">1,450,000원</span>
+              </div>
+              <p style="font-size:13px; color:var(--ink-secondary); margin:6px 0 0;" id="b-note">제품 실원가 기준 추정 포함 · 현금 직접 지출(광고·배송·일부 2차권) 약 92만 원</p>
+            </div>
+            <div id="b-bars"></div>
+          </div>
+
+          <!-- KPI Projection Dynamic -->
+          <div>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>핵심 KPI 항목</th>
+                    <th>현재 실조회</th>
+                    <th>목표치 (4주)</th>
+                    <th>데이터 구분</th>
+                  </tr>
+                </thead>
+                <tbody id="kpi-tbody"></tbody>
+              </table>
+            </div>
+            <p style="font-size:12px; color:var(--ink-muted); margin:12px 0 0;">
+              * <strong>정직 고지:</strong> 현재 팔로워(166명)·리뷰(0건)·판매가(27,000~59,800원)는 2026.12.29 실조회 확정 수치이며,
+              자사몰 기존 방문자·전환율·원가율은 외부 미공개이므로 목표 KPI는 <strong>국내 초기 D2C 리빙·오브제 브랜드 메타 광고·시딩 업계 벤치마크 추정치</strong>입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Event Conversion Loop & Legal/Risk Guardrails -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="pill pill-olive" style="margin-bottom:10px;">Round 4 반영 · 종료 후 매출 전환 &amp; 리텐션 루프</div>
+          <h3>일회성 경품 잔치를 '매출 + 리뷰 + 입점'으로 전환</h3>
+          <ul class="icon-list">
+            <li>
+              <div class="icon-badge">01</div>
+              <div>
+                <h4 style="margin:0 0 3px;">미당첨자 100% 72시간 시크릿 코드 (<code>ESCAPE15</code>)</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">발표일 스토리 + 댓글 답글로 15% 할인 + 한정 번들 오픈: <strong>고블렛+백참 53,900원(무배)</strong> / <strong>2EA세트+백참 74,900원(기존 7만 원 무배 기준 자연 돌파!)</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon-badge">02</div>
+              <div>
+                <h4 style="margin:0 0 3px;">기설치 Meta Pixel (<code>1795598881733835</code>) 리타겟팅</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">이벤트 10일간 자사몰을 들른 <code>ViewContent</code> 모수를 맞춤 타깃으로 묶어, D+1~D+4 <em>"72시간 한정 도피 구제 혜택"</em> 릴스 리타겟팅 광고 집중 집행.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon-badge">03</div>
+              <div>
+                <h4 style="margin:0 0 3px;">택배 동봉 '도피 인증 QR 카드' → 자사몰 리뷰 0→20+</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">경품·시딩·구매 박스 안에 디자이너 친필 톤 엽서 + QR 동봉. 자사몰 포토리뷰 적립금 3,000원 + 인스타 태그 리포스트로 사회적 증거 축적.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon-badge">04</div>
+              <div>
+                <h4 style="margin:0 0 3px;">D+3 이탈 방어 콘텐츠 + 29CM/오늘의집 입점 연결</h4>
+                <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">D+3 <em>'한국인이 도피하고 싶은 순간 TOP 5'</em> 카드뉴스 &amp; <em>'Next 백참 컬러 투표'</em>로 언팔 방어 → 확보한 UGC 20+건을 29CM·오늘의집·카카오선물하기 입점 제안서에 첨부.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="pill pill-peach" style="margin-bottom:10px;">Round 3 반영 · 법적 · 세무 · 운영 리스크 체크리스트</div>
+          <h3>소규모 브랜드가 놓치기 쉬운 5대 사고 사전 차단</h3>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>리스크 항목</th>
+                  <th>방어 기준 및 실행 조치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>제세공과금 (22%)</strong></td>
+                  <td>소득세법상 1인 경품 가액 <strong>5만 원 이하 비과세</strong>. 단품 경품(3.3만·2.7만)은 주민번호 수집 없이 즉시 발송. 5만 원 초과 풀키트(6만 원)는 소수(2명) 브랜드 대납 또는 5만 원 이하 구성으로 조정.</td>
+                </tr>
+                <tr>
+                  <td><strong>개인정보보호법</strong></td>
+                  <td>당첨자 배송 정보는 암호화 폼(네이버/구글폼)으로 <em>성명·연락처·주소</em> 최소 항목만 수집·동의 취득 후, <strong>배송 완료 + 14일(파손 CS 종료) 뒤 영구 파기</strong> 고지 및 실행.</td>
+                </tr>
+                <tr>
+                  <td><strong>사칭 계정 DM 피싱</strong></td>
+                  <td>게시물·프로필에 <em>"당첨 안내는 @pickiostrich 공식 계정 DM 전용 · 카드정보/외부결제 링크 절대 미요구"</em> 상단 고정 + 발표 당일 스토리 1회 경고.</td>
+                </tr>
+                <tr>
+                  <td><strong>도자기 파손 &amp; 누락</strong></td>
+                  <td>경품·시딩 총 수량 외 <strong>+15% 파손 교체 버퍼 재고</strong> 확보. 이중 에어캡 + 스페클 기프트박스 낙하 테스트 사전 진행, 송장 번호 시트 대조로 발송 누락 0건 관리.</td>
+                </tr>
+                <tr>
+                  <td><strong>표시광고법 (협찬 표기)</strong></td>
+                  <td>시딩 크리에이터 및 풀키트 인증 당첨자 게시물 첫 줄에 <code>#제품제공</code> 또는 <code>#협찬</code> 명확 표기 가이드 필수 전달(공정위 추천·보증 심사지침 준수).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- SECTION 5: EXECUTION WBS & INTERACTIVE GANTT (D-14 ~ D+14) -->
+    <!-- ========================================================== -->
+    <section id="sec-wbs" class="block">
+      <div class="section-kicker">05 · Execution WBS &amp; Gantt Timeline</div>
+      <h2 class="section-title">4주 실행 WBS &amp; 간트 타임라인 (D-14 ~ D+14)</h2>
+      <p class="section-lead">
+        1인 디자이너·소규모 운영자(<code>노셈스튜디오</code>)가 4주 동안 과부하 없이 순차 완주할 수 있도록 의존성과 버퍼를 반영했습니다.
+        단계 필터와 완료 체크박스는 브라우저(<code>localStorage</code>)에 자동 저장됩니다.
+      </p>
+
+      <div class="wbs-header-bar">
+        <div class="tab-bar" style="margin-bottom:0;" id="wbs-filter-bar">
+          <button type="button" class="tab-btn active" onclick="filterWbs('all', this)">전체 (24)</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P0', this)">P0 자사몰 정비</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P1', this)">P1 기획·소재</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P2', this)">P2 프리시딩</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P3', this)">P3 티징</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P4', this)">P4 본 이벤트</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P5', this)">P5 추첨·전환</button>
+          <button type="button" class="tab-btn" onclick="filterWbs('P6', this)">P6 UGC·회고</button>
+        </div>
+
+        <div class="progress-wrap">
+          <span style="font-size:13px; font-weight:800; white-space:nowrap;" id="wbs-progress-text">0 / 24 완료 (0%)</span>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="wbs-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 18px 20px;">
+        <div class="table-wrap">
+          <table class="wbs-table" id="wbs-table">
+            <thead>
+              <tr>
+                <th style="width:36px;">완료</th>
+                <th style="width:74px;">단계</th>
+                <th>실행 태스크 &amp; 핵심 산출물</th>
+                <th style="width:92px;">담당</th>
+                <th style="width:96px;">일정</th>
+                <th class="gantt-cell">
+                  <div class="gantt-scale">
+                    <span>D-14</span>
+                    <span>D-7</span>
+                    <span style="color:var(--accent-peach); font-weight:800;">D-Day</span>
+                    <span>D+7</span>
+                    <span>D+14</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="wbs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- SECTION 6: TODAY'S TOP 5 IMMEDIATE ACTIONS                 -->
+    <!-- ========================================================== -->
+    <section id="sec-today" class="block">
+      <div class="section-kicker">06 · Immediate Action Plan</div>
+      <h2 class="section-title">오늘 바로 실행할 Top 5 액션 (2시간 컷)</h2>
+      <p class="section-lead">
+        긴 기획을 서랍에 묵히지 않고, 오늘 당장 자사몰과 인스타그램에서 2시간 안에 끝낼 수 있는 가장 수익성 높은 5가지 첫 단추입니다.
+      </p>
+
+      <div id="today-actions">
+        <label class="action-item" data-act="act1">
+          <input type="checkbox" class="action-check" onchange="toggleAction('act1', this)" />
+          <div>
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="pill pill-peach">Action 01 · 예상 20분</span>
+              <span class="pill pill-neutral">자사몰 누수 즉시 차단</span>
+            </div>
+            <div class="action-title" style="font-size:16px; font-weight:800; margin-bottom:4px;">Cafe24 관리자에서 자사몰 4대 결함 수정하기</div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+              ① 트리오볼 백참 5종 상세 소재를 <code>도자기, 스테인리스, 합성가죽끈</code>으로 정정 ② 관련상품에 뜨는 <code>Picki Óstrich 0원</code> 진열 해제
+              ③ 푸터 죽은 <code>@nosmstudio</code> 링크·오타(<code>Inspration</code>, <code>instagram.com</code> 오링크) 정리 ④ 오픈 이벤트 무료배송 기간·조건 명시.
+            </p>
+          </div>
+        </label>
+
+        <label class="action-item" data-act="act2">
+          <input type="checkbox" class="action-check" onchange="toggleAction('act2', this)" />
+          <div>
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="pill pill-olive">Action 02 · 예상 15분</span>
+              <span class="pill pill-neutral">기설치 픽셀 자산화</span>
+            </div>
+            <div class="action-title" style="font-size:16px; font-weight:800; margin-bottom:4px;">Meta 이벤트 관리자에서 픽셀(1795598881733835) 맞춤 타깃 생성</div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+              이미 설치된 픽셀로 <em>최근 30일 자사몰 방문자 / 상품조회(ViewContent) / 장바구니</em> 3개 맞춤 타깃(Custom Audience)을 오늘 미리 생성해 두어야 이벤트 기간 트래픽이 누락 없이 쌓입니다.
+            </p>
+          </div>
+        </label>
+
+        <label class="action-item" data-act="act3">
+          <input type="checkbox" class="action-check" onchange="toggleAction('act3', this)" />
+          <div>
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="pill pill-dark">Action 03 · 예상 25분</span>
+              <span class="pill pill-neutral">프로필 첫인상 리셋</span>
+            </div>
+            <div class="action-title" style="font-size:16px; font-weight:800; margin-bottom:4px;">@pickiostrich 바이오 정비 + 하이라이트 3개 &amp; 상단 고정 피드 세팅</div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+              바이오에 <em>"깐깐한 도피를 위한 세라믹 오브제 | EGG Goblet &amp; Trioball Charm"</em> 명시, 기존 <code>#Cramic</code> 해시태그 오타 수정,
+              하이라이트 3종(<code>Story</code> · <code>Goblet</code> · <code>Bag Charm</code>) 생성.
+            </p>
+          </div>
+        </label>
+
+        <label class="action-item" data-act="act4">
+          <input type="checkbox" class="action-check" onchange="toggleAction('act4', this)" />
+          <div>
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="pill pill-butter">Action 04 · 예상 40분</span>
+              <span class="pill pill-neutral">프리시딩 모수 확보</span>
+            </div>
+            <div class="action-title" style="font-size:16px; font-weight:800; margin-bottom:4px;">홈카페 · 미니멀 백꾸 · 선물 큐레이션 마이크로 크리에이터 30명 리스트업 &amp; 1차 DM 발송</div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+              팔로워 3K~30K, 최근 릴스 조회수 3,000+ 기준 30명 선별(회신율 60% 가정 시 18~20명 확정). 본 기획안의 DM 템플릿으로 오늘 1차 15명 즉시 발송.
+            </p>
+          </div>
+        </label>
+
+        <label class="action-item" data-act="act5">
+          <input type="checkbox" class="action-check" onchange="toggleAction('act5', this)" />
+          <div>
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="pill pill-espresso">Action 05 · 예상 20분</span>
+              <span class="pill pill-neutral">번들 상품 &amp; 쿠폰 세팅</span>
+            </div>
+            <div class="action-title" style="font-size:16px; font-weight:800; margin-bottom:4px;">Cafe24 이벤트 한정 번들 2종 &amp; 시크릿 쿠폰(ESCAPE15) 초안 등록</div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-secondary);">
+              ① <em>도피 듀오 번들</em>(고블렛 1EA + 백참 1EA = 53,900원 무배) ② <em>홈+외출 완성 세트</em>(2EA 세트 + 백참 1EA = 74,900원 무배) 및 72시간 한정 쿠폰 <code>ESCAPE15</code>를 비공개 상태로 사전 생성해 둡니다.
+            </p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <div><strong>Picki Óstrich (피키오스트리치)</strong> · 컵·키링 SNS 이벤트 &amp; 브랜드 포지셔닝 마케팅 기획안</div>
+      <div>실조회 기준일: 2026.12.29 · 공식몰 <code>pickiostrich.com</code> 및 <code>@pickiostrich</code> 데이터 기반</div>
+    </footer>
+  </main>
+
+  <script>
+    /* =======================================================
+       1. 4-Round Self-Review Tab & Expand-All Controller
+       ======================================================= */
+    let allRoundsExpanded = false;
+
+    function selectRound(roundId) {
+      allRoundsExpanded = false;
+      const container = document.getElementById('critique-container');
+      container.classList.remove('critique-all');
+      document.getElementById('btn-toggle-all-rounds').textContent = '4라운드 한꺼번에 펼치기';
+
+      document.querySelectorAll('[data-round]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.round === roundId);
+      });
+      document.querySelectorAll('.critique-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === roundId);
+      });
+    }
+
+    function toggleAllRounds() {
+      allRoundsExpanded = !allRoundsExpanded;
+      const container = document.getElementById('critique-container');
+      container.classList.toggle('critique-all', allRoundsExpanded);
+      document.getElementById('btn-toggle-all-rounds').textContent = allRoundsExpanded
+        ? '탭 보기로 접기'
+        : '4라운드 한꺼번에 펼치기';
+      if (!allRoundsExpanded) selectRound('r1');
+    }
+
+    /* =======================================================
+       2. Product Catalog Filter
+       ======================================================= */
+    function filterSku(cat, btnEl) {
+      document.querySelectorAll('#sku-filter-bar .tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('#sku-grid .sku-card').forEach(card => {
+        const match = (cat === 'all') || (card.dataset.skuCat === cat);
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    /* =======================================================
+       3. Positioning Map Benchmark Highlight
+       ======================================================= */
+    function selectBench(id) {
+      document.querySelectorAll('#bench-list .bench-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.bench === id);
+      });
+    }
+
+    /* =======================================================
+       4. Copy-to-Clipboard Helper
+       ======================================================= */
+    function copyText(elId, btn) {
+      const txt = document.getElementById(elId).innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = '복사 완료 ✓';
+          setTimeout(() => btn.textContent = orig, 1600);
+        });
+      }
+    }
+
+    /* =======================================================
+       5. 3-Tier Budget Simulator & KPI Table
+       ======================================================= */
+    const BUDGET_DATA = {
+      slim: {
+        title: 'Tier 1 · 슬림 실행안 (현금 지출 최소화 · 1인 자력 테스트)',
+        total: '580,000원',
+        note: '제품 원가·택배비 약 28만 원 + 메타 릴스/리타겟팅 광고 20만 원 + 패키징·엽서 10만 원',
+        items: [
+          { name: '메타 릴스 부스팅 + 픽셀 리타겟팅 광고', amt: 200000, pct: 34, color: '#1C1D1D' },
+          { name: '프리시딩 10명 (무가 제품 협찬 원가·택배)', amt: 150000, pct: 26, color: '#566143' },
+          { name: '이벤트 경품 10명 + 파손 버퍼 15% (원가·택배)', amt: 130000, pct: 22, color: '#B86F5B' },
+          { name: '손글씨 도피 인증 QR 엽서·이중 완충재 인쇄', amt: 100000, pct: 18, color: '#8F7A28' }
+        ],
+        kpis: [
+          ['인스타 팔로워', '166명 (실조회)', '450 ~ 600명', '벤치마크 추정'],
+          ['캠페인 총 도달', '미공개 (월 ~1K 추정)', '25,000 ~ 40,000회', '벤치마크 추정'],
+          ['유효 이벤트 참여', '댓글 0~1건/포스트', '120 ~ 180명', '벤치마크 추정'],
+          ['자사몰 리뷰 축적', '0건 (실조회)', '10 ~ 15건', '실행 목표'],
+          ['72h 시크릿코드 전환', '미공개', '15 ~ 25건 (매출 ~90만+)', '벤치마크 추정']
+        ]
+      },
+      standard: {
+        title: 'Tier 2 · 표준 권장안 (팔로워 1K 돌파 + 매출 전환 균형)',
+        total: '1,450,000원',
+        note: '제품 원가·택배 약 48만 원 + 현금 직접 지출(메타 광고 60만 · 시딩 2차권 25만 · 인쇄/세무 12만) 약 97만 원',
+        items: [
+          { name: '메타 광고 (본 이벤트 릴스 45만 + 픽셀 리타겟팅 15만)', amt: 600000, pct: 41, color: '#1C1D1D' },
+          { name: '프리시딩 20명 (제품 협찬 + 우수 5명 2차 활용권)', amt: 520000, pct: 36, color: '#566143' },
+          { name: '경품 12명(단품10+풀키트2) + 버퍼 15% + 세무예비', amt: 210000, pct: 15, color: '#B86F5B' },
+          { name: '도피 인증 QR 엽서 · 완충패키지 · 릴스 소품', amt: 120000, pct: 8, color: '#8F7A28' }
+        ],
+        kpis: [
+          ['인스타 팔로워', '166명 (실조회)', '900 ~ 1,300명', '벤치마크 추정'],
+          ['캠페인 총 도달', '미공개', '85,000 ~ 140,000회', '벤치마크 추정'],
+          ['유효 이벤트 참여', '댓글 0~1건/포스트', '320 ~ 500명 (저장 600+)', '벤치마크 추정'],
+          ['자사몰 리뷰 & UGC', '0건 (실조회)', '리뷰 20+ · 릴스 UGC 22건+', '실행 목표'],
+          ['72h 시크릿코드 전환', '미공개', '40 ~ 65건 (매출 ~250만+)', '벤치마크 추정']
+        ]
+      },
+      scale: {
+        title: 'Tier 3 · 확장 성장안 (29CM·오늘의집 입점 레퍼런스 동시 구축)',
+        total: '2,900,000원',
+        note: '풀퍼널 메타 광고 150만 원 + 시딩 35명(고감도 2차권 10명) + 숏폼 촬영 외주 40만 원 포함',
+        items: [
+          { name: '메타 풀퍼널 광고 (도달·저장 110만 + 픽셀 전환 40만)', amt: 1500000, pct: 52, color: '#1C1D1D' },
+          { name: '프리시딩 35명 (3개 클러스터 + 2차권 10명)', amt: 720000, pct: 25, color: '#566143' },
+          { name: '에디토리얼 숏폼 릴스 2편 전문 촬영·편집 지원', amt: 400000, pct: 14, color: '#3F5266' },
+          { name: '경품 20명 + 파손 버퍼 + 엽서·세무예비', amt: 280000, pct: 9, color: '#B86F5B' }
+        ],
+        kpis: [
+          ['인스타 팔로워', '166명 (실조회)', '2,200 ~ 3,500명', '벤치마크 추정'],
+          ['캠페인 총 도달', '미공개', '250,000 ~ 400,000회', '벤치마크 추정'],
+          ['유효 이벤트 참여', '댓글 0~1건/포스트', '800 ~ 1,200명 (저장 1.5K+)', '벤치마크 추정'],
+          ['자사몰 리뷰 & UGC', '0건 (실조회)', '리뷰 35+ · 릴스 UGC 40건+', '실행 목표'],
+          ['72h 시크릿코드 전환', '미공개', '95 ~ 140건 (매출 ~580만+)', '벤치마크 추정']
+        ]
+      }
+    };
+
+    function selectBudget(tier, btnEl) {
+      document.querySelectorAll('[data-tier]').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const d = BUDGET_DATA[tier];
+      document.getElementById('b-title').textContent = d.title;
+      document.getElementById('b-total').textContent = d.total;
+      document.getElementById('b-note').textContent = d.note;
+
+      document.getElementById('b-bars').innerHTML = d.items.map(it => `
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px; gap:8px;">
+            <span style="font-weight:700;">${it.name}</span>
+            <span style="font-weight:800; white-space:nowrap;">${(it.amt/10000).toLocaleString()}만 원 (${it.pct}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${it.pct}%; background:${it.color};"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('kpi-tbody').innerHTML = d.kpis.map(row => `
+        <tr>
+          <td><strong>${row[0]}</strong></td>
+          <td style="color:var(--ink-secondary);">${row[1]}</td>
+          <td><strong style="color:var(--accent-olive);">${row[2]}</strong></td>
+          <td><span class="pill ${row[3].includes('목표') ? 'pill-olive' : 'pill-neutral'}">${row[3]}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    /* =======================================================
+       6. WBS & Visual Gantt Chart (D-14 to D+14 = 29 days, index 0..28)
+       ======================================================= */
+    const WBS_TASKS = [
+      // P0: 자사몰 사전정비 (D-14 ~ D-10)
+      { id:'w01', phase:'P0', phaseName:'P0 자사몰', color:'#B86F5B', title:'백참 소재 오타 수정(도자기 추가) · 0원 관련상품 숨김 · 푸터 죽은 링크 정리', owner:'디자이너', days:'D-14 ~ D-13', start:0, end:2 },
+      { id:'w02', phase:'P0', phaseName:'P0 자사몰', color:'#B86F5B', title:'Meta Pixel(1795598881733835) 맞춤 타깃 3종(방문·조회·장바구니) 생성', owner:'마케팅', days:'D-14 ~ D-12', start:0, end:3 },
+      { id:'w03', phase:'P0', phaseName:'P0 자사몰', color:'#B86F5B', title:'이벤트 한정 번들 2종(53,900원/74,900원 무배) & 시크릿코드(ESCAPE15) 세팅', owner:'디자이너', days:'D-13 ~ D-11', start:1, end:4 },
+      { id:'w04', phase:'P0', phaseName:'P0 자사몰', color:'#B86F5B', title:'인스타 바이오 리셋 · 하이라이트 3종 생성 · 기존 #Cramic 오타 교정', owner:'마케팅', days:'D-12 ~ D-10', start:2, end:5 },
+
+      // P1: 기획 & 에셋 제작 (D-12 ~ D-6)
+      { id:'w05', phase:'P1', phaseName:'P1 소재', color:'#5A4133', title:'백참 5종 직관적 무드 별칭 확정 & 이벤트 경품·파손 버퍼(+15%) 재고 실사', owner:'디자이너', days:'D-12 ~ D-10', start:2, end:5 },
+      { id:'w06', phase:'P1', phaseName:'P1 소재', color:'#5A4133', title:'손글씨 톤 "도피 인증 QR 엽서" 디자인·발주 & 도자기 이중 완충 낙하 테스트', owner:'디자이너', days:'D-11 ~ D-7', start:3, end:8 },
+      { id:'w07', phase:'P1', phaseName:'P1 소재', color:'#5A4133', title:'메인 릴스 #1(ASMR 대비 훅) & 티징 릴스 #2(공방·매니페스토) 촬영·편집', owner:'콘텐츠', days:'D-10 ~ D-6', start:4, end:9 },
+      { id:'w08', phase:'P1', phaseName:'P1 소재', color:'#5A4133', title:'피드 카드뉴스 6장(도피 유형·5컬러 매칭) & 스토리 인터랙션 템플릿 4종 완성', owner:'콘텐츠', days:'D-9 ~ D-5', start:5, end:10 },
+
+      // P2: 프리시딩 웨이브 (D-11 ~ D-1)
+      { id:'w09', phase:'P2', phaseName:'P2 시딩', color:'#566143', title:'마이크로 크리에이터 30명(홈카페·백꾸·기프트, 3K~30K) 리스트업 & 1차 DM 발송', owner:'마케팅', days:'D-11 ~ D-9', start:3, end:6 },
+      { id:'w10', phase:'P2', phaseName:'P2 시딩', color:'#566143', title:'시딩 20명 확정 · 표시광고법(#제품제공) 및 2차 활용권 동의 가이드 발송', owner:'마케팅', days:'D-9 ~ D-7', start:5, end:8 },
+      { id:'w11', phase:'P2', phaseName:'P2 시딩', color:'#566143', title:'시딩 키트 20세트 일괄 출고 (QR 엽서 + 스페클 기프트 박스 완충 포장)', owner:'물류/CS', days:'D-8 ~ D-6', start:6, end:9 },
+      { id:'w12', phase:'P2', phaseName:'P2 시딩', color:'#566143', title:'프리시딩 1차 업로드 시작(D-5~) · 스토리 리포스트 & 자사몰 포토리뷰 선등록', owner:'마케팅', days:'D-5 ~ D-1', start:9, end:14 },
+
+      // P3: 티징 (D-3 ~ D-1)
+      { id:'w13', phase:'P3', phaseName:'P3 티징', color:'#8F7A28', title:'티징 릴스 #2(공방 사포질 + 친필 매니페스토) 발행 & 스토리 카운트다운 오픈', owner:'콘텐츠', days:'D-3 ~ D-2', start:11, end:13 },
+      { id:'w14', phase:'P3', phaseName:'P3 티징', color:'#8F7A28', title:'스토리 투표("매트 WEGG vs 글로시 BK") + D-1 리마인드 티저 공개', owner:'마케팅', days:'D-2 ~ D-1', start:12, end:14 },
+
+      // P4: 본 이벤트 10일 운영 (D-Day ~ D+9)
+      { id:'w15', phase:'P4', phaseName:'P4 본진행', color:'#1C1D1D', title:'[D-Day] #깐깐한도피 메인 릴스 #1 발행 · 상단 핀 고정 · 메타 부스팅 개시', owner:'전체', days:'D-Day ~ D+1', start:14, end:16 },
+      { id:'w16', phase:'P4', phaseName:'P4 본진행', color:'#1C1D1D', title:'D+2 카드뉴스 6장 발행(5컬러 별칭 가이드) & 시딩 2차 웨이브 공동작업자 연동', owner:'콘텐츠', days:'D+2 ~ D+4', start:16, end:19 },
+      { id:'w17', phase:'P4', phaseName:'P4 본진행', color:'#1C1D1D', title:'실시간 댓글 공감 대댓글 응대 · 스토리 질문 스티커 · 사칭 계정 일일 모니터링', owner:'마케팅', days:'D-Day ~ D+9', start:14, end:24 },
+      { id:'w18', phase:'P4', phaseName:'P4 본진행', color:'#1C1D1D', title:'D+6 중간 성과 점검(저장률·댓글단가) · 메타 광고 소재 위닝 컷 예산 재배분', owner:'마케팅', days:'D+5 ~ D+7', start:19, end:22 },
+      { id:'w19', phase:'P4', phaseName:'P4 본진행', color:'#1C1D1D', title:'D+8~D+9 마감 48h/24h 스토리 카운트다운 & 참여자 베스트 도피 키워드 하이라이트', owner:'콘텐츠', days:'D+8 ~ D+9', start:22, end:24 },
+
+      // P5: 추첨 · 발송 · 72h 전환 (D+10 ~ D+12)
+      { id:'w20', phase:'P5', phaseName:'P5 전환', color:'#3F5266', title:'체리피커 필터링(비공개/헌터 제외) · 추첨 화면 녹화 스토리 공개 & 당첨 DM 발송', owner:'마케팅', days:'D+10', start:24, end:25 },
+      { id:'w21', phase:'P5', phaseName:'P5 전환', color:'#3F5266', title:'참여자 전원 72h 시크릿 코드(ESCAPE15) 안내 + Meta Pixel 리타겟팅 광고 집중 가동', owner:'마케팅', days:'D+10 ~ D+12', start:24, end:27 },
+      { id:'w22', phase:'P5', phaseName:'P5 전환', color:'#3F5266', title:'당첨자 배송지 폼 취합 · 경품 12세트(QR 엽서 동봉) 송장 대조 출고 (파손 CS 대응)', owner:'물류/CS', days:'D+11 ~ D+12', start:25, end:27 },
+
+      // P6: UGC 2차 확산 · 리텐션 · 회고 (D+12 ~ D+14+)
+      { id:'w23', phase:'P6', phaseName:'P6 확산', color:'#566143', title:'언팔 방어 콘텐츠("도피 순간 TOP 5" 카드뉴스 & "Next 백참 컬러 투표" 스토리)', owner:'콘텐츠', days:'D+12 ~ D+13', start:26, end:28 },
+      { id:'w24', phase:'P6', phaseName:'P6 확산', color:'#566143', title:'당첨자 UGC 리포스트·하이라이트 저장 · 29CM/오늘의집 입점 룩북 정리 · 개인정보 파기 예약(발송+14일)', owner:'전체', days:'D+13 ~ D+14', start:27, end:29 }
+    ];
+
+    const WBS_KEY = 'picki_ostrich_wbs_v1';
+    const ACT_KEY = 'picki_ostrich_today_v1';
+
+    function loadState(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+      catch { return {}; }
+    }
+    function saveState(key, obj) {
+      try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
+    }
+
+    function renderWbs() {
+      const doneMap = loadState(WBS_KEY);
+      const tbody = document.getElementById('wbs-tbody');
+      tbody.innerHTML = WBS_TASKS.map(t => {
+        const checked = !!doneMap[t.id];
+        const leftPct = (t.start / 29 * 100).toFixed(2);
+        const widthPct = Math.max(((t.end - t.start) / 29 * 100), 3.4).toFixed(2);
+        return `
+          <tr data-phase="${t.phase}" class="${checked ? 'wbs-done' : ''}">
+            <td><input type="checkbox" class="wbs-check" ${checked ? 'checked' : ''} onchange="toggleWbs('${t.id}', this)" aria-label="${t.title}" /></td>
+            <td><span class="pill" style="background:${t.color}1F; color:${t.color};">${t.phaseName}</span></td>
+            <td class="task-cell"><strong>${t.title}</strong></td>
+            <td style="color:var(--ink-secondary); white-space:nowrap;">${t.owner}</td>
+            <td style="font-family:var(--font-mono); font-size:12px; color:var(--ink-secondary); white-space:nowrap;">${t.days}</td>
+            <td class="gantt-cell">
+              <div class="gantt-track" title="${t.days}">
+                <div class="gantt-d0-line" title="D-Day 오픈"></div>
+                <div class="gantt-bar" style="left:${leftPct}%; width:${widthPct}%; background:${t.color};"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      updateWbsProgress();
+    }
+
+    function toggleWbs(id, cb) {
+      const map = loadState(WBS_KEY);
+      map[id] = cb.checked;
+      saveState(WBS_KEY, map);
+      cb.closest('tr').classList.toggle('wbs-done', cb.checked);
+      updateWbsProgress();
+    }
+
+    function updateWbsProgress() {
+      const map = loadState(WBS_KEY);
+      const total = WBS_TASKS.length;
+      const done = WBS_TASKS.filter(t => map[t.id]).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('wbs-progress-text').textContent = `${done} / ${total} 완료 (${pct}%)`;
+      document.getElementById('wbs-progress-bar').style.width = `${pct}%`;
+    }
+
+    function filterWbs(phase, btnEl) {
+      document.querySelectorAll('#wbs-filter-bar .tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('#wbs-tbody tr').forEach(tr => {
+        const show = (phase === 'all') || (tr.dataset.phase === phase);
+        tr.classList.toggle('hidden-row', !show);
+      });
+    }
+
+    /* =======================================================
+       7. Today's Top 5 Actions Persistence
+       ======================================================= */
+    function initActions() {
+      const map = loadState(ACT_KEY);
+      document.querySelectorAll('#today-actions .action-item').forEach(item => {
+        const id = item.dataset.act;
+        const cb = item.querySelector('input[type="checkbox"]');
+        if (map[id]) {
+          cb.checked = true;
+          item.classList.add('checked');
+        }
+      });
+    }
+
+    function toggleAction(id, cb) {
+      const map = loadState(ACT_KEY);
+      map[id] = cb.checked;
+      saveState(ACT_KEY, map);
+      cb.closest('.action-item').classList.toggle('checked', cb.checked);
+    }
+
+    /* Init */
+    selectBudget('standard', document.querySelector('[data-tier="standard"]'));
+    renderWbs();
+    initActions();
+  </script>
+</body>
+</html>
