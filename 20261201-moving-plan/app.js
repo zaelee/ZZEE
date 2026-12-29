@@ -378,7 +378,7 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const PLAN_A_SYNC_VER = '2026-12-28-planA-v1';
+    const PLAN_A_SYNC_VER = '2026-12-29-planA-v2';
     const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
     state.planASyncVer = PLAN_A_SYNC_VER;
     const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);
@@ -1250,23 +1250,28 @@
     const lp = DATA.moving.layoutPlans;
     const layoutPlan = getActiveMovingLayoutPlan();
 
+    const hasPlanB = Boolean(lp?.planB);
     const layoutPlanBarHtml = lp
-      ? `<section class="moving-plan-bar" id="moving-plana" aria-label="이사 배치 플랜 전환">
+      ? `<section class="moving-plan-bar" id="moving-plana" aria-label="이사 배치 플랜 요약">
           <div class="moving-plan-copy" id="moving-planb">
-            <strong>🏠 이사 배치 플랜 A (최신 확정) / 플랜 B (기존 배치)</strong>
-            <p>${esc(layoutPlan === 'planB' ? lp.planB.summary : lp.planA.summary)}</p>
+            <strong>🏠 ${hasPlanB ? '이사 배치 플랜 A (최신 확정) / 플랜 B (기존 배치)' : esc(lp.planA.label)}</strong>
+            <p>${esc(hasPlanB && layoutPlan === 'planB' ? lp.planB.summary : lp.planA.summary)}</p>
           </div>
           <div class="moving-plan-btns">
-            <button type="button" class="is-planb ${layoutPlan === 'planA' ? 'is-active' : ''}" data-moving-layout-plan="planA">${esc(lp.planA.shortLabel)}</button>
-            <button type="button" class="${layoutPlan === 'planB' ? 'is-active' : ''}" data-moving-layout-plan="planB">${esc(lp.planB.shortLabel)}</button>
-            <a class="moving-plan-link" href="${esc(layoutPlan === 'planB' ? lp.planB.floorplanUrl : lp.planA.floorplanUrl)}">📐 실측 평면도 ↗</a>
+            ${
+              hasPlanB
+                ? `<button type="button" class="is-planb ${layoutPlan === 'planA' ? 'is-active' : ''}" data-moving-layout-plan="planA">${esc(lp.planA.shortLabel)}</button>
+                   <button type="button" class="${layoutPlan === 'planB' ? 'is-active' : ''}" data-moving-layout-plan="planB">${esc(lp.planB.shortLabel)}</button>`
+                : ''
+            }
+            <a class="moving-plan-link" href="${esc(hasPlanB && layoutPlan === 'planB' ? lp.planB.floorplanUrl : lp.planA.floorplanUrl)}">📐 실측 평면도 (플랜 A) ↗</a>
           </div>
         </section>${
-          layoutPlan !== 'planB' && lp.planA?.highlights?.length
+          (!hasPlanB || layoutPlan !== 'planB') && lp.planA?.highlights?.length
             ? `<section class="moving-planb-brief" aria-label="이사 플랜 A 확정 요약">
                 <div class="moving-planb-brief-head">
-                  <h3>★ 이사 플랜 A 확정 핵심 정리 · 2026-12-28 실측 반영</h3>
-                  <a href="./real-floorplan-layout.html?preset=planA">모듈러 평면도(플랜 A · 큰 러그 · 트루베 1200) 열기 ↗</a>
+                  <h3>★ 이사 플랜 A 최종 확정 핵심 정리 · 2026-12-29 실측 반영</h3>
+                  <a href="./real-floorplan-layout.html?preset=planA">모듈러 평면도(보니타 Q · 룸앤홈 지아 · 트루베 2000) 열기 ↗</a>
                 </div>
                 <div class="moving-planb-grid">
                   ${lp.planA.highlights
@@ -1429,8 +1434,8 @@
     const woodPlanBarHtml = DATA.moving.themePresets
       ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
           <div class="wood-plan-copy">
-            <strong>🪵 플랜 A 월넛/멀바우 확정 · 4종 원목 톤 전환</strong>
-            <p>트루베 1200 수납장 · 1600×600 책상 · 무헤드 Q 침대 · 헤즈로 접이식 4종 톤 전환 (검은나무 0건 · 패런트 202·엘라인·3곳 커튼 포함)</p>
+            <strong>🪵 플랜 A 월넛/멀바우 최종 확정</strong>
+            <p>트루베 2000 세트 · 1600×600 책상 · 몬트디자인 보니타 Q · 헤즈로 접이식 · 패런트 202 · 룸앤홈 지아 · 리앤룸 3곳 커튼</p>
           </div>
           <div class="wood-plan-btns">
             <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">★ 플랜 A · 월넛/멀바우 확정</button>
@@ -2160,12 +2165,12 @@
                     <button type="button" class="${wp === 'planB' ? 'primary' : ''}" data-moving-preset="planB" title="나무 가구 4종만 밝은 나무(무지 스타일)로 전환">☀️ 밝은나무 4종</button>
                   </div>`;
                 })()
-              : DATA.moving.layoutPlans && !isInterior
+              : DATA.moving.layoutPlans?.planB && !isInterior
                 ? (() => {
                     const lp = getActiveMovingLayoutPlan();
                     return `<div class="panel-actions" style="margin-top:10px;">
-                      <button type="button" class="${lp === 'planA' ? 'primary' : ''}" data-moving-layout-plan="planA" title="기존 배치 (큰방 침실 · 작은방 드레스룸)">🏠 플랜 A</button>
-                      <button type="button" class="${lp === 'planB' ? 'primary' : ''}" data-moving-layout-plan="planB" title="작은방 퀸침실 · 무타공 미닫이 · 건조기 랙 · 160~200cm 월넛옷장">✨ 플랜 B</button>
+                      <button type="button" class="${lp === 'planA' ? 'primary' : ''}" data-moving-layout-plan="planA">★ 플랜 A</button>
+                      <button type="button" class="${lp === 'planB' ? 'primary' : ''}" data-moving-layout-plan="planB">플랜 B</button>
                     </div>`;
                   })()
                 : ''
