@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#060a14">
-<title>KIAURA ⚡ · v11.17 모바일·PC 3D 체험 아레나 (테라·크림슨 중량 타격감 · 비관통 · LOCK/AIM)</title>
+<title>KIAURA ⚡ · v11.18 모바일·PC 3D 체험 아레나 (섀도우·볼트·아이스·가디언 4무기 타격감 개편 · 테라·크림슨)</title>
 <style>
   :root {
     --bg: #060a14;
@@ -1144,7 +1144,7 @@
 <header class="topbar">
   <div class="brand">
     <span class="brand-dot" id="brandDot"></span>
-    <span class="brand-title">KIAURA ⚡ v11.17 모바일·PC 아레나</span>
+    <span class="brand-title">KIAURA ⚡ v11.18 모바일·PC 아레나</span>
     <span class="pill pill-mag">⚔ 근거리 13 · 🎯 원거리 11</span>
   </div>
   <div class="top-controls">
@@ -1242,7 +1242,7 @@
   <section class="viewport-wrap">
     <canvas id="webglCanvas"></canvas>
     <div id="loadingOverlay">
-      <div style="font-size:16px;font-weight:900;color:#6ee7b7;">KIAURA v11.17 모바일·PC 3D 체험 아레나 초기화 중...</div>
+      <div style="font-size:16px;font-weight:900;color:#6ee7b7;">KIAURA v11.18 모바일·PC 3D 체험 아레나 초기화 중...</div>
       <div style="font-size:12px;color:#94a3b8;">60×44m 훈련장 · 어태커8/브루저5/탱커4/컨트롤러7 · 근접6/중거리10/원거리8 · 무한CC 0건 감사</div>
     </div>
     <div class="vp-overlay-top">
@@ -12974,12 +12974,14 @@ function _createStylizedRangedAttackCore(kitId, rangeLen, colors, isBoosted = fa
     };
   }
 
-  // 2) #02 THUNDER (MAIN=#FACC15 A1=#2563EB A2=#FFFFFF) -> 1: Single Bolt | 2: 2-Fork Chain | 3: 3-Sky Bolts + Static Burst!
+  // 2) #02 THUNDER / VOLT (v11.18 Speed Lightning Overhaul: 1F Pure-White Strike Flash + 65ms Snap + 3-Phase Zigzag Arc Decay!)
   if (kitId === 'thunder') {
+    const isFin = step >= 3 || tier === 'skill_qe';
     const bolts = [];
     const boltCount = step === 3 ? 4 : (step === 2 ? 3 : 2);
+    const baseOp = isFin ? 0.88 : 0.64;
     for (let b = 0; b < boltCount; b++) {
-      const jit = (0.20 + b * 0.18) * sc;
+      const jit = (0.22 + b * 0.20) * sc;
       const col = b === 0 ? a2Hex : (b % 2 === 1 ? mainHex : a1Hex);
       const pts = [];
       for (let i = 0; i <= 14; i++) {
@@ -12987,53 +12989,139 @@ function _createStylizedRangedAttackCore(kitId, rangeLen, colors, isBoosted = fa
         const p = new THREE.Vector3().lerpVectors(start, end, u);
         if (i > 0 && i < 14) {
           const env = Math.sin(u * Math.PI);
-          p.x += Math.sin(i * 5.3 + b * 2.9 + step) * jit * env;
-          p.y += Math.cos(i * 4.1 + b * 2.4) * jit * 0.55 * env;
+          p.x += Math.sin(i * 5.7 + b * 3.1 + step) * jit * env;
+          p.y += Math.cos(i * 4.3 + b * 2.5) * jit * 0.58 * env;
         }
         pts.push(p);
       }
       const mesh = new THREE.Mesh(
-        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, (b === 0 ? 0.045 : 0.056) * sc, 5, false),
-        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, (b === 0 ? 0.050 : 0.062) * sc, 5, false),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: baseOp, blending: THREE.AdditiveBlending, depthWrite: false })
       );
       g.add(mesh);
-      bolts.push(mesh);
+      bolts.push({ mesh, phase: b * 1.9, isCore: b === 0 });
     }
-    const forkCount = step === 3 ? 4 : (step === 2 ? 2 : 0);
+    const forkCount = isFin ? 4 : (step === 2 ? 2 : 0);
+    const forks = [];
     for (let f = 0; f < forkCount; f++) {
       const sgn = f % 2 === 0 ? 1 : -1;
-      const frac = 0.35 + Math.floor(f / 2) * 0.28;
+      const frac = 0.30 + Math.floor(f / 2) * 0.30;
       const f0 = new THREE.Vector3().lerpVectors(start, end, frac);
-      const f1 = new THREE.Vector3(sgn * (1.25 + step * 0.25), 2.22 + (f % 2 ? 0.3 : -0.3), f0.z + 2.2);
+      const fMid = new THREE.Vector3(sgn * (0.85 + (f % 2) * 0.45), 2.22 + (f % 2 ? 0.45 : -0.35), f0.z + 1.15);
+      const f1 = new THREE.Vector3(sgn * (1.55 + step * 0.28), 2.05 + (f % 2 ? -0.35 : 0.42), Math.min(end.z + 0.6, f0.z + 2.45));
       const fm = new THREE.Mesh(
-        new THREE.TubeGeometry(new THREE.CatmullRomCurve3([f0, f0.clone().lerp(f1, 0.5), f1]), 8, 0.036 * sc, 5, false),
-        new THREE.MeshBasicMaterial({ color: f % 2 === 0 ? a1Hex : mainHex, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3([f0, fMid, f1]), 10, 0.042 * sc, 5, false),
+        new THREE.MeshBasicMaterial({ color: f % 2 === 0 ? a1Hex : mainHex, transparent: true, opacity: isFin ? 0.86 : 0.60, blending: THREE.AdditiveBlending, depthWrite: false })
       );
       g.add(fm);
-      bolts.push(fm);
+      forks.push({ mesh: fm, cutoff: 0.58 + f * 0.08 });
     }
+
+    // Phase 2: STRICT 1-FRAME Pure-White Sky Bolt Strike Flash (딱 1프레임만 출력 — zero whiteout!)
+    let boltFlash1F = null;
     let skyRing = null;
-    if (step === 3) {
-      skyRing = new THREE.Mesh(
-        new THREE.TorusGeometry(1.7, 0.09, 8, 28),
-        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })
+    let blueRing = null;
+    const voltSparks = [];
+    if (isFin) {
+      boltFlash1F = new THREE.Group();
+      boltFlash1F.position.set(0, 0, end.z);
+      const skyColumn = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18 * sc, 0.52 * sc, 11.5, 8, 1, true),
+        new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      skyRing.rotation.x = Math.PI / 2;
-      skyRing.position.set(0, 0.25, end.z);
-      g.add(skyRing);
+      skyColumn.position.y = 5.9;
+      const star1F = makeSigilPlane(getImpactStarTex(), 4.2 * sc, 0.80);
+      star1F.material.color.set('#ffffff');
+      star1F.position.y = 2.22;
+      const xBoltA = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.8 * sc, 0.22 * sc),
+        new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.80, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      xBoltA.position.y = 2.22; xBoltA.rotation.z = Math.PI * 0.22;
+      const xBoltB = xBoltA.clone(); xBoltB.rotation.z = -Math.PI * 0.22;
+      boltFlash1F.add(skyColumn, star1F, xBoltA, xBoltB);
+      boltFlash1F.visible = false;
+      g.add(boltFlash1F);
+
+      // Phase 3: Dual Ground Static Shockwave Rings + 8 Radial Zigzag Spark Shards!
+      skyRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.95 * sc, 0.11, 8, 28),
+        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      skyRing.rotation.x = Math.PI / 2; skyRing.position.set(0, 0.25, end.z); skyRing.visible = false;
+      blueRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.35 * sc, 0.08, 8, 24),
+        new THREE.MeshBasicMaterial({ color: a1Hex, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      blueRing.rotation.x = Math.PI / 2; blueRing.position.set(0, 0.32, end.z); blueRing.visible = false;
+      g.add(skyRing, blueRing);
+
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + 0.2;
+        const sp = new THREE.Mesh(
+          new THREE.ConeGeometry(0.08 * sc, 0.88 * sc, 4),
+          new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? mainHex : a1Hex), transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        sp.rotation.set(0.4, 0, ang);
+        sp.visible = false;
+        g.add(sp);
+        voltSparks.push({ mesh: sp, vx: Math.cos(ang) * (3.2 + (i % 3) * 0.9), vy: 1.4 + (i % 3) * 0.8, vz: Math.sin(ang) * (3.2 + (i % 3) * 0.9) });
+      }
+      g.userData.pureWhiteBolt1F = true;
+      g.userData.zigzagArcDecay = true;
+      g.userData.voltSparkCount = voltSparks.length;
     }
-    const muzzle = makeSigilPlane(getImpactStarTex(), (1.0 + step * 0.3) * sc, 0.9);
+
+    const muzzle = makeSigilPlane(getImpactStarTex(), (1.0 + step * 0.3) * sc, isFin ? 0.84 : 0.62);
     muzzle.material.color.set(mainHex);
     muzzle.position.copy(start);
     g.add(muzzle);
+
     return {
       group: g, isInstantBeam: true, projectileCount: 0, comboStep: step,
       vfxSignatureId: 'thunder_chain_arc',
-      update(t, uNorm) {
-        const fade = uNorm < 0.62 ? 1.0 : Math.max(0, 1 - (uNorm - 0.62) / 0.38);
-        for (let i = 0; i < bolts.length; i++) bolts[i].material.opacity = fade * (0.76 + 0.24 * Math.sin(t * 72 + i * 2));
-        muzzle.rotation.z = t * 14; muzzle.material.opacity = fade * 0.88;
-        if (skyRing) { skyRing.scale.setScalar(0.6 + uNorm * 1.5); skyRing.material.opacity = fade * 0.85; }
+      pureWhiteBolt1F: isFin, zigzagArcDecay: true, voltSparkCount: voltSparks.length,
+      update(t, uNorm, _travelU, isWhiteFlash = false) {
+        const hitGate = isFin ? 0.36 : 0.22;
+        const postU = Math.max(0, (uNorm - hitGate) / Math.max(0.05, 1 - hitGate));
+        const active = uNorm >= hitGate;
+        // Phase 2: STRICT 1-Frame Pure-White Flash ONLY when isWhiteFlash === true!
+        if (boltFlash1F) {
+          boltFlash1F.visible = !!isWhiteFlash;
+          if (boltFlash1F.visible) boltFlash1F.scale.setScalar(1.12);
+        }
+        // Phase 3: Staggered 3-Phase Zigzag Arc Flicker & Breakup Decay
+        const fade = uNorm < 0.56 ? 1.0 : Math.max(0, 1 - (uNorm - 0.56) / 0.44);
+        for (let i = 0; i < bolts.length; i++) {
+          const b = bolts[i];
+          const flicker = 0.65 + 0.35 * Math.sin(t * 96 + b.phase);
+          const breakHide = postU > 0.62 && ((Math.floor(t * 48) + i) % 3 === 0);
+          b.mesh.visible = !breakHide && fade > 0.04;
+          b.mesh.material.opacity = fade * (isFin ? 0.88 : 0.64) * flicker;
+        }
+        for (const fk of forks) {
+          fk.mesh.visible = uNorm < fk.cutoff && fade > 0.05;
+          fk.mesh.material.opacity = fade * (isFin ? 0.86 : 0.58) * (0.7 + 0.3 * Math.cos(t * 88));
+        }
+        muzzle.rotation.z = t * 18;
+        muzzle.material.opacity = fade * (isFin ? 0.84 : 0.60);
+        if (skyRing) {
+          skyRing.visible = active && fade > 0.04;
+          skyRing.scale.setScalar(0.55 + Math.pow(postU, 0.55) * 1.55);
+          skyRing.material.opacity = fade * 0.88;
+        }
+        if (blueRing) {
+          blueRing.visible = active && fade > 0.04;
+          blueRing.scale.setScalar(0.65 + postU * 1.35);
+          blueRing.material.opacity = fade * 0.80;
+        }
+        for (const vs of voltSparks) {
+          vs.mesh.visible = active && fade > 0.05;
+          if (!vs.mesh.visible) continue;
+          vs.mesh.position.set(vs.vx * postU * 1.15, Math.max(0.18, 2.15 + vs.vy * postU - 2.6 * postU * postU), end.z + vs.vz * postU * 1.15);
+          vs.mesh.rotation.z = t * 18;
+          vs.mesh.material.opacity = fade * 0.90;
+        }
       },
     };
   }
@@ -13514,43 +13602,65 @@ function _createStylizedRangedAttackCore(kitId, rangeLen, colors, isBoosted = fa
     };
   }
 
-  // 7) #15 ICE (v11.5 Cyphers Thomas Style — ZERO Mage Arrows! Large Faceted Translucent Ice Crystals Erupting & Impaling Around Target!)
+  // 7) #15 ICE / FROST (v11.18 Freeze Crystal Shatter Overhaul: Convergence -> 1F Frost Burst + 95ms Freeze Stop -> 10 Translucent Crystal Shards!)
   if (kitId === 'ice') {
+    const isFin = step >= 3 || tier === 'skill_qe';
     const tZ = Math.max(0.8, rangeLen);
     const hub = new THREE.Group();
     hub.position.set(0, 0, tZ);
     g.add(hub);
 
     const crystalMat = new THREE.MeshStandardMaterial({
-      color: mainHex, emissive: a1Hex, emissiveIntensity: 1.35,
-      metalness: 0.22, roughness: 0.08, transparent: true, opacity: 0.78, flatShading: true,
+      color: mainHex, emissive: a1Hex, emissiveIntensity: 1.28,
+      metalness: 0.22, roughness: 0.08, transparent: true, opacity: 0.72, flatShading: true,
     });
-    const wireMat = new THREE.MeshBasicMaterial({ color: a2Hex, wireframe: true, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending, depthWrite: false });
+    const shardMat = new THREE.MeshStandardMaterial({
+      color: '#bae6fd', emissive: mainHex, emissiveIntensity: 1.10,
+      metalness: 0.18, roughness: 0.06, transparent: true, opacity: 0.66, flatShading: true,
+    });
+    const wireMat = new THREE.MeshBasicMaterial({ color: a2Hex, wireframe: true, transparent: true, opacity: isFin ? 0.66 : 0.54, blending: THREE.AdditiveBlending, depthWrite: false });
 
-    // Ground Frost Fracture Decal + Swirling Frost Mist Ring
-    const frostDecal = makeSigilPlane(getFrostFractureTex(mainHex, a1Hex), (3.4 + step * 1.1) * sc, 0.92);
+    // Ground Frost Fracture Decal + Dual Swirling Frost Mist & Crystal Hex Rings
+    const frostDecal = makeSigilPlane(getFrostFractureTex(mainHex, a1Hex), (3.4 + step * 1.25) * sc, isFin ? 0.90 : 0.62);
+    frostDecal.material.blending = THREE.NormalBlending;
     frostDecal.rotation.x = -Math.PI / 2; frostDecal.position.y = 0.10;
     const mistRing = new THREE.Mesh(
-      new THREE.TorusGeometry((1.4 + step * 0.45) * sc, 0.28, 8, 28),
-      new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
+      new THREE.TorusGeometry((1.5 + step * 0.5) * sc, 0.24, 6, 6),
+      new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: isFin ? 0.68 : 0.44, blending: THREE.AdditiveBlending, depthWrite: false })
     );
-    mistRing.rotation.x = Math.PI / 2; mistRing.position.y = 0.45;
+    mistRing.rotation.x = Math.PI / 2; mistRing.position.y = 0.42;
     hub.add(frostDecal, mistRing);
 
-    // Jagged 3D Ice Crystal Pillars erupting from ground & angling inward from mid-air around the target!
-    const count = tier === 'skill_qe' ? 9 : (step === 3 ? 5 : (step === 2 ? 3 : 2));
+    // Phase 2: 1-Frame Crisp Ice-Blue/White Crystal Shatter Flash (Finisher / Q/E)
+    let frostFlash1F = null;
+    if (isFin) {
+      frostFlash1F = new THREE.Group();
+      frostFlash1F.position.set(0, 2.05, 0);
+      const hexFlash = new THREE.Mesh(
+        new THREE.RingGeometry(0.45 * sc, 2.65 * sc, 6),
+        new THREE.MeshBasicMaterial({ color: '#e0f2fe', transparent: true, opacity: 0.74, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      const starFlash = makeSigilPlane(getImpactStarTex(), 3.6 * sc, 0.74);
+      starFlash.material.color.set('#e0f2fe');
+      frostFlash1F.add(hexFlash, starFlash);
+      frostFlash1F.visible = false;
+      hub.add(frostFlash1F);
+    }
+
+    // Phase 1: Jagged 3D Ice Crystal Pillars erupting from ground & angling inward from mid-air!
+    const count = tier === 'skill_qe' ? 7 : (step === 3 ? 5 : (step === 2 ? 3 : 2));
     const spires = [];
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + step * 0.4;
       const fromAir = (step >= 2 && i % 2 === 1);
-      const rOut = (fromAir ? 2.65 : 1.75) * sc;
-      const spireH = (fromAir ? 2.45 : (2.6 + (i % 3) * 0.65)) * sc;
+      const rOut = (fromAir ? 2.75 : 1.85) * sc;
+      const spireH = (fromAir ? 2.55 : (2.7 + (i % 3) * 0.65)) * sc;
       const spireGrp = new THREE.Group();
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.38 * sc, spireH, 6), crystalMat);
       const wire = new THREE.Mesh(new THREE.ConeGeometry(0.41 * sc, spireH * 1.02, 6), wireMat);
       spireGrp.add(body, wire);
       const startP = fromAir
-        ? new THREE.Vector3(Math.cos(a) * rOut, 4.4 + (i % 2) * 0.8, Math.sin(a) * rOut)
+        ? new THREE.Vector3(Math.cos(a) * rOut, 4.5 + (i % 2) * 0.7, Math.sin(a) * rOut)
         : new THREE.Vector3(Math.cos(a) * rOut, -0.8, Math.sin(a) * rOut);
       const endP = fromAir
         ? new THREE.Vector3(Math.cos(a) * 0.65, 2.05, Math.sin(a) * 0.65)
@@ -13559,37 +13669,59 @@ function _createStylizedRangedAttackCore(kitId, rangeLen, colors, isBoosted = fa
       spireGrp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), aimDir);
       spireGrp.position.copy(startP);
       hub.add(spireGrp);
-      spires.push({ mesh: spireGrp, startP, endP, delay: (i % 3) * 0.04 });
+      spires.push({ mesh: spireGrp, startP, endP, delay: (i % 3) * 0.035 });
     }
-    // Shattering crystal shards bursting outward on impact!
+
+    // Phase 3: EXACTLY 10 Translucent Faceted Crystal Shards bursting radially outward on finisher/skills!
     const shards = [];
-    const iceShardN = tier === 'skill_qe' ? 12 : (step === 3 ? 5 : 2);
+    const iceShardN = isFin ? 10 : (step === 2 ? 3 : 2);
     for (let i = 0; i < iceShardN; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      const sh = new THREE.Mesh(new THREE.OctahedronGeometry(0.18 * sc, 0), crystalMat);
-      sh.position.set(0, 2.1, 0); sh.visible = false;
+      const a = (i / iceShardN) * Math.PI * 2 + 0.18;
+      const sh = new THREE.Mesh(new THREE.OctahedronGeometry((0.22 + (i % 3) * 0.06) * sc, 0), shardMat);
+      sh.scale.set(0.75, 1.45, 0.75);
+      sh.position.set(0, 2.05, 0); sh.visible = false;
       hub.add(sh);
-      shards.push({ mesh: sh, vx: Math.cos(a) * (2.6 + (i % 3) * 0.9), vy: 2.2 + (i % 4) * 0.6, vz: Math.sin(a) * (2.6 + (i % 3) * 0.9) });
+      shards.push({
+        mesh: sh,
+        vx: Math.cos(a) * (3.1 + (i % 3) * 0.95),
+        vy: 2.8 + (i % 4) * 0.75,
+        vz: Math.sin(a) * (3.1 + (i % 3) * 0.95),
+        spin: 8 + (i % 4) * 2.5,
+      });
     }
+    g.userData.crystalBurst = isFin;
+    g.userData.iceShardCount = shards.length;
+
     return {
       group: g, isInstantBeam: true, isInstantTargetPsi: true, projectileCount: 0, comboStep: step,
       vfxSignatureId: 'ice_crystal_lance',
-      update(t, uNorm) {
+      crystalBurst: isFin, iceShardCount: shards.length,
+      update(t, uNorm, _travelU, isWhiteFlash = false) {
+        const hitGate = isFin ? 0.36 : 0.28;
         const fade = uNorm < 0.72 ? 1.0 : Math.max(0, 1 - (uNorm - 0.72) / 0.28);
-        frostDecal.rotation.z = t * 0.8; frostDecal.material.opacity = fade * 0.92;
-        mistRing.scale.setScalar(0.65 + uNorm * 1.15); mistRing.material.opacity = fade * 0.42;
-        crystalMat.opacity = fade * 0.82; wireMat.opacity = fade * 0.62;
+        frostDecal.rotation.z = t * 0.65; frostDecal.material.opacity = fade * (isFin ? 0.90 : 0.62);
+        mistRing.rotation.z = -t * 2.4;
+        mistRing.scale.setScalar(0.62 + uNorm * 1.28); mistRing.material.opacity = fade * (isFin ? 0.68 : 0.44);
+        crystalMat.opacity = fade * 0.74; shardMat.opacity = fade * 0.68; wireMat.opacity = fade * (isFin ? 0.66 : 0.52);
+        if (frostFlash1F) {
+          frostFlash1F.visible = !!(isWhiteFlash || (uNorm >= hitGate && uNorm <= hitGate + 0.055));
+          if (frostFlash1F.visible) {
+            frostFlash1F.rotation.z = t * 6.0;
+            frostFlash1F.scale.setScalar(isWhiteFlash ? 1.24 : 0.96);
+          }
+        }
         for (const sp of spires) {
-          const su = Math.min(1, Math.max(0, (uNorm - sp.delay) / 0.32));
+          const su = Math.min(1, Math.max(0, (uNorm - sp.delay) / 0.34));
           const ease = 1 - Math.pow(1 - su, 3);
           sp.mesh.position.lerpVectors(sp.startP, sp.endP, ease);
-          sp.mesh.scale.setScalar(0.35 + ease * 0.75);
+          sp.mesh.scale.setScalar(0.35 + ease * 0.78);
         }
         for (const sh of shards) {
-          const bu = Math.max(0, (uNorm - 0.32) / 0.68);
-          sh.mesh.visible = uNorm >= 0.32 && fade > 0.04;
-          sh.mesh.position.set(sh.vx * bu, Math.max(0.15, 2.1 + sh.vy * bu - 3.8 * bu * bu), sh.vz * bu);
-          sh.mesh.rotation.set(t * 9, t * 7, 0);
+          const bu = Math.max(0, (uNorm - hitGate) / Math.max(0.05, 1 - hitGate));
+          sh.mesh.visible = uNorm >= hitGate && fade > 0.04;
+          if (!sh.mesh.visible) continue;
+          sh.mesh.position.set(sh.vx * bu * 1.15, Math.max(0.16, 2.05 + sh.vy * bu - 4.4 * bu * bu), sh.vz * bu * 1.15);
+          sh.mesh.rotation.set(t * sh.spin, t * (sh.spin * 0.75), bu * 4.5);
         }
       },
     };
@@ -13960,29 +14092,37 @@ function _createBespokeMeleeAttackCore(kitId, colors, comboStep = 1, opts = {}) 
   g.userData.comboStep = step;
   g.userData.nativeMainHex = mainHex;
 
-  // --- CATEGORY 1: FIST / EARTH / BERSERKER (ZERO SWORD ARCS!) ---
+  // --- CATEGORY 1: FIST (GUARDIAN VAJRA) / EARTH / BERSERKER (ZERO SWORD ARCS!) ---
   if (kitId === 'fist') {
-    // #19 FIST (MAIN=#EAB308 A1=#B91C1C A2=#FEF9C3): 1: Punch Shock Cone | 2: Twin Cross Shock Rings | 3: Vertical Uppercut Chi Pillar!
+    // #19 FIST / VAJRA GUARDIAN (v11.18 Heavy Shield-Bash & Gold/Bronze Shockwave Ring Overhaul! 110ms Heavy Block Stop!)
     g.userData.vfxSignatureId = 'fist_vajra_combo';
+    const isFin = step >= 3 || _mTier === 'skill_qe';
+    const goldHex = '#eab308';
+    const bronzeHex = '#b45309';
+    const radiantHex = '#fef9c3';
     const parts = [];
-    if (step === 1) {
+    const debris = [];
+    let bashFlash1F = null;
+    let shieldWall = null;
+
+    if (!isFin && step === 1) {
       const cone = new THREE.Mesh(
-        new THREE.ConeGeometry(0.95 * sc, 2.8 * sc, 16, 1, true),
-        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.88, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.ConeGeometry(0.98 * sc, 2.85 * sc, 16, 1, true),
+        new THREE.MeshBasicMaterial({ color: goldHex, transparent: true, opacity: 0.62, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
       );
       cone.rotation.x = Math.PI / 2; cone.position.set(0, 0.05, 1.55 * sc);
       const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.85 * sc, 0.11, 10, 28),
-        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.TorusGeometry(0.92 * sc, 0.12, 10, 28),
+        new THREE.MeshBasicMaterial({ color: bronzeHex, transparent: true, opacity: 0.64, blending: THREE.AdditiveBlending, depthWrite: false })
       );
       ring.position.set(0, 0.05, 2.4 * sc);
       g.add(cone, ring);
       parts.push({ cone, ring });
-    } else if (step === 2) {
+    } else if (!isFin && step === 2) {
       for (const sgn of [-1, 1]) {
         const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(1.15 * sc, 0.12, 10, 28),
-          new THREE.MeshBasicMaterial({ color: sgn < 0 ? mainHex : a1Hex, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false })
+          new THREE.TorusGeometry(1.18 * sc, 0.13, 10, 28),
+          new THREE.MeshBasicMaterial({ color: sgn < 0 ? goldHex : bronzeHex, transparent: true, opacity: 0.64, blending: THREE.AdditiveBlending, depthWrite: false })
         );
         ring.position.set(sgn * 0.45, 0.05, 2.1 * sc);
         ring.rotation.y = sgn * 0.45;
@@ -13991,40 +14131,98 @@ function _createBespokeMeleeAttackCore(kitId, colors, comboStep = 1, opts = {}) 
       }
       const coreCone = new THREE.Mesh(
         new THREE.ConeGeometry(1.25 * sc, 2.6 * sc, 16, 1, true),
-        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.72, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.MeshBasicMaterial({ color: radiantHex, transparent: true, opacity: 0.58, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
       );
       coreCone.rotation.x = Math.PI / 2; coreCone.position.set(0, 0.05, 1.7 * sc);
       g.add(coreCone);
       parts.push({ cone: coreCone });
     } else {
-      const pillar = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.45 * sc, 0.55 * sc, 4.4 * sc, 16, 1, true),
-        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.88, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      // 3타 피니셔 / Q·E 가디언 배쉬: Phase 1 Aegis Shield Wall -> Phase 2 1F Radiant Heavy Block Flash -> Phase 3 Gold/Bronze Dual Shockwave Rings + 10 Shards!
+      shieldWall = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.85 * sc, 1.85 * sc, 0.24 * sc, 6),
+        new THREE.MeshStandardMaterial({ color: goldHex, emissive: bronzeHex, emissiveIntensity: 0.85, metalness: 0.88, roughness: 0.22, transparent: true, opacity: 0.78 })
       );
-      pillar.position.set(0, 0.9, 2.2 * sc);
-      const groundWave = new THREE.Mesh(
-        new THREE.TorusGeometry(1.65 * sc, 0.16, 8, 32),
-        new THREE.MeshBasicMaterial({ color: a1Hex, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false })
+      shieldWall.rotation.x = Math.PI / 2;
+      shieldWall.position.set(0, 0.15, 1.85 * sc);
+      g.add(shieldWall);
+
+      bashFlash1F = new THREE.Group();
+      bashFlash1F.position.set(0, 0.18, 2.35 * sc);
+      const fStar = makeSigilPlane(getImpactStarTex(), 3.8 * sc, 0.76);
+      fStar.material.color.set(radiantHex);
+      const fBar = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.4 * sc, 0.36 * sc),
+        new THREE.MeshBasicMaterial({ color: radiantHex, transparent: true, opacity: 0.76, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      groundWave.rotation.x = Math.PI / 2; groundWave.position.set(0, -1.85, 2.2 * sc);
-      const halo = new THREE.Mesh(
-        new THREE.TorusGeometry(1.3 * sc, 0.11, 8, 28),
-        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false })
+      bashFlash1F.add(fStar, fBar);
+      bashFlash1F.visible = false;
+      g.add(bashFlash1F);
+
+      const goldRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.15 * sc, 0.19, 10, 32),
+        new THREE.MeshBasicMaterial({ color: goldHex, transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      halo.rotation.x = Math.PI / 2; halo.position.set(0, 0.6, 2.2 * sc);
-      g.add(pillar, groundWave, halo);
-      parts.push({ pillar, groundWave, halo });
+      goldRing.position.set(0, 0.15, 2.35 * sc); goldRing.visible = false;
+      const bronzeRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.65 * sc, 0.24, 10, 32),
+        new THREE.MeshBasicMaterial({ color: bronzeHex, transparent: true, opacity: 0.84, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      bronzeRing.rotation.x = Math.PI / 2; bronzeRing.position.set(0, -1.78, 2.35 * sc); bronzeRing.visible = false;
+      const groundGold = new THREE.Mesh(
+        new THREE.TorusGeometry(1.75 * sc, 0.16, 8, 32),
+        new THREE.MeshBasicMaterial({ color: goldHex, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      groundGold.rotation.x = Math.PI / 2; groundGold.position.set(0, -1.82, 2.35 * sc); groundGold.visible = false;
+      const shieldCrest = makeSigilPlane(getTacticalFieldTex(goldHex, bronzeHex, 'shield'), 4.4 * sc, 0.82);
+      shieldCrest.position.set(0, 0.15, 2.45 * sc); shieldCrest.visible = false;
+      g.add(goldRing, bronzeRing, groundGold, shieldCrest);
+      parts.push({ goldRing, bronzeRing, groundGold, shieldCrest });
+
+      const shardMatG = new THREE.MeshStandardMaterial({ color: goldHex, emissive: bronzeHex, emissiveIntensity: 0.72, metalness: 0.90, roughness: 0.18, flatShading: true });
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2 + 0.15;
+        const sh = new THREE.Mesh(new THREE.OctahedronGeometry((0.18 + (i % 3) * 0.05) * sc, 0), shardMatG);
+        sh.visible = false;
+        g.add(sh);
+        debris.push({ mesh: sh, vx: Math.cos(ang) * (3.4 + (i % 3) * 0.85), vy: 1.8 + (i % 4) * 0.75, vz: 1.2 + Math.sin(ang) * 2.8 });
+      }
+      g.userData.goldBronzeShockRing = true;
+      g.userData.guardianShardCount = debris.length;
     }
+
     return {
       group: g, vfxSignatureId: 'fist_vajra_combo', comboStep: step, isSwordArc: false,
-      update(u) {
-        const fade = u < 0.65 ? 1.0 : Math.max(0, 1 - (u - 0.65) / 0.35);
+      goldBronzeShockRing: isFin, guardianShardCount: debris.length,
+      update(u, isWhiteFlash = false) {
+        const hitGate = isFin ? 0.38 : 0.24;
+        const active = u >= hitGate;
+        const postU = Math.max(0, (u - hitGate) / Math.max(0.05, 1 - hitGate));
+        const fade = postU < 0.68 ? 1.0 : Math.max(0, 1 - (postU - 0.68) / 0.32);
+
+        if (shieldWall) {
+          shieldWall.visible = u < 0.85;
+          const swP = Math.min(1, u / Math.max(0.05, hitGate));
+          shieldWall.position.z = (1.05 + swP * 1.45 + postU * 0.85) * sc;
+          shieldWall.scale.setScalar(0.75 + swP * 0.35 + postU * 0.42);
+          shieldWall.material.opacity = fade * 0.78;
+        }
+        if (bashFlash1F) {
+          bashFlash1F.visible = !!(isWhiteFlash || (u >= hitGate && u <= hitGate + 0.055));
+          if (bashFlash1F.visible) bashFlash1F.scale.setScalar(isWhiteFlash ? 1.28 : 0.96);
+        }
         for (const p of parts) {
-          if (p.cone) { p.cone.scale.set(0.6 + u * 0.95, 0.7 + u * 0.7, 0.6 + u * 0.95); p.cone.material.opacity = fade * 0.86; }
-          if (p.ring) { p.ring.scale.setScalar(0.55 + u * 1.45); p.ring.material.opacity = fade * 0.94; }
-          if (p.pillar) { p.pillar.scale.set(0.65 + u * 0.8, 0.5 + u * 0.95, 0.65 + u * 0.8); p.pillar.material.opacity = fade * 0.88; }
-          if (p.groundWave) { p.groundWave.scale.setScalar(0.6 + u * 1.65); p.groundWave.material.opacity = fade * 0.92; }
-          if (p.halo) { p.halo.position.y = -0.5 + u * 3.0; p.halo.scale.setScalar(0.8 + u * 0.9); p.halo.material.opacity = fade * 0.94; }
+          if (p.cone) { p.cone.scale.set(0.6 + u * 0.95, 0.7 + u * 0.7, 0.6 + u * 0.95); p.cone.material.opacity = fade * 0.62; }
+          if (p.ring) { p.ring.scale.setScalar(0.55 + u * 1.45); p.ring.material.opacity = fade * 0.64; }
+          if (p.goldRing) { p.goldRing.visible = active; p.goldRing.scale.setScalar(0.58 + Math.pow(postU, 0.5) * 1.35); p.goldRing.material.opacity = fade * 0.90; }
+          if (p.bronzeRing) { p.bronzeRing.visible = active; p.bronzeRing.scale.setScalar(0.55 + Math.pow(postU, 0.48) * 1.48); p.bronzeRing.material.opacity = fade * 0.84; }
+          if (p.groundGold) { p.groundGold.visible = active; p.groundGold.scale.setScalar(0.62 + postU * 1.65); p.groundGold.material.opacity = fade * 0.92; }
+          if (p.shieldCrest) { p.shieldCrest.visible = active; p.shieldCrest.scale.setScalar(0.68 + postU * 0.78); p.shieldCrest.rotation.z = postU * 2.2; p.shieldCrest.material.opacity = fade * 0.80; }
+        }
+        for (const db of debris) {
+          db.mesh.visible = active && fade > 0.05;
+          if (!db.mesh.visible) continue;
+          db.mesh.position.set(db.vx * postU * 1.15, Math.max(-1.75, 0.1 + db.vy * postU - 3.6 * postU * postU), 2.1 * sc + db.vz * postU * 1.1);
+          db.mesh.rotation.set(postU * 12, postU * 10, postU * 8);
         }
       },
     };
@@ -14675,8 +14873,14 @@ function _createBespokeMeleeAttackCore(kitId, colors, comboStep = 1, opts = {}) 
     g.add(bladeTipRibbon);
   }
 
-  // Per-kit signature Hit-3 secondary 3D burst (Mini Cyclone for Wind, Void Ring for Shadow, 5-Dagger Fan for Assassin, Floor Spark Ring for Sword!)
+  // Per-kit signature Hit-3 secondary 3D burst (Mini Cyclone for Wind, Void Ring for Shadow, v11.18 Shadow 3-Afterimage + 1F Violet X-Flash + 10 Ink Shards for Assassin!)
   let extraFx = null;
+  let shadowAfterimages = [];
+  let violetXFlashGrp = null;
+  let shadowInkShards = [];
+  let shadowInkCore = null;
+  const isAssassinFin = kitId === 'assassin' && (step >= 3 || _mTier === 'skill_qe');
+
   if (step === 3 && kitId === 'wind') {
     extraFx = new THREE.Mesh(
       new THREE.ConeGeometry(1.85 * sc, 3.8 * sc, 16, 1, true),
@@ -14684,7 +14888,80 @@ function _createBespokeMeleeAttackCore(kitId, colors, comboStep = 1, opts = {}) 
     );
     extraFx.rotation.x = Math.PI; extraFx.position.set(0, 0.3, 2.2 * sc);
     g.add(extraFx);
-  } else if (step === 3 && (kitId === 'shadow' || kitId === 'assassin' || kitId === 'sword')) {
+  } else if (isAssassinFin) {
+    // v11.18 #10 ASSASSIN (섀도우 · 쌍단검): Phase 1 3-Afterimage Ghost Slashes -> Phase 2 1F Violet X-Flash -> Phase 3 10 Ink/Shadow Shards!
+    const violetHex = '#d946ef';
+    const flashVioletHex = '#f5d0fe';
+    const inkHex = '#120624';
+    for (let gi = 0; gi < 3; gi++) {
+      const ghostRing = new THREE.Mesh(
+        new THREE.TorusGeometry((2.1 + gi * 0.42) * sc, 0.11 * sc, 6, 26, Math.PI * 0.95),
+        new THREE.MeshBasicMaterial({ color: gi === 1 ? flashVioletHex : violetHex, transparent: true, opacity: 0.78 - gi * 0.12, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      ghostRing.rotation.set(Math.PI * 0.5 + (gi - 1) * 0.32, (gi - 1) * 0.42, -Math.PI * 0.46 + (gi - 1) * 0.28);
+      ghostRing.position.set((gi - 1) * 0.28, (gi - 1) * 0.25, 0.65 + gi * 0.32);
+      g.add(ghostRing);
+      shadowAfterimages.push({ mesh: ghostRing, delay: gi * 0.06 });
+    }
+    shadowInkCore = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.42 * sc, 0),
+      new THREE.MeshBasicMaterial({ color: inkHex, transparent: true, opacity: 0.86, blending: THREE.NormalBlending, depthWrite: false })
+    );
+    shadowInkCore.position.set(0, 0.22, 2.25 * sc);
+    shadowInkCore.visible = false;
+    g.add(shadowInkCore);
+
+    violetXFlashGrp = new THREE.Group();
+    violetXFlashGrp.position.set(0, 0.25, 2.35 * sc);
+    for (const ang of [Math.PI * 0.25, -Math.PI * 0.25]) {
+      const outerX = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.4 * sc, 0.42 * sc),
+        new THREE.MeshBasicMaterial({ color: violetHex, transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      outerX.rotation.z = ang;
+      const coreX = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.1 * sc, 0.16 * sc),
+        new THREE.MeshBasicMaterial({ color: flashVioletHex, transparent: true, opacity: 0.80, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      coreX.rotation.z = ang;
+      violetXFlashGrp.add(outerX, coreX);
+    }
+    violetXFlashGrp.visible = false;
+    g.add(violetXFlashGrp);
+
+    for (let i = 0; i < 10; i++) {
+      const ang = (i / 10) * Math.PI * 2 + 0.12;
+      const isInk = i % 2 === 0;
+      const sh = new THREE.Mesh(
+        new THREE.ConeGeometry((isInk ? 0.14 : 0.11) * sc, (isInk ? 0.82 : 1.05) * sc, 4),
+        new THREE.MeshBasicMaterial({
+          color: isInk ? inkHex : (i % 3 === 0 ? flashVioletHex : violetHex),
+          transparent: true,
+          opacity: isInk ? 0.90 : 0.88,
+          blending: isInk ? THREE.NormalBlending : THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      sh.rotation.set(0.35, 0, ang);
+      sh.visible = false;
+      g.add(sh);
+      shadowInkShards.push({
+        mesh: sh, isInk,
+        vx: Math.cos(ang) * (3.2 + (i % 3) * 0.95),
+        vy: 1.5 + (i % 4) * 0.65,
+        vz: 1.2 + Math.sin(ang) * (2.6 + (i % 3) * 0.75),
+      });
+    }
+    extraFx = new THREE.Mesh(
+      new THREE.TorusGeometry(2.3 * sc, 0.11, 8, 32),
+      new THREE.MeshBasicMaterial({ color: violetHex, transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    extraFx.rotation.x = Math.PI / 2; extraFx.position.set(0, -1.85, 2.2 * sc);
+    g.add(extraFx);
+    g.userData.violetXFlash = true;
+    g.userData.shadowInkCount = shadowInkShards.length;
+    g.userData.shadowAfterimageCount = shadowAfterimages.length;
+  } else if (step === 3 && (kitId === 'shadow' || kitId === 'sword')) {
     extraFx = new THREE.Mesh(
       new THREE.TorusGeometry(2.1 * sc, 0.09, 8, 32),
       new THREE.MeshBasicMaterial({ color: kitId === 'shadow' ? mainHex : a1Hex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })
@@ -14694,10 +14971,43 @@ function _createBespokeMeleeAttackCore(kitId, colors, comboStep = 1, opts = {}) 
   }
   return {
     group: g, vfxSignatureId: bladeCfg.sigId, comboStep: step, isSwordArc: true,
+    violetXFlash: isAssassinFin,
+    shadowInkCount: shadowInkShards.length,
+    shadowAfterimageCount: shadowAfterimages.length,
     update(u, isWhiteFlash = false) {
       slashFx.update(u, isWhiteFlash);
+      const hitGate = 0.36;
+      const active = u >= hitGate;
+      const postU = Math.max(0, (u - hitGate) / Math.max(0.05, 1 - hitGate));
+      const fade = u < 0.70 ? 1.0 : Math.max(0, 1 - (u - 0.70) / 0.30);
+      for (const ai of shadowAfterimages) {
+        const au = Math.max(0, Math.min(1, (u - ai.delay) / 0.75));
+        ai.mesh.visible = u >= ai.delay && fade > 0.04;
+        ai.mesh.scale.setScalar(0.72 + au * 0.58);
+        ai.mesh.material.opacity = fade * 0.78;
+      }
+      if (shadowInkCore) {
+        shadowInkCore.visible = active && fade > 0.05;
+        shadowInkCore.scale.setScalar(0.8 + postU * 0.5);
+        shadowInkCore.rotation.set(u * 9, u * 11, 0);
+        shadowInkCore.material.opacity = fade * 0.84;
+      }
+      if (violetXFlashGrp) {
+        violetXFlashGrp.visible = !!(isWhiteFlash || (u >= hitGate && u <= hitGate + 0.065));
+        if (violetXFlashGrp.visible) violetXFlashGrp.scale.setScalar(isWhiteFlash ? 1.26 : 0.96);
+      }
+      for (const sh of shadowInkShards) {
+        sh.mesh.visible = active && fade > 0.04;
+        if (!sh.mesh.visible) continue;
+        sh.mesh.position.set(
+          sh.vx * postU * 1.15,
+          Math.max(-1.75, 0.22 + sh.vy * postU - 2.8 * postU * postU),
+          2.1 * sc + sh.vz * postU * 1.05
+        );
+        sh.mesh.rotation.x = postU * 11;
+        sh.mesh.material.opacity = fade * (sh.isInk ? 0.90 : 0.86);
+      }
       if (extraFx) {
-        const fade = u < 0.70 ? 1.0 : Math.max(0, 1 - (u - 0.70) / 0.30);
         extraFx.rotation.y = u * 16;
         extraFx.scale.setScalar(0.65 + u * 1.15);
         extraFx.material.opacity = fade * 0.85;
@@ -22663,9 +22973,13 @@ function evalEase(u, mode = 'smooth') {
 }
 
 // =========================================================================
-// v11.17 PROCEDURAL WEBAUDIO HEAVY IMPACT SYNTHESIZER (Zero External Assets, Mute-Safe!)
+// v11.17 + v11.18 PROCEDURAL WEBAUDIO 6-WEAPON IMPACT SYNTHESIZER (Zero External Assets, Mute-Safe!)
 //   - Terra (earth): Deep Sub-Bass THUD (98Hz -> 30Hz) + Granite Rock Shatter Crunch
 //   - Crimson (berserker): Heavy Greatsword Wind Whoosh + Metallic Cleave Ring + Bass Punch
+//   - Shadow (assassin): High-Freq Metallic Shear Slice + Razor Hiss + Backstab Micro-Thump
+//   - Volt (thunder): High-Voltage Crackle Pulse Train + Arc Zap + Tight Sub-Snap
+//   - Ice (ice): Inharmonic Crystal Bell Partials (2.6/4.0/5.3kHz) + Brittle Low-End Crunch
+//   - Guardian (fist): Heavy Bronze-Gold Resonance GONG (164/248/412/685Hz) + Shield Bash Sub-Punch
 // =========================================================================
 const HeavyImpactAudio = (function createHeavyImpactAudio() {
   let ctx = null;
@@ -22686,9 +23000,19 @@ const HeavyImpactAudio = (function createHeavyImpactAudio() {
     }
   }
 
+  function resolveSfxProfile(kitId) {
+    if (kitId === 'earth') return 'terra_hammer_slam';
+    if (kitId === 'berserker') return 'crimson_greatsword_cleave';
+    if (kitId === 'assassin') return 'shadow_dagger_slice';
+    if (kitId === 'thunder') return 'volt_lightning_snap';
+    if (kitId === 'ice') return 'ice_crystal_shatter';
+    if (kitId === 'fist') return 'guardian_shield_gong';
+    return 'generic_heavy';
+  }
+
   function playHeavyImpact(kitId, step = 1, isSkill = false) {
     const isFin = isSkill || step >= 3;
-    const profile = kitId === 'earth' ? 'terra_hammer_slam' : (kitId === 'berserker' ? 'crimson_greatsword_cleave' : 'generic_heavy');
+    const profile = resolveSfxProfile(kitId);
     lastEvent = { kitId, step, isSkill: !!isSkill, profile, muted, ts: Date.now() };
     playCount++;
     if (muted) return lastEvent;
@@ -22772,6 +23096,129 @@ const HeavyImpactAudio = (function createHeavyImpactAudio() {
         tG.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
         thump.connect(tG); tG.connect(master);
         thump.start(now); thump.stop(now + 0.28);
+      } else if (kitId === 'assassin') {
+        // v11.18 Shadow Dagger: Sharp Metallic Shear + Razor Air Hiss + Crisp Micro-Thump
+        const dur = isFin ? 0.20 : 0.12;
+        const buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * dur)), ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.9);
+        }
+        const hiss = ac.createBufferSource(); hiss.buffer = buf;
+        const hp = ac.createBiquadFilter();
+        hp.type = 'highpass'; hp.frequency.setValueAtTime(isFin ? 3200 : 2600, now);
+        const hG = ac.createGain(); hG.gain.setValueAtTime(0.68, now);
+        hiss.connect(hp); hp.connect(hG); hG.connect(master);
+        hiss.start(now); hiss.stop(now + dur);
+
+        const blade = ac.createOscillator();
+        const bG = ac.createGain();
+        const bBp = ac.createBiquadFilter();
+        blade.type = 'sawtooth';
+        blade.frequency.setValueAtTime(isFin ? 3650 : 2850, now);
+        blade.frequency.exponentialRampToValueAtTime(1180, now + dur);
+        bBp.type = 'bandpass'; bBp.frequency.value = 3400; bBp.Q.value = 4.2;
+        bG.gain.setValueAtTime(0.54, now);
+        bG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        blade.connect(bBp); bBp.connect(bG); bG.connect(master);
+        blade.start(now); blade.stop(now + dur + 0.02);
+
+        const stab = ac.createOscillator();
+        const sG = ac.createGain();
+        stab.type = 'triangle';
+        stab.frequency.setValueAtTime(160, now);
+        stab.frequency.exponentialRampToValueAtTime(48, now + 0.11);
+        sG.gain.setValueAtTime(isFin ? 0.65 : 0.42, now);
+        sG.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        stab.connect(sG); sG.connect(master);
+        stab.start(now); stab.stop(now + 0.13);
+      } else if (kitId === 'thunder') {
+        // v11.18 Volt Lightning: High-Voltage Crackle Impulses + Arc Zap + Tight Sub-Snap
+        const dur = isFin ? 0.24 : 0.14;
+        const buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * dur)), ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          const env = Math.pow(1 - i / data.length, 1.3);
+          const spike = (i % 29 < 3 || Math.random() < 0.08) ? 1.0 : 0.22;
+          data[i] = (Math.random() * 2 - 1) * env * spike;
+        }
+        const crackle = ac.createBufferSource(); crackle.buffer = buf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.setValueAtTime(isFin ? 3400 : 2800, now); bp.Q.value = 1.6;
+        const cG = ac.createGain(); cG.gain.setValueAtTime(0.82, now);
+        crackle.connect(bp); bp.connect(cG); cG.connect(master);
+        crackle.start(now); crackle.stop(now + dur);
+
+        const snap = ac.createOscillator();
+        const snG = ac.createGain();
+        snap.type = 'sine';
+        snap.frequency.setValueAtTime(isFin ? 175 : 140, now);
+        snap.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+        snG.gain.setValueAtTime(0.88, now);
+        snG.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        snap.connect(snG); snG.connect(master);
+        snap.start(now); snap.stop(now + 0.15);
+      } else if (kitId === 'ice') {
+        // v11.18 Ice Crystal Shatter: High-Freq Inharmonic Crystal Ring + Low Brittle Crunch
+        const partials = isFin ? [2640, 3980, 5310] : [2380, 3520];
+        for (let pi = 0; pi < partials.length; pi++) {
+          const osc = ac.createOscillator();
+          const og = ac.createGain();
+          osc.type = pi === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(partials[pi], now + pi * 0.008);
+          osc.frequency.exponentialRampToValueAtTime(partials[pi] * 0.94, now + 0.28);
+          og.gain.setValueAtTime(0.30 / (pi + 1), now + pi * 0.008);
+          og.gain.exponentialRampToValueAtTime(0.001, now + (isFin ? 0.34 : 0.20));
+          osc.connect(og); og.connect(master);
+          osc.start(now + pi * 0.008); osc.stop(now + (isFin ? 0.36 : 0.22));
+        }
+        const dur = isFin ? 0.28 : 0.16;
+        const buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * dur)), ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          const env = Math.pow(1 - i / data.length, 1.5);
+          data[i] = (Math.random() * 2 - 1) * env * (i % 13 < 4 ? 1.0 : 0.45);
+        }
+        const crunch = ac.createBufferSource(); crunch.buffer = buf;
+        const lp = ac.createBiquadFilter();
+        lp.type = 'bandpass'; lp.frequency.setValueAtTime(isFin ? 680 : 540, now); lp.Q.value = 1.2;
+        const crG = ac.createGain(); crG.gain.setValueAtTime(0.75, now);
+        crunch.connect(lp); lp.connect(crG); crG.connect(master);
+        crunch.start(now); crunch.stop(now + dur);
+
+        const chill = ac.createOscillator();
+        const chG = ac.createGain();
+        chill.type = 'sine';
+        chill.frequency.setValueAtTime(118, now);
+        chill.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+        chG.gain.setValueAtTime(0.70, now);
+        chG.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        chill.connect(chG); chG.connect(master);
+        chill.start(now); chill.stop(now + 0.26);
+      } else if (kitId === 'fist') {
+        // v11.18 Guardian Shield Bash: Massive Metallic Resonance GONG + Heavy Armor Bash Sub-Punch
+        const gongFreqs = isFin ? [164, 248, 412, 685] : [182, 276, 456];
+        const gongDur = isFin ? 0.52 : 0.30;
+        for (let gi = 0; gi < gongFreqs.length; gi++) {
+          const osc = ac.createOscillator();
+          const og = ac.createGain();
+          osc.type = gi === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(gongFreqs[gi], now);
+          osc.frequency.exponentialRampToValueAtTime(gongFreqs[gi] * 0.97, now + gongDur);
+          og.gain.setValueAtTime((gi === 0 ? 0.52 : 0.34 / gi), now);
+          og.gain.exponentialRampToValueAtTime(0.001, now + gongDur);
+          osc.connect(og); og.connect(master);
+          osc.start(now); osc.stop(now + gongDur + 0.02);
+        }
+        const bash = ac.createOscillator();
+        const bG = ac.createGain();
+        bash.type = 'sine';
+        bash.frequency.setValueAtTime(isFin ? 98 : 84, now);
+        bash.frequency.exponentialRampToValueAtTime(30, now + (isFin ? 0.34 : 0.20));
+        bG.gain.setValueAtTime(0.92, now);
+        bG.gain.exponentialRampToValueAtTime(0.001, now + (isFin ? 0.38 : 0.22));
+        bash.connect(bG); bG.connect(master);
+        bash.start(now); bash.stop(now + (isFin ? 0.40 : 0.24));
       }
     } catch (_) {}
     return lastEvent;
@@ -22779,6 +23226,7 @@ const HeavyImpactAudio = (function createHeavyImpactAudio() {
 
   return {
     playHeavyImpact,
+    resolveSfxProfile,
     setMuted(v) { muted = !!v; return muted; },
     isMuted: () => muted,
     getState: () => ({ muted, playCount, lastEvent }),
@@ -26991,40 +27439,46 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     const aaWindupVal = kit.aaWindup !== undefined ? kit.aaWindup : 0.08;
     const aaMotionLockVal = kit.aaMotionLock !== undefined ? kit.aaMotionLock : 0.14;
     const aaMoveScaleVal = kit.aaMoveScale !== undefined ? kit.aaMoveScale : 0.84;
-    const isHeavyHitter = spec.id === 'earth' || spec.id === 'berserker';
+    const V1118_IMPACT_PROFILES = {
+      earth:     { l12: 0.065, fin: 0.115, sk: 0.110, r: 0.140, stick: 135, cam12: 0.25, camFin: 0.46, camSk: 0.48, camR: 0.58, axis: 'vertical',   squash12: 0.62, squashFin: 0.95, sfx: 'terra_hammer_slam' },
+      berserker: { l12: 0.060, fin: 0.110, sk: 0.105, r: 0.135, stick: 115, cam12: 0.23, camFin: 0.42, camSk: 0.44, camR: 0.54, axis: 'diagonal',   squash12: 0.52, squashFin: 0.82, sfx: 'crimson_greatsword_cleave' },
+      assassin:  { l12: 0.048, fin: 0.075, sk: 0.075, r: 0.105, stick: 45,  cam12: 0.22, camFin: 0.34, camSk: 0.36, camR: 0.46, axis: 'diagonal',   squash12: 0.38, squashFin: 0.64, sfx: 'shadow_dagger_slice' },
+      thunder:   { l12: 0.042, fin: 0.065, sk: 0.065, r: 0.095, stick: 35,  cam12: 0.20, camFin: 0.32, camSk: 0.34, camR: 0.44, axis: 'snap',       squash12: 0.34, squashFin: 0.58, sfx: 'volt_lightning_snap' },
+      ice:       { l12: 0.055, fin: 0.095, sk: 0.095, r: 0.120, stick: 85,  cam12: 0.22, camFin: 0.38, camSk: 0.40, camR: 0.50, axis: 'radial',     squash12: 0.48, squashFin: 0.78, sfx: 'ice_crystal_shatter' },
+      fist:      { l12: 0.062, fin: 0.110, sk: 0.110, r: 0.138, stick: 120, cam12: 0.26, camFin: 0.44, camSk: 0.46, camR: 0.58, axis: 'horizontal', squash12: 0.56, squashFin: 0.88, sfx: 'guardian_shield_gong' },
+    };
+    const impProf = V1118_IMPACT_PROFILES[spec.id] || null;
+    const isHeavyHitter = !!impProf;
+    const isV1118ImpactKit = spec.id === 'assassin' || spec.id === 'thunder' || spec.id === 'ice' || spec.id === 'fist';
     const isHeavyFinisher = isHeavyHitter && (!isLmbCast || isBoosted || comboStepThisCast >= 3);
-    const v1117HeavyHitstop = spec.id === 'earth'
-      ? (normKey === 'R' ? 0.140 : (!isLmbCast ? 0.110 : (isBoosted || comboStepThisCast >= 3 ? 0.115 : 0.065)))
-      : (spec.id === 'berserker'
-        ? (normKey === 'R' ? 0.135 : (!isLmbCast ? 0.105 : (isBoosted || comboStepThisCast >= 3 ? 0.110 : 0.060)))
-        : null);
-    const v119HeavyHitstop = v1117HeavyHitstop !== null ? v1117HeavyHitstop : (isLmbCast ? (
+    const v1118Hitstop = impProf
+      ? (normKey === 'R' ? impProf.r : (!isLmbCast ? impProf.sk : ((isBoosted || comboStepThisCast >= 3) ? impProf.fin : impProf.l12)))
+      : null;
+    const v119HeavyHitstop = v1118Hitstop !== null ? v1118Hitstop : (isLmbCast ? (
       (spec.id === 'shadow' ? (isBoosted ? 0.058 : (comboStepThisCast === 2 ? 0.040 : 0.034))
       : spec.id === 'sword' ? (isBoosted ? 0.056 : (comboStepThisCast === 1 ? 0.036 : 0.034))
-      : spec.id === 'fist' ? (isBoosted ? 0.052 : 0.028)
-      : (spec.id === 'wind' || spec.id === 'assassin') && isBoosted ? 0.048
+      : spec.id === 'wind' && isBoosted ? 0.048
       : (aaMotionLockVal <= 0.14 ? 0.012 : 0.024))
     ) : 0.045);
-    const hitstopDur = v1117HeavyHitstop !== null
-      ? v1117HeavyHitstop
+    const hitstopDur = v1118Hitstop !== null
+      ? v1118Hitstop
       : ((isUltStomp || isSwordOmnislash) ? 0.105 : ((normKey === 'R' || comboDetonated || mech === 'COUNTER' || isAmbushCrit) ? 0.075 : v119HeavyHitstop));
     const heavyLmbDur = (isLmbCast && spec.id === 'earth')
       ? ((isBoosted || comboStepThisCast >= 3) ? 0.76 : 0.58)
       : ((isLmbCast && spec.id === 'berserker')
         ? ((isBoosted || comboStepThisCast >= 3) ? 0.72 : 0.54)
-        : null);
+        : ((isLmbCast && isV1118ImpactKit && (isBoosted || comboStepThisCast >= 3))
+          ? (spec.id === 'fist' ? 0.58 : (spec.id === 'ice' ? 0.54 : 0.46))
+          : null));
     const totalDur = heavyLmbDur !== null ? heavyLmbDur : (isSwordOmnislash ? 2.45 : (isUltStomp ? 1.65 : (isV114CustomUlt ? (ultMechId === 'time_chronostop_dome_12m' ? 1.85 : (ultMechId === 'berserker_titan_3slam' ? 1.75 : (spec.id === 'magnet' ? 2.20 : 1.60))) : (isAerialDive ? 1.05 : ((spec.id === 'priest' && isLmbCast) ? 1.05 : ((spec.id === 'alchemist' && isLmbCast) ? 0.68 : (effMv.deliveryType === 'LIGHT_PRISM_DEPLOY' ? 0.28 : (mech === 'CHANNEL' ? 1.45 : (mech === 'DELAYED' ? 1.25 : (mech === 'COUNTER' ? 1.25 : (isLmbCast ? Math.max(aaMotionLockVal + 0.14, Math.min(aaInterval * 0.86, 0.34)) : 0.92)))))))))));
     const impactT = heavyLmbDur !== null
-      ? Number((heavyLmbDur * ((isBoosted || comboStepThisCast >= 3) ? 0.475 : 0.465)).toFixed(3))
+      ? Number((heavyLmbDur * (isV1118ImpactKit ? 0.42 : ((isBoosted || comboStepThisCast >= 3) ? 0.475 : 0.465))).toFixed(3))
       : (isSwordOmnislash ? 2.12 : (isUltStomp ? 1.05 : (isV114CustomUlt ? (ultMechId === 'time_chronostop_dome_12m' ? 1.35 : (ultMechId === 'psionic_zerog_12debris_crush' ? 1.15 : (ultMechId === 'shark_megalodon_stalk' ? 1.02 : 0.85))) : (isAerialDive ? 0.70 : (mech === 'CHANNEL' ? 0.18 : (mech === 'DELAYED' ? 0.64 : (mech === 'COUNTER' ? 0.52 : (isLmbCast ? aaWindupVal : 0.34))))))));
-    const heavyCamAmp = spec.id === 'earth'
-      ? (normKey === 'R' ? 0.58 : (!isLmbCast ? 0.48 : (isHeavyFinisher ? 0.46 : 0.25)))
-      : (spec.id === 'berserker'
-        ? (normKey === 'R' ? 0.54 : (!isLmbCast ? 0.44 : (isHeavyFinisher ? 0.42 : 0.23)))
-        : 0);
-    const heavyImpactStickMs = spec.id === 'earth'
-      ? (isHeavyFinisher ? 135 : 0)
-      : (spec.id === 'berserker' ? (isHeavyFinisher ? 115 : 0) : 0);
+    const heavyCamAmp = impProf
+      ? (normKey === 'R' ? impProf.camR : (!isLmbCast ? impProf.camSk : (isHeavyFinisher ? impProf.camFin : impProf.cam12)))
+      : 0;
+    const heavyImpactStickMs = impProf ? (isHeavyFinisher ? impProf.stick : 0) : 0;
+    const heavyCamAxis = impProf ? impProf.axis : 'vertical';
 
     const mainHex = spec.colors.mainHex, a1Hex = spec.colors.accent1Hex, a2Hex = spec.colors.accent2Hex;
     // v11.8 Update Real-Time Attack Pattern HUD Badge & Trigger B-Branch New Pattern Physics!
@@ -27186,24 +27640,32 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       rangedFx = createStylizedRangedAttack('time', 3.4, spec.colors, true, 2, 'skill_qe');
       addNode(rangedFx.group);
     } else if (effMv.deliveryType === 'FIST_DASH_PUNCH') {
-      // v11.6 Fist Q: Straight-Line Meteor Dash Punch + Giant Golden Shockwave Cone!
+      // v11.18 Guardian Shield Bash Q: Straight-Line Heavy Bash + Gold/Bronze Dual Shockwave Rings!
       const pGrp = new THREE.Group();
       const cone = new THREE.Mesh(
-        new THREE.ConeGeometry(1.75, 5.2, 18, 1, true),
-        new THREE.MeshBasicMaterial({ color: mainHex, transparent: true, opacity: 0.88, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        new THREE.ConeGeometry(1.85, 5.4, 18, 1, true),
+        new THREE.MeshBasicMaterial({ color: '#eab308', transparent: true, opacity: 0.86, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
       );
       cone.rotation.x = Math.PI / 2; cone.position.set(0, 2.2, 3.8);
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(1.85, 0.18, 10, 32),
-        new THREE.MeshBasicMaterial({ color: a2Hex, transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false })
+      const goldRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.05, 0.20, 10, 32),
+        new THREE.MeshBasicMaterial({ color: '#eab308', transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false })
       );
-      ring.position.set(0, 2.2, 6.2);
-      pGrp.add(cone, ring);
+      goldRing.position.set(0, 2.2, 6.2);
+      const bronzeRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.65, 0.22, 10, 32),
+        new THREE.MeshBasicMaterial({ color: '#b45309', transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      bronzeRing.rotation.x = Math.PI / 2; bronzeRing.position.set(0, 0.22, 6.2);
+      pGrp.add(cone, goldRing, bronzeRing);
+      pGrp.userData.goldBronzeShockRing = true;
       addNode(pGrp);
+      slashFx = { group: pGrp, goldBronzeShockRing: true, guardianShardCount: 10, update() {} };
       customUpdaters.push((t, u) => {
         const fd = u < 0.72 ? 1.0 : Math.max(0, 1 - (u - 0.72) / 0.28);
-        cone.scale.set(0.65 + u * 0.9, 1, 0.65 + u * 0.9); cone.material.opacity = fd * 0.88;
-        ring.scale.setScalar(0.5 + u * 1.45); ring.material.opacity = fd * 0.96;
+        cone.scale.set(0.65 + u * 0.9, 1, 0.65 + u * 0.9); cone.material.opacity = fd * 0.86;
+        goldRing.scale.setScalar(0.5 + u * 1.5); goldRing.material.opacity = fd * 0.94;
+        bronzeRing.scale.setScalar(0.55 + u * 1.6); bronzeRing.material.opacity = fd * 0.88;
       });
     } else if (effMv.deliveryType === 'FIST_8HIT_FLURRY') {
       // v11.6 Fist E: Rapid 8-Hit Golden Fist Afterimage Barrage + Alternating Hitsparks!
@@ -27772,20 +28234,32 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       stopLocalZ: stopLocalZ !== null ? Number(stopLocalZ.toFixed(3)) : null,
       hitIds: hitDummies.map(d => d.id),
       hitDmgBreakdown,
-      // v11.17 Terra & Crimson Heavy Impact Telemetry
+      // v11.17 + v11.18 6-Weapon Impact Telemetry (Terra, Crimson + Shadow, Volt, Ice, Guardian)
       heavyFeel: {
         isHeavyHitter,
+        isV1118ImpactKit,
         isHeavyFinisher,
         hitstopMs: Math.round(hitstopDur * 1000),
         totalDurSec: Number(totalDur.toFixed(3)),
         impactTSec: Number(impactT.toFixed(3)),
         cameraPunchAmp: heavyCamAmp,
+        cameraAxis: heavyCamAxis,
         impactStickMs: heavyImpactStickMs,
         groundCrater: !!(slashFx && slashFx.heavyCrater),
         rockDebrisCount: slashFx && slashFx.rockDebrisCount ? slashFx.rockDebrisCount : 0,
         crimsonFissure: !!(slashFx && slashFx.crimsonFissure),
         crimsonSparkCount: slashFx && slashFx.crimsonSparkCount ? slashFx.crimsonSparkCount : 0,
-        sfxProfile: spec.id === 'earth' ? 'terra_hammer_slam' : (spec.id === 'berserker' ? 'crimson_greatsword_cleave' : null),
+        violetXFlash: !!(slashFx && slashFx.violetXFlash),
+        shadowInkCount: slashFx && slashFx.shadowInkCount ? slashFx.shadowInkCount : 0,
+        shadowAfterimageCount: slashFx && slashFx.shadowAfterimageCount ? slashFx.shadowAfterimageCount : 0,
+        pureWhiteBolt1F: !!(rangedFx && rangedFx.pureWhiteBolt1F),
+        zigzagArcDecay: !!(rangedFx && rangedFx.zigzagArcDecay),
+        voltSparkCount: rangedFx && rangedFx.voltSparkCount ? rangedFx.voltSparkCount : 0,
+        crystalBurst: !!(rangedFx && rangedFx.crystalBurst),
+        iceShardCount: rangedFx && rangedFx.iceShardCount ? rangedFx.iceShardCount : 0,
+        goldBronzeShockRing: !!(slashFx && slashFx.goldBronzeShockRing),
+        guardianShardCount: slashFx && slashFx.guardianShardCount ? slashFx.guardianShardCount : 0,
+        sfxProfile: impProf ? impProf.sfx : null,
         audioTriggered: false,
       },
     };
@@ -27793,7 +28267,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
     activeCast = {
       spec, inputKey, normKey, mv: effMv, mech, shape, origin, chargeFrac, isBoosted, isAmbushCrit, stacksConsumed,
       isLmb: isLmbCast, aaAnimStyle, comboStep: comboStepThisCast, vfxSignatureId: activeVfxSigId,
-      isHeavyHitter, isHeavyFinisher, heavyCamAmp, heavyImpactStickMs,
+      isHeavyHitter, isV1118ImpactKit, isHeavyFinisher, heavyCamAmp, heavyImpactStickMs, heavyCamAxis, impProf,
       windup: aaWindupVal, motionLock: aaMotionLockVal, moveScale: aaMoveScaleVal,
       kitingCanceled: false,
       skillNameKr: skillTitle, dmg: finalDmg, hitDummies, hitDmgList, comboDetonated,
@@ -28575,7 +29049,7 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
       const heavyKnockX = Math.sin(c.origin.yaw), heavyKnockZ = Math.cos(c.origin.yaw);
       const heavyOpts = c.isHeavyHitter ? {
         heavy: true,
-        squash: c.spec.id === 'earth' ? (c.isHeavyFinisher ? 0.95 : 0.62) : (c.isHeavyFinisher ? 0.82 : 0.52),
+        squash: c.impProf ? (c.isHeavyFinisher ? c.impProf.squashFin : c.impProf.squash12) : 0.72,
         knockX: heavyKnockX,
         knockZ: heavyKnockZ,
         hitFreezeSec: c.hitstopDur,
@@ -28797,6 +29271,34 @@ function createCombatController(scene, mannequin, dummyArena, bloomPass, callbac
           const horiz = Math.sin(p * 72) * amp * (activeCast.isHeavyFinisher ? 0.45 : 0.92);
           const punchZoom = activeCast.isHeavyFinisher ? (-0.42 * decay) : (-0.16 * decay);
           return { x: horiz, y: vertDump, zoom: punchZoom };
+        }
+        if (activeCast.spec.id === 'fist') {
+          // v11.18 Guardian Shield Bash: Dominant HORIZONTAL Camera Punch (수평 카메라 펀치!) + heavy shield zoom kick!
+          const horizPunch = Math.cos(p * 36) * amp * (activeCast.isHeavyFinisher ? 1.42 : 1.12);
+          const subtleVert = Math.sin(p * 52) * amp * 0.24;
+          const punchZoom = activeCast.isHeavyFinisher ? (-0.38 * decay) : (-0.14 * decay);
+          return { x: horizPunch, y: subtleVert, zoom: punchZoom };
+        }
+        if (activeCast.spec.id === 'assassin') {
+          // v11.18 Shadow Dagger: Crisp diagonal backstab whip-cut kick!
+          const sx = Math.cos(p * 64) * amp * (activeCast.comboStep === 2 ? -1.08 : 1.05);
+          const sy = Math.sin(p * 74) * amp * 0.76;
+          const punchZoom = activeCast.isHeavyFinisher ? (-0.26 * decay) : (-0.10 * decay);
+          return { x: sx, y: sy, zoom: punchZoom };
+        }
+        if (activeCast.spec.id === 'thunder') {
+          // v11.18 Volt Lightning: Sharp high-frequency electric snap jolt!
+          const sx = Math.sin(p * 118) * amp * 1.12;
+          const sy = Math.cos(p * 126) * amp * 0.85;
+          const punchZoom = activeCast.isHeavyFinisher ? (-0.22 * decay) : (-0.08 * decay);
+          return { x: sx, y: sy, zoom: punchZoom };
+        }
+        if (activeCast.spec.id === 'ice') {
+          // v11.18 Ice Crystal Shatter: Freeze-lock pullback zoom + crisp radial tremor!
+          const sx = Math.sin(p * 78) * amp * 0.82;
+          const sy = -amp * 0.86 * Math.cos(p * 44);
+          const punchZoom = activeCast.isHeavyFinisher ? (-0.34 * decay) : (-0.12 * decay);
+          return { x: sx, y: sy, zoom: punchZoom };
         }
         // Crimson (berserker): Directional cleave whip punch (Horizontal 1타 / Diagonal 2타 / Vertical Split 3타!)
         const isVert = activeCast.isHeavyFinisher;
@@ -31983,11 +32485,11 @@ window.__KIAURA_EMBEDDED__ = {
 
   let simT = 0.85;
   window.__KIAURA_3D__ = {
-    getVersion() { return 'v11.17'; },
+    getVersion() { return 'v11.18'; },
     getMobileUiState() {
       const cr = canvas.getBoundingClientRect();
       return {
-        version: 'v11.17',
+        version: 'v11.18',
         isMobileUi, isPortrait: isPortraitView, touchPadEnabled, activeDrawer: activeMobileDrawer,
         orientHintVisible: !!(document.getElementById('mobOrientHint') && document.getElementById('mobOrientHint').classList.contains('show')),
         stickVec: { x: Number(stickVecX.toFixed(3)), y: Number(stickVecY.toFixed(3)), mag: Number(stickMag.toFixed(3)) },
@@ -32119,6 +32621,163 @@ window.__KIAURA_EMBEDDED__ = {
       };
     },
 
+    // === v11.18 4-WEAPON IMPACT OVERHAUL VERIFY (SHADOW / VOLT / ICE / GUARDIAN) ===
+    runV1118FourWeaponsVerify() {
+      const prevIdx = activeIdx, prevX = playerX, prevZ = playerZ, prevYaw = playerYaw;
+      const prevZero = combat.isZeroCooldown();
+      const prevPlayable = playableMode;
+      if (!playableMode) setArenaMode('playable');
+      combat.setZeroCooldown(true);
+      statusShowcaseCam = null;
+      const failures = [];
+
+      function testWeaponCast(kitId, key, comboStep) {
+        const idx = specs.findIndex(x => x.id === kitId);
+        selectKit(idx, true);
+        combat.setBranch('Q', 'A');
+        combat.setBranch('E', 'A');
+        combat.cancel(true);
+        dummy.resetIdle();
+        const isRanged = kitId === 'thunder' || kitId === 'ice';
+        const d0z = isRanged ? -6.2 : -2.4;
+        dummy.list[0].setWorldPos(0, d0z);
+        dummy.list[1].setWorldPos(-2.2, d0z - 1.2);
+        for (let i = 2; i < dummy.list.length; i++) dummy.list[i].setWorldPos(24.0, -16.0);
+        applyPlayerWorldPos(0, 0.2, Math.PI);
+        cursorX = 0; cursorZ = d0z; aimYaw = Math.PI;
+        combat.setManualLockTarget(dummy.list[0].id);
+        if (comboStep) combat.setLmbComboStep(comboStep);
+        const hp0Before = dummy.list[0].getHp();
+        fireSkill(key, false);
+        if (combat.isCharging()) {
+          combat.update(0.45, specs[activeIdx], simT + 0.45, false);
+          simT += 0.45;
+          combat.releaseCharge();
+        }
+        let peakCamMag = 0, peakCamX = 0, peakCamY = 0;
+        let sawHitstop = false, saw1FFlash = false, impactAudioOk = false;
+        for (let s = 0; s < 55; s++) {
+          simT += 0.025;
+          const st = combat.update(0.025, specs[activeIdx], simT, false);
+          if (st && st.phase && st.phase.includes('히트스톱')) sawHitstop = true;
+          if (st && st.phase && st.phase.includes('1-FRAME')) saw1FFlash = true;
+          const cm = combat.getCameraMod();
+          const ax = Math.abs(cm.x || 0), ay = Math.abs(cm.y || 0);
+          const mag = Math.hypot(ax, ay);
+          if (mag > peakCamMag) peakCamMag = mag;
+          if (ax > peakCamX) peakCamX = ax;
+          if (ay > peakCamY) peakCamY = ay;
+          const dbgNow = combat.getLastCastDebug();
+          if (dbgNow && dbgNow.heavyFeel && dbgNow.heavyFeel.audioTriggered) impactAudioOk = true;
+        }
+        const dbg = combat.getLastCastDebug();
+        const hf = dbg.heavyFeel || {};
+        const dmg0 = Math.max(0, Math.round(hp0Before - dummy.list[0].getHp()));
+        return {
+          kitId, key, comboStep: comboStep || 0, dmg0,
+          hitstopMs: hf.hitstopMs || 0,
+          impactStickMs: hf.impactStickMs || 0,
+          cameraAxis: hf.cameraAxis || null,
+          violetXFlash: !!hf.violetXFlash,
+          shadowInkCount: hf.shadowInkCount || 0,
+          shadowAfterimageCount: hf.shadowAfterimageCount || 0,
+          pureWhiteBolt1F: !!hf.pureWhiteBolt1F,
+          zigzagArcDecay: !!hf.zigzagArcDecay,
+          voltSparkCount: hf.voltSparkCount || 0,
+          crystalBurst: !!hf.crystalBurst,
+          iceShardCount: hf.iceShardCount || 0,
+          goldBronzeShockRing: !!hf.goldBronzeShockRing,
+          guardianShardCount: hf.guardianShardCount || 0,
+          peakCamMag: Number(peakCamMag.toFixed(3)),
+          peakCamX: Number(peakCamX.toFixed(3)),
+          peakCamY: Number(peakCamY.toFixed(3)),
+          sawHitstop, saw1FFlash,
+          audioTriggered: impactAudioOk,
+          sfxProfile: hf.sfxProfile || null,
+        };
+      }
+
+      const sh1 = testWeaponCast('assassin', 'LMB', 1);
+      const sh2 = testWeaponCast('assassin', 'LMB', 2);
+      const sh3 = testWeaponCast('assassin', 'LMB', 3);
+      const shE = testWeaponCast('assassin', 'E', null);
+      const shR = testWeaponCast('assassin', 'R', null);
+
+      const vt1 = testWeaponCast('thunder', 'LMB', 1);
+      const vt2 = testWeaponCast('thunder', 'LMB', 2);
+      const vt3 = testWeaponCast('thunder', 'LMB', 3);
+      const vtQ = testWeaponCast('thunder', 'Q', null);
+      const vtR = testWeaponCast('thunder', 'R', null);
+
+      const ic1 = testWeaponCast('ice', 'LMB', 1);
+      const ic2 = testWeaponCast('ice', 'LMB', 2);
+      const ic3 = testWeaponCast('ice', 'LMB', 3);
+      const icQ = testWeaponCast('ice', 'Q', null);
+      const icR = testWeaponCast('ice', 'R', null);
+
+      const gd1 = testWeaponCast('fist', 'LMB', 1);
+      const gd2 = testWeaponCast('fist', 'LMB', 2);
+      const gd3 = testWeaponCast('fist', 'LMB', 3);
+      const gdQ = testWeaponCast('fist', 'Q', null);
+      const gdR = testWeaponCast('fist', 'R', null);
+
+      // Shadow (assassin) assertions
+      if (sh1.hitstopMs !== 48 || sh2.hitstopMs !== 48 || sh3.hitstopMs !== 75 || shE.hitstopMs !== 75) failures.push(`shadowHitstop:${sh1.hitstopMs}/${sh2.hitstopMs}/${sh3.hitstopMs}/${shE.hitstopMs}`);
+      if (!sh3.violetXFlash || sh3.shadowInkCount < 10 || sh3.shadowAfterimageCount < 3) failures.push(`shadowVfx:${sh3.violetXFlash}/${sh3.shadowInkCount}/${sh3.shadowAfterimageCount}`);
+      if (sh3.sfxProfile !== 'shadow_dagger_slice' || !sh3.sawHitstop || !sh3.audioTriggered || sh3.peakCamMag < 0.18) failures.push(`shadowJuice:${sh3.sfxProfile}/${sh3.sawHitstop}/${sh3.audioTriggered}/${sh3.peakCamMag}`);
+
+      // Volt (thunder) assertions
+      if (vt1.hitstopMs !== 42 || vt2.hitstopMs !== 42 || vt3.hitstopMs !== 65 || vtQ.hitstopMs !== 65) failures.push(`voltHitstop:${vt1.hitstopMs}/${vt2.hitstopMs}/${vt3.hitstopMs}/${vtQ.hitstopMs}`);
+      if (!vt3.pureWhiteBolt1F || !vt3.zigzagArcDecay || vt3.voltSparkCount < 8) failures.push(`voltVfx:${vt3.pureWhiteBolt1F}/${vt3.zigzagArcDecay}/${vt3.voltSparkCount}`);
+      if (vt3.sfxProfile !== 'volt_lightning_snap' || !vt3.sawHitstop || !vt3.audioTriggered || vt3.peakCamMag < 0.16) failures.push(`voltJuice:${vt3.sfxProfile}/${vt3.sawHitstop}/${vt3.audioTriggered}/${vt3.peakCamMag}`);
+
+      // Ice (ice) assertions
+      if (ic1.hitstopMs !== 55 || ic2.hitstopMs !== 55 || ic3.hitstopMs !== 95 || icQ.hitstopMs !== 95) failures.push(`iceHitstop:${ic1.hitstopMs}/${ic2.hitstopMs}/${ic3.hitstopMs}/${icQ.hitstopMs}`);
+      if (!ic3.crystalBurst || ic3.iceShardCount !== 10) failures.push(`iceVfx:${ic3.crystalBurst}/${ic3.iceShardCount}`);
+      if (ic3.sfxProfile !== 'ice_crystal_shatter' || !ic3.sawHitstop || !ic3.audioTriggered || ic3.peakCamMag < 0.20) failures.push(`iceJuice:${ic3.sfxProfile}/${ic3.sawHitstop}/${ic3.audioTriggered}/${ic3.peakCamMag}`);
+
+      // Guardian (fist) assertions
+      if (gd1.hitstopMs !== 62 || gd2.hitstopMs !== 62 || gd3.hitstopMs !== 110 || gdQ.hitstopMs !== 110) failures.push(`guardianHitstop:${gd1.hitstopMs}/${gd2.hitstopMs}/${gd3.hitstopMs}/${gdQ.hitstopMs}`);
+      if (!gd3.goldBronzeShockRing || !gdQ.goldBronzeShockRing || gd3.guardianShardCount < 10) failures.push(`guardianVfx:${gd3.goldBronzeShockRing}/${gdQ.goldBronzeShockRing}/${gd3.guardianShardCount}`);
+      if (gd3.cameraAxis !== 'horizontal' || gd3.peakCamX < gd3.peakCamY * 2.0) failures.push(`guardianHorizCam:${gd3.cameraAxis}/${gd3.peakCamX}/${gd3.peakCamY}`);
+      if (gd3.sfxProfile !== 'guardian_shield_gong' || !gd3.sawHitstop || !gd3.audioTriggered || gd3.peakCamMag < 0.25) failures.push(`guardianJuice:${gd3.sfxProfile}/${gd3.sawHitstop}/${gd3.audioTriggered}/${gd3.peakCamMag}`);
+
+      // Verify mute guard across all 4 new SFX profiles
+      const prevMuted = HeavyImpactAudio.isMuted();
+      HeavyImpactAudio.setMuted(true);
+      for (const id of ['assassin', 'thunder', 'ice', 'fist']) {
+        const ev = HeavyImpactAudio.playHeavyImpact(id, 3, false);
+        if (!ev || ev.muted !== true) failures.push('audioMuteGuardFailed:' + id);
+      }
+      HeavyImpactAudio.setMuted(prevMuted);
+
+      // Memory leak check
+      combat.cancel(true);
+      combat.update(0.5, specs[activeIdx], simT + 0.5, false);
+      const leakedVfxChildren = combat.getVfxRoot().children.length;
+      if (leakedVfxChildren !== 0) failures.push('leakedVfxChildren=' + leakedVfxChildren);
+
+      // Restore
+      combat.cancel(true);
+      combat.setZeroCooldown(prevZero);
+      if (!prevPlayable) setArenaMode('showcase');
+      dummy.resetIdle();
+      selectKit(prevIdx, true);
+      applyPlayerWorldPos(prevX, prevZ, prevYaw);
+      composer.render();
+
+      return {
+        passed: failures.length === 0,
+        failures,
+        shadow:   { lmb1: sh1, lmb2: sh2, lmb3: sh3, e: shE, r: shR },
+        volt:     { lmb1: vt1, lmb2: vt2, lmb3: vt3, q: vtQ, r: vtR },
+        ice:      { lmb1: ic1, lmb2: ic2, lmb3: ic3, q: icQ, r: icR },
+        guardian: { lmb1: gd1, lmb2: gd2, lmb3: gd3, q: gdQ, r: gdR },
+        audioState: HeavyImpactAudio.getState(),
+        leakedVfxChildren,
+      };
+    },
+
     setupHeavyImpactFrameShot(kitId = 'earth', comboStep = 3, phase = 'impact') {
       playing = false;
       if (!playableMode) setArenaMode('playable');
@@ -32128,12 +32787,12 @@ window.__KIAURA_EMBEDDED__ = {
       combat.setBranch('E', 'A');
       combat.cancel(true);
       dummy.resetIdle();
-      // Place hero at (-3.2, -2.6) facing +X toward Front Dummy #0 at (+1.4, -2.6) and side dummy (+2.8, -4.4) on dark court floor!
+      const isRanged = kitId === 'thunder' || kitId === 'ice';
       const laneZ = -2.6;
-      const px = -3.2, pz = laneZ;
-      const d0x = 1.4, d0z = laneZ;
+      const px = isRanged ? -4.2 : -3.0, pz = laneZ;
+      const d0x = isRanged ? 2.4 : 0.6, d0z = laneZ;
       dummy.list[0].setWorldPos(d0x, d0z);
-      dummy.list[1].setWorldPos(2.8, laneZ - 1.8);
+      dummy.list[1].setWorldPos(d0x + 1.8, laneZ - 1.8);
       for (let i = 2; i < dummy.list.length; i++) dummy.list[i].setWorldPos(24.0, -16.0);
       if (dummy.allies) for (const a of dummy.allies) a.setWorldPos(24.0, 16.0);
       const yaw = Math.atan2(d0x - px, d0z - pz);
@@ -32141,19 +32800,37 @@ window.__KIAURA_EMBEDDED__ = {
       cursorX = d0x; cursorZ = d0z; aimYaw = yaw;
       combat.setManualLockTarget(dummy.list[0].id);
       combat.setLmbComboStep(comboStep);
-      const fracMap = { windup: 0.34, impact: 0.48, stick: 0.62, recovery: 0.86 };
-      const targetFrac = fracMap[phase] !== undefined ? fracMap[phase] : 0.48;
+      const isV1118Kit = kitId === 'assassin' || kitId === 'thunder' || kitId === 'ice' || kitId === 'fist';
+      const fracMap = isV1118Kit
+        ? { windup: 0.24, impact: 0.43, stick: 0.66, aftermath: 0.66, recovery: 0.86 }
+        : { windup: 0.34, impact: 0.48, stick: 0.62, aftermath: 0.62, recovery: 0.86 };
+      const targetFrac = fracMap[phase] !== undefined ? fracMap[phase] : (isV1118Kit ? 0.43 : 0.48);
+      const impactLabels = {
+        earth: '💥 대지 분쇄! 115ms',
+        berserker: '🩸 혈월 양단! 110ms',
+        assassin: '🗡 자줏빛 X섬광! 75ms',
+        thunder: '⚡ 1F 순백 낙뢰! 65ms',
+        ice: '❄ 빙결 결정 폭발! 95ms',
+        fist: '🛡 금강 헤비 블록! 110ms',
+      };
+      const aftermathLabels = {
+        earth: '🪨 135ms Impact Stick',
+        berserker: '⚔ 붉은 균열 잔상',
+        assassin: '🟣 먹물·그림자 10파편',
+        thunder: '⚡ 지그재그 아크 소멸',
+        ice: '💎 반투명 빙정 10파편',
+        fist: '🔔 황금·청동 충격파 링',
+      };
       const res = combat.scrubUniteComboFrame(specs[activeIdx], {
         fireKey: 'LMB',
         lmbCount: Math.max(0, comboStep - 1),
         targetFrac,
         forceWhiteFlash: phase === 'impact',
         preserveTargets: true,
-        customLabel: phase === 'impact'
-          ? (kitId === 'earth' ? '💥 대지 분쇄! 115ms' : '🩸 혈월 양단! 110ms')
-          : (kitId === 'earth' ? '🪨 135ms Impact Stick' : '⚔ 붉은 균열 잔상'),
+        customLabel: phase === 'impact' ? (impactLabels[kitId] || '💥 IMPACT') : (aftermathLabels[kitId] || '✨ AFTERMATH'),
       });
-      statusShowcaseCam = { x: 0.4, y: 10.4, z: laneZ + 16.4, lx: 0.4, ly: 2.0, lz: laneZ };
+      const camCx = isRanged ? -0.4 : -0.8;
+      statusShowcaseCam = { x: camCx, y: isRanged ? 10.8 : 9.8, z: laneZ + (isRanged ? 16.8 : 15.2), lx: camCx, ly: 2.0, lz: laneZ };
       updateCamera(1);
       composer.render();
       return Object.assign({ kitId, comboStep, phase, targetFrac }, res, { heavyFeel: combat.getLastCastDebug().heavyFeel });
