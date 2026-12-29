@@ -1265,13 +1265,17 @@
                 : ''
             }
             <a class="moving-plan-link" href="${esc(hasPlanB && layoutPlan === 'planB' ? lp.planB.floorplanUrl : lp.planA.floorplanUrl)}">📐 실측 평면도 (플랜 A) ↗</a>
+            <a class="moving-plan-link" href="./planA-v3-3d-viewer.html">🧊 플랜 A 1:1 3D 뷰어 ↗</a>
           </div>
         </section>${
           (!hasPlanB || layoutPlan !== 'planB') && lp.planA?.highlights?.length
             ? `<section class="moving-planb-brief" aria-label="이사 플랜 A 확정 요약">
                 <div class="moving-planb-brief-head">
                   <h3>★ 이사 플랜 A 최종 확정 핵심 정리 · 2026-12-29 실측 반영</h3>
-                  <a href="./real-floorplan-layout.html?preset=planA">모듈러 평면도(보니타 Q · 룸앤홈 지아 · 트루베 2000) 열기 ↗</a>
+                  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+                    <a href="./real-floorplan-layout.html?preset=planA">2D 실측 평면도 ↗</a>
+                    <a href="./planA-v3-3d-viewer.html">플랜 A v3 1:1 3D 뷰어 ↗</a>
+                  </div>
                 </div>
                 <div class="moving-planb-grid">
                   ${lp.planA.highlights
@@ -1384,7 +1388,7 @@
     const hubHtml = `<section class="interior-hub" aria-label="공간 도면 및 3D 뷰어 바로가기">
       <div class="interior-hub-head">
         <h2>공간 도면 · 3D 뷰어 바로가기</h2>
-        <p>큰방 375×350cm 실측 · Three.js 3D · 소파 시뮬레이션</p>
+        <p>큰방 375×350cm · 작은방 240×210cm 실측 · 2D 평면도 &amp; 1:1 Archviz 3D</p>
       </div>
       <div class="interior-hub-grid">
         <a class="interior-hub-card" href="./real-floorplan-layout.html">
@@ -1395,6 +1399,16 @@
             <span class="hub-pill">2D 드래그</span>
             <strong>실측 평면도 ↗</strong>
             <small>가구 드래그 배치 · 동선 체크</small>
+          </div>
+        </a>
+        <a class="interior-hub-card" href="./planA-v3-3d-viewer.html">
+          <div class="interior-hub-thumb">
+            <img src="./planA-v3-3d-thumb.jpg?v=20261229" alt="플랜 A v3 1:1 3D 뷰어" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill is-3d">1:1 3D · 셰이더</span>
+            <strong>플랜 A v3 1:1 3D 뷰어 ↗</strong>
+            <small>뚫린 창문 · 벽 낮추기 · 거울 · 가구 이동</small>
           </div>
         </a>
         <a class="interior-hub-card" href="./room-3d-viewer.html">
@@ -2211,9 +2225,10 @@
               </div>
             </div>
             <div class="mini-link-row">
+              <a class="mini-link" href="./real-floorplan-layout.html">드래그 평면도 ↗</a>
+              <a class="mini-link" href="./planA-v3-3d-viewer.html">플랜 A 1:1 3D ↗</a>
               <a class="mini-link" href="./room-3d-viewer.html">룸 3D ↗</a>
               <a class="mini-link" href="./storage-3d-viewer.html">창고 3D ↗</a>
-              <a class="mini-link" href="./real-floorplan-layout.html">드래그 평면도 ↗</a>
               <a class="mini-link" href="./sofa-1p-vs-2p-compare.html">소파 비교 ↗</a>
             </div>
           </div>
@@ -2575,8 +2590,9 @@
       <section class="panel">
         <div class="panel-head"><h2>3D · 도면 바로가기</h2></div>
         <div class="stat-list">
-          <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>창고 3D 뷰어</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./planA-v3-3d-viewer.html"><b>플랜 A 1:1 3D 뷰어</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./real-floorplan-layout.html?a1mini=1"><b>드래그 평면도</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>창고 3D 뷰어</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./room-3d-viewer.html"><b>3D 룸 뷰어</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./sofa-1p-vs-2p-compare.html"><b>소파 1.5P vs 2P</b><span>열기 ↗</span></a>
         </div>
