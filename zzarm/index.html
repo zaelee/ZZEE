@@ -903,6 +903,7 @@
     .easy-grid { grid-template-columns: repeat(2, 1fr); }
     .gloss-grid { grid-template-columns: repeat(2, 1fr); }
     .viewer-grid { grid-template-columns: 1fr; }
+    .v-stage-col { order: -1; }
     .studio-grid { grid-template-columns: 1fr; }
     .bom-summary-grid { grid-template-columns: repeat(2, 1fr); }
     .grid-2 { grid-template-columns: 1fr; }
@@ -912,7 +913,8 @@
     .card { padding: 18px 16px; border-radius: 16px; }
     .topbar-inner { padding: 10px 12px; }
     .brand-title span { display: none; }
-    .nav-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    .nav-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+    .nav-pills::-webkit-scrollbar { display: none; }
     .easy-grid, .gloss-grid, .mini-leg, .bom-summary-grid { grid-template-columns: 1fr; }
     .hero-stats { grid-template-columns: 1fr 1fr; }
     .h-stat .v { font-size: 17px; }
@@ -1367,7 +1369,7 @@
       <strong id="lb-title">3D 스튜디오 분해도</strong>
       <button class="lb-close" onclick="closeLightbox()">닫기 ✕</button>
     </div>
-    <img id="lb-img" src="" alt="확대 이미지">
+    <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="확대 이미지">
   </div>
 </div>
 
