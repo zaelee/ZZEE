@@ -6,7 +6,7 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-29",
-    "priceAsOf": "2026-12-29 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 57,900원 · 패런트 202 · 바오트 2P · 헤즈로 · 리앤룸 반창숏 3곳 커튼 · 수프로 월넛 스위치 포함 · 총 2,881,350원) / 이사 선택 5종 (379,170원)",
+    "priceAsOf": "2026-12-29 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 헤즈로 · 리앤룸 반창숏 3곳 커튼 · 수프로 월넛 스위치 포함 · 총 2,881,350원) / 이사 선택 5종 (379,170원)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -1694,32 +1694,33 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "monitor-arm",
         "category": "가전·화면",
-        "label": "★ 노스바유 NB F100A 롱리치 싱글 모니터암 (65.0cm · B1 우측뒤 확정)",
+        "label": "★ 노스바유 NB F100A 롱리치 싱글 모니터암 · 블랙 (65.0cm · B1 우측뒤 확정)",
         "kind": "cart",
         "selected": true,
         "options": [
           {
             "id": "nb-f100a",
-            "name": "★ 노스바유 NB F100A 롱리치 싱글 모니터암 (65.0cm · 3~12kg · USB 3.0 · 22~35형)",
+            "name": "★ 노스바유 NB F100A 롱리치 싱글 모니터암 · 블랙 (65.0cm · 3~12kg · USB 3.0 · 22~35형)",
             "priceMin": 57900,
-            "priceMax": 68300,
+            "priceMax": 57900,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceCheckedAt": "2026-12-28",
-            "priceNote": "2026-12-28 라이브 재고 검증: 쿠팡 해외배송 57,900원 무료배송(1/14 도착) / 네이버 국내재고 최저 64,800원 + 배송 3,500원 = 68,300원(★4.91 · 리뷰 1,027). (오늘의집 49,000원은 품절 상태).",
-            "dimensions": "최대 연장 65.0cm(650mm) · 엘리베이션 345mm(최대 530mm) · 3~12kg · 클램프 10~90mm · VESA 75/100 · USB 3.0",
+            "priceCheckedAt": "2026-12-29",
+            "priceNote": "2026-12-29 블랙 기준 라이브 재고 검증: 쿠팡 해외배송 블랙 최저 57,900원 무료배송(1/15 도착 예정 · 쿠팡 로켓배송 재고 없음) / 네이버 국내재고 정품 블랙 64,800원 + 배송비 3,500원 = 68,300원(2~3일 빠른배송 · ★4.91 · 리뷰 1,027). ※ 화이트는 국내재고 93,300원(보조 옵션).",
+            "dimensions": "최대 연장 65.0cm(650mm) · 엘리베이션 345mm(최대 530mm) · 3~12kg · 클램프 10~90mm · VESA 75/100 · USB 3.0 · 매트 블랙",
             "checks": [
               "★ 확정 장착 위치: 1600×600 책상 우측 뒤 모서리(B1 · X=158) — 뒷벽 10~12cm 이격 시 1단 암 엘보 커튼 간섭 0mm!",
               "최대 리치 65.0cm · 지지하중 3~12kg (27~35인치 여유) · 바오트 2P 소파 중앙 1.69m / 아래좌석 1.44m 시청 가능.",
-              "평소 작업 모드 시 좌측으로 뻗어 X=95.5~106cm 구간 배치 (미닉스 상단과 높이 여유 확보)."
+              "평소 작업 모드 시 좌측으로 뻗어 X=95.5~106cm 구간 배치 (미닉스 상단과 높이 여유 확보).",
+              "💡 스테인리스/메탈 대안 참고: 동급 64cm+ 리얼 금속은 에르고트론 LX 폴리시드(유광 스텐 · 64cm · 쿠팡 공식 199,000원) / 에이스럭스 ET ARM-B1 실버(무광 아노다이징 · 70~75cm · 네이버 182,000원)만 소파 스윙 리치 충족."
             ],
             "links": [
               {
-                "label": "쿠팡 NB F100A (57,900원 무배 · 해외배송)",
+                "label": "쿠팡 NB F100A 블랙 (57,900원 무배 · 해외배송 1/15 도착)",
                 "url": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958"
               },
               {
-                "label": "네이버 국내재고 최저가 검색 (64,800+3,500 · ★4.91 리뷰 1,027)",
+                "label": "네이버 국내재고 블랙 최저가 (64,800+3,500 = 68,300원 · ★4.91 리뷰 1,027)",
                 "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%EB%B8%94%EB%9E%99"
               },
               {
@@ -1729,34 +1730,34 @@ window.ZZEE_HOME_DATA = {
             ],
             "offers": [
               {
-                "seller": "쿠팡 (해외배송 무료배송)",
+                "seller": "쿠팡 (블랙 · 해외배송 무료배송)",
                 "url": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958",
                 "price": 57900,
                 "shipping": 0,
                 "delivered": 57900,
                 "verified": true,
-                "statusLabel": "2026-12-28 라이브 재고 최저가",
-                "checkedAt": "2026-12-28",
-                "conditions": "무료배송 · 해외배송 1/14 도착 예정."
+                "statusLabel": "2026-12-29 블랙 최저가 · 무료배송",
+                "checkedAt": "2026-12-29",
+                "conditions": "색상계열 블랙 · 무료배송 · 해외배송 1/15(금) 도착 예정 (쿠팡 로켓배송 미입고)."
               },
               {
-                "seller": "네이버 쇼핑 국내재고 (올데이 올웨이즈)",
+                "seller": "네이버 쇼핑 국내재고 · 블랙 (올데이 올웨이즈)",
                 "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%EB%B8%94%EB%9E%99",
                 "price": 64800,
                 "shipping": 3500,
                 "delivered": 68300,
                 "verified": true,
-                "statusLabel": "국내 재고 · ★4.91 (1,027)",
-                "checkedAt": "2026-12-28",
-                "conditions": "64,800원 + 배송비 3,500원 = 68,300원."
+                "statusLabel": "국내재고 블랙 · ★4.91 (1,027)",
+                "checkedAt": "2026-12-29",
+                "conditions": "블랙 국내 빠른배송(2~3일) · 64,800원 + 배송비 3,500원 = 68,300원."
               }
             ],
-            "fitGuide": "최대 65.0cm 롱리치 + 12kg 지지 + USB 3.0 내장. 1600 책상 우측 뒤 모서리(B1 · X=158) 장착 시 바오트 2P 소파 시청(1.44~1.69m)과 책상 작업(X=95.5~106cm) 모두 쾌적!",
+            "fitGuide": "최대 65.0cm 롱리치 + 12kg 지지 + USB 3.0 내장 · 매트 블랙 기준가 57,900원(국내재고 68,300원). 1600 책상 우측 뒤 모서리(B1 · X=158) 장착 시 바오트 2P 소파 시청(1.44~1.69m)과 책상 작업(X=95.5~106cm) 모두 쾌적!",
             "preferredStore": "쿠팡",
             "preferredUrl": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958",
             "buyUrl": "https://www.coupang.com/vp/products/9426504478?itemId=28292016645&vendorItemId=96204521958",
-            "buyLinkLabel": "쿠팡 NB F100A (57,900원)",
-            "imageUrl": "./assets/moving/planA_arm_f100a.jpg",
+            "buyLinkLabel": "쿠팡 NB F100A 블랙 (57,900원)",
+            "imageUrl": "./assets/moving/planA_arm_f100a_black.jpg",
             "imageExact": true,
             "deliveryTime": "해외 2주 / 네이버 국내 2~3일",
             "unattendedDelivery": "문앞 비대면 수령 가능",
@@ -1765,6 +1766,51 @@ window.ZZEE_HOME_DATA = {
             "orderTimingLabel": "입주 1~2주 전 주문 (해외배송 시)",
             "timingShort": "1~2주 전",
             "delivShort": "2~14일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "nb-f100a-white",
+            "name": "[보조 · 화이트] 노스바유 NB F100A 롱리치 싱글 · 화이트 (65.0cm · 3~12kg · 국내 93,300원)",
+            "priceMin": 89800,
+            "priceMax": 89800,
+            "shippingMin": 3500,
+            "shippingMax": 3500,
+            "priceCheckedAt": "2026-12-29",
+            "priceNote": "2026-12-29 네이버 국내재고 라이브 검증: 아웃스토리 89,800원 + 배송비 3,500원 = 93,300원 (블랙 대비 +25,000~35,400원 프리미엄).",
+            "dimensions": "최대 연장 65.0cm(650mm) · 엘리베이션 345mm(최대 530mm) · 3~12kg · 클램프 10~90mm · VESA 75/100 · USB 3.0 · 화이트",
+            "checks": [
+              "스펙은 블랙과 동일하나 국내 유통가가 93,300원으로 블랙(57,900~68,300원) 대비 2.5~3.5만 원 비쌈."
+            ],
+            "links": [
+              {
+                "label": "네이버 NB F100A 화이트 최저가 (89,800+3,500 = 93,300원)",
+                "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%ED%99%94%EC%9D%B4%ED%8A%B8"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "네이버 쇼핑 국내재고 · 화이트 (아웃스토리)",
+                "url": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%ED%99%94%EC%9D%B4%ED%8A%B8",
+                "price": 89800,
+                "shipping": 3500,
+                "delivered": 93300,
+                "verified": true,
+                "statusLabel": "2026-12-29 화이트 국내재고 최저",
+                "checkedAt": "2026-12-29",
+                "conditions": "89,800원 + 배송비 3,500원 = 93,300원."
+              }
+            ],
+            "preferredStore": "네이버",
+            "preferredUrl": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%ED%99%94%EC%9D%B4%ED%8A%B8",
+            "buyUrl": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EC%8A%A4%EB%B0%94%EC%9C%A0+NB+F100A+%ED%99%94%EC%9D%B4%ED%8A%B8",
+            "buyLinkLabel": "네이버 NB F100A 화이트 (93,300원)",
+            "imageUrl": "./assets/moving/planA_arm_f100a.jpg",
+            "imageExact": true,
+            "deliveryTime": "2~3영업일 (국내재고)",
+            "unattendedDelivery": "문앞 비대면 수령 가능",
+            "unattendedType": "parcel",
+            "timingShort": "3일 전",
+            "delivShort": "2~3일",
             "unattShort": "문앞 수령 O"
           },
           {
