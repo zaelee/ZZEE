@@ -7580,14 +7580,14 @@ window.ZZEE_HOME_DATA = {
         "categories": [
           "wear"
         ],
-        "searchText": "nike air force 1 low gore-tex vibram hv5953-001 off noir black 나이키 에어포스1 고어텍스 비브람 방수 신발 스니커즈 의류",
+        "searchText": "nike air force 1 low gore-tex vibram hv5953-001 off noir black 255 255mm 나이키 에어포스1 고어텍스 비브람 방수 신발 스니커즈 의류",
         "image": "./assets/wishlist/nike-af1-gtx-vibram.jpg",
         "alt": "나이키 에어 포스 1 로우 고어텍스 비브람 오프 누아르 앤 블랙 (HV5953-001)",
         "width": 780,
         "height": 780,
-        "categoryLabel": "신발 · 방수 스니커즈",
+        "categoryLabel": "신발 · 방수 스니커즈 · 희망 255mm",
         "title": "Nike Air Force 1 Low GTX Vibram®",
-        "model": "HV5953-001 · Off Noir / Black · 100% 방수",
+        "model": "HV5953-001 · Off Noir / Black · 100% 방수 · 희망 255mm",
         "priceLabel": "무신사 공식 쿠폰가",
         "price": "₩177,650",
         "priceKrw": 177650,
@@ -7596,13 +7596,13 @@ window.ZZEE_HOME_DATA = {
         "compare": "N배송 ₩199K · KREAM ₩139K~",
         "reason": "인스타 릴스(@soondoll_22) 발굴 방수 데일리 스니커즈. 천연가죽 + GORE-TEX 생활 방수 멤브레인 + Vibram® 러그 아웃솔 조합으로 비·눈길 전천후 대응. 굽높이 3.5~4cm 묵직한 로우탑 볼륨이 세미 와이드 팬츠(밑단 22~24cm)와 비율 궁합이 매우 좋습니다.",
         "specs": [
+          "희망 사이즈 255mm",
           "HV5953-001",
           "GORE-TEX 방수",
           "Vibram® 러그 아웃솔",
-          "무신사 공식 177,650원",
-          "KREAM 139,000원~"
+          "무신사 공식 177,650원 · KREAM 139,000원~"
         ],
-        "watch": "사이즈 팁: 고어텍스 구조로 일반 에어포스 1보다 발볼이 약간 타이트함. 보통 발볼은 정사이즈, 발볼·발등이 넓거나 두꺼운 양말 착용 시 반업(+5mm) 권장(반다운 비추천). KREAM 139,000원은 특정 사이즈 최저가이며 주요 남성 사이즈 실체결가는 16.7~18.8만원(+수수료).",
+        "watch": "확정/희망 사이즈: 255mm. 고어텍스 이너 부티(방수 멤브레인) 구조로 일반 에어포스 1보다 발볼·발등이 약간 타이트하게 느껴지므로, 머렐 정글목 250mm가 딱 맞는 발 기준 255mm(+5mm) 선택이 정확히 합리적입니다(반다운 비추천). KREAM 139,000원은 특정 사이즈 최저가이며 주요 남성 사이즈 실체결가는 16.7~18.8만원(+수수료).",
         "primary": {
           "label": "무신사 공식 (₩177,650 무배)",
           "href": "https://www.musinsa.com/products/5705621"
@@ -8224,14 +8224,14 @@ window.ZZEE_HOME_DATA = {
         "categories": [
           "wear"
         ],
-        "searchText": "merrell jungle moc gunsmoke j60787 m26a1-mol503gns j63787w 머렐 남성 정글목 건스모크 슬립온 피그 스웨이드 스티키 러버 방한화 트레킹화 신발 의류",
+        "searchText": "merrell jungle moc gunsmoke j60787 m26a1-mol503gns j63787w 250 250mm us7 머렐 남성 정글목 건스모크 슬립온 피그 스웨이드 스티키 러버 방한화 트레킹화 신발 의류",
         "image": "./assets/wishlist/merrell-jungle-moc-gunsmoke.jpg",
         "alt": "머렐 남성 정글목 건스모크 (J60787)",
         "width": 680,
         "height": 680,
-        "categoryLabel": "신발 · 스웨이드 슬립온",
+        "categoryLabel": "신발 · 스웨이드 슬립온 · 실착 250mm",
         "title": "머렐 남성 정글목 — 건스모크 (J60787)",
-        "model": "J60787 · 국내 M26A1-MOL503GNS · 피그 스웨이드 슬립온",
+        "model": "J60787 · 국내 M26A1-MOL503GNS · 피그 스웨이드 슬립온 · 실착 250mm",
         "priceLabel": "네이버 비블루 최저가",
         "price": "₩94,180",
         "priceKrw": 94180,
@@ -8240,13 +8240,13 @@ window.ZZEE_HOME_DATA = {
         "compare": "와이드 J63787W ₩75,750 · 쿠팡직구 ₩134,430 · 공식몰 ₩159,000",
         "reason": "인스타 릴스(@mwohaneunjinado) 1년 실착 추천 슬립온. 천연 돈피(피그) 스웨이드 생활발수 어퍼 + 이중 고무밴드 + 뒤꿈치 Merrell Air Cushion + 스티키 러버 아웃솔 조합으로 착탈이 편하고 375g(270mm) · 굽높이 36mm로 데님·워크팬츠에 두루 어울립니다.",
         "specs": [
+          "실착 확정 250mm (US 7)",
           "J60787 / M26A1-MOL503GNS",
           "돈피 스웨이드 생활발수 · 375g",
           "굽 36mm · 스티키 러버 3mm",
-          "브러시드 골지 메쉬 안감",
-          "와이드핏 J63787W ₩75,750"
+          "브러시드 골지 메쉬 안감 · 와이드 J63787W"
         ],
-        "watch": "체크 포인트: 릴스에서 '기모'로 언급된 안감은 털(퍼)이 아닌 도톰한 브러시드 골지 메쉬이며, 완전 방수·빙판 전용이 아니므로 착용 전 방수 스프레이 도포 권장. 보통 발볼은 정사이즈, 발볼 넓음·두꺼운 양말 착용 시 반업(+5mm) 또는 와이드핏 J63787W(₩75,750) 추천(슬립온이라 +10mm 업 비추천). 쿠팡 검색 상단 ₩126,370(9745465981) 기본 옵션은 건스모크가 아닌 토프(J60801)이므로 옵션 품번 주의.",
+        "watch": "실착 사이즈 팩트체크(250mm 딱 맞음 확인): 머렐 정글목은 나이키 스니커즈 대비 둥근 토박스·넉넉한 볼륨의 슬립온 구조라 반 사이즈 크게 체감되며, 국내·해외 리뷰에서도 '나이키 255 발이 정글목 250(US 7)으로 가야 뒤꿈치 헐떡임 없이 맞는다'는 평이 다수입니다. 돈피 스웨이드는 1~2주 착화 후 자연스럽게 늘어나므로 250mm 확정이 정석이며, 한겨울 아주 두꺼운 양말·여유 핏 원할 때만 255mm 참고. 릴스 '기모' 표현은 실제 브러시드 골지 메쉬 안감이며 완전 방수·빙판 전용이 아니므로 방수 스프레이 권장. 쿠팡 ₩126,370(9745465981) 기본 옵션은 토프(J60801)이므로 품번 주의.",
         "primary": {
           "label": "네이버 최저가 비블루 (₩94,180 · 송료포함)",
           "href": "https://smartstore.naver.com/bblue/products/12314475874"
