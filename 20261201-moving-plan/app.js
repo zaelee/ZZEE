@@ -1408,37 +1408,17 @@
           <div class="interior-hub-body">
             <span class="hub-pill is-3d">1:1 3D · 셰이더</span>
             <strong>플랜 A v3 1:1 3D 뷰어 ↗</strong>
-            <small>뚫린 창문 · 벽 낮추기 · 거울 · 가구 이동</small>
-          </div>
-        </a>
-        <a class="interior-hub-card" href="./room-3d-viewer.html">
-          <div class="interior-hub-thumb">
-            <img src="./room-3d-isometric.jpg?v=20261208" alt="큰방 3D 모델링 뷰어" loading="lazy" />
-          </div>
-          <div class="interior-hub-body">
-            <span class="hub-pill is-3d">Three.js 3D</span>
-            <strong>큰방 3D 모델링 뷰어 ↗</strong>
-            <small>침대·소파·일자 데스크 3D</small>
+            <small>167cm 실루엣 · 모니터암 · 가구 넣기/빼기</small>
           </div>
         </a>
         <a class="interior-hub-card" href="./storage-3d-viewer.html">
           <div class="interior-hub-thumb">
-            <img src="./room-plan-closet.png?v=20261124v7" alt="수납장 3D 뷰어" loading="lazy" />
+            <img src="./room-plan-closet.png?v=20261124v7" alt="3D 프린터실" loading="lazy" />
           </div>
           <div class="interior-hub-body">
             <span class="hub-pill is-3d">Storage 3D</span>
-            <strong>수납장 3D 뷰어 ↗</strong>
-            <small>북향 창고 92×240cm · 3단 선반</small>
-          </div>
-        </a>
-        <a class="interior-hub-card" href="./sofa-1p-vs-2p-compare.html">
-          <div class="interior-hub-thumb">
-            <img src="./render-sofa-2p-160cm.jpg" alt="소파 1인 vs 2인 비교" loading="lazy" />
-          </div>
-          <div class="interior-hub-body">
-            <span class="hub-pill">치수 비교</span>
-            <strong>소파 1인 vs 2인 비교 ↗</strong>
-            <small>120cm vs 160cm 공간·시야</small>
+            <strong>3D 프린터실 ↗</strong>
+            <small>북향 창고 92×240cm · A1 mini 작업실</small>
           </div>
         </a>
         <a class="interior-hub-card" href="./blanket-series/index.html">
@@ -1935,7 +1915,7 @@
         <p>북향 창고(92×240×235cm) 50×52×82cm 3단 타워 · 보유 2종 ₩0 우선 활용 · Wi-Fi 2.4GHz 원격 출력</p>
       </div>
       <div class="printer-banner-actions">
-        <a class="primary" href="./storage-3d-viewer.html">창고 3D 뷰어 ↗</a>
+        <a class="primary" href="./storage-3d-viewer.html">3D 프린터실 ↗</a>
         <a href="./real-floorplan-layout.html?a1mini=1">드래그 평면도 ↗</a>
         <button type="button" data-open-domain="wishlist" data-open-id="bambu-a1-mini">위시 상세</button>
       </div>
@@ -2237,9 +2217,7 @@
             <div class="mini-link-row">
               <a class="mini-link" href="./real-floorplan-layout.html">드래그 평면도 ↗</a>
               <a class="mini-link" href="./planA-v3-3d-viewer.html">플랜 A 1:1 3D ↗</a>
-              <a class="mini-link" href="./room-3d-viewer.html">룸 3D ↗</a>
-              <a class="mini-link" href="./storage-3d-viewer.html">창고 3D ↗</a>
-              <a class="mini-link" href="./sofa-1p-vs-2p-compare.html">소파 비교 ↗</a>
+              <a class="mini-link" href="./storage-3d-viewer.html">3D 프린터실 ↗</a>
               <a class="mini-link" href="./curtain-install-guide.html">커튼·빔 가이드 ↗</a>
               <a class="mini-link" href="./blanket-series/index.html">블랭킷 시리즈 ↗</a>
             </div>
@@ -2604,9 +2582,7 @@
         <div class="stat-list">
           <a class="stat-row" style="text-decoration:none;" href="./planA-v3-3d-viewer.html"><b>플랜 A 1:1 3D 뷰어</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./real-floorplan-layout.html?a1mini=1"><b>드래그 평면도</b><span>열기 ↗</span></a>
-          <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>창고 3D 뷰어</b><span>열기 ↗</span></a>
-          <a class="stat-row" style="text-decoration:none;" href="./room-3d-viewer.html"><b>3D 룸 뷰어</b><span>열기 ↗</span></a>
-          <a class="stat-row" style="text-decoration:none;" href="./sofa-1p-vs-2p-compare.html"><b>소파 1.5P vs 2P</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>3D 프린터실</b><span>열기 ↗</span></a>
         </div>
       </section>
 
@@ -3219,7 +3195,7 @@
           <div class="modal-actions-bar">
             <button type="button" class="${isSelected ? 'is-on' : ''}" data-toggle-domain="printer" data-toggle-id="${esc(item.id)}" ${isOwned ? 'disabled' : ''}>${isOwned ? '✓ 보유 중 (₩0)' : isSelected ? '✓ 예산 담김' : '+ 예산 담기'}</button>
             ${safeHttpUrl(item.buyUrl) ? `<a class="primary" href="${esc(item.buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.buyLabel || '상품 정보 열기')} ↗</a>` : ''}
-            <a class="${safeHttpUrl(item.buyUrl) ? '' : 'primary'}" href="${esc(viewerHref)}">창고 3D에서 위치 보기 ↗</a>
+            <a class="${safeHttpUrl(item.buyUrl) ? '' : 'primary'}" href="${esc(viewerHref)}">3D 프린터실에서 위치 보기 ↗</a>
           </div>
 
           <div class="modal-kv-grid">
