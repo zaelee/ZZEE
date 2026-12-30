@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>플랜 A v3 · Archviz 1:1 3D 샌드박스 (실옵션 컬러 · 모보 2in1 · 뚫린 창문 · 벽 낮추기)</title>
+<title>플랜 A v3 · Archviz 1:1 3D 샌드박스 (컬러·러그·모보 2in1·건조기 가림천·벽 낮추기)</title>
 <style>
   :root {
     --canvas: #f5f4f0;
@@ -296,7 +296,7 @@
             <a class="nav-pill" href="./index.html#interior">← 이사 플랜</a>
             <a class="nav-pill accent" href="./real-floorplan-layout.html?preset=planA">2D 평면도 ↗</a>
           </div>
-          <div class="brand-sub">실옵션 컬러(바오트·듀블)·모보 2in1 리프트업·뚫린 창문·벽 낮추기(W)·GLSL SSAO·실시간 거울 · 16종 개폐</div>
+          <div class="brand-sub">실옵션 컬러(소파·듀블·러그·커튼)·카키/샌드 쿠션·건조기 가림천·모보 2in1·벽 낮추기(W) · 19종 개폐</div>
         </div>
 
         <div class="mode-bar" role="group" aria-label="작업 모드">
@@ -354,33 +354,47 @@
     <div id="pane-inspect" style="display:flex;flex-direction:column;gap:14px;">
       <div class="panel" id="styleOptionsPanel">
         <div class="panel-head" style="margin-bottom:10px;">
-          <h2 class="panel-title">실옵션 컬러 · 소파 앞 탁자</h2>
-          <span class="pill forest">오늘의집 실판매</span>
+          <h2 class="panel-title">실옵션 컬러 · 러그 · 소파 앞 탁자</h2>
+          <span class="pill forest">실시간 변경</span>
         </div>
 
         <div class="style-group">
           <div class="style-row-head">
-            <span class="style-label">바오트 오브 2P 소파 (4색)</span>
+            <span class="style-label">바오트 오브 2P 소파 (4색 · 1팔걸이)</span>
             <span class="style-val" id="sofaColorLabel">그린</span>
           </div>
           <div class="swatch-row" id="sofaSwatches"></div>
+          <div class="seg-row" style="margin-top:2px;">
+            <button class="seg-btn active" id="btnArmSouth" onclick="setSofaArm('south')">팔걸이 좌 (창가쪽)</button>
+            <button class="seg-btn" id="btnArmNorth" onclick="setSofaArm('north')">팔걸이 우 (옷장쪽)</button>
+          </div>
         </div>
 
         <div class="style-group">
           <div class="style-row-head">
-            <span class="style-label">듀블 회전의자 + 스툴 (8색)</span>
-            <label style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ink-muted);cursor:pointer;">
-              <input type="checkbox" id="chkStoolLink" checked onchange="setStoolLinked(this.checked)" /> 스툴 연동
-            </label>
+            <span class="style-label">듀블 회전의자 (8색 · 딥그린 천)</span>
+            <span class="style-val" id="chairColorLabel">다크그린</span>
           </div>
           <div class="swatch-row" id="chairSwatches"></div>
-          <div class="style-row-head" style="margin-top:1px;">
-            <span class="style-val" id="chairColorLabel">체어: 다크그린</span>
-            <span class="style-val" id="stoolColorLabel">스툴: 다크그린</span>
+        </div>
+
+        <div class="style-group">
+          <div class="style-row-head">
+            <span class="style-label">거실 대형 러그 (7색)</span>
+            <span class="style-val" id="rugColorLabel">딥그린 (기본)</span>
           </div>
-          <div id="stoolIndependentWrap" style="display:none;flex-direction:column;gap:6px;margin-top:4px;padding-top:7px;border-top:1px solid var(--hairline);">
-            <span class="style-val" style="color:var(--ink);font-weight:800;">듀블 발받침 스툴 단독 컬러</span>
-            <div class="swatch-row" id="stoolSwatches"></div>
+          <div class="swatch-row" id="rugSwatches"></div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-row-head">
+            <span class="style-label">암막 커튼 3곳 (5색 · 주창·침대·작은방)</span>
+            <span class="style-val" id="curtainColorLabel">딥그린 (기본)</span>
+          </div>
+          <div class="swatch-row" id="curtainSwatches"></div>
+          <div class="btn-row" style="margin-top:2px;">
+            <button class="mini-btn" id="btnMainCurtQuick" onclick="toggleInteractable('curtain_main_win')">주창 커튼: 닫힘</button>
+            <button class="mini-btn" id="btnDryerCurtainQuick" onclick="toggleInteractable('dryer_curtain')">건조기 천: 닫힘</button>
           </div>
         </div>
 
@@ -436,7 +450,7 @@
 
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">이동 가능 가구 (15모듈)</h2>
+          <h2 class="panel-title">이동 가능 가구 (14모듈)</h2>
           <span class="pill">클릭 선택</span>
         </div>
         <div class="item-list" id="furnitureList"></div>
@@ -446,7 +460,7 @@
     <div id="pane-doors" style="display:none;flex-direction:column;gap:14px;">
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">전 문·창문·옷장·서랍·커튼·리프트업 개별 개폐 (16종)</h2>
+          <h2 class="panel-title">전 문·창문·옷장·서랍·커튼·가림천·리프트업 개폐 (19종)</h2>
           <span class="pill forest">3D 직접 클릭 O</span>
         </div>
         <div class="btn-row" style="margin-bottom:10px;">
@@ -540,10 +554,10 @@
       note: '라운드 베벨 올월넛 상판 + 60mm 에이프런 + 살짝 벌어진 테이퍼 원목 4다리. NB F100A 피스톤 모니터암·맥북·데스크매트 일체.'
     },
     {
-      id: 'dryer_minix', name: '미닉스 미니 건조기', zone: '큰방 남벽 (책상 하부)', room: 'main',
+      id: 'dryer_minix', name: '미닉스 미니 건조기 (+딥그린 앞·뒤 가림천)', zone: '큰방 남벽 (책상 하부)', room: 'main',
       w: 490, d: 418, h: 631, cx: 1285, cz: 3149, rot: 0, price: '보유 가전 (+배기키트 3.8만)',
       dims: 'W490 × D418 × H631 mm',
-      note: '라운드 베벨 하우징 + 크롬 림 원형 글라스 도어 + 상단 LED 조작부 + 타공 스텐 드럼 + 주름 배기호스.'
+      note: '앞·상·뒤 딥그린 직조 천 가림막으로 닫힘 시 건조기 비노출. 천 클릭 시 말려 올라가며 내부 미닉스 LED·크롬 원형 도어 개방.'
     },
     {
       id: 'truve_2000', name: '트루베 감각 2000 세트 (1200+800상하부)', zone: '큰방 남벽', room: 'main',
@@ -576,10 +590,10 @@
       note: '우측 북동 코너 풀도어 양문 105° 개방 · 내부 상단 이불 스택 + 행거봉 코트 4벌.'
     },
     {
-      id: 'sofa_baot_2p', name: '바오트 오브 코듀로이 2P 바닥소파', zone: '큰방 거실 (동벽)', room: 'main',
+      id: 'sofa_baot_2p', name: '바오트 오브 코듀로이 2P 소파 (그린)', zone: '큰방 거실 (동벽)', room: 'main',
       w: 1000, d: 1600, h: 680, cx: 3230, cz: 1850, rot: 0, price: '309,000원 (무배)',
       dims: 'W1600 × D1000 × H680 mm',
-      note: '둥근 베벨 2단 압축 매트리스 + 세로 코듀로이 채널 + 볼스터 등받이·팔걸이 + 22° 리넨 쿠션 2개 + 니트 블랭킷.'
+      note: '실물 2인+가드 2P(등받이1+팔걸이1 원암 L코너 + 외측 스텐 U가드 브래킷) + 카키(올리브) & 샌드 쿠션 각 1개. 팔걸이 좌/우 전환 가능.'
     },
     {
       id: 'table_hezro_misba', name: '헤즈로 미스바 원목 X다리 테이블', zone: '큰방 거실', room: 'main',
@@ -588,22 +602,16 @@
       note: '라운드 베벨 월넛 상판 + 실제 X교차 원목 트레슬 다리·브라스 볼트 + 패빗 인센스(연기) + 손잡이 머그컵.'
     },
     {
-      id: 'chair_duvel', name: '에이비퍼니쳐 듀블 그린 회전의자', zone: '큰방 거실', room: 'main',
-      w: 660, d: 780, h: 750, cx: 1360, cz: 1380, rot: 28, price: '161,000원 (스툴 세트 무배)',
+      id: 'chair_duvel', name: '에이비퍼니쳐 듀블 회전의자 (다크그린)', zone: '큰방 거실', room: 'main',
+      w: 660, d: 780, h: 750, cx: 1360, cz: 1380, rot: 28, price: '161,000원 (단품 배치)',
       dims: 'W650 × D830 × H750 mm',
-      note: '버킷 곡면 쉘 + 실제 버튼 터프팅 오목 단추 쿠션 + 유광 크롬 5발 스타 베이스·가스 실린더·글라이드 풋.'
+      note: '버킷 곡면 쉘 + 버튼 터프팅 + 유광 크롬 5발 베이스 + 등받이~좌판 밀착 딥그린 직조 천 드레이핑 (스툴 제외 · 넓어진 거실 동선).'
     },
     {
-      id: 'stool_duvel', name: '에이비퍼니쳐 듀블 그린 발받침 스툴', zone: '큰방 거실', room: 'main',
-      w: 560, d: 450, h: 410, cx: 1460, cz: 2220, rot: 15, price: '듀블 세트 포함',
-      dims: 'W560 × D450 × H410 mm',
-      note: '버튼 터프팅 둥근 오토만 쿠션 + 유광 크롬 5발 베이스. 단독 드래그 이동·회전 가능.'
-    },
-    {
-      id: 'rug_bybeam', name: '바이빔 하운드투스 대형 러그 (바닥)', zone: '큰방 바닥', room: 'main',
+      id: 'rug_bybeam', name: '바이빔 하운드투스 대형 러그 (딥그린)', zone: '큰방 바닥', room: 'main',
       w: 2300, d: 1700, h: 10, cx: 2170, cz: 1670, rot: 0, price: '179,500원 (무배)', isFloor: true,
       dims: '2300 × 1700 × H10 mm',
-      note: '직조 하운드투스 + 테두리 오버록 마감. 방문 스윙 반경 밖 +20mm 배치.'
+      note: '직조 하운드투스 + 7종 실시간 컬러 전환 지원 · 400 전신거울 실시간 반사 동기화.'
     },
     {
       id: 'bed_bonita_q', name: '몬트디자인 보니타 Q 올월넛 + 에이스 CA LQ', zone: '작은방 침실', room: 'small',
@@ -641,6 +649,22 @@
     { id: 'orange',     label: '오렌지',          short: '오렌지',   hex: '#e35b1c', sheen: '#ffa370', btn: '#8f3108', swatch: '#de5516' },
     { id: 'blue',       label: '블루',            short: '블루',     hex: '#2a5699', sheen: '#7eabee', btn: '#142c54', swatch: '#254d8c' },
     { id: 'black',      label: '블랙',            short: '블랙',     hex: '#24282e', sheen: '#6a7280', btn: '#0d0f12', swatch: '#1f2227' },
+  ];
+  const RUG_COLORS = [
+    { id: 'deepgreen',  label: '딥그린 (기본)', short: '딥그린',   hex: '#224534', sheen: '#568a70', swatch: '#1f3e2f' },
+    { id: 'sand',       label: '샌드·오트밀',   short: '샌드',     hex: '#cabba3', sheen: '#f0e5d2', swatch: '#c7b89f' },
+    { id: 'olive',      label: '더스티 올리브', short: '올리브',   hex: '#677352', sheen: '#a1ad88', swatch: '#64704f' },
+    { id: 'mocha',      label: '모카 브라운',   short: '모카',     hex: '#6d5240', sheen: '#a68772', swatch: '#684e3d' },
+    { id: 'charcoal',   label: '차콜·슬레이트', short: '차콜',     hex: '#3b4048', sheen: '#777f8c', swatch: '#373c44' },
+    { id: 'terracotta', label: '워시드 테라코타', short: '테라코타', hex: '#a95e44', sheen: '#df9a80', swatch: '#a3583f' },
+    { id: 'cream',      label: '크림 아이보리', short: '크림',     hex: '#e6dfd1', sheen: '#fffaf0', swatch: '#e4ddd0' },
+  ];
+  const CURTAIN_COLORS = [
+    { id: 'deepgreen', label: '딥그린 (기본)',   short: '딥그린',   hex: '#193b2a', sheen: '#4e8569', swatch: '#173828' },
+    { id: 'charcoal',  label: '차콜 그레이',     short: '차콜',     hex: '#34383e', sheen: '#6d7480', swatch: '#32363c' },
+    { id: 'mocha',     label: '모카 브라운',     short: '모카',     hex: '#634c3c', sheen: '#9e826e', swatch: '#604939' },
+    { id: 'warmgray',  label: '웜그레이',        short: '웜그레이', hex: '#8f8b84', sheen: '#c7c2b8', swatch: '#8b8780' },
+    { id: 'oatmeal',   label: '오트밀 아이보리', short: '오트밀',   hex: '#ddd4c4', sheen: '#fff8ec', swatch: '#dbd2c2' },
   ];
   const TABLE_VARIANTS = {
     misba_walnut: {
@@ -813,20 +837,36 @@
       }
     });
 
-    // Houndstooth Rug
-    const rugColor = makeCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#1d372b'; ctx.fillRect(0, 0, w, h);
+    // Neutral Grayscale Woven Houndstooth Rug Luminance Map (supports true 7-color real-time switching!)
+    const rugLuma = makeCanvas(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#c8c8c8'; ctx.fillRect(0, 0, w, h);
       const s = 16;
       for (let y = 0; y < h; y += s) for (let x = 0; x < w; x += s) {
         const even = ((x / s) + (y / s)) % 2 === 0;
-        ctx.fillStyle = even ? '#355043' : '#13261d'; ctx.fillRect(x, y, s * 0.72, s * 0.72);
-        ctx.fillStyle = even ? '#486356' : '#1b3528'; ctx.fillRect(x + s * 0.45, y + s * 0.45, s * 0.55, s * 0.55);
+        ctx.fillStyle = even ? '#f0f0f0' : '#969696'; ctx.fillRect(x, y, s * 0.72, s * 0.72);
+        ctx.fillStyle = even ? '#ffffff' : '#b2b2b2'; ctx.fillRect(x + s * 0.45, y + s * 0.45, s * 0.55, s * 0.55);
+      }
+      for (let n = 0; n < 2400; n++) {
+        ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+        ctx.fillRect(rnd() * w, rnd() * h, 2, 2);
       }
     });
     const rugBump = makeCanvas(256, 256, (ctx, w, h) => {
       for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) {
         const v = ((x + y) % 8 === 0) ? 190 : 95;
         ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, y, 4, 4);
+      }
+    });
+    // Coarse Woven Herringbone/Linen Drape Cloth Bump (for Deep-Green Chair Throw, Dryer Cover & Blackout Curtains!)
+    const clothBump = makeCanvas(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 3) {
+        ctx.fillStyle = (y % 6 === 0) ? '#a8a8a8' : '#5e5e5e';
+        ctx.fillRect(0, y, w, 1.5);
+      }
+      for (let x = 0; x < w; x += 3) {
+        ctx.fillStyle = (x % 6 === 0) ? 'rgba(220,220,220,0.5)' : 'rgba(60,60,60,0.45)';
+        ctx.fillRect(x, 0, 1.5, h);
       }
     });
 
@@ -965,7 +1005,8 @@
       wnColor: texFromCanvas(wnColor, 1.4, 1.4, true), wnHoriz: texFromCanvas(wnHoriz, 1.4, 1.4, true),
       cordLuma: texFromCanvas(cordLuma, 5, 3, true), cordBump: texFromCanvas(cordBump, 5, 3, false),
       duvelLuma: texFromCanvas(duvelLuma, 8, 8, true), duvelBump: texFromCanvas(duvelBump, 10, 10, false),
-      rugColor: texFromCanvas(rugColor, 12, 9, true), rugBump: texFromCanvas(rugBump, 16, 12, false),
+      rugLuma: texFromCanvas(rugLuma, 12, 9, true), rugBump: texFromCanvas(rugBump, 16, 12, false),
+      clothBump: texFromCanvas(clothBump, 6, 8, false),
       wallBump: texFromCanvas(wallBump, 8, 5, false), steelRough: texFromCanvas(steelRough, 3, 3, false),
       subway: texFromCanvas(subwayColor, 2.5, 1.5, true), bath: texFromCanvas(bathColor, 4, 2.5, true),
       ao: texFromCanvas(aoCanvas, 1, 1, false),
@@ -1167,8 +1208,12 @@
     baotSeam: new THREE.MeshStandardMaterial({ color: srgbCol('#10261b'), roughness: 0.88 }),
     duvelChairFab: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#1c4b37'), map: P.duvelLuma, bumpMap: P.duvelBump, bumpScale: 0.008, roughness: 0.86 }), srgbCol('#5e967b').getHex(), 2.3, 0.36, 0.0, 'duvel_chair_dyn'),
     duvelChairBtn: new THREE.MeshStandardMaterial({ color: srgbCol('#0c2419'), roughness: 0.86 }),
-    duvelStoolFab: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#1c4b37'), map: P.duvelLuma, bumpMap: P.duvelBump, bumpScale: 0.008, roughness: 0.86 }), srgbCol('#5e967b').getHex(), 2.3, 0.36, 0.0, 'duvel_stool_dyn'),
-    duvelStoolBtn: new THREE.MeshStandardMaterial({ color: srgbCol('#0c2419'), roughness: 0.86 }),
+    // Khaki (Dusty Olive) & Sand (Oatmeal) Sculpted Sofa Cushions + Deep-Green Woven Throw / Dryer Drape
+    cushKhaki: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#5a6646'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.009, roughness: 0.90 }), srgbCol('#9ba884').getHex(), 2.3, 0.34, 0.0, 'cush_khaki'),
+    cushSand: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#cbbba0'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.009, roughness: 0.90 }), srgbCol('#f3e7d1').getHex(), 2.4, 0.32, 0.0, 'cush_sand'),
+    deepGreenCloth: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#153b28'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.011, roughness: 0.91, side: THREE.DoubleSide }), srgbCol('#4d8c6b').getHex(), 2.1, 0.40, 0.14, 'dg_cloth'),
+    deepGreenFringe: new THREE.MeshStandardMaterial({ color: srgbCol('#2a5941'), roughness: 0.92 }),
+    leatherStrap: new THREE.MeshStandardMaterial({ color: srgbCol('#6e482b'), roughness: 0.52 }),
     // Nookten Mobo Vintage 201 Brushed Stainless + True Deep Matte Black / Warm White LPM Tabletop
     moboSteel: new THREE.MeshStandardMaterial({ color: srgbCol('#b4b9be'), roughnessMap: P.steelRough, roughness: 0.22, metalness: 0.88, envMapIntensity: 0.85 }),
     moboTop: new THREE.MeshPhysicalMaterial({ color: srgbCol('#15171a'), roughness: 0.54, metalness: 0.02, clearcoat: 0.06, clearcoatRoughness: 0.26, envMapIntensity: 0.40 }),
@@ -1176,8 +1221,8 @@
     moboScissor: new THREE.MeshStandardMaterial({ color: srgbCol('#181a1e'), roughness: 0.36, metalness: 0.72 }),
     moboBook1: new THREE.MeshStandardMaterial({ color: srgbCol('#e0d8c8'), roughness: 0.68 }),
     moboBook2: new THREE.MeshStandardMaterial({ color: srgbCol('#26384d'), roughness: 0.60 }),
-    rug: enhanceFabricSheen(new THREE.MeshStandardMaterial({ map: P.rugColor, bumpMap: P.rugBump, bumpScale: 0.009, roughness: 0.95 }), 0x5c8570, 2.8, 0.26, 0.0),
-    curtain: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0x173a29, roughness: 0.88, side: THREE.DoubleSide }), 0x5d9478, 2.1, 0.42, 0.36),
+    rug: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#224534'), map: P.rugLuma, bumpMap: P.rugBump, bumpScale: 0.010, roughness: 0.95 }), srgbCol('#568a70').getHex(), 2.8, 0.26, 0.0, 'rug_dyn'),
+    curtain: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#193b2a'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.008, roughness: 0.90, side: THREE.DoubleSide }), srgbCol('#4e8569').getHex(), 2.1, 0.38, 0.28, 'curtain_dyn'),
     ivory: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xf1ece3, roughness: 0.88, side: THREE.DoubleSide }), 0xfff8ec, 2.4, 0.34, 0.18),
     oatmeal: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xd9d1c3, roughness: 0.90, side: THREE.DoubleSide }), 0xf7eee0, 2.5, 0.30, 0.10),
     knitThrow: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xc2b29a, roughness: 0.94, side: THREE.DoubleSide }), 0xf2e4cf, 2.0, 0.38, 0.08),
@@ -1400,6 +1445,111 @@
     return g;
   }
 
+  // Sculpted Plump Square Linen Throw Pillow (thick along X, broad face in YZ, stitched pinched edges!)
+  function addThrowPillow(parent, name, thickMm, hMm, wMm, mat, opts = {}) {
+    const t = thickMm * MM, h = hMm * MM, w = wMm * MM;
+    const geo = new THREE.BoxGeometry(t, h, w, 8, 18, 18);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const ny = y / (h * 0.5), nz = z / (w * 0.5);
+      // Plump center puff + pinched sewn seam along perimeter + soft corner ears!
+      const cy = Math.cos(Math.min(1, Math.abs(ny)) * Math.PI * 0.47);
+      const cz = Math.cos(Math.min(1, Math.abs(nz)) * Math.PI * 0.47);
+      const puff = 0.14 + 0.96 * Math.pow(cy * cz, 0.72);
+      const crease = (Math.sin(y * 22 + z * 14) * 0.0035 + Math.cos(y * 15 - z * 19) * 0.0025) * (cy * cz);
+      x = x * puff + Math.sign(x || 1) * crease;
+      // Gently pull mid-edges inward so corners have realistic soft pillow points
+      const edgePinch = 1.0 - 0.045 * (1 - Math.abs(ny) * Math.abs(nz));
+      y *= edgePinch; z *= edgePinch;
+      pos.setXYZ(i, x, y, z);
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat);
+    m.name = name; m.castShadow = true; m.receiveShadow = true;
+    tagMesh(m, opts); parent.add(m);
+    return m;
+  }
+
+  // Sculpted Draped Woven Throw Blanket along a 3D [yMm, zMm] spine + organic cloth waves + twisted fringe tassels!
+  function addDrapedThrow(parent, name, spineYZMm, xCenterMm, widthMm, mat, fringeMat, opts = {}) {
+    const g = new THREE.Group(); g.name = name;
+    const pts = spineYZMm.map(p => new THREE.Vector3(0, p[0] * MM, p[1] * MM));
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.25);
+    const segU = 44, segV = 18;
+    const wM = widthMm * MM, xC = xCenterMm * MM, thick = 0.008;
+    const positions = [], uvs = [], indices = [];
+    const frames = [];
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = iu / segU;
+      const p = curve.getPoint(u);
+      const tan = curve.getTangent(u).normalize();
+      // Normal in YZ plane pointing outward (+Y/-Z/+Z away from chair interior)
+      const nrm = new THREE.Vector3(0, tan.z, -tan.y).normalize();
+      frames.push({ u, p, tan, nrm });
+    }
+    // Build upper & lower cloth faces for authentic thickness (no paper-thin artifact)
+    for (const side of [1, -1]) {
+      const baseIdx = positions.length / 3;
+      for (let iu = 0; iu <= segU; iu++) {
+        const { u, p, nrm } = frames[iu];
+        // Slight natural diagonal drift & drape gather along length
+        const driftX = Math.sin(u * Math.PI) * 0.022;
+        const flareW = 1.0 + 0.08 * Math.pow(Math.abs(u - 0.5) * 2, 1.8);
+        for (let iv = 0; iv <= segV; iv++) {
+          const v = iv / segV; // 0..1 across width
+          const vx = (v - 0.5) * wM * flareW + xC + driftX;
+          // Soft organic cloth folds & draped overhang ripple
+          const wave = Math.sin(v * Math.PI * 5.0 + u * 6.5) * 0.0075 + Math.cos(v * Math.PI * 3.0 - u * 4.2) * 0.0045;
+          const off = (side * thick * 0.5) + wave;
+          const wx = vx;
+          const wy = p.y + nrm.y * off;
+          const wz = p.z + nrm.z * off;
+          positions.push(wx, wy, wz);
+          uvs.push(v * 2.5, u * 5.0);
+        }
+      }
+      const stride = segV + 1;
+      for (let iu = 0; iu < segU; iu++) {
+        for (let iv = 0; iv < segV; iv++) {
+          const a = baseIdx + iu * stride + iv;
+          const b = a + 1, c = a + stride, d = c + 1;
+          if (side === 1) { indices.push(a, c, b, b, c, d); }
+          else { indices.push(a, b, c, b, d, c); }
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.name = name + '_Cloth'; mesh.castShadow = true; mesh.receiveShadow = true;
+    tagMesh(mesh, opts); g.add(mesh);
+
+    // Individual twisted fringe tassels at BOTH hanging ends!
+    if (fringeMat) {
+      const fGeo = new THREE.CylinderGeometry(0.0028, 0.0020, 0.044, 6);
+      for (const endU of [0, 1]) {
+        const fr = frames[endU === 0 ? 0 : segU];
+        const flareW = 1.08;
+        const count = 15;
+        for (let k = 0; k < count; k++) {
+          const v = (k + 0.5) / count;
+          const fx = (v - 0.5) * wM * flareW + xC;
+          const tassel = new THREE.Mesh(fGeo, fringeMat);
+          tassel.position.set(fx, fr.p.y - 0.022, fr.p.z);
+          tassel.rotation.z = Math.sin(k * 2.1) * 0.09;
+          tassel.castShadow = true;
+          tagMesh(tassel, opts); g.add(tassel);
+        }
+      }
+    }
+    parent.add(g);
+    return g;
+  }
+
   // Sculpted Satin Lever Door Handle + Rosette + Keyhole Escutcheon (both sides!)
   function addDoorLeverHandle(parent, xMm, zFrontMm, zBackMm, yMm, dirX, mat, opts = {}) {
     for (const [zf, sign] of [[zFrontMm, 1], [zBackMm, -1]]) {
@@ -1502,10 +1652,13 @@
     addBox(southGroup, 'Outlet_Desk', 910, 985, 3488, 3500, 255, 385, MAT.outlet),
     addBox(southGroup, 'Outlet_AC', 50, 125, 3488, 3500, 2030, 2145, MAT.outlet),
     addBentTube(southGroup, 'AC_PowerCord', [[100, 3480, 1960], [60, 3482, 1920], [88, 3482, 2075]], 4, MAT.black, 14),
-    // Curtain Rod + Continuous Sine-Wave Pleated Deep Green Blackout Curtains!
-    addRod(southGroup, 'Curtain_Main_Rod', [765, 3420, 2245], [2945, 3420, 2245], 14, MAT.black),
-    addCyl(southGroup, 'Curtain_CapL', 760, 3420, 2230, 2260, 22, 22, MAT.black, 14),
-    addCyl(southGroup, 'Curtain_CapR', 2950, 3420, 2230, 2260, 22, 22, MAT.black, 14),
+    // 220cm Matte Black 25mm Curtain Rod + 3 Wall Brackets + Finials!
+    addRod(southGroup, 'Curtain_Main_Rod', [765, 3420, 2245], [2945, 3420, 2245], 12.5, MAT.black),
+    addCyl(southGroup, 'Curtain_CapL', 758, 3420, 2226, 2264, 20, 20, MAT.black, 14),
+    addCyl(southGroup, 'Curtain_CapR', 2952, 3420, 2226, 2264, 20, 20, MAT.black, 14),
+    addBox(southGroup, 'Curtain_Main_BrkL', 795, 815, 3420, 3500, 2232, 2258, MAT.black),
+    addBox(southGroup, 'Curtain_Main_BrkC', 1850, 1870, 3420, 3500, 2232, 2258, MAT.black),
+    addBox(southGroup, 'Curtain_Main_BrkR', 2905, 2925, 3420, 3500, 2232, 2258, MAT.black),
   ];
   for (let rx = 1095; rx <= 2655; rx += 195) {
     sMeshes.push(addBox(southGroup, `Win_Main_RailBar_${rx}`, rx - 6, rx + 6, 3713, 3725, 935, 1222, MAT.extRail));
@@ -1538,10 +1691,24 @@
   addBox(mainWinSlidePivot, 'Win_Main_LatchR', 1868, 1886, 3592, 3606, 1420, 1525, MAT.black, mwo);
   sMeshes.push(mainWinSlidePivot);
 
-  const mainCurtL = addPleatedCurtain(southGroup, 'Curtain_Main_L', 300, 1440, 5, 34, 2245, MAT.curtain, MAT.stainless);
-  mainCurtL.position.set(780 * MM, 0, 3420 * MM); sMeshes.push(mainCurtL);
-  const mainCurtR = addPleatedCurtain(southGroup, 'Curtain_Main_R', 260, 1440, 4, 34, 2245, MAT.curtain, MAT.stainless);
-  mainCurtR.position.set(2675 * MM, 0, 3420 * MM); sMeshes.push(mainCurtR);
+  // INTERACTABLE #18: 큰방 주창문 220cm 양개 딥그린 암막 아일렛 커튼 (닫힘 기본 -> 1클릭 완전 개방!)
+  const mainCurtLPivot = new THREE.Group(); mainCurtLPivot.name = 'Curtain_Main_LPivot';
+  mainCurtLPivot.position.set(780 * MM, 0, 3420 * MM); southGroup.add(mainCurtLPivot);
+  const mainCurtRPivot = new THREE.Group(); mainCurtRPivot.name = 'Curtain_Main_RPivot';
+  mainCurtRPivot.position.set(2935 * MM, 0, 3420 * MM); southGroup.add(mainCurtRPivot);
+  registerInteractable({
+    id: 'curtain_main_win', name: '큰방 주창문 220cm 암막커튼', group: '방문·커튼',
+    apply: (p) => {
+      const s = THREE.MathUtils.lerp(1.0, 0.27, p);
+      mainCurtLPivot.scale.x = s;
+      mainCurtRPivot.scale.x = s;
+    }
+  });
+  const mco = { interactId: 'curtain_main_win' };
+  const mainCurtL = addPleatedCurtain(mainCurtLPivot, 'Curtain_Main_L', 1080, 1445, 9, 32, 2245, MAT.curtain, MAT.stainless, mco);
+  const mainCurtR = addPleatedCurtain(mainCurtRPivot, 'Curtain_Main_R', 1075, 1445, 9, 32, 2245, MAT.curtain, MAT.stainless, mco);
+  mainCurtR.rotation.y = Math.PI; // extends from X=2935 leftward to X=1860 with authentic outward normals!
+  sMeshes.push(mainCurtLPivot, mainCurtRPivot);
 
   wallBuckets.south = sMeshes;
   const isoSouthStub = addBox(archGroup, 'Iso_SouthStub', -T_EXT, 3750 + T_EXT, 3500, 3500 + T_EXT, 0, 200, MAT.wallCut, { ray: false });
@@ -1779,12 +1946,31 @@
   const smallDoorCurtain = addPleatedCurtain(smallCurtainPivot, 'SmallDoor_CurtainMesh', 750, 1985, 8, 36, 2005, MAT.curtain, MAT.stainless, { interactId: 'curtain_small_door' });
   smallDoorCurtain.rotation.y = -Math.PI / 2; // runs along +Z from -1918 to -1168!
 
-  // Small Room East Window Half-Length Pleated Short Curtains (1450mm, stops at Y=990 > 980 headboard!)
-  addRod(archGroup, 'SmallWin_Rod', [3542, -2890, 2245], [3542, -1250, 2245], 12, MAT.black);
-  const swCurtN = addPleatedCurtain(archGroup, 'SmallWin_CN', 240, 1250, 4, 28, 2245, MAT.curtain, MAT.stainless);
-  swCurtN.rotation.y = -Math.PI / 2; swCurtN.position.set(3542 * MM, 0, -2875 * MM);
-  const swCurtS = addPleatedCurtain(archGroup, 'SmallWin_CS', 240, 1250, 4, 28, 2245, MAT.curtain, MAT.stainless);
-  swCurtS.rotation.y = -Math.PI / 2; swCurtS.position.set(3542 * MM, 0, -1505 * MM);
+  // INTERACTABLE #19: 침대 옆 작은방 창문 (150×120cm) 170cm 무광블랙 25mm 봉 + 양개 딥그린 암막 숏커튼 (Y=990 > 980 헤드보드!)
+  addRod(archGroup, 'SmallWin_Rod', [3542, -2905, 2245], [3542, -1235, 2245], 12.5, MAT.black);
+  addCyl(archGroup, 'SmallWin_CapN', 3542, -2912, 2226, 2264, 19, 19, MAT.black, 14);
+  addCyl(archGroup, 'SmallWin_CapS', 3542, -1228, 2226, 2264, 19, 19, MAT.black, 14);
+  addBox(archGroup, 'SmallWin_BrkN', 3542, 3592, -2885, -2865, 2232, 2258, MAT.black);
+  addBox(archGroup, 'SmallWin_BrkC', 3542, 3592, -2080, -2060, 2232, 2258, MAT.black);
+  addBox(archGroup, 'SmallWin_BrkS', 3542, 3592, -1275, -1255, 2232, 2258, MAT.black);
+
+  const swCurtNPivot = new THREE.Group(); swCurtNPivot.name = 'SmallWin_CNPivot';
+  swCurtNPivot.position.set(3542 * MM, 0, -2885 * MM); archGroup.add(swCurtNPivot);
+  const swCurtSPivot = new THREE.Group(); swCurtSPivot.name = 'SmallWin_CSPivot';
+  swCurtSPivot.position.set(3542 * MM, 0, -1255 * MM); archGroup.add(swCurtSPivot);
+  registerInteractable({
+    id: 'curtain_small_win', name: '침대 옆 창문 170cm 암막커튼', group: '방문·커튼',
+    apply: (p) => {
+      const s = THREE.MathUtils.lerp(1.0, 0.26, p);
+      swCurtNPivot.scale.z = s;
+      swCurtSPivot.scale.z = s;
+    }
+  });
+  const swco = { interactId: 'curtain_small_win' };
+  const swCurtN = addPleatedCurtain(swCurtNPivot, 'SmallWin_CN', 815, 1255, 7, 28, 2245, MAT.curtain, MAT.stainless, swco);
+  swCurtN.rotation.y = -Math.PI / 2;
+  const swCurtS = addPleatedCurtain(swCurtSPivot, 'SmallWin_CS', 815, 1255, 7, 28, 2245, MAT.curtain, MAT.stainless, swco);
+  swCurtS.rotation.y = Math.PI / 2;
 
   // INTERACTABLE #15: 작은방 동벽 반창 슬라이딩 창문 (실제 뚫린 개구부 + 클릭 시 남쪽 창짝 660mm 개방!)
   for (let rz = -2710; rz <= -1410; rz += 215) {
@@ -1824,7 +2010,7 @@
   const HIGH_HIDE_RE = /^(Ceil_|LED_|AC_|Outlet_AC|Curtain_|SmallWin_|SmallDoor_Rod|SmallDoor_Cap|Crown_|Switch_Soopro|Kit_Upper|Kit_UpD_|Bath_Shower|Win_Main_Frame|Win_Main_Sash|Win_Main_Glass|Win_Main_Track|Win_Main_Rail|Win_Main_Latch|Win_Small_|DM_CaseT|DM_JambT|DB_CaseT|DE_FrameT|DS_CaseT|DM_Hinge_1025|DM_Hinge_1770|EntryPeephole|EntrySafetyLatch|EntryLock_|BathDoor_Glass|BathDoor_H|BathDoor_Grip|DoorRosette|DoorStem|DoorLever|DoorKeyEsc)/;
   const MID_HIDE_RE = /^(Win_Main_Sill|Win_Main_ExtLedge|Outlet_Desk|Outlet_Small_E|Kit_Back_|DM_Hinge_280)/;
 
-  archHighHide.push(smallCurtainPivot, mainWinSlidePivot, smallWinSlidePivot, mainCurtL, mainCurtR, swCurtN, swCurtS);
+  archHighHide.push(smallCurtainPivot, mainWinSlidePivot, smallWinSlidePivot, mainCurtLPivot, mainCurtRPivot, swCurtNPivot, swCurtSPivot);
   archGroup.traverse(obj => {
     if (!obj.isMesh || obj === isoSouthStub) return;
     const nm = obj.name || '';
@@ -2153,6 +2339,106 @@
     // Door handle recess indent on left rim
     const mPull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.075, 0.022), MAT.stainless);
     mPull.position.set(-0.312, 0, -0.008); tagMesh(mPull, mdo); minixDoorPivot.add(mPull);
+
+    // ---- INTERACTABLE #17: 건조기 앞·상·뒤 딥그린 직조 천 가림막 (닫힘 시 건조기 비노출 ↔ 클릭 시 말려 올라가며 개방!) ----
+    const dco = { furnId: spec.id, interactId: 'dryer_curtain' };
+    // Top draped cloth cap resting flush atop Minix (y=634..646, clears Sorano 666mm apron by 20mm!)
+    addRoundedBox(g, 'DryerCloth_Top', -258, 258, -242, 236, 634, 646, 12, 4, MAT.deepGreenCloth, dco);
+
+    // Helper: soft vertical pleated linen skirt hanging downward from y=0 to y=-hM inside its top pivot
+    function makeDryerPleatPanel(pName, wMm, hMm, folds, ampMm) {
+      const wM = wMm * MM, hM = hMm * MM, aM = ampMm * MM;
+      const geo = new THREE.PlaneGeometry(wM, hM, folds * 8, 10);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const px = pos.getX(i), py = pos.getY(i);
+        const u = (px / wM) + 0.5, v = 0.5 - (py / hM); // 0=top..1=bottom
+        const wave = Math.sin(u * folds * Math.PI * 2) * aM * (0.28 + 0.72 * v);
+        pos.setZ(i, wave);
+      }
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, MAT.deepGreenCloth);
+      mesh.name = pName; mesh.position.set(0, -hM * 0.5, 0);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      tagMesh(mesh, dco);
+      return mesh;
+    }
+
+    // Front Pleated Curtain Pivot (at Z=-242, Y=640 -> +14mm clean clearance past chrome rim/handle, ZERO poke-through!)
+    const dryerFrontPivot = new THREE.Group();
+    dryerFrontPivot.name = 'DryerCloth_FrontPivot';
+    dryerFrontPivot.position.set(0, 640 * MM, -242 * MM);
+    g.add(dryerFrontPivot);
+    dryerFrontPivot.add(makeDryerPleatPanel('DryerCloth_Front', 516, 626, 7, 6.5));
+    // Bottom stitched weighted hem + trim strip on front drape
+    addBox(dryerFrontPivot, 'DryerCloth_FrontHem', -258, 258, -5, 5, -626, -610, MAT.deepGreenFringe, dco);
+
+    // Rolled-Up Front Linen Bolster + Twin Leather Tie-Straps (grows smoothly as front curtain rolls up!)
+    const dryerFrontRoll = new THREE.Group();
+    dryerFrontRoll.name = 'DryerCloth_FrontRoll';
+    dryerFrontRoll.position.set(0, 618 * MM, -244 * MM);
+    g.add(dryerFrontRoll);
+    const fRollMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.520, 18), MAT.deepGreenCloth);
+    fRollMesh.rotation.z = Math.PI / 2; fRollMesh.castShadow = true; fRollMesh.receiveShadow = true;
+    tagMesh(fRollMesh, dco); dryerFrontRoll.add(fRollMesh);
+    for (const sx of [-150, 150]) {
+      const strap = new THREE.Mesh(new THREE.TorusGeometry(0.030, 0.0045, 8, 18), MAT.leatherStrap);
+      strap.rotation.y = Math.PI / 2; strap.position.set(sx * MM, 0, 0);
+      tagMesh(strap, dco); dryerFrontRoll.add(strap);
+    }
+
+    // Back Pleated Curtain Pivot (at Z=+236, Y=640 -> hides entire rear face toward South window when closed!)
+    const dryerBackPivot = new THREE.Group();
+    dryerBackPivot.name = 'DryerCloth_BackPivot';
+    dryerBackPivot.position.set(0, 640 * MM, 236 * MM);
+    g.add(dryerBackPivot);
+    dryerBackPivot.add(makeDryerPleatPanel('DryerCloth_Back', 516, 626, 7, 6.5));
+    addBox(dryerBackPivot, 'DryerCloth_BackHem', -258, 258, -5, 5, -626, -610, MAT.deepGreenFringe, dco);
+
+    const dryerBackRoll = new THREE.Group();
+    dryerBackRoll.name = 'DryerCloth_BackRoll';
+    dryerBackRoll.position.set(0, 618 * MM, 238 * MM);
+    g.add(dryerBackRoll);
+    const bRollMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.520, 16), MAT.deepGreenCloth);
+    bRollMesh.rotation.z = Math.PI / 2; bRollMesh.castShadow = true;
+    tagMesh(bRollMesh, dco); dryerBackRoll.add(bRollMesh);
+
+    // Side Draped Skirts (anchored at rear Z=+234, completely cover white sides when closed & fold neatly back when open!)
+    const dryerSidePivot = new THREE.Group();
+    dryerSidePivot.name = 'DryerCloth_SidePivot';
+    dryerSidePivot.position.set(0, 0, 234 * MM);
+    g.add(dryerSidePivot);
+    for (const sx of [-257, 257]) {
+      const sGeo = new THREE.PlaneGeometry(476 * MM, 620 * MM, 8, 8);
+      const sPos = sGeo.attributes.position;
+      for (let i = 0; i < sPos.count; i++) {
+        const px = sPos.getX(i), py = sPos.getY(i);
+        sPos.setZ(i, Math.sin(px * 26) * 0.004 * (0.5 - py / (620 * MM)));
+      }
+      sGeo.computeVertexNormals();
+      const sm = new THREE.Mesh(sGeo, MAT.deepGreenCloth);
+      sm.name = `DryerCloth_Side_${sx}`;
+      sm.rotation.y = Math.PI / 2;
+      sm.position.set(sx * MM, 330 * MM, -238 * MM);
+      sm.castShadow = true; sm.receiveShadow = true;
+      tagMesh(sm, dco); dryerSidePivot.add(sm);
+    }
+
+    registerInteractable({
+      id: 'dryer_curtain', name: '건조기 딥그린 앞·뒤 가림천', group: '가구 도어·서랍',
+      apply: (p) => {
+        dryerFrontPivot.scale.y = THREE.MathUtils.lerp(1.0, 0.055, p);
+        dryerBackPivot.scale.y = THREE.MathUtils.lerp(1.0, 0.10, p);
+        dryerSidePivot.scale.z = THREE.MathUtils.lerp(1.0, 0.36, p);
+        const rScale = THREE.MathUtils.lerp(0.18, 1.0, p);
+        dryerFrontRoll.visible = p > 0.04;
+        dryerFrontRoll.scale.set(1, rScale, rScale);
+        dryerBackRoll.visible = p > 0.04;
+        dryerBackRoll.scale.set(1, rScale, rScale);
+      }
+    });
+    dryerFrontRoll.visible = false;
+    dryerBackRoll.visible = false;
   }
 
   // ---- 6.3 TRUVE GAMGAK 2000 (3mm SHADOW REVEALS + 20" SUITCASE + OPEN-BACK BOOKS/POTHOS LEAVES/MUSHROOM LAMP!) ----
@@ -2398,7 +2684,8 @@
     addBarHandle(p8fR, -380, -368, 10, 960, 1125, MAT.black, fdo);
   }
 
-  // ---- 6.8 BAOT 2P CORDUROY FLOOR SOFA (ROUNDED BEVEL SLABS + CHANNEL TUFT + 2 CUSHIONS + KNIT THROW!) ----
+  // ---- 6.8 BAOT 2P CORDUROY FLOOR SOFA (REAL 1-ARMREST '2인+가드 2P' L-CORNER + CHROME U-GUARD + KHAKI & SAND CUSHIONS!) ----
+  let baotArmSouth = null, baotArmNorth = null, baotPilKhaki = null, baotPilSand = null;
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'sofa_baot_2p');
     const g = createFurnitureRoot(spec);
@@ -2408,18 +2695,32 @@
     addRoundedBox(g, 'Baot_Slab2', -495, 495, -796, 796, 174, 364, 68, 36, MAT.baotCorduroy, o);
     // Subtle dark stitched seam groove between slabs
     addRoundedBox(g, 'Baot_Seam', -485, 485, -786, 786, 170, 186, 62, 4, MAT.baotSeam, o);
-    // Soft rounded bolster backrest & low chunky guard armrests
-    addRoundedBox(g, 'Baot_Back', 210, 496, -782, 782, 336, 686, 85, 58, MAT.baotCorduroy, o);
-    addRoundedBox(g, 'Baot_ArmN', -445, 290, -792, -540, 336, 616, 75, 52, MAT.baotCorduroy, o);
-    addRoundedBox(g, 'Baot_ArmS', -445, 290, 540, 792, 336, 616, 75, 52, MAT.baotCorduroy, o);
-    // 2 Naturally Tilted Puffed Linen Cushions (22°)
-    const pil1 = addTuftedCushion(g, 'Baot_Cush1', 150, 380, 420, 1, 1, MAT.oatmeal, null, o);
-    pil1.position.set(115 * MM, 510 * MM, -165 * MM); pil1.rotation.set(0.08, 0.14, 0.38);
-    const pil2 = addTuftedCushion(g, 'Baot_Cush2', 140, 350, 380, 1, 1, MAT.ivory, null, o);
-    pil2.position.set(125 * MM, 495 * MM, 235 * MM); pil2.rotation.set(-0.08, -0.18, 0.34);
-    // Soft Draped Knit Blanket over South Armrest!
-    addRoundedBox(g, 'Baot_BlanketTop', -340, 160, 515, 804, 590, 636, 36, 16, MAT.knitThrow, o);
-    addRoundedBox(g, 'Baot_BlanketDrop', -330, 150, 765, 815, 235, 615, 28, 12, MAT.knitThrow, o);
+    // Guard 1P: Full-Length Backrest Bolster (y=342..686)
+    addRoundedBox(g, 'Baot_Back', 210, 496, -792, 792, 342, 686, 78, 52, MAT.baotCorduroy, o);
+    // Rear Chrome Guard Support Brackets (authentic Baot Ove hardware!)
+    for (const bz of [-420, 420]) {
+      addBentTube(g, `Baot_BackGuard_${bz}`, [[496, bz - 150, 182], [508, bz - 150, 520], [508, bz + 150, 520], [496, bz + 150, 182]], 8, MAT.chrome, 18, o);
+    }
+
+    // Guard 2P (SINGLE Armrest ONLY — same height H686 as backrest, opposite end completely OPEN!)
+    // Variant A: South (Window Side, +Z) Armrest (Default — keeps North wardrobe walkway wide open!)
+    baotArmSouth = new THREE.Group(); baotArmSouth.name = 'Baot_ArmSouth_Grp'; g.add(baotArmSouth);
+    addRoundedBox(baotArmSouth, 'Baot_ArmS', -460, 265, 534, 794, 342, 686, 74, 48, MAT.baotCorduroy, o);
+    addBentTube(baotArmSouth, 'Baot_GuardS', [[-260, 794, 182], [-260, 808, 525], [80, 808, 525], [80, 794, 182]], 8, MAT.chrome, 18, o);
+
+    // Variant B: North (Wardrobe Side, -Z) Armrest (1-click mirror option!)
+    baotArmNorth = new THREE.Group(); baotArmNorth.name = 'Baot_ArmNorth_Grp'; baotArmNorth.visible = false; g.add(baotArmNorth);
+    addRoundedBox(baotArmNorth, 'Baot_ArmN', -460, 265, -794, -534, 342, 686, 74, 48, MAT.baotCorduroy, o);
+    addBentTube(baotArmNorth, 'Baot_GuardN', [[-260, -794, 182], [-260, -808, 525], [80, -808, 525], [80, -794, 182]], 8, MAT.chrome, 18, o);
+
+    // 2 Sculpted Square Linen Throw Pillows: 1 Khaki (Dusty Olive) + 1 Sand (Oatmeal) — NO white pillows, NO white blanket!
+    baotPilKhaki = addThrowPillow(g, 'Baot_CushKhaki', 155, 415, 430, MAT.cushKhaki, o);
+    baotPilSand = addThrowPillow(g, 'Baot_CushSand', 148, 395, 410, MAT.cushSand, o);
+    // Initial South-armrest cushion placement (Khaki tucked into South L-corner, Sand relaxed on open North backrest)
+    baotPilKhaki.position.set(122 * MM, 545 * MM, 335 * MM);
+    baotPilKhaki.rotation.set(-0.06, 0.42, -0.26);
+    baotPilSand.position.set(148 * MM, 538 * MM, -245 * MM);
+    baotPilSand.rotation.set(0.04, -0.18, -0.28);
   }
 
   // ---- 6.9 SOFA COFFEE TABLE: HEZRO MISBA WALNUT <-> NOOKTEN MOBO VINTAGE STEEL 2in1 (1000/1200, BLACK/WHITE, H380<->H700 LIFT-UP!) ----
@@ -2583,7 +2884,7 @@
     moboAssemblies[1200] = buildMoboAssembly(1200);
   }
 
-  // ---- 6.10 DUVEL SWIVEL LOUNGE CHAIR & STOOL (TUFTED BUTTON SHELL + CHROME 5-STAR BASE + DYNAMIC 8 COLORS!) ----
+  // ---- 6.10 DUVEL SWIVEL LOUNGE CHAIR (TUFTED BUTTON SHELL + CHROME 5-STAR BASE + DEEP-GREEN DRAPED THROW, NO STOOL!) ----
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'chair_duvel');
     const g = createFurnitureRoot(spec);
@@ -2601,20 +2902,15 @@
     seat.position.set(0, 345 * MM, 48 * MM); seat.rotation.x = -0.16;
     const back = addTuftedCushion(g, 'Duvel_Back', 625, 195, 515, 2, 2, MAT.duvelChairFab, MAT.duvelChairBtn, o);
     back.position.set(0, 545 * MM, -225 * MM); back.rotation.x = Math.PI / 2 - 0.34;
-  }
-  {
-    const spec = FURNITURE_SPECS.find(f => f.id === 'stool_duvel');
-    const g = createFurnitureRoot(spec);
-    const o = { furnId: spec.id };
-    addLathe(g, 'Stool_Hub', 0, 0, 48, [[36,0],[32,32],[22,44],[20,195]], MAT.chrome, 18, o);
-    for (let i = 0; i < 5; i++) {
-      const a = (i * 72) * Math.PI / 180;
-      const ex = Math.cos(a) * 245, ez = Math.sin(a) * 245;
-      addBentTube(g, `Stool_Leg_${i}`, [[0, 0, 68], [ex * 0.55, ez * 0.55, 56], [ex, ez, 22]], 9.5, MAT.chrome, 10, o);
-      addCyl(g, `Stool_Foot_${i}`, ex, ez, 0, 20, 16, 12, MAT.black, 10, o);
-    }
-    const top = addTuftedCushion(g, 'Stool_Cush', 560, 185, 450, 2, 2, MAT.duvelStoolFab, MAT.duvelStoolBtn, o);
-    top.position.set(0, 315 * MM, 0);
+    // Fitted Deep-Green Woven Throw Blanket Draped Tightly Over Backrest Shoulder & Seat Front (ZERO cushion poke-through!)
+    const throwSpineYZ = [
+      [355, -398], [520, -394], [724, -386],
+      [802, -316], [798, -214],
+      [598, -110], [472, -58],
+      [476,  52],  [490,  298],
+      [414,  346], [225,  348]
+    ];
+    addDrapedThrow(g, 'Duvel_DeepGreenThrow', throwSpineYZ, -145, 315, MAT.deepGreenCloth, MAT.deepGreenFringe, o);
   }
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'rug_bybeam');
@@ -3326,7 +3622,7 @@
   let curCamKey = 'iso', toolMode = 'view', selectedFurnId = null, clampWalls = true;
   const state = {
     dims: true, evening: false, wallMode: 'auto', shaderPreset: 'cinematic',
-    sofaColor: 'green', chairColor: 'darkgreen', stoolColor: 'darkgreen', stoolLinked: true,
+    sofaColor: 'green', sofaArm: 'south', chairColor: 'darkgreen', rugColor: 'deepgreen', curtainColor: 'deepgreen',
     tableVariant: 'misba_walnut', moboSize: 1000, moboColor: 'black',
   };
   const undoStack = [], redoStack = [];
@@ -3336,8 +3632,9 @@
     return {
       poses,
       style: {
-        sofaColor: state.sofaColor, chairColor: state.chairColor, stoolColor: state.stoolColor,
-        stoolLinked: state.stoolLinked, tableVariant: state.tableVariant,
+        sofaColor: state.sofaColor, sofaArm: state.sofaArm, chairColor: state.chairColor,
+        rugColor: state.rugColor, curtainColor: state.curtainColor,
+        tableVariant: state.tableVariant,
       }
     };
   }
@@ -3346,10 +3643,11 @@
     if (!snap) return;
     const poses = snap.poses || snap;
     if (snap.style) {
-      state.stoolLinked = snap.style.stoolLinked !== undefined ? !!snap.style.stoolLinked : true;
       if (snap.style.sofaColor) setSofaColor(snap.style.sofaColor, true);
+      if (snap.style.sofaArm) setSofaArm(snap.style.sofaArm, true);
       if (snap.style.chairColor) setChairColor(snap.style.chairColor, true);
-      if (!state.stoolLinked && snap.style.stoolColor) setStoolColor(snap.style.stoolColor, true);
+      if (snap.style.rugColor) setRugColor(snap.style.rugColor, true);
+      if (snap.style.curtainColor) setCurtainColor(snap.style.curtainColor, true);
       if (snap.style.tableVariant) setTableVariant(snap.style.tableVariant, true);
     }
     Object.keys(poses).forEach(id => { const f = FURNITURE[id]; if (!f || !poses[id] || poses[id].cx === undefined) return; f.cx = poses[id].cx; f.cz = poses[id].cz; f.rot = poses[id].rot; f.group.position.set(f.cx * MM, 0, f.cz * MM); f.group.rotation.y = THREE.MathUtils.degToRad(f.rot); });
@@ -3358,20 +3656,43 @@
   }
   function undoLayout() { if (!undoStack.length) return; redoStack.push(snapshotLayout()); applyLayoutSnapshot(undoStack.pop()); document.getElementById('btnUndo').disabled = undoStack.length === 0; showToast('이전 배치로 되돌렸습니다 (Ctrl+Z)'); }
   function redoLayout() { if (!redoStack.length) return; undoStack.push(snapshotLayout()); applyLayoutSnapshot(redoStack.pop()); document.getElementById('btnUndo').disabled = false; }
-  function saveLayout() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotLayout())); showToast('현재 커스텀 배치·컬러·탁자를 저장했습니다'); } catch {} }
+  function saveLayout() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotLayout())); showToast('현재 커스텀 배치·컬러·러그·커튼·탁자를 저장했습니다'); } catch {} }
   function resetLayout() {
     pushUndo();
     const poses = {};
     FURNITURE_SPECS.forEach(s => { poses[s.id] = { cx: s.cx, cz: s.cz, rot: s.rot }; });
     poses.table_hezro_misba = { cx: 2160, cz: 1850, rot: 0 };
-    if (interactById.mobo_lift_mode) interactById.mobo_lift_mode.open = false;
-    applyLayoutSnapshot({ poses, style: { sofaColor: 'green', chairColor: 'darkgreen', stoolColor: 'darkgreen', stoolLinked: true, tableVariant: 'misba_walnut' } });
+    ['mobo_lift_mode', 'dryer_curtain', 'curtain_main_win', 'curtain_small_win'].forEach(k => { if (interactById[k]) interactById[k].open = false; });
+    applyLayoutSnapshot({ poses, style: { sofaColor: 'green', sofaArm: 'south', chairColor: 'darkgreen', rugColor: 'deepgreen', curtainColor: 'deepgreen', tableVariant: 'misba_walnut' } });
     renderDoorsList(); updateAllOpenBtn();
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     showToast('플랜 A v3 기본 배치·컬러로 초기화했습니다');
   }
 
   // ---- REAL-TIME OFFICIAL COLOR & TABLE VARIANT CONTROLLERS ----
+  function setSofaArm(side, silent = false) {
+    const isNorth = side === 'north';
+    state.sofaArm = isNorth ? 'north' : 'south';
+    if (baotArmSouth) baotArmSouth.visible = !isNorth;
+    if (baotArmNorth) baotArmNorth.visible = isNorth;
+    if (baotPilKhaki && baotPilSand) {
+      if (!isNorth) {
+        // South (Window side) armrest -> Khaki tucked in South L-corner, Sand on open North side
+        baotPilKhaki.position.set(122 * MM, 545 * MM, 335 * MM);
+        baotPilKhaki.rotation.set(-0.06, 0.42, -0.26);
+        baotPilSand.position.set(148 * MM, 538 * MM, -245 * MM);
+        baotPilSand.rotation.set(0.04, -0.18, -0.28);
+      } else {
+        // North (Wardrobe side) armrest -> Khaki tucked in North L-corner, Sand on open South side
+        baotPilKhaki.position.set(122 * MM, 545 * MM, -335 * MM);
+        baotPilKhaki.rotation.set(0.06, -0.42, -0.26);
+        baotPilSand.position.set(148 * MM, 538 * MM, 245 * MM);
+        baotPilSand.rotation.set(-0.04, 0.18, -0.28);
+      }
+    }
+    renderStyleUI();
+    if (!silent) showToast(`바오트 2P 팔걸이 → ${isNorth ? '우측 (옷장쪽)' : '좌측 (창가쪽)'}`);
+  }
   function setSofaColor(id, silent = false) {
     const opt = BAOT_COLORS.find(c => c.id === id);
     if (!opt) return;
@@ -3393,33 +3714,28 @@
     MAT.duvelChairBtn.color.copy(srgbCol(opt.btn));
     const fc = FURNITURE.chair_duvel;
     if (fc) fc.spec.name = `에이비퍼니쳐 듀블 회전의자 (${opt.short})`;
-    if (state.stoolLinked) {
-      state.stoolColor = opt.id;
-      MAT.duvelStoolFab.color.copy(srgbCol(opt.hex));
-      if (MAT.duvelStoolFab.userData.uSheenColor) MAT.duvelStoolFab.userData.uSheenColor.value.copy(srgbCol(opt.sheen));
-      MAT.duvelStoolBtn.color.copy(srgbCol(opt.btn));
-      const fs = FURNITURE.stool_duvel;
-      if (fs) fs.spec.name = `에이비퍼니쳐 듀블 발받침 스툴 (${opt.short})`;
-    }
     renderStyleUI(); populateFurnitureList(); refreshInspectorHTML();
-    if (!silent) showToast(state.stoolLinked ? `듀블 체어+스툴 → ${opt.short}` : `듀블 체어 → ${opt.short}`);
+    if (!silent) showToast(`듀블 회전의자 → ${opt.short}`);
   }
-  function setStoolColor(id, silent = false) {
-    const opt = DUVEL_COLORS.find(c => c.id === id);
+  function setRugColor(id, silent = false) {
+    const opt = RUG_COLORS.find(c => c.id === id);
     if (!opt) return;
-    state.stoolColor = opt.id;
-    MAT.duvelStoolFab.color.copy(srgbCol(opt.hex));
-    if (MAT.duvelStoolFab.userData.uSheenColor) MAT.duvelStoolFab.userData.uSheenColor.value.copy(srgbCol(opt.sheen));
-    MAT.duvelStoolBtn.color.copy(srgbCol(opt.btn));
-    const fs = FURNITURE.stool_duvel;
-    if (fs) fs.spec.name = `에이비퍼니쳐 듀블 발받침 스툴 (${opt.short})`;
+    state.rugColor = opt.id;
+    MAT.rug.color.copy(srgbCol(opt.hex));
+    if (MAT.rug.userData.uSheenColor) MAT.rug.userData.uSheenColor.value.copy(srgbCol(opt.sheen));
+    const fr = FURNITURE.rug_bybeam;
+    if (fr) fr.spec.name = `바이빔 하운드투스 대형 러그 (${opt.short})`;
     renderStyleUI(); populateFurnitureList(); refreshInspectorHTML();
-    if (!silent) showToast(`듀블 스툴 → ${opt.short}`);
+    if (!silent) showToast(`거실 대형 러그 → ${opt.label}`);
   }
-  function setStoolLinked(linked) {
-    state.stoolLinked = !!linked;
-    if (state.stoolLinked) setChairColor(state.chairColor, true);
+  function setCurtainColor(id, silent = false) {
+    const opt = CURTAIN_COLORS.find(c => c.id === id);
+    if (!opt) return;
+    state.curtainColor = opt.id;
+    MAT.curtain.color.copy(srgbCol(opt.hex));
+    if (MAT.curtain.userData.uSheenColor) MAT.curtain.userData.uSheenColor.value.copy(srgbCol(opt.sheen));
     renderStyleUI();
+    if (!silent) showToast(`암막 커튼 3곳 → ${opt.label}`);
   }
   function setTableVariant(variantId, silent = false) {
     const v = TABLE_VARIANTS[variantId];
@@ -3470,14 +3786,14 @@
   function renderStyleUI() {
     const sofaOpt = BAOT_COLORS.find(c => c.id === state.sofaColor) || BAOT_COLORS[0];
     const chairOpt = DUVEL_COLORS.find(c => c.id === state.chairColor) || DUVEL_COLORS[0];
-    const stoolOpt = DUVEL_COLORS.find(c => c.id === state.stoolColor) || DUVEL_COLORS[0];
+    const rugOpt = RUG_COLORS.find(c => c.id === state.rugColor) || RUG_COLORS[0];
+    const curtOpt = CURTAIN_COLORS.find(c => c.id === state.curtainColor) || CURTAIN_COLORS[0];
     const tv = TABLE_VARIANTS[state.tableVariant] || TABLE_VARIANTS.misba_walnut;
     const sLbl = document.getElementById('sofaColorLabel'); if (sLbl) sLbl.textContent = sofaOpt.label;
-    const cLbl = document.getElementById('chairColorLabel'); if (cLbl) cLbl.textContent = `체어: ${chairOpt.label}`;
-    const stLbl = document.getElementById('stoolColorLabel'); if (stLbl) stLbl.textContent = `스툴: ${stoolOpt.label}`;
+    const cLbl = document.getElementById('chairColorLabel'); if (cLbl) cLbl.textContent = chairOpt.label;
+    const rLbl = document.getElementById('rugColorLabel'); if (rLbl) rLbl.textContent = rugOpt.label;
+    const cuLbl = document.getElementById('curtainColorLabel'); if (cuLbl) cuLbl.textContent = curtOpt.label;
     const tLbl = document.getElementById('tableVariantLabel'); if (tLbl) tLbl.textContent = tv.shortLabel;
-    const chk = document.getElementById('chkStoolLink'); if (chk) chk.checked = state.stoolLinked;
-    const wrap = document.getElementById('stoolIndependentWrap'); if (wrap) wrap.style.display = state.stoolLinked ? 'none' : 'flex';
 
     const sBox = document.getElementById('sofaSwatches');
     if (sBox) {
@@ -3488,14 +3804,34 @@
     const cBox = document.getElementById('chairSwatches');
     if (cBox) {
       cBox.innerHTML = DUVEL_COLORS.map(c =>
-        `<button class="swatch-btn ${c.id === state.chairColor ? 'active' : ''} ${c.soldOut ? 'soldout' : ''}" style="background:${c.swatch};" title="듀블 체어 · ${c.label}" aria-label="듀블 체어 ${c.label}" onclick="setChairColor('${c.id}')"></button>`
+        `<button class="swatch-btn ${c.id === state.chairColor ? 'active' : ''} ${c.soldOut ? 'soldout' : ''}" style="background:${c.swatch};" title="듀블 회전의자 · ${c.label}" aria-label="듀블 회전의자 ${c.label}" onclick="setChairColor('${c.id}')"></button>`
       ).join('');
     }
-    const stBox = document.getElementById('stoolSwatches');
-    if (stBox) {
-      stBox.innerHTML = DUVEL_COLORS.map(c =>
-        `<button class="swatch-btn ${c.id === state.stoolColor ? 'active' : ''} ${c.soldOut ? 'soldout' : ''}" style="background:${c.swatch};" title="듀블 스툴 · ${c.label}" aria-label="듀블 스툴 ${c.label}" onclick="setStoolColor('${c.id}')"></button>`
+    const rBox = document.getElementById('rugSwatches');
+    if (rBox) {
+      rBox.innerHTML = RUG_COLORS.map(c =>
+        `<button class="swatch-btn ${c.id === state.rugColor ? 'active' : ''}" style="background:${c.swatch};" title="대형 러그 · ${c.label}" aria-label="대형 러그 ${c.label}" onclick="setRugColor('${c.id}')"></button>`
       ).join('');
+    }
+    const cuBox = document.getElementById('curtainSwatches');
+    if (cuBox) {
+      cuBox.innerHTML = CURTAIN_COLORS.map(c =>
+        `<button class="swatch-btn ${c.id === state.curtainColor ? 'active' : ''}" style="background:${c.swatch};" title="암막 커튼 · ${c.label}" aria-label="암막 커튼 ${c.label}" onclick="setCurtainColor('${c.id}')"></button>`
+      ).join('');
+    }
+    const bArmS = document.getElementById('btnArmSouth'); if (bArmS) bArmS.classList.toggle('active', state.sofaArm === 'south');
+    const bArmN = document.getElementById('btnArmNorth'); if (bArmN) bArmN.classList.toggle('active', state.sofaArm === 'north');
+    const mcBtn = document.getElementById('btnMainCurtQuick');
+    if (mcBtn && interactById.curtain_main_win) {
+      const open = !!interactById.curtain_main_win.open;
+      mcBtn.textContent = open ? '주창 커튼: 열림' : '주창 커튼: 닫힘';
+      mcBtn.className = 'mini-btn ' + (open ? 'forest' : '');
+    }
+    const dcBtn = document.getElementById('btnDryerCurtainQuick');
+    if (dcBtn && interactById.dryer_curtain) {
+      const open = !!interactById.dryer_curtain.open;
+      dcBtn.textContent = open ? '건조기 천: 열림' : '건조기 천: 닫힘';
+      dcBtn.className = 'mini-btn ' + (open ? 'forest' : '');
     }
     const tvKey = tv.kind === 'misba' ? 'misba_walnut' : (tv.color === 'white' ? 'mobo_white' : 'mobo_black');
     document.querySelectorAll('#tableVariantBtns .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.tv === tvKey));
@@ -3797,12 +4133,14 @@
     exteriorGroup.visible = showExterior;
     gridHelper.visible = !showExterior;
 
-    // 5. Volumetric Sun Shafts & Patches (aligned to punched window openings, off in wall cutaway!)
-    sunShaftMain.visible = !cutSouth && !isLowCut && !isOrtho && state.shaderPreset === 'cinematic';
-    sunShaftSmall.visible = !isLowCut && !isOrtho && state.shaderPreset === 'cinematic';
-    sunPatchMain.visible = !isOrtho && state.shaderPreset !== 'raw';
-    sunPatchSmall.visible = !isOrtho && state.shaderPreset !== 'raw';
-    dustPoints.visible = !cutSouth && !isLowCut && !isOrtho && state.shaderPreset === 'cinematic';
+    // 5. Volumetric Sun Shafts & Patches (aligned to punched window openings, dimmed/off when blackout curtains are closed or wall cutaway!)
+    const mainCurtOpen = !interactById.curtain_main_win || interactById.curtain_main_win.prog > 0.25;
+    const smallCurtOpen = !interactById.curtain_small_win || interactById.curtain_small_win.prog > 0.25;
+    sunShaftMain.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
+    sunShaftSmall.visible = !isLowCut && !isOrtho && smallCurtOpen && state.shaderPreset === 'cinematic';
+    sunPatchMain.visible = !isOrtho && mainCurtOpen && state.shaderPreset !== 'raw';
+    sunPatchSmall.visible = !isOrtho && smallCurtOpen && state.shaderPreset !== 'raw';
+    dustPoints.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
     eveningHaloGroup.visible = state.shaderPreset !== 'raw';
     liveMirrorMesh.visible = state.shaderPreset !== 'raw' && !isOrtho;
 
@@ -4364,6 +4702,15 @@
       it.apply(it.prog);
     });
     doorArcGroup.visible = state.dims || interactById.door_main.prog > 0.02 || toolMode === 'move';
+    const isLowCut = state.wallMode === 'low' || state.wallMode === 'floor';
+    const cutSouth = (state.wallMode === 'auto') && (curCamKey === 'iso' || isOrtho);
+    const mainCurtOpen = !interactById.curtain_main_win || interactById.curtain_main_win.prog > 0.25;
+    const smallCurtOpen = !interactById.curtain_small_win || interactById.curtain_small_win.prog > 0.25;
+    sunShaftMain.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
+    sunShaftSmall.visible = !isLowCut && !isOrtho && smallCurtOpen && state.shaderPreset === 'cinematic';
+    sunPatchMain.visible = !isOrtho && mainCurtOpen && state.shaderPreset !== 'raw';
+    sunPatchSmall.visible = !isOrtho && smallCurtOpen && state.shaderPreset !== 'raw';
+    dustPoints.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
   }
   function updateAllOverlays() {
     if (state.dims) dimTagEls.forEach(d => { if (d.cams && !d.cams.includes(curCamKey)) { d.el.style.opacity = '0'; return; } projectToOverlay(d.mid, d.el); });
@@ -4408,15 +4755,18 @@
     toggleInteractable, setAllInteractables, toggleAllInteractables,
     selectFurniture, rotateSelected, setClampWalls, undoLayout, redoLayout,
     saveLayout, resetLayout, clearMeasurement, switchSideTab,
-    setSofaColor, setChairColor, setStoolColor, setStoolLinked,
+    setSofaColor, setSofaArm, setChairColor, setRugColor, setCurtainColor,
     setTableVariant, selectMoboColor, setMoboSize,
     exportLiveGLB,
     __QA_API__: {
       getAudit: () => latestAudit,
       getStyleState: () => ({
-        sofaColor: state.sofaColor, chairColor: state.chairColor, stoolColor: state.stoolColor,
-        stoolLinked: state.stoolLinked, tableVariant: state.tableVariant, moboSize: state.moboSize, moboColor: state.moboColor,
-        baotColors: BAOT_COLORS.map(c => c.id), duvelColors: DUVEL_COLORS.map(c => c.id), tableVariants: Object.keys(TABLE_VARIANTS),
+        sofaColor: state.sofaColor, sofaArm: state.sofaArm, chairColor: state.chairColor,
+        rugColor: state.rugColor, curtainColor: state.curtainColor,
+        tableVariant: state.tableVariant, moboSize: state.moboSize, moboColor: state.moboColor,
+        baotColors: BAOT_COLORS.map(c => c.id), duvelColors: DUVEL_COLORS.map(c => c.id),
+        rugColors: RUG_COLORS.map(c => c.id), curtainColors: CURTAIN_COLORS.map(c => c.id),
+        tableVariants: Object.keys(TABLE_VARIANTS), furnitureCount: Object.keys(FURNITURE).length,
       }),
       getShaderInfo: () => ({ preset: state.shaderPreset, wallMode: state.wallMode, clipH: wallClipPlane.constant, isWebGL2, hasHalfFloatRT, mirrorRT: [mirrorRT.width, mirrorRT.height], sceneRT: [fullRes.x, fullRes.y] }),
       getInteractables: () => INTERACTABLES.map(i => ({ id: i.id, name: i.name, open: i.open, prog: i.prog })),
@@ -4425,11 +4775,12 @@
         selectFurniture(id, true); setFurniturePose(id, cx, cz, rot, recordUndo);
         renderPipeline(); updateAllOverlays(); return latestAudit;
       },
-      setSceneState: ({ cam, customCam, mode, shader, wallMode, dims, evening, openIds, closeAll, selectId, tab, sofaColor, chairColor, stoolColor, stoolLinked, tableVariant }) => {
-        if (stoolLinked !== undefined) setStoolLinked(stoolLinked);
+      setSceneState: ({ cam, customCam, mode, shader, wallMode, dims, evening, openIds, closeAll, selectId, tab, sofaColor, sofaArm, chairColor, rugColor, curtainColor, tableVariant }) => {
         if (sofaColor) setSofaColor(sofaColor, true);
+        if (sofaArm) setSofaArm(sofaArm, true);
         if (chairColor) setChairColor(chairColor, true);
-        if (stoolColor) setStoolColor(stoolColor, true);
+        if (rugColor) setRugColor(rugColor, true);
+        if (curtainColor) setCurtainColor(curtainColor, true);
         if (tableVariant) setTableVariant(tableVariant, true);
         if (closeAll) INTERACTABLES.forEach(i => { i.open = false; });
         if (Array.isArray(openIds)) openIds.forEach(id => { if (interactById[id]) interactById[id].open = true; });
