@@ -1,101 +1,2113 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f3eb"><meta name="description" content="AI 입문자를 위한 ChatGPT·Codex 기본 설정, Ponytail·Graphify 설치, 휴대폰 연결, 선택 플러그인과 스킬·메모리 안내"><title>AI 첫걸음 — 설치부터 휴대폰 연결까지</title>
-<style>
-:root{--paper:#f4f3eb;--white:#fffefa;--ink:#173b32;--muted:#53645d;--line:#cfd7ca;--green:#dce9b8;--orange:#d74f29;--blue:#e4eafa}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}a{color:inherit;text-underline-offset:4px}button,textarea{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:4px}p{margin:0 0 18px}h1,h2,h3{line-height:1.23;letter-spacing:-.055em;margin:0}h2{font-size:38px}h3{font-size:25px}li+li{margin-top:10px}.wrap{width:min(1120px,calc(100% - 64px));margin:auto}.muted{color:var(--muted)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em}.skip{position:fixed;left:16px;top:-100px;background:var(--white);padding:12px;z-index:50}.skip:focus{top:8px}header{position:sticky;top:0;z-index:10;background:rgba(244,243,235,.97);border-bottom:1px solid var(--line)}.header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:var(--ink);color:var(--green);font-size:17px}.header-nav{display:flex;gap:25px;font-size:13px;font-weight:700}.header-nav a{text-decoration:none}.header-nav a:hover{color:var(--orange)}.hero{padding:70px 0 58px;display:grid;grid-template-columns:1.15fr 1fr;gap:55px;align-items:center}.hero h1{font-size:clamp(49px,5.6vw,72px);line-height:1.13;margin:20px 0 26px;letter-spacing:-.07em}.hero h1 em{font-style:normal;color:var(--orange)}.lead{font-size:18px;color:var(--muted)}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:28px}.tag{font-size:11px;font-weight:750;border:1px solid var(--line);padding:4px 10px;border-radius:30px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--white);font-weight:750;text-decoration:none;line-height:1.45;font-size:14px}.button:hover{background:#285649}.button.light{background:var(--white);color:var(--ink);border-color:var(--line)}.button.light:hover{background:#edf0e4}.actions{display:flex;gap:10px;flex-wrap:wrap}.hero-art{position:relative;background:var(--green);border-radius:32px;min-height:385px;padding:34px 30px;overflow:hidden}.hero-art:before{content:"";position:absolute;right:-70px;top:-60px;border:1px solid #173b322c;width:290px;height:290px;border-radius:50%}.art-label{position:relative;font-size:11px;font-weight:800;letter-spacing:.13em;margin-bottom:34px}.bubble{position:relative;background:var(--white);border:1px solid #173b3220;padding:16px 20px;border-radius:18px 18px 18px 4px;max-width:320px;margin-bottom:14px;font-size:14px}.bubble.reply{background:var(--ink);color:var(--white);margin-left:45px;border-radius:18px 18px 4px 18px}.who{display:block;font-size:10px;letter-spacing:.12em;font-weight:800;margin-bottom:5px;opacity:.7}.art-bottom{margin-top:32px;font-size:12px;font-weight:650}.art-star{position:absolute;bottom:20px;right:20px;font-size:65px;line-height:1;opacity:.17}.route{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-bottom:20px}.route a{padding:20px 18px;text-decoration:none;display:flex;align-items:center;gap:13px;font-size:14px;font-weight:750;border-right:1px solid var(--line)}.route a:first-child{padding-left:0}.route a:last-child{border-right:0}.route span{font:12px monospace;color:var(--orange)}.route a:hover{color:var(--orange)}.why{display:flex;gap:28px;padding:25px 0 22px;border-bottom:1px solid var(--line)}.why strong{white-space:nowrap;font-size:14px}.why p{font-size:14px;color:var(--muted);margin:0}.section{padding:68px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:75px 1fr;gap:12px;margin-bottom:30px;align-items:start}.number{font-size:46px;line-height:1.15;font-weight:300;letter-spacing:-.07em;color:var(--orange)}.section-head p{color:var(--muted);margin:12px 0 0}.columns,.tools{display:grid;grid-template-columns:1fr 1fr;gap:24px}.panel,.tool{background:var(--white);border:1px solid var(--line);padding:29px;border-radius:22px}.panel h3{margin:10px 0 17px}.panel p{font-size:15px}.steps{list-style:none;padding:0;margin:0;counter-reset:step}.steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;margin:0;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}.steps li:last-child{border:0}.steps li:before{counter-increment:step;content:counter(step);width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--green);font-size:11px;font-weight:800;line-height:1}.steps small{display:block;color:var(--muted);margin-top:5px;line-height:1.6}.caption{font-size:13px!important;color:var(--muted);margin:20px 0 0}.settings{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.setting{padding:17px 22px;background:var(--white);border-right:1px solid var(--line)}.setting:last-child{border:0}.setting span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.setting strong{font-size:15px}.path{border-left:3px solid var(--orange);padding:8px 0 8px 17px;margin:0 0 22px;font-size:14px}.copy-box{border:1px solid var(--line);border-radius:22px;background:var(--white);overflow:hidden}.copy-head{padding:20px 25px;display:flex;gap:18px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.copy-head strong{font-size:17px}.copy-head small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.copy-box textarea{display:block;width:100%;resize:vertical;min-height:220px;max-height:600px;border:0;background:transparent;color:var(--ink);padding:23px 25px;font-size:14px;line-height:1.8}.copy-box textarea:focus{outline-offset:-5px}.hint{font-size:13px;color:var(--muted);margin:17px 0 0}.source{font-size:12px;font-weight:700;display:inline-block;margin-top:9px}.tools{margin-bottom:25px}.tool-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.tool-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:14px;background:var(--green);font-size:24px;font-weight:800}.graph .tool-icon{background:var(--blue)}.pill{font-size:10px;font-weight:800;padding:4px 9px;border-radius:30px;background:#e9eddf}.tool h3{font-size:29px;margin-bottom:4px}.ko-name{font-size:12px;color:var(--muted);margin-bottom:17px}.tool-title{font-size:18px!important;font-weight:750;letter-spacing:-.035em}.tool p{font-size:14px;margin-bottom:13px}.example{font-size:13px;padding:12px 15px;background:var(--paper);border-radius:9px;margin-top:18px}.callout{background:var(--green);border-radius:14px;padding:18px 23px;font-size:14px;margin-top:20px;display:flex;gap:15px}.callout strong{white-space:nowrap}.after{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.after strong{display:block;margin-bottom:9px}.after p{font-size:13px;color:var(--muted);margin:0}.after code{background:var(--white);padding:2px 5px;border-radius:4px;color:var(--ink)}.remote{background:var(--ink);color:var(--white);border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px}.remote h3{font-size:29px;margin:11px 0 16px}.remote p{font-size:14px;color:#d4ded8}.remote .eyebrow,.remote strong{color:var(--green)}.remote ol{font-size:14px;margin:0;padding-left:22px}.remote li+li{margin-top:17px}.routine{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:24px 0 7px;font-size:14px}.routine b{font-size:11px;background:var(--orange);color:white;padding:4px 10px;border-radius:5px}.routine span{font-weight:750}.routine i{font-style:normal;color:var(--orange)}details{border-bottom:1px solid var(--line)}summary{padding:19px 3px;cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:15px}summary:after{content:"+";font-size:22px;font-weight:400}details[open] summary:after{content:"−"}details p{font-size:14px;color:var(--muted);padding:0 26px 18px 3px;margin:0}.faq{margin-top:25px}.finish{padding:60px 0 38px}.finish h2{font-size:31px;margin:10px 0}.finish p{font-size:14px;color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks label{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;font-size:14px;background:var(--white);cursor:pointer}.checks input{accent-color:var(--ink);width:18px;height:18px;flex-shrink:0}.checks label:has(input:checked){background:var(--green)}.question{margin-top:30px;padding:27px;border-radius:18px;background:var(--green)}.question .eyebrow{margin-bottom:9px}.question p{font-size:19px;color:var(--ink);font-weight:650;letter-spacing:-.04em;margin:0}.question small{display:block;margin-top:10px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0 42px;font-size:11px;color:var(--muted)}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:15px;flex-wrap:wrap}footer p{margin:14px 0 0}.status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:30;background:var(--ink);color:white;padding:12px 20px;border-radius:12px;box-shadow:0 6px 30px #0002;font-size:14px;max-width:calc(100% - 30px);width:max-content}.status:empty{display:none}.copy-button{white-space:nowrap}::selection{background:var(--green);color:var(--ink)}
-@media(max-width:800px){.wrap{width:calc(100% - 38px)}.header-inner{height:64px}.header-nav{gap:15px;font-size:12px}.header-nav .desktop-only{display:none}.hero{grid-template-columns:1fr;gap:30px;padding-top:38px}.hero h1{font-size:55px}.hero-art{min-height:320px;padding:25px}.lead{font-size:16px}.art-label{margin-bottom:25px}.art-bottom{margin-top:23px}.route{grid-template-columns:1fr 1fr}.route a{padding:15px!important;font-size:13px}.route a:nth-child(2){border-right:0}.route a:nth-child(-n+2){border-bottom:1px solid var(--line)}.why{display:block}.why strong{display:block;margin-bottom:8px}.section{padding:45px 0}.section-head{grid-template-columns:45px 1fr;gap:10px}.number{font-size:33px}.section-head h2{font-size:29px}.section-head p{font-size:14px}.columns,.tools,.after,.remote{grid-template-columns:1fr;gap:18px}.panel,.tool{padding:24px}.settings{grid-template-columns:1fr}.setting{display:flex;justify-content:space-between;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:12px 17px}.setting span{margin:0}.copy-head{padding:17px;gap:10px;align-items:flex-start}.copy-head strong{font-size:15px}.copy-head small{font-size:11px}.copy-button{padding:10px 12px;font-size:12px}.copy-box textarea{padding:18px;min-height:240px;font-size:13px}.callout{display:block;padding:18px}.callout strong{display:block;margin-bottom:7px}.remote{padding:25px;gap:15px}.routine{gap:11px;font-size:12px}.checks{grid-template-columns:1fr}.finish{padding-top:40px}.finish h2{font-size:27px}.question p{font-size:16px}.status{font-size:12px}.footer-row{display:block}.footer-links{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header{position:static}.header-nav,.actions,.copy-button,.status{display:none}.wrap{width:100%}body{background:white}.hero{padding:20px 0;gap:25px}.hero h1{font-size:40px}.section{padding:25px 0}.hero-art{min-height:250px}.tool,.remote,.panel{break-inside:avoid}a{color:inherit}}
-.more-nav{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;padding-top:18px}.more-nav span{color:var(--muted)}.section-head .eyebrow{margin-bottom:12px;color:var(--orange)}.included{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:21px 25px;border:1px solid var(--line);border-radius:14px;margin-bottom:24px}.included p{width:100%;margin:0;font-size:13px;color:var(--muted)}.plugin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.plugin-card{position:relative;padding:26px;border-radius:20px;background:var(--white);border:1px solid var(--line)}.plugin-letter{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:23px;font-weight:800;margin-bottom:24px}.canva{background:#deedee;color:#116367}.acrobat{background:#fce6de;color:#a6361d}.notion{background:#e9e8e2;color:#30352f}.plugin-card .eyebrow{color:var(--muted)}.plugin-card h3{font-size:24px;margin:9px 0 18px;letter-spacing:-.04em}.plugin-card>strong{font-size:14px}.plugin-card p{font-size:14px;color:var(--muted);margin:8px 0 0}.plugin-card small{display:block;font-size:11px;color:var(--muted);margin-top:15px}.native-note{background:var(--green);border-radius:16px;padding:23px 26px;margin-top:25px}.native-note p{font-size:14px;margin:9px 0 13px}.native-note blockquote{font-size:14px;margin:0;padding-left:14px;border-left:2px solid var(--ink)}.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.learn-card{border-radius:23px;padding:30px}.skill-card{background:var(--ink);color:var(--white)}.memory-card{background:var(--green)}.learn-card h3{font-size:27px;margin:18px 0}.learn-card p{font-size:15px}.learn-card ul{padding-left:20px;font-size:14px;line-height:1.8}.learn-card li+li{margin-top:6px}.learn-rule{border-top:1px solid #879e7f70;padding-top:20px;margin-top:24px;font-size:13px}.learn-rule strong{display:block;font-size:18px;margin-top:4px}.comparison{margin:35px 0 20px}.comparison h3{font-size:22px;margin-bottom:20px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top}thead{font-size:12px;color:var(--muted)}tbody th{width:19%;font-weight:750}tbody td:nth-child(2){width:27%}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.detail-body{padding:0 0 25px}.detail-body ol{font-size:14px;padding-left:24px;margin:0 0 25px}.detail-body p{padding:0}.detail-body .hint{padding:0;margin-top:17px;font-size:13px}.memory-controls{margin:0}.memory-controls .pill{display:inline-block;margin-bottom:13px}.memory-copy{margin-top:25px}.learn-detail summary{font-size:16px;padding:23px 3px}.copy-box textarea{min-height:170px}
-@media(max-width:800px){.plugin-grid,.learn-grid{grid-template-columns:1fr}.plugin-card{padding:23px}.plugin-letter{float:right;margin:0 0 0 15px}.plugin-card h3{font-size:24px}.more-nav{gap:13px;font-size:12px}.included{padding:18px;gap:10px}.included>strong{font-size:14px}.learn-card{padding:25px}.learn-card h3{font-size:25px}table{font-size:12px}th,td{padding:12px 8px}tbody th{width:21%}tbody td:nth-child(2){width:27%}.learn-detail summary{font-size:14px}.native-note{padding:21px}.native-note p,.native-note blockquote{font-size:13px}}
-</style></head><body>
-<a class="skip" href="#start">본문으로 바로가기</a><header><div class="wrap header-inner"><a class="brand" href="#top"><span class="mark">ai</span> AI 첫걸음</a><nav class="header-nav" aria-label="주요 메뉴"><a class="desktop-only" href="#plugins">선택 플러그인</a><a href="#tools">기본 도구 설치</a><a class="desktop-only" href="#mobile">휴대폰 연결</a><a href="#learning">스킬·메모리</a></nav></div></header>
-<main id="top" class="wrap">
-<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">A SMALL GUIDE FOR YOUR FIRST AI</div><h1 id="hero-title">AI, 처음이어도<br><em>여기서부터.</em></h1><p class="lead">설치하고, 내게 맞게 설정하고,<br>휴대폰으로 이어서 쓰는 것까지.<br>아래 순서대로 하나씩 따라오세요.</p><div class="tags"><span class="tag">WINDOWS PC</span><span class="tag">한국어 안내</span><span class="tag">iPhone · Android</span></div><div class="actions"><a class="button" href="#start">첫 단계 시작하기 ↘</a><a class="button light" href="./ai-first-steps.zip" download="AI_입문_기본설정.zip">안내·설정 파일 받기 ↓</a></div></div><div class="hero-art" role="img" aria-label="쉬운 말로 AI에게 요청하는 대화 예시"><div class="art-label">YOUR FIRST CONVERSATION</div><div class="bubble"><span class="who">YOU</span>처음 써봐.<br>어디서부터 시작하면 돼?</div><div class="bubble reply"><span class="who">AI</span>복잡한 말은 빼고,<br>한 단계씩 같이 해볼게요.</div><div class="art-bottom">● 잘 묻는 기술보다, 한 번 써보는 경험.</div><span class="art-star" aria-hidden="true">✳</span></div></section>
-<nav class="route" aria-label="설정 순서"><a href="#start"><span>01</span>앱 설치·로그인</a><a href="#settings"><span>02</span>내 답변 방식 설정</a><a href="#tools"><span>03</span>두 가지 기본 도구</a><a href="#mobile"><span>04</span>휴대폰으로 연결</a></nav><nav class="more-nav" aria-label="추가 활용 안내"><span>익숙해지면 더 해보기</span><a href="#plugins">05 선택 플러그인 ↗</a><a href="#learning">06 스킬·메모리 ↗</a></nav><div class="why"><strong>왜 먼저 설정하나요?</strong><p>“한국어로, 쉽게 설명해 줘”를 매번 반복하지 않도록 답변 방식을 정하고, 컴퓨터에서 작업할 도구도 함께 준비합니다. 처음에는 모델을 바꾸기보다 작은 질문 하나를 끝까지 해보세요.</p></div>
-<section id="start" class="section" aria-labelledby="start-title"><div class="section-head"><span class="number">01</span><div><h2 id="start-title">앱을 설치하고 로그인해요.</h2><p>본인 계정 하나로 시작합니다. 아래 기본 도구를 쓰려면 컴퓨터 앱이 필요해요.</p></div></div><div class="columns"><div class="panel"><div class="eyebrow">ON YOUR COMPUTER</div><h3>컴퓨터에서 시작</h3><p>공식 안내의 다운로드 버튼으로 Windows 앱을 설치하세요. 설치 후 본인 ChatGPT 계정으로 로그인합니다.</p><a class="button" href="https://learn.chatgpt.com/docs/windows/windows-app" target="_blank" rel="noopener noreferrer">Windows 공식 설치 안내 ↗</a><p class="caption">일반 질문은 <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 웹</a>에서도 할 수 있어요.<br>Codex 이용 가능 여부는 본인 계정에서 확인하세요.</p></div><div class="panel"><div class="eyebrow">THEN, OPEN CODEX</div><ol class="steps"><li><div>앱에서 <strong>Codex</strong> 작업 화면을 엽니다.<small>ChatGPT는 질문·요약부터, Codex는 파일·코드 작업부터 연습해 보세요.</small></div></li><li><div>문서 폴더에 <strong>AI연습</strong> 폴더를 만듭니다.<small>Codex에서 이 폴더를 작업 폴더 또는 프로젝트로 선택하세요.</small></div></li><li><div>권한은 <strong>Ask for approval</strong>로 시작합니다.<small>작업 범위를 벗어나는 요청은 내용을 확인한 뒤 승인합니다.</small></div></li></ol></div></div></section>
-<section id="settings" class="section" aria-labelledby="settings-title"><div class="section-head"><span class="number">02</span><div><h2 id="settings-title">내게 맞는 답변을 정해요.</h2><p>먼저 일반 ChatGPT의 맞춤 지침에 넣을 문장입니다.</p></div></div><div class="settings"><div class="setting"><span>답변 언어</span><strong>한국어</strong></div><div class="setting"><span>설명 방식</span><strong>쉽게, 핵심부터</strong></div><div class="setting"><span>모델·생각하는 정도</span><strong>처음 표시되는 기본값</strong></div></div><p class="path">ChatGPT <strong>설정 → 개인화(Personalization) → 맞춤 지침(Custom Instructions)</strong><br><span class="muted">맞춤 설정 사용 항목이 있으면 켜고, 아래 문장을 붙여 넣어 저장하세요.</span></p><div class="copy-box"><div class="copy-head"><div><strong>그대로 복사하면 돼요.</strong><small>붙여 넣을 곳: ChatGPT의 맞춤 지침 입력란</small></div><button class="button copy-button" type="button" data-copy="chat-prompt">설정문 복사</button></div><textarea id="chat-prompt" readonly aria-label="ChatGPT 맞춤 지침 설정문" spellcheck="false">나는 AI를 처음 사용하는 사람입니다. 다음 방식으로 도와주세요.
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F4F5F2" />
+  <meta name="description" content="Antigravity, Codex, Claude Code, Cursor, Gemini CLI 등 모든 AI 에이전트를 처음 쓰는 입문자를 위한 5분 공용 첫걸음 가이드. 챗봇과의 차이, 과금 주의, 핵심 개념, 복붙 실전 미션과 안전 수칙을 한곳에 담았습니다." />
+  <title>AI 에이전트 첫걸음 — 처음 써도 5분 만에 바로 일 시키는 공용 가이드</title>
+  <style>
+    :root {
+      /* Surface & Ink hierarchy — borderless editorial (DEFAULT_UI_DESIGN_RULES) */
+      --canvas: #F4F5F2;
+      --surface: #FFFFFF;
+      --surface-sub: #EAECE6;
+      --surface-hover: #E2E5DD;
+      --deep: #151B26;
+      --deep-2: #1E2736;
+      --deep-3: #283347;
 
-1. 기본적으로 한국어로 답하고, 전문 용어는 처음 나올 때 쉬운 뜻을 함께 설명해 주세요.
-2. 먼저 핵심 답을 말하고, 필요한 설명만 이어 주세요. 짧은 질문에는 짧게 답해 주세요.
-3. 사용 방법은 내가 따라 할 순서대로 번호를 붙여 설명해 주세요. 입력할 문장은 바로 복사할 수 있게 주세요.
-4. 질문이 부족해도 합리적으로 진행할 수 있으면 가정을 밝히고 진행해 주세요. 결과가 크게 달라지는 정보만 간단히 물어봐 주세요.
-5. 사실과 추측을 구분하고, 모르는 내용은 모른다고 말해 주세요. 날짜·가격·뉴스처럼 바뀌는 정보는 검색할 수 있을 때 최신 자료와 출처를 확인하고, 확인하지 못했으면 그 점을 알려 주세요.
-6. 글이나 문서를 요청하면 설명만 하지 말고 내가 바로 사용할 수 있는 완성된 내용을 주세요. 제공한 자료에 없는 사실은 만들어 넣지 마세요.
-7. 파일 작업을 맡기면 가능한 범위에서 끝까지 진행하고 결과를 확인해 주세요. 원본을 보존하고, 실제로 만들거나 확인하지 못한 결과를 완료했다고 말하지 마세요.
-8. 처음부터 복잡한 설정이나 도구를 늘리지 말고, 내 목적을 달성하는 가장 간단한 방법부터 제안해 주세요.
-</textarea></div><p class="hint">메뉴를 못 찾으면 새 대화 첫 메시지로 보내 연습해도 됩니다. 다만 다른 대화에도 저장됐다고 생각하지 마세요. <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener noreferrer">맞춤 지침 공식 안내 ↗</a></p></section>
-<section id="tools" class="section" aria-labelledby="tools-title"><div class="section-head"><span class="number">03</span><div><h2 id="tools-title">기본 도구 두 가지를 설치해요.</h2><p>Ponytail과 Graphify는 이 안내의 기본 구성입니다. 아래 요청문으로 함께 설치하세요.</p></div></div><div class="tools"><article class="tool"><div class="tool-top"><span class="tool-icon" aria-hidden="true">↳</span><span class="pill">기본 설치 1 / FULL 모드</span></div><h3>Ponytail</h3><div class="ko-name">포니테일</div><p class="tool-title">필요한 일에 집중하는 작업 규칙</p><p>코딩할 때 요청 범위를 먼저 확인하고, 기존 기능을 활용해 단순하게 완성하도록 돕습니다. 작업 후 무엇을 확인했고 못 했는지도 알려줍니다.</p><div class="example">“Ponytail full 규칙으로<br>이 파일의 필요한 부분만 수정해 줘.”</div><a class="source" href="https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md" target="_blank" rel="noopener noreferrer">개발자 공식 설치 안내 ↗</a></article><article class="tool graph"><div class="tool-top"><span class="tool-icon" aria-hidden="true">⌘</span><span class="pill">기본 설치 2 / 필요할 때 분석</span></div><h3>Graphify</h3><div class="ko-name">그래피파이</div><p class="tool-title">파일 사이의 관계를 보여주는 지도</p><p>코드와 문서처럼 여러 파일의 내용을 관계 그래프로 정리합니다. 어떤 내용이 연결되어 있는지 살펴보고, 근거를 따라 질문할 때 사용합니다.</p><div class="example">“Graphify로 이 연습 폴더를 분석하고<br>파일들이 어떻게 연결되는지 알려줘.”</div><a class="source" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener noreferrer">개발자 공식 도구 안내 ↗</a></article></div><div class="copy-box"><div class="copy-head"><div><strong>개인 지침 + 두 도구, 한 번에 요청</strong><small>붙여 넣을 곳: 컴퓨터 Codex의 새 대화창</small></div><button class="button copy-button" type="button" data-copy="codex-prompt">설치 요청문 복사</button></div><textarea id="codex-prompt" readonly aria-label="Codex 개인 지침과 Ponytail Graphify 설치 요청문" spellcheck="false">나는 AI와 Codex를 처음 사용합니다. 이 Windows 컴퓨터에 개인 작업 지침과 Ponytail, Graphify를 기본 구성으로 설치·설정해 주세요. 설명만 하지 말고 가능한 설치와 확인을 끝까지 진행해 주세요.
+      --ink: #141923;
+      --ink-sub: #475264;
+      --muted: #647084;
+      --hairline: rgba(20, 25, 35, 0.08);
+      --hairline-dark: rgba(255, 255, 255, 0.09);
 
-1. 현재 설치 상태 확인
-현재 Codex 환경과 사용 가능한 CLI, Node.js, uv, Python을 확인해 주세요. 이미 정상 설치된 도구는 재설치하지 마세요. 필요한 의존성이 없다면 공식 배포 경로에서 필요한 것만 설치해 주세요. 관리자 권한이나 앱 화면에서 내가 해야 하는 단계가 있으면 구체적으로 알려 주세요.
-설치 과정에서 변경할 개인 지침·설정·플러그인·hook 파일을 확인하고, 기존 파일을 백업한 뒤 다른 설정을 보존해 주세요. 로그인 정보나 인증 키를 출력하거나 공유하지 마세요.
+      /* Accent palette */
+      --blue: #1F5BF0;
+      --blue-hover: #1648C7;
+      --blue-soft: #E6EEFE;
+      --blue-ink: #1744B8;
+      --cyan: #67C5FF;
 
-2. Ponytail 설치와 적용
-공식 설치 문서: https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md
-공식 Codex 설치 방법을 확인하고 아래 명령을 현재 환경에 맞게 사용해 주세요.
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
-Node.js가 hook 실행 환경에서도 인식되는지 확인해 주세요. Ponytail의 기본 모드는 full로 안내해 주세요.
-설치 후 Codex CLI의 /hooks에서 실행 항목을 검토·신뢰해야 하는 경우, 무엇을 실행하는지 쉽게 설명하고 내가 직접 확인할 순서를 알려 주세요. 승인했다고 대신 표현하지 마세요. 데스크톱 앱 재시작과 새 대화가 필요하면 알려 주세요.
+      --teal: #0F766E;
+      --teal-soft: #DCF4F0;
+      --teal-tint: #F0FAF8;
 
-3. Graphify 설치와 등록
-공식 저장소: https://github.com/Graphify-Labs/graphify
-공식 문서에서 Python 요구 버전과 Codex 설치 방법을 확인하고 아래 방식으로 설치해 주세요.
-uv tool install graphifyy
-graphify install --platform codex
-패키지 이름은 graphifyy, 실행 명령은 graphify입니다. 기존 실행기가 오류를 내면 원인을 확인하고 이 설치 범위 안에서 복구해 주세요. 오래된 명령이 지원되지 않으면 현재 공식 Codex 설치 방법으로 조정하고 바뀐 점을 알려 주세요.
-Graphify는 설치·등록까지만 진행하고 내 컴퓨터 전체를 분석하지 마세요. 작은 연습 폴더로 사용자가 그래프 생성을 요청할 때 실행하도록 안내해 주세요. 별도 Graphify Cloud 가입·유료 구독·API 키 발급·상시 감시는 이 요청에 포함하지 않습니다.
+      --amber: #A15207;
+      --amber-soft: #FEEEC9;
+      --amber-tint: #FFF8EB;
 
-4. 개인 지침 저장
-현재 환경에서 적용되는 개인 AGENTS.md에 ‘AI 입문자 기본 지침’ 구분으로 다음을 추가해 주세요. 같은 구분이 있으면 해당 부분만 갱신하고 다른 기존 지침은 유지해 주세요.
-• 기본적으로 한국어로, 핵심 결과부터 쉽게 설명한다. 전문 용어는 뜻을 풀어 준다.
-• 요청한 결과물을 가능한 범위에서 완성한다. 결과가 크게 달라지는 정보만 질문하고, 합리적 가정은 밝힌다.
-• 코딩 작업에는 설치된 Ponytail full 규칙을 적용한다. 필요한 부분만 바꾸고, 원본과 기존 변경을 보존한다.
-• Graphify는 그래프 생성·갱신 요청이나 기존 그래프로 풀 수 있는 파일 관계 질문에 사용한다. 단순 질문 때문에 전체 그래프를 자동으로 만들지 않는다.
-• 작업에 맞는 확인을 하고, 실제로 저장·실행·검사하지 않은 일을 완료했다고 말하지 않는다.
-• 바뀔 수 있는 정보는 가능하면 최신 공식 자료로 확인한다. 사실·추정·미확인을 구분한다.
-• Windows 파일 링크는 절대 경로와 슬래시를 쓴다. 예: [파일](C:/경로/파일.txt).
+      --rose: #B42318;
+      --rose-soft: #FDE4E2;
+      --rose-tint: #FFF5F4;
 
-5. 기본 제공 기능 확인
-문서·PDF·엑셀·이미지 작업에 쓸 수 있는 기능과 설치된 스킬을 확인하고, 바로 할 수 있는 대표 작업을 알려 주세요. 이미 가능한 기능은 추가 설치하지 마세요. Canva·Adobe Acrobat·Notion은 선택 목록이며 이번 기본 설치 요청에 포함하지 않습니다. 스킬 생성 기능과 메모리 설정의 위치를 안내하되, 개인 취향이나 직업을 추측해 저장하거나 메모리 설정을 임의로 켜지 마세요.
+      --violet: #6D28D9;
+      --violet-soft: #EDE9FE;
 
-6. 완료 확인
-Ponytail의 등록 여부와 사용 가능한 스킬, Graphify의 실제 실행 및 Codex 등록 상태, 개인 지침 저장 위치를 확인해 주세요. 가능한 CLI 검사로 codex plugin list, graphify --version, graphify --help를 사용하되 현재 버전에서 지원하는지 확인해 주세요.
-마지막에는 ① 설치·등록·사용 준비 상태 ② 설치된 버전 ③ 백업과 개인 지침 위치 ④ 재시작·hook 확인 등 내가 해야 할 일 ⑤ 실패하거나 확인하지 못한 부분을 짧게 정리해 주세요. 사용 준비가 안 된 항목을 완료로 표시하지 마세요.
+      /* Interactive input border only (WCAG 3:1+ on #FFFFFF = 3.6:1) */
+      --input-border: #7A8699;
 
-이 작업에서 모델·요금제·전역 권한을 임의로 변경하거나 메일 전송·외부 게시·예약 작업을 만들지는 마세요.</textarea></div><div class="callout"><strong>복사 → 보내기 → 결과 확인</strong><span>이 페이지를 여는 것만으로 설치되지는 않습니다. 요청문을 Codex에 보내고, 설치 결과와 추가로 필요한 조작을 확인하세요.</span></div><div class="after"><div><strong>Ponytail은 재시작까지</strong><p>Node.js와 Codex CLI가 필요할 수 있어요. 설치 안내대로 <code>/hooks</code>에서 실행 항목을 확인·신뢰한 뒤, 컴퓨터 앱을 다시 시작하고 새 대화를 여세요. 필요한 단계는 설치 요청문이 확인하도록 되어 있습니다.</p></div><div><strong>Graphify는 원하는 폴더부터</strong><p>설치에는 Python·uv가 필요합니다. 실제 분석은 작은 연습 폴더에서 시작하세요. 문서 분석에는 AI 사용량이 들 수 있습니다. 기본 설치에 별도 Cloud 구독은 포함하지 않습니다.</p></div></div></section>
-<section id="mobile" class="section" aria-labelledby="mobile-title"><div class="section-head"><span class="number">04</span><div><h2 id="mobile-title">컴퓨터는 켜 두고,<br>휴대폰으로 이어서 써요.</h2><p>휴대폰에서 요청을 보내면, 연결된 컴퓨터가 실제 작업을 합니다.</p></div></div><div class="remote"><div><div class="eyebrow">PAIR ONCE · USE ANYWHERE</div><h3>처음 한 번,<br>QR코드로 연결하세요.</h3><p>아이폰은 App Store, 안드로이드는 Google Play에서 제작사가 OpenAI인 ChatGPT 앱을 설치하세요. 두 기기 모두 같은 계정과 워크스페이스로 로그인합니다.</p><a class="source" href="https://learn.chatgpt.com/docs/remote-connections" target="_blank" rel="noopener noreferrer">휴대폰 연결 공식 안내 ↗</a></div><ol><li>컴퓨터 앱의 <strong>Settings → Connections → Control this Mac or PC</strong>로 들어갑니다.</li><li><strong>Set up 또는 Add</strong>를 누르고 인증을 완료합니다. 나타난 QR코드를 휴대폰으로 읽습니다.</li><li>휴대폰 ChatGPT에서 연결을 마친 뒤 <strong>Codex 또는 Remote</strong> 메뉴를 엽니다.</li><li>연결한 컴퓨터와 기존 대화를 선택하고 메시지를 보냅니다.</li></ol></div><div class="routine"><b>매일 이 순서로</b><span>컴퓨터 켜기</span><i>→</i><span>로그인·앱 실행</span><i>→</i><span>절전 상태 확인</span><i>→</i><span>휴대폰에서 대화 열기</span></div><div class="faq"><details><summary>컴퓨터 화면을 꺼도 되나요?</summary><p>화면 꺼짐과 절전은 달라요. 컴퓨터가 잠들거나 앱이 종료되면 원격 연결을 쓸 수 없습니다. 연결 설정에 컴퓨터를 깨어 있게 유지하는 항목이 있으면 사용하세요. Windows 화면을 직접 클릭하는 Computer Use 작업은 잠금 해제된 화면이 필요하므로, 신뢰할 수 있는 장소에서 해당 화면을 작업용으로 확보하세요.</p></details><details><summary>휴대폰에 컴퓨터가 보이지 않아요.</summary><p>컴퓨터 앱이 켜져 있는지, 두 기기의 계정과 워크스페이스가 같은지, 원격 연결이 허용되어 있는지 확인하세요. Codex/Remote 메뉴가 없으면 양쪽 앱을 업데이트하고 기능 제공 여부를 확인합니다. 로그아웃 후에는 컴퓨터의 Remote Control을 다시 켜야 할 수 있어요.</p></details><details><summary>휴대폰으로 컴퓨터 전원을 켤 수도 있나요?</summary><p>이 안내는 먼저 컴퓨터를 켜 두고 사용하는 절차입니다. 꺼진 컴퓨터의 전원을 원격으로 켜는 별도 설정은 포함하지 않습니다. 일반 ChatGPT 질문은 컴퓨터 연결 없이 휴대폰 앱에서 할 수 있어요.</p></details><details><summary>설정이나 설치 중 오류가 나면 어떻게 하나요?</summary><p>오류 내용을 같은 Codex 대화에 보내고 “원인을 확인하고 이 설치 범위 안에서 해결해 줘”라고 요청하세요. 비밀번호·인증 키는 보내지 마세요. 설치됐다는 설명뿐 아니라 등록 상태와 실제 실행 검사 결과를 확인해야 합니다. 추가 화면 조작이 남았다면 그 단계까지 완료하세요.</p></details></div></section>
-<section id="plugins" class="section" aria-labelledby="plugins-title">
-  <div class="section-head"><span class="number">05</span><div><div class="eyebrow">OPTIONAL · 필요할 때 하나씩</div><h2 id="plugins-title">내가 쓰는 서비스만 연결해요.</h2><p>플러그인은 AI의 기능을 넓히는 확장 도구예요. 스킬을 담거나 외부 서비스에 연결합니다.</p></div></div>
-  <div class="included"><span class="pill">이미 준비한 기본 구성</span><strong>Ponytail full + Graphify</strong><p>이 안내의 기본 구성은 그대로 사용하세요. 아래 세 가지는 선택 사항입니다. OpenAI 이용을 위해 모두 설치해야 하는 것은 아니에요.</p></div>
-  <div class="plugin-grid">
-    <article class="plugin-card"><div class="plugin-letter canva" aria-hidden="true">C</div><span class="eyebrow">DESIGN</span><h3>Canva</h3><strong>카드뉴스·포스터·발표자료</strong><p>Canva에서 계속 편집할 디자인이 필요할 때 연결하세요.</p><div class="example">“독서 모임 안내 카드뉴스를<br>3장으로 만들어 줘.”</div><small>본인 Canva 계정 연결 필요.<br>AI 크레딧·요금제 조건을 확인하세요.</small></article>
-    <article class="plugin-card"><div class="plugin-letter acrobat" aria-hidden="true">A</div><span class="eyebrow">DOCUMENTS</span><h3>Adobe Acrobat</h3><strong>PDF 합치기·나누기·글자 추출</strong><p>PDF 페이지 편집이나 스캔 문서 정리가 잦을 때 골라요.</p><div class="example">“두 PDF를 순서대로 합치고<br>원본은 보존해 줘.”</div><small>설치 화면에서 로그인·이용 조건과<br>지원하는 기능을 확인하세요.</small></article>
-    <article class="plugin-card"><div class="plugin-letter notion" aria-hidden="true">N</div><span class="eyebrow">MY WORKSPACE</span><h3>Notion</h3><strong>내 노트·업무 자료 찾아 쓰기</strong><p>이미 Notion을 쓰고 있다면 자료 검색과 문서 정리에 활용해요.</p><div class="example">“독서 모임 페이지에서<br>다음 모임 준비 사항을 요약해 줘.”</div><small>본인 계정과 페이지 접근 권한 필요.<br>Notion을 안 쓰면 건너뛰어도 돼요.</small></article>
-  </div>
-  <div class="native-note"><strong>추가 다운로드 전에, 지금 가능한 것부터</strong><p>문서·PDF·엑셀의 기본 작성과 분석, 웹 검색, 이미지 생성은 현재 제공 기능이나 설치된 도구부터 확인하세요. PDF 요약만 하려고 Acrobat을 연결할 필요는 없을 수 있어요.</p><blockquote>“내 환경에서 문서·PDF·엑셀·이미지 작업에 쓸 수 있는 기능과 스킬을 확인하고, 부족한 기능만 알려줘.”</blockquote></div>
-  <div class="after"><div><strong>설치 → 연결 → 작은 작업으로 확인</strong><p>앱의 플러그인 목록에서 이름을 검색하고 제공자·이용 조건을 확인하세요. 설치 후 필요하면 본인 계정으로 로그인하고 자료 접근 권한을 정합니다. 마지막으로 연습 자료 하나를 처리해 보세요.</p></div><div><strong>목록에 보여도 연결은 따로 필요해요.</strong><p>설치와 로그인, 실제 작업 성공은 다른 단계예요. 검색되지 않으면 현재 계정·지역·앱 버전의 제공 여부를 확인하세요.</p><a class="source" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">플러그인 디렉터리 열기 ↗</a></div></div>
-</section>
-<section id="learning" class="section" aria-labelledby="learning-title">
-  <div class="section-head"><span class="number">06</span><div><div class="eyebrow">MAKE IT YOURS · 쓸수록 내 방식으로</div><h2 id="learning-title">잘된 방법은 스킬로.<br>나에 대한 정보는 메모리로.</h2><p>여기서 ‘학습’은 지침과 맥락을 저장해 다시 쓰는 뜻이에요. AI 모델 자체를 새로 훈련하는 과정은 아닙니다.</p></div></div>
-  <div class="learn-grid"><article class="learn-card skill-card"><span class="eyebrow">SKILL / 작업 설명서</span><h3>“이 일을 어떻게 할까?”</h3><p>다른 자료에도 반복해서 적용할<br><strong>순서·양식·확인 기준</strong>을 담아요.</p><ul><li>회의록 → 결정 사항·할 일·담당자·기한</li><li>상품 비교 → 동일 조건·가격·출처·비교표</li><li>영상 기획 → 장면·대사·소리·길이</li></ul><div class="learn-rule">잘된 결과 하나를 만든 뒤<br><strong>“이 방법을 스킬로 만들어 줘.”</strong></div></article><article class="learn-card memory-card"><span class="eyebrow">MEMORY / 나를 이해하는 메모</span><h3>“나는 어떤 사람이지?”</h3><p>다음에도 참고할<br><strong>취향·환경·지속적인 맥락</strong>을 담아요.</p><ul><li>나는 AI 초보이고 Windows를 사용해.</li><li>작은 가게를 운영하며 안내문을 자주 써.</li><li>예시를 먼저 보면 이해가 빨라.</li></ul><div class="learn-rule">오래 참고할 정보라면<br><strong>“앞으로 대화할 때 기억해 줘.”</strong></div></article></div>
-  <div class="comparison"><h3>헷갈리면 이 표를 보세요.</h3><table><caption class="sr-only">스킬, 메모리, 맞춤 지침과 현재 작업 자료의 구분</caption><thead><tr><th scope="col">담을 곳</th><th scope="col">기준</th><th scope="col">예시</th></tr></thead><tbody><tr><th scope="row">스킬</th><td>반복 작업의 방법</td><td>상품 소개를 제목·장점 3개·사용 순서로 만드는 절차</td></tr><tr><th scope="row">메모리</th><td>오래 참고할 내 정보</td><td>나는 가게를 운영하고 예시 중심 설명을 좋아해.</td></tr><tr><th scope="row">맞춤 지침</th><td>항상 지킬 답변 규칙</td><td>한국어로 답하고, 모르는 내용은 추정이라고 밝혀 줘.</td></tr><tr><th scope="row">현재 대화·자료</th><td>이번 일에만 필요한 사실</td><td>이번 상품 이름·가격, 행사 날짜, 오늘 받은 원문</td></tr></tbody></table><p class="hint">꼭 적용할 규칙은 메모리에만 맡기지 말고 <a href="#settings">맞춤 지침</a>이나 <a href="#tools">Codex 개인 지침</a>에 넣어요. 비밀번호·인증 키·타인의 민감한 정보는 기억시키지 마세요.</p></div>
-  <details class="learn-detail"><summary>스킬 만들기 — 잘된 작업을 재사용하는 방법</summary><div class="detail-body"><ol><li>실제 작업을 끝내고, 결과를 원하는 형태로 다듬어요.</li><li>아래 요청문을 <strong>그 작업을 마친 Codex 대화</strong>에 보내세요.</li><li>스킬 이름·저장 위치를 받고, 다른 작은 예시로 시험해요.</li><li>다음에는 “회의록 정리 스킬로 이 메모를 정리해 줘”처럼 이름을 말해요.</li></ol><div class="copy-box"><div class="copy-head"><div><strong>성공한 작업 → 내 스킬로</strong><small>붙여 넣을 곳: 해당 작업을 끝낸 Codex 대화</small></div><button class="button copy-button" type="button" data-copy="skill-prompt">스킬 요청문 복사</button></div><textarea id="skill-prompt" readonly aria-label="스킬 생성 요청문" spellcheck="false">지금 함께 완성한 작업에서 재사용할 방법을 스킬로 만들어 줘. 스킬 생성 기능이 있으면 활용하고, 이름·사용할 상황·필요한 입력·진행 순서·출력 형식·완료 확인 기준을 포함해 줘. 이번 작업의 고유한 이름·날짜·개인 정보는 일반적인 입력 항목으로 바꿔 줘. 기존에 같은 목적의 스킬이 있으면 중복을 만들지 말고 비교해 줘. 개인용 스킬로 저장하고, 실제 저장 위치와 호출 예시를 알려 줘. 다른 작은 예시로 적용을 확인하고 확인하지 못한 것은 밝혀 줘.</textarea></div><p class="hint">스킬은 방법을 담은 SKILL.md와 필요한 참고 자료로 구성돼요. 파일 형식을 외우지 않아도 됩니다. <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">스킬 공식 안내 ↗</a></p></div></details>
-  <details class="learn-detail"><summary>메모리 쓰기 — ChatGPT와 Codex는 따로 설정해요</summary><div class="detail-body"><div class="after memory-controls"><div><span class="pill">일반 ChatGPT</span><strong>설정 → 개인화 → 메모리</strong><p>현재 계정의 메모리 설정을 확인하고, 사용하려면 켜세요. 아래 요청문으로 기억을 부탁하고 저장 여부를 확인합니다. “나에 대해 기억한 내용을 알려 줘”라고 물어보고, 관리 메뉴에서 검토·삭제할 수 있어요.</p></div><div><span class="pill">로컬 Codex</span><strong>개인화 → Enable Codex memories</strong><p>공식 문서상 기본값은 꺼짐이며 선택한 컴퓨터에 적용돼요. 대화의 <code>/memories</code>로 기존 기억 사용·해당 대화의 기억 생성 허용을 조절합니다. 적합한 과거 대화를 나중에 정리하므로 즉시 저장되지는 않아요.</p></div></div><div class="callout"><strong>두 메모리는 별개예요.</strong><span>ChatGPT의 메모리와 Codex 로컬 메모리는 다릅니다. 같은 계정이어도 다른 PC의 Codex로 기억 파일이 자동 복사된다고 생각하지 마세요.</span></div><div class="copy-box memory-copy"><div class="copy-head"><div><strong>오래 참고할 나의 정보</strong><small>붙여 넣을 곳: 메모리를 사용할 일반 ChatGPT 대화</small></div><button class="button copy-button" type="button" data-copy="memory-prompt">기억 요청문 복사</button></div><textarea id="memory-prompt" readonly aria-label="ChatGPT 메모리 요청문" spellcheck="false">앞으로 대화할 때 참고하도록 기억해 줘. 나는 AI를 처음 쓰고 Windows 컴퓨터를 사용해. 예시를 먼저 보면 이해가 빨라. 현재 메모리 저장 기능을 사용할 수 있는지 확인하고, 저장 여부와 내가 확인하거나 수정할 방법을 알려 줘. 실제로 저장하지 못했다면 기억했다고 말하지 마.</textarea></div><p class="hint">Codex 자동 생성 메모리 파일을 직접 고치기보다 설정을 사용하세요. Delete Codex memories는 해당 컴퓨터의 기억 저장소 전체를 초기화하는 기능이에요. <a href="https://learn.chatgpt.com/docs/customization/memories" target="_blank" rel="noopener noreferrer">메모리 공식 안내 ↗</a></p></div></details>
-</section>
-<section class="finish" aria-labelledby="finish-title"><div class="eyebrow">READY FOR YOUR FIRST TASK</div><h2 id="finish-title">여기까지 확인하면 준비 끝.</h2><p>완료한 항목을 직접 체크해 보세요. 이 페이지를 새로 열면 체크 표시는 초기화됩니다.</p><div class="checks"><label><input type="checkbox">본인 계정으로 앱에 로그인했어요.</label><label><input type="checkbox">한국어 맞춤 지침을 넣었어요.</label><label><input type="checkbox">Ponytail·Graphify 설치 결과를 확인했어요.</label><label><input type="checkbox">휴대폰에서 시험 메시지를 보냈어요.</label></div><div class="question"><div class="eyebrow">TRY THIS IN CODEX</div><p>“이 연습 폴더에 ‘AI_연습.txt’를 만들고,<br>내가 AI로 해볼 수 있는 일 5가지를 적어줘.<br>저장한 파일을 확인하고 링크도 줘.”</p><small>마음에 들지 않으면 “더 짧게”, “예시 하나만”, “표로 바꿔 줘”라고 이어서 말하면 됩니다.</small></div></section>
-</main><footer><div class="wrap"><div class="footer-row"><strong>AI 첫걸음 / BEGINNER’S GUIDE</strong><div class="footer-links"><a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener noreferrer">OpenAI 공식 앱 안내</a><a href="https://learn.chatgpt.com/docs/permission-modes" target="_blank" rel="noopener noreferrer">권한 설정</a><a href="#top">맨 위로 ↑</a></div></div><p>문서 확인: 2026.10.12 · 앱 메뉴와 기능은 계정·버전에 따라 다를 수 있습니다. 독립적으로 작성한 안내서이며, 도구의 설치 상태를 자동으로 검사하지 않습니다.</p></div></footer><div id="copy-status" class="status" role="status" aria-live="polite"></div>
-<script>
-async function copyPrompt(id){
-  const field=document.getElementById(id),status=document.getElementById('copy-status');
-  try{
-    if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(field.value);
-    const destinations={'chat-prompt':'ChatGPT 맞춤 지침','codex-prompt':'컴퓨터 Codex의 새 대화','skill-prompt':'작업을 마친 Codex 대화','memory-prompt':'일반 ChatGPT 대화'};
-    status.textContent='복사했어요. '+destinations[id]+'에 붙여 넣으세요.';
-  }catch{
-    field.focus();field.select();
-    status.textContent='문장을 선택했어요. Ctrl+C 또는 휴대폰의 복사 메뉴를 눌러 주세요.';
-  }
-}
-document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',()=>copyPrompt(button.dataset.copy)));
-</script></body></html>
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-underline-offset: 4px; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4, p, ul, ol, pre { margin: 0; }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -120px;
+      z-index: 100;
+      background: var(--deep);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 245, 242, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .back-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .back-index:hover {
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+    }
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .top-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      padding: 6px 10px;
+      border-radius: 9px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .top-nav a:hover {
+      background: var(--surface);
+      color: var(--blue-ink);
+    }
+
+    /* Main Container — generous section rhythm without horizontal dividers */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 24px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Filled Pills (Borderless) */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue-ink); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-violet { background: var(--violet-soft); color: var(--violet); }
+    .pill-slate { background: var(--surface-sub); color: var(--ink-sub); }
+    .pill-dark { background: rgba(103, 197, 255, 0.14); color: var(--cyan); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-soft {
+      background: var(--surface-sub);
+      color: var(--ink);
+    }
+    .btn-soft:hover { background: var(--surface-hover); }
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+    .btn-copy-dark {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-copy-dark:hover { background: var(--blue); color: #FFFFFF; }
+    .btn-copy-light {
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+      border: none;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-copy-light:hover { background: var(--blue); color: #FFFFFF; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .hero-copy {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 40px 38px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      margin: 14px 0 16px;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--ink-sub);
+      line-height: 1.72;
+      max-width: 52ch;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Hero Visual Preview Card (Dark surface for contrast) */
+    .hero-visual {
+      background: var(--deep);
+      color: #F1F5F9;
+      border-radius: var(--radius-lg);
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-visual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-visual-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+    .chat-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .msg-user {
+      background: var(--deep-2);
+      color: #F8FAFC;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-agent {
+      background: var(--deep-3);
+      color: #E2E8F0;
+      border-bottom-right-radius: 4px;
+      margin-left: 16px;
+    }
+    .msg-who {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+      color: #94A3B8;
+    }
+    .msg-agent .msg-who { color: var(--cyan); }
+    .agent-steps {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+    .agent-steps li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-check {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .hero-visual-foot {
+      background: var(--deep-2);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-visual-foot strong { color: #FFFFFF; }
+
+    /* Quick Roadmap Strip */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-top: -28px;
+    }
+    .roadmap a {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 14px 15px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .roadmap a:hover {
+      background: var(--blue-soft);
+      transform: translateY(-2px);
+    }
+    .roadmap span {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+    }
+    .roadmap strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    /* Section Header */
+    section.guide-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .sec-desc {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      max-width: 66ch;
+    }
+    p code,
+    .mission-success code,
+    .ba-box code {
+      background: rgba(20, 25, 35, 0.07);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Section 01: Compare Cards */
+    .compare-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .compare-card.highlight {
+      background: var(--surface);
+    }
+    .compare-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--surface-sub);
+    }
+    .compare-card.highlight .compare-bar { background: var(--blue); }
+    .compare-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .compare-sub {
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+    }
+    .list-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .dot-muted { background: var(--surface-sub); color: var(--muted); }
+    .dot-blue { background: var(--blue-soft); color: var(--blue-ink); }
+    .clean-list strong { color: var(--ink); }
+
+    .takeaway-strip {
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section 02: Borderless Table & Billing Caution */
+    .table-surface {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px 24px 24px;
+      overflow-x: auto;
+    }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 680px;
+    }
+    .clean-table thead th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 14px 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .clean-table tbody td {
+      padding: 16px 14px;
+      vertical-align: top;
+      color: var(--ink-sub);
+      line-height: 1.6;
+    }
+    .clean-table tbody tr:nth-child(even) td {
+      background: var(--canvas);
+    }
+    .clean-table tbody tr:nth-child(even) td:first-child { border-radius: 10px 0 0 10px; }
+    .clean-table tbody tr:nth-child(even) td:last-child { border-radius: 0 10px 10px 0; }
+    .agent-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .agent-maker {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .callout-amber {
+      background: var(--amber-tint);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .callout-amber::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--amber);
+    }
+    .callout-amber h3 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .callout-amber p {
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      line-height: 1.7;
+    }
+    .billing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .billing-box {
+      background: var(--surface);
+      border-radius: 13px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .billing-box strong {
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .billing-box p {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    /* Section 03: 3 Core Concepts */
+    .concept-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .concept-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .concept-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .concept-metaphor {
+      background: var(--canvas);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .concept-card p {
+      font-size: 14px;
+      color: var(--ink-sub);
+      line-height: 1.68;
+    }
+    .concept-tip {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .concept-tip code {
+      background: var(--surface-sub);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12px;
+    }
+
+    /* Section 04: 5-Minute Missions */
+    .mission-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mission-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mission-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .mission-why {
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    .prompt-shell {
+      background: var(--deep);
+      color: #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .prompt-shell-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+    .prompt-shell-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+    .prompt-text {
+      font-family: "Pretendard Variable", "Malgun Gothic", -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.68;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      color: #F1F5F9;
+    }
+    .mission-success {
+      background: var(--teal-tint);
+      color: var(--teal);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: auto;
+    }
+    .mission-success strong { font-weight: 800; }
+
+    /* Zero-token mini highlight inside section 04 */
+    .zero-token-banner {
+      background: var(--deep);
+      color: #F8FAFC;
+      border-radius: var(--radius-md);
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .zero-token-banner h3 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.38;
+      margin: 12px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .zero-token-banner p {
+      font-size: 14px;
+      color: #CBD5E1;
+      line-height: 1.7;
+    }
+    .zero-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .zero-step {
+      background: var(--deep-2);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+    }
+    .zero-step strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* Section 05: Prompt Formula (Before / After) */
+    .formula-bar {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .formula-part {
+      background: var(--canvas);
+      border-radius: 13px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .formula-part strong {
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .formula-part p {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    .ba-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ba-row {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ba-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .ba-cols {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 14px;
+    }
+    .ba-box {
+      border-radius: 13px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ba-bad { background: var(--rose-tint); }
+    .ba-good { background: var(--teal-tint); }
+    .ba-box p {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .ba-note {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+
+    /* Section 06: Safety Checklist (DEFAULT_UI_DESIGN_RULES Rule 3 & 4: inset 56px hairlines) */
+    .checklist-surface {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 8px 26px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 20px 0;
+      position: relative;
+      cursor: pointer;
+    }
+    .check-row + .check-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: 1px;
+      background: var(--hairline);
+    }
+    .check-box-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--canvas);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background 0.15s ease;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      margin: 0;
+    }
+    .check-row.checked .check-box-wrap { background: var(--teal-soft); }
+    .check-row.checked .check-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .check-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .check-desc {
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    /* Section 07: Prompt Library + Search Input (WCAG 3:1+ functional border) + FAQ */
+    .lib-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--ink-sub);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .filter-btn:hover { background: var(--surface-sub); color: var(--ink); }
+    .filter-btn.active { background: var(--blue); color: #FFFFFF; }
+
+    /* Rule 7: Clear functional border (WCAG 3:1+) on search input */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 38px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(31, 91, 240, 0.16);
+    }
+    .search-ico {
+      position: absolute;
+      left: 13px;
+      font-size: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .prompt-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .prompt-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prompt-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .prompt-body {
+      background: var(--canvas);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 13px;
+      line-height: 1.68;
+      color: var(--ink-sub);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      flex: 1;
+    }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .empty-state.show { display: block; }
+
+    /* FAQ Accordion (Borderless card, single 8% internal hairlines) */
+    .faq-surface {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 6px 26px;
+    }
+    .faq-surface details {
+      position: relative;
+    }
+    .faq-surface details + details::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--hairline);
+    }
+    .faq-surface summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-surface summary::-webkit-details-marker { display: none; }
+    .faq-surface summary::after {
+      content: "+";
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .faq-surface details[open] summary::after {
+      content: "−";
+      color: var(--blue);
+    }
+    .faq-answer {
+      padding: 0 24px 20px 0;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      line-height: 1.72;
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .footer-links a:hover { color: var(--blue-ink); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 14px);
+      background: var(--deep);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .hero,
+      .zero-token-banner {
+        grid-template-columns: 1fr;
+      }
+      .roadmap {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: -20px;
+      }
+      .grid-3,
+      .formula-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+      .top-nav {
+        display: none;
+      }
+      .container {
+        padding: 16px 16px 64px;
+        gap: 40px;
+      }
+      .hero-copy,
+      .hero-visual,
+      .card,
+      .compare-card,
+      .mission-card,
+      .callout-amber,
+      .zero-token-banner {
+        padding: 22px 20px;
+      }
+      .roadmap {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: -12px;
+      }
+      .grid-2,
+      .grid-3,
+      .billing-grid,
+      .formula-bar,
+      .ba-cols {
+        grid-template-columns: 1fr;
+      }
+      .msg-agent { margin-left: 0; }
+      .table-surface { padding: 14px; overflow-x: visible; }
+      table.clean-table { min-width: 0; display: block; }
+      .clean-table thead { display: none; }
+      .clean-table tbody { display: flex; flex-direction: column; gap: 12px; }
+      .clean-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--canvas);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .clean-table tbody tr:nth-child(even) td { background: transparent; border-radius: 0; }
+      .clean-table tbody td {
+        display: block;
+        padding: 0;
+        font-size: 13.5px;
+      }
+      .clean-table tbody td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      .checklist-surface,
+      .faq-surface { padding: 4px 18px; }
+      .check-row + .check-row::before { left: 0; }
+      .search-box { width: 100%; flex: 1 1 100%; }
+      footer { padding: 16px 16px 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sec-diff">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-index" href="../index.html">← ZZEE Index</a>
+        <a class="site-brand" href="#top"><span class="brand-dot" aria-hidden="true"></span> AI 에이전트 첫걸음</a>
+      </div>
+      <nav class="top-nav" aria-label="가이드 섹션 바로가기">
+        <a href="#sec-diff">01 차이</a>
+        <a href="#sec-pick">02 도구·과금</a>
+        <a href="#sec-concepts">03 핵심 개념</a>
+        <a href="#sec-missions">04 5분 미션</a>
+        <a href="#sec-formula">05 지시 공식</a>
+        <a href="#sec-safety">06 안전 수칙</a>
+        <a href="#sec-library">07 프롬프트·FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-copy">
+        <div>
+          <span class="pill pill-blue">BEGINNER'S GUIDE · 모든 AI 에이전트 공용</span>
+          <h1>AI 에이전트, 오늘 처음 써도<br /><em>5분 만에</em> 바로 일 시키는 법</h1>
+          <p class="hero-lead">
+            Antigravity, Codex, Claude Code, Cursor, Gemini CLI처럼 내 컴퓨터에서 직접 일하는
+            AI 에이전트를 처음 여는 분들을 위한 공용 첫걸음 안내서입니다.
+            복잡한 개발 용어 없이 개념부터 바로 복사해 쓰는 실전 미션, 과금·안전 주의사항까지 한 번에 정리했습니다.
+          </p>
+          <div class="hero-tags">
+            <span class="pill pill-slate">비개발자 · 직장인 · 디자이너 · 기획자</span>
+            <span class="pill pill-slate">Windows · macOS 공용</span>
+            <span class="pill pill-teal">1클릭 복붙 프롬프트 포함</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-missions">5분 실전 미션 시작하기 ↓</a>
+          <a class="btn btn-soft" href="#sec-library">상황별 프롬프트 바로 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="AI 에이전트 실제 동작 흐름 미리보기">
+        <div class="hero-visual-head">
+          <span class="hero-visual-label">AGENT WORKFLOW PREVIEW</span>
+          <span class="pill pill-dark">읽기 → 제작 → 검수</span>
+        </div>
+        <div class="chat-demo">
+          <div class="msg msg-user">
+            <span class="msg-who">YOU · 처음 써보는 입문자</span>
+            “이 연습 폴더에 흩어진 문서랑 사진들을 종류별로 정리해서, 한눈에 볼 수 있는 HTML 요약표로 만들어줘. 원본은 건드리지 마.”
+          </div>
+          <div class="msg msg-agent">
+            <span class="msg-who">AI AGENT · 내 폴더에서 직접 실행</span>
+            네, 원본은 건드리지 않고 새 결과 폴더에 정리하겠습니다.
+            <ul class="agent-steps">
+              <li><span class="step-check" aria-hidden="true">✓</span> 폴더 파일 24건 자동 스캔 및 분류 완료</li>
+              <li><span class="step-check" aria-hidden="true">✓</span> 썸네일 · 요약표 단일 HTML 파일 생성</li>
+              <li><span class="step-check" aria-hidden="true">✓</span> 깨진 링크·누락 파일 직접 검수 후 경로 안내</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hero-visual-foot">
+          <span><strong>핵심 포인트:</strong> 잘 물어보는 기술보다, 작은 연습 폴더 하나를 직접 맡겨보는 경험!</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 7-STEP ROADMAP -->
+    <nav class="roadmap" aria-label="전체 목차">
+      <a href="#sec-diff"><span>01</span><strong>챗봇 vs 에이전트</strong></a>
+      <a href="#sec-pick"><span>02</span><strong>도구 선택·과금</strong></a>
+      <a href="#sec-concepts"><span>03</span><strong>핵심 개념 3가지</strong></a>
+      <a href="#sec-missions"><span>04</span><strong>5분 실전 미션</strong></a>
+      <a href="#sec-formula"><span>05</span><strong>지시 공식</strong></a>
+      <a href="#sec-safety"><span>06</span><strong>안전 체크리스트</strong></a>
+      <a href="#sec-library"><span>07</span><strong>프롬프트 · FAQ</strong></a>
+    </nav>
+
+    <!-- 01. CHATBOT VS AI AGENT -->
+    <section id="sec-diff" class="guide-sec" aria-labelledby="title-diff">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 · 30 SECONDS OVERVIEW</div>
+          <h2 id="title-diff">챗봇 vs AI 에이전트 — 30초 만에 감 잡기</h2>
+          <p class="sec-desc">흔히 “코딩용 AI”라고 불리지만, 사실은 코딩을 몰라도 내 폴더·문서·웹을 대신 처리해 주는 <strong>실행형 업무 파트너</strong>에 가깝습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="compare-card">
+          <div class="compare-bar" aria-hidden="true"></div>
+          <div><span class="pill pill-slate">기존 방식 · 웹 챗봇</span></div>
+          <h3>대화창 안에서 말로만 답하는 비서</h3>
+          <p class="compare-sub">질문·요약·아이디어 브레인스토밍에는 편하지만, 실제 파일 작업은 사람이 직접 옮겨야 합니다.</p>
+          <ul class="clean-list">
+            <li><span class="list-dot dot-muted" aria-hidden="true">–</span><span><strong>내 컴퓨터와 단절:</strong> 파일을 매번 직접 업로드해야 내용을 읽을 수 있습니다.</span></li>
+            <li><span class="list-dot dot-muted" aria-hidden="true">–</span><span><strong>수동 복붙 반복:</strong> AI 답변을 복사해 문서·엑셀·메일에 옮기는 일을 매번 직접 합니다.</span></li>
+            <li><span class="list-dot dot-muted" aria-hidden="true">–</span><span><strong>경량 모델 기본 적용:</strong> 웹 채팅은 응답 속도와 비용을 위해 가벼운 모델이 기본으로 잡히는 경우가 많습니다.</span></li>
+            <li><span class="list-dot dot-muted" aria-hidden="true">–</span><span><strong>단발성 답변 한계:</strong> 파일 수십 개를 비교하거나 결과물을 직접 실행·검증하지 못합니다.</span></li>
+          </ul>
+        </article>
+
+        <article class="compare-card highlight">
+          <div class="compare-bar" aria-hidden="true"></div>
+          <div><span class="pill pill-blue">새로운 방식 · AI 에이전트</span></div>
+          <h3>내 폴더를 직접 보고 만들고 검수하는 실행 파트너</h3>
+          <p class="compare-sub">허용한 폴더 안에서 파일을 직접 읽고, 결과물을 만들고, 문제가 없는지 스스로 확인합니다.</p>
+          <ul class="clean-list">
+            <li><span class="list-dot dot-blue" aria-hidden="true">✓</span><span><strong>폴더 직접 열람:</strong> 문서·이미지·PDF·표 수십 개를 한꺼번에 읽고 흐름을 파악합니다.</span></li>
+            <li><span class="list-dot dot-blue" aria-hidden="true">✓</span><span><strong>읽기 → 제작 → 검증 완결:</strong> 요약 HTML, 정리된 폴더, 작은 실행 도구까지 완성 파일로 저장합니다.</span></li>
+            <li><span class="list-dot dot-blue" aria-hidden="true">✓</span><span><strong>강력한 추론 모델 활용:</strong> 복잡한 다단계 지시도 계획을 세워 단계별로 처리합니다.</span></li>
+            <li><span class="list-dot dot-blue" aria-hidden="true">✓</span><span><strong>병렬 작업 가능:</strong> 내가 다른 일을 보는 동안 뒤에서 조용히 자료를 정리해 둡니다.</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="takeaway-strip">
+        <span class="pill pill-blue" style="background:#FFFFFF;">한 줄 요약</span>
+        <span>웹 챗봇이 “어떻게 하는지 알려주는 상담원”이라면, AI 에이전트는 “권한을 준 폴더에서 직접 결과물까지 만들어 두는 실무 동료”입니다.</span>
+      </div>
+    </section>
+
+    <!-- 02. AGENT COMPARISON & BILLING CAUTION -->
+    <section id="sec-pick" class="guide-sec" aria-labelledby="title-pick">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 · CHOOSE YOUR TOOL &amp; BILLING</div>
+          <h2 id="title-pick">어떤 AI 에이전트로 시작할까? &amp; CLI vs API 과금 주의</h2>
+          <p class="sec-desc">기능의 큰 흐름은 모두 비슷합니다. 지금 이미 구독 중이거나 내 작업 스타일에 맞는 도구 <strong>딱 하나</strong>부터 시작하세요.</p>
+        </div>
+      </div>
+
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">대표 AI 에이전트</th>
+              <th style="width:16%;">형태</th>
+              <th style="width:34%;">입문자 기준 강점</th>
+              <th style="width:28%;">이런 분께 추천</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="agent-name">Antigravity</span>
+                <span class="agent-maker">Google · 데스크톱 워크벤치</span>
+              </td>
+              <td data-label="형태"><span class="pill pill-blue">통합 앱 · CLI</span></td>
+              <td data-label="입문자 기준 강점">문서·이미지·PDF 같은 멀티모달 처리와 긴 작업, 여러 모델 전환을 한 화면에서 편하게 다룹니다.</td>
+              <td data-label="이런 분께 추천">문서·디자인·기획·자동화를 한곳에서 폭넓게 쓰고 싶은 분</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="agent-name">Codex (ChatGPT 앱)</span>
+                <span class="agent-maker">OpenAI · 앱 내장 · CLI</span>
+              </td>
+              <td data-label="형태"><span class="pill pill-teal">앱 · CLI</span></td>
+              <td data-label="입문자 기준 강점">기존 ChatGPT 계정으로 바로 시작할 수 있고, 작업 승인(Ask for approval)과 폴더 관리가 직관적입니다.</td>
+              <td data-label="이런 분께 추천">이미 ChatGPT를 구독 중이고 익숙한 환경에서 시작하고 싶은 분</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="agent-name">Claude Code</span>
+                <span class="agent-maker">Anthropic · CLI · 앱</span>
+              </td>
+              <td data-label="형태"><span class="pill pill-violet">CLI · 앱</span></td>
+              <td data-label="입문자 기준 강점">복잡한 제약 조건을 꼼꼼히 지키며, 정밀한 글쓰기·문서 구조화·코드 수정 품질이 매우 안정적입니다.</td>
+              <td data-label="이런 분께 추천">깔끔한 문서 작성, 꼼꼼한 검수, 정밀한 자동화가 필요한 분</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="agent-name">Cursor</span>
+                <span class="agent-maker">AI 에디터 · 데스크톱</span>
+              </td>
+              <td data-label="형태"><span class="pill pill-slate">편집기 내장</span></td>
+              <td data-label="입문자 기준 강점">왼쪽 파일 목록과 수정 전후(Diff)를 눈으로 보면서 한 줄씩 수락·거절하기 쉬워 안심이 됩니다.</td>
+              <td data-label="이런 분께 추천">터미널보다 화면을 보며 직접 확인·수정하고 싶은 분</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="agent-name">Gemini CLI</span>
+                <span class="agent-maker">Google · 터미널 CLI</span>
+              </td>
+              <td data-label="형태"><span class="pill pill-teal">가벼운 CLI</span></td>
+              <td data-label="입문자 기준 강점">설치가 가볍고 무료 체험 한도가 넉넉해, 부담 없이 에이전트 감각을 익히기 좋습니다.</td>
+              <td data-label="이런 분께 추천">비용 부담 없이 내 PC에서 에이전트를 가볍게 체험해 보고 싶은 분</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-amber">
+        <div>
+          <span class="pill pill-amber">초보자 필수 주의 · 과금 폭탄 예방법</span>
+          <h3>입문할 때는 반드시 「구독·공식 앱 로그인(CLI)」으로 시작하고, API 키 과금은 피하세요!</h3>
+          <p>
+            에이전트 도구들은 크게 <strong>① 일반 계정 로그인(무료 한도·월정액 구독)</strong>과 <strong>② 개발자용 API 키 연결(쓴 만큼 실시간 종량제)</strong> 두 가지 방식이 있습니다.
+            처음 쓰는 분이 블로그 글을 보고 API 키부터 연결하면, 파일이 많은 폴더를 읽거나 오류가 반복될 때 몇 분 만에 예상치 못한 달러 요금이 청구될 수 있습니다.
+          </p>
+        </div>
+        <div class="billing-grid">
+          <div class="billing-box">
+            <div><span class="pill pill-teal">추천 · 초보자 안전 경로</span></div>
+            <strong>공식 앱 · CLI 일반 계정 로그인 (무료/월정액)</strong>
+            <p>무료 한도 또는 정해진 월 구독료 안에서만 동작합니다. 사용량을 다 쓰면 잠시 쉬었다가 다시 쓰면 되므로 추가 요금 걱정이 없습니다.</p>
+          </div>
+          <div class="billing-box">
+            <div><span class="pill pill-rose">주의 · 익숙해진 뒤 선택</span></div>
+            <strong>개발자 콘솔 API 키 발급 (종량제 과금)</strong>
+            <p>글자 수(토큰) 단위로 실시간 과금됩니다. API 키를 꼭 써야 할 때는 반드시 월 상한선(Budget Limit)을 낮게 걸어 둔 뒤 사용하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. CORE CONCEPTS 3 + SKILL OVERLOAD -->
+    <section id="sec-concepts" class="guide-sec" aria-labelledby="title-concepts">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 · THREE CORE CONCEPTS</div>
+          <h2 id="title-concepts">꼭 알아야 할 핵심 개념 3가지 — 규칙 · 스킬 · 도구</h2>
+          <p class="sec-desc">어떤 에이전트를 쓰든 결국 아래 3가지 개념으로 움직입니다. 이름만 조금씩 다를 뿐 원리는 똑같습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="concept-card">
+          <div class="concept-icon" style="background:var(--violet-soft);color:var(--violet);" aria-hidden="true">01</div>
+          <div>
+            <span class="pill pill-violet">항상 켜져 있는 기본 성향</span>
+            <h3 style="margin-top:8px;">규칙 · 메모리 (Rules / Memory)</h3>
+          </div>
+          <div class="concept-metaphor">비유: 첫 출근 날 건네는 ‘우리 팀 기본 근무 수칙’</div>
+          <p>
+            매번 “한국어로 쉽게 답해줘”, “원본 파일은 덮어쓰지 마”라고 반복해서 말하지 않도록 미리 적어 두는 상시 규칙과 내 환경 메모입니다. 대화를 새로 열 때마다 자동으로 적용됩니다.
+          </p>
+          <div class="concept-tip">
+            자주 보이는 파일명: <code>AGENTS.md</code> <code>CLAUDE.md</code> <code>GEMINI.md</code> 또는 앱의 맞춤 지침·메모리 메뉴
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-icon" style="background:var(--blue-soft);color:var(--blue-ink);" aria-hidden="true">02</div>
+          <div>
+            <span class="pill pill-blue">필요할 때만 꺼내 쓰는 매뉴얼</span>
+            <h3 style="margin-top:8px;">스킬 (Skills)</h3>
+          </div>
+          <div class="concept-metaphor">비유: 특정 업무가 올 때 꺼내는 ‘작업 체크리스트 파일철’</div>
+          <p>
+            회의록 정리, 비교표 작성, 이미지 일괄 변환처럼 자주 반복하는 절차와 출력 양식을 담아 둔 전문 매뉴얼입니다. 결과가 마음에 들었을 때 <strong>“방금 방법을 스킬로 저장해줘”</strong> 한마디면 다음부터 그대로 재현됩니다.
+          </p>
+          <div class="concept-tip">
+            핵심 차이: 규칙은 ‘항상 적용’, 스킬은 ‘해당 업무를 시킬 때만 꺼내 읽기’
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-icon" style="background:var(--teal-soft);color:var(--teal);" aria-hidden="true">03</div>
+          <div>
+            <span class="pill pill-teal">에이전트의 실제 손발</span>
+            <h3 style="margin-top:8px;">도구 (CLI · MCP · 브라우저)</h3>
+          </div>
+          <div class="concept-metaphor">비유: 내 PC ‘자동화 리모컨(CLI)’ &amp; 외부 앱 ‘연결 창구(MCP)’</div>
+          <p>
+            말만 하는 AI가 실제로 폴더 파일을 바꾸고(CLI), 웹페이지를 열어 조사하고(브라우저), 노션·캘린더·디자인 툴 같은 외부 서비스와 데이터를 주고받게(MCP/API) 이어 주는 손발입니다.
+          </p>
+          <div class="concept-tip">
+            입문자 팁: 처음부터 외부 플러그인을 다 연결하지 말고, 기본 파일·웹 도구부터 써보세요.
+          </div>
+        </article>
+      </div>
+
+      <div class="callout-amber">
+        <div>
+          <span class="pill pill-amber">실전 핵심 노하우 · 스킬 과적재(Context Budget) 주의</span>
+          <h3>스킬은 많이 넣을수록 똑똑해지는 게 아니라, 꼭 필요한 5~10개만 깔끔하게!</h3>
+          <p>
+            책상 위에 업무 매뉴얼 책 50권을 잔뜩 펼쳐 놓으면 정작 지금 필요한 1권을 못 찾는 것과 똑같습니다.
+            AI 에이전트도 한 번에 머릿속에 올려둘 수 있는 <strong>기억 예산(Context Budget)</strong>에 한계가 있습니다.
+            좋아 보이는 스킬·플러그인을 수십 개씩 무작정 깔아 두면 목록만 읽느라 토큰과 집중력이 분산되고,
+            정작 중요한 스킬이 자동으로 빠지거나 엉뚱한 도구가 호출됩니다.
+            <strong>처음에는 0~3개로 가볍게 시작해, 실제로 매주 쓰는 핵심 5~10개만 남겨 두는 것이 훨씬 정확하고 빠릅니다.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 5-MINUTE PRACTICAL MISSIONS -->
+    <section id="sec-missions" class="guide-sec" aria-labelledby="title-missions">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 · 5-MINUTE HANDS-ON MISSIONS</div>
+          <h2 id="title-missions">처음 열자마자 따라 해보는 5분 실전 미션 4단계</h2>
+          <p class="sec-desc">바탕화면이나 문서 폴더에 <code>AI연습</code> 폴더를 하나 만들고, 에이전트에서 그 폴더를 연 뒤 아래 프롬프트를 하나씩 복사해 붙여넣어 보세요.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mission 1 -->
+        <article class="mission-card">
+          <div class="mission-top">
+            <span class="pill pill-blue">MISSION 01 · 파일 정리 &amp; 요약</span>
+            <span class="pill pill-slate">약 1분</span>
+          </div>
+          <h3>폴더 속 파일·이미지 자동 분류하고 요약표 만들기</h3>
+          <p class="mission-why">가장 먼저 에이전트가 내 폴더를 직접 보고 결과 파일까지 만드는 감각을 익히는 미션입니다.</p>
+          <div class="prompt-shell">
+            <div class="prompt-shell-bar">
+              <span class="prompt-shell-label">그대로 복사해 붙여넣기</span>
+              <button class="btn-copy-dark" type="button" data-copy-id="m1-prompt">프롬프트 복사</button>
+            </div>
+            <pre class="prompt-text" id="m1-prompt">현재 열린 폴더 안에 있는 파일과 이미지 목록을 스캔해줘.
+원본 파일은 절대 수정하거나 삭제하지 말고,
+1) 파일 종류·날짜별로 분류한 요약표
+2) 이미지가 있다면 썸네일 미리보기와 파일명을 한눈에 보는 목록
+을 담은 단일 파일 `폴더_정리_요약.html`을 만들어줘.
+완료 후 생성된 파일 경로와 총 파일 개수를 알려줘.</pre>
+          </div>
+          <div class="mission-success"><strong>성공 확인:</strong> <code>폴더_정리_요약.html</code>을 브라우저로 열었을 때 내 파일 목록이 깔끔히 정리되어 있고, 원본 파일은 그대로면 성공!</div>
+        </article>
+
+        <!-- Mission 2 -->
+        <article class="mission-card">
+          <div class="mission-top">
+            <span class="pill pill-violet">MISSION 02 · 웹 리서치 리포트</span>
+            <span class="pill pill-slate">약 1~2분</span>
+          </div>
+          <h3>웹 조사 결과를 한눈에 보는 비교표 HTML로 뽑기</h3>
+          <p class="mission-why">블로그·쇼핑몰 탭 15개를 열어 비교하던 일을 1개의 깔끔한 비교 페이지로 정리해 봅니다.</p>
+          <div class="prompt-shell">
+            <div class="prompt-shell-bar">
+              <span class="prompt-shell-label">괄호 [ ] 안 주제만 바꿔서 사용</span>
+              <button class="btn-copy-dark" type="button" data-copy-id="m2-prompt">프롬프트 복사</button>
+            </div>
+            <pre class="prompt-text" id="m2-prompt">[예: 직장인용 무료 일정관리 앱 4종]을 공식 사이트 기준으로 조사해줘.
+가격(무료 한도), 주요 기능, 장단점, 추천 대상을 항목별로 비교하고,
+모바일과 PC에서 모두 읽기 편한 깔끔한 `비교_리포트.html` 파일로 만들어줘.
+각 항목에 확인 날짜와 공식 출처 링크를 넣고, 확인하지 못한 내용은 추측하지 말고 '미확인'으로 표시해줘.</pre>
+          </div>
+          <div class="mission-success"><strong>성공 확인:</strong> 출처 링크와 비교표가 담긴 HTML 파일이 열리고, 추측 없이 실제 확인된 기준이 구분되어 있으면 성공!</div>
+        </article>
+
+        <!-- Mission 3 -->
+        <article class="mission-card">
+          <div class="mission-top">
+            <span class="pill pill-teal">MISSION 03 · 나만의 작은 도구 만들기</span>
+            <span class="pill pill-slate">약 2분</span>
+          </div>
+          <h3>반복 작업을 ‘토큰 0원’ 전용 실행 도구로 만들기</h3>
+          <p class="mission-why">규칙이 명확한 반복 작업은 매번 AI에 시키지 말고, 딱 1번만 작은 로컬 도구로 만들어 두면 평생 무료로 씁니다.</p>
+          <div class="prompt-shell">
+            <div class="prompt-shell-bar">
+              <span class="prompt-shell-label">규칙이 정해진 반복 작업에 강력 추천</span>
+              <button class="btn-copy-dark" type="button" data-copy-id="m3-prompt">프롬프트 복사</button>
+            </div>
+            <pre class="prompt-text" id="m3-prompt">앞으로 AI 토큰을 쓰지 않고 내가 직접 클릭해서 쓸 수 있는 작은 로컬 도구를 만들어줘.
+- 기능: [예: 폴더 안 사진들을 20장씩 묶어 파일명이 적힌 콘택트 시트 이미지로 자동 저장 / 또는 파일명 일괄 변경]
+- 조건: 원본 파일은 절대 건드리지 않고 새 결과 폴더에 저장
+- 사용법: 복잡한 설치 없이 실행하는 방법과 짧은 사용 설명서(README.txt)도 함께 만들어주고, 작은 샘플로 직접 테스트해 결과를 알려줘.</pre>
+          </div>
+          <div class="mission-success"><strong>성공 확인:</strong> 에이전트가 샘플 테스트까지 마쳐 주고, 이후에는 AI 없이도 내가 바로 실행해 결과를 얻을 수 있으면 성공!</div>
+        </article>
+
+        <!-- Mission 4 -->
+        <article class="mission-card">
+          <div class="mission-top">
+            <span class="pill pill-amber">MISSION 04 · 막혔을 때 수정·검수</span>
+            <span class="pill pill-slate">약 1분</span>
+          </div>
+          <h3>결과가 아쉽거나 오류가 났을 때 깔끔하게 고치기</h3>
+          <p class="mission-why">처음부터 완벽한 한 방 프롬프트는 없습니다. 오류 문구나 수정할 부분만 콕 짚어 고치는 습관이 핵심입니다.</p>
+          <div class="prompt-shell">
+            <div class="prompt-shell-bar">
+              <span class="prompt-shell-label">오류·수정 요청 복붙 템플릿</span>
+              <button class="btn-copy-dark" type="button" data-copy-id="m4-prompt">프롬프트 복사</button>
+            </div>
+            <pre class="prompt-text" id="m4-prompt">방금 만든 결과에서 아래 부분만 고쳐줘.
+- 문제/아쉬운 점: [예: 모바일 화면에서 표가 가로로 잘려 / 실행 시 이 오류가 떠: (오류 문구 붙여넣기)]
+1) 왜 이런 문제가 생겼는지 초보자도 이해하게 2줄로 먼저 설명해줘.
+2) 다른 정상 부분은 건드리지 말고 문제 원인만 최소한으로 수정해줘.
+3) 수정 후 직접 다시 실행·확인하고, 확인한 결과와 남은 주의점만 알려줘.</pre>
+          </div>
+          <div class="mission-success"><strong>성공 확인:</strong> 에이전트가 원인을 설명하고, 다른 부분을 망가뜨리지 않은 채 문제만 해결해 검증 결과를 보고하면 성공!</div>
+        </article>
+      </div>
+
+      <!-- Zero-Token Local Tool Highlight -->
+      <div class="zero-token-banner">
+        <div>
+          <span class="pill pill-dark">중급으로 가는 지름길 · 토큰 0원 자동화</span>
+          <h3>“이건 규칙이 정해져 있어서 AI 없이도 되겠는데?”<br />→ 딱 한 번만 전용 도구로 만들어 달라고 하세요</h3>
+          <p>
+            폴더 속 사진 수십 장을 모아 파일명 썸네일 시트 만들기, 파일명 날짜순 일괄 변경, PDF 페이지 분할처럼
+            판단이 아니라 <strong>정해진 규칙대로 반복하는 일</strong>은 매번 AI 토큰을 쓸 필요가 없습니다.
+            에이전트에게 작은 실행 프로그램이나 로컬 HTML 도구로 한 번 만들어 두면, 다음부터는 <strong>비용 0원 · 1초 실행 · 실수 0%</strong>로 계속 꺼내 쓸 수 있습니다.
+          </p>
+        </div>
+        <div class="zero-steps">
+          <div class="zero-step">
+            <strong>1단계 · 규칙이 명확한 귀찮은 일 찾기</strong>
+            사진 시트화, 이미지 크기 일괄 변환, 파일명 정리, 엑셀 양식 합치기 등
+          </div>
+          <div class="zero-step">
+            <strong>2단계 · 에이전트에 1회 제작 + 샘플 테스트 지시</strong>
+            MISSION 03 프롬프트로 원본 보존 조건과 함께 도구 제작 요청
+          </div>
+          <div class="zero-step">
+            <strong>3단계 · 이후에는 AI 없이 평생 무료 재사용</strong>
+            더블클릭이나 브라우저 열기 한 번으로 매번 똑같은 결과를 즉시 획득
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. PROMPT FORMULA & BEFORE/AFTER -->
+    <section id="sec-formula" class="guide-sec" aria-labelledby="title-formula">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 · HOW TO INSTRUCT CLEARLY</div>
+          <h2 id="title-formula">에이전트가 찰떡같이 알아듣는 지시 공식</h2>
+          <p class="sec-desc">긴 프롬프트 기법을 외울 필요 없습니다. 말하듯이 편하게 쓰되 아래 <strong>3가지 요소</strong>만 들어가면 결과물 품질이 확 달라집니다.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <div class="formula-part">
+          <div><span class="pill pill-blue">1. 목표 (무엇을 · 왜)</span></div>
+          <strong>대상 폴더·파일과 목적</strong>
+          <p>어느 폴더의 어떤 자료를 가지고 무엇을 해결하고 싶은지 1문장으로 알려줍니다.</p>
+        </div>
+        <div class="formula-part">
+          <div><span class="pill pill-teal">2. 결과물 형태 (어떻게)</span></div>
+          <strong>원하는 파일·표·길이</strong>
+          <p>요약 HTML, 비교표, 체크리스트, 새 폴더 사본 등 눈으로 받을 최종 모양을 지정합니다.</p>
+        </div>
+        <div class="formula-part">
+          <div><span class="pill pill-rose">3. 하지 말 것 (안전선)</span></div>
+          <strong>원본 보존 · 추측 금지</strong>
+          <p>원본 수정 금지, 자료에 없는 내용 창작 금지, 삭제·전송 전 확인 등 경계를 못 박습니다.</p>
+        </div>
+      </div>
+
+      <div class="ba-stack">
+        <article class="ba-row">
+          <div class="ba-title">사례 1 · 여러 문서를 읽고 정리할 때</div>
+          <div class="ba-cols">
+            <div class="ba-box ba-bad">
+              <div><span class="pill pill-rose">아쉬운 지시 (Before)</span></div>
+              <p>“이 폴더에 있는 회의록이랑 문서들 좀 깔끔하게 정리해줘.”</p>
+              <span class="ba-note">무엇을 기준으로, 어떤 파일로, 얼마나 길게 정리할지 몰라 중구난방 결과가 나옵니다.</span>
+            </div>
+            <div class="ba-box ba-good">
+              <div><span class="pill pill-teal">잘 통하는 지시 (After)</span></div>
+              <p>“이 폴더의 문서 5개를 읽고 <strong>① 결정된 사항 ② 남은 할 일(담당·기한) ③ 보류 안건</strong> 3개 표로 정리해 <code>회의_요약.html</code>로 만들어줘. 원본 파일은 건드리지 말고, 문서에 없는 기한은 추측하지 말고 ‘미정’으로 써줘.”</p>
+              <span class="ba-note">목표(3개 기준) + 결과물(HTML) + 하지 말 것(원본 보호·추측 금지)이 모두 명확합니다.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ba-row">
+          <div class="ba-title">사례 2 · 사진·파일 수십 개를 한꺼번에 정리할 때</div>
+          <div class="ba-cols">
+            <div class="ba-box ba-bad">
+              <div><span class="pill pill-rose">아쉬운 지시 (Before)</span></div>
+              <p>“사진들 파일명 좀 보기 좋게 다 바꿔놔.”</p>
+              <span class="ba-note">원본 파일명이 덮어써져 되돌리기 어렵고, 원하는 규칙도 제멋대로 정해집니다.</span>
+            </div>
+            <div class="ba-box ba-good">
+              <div><span class="pill pill-teal">잘 통하는 지시 (After)</span></div>
+              <p>“이 폴더 사진들을 <code>사본_정리</code> 새 폴더에 복사한 뒤 촬영일 기준으로 <code>20260501_001.jpg</code> 형식으로 정리해줘. 먼저 변경 전/후 표를 보여주고 내가 확인하면 복사 진행해줘. 원본 폴더는 절대 건드리지 마.”</p>
+              <span class="ba-note">사본 처리 + 정확한 파일명 규칙 + 실행 전 미리보기 승인까지 안전하게 챙겼습니다.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ba-row">
+          <div class="ba-title">사례 3 · 웹에서 정보를 비교·조사할 때</div>
+          <div class="ba-cols">
+            <div class="ba-box ba-bad">
+              <div><span class="pill pill-rose">아쉬운 지시 (Before)</span></div>
+              <p>“가성비 좋은 노트북 몇 개 추천해줘.”</p>
+              <span class="ba-note">옛날 가격이나 모호한 추천이 섞여 나오고, 근거 출처를 다시 찾아야 합니다.</span>
+            </div>
+            <div class="ba-box ba-good">
+              <div><span class="pill pill-teal">잘 통하는 지시 (After)</span></div>
+              <p>“무게 1.3kg 이하 · 150만 원 이하 문서작업용 노트북 4종을 최신 공식 스펙 기준으로 조사해 비교표 HTML로 만들어줘. 무게·배터리·가격·장단점과 확인 날짜·출처 링크를 넣고, 확인 못 한 값은 빈칸이 아니라 ‘미확인’으로 표시해줘.”</p>
+              <span class="ba-note">조건 수치 + 비교 항목 + 출처·미확인 원칙까지 들어가 환각을 크게 줄입니다.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. SAFETY CHECKLIST 5 -->
+    <section id="sec-safety" class="guide-sec" aria-labelledby="title-safety">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">06 · ESSENTIAL SAFETY CHECKLIST</div>
+          <h2 id="title-safety">초보자 필수 안전 체크리스트 5가지</h2>
+          <p class="sec-desc">에이전트는 손발이 빠른 만큼 안전선 5가지만 먼저 익혀 두면 안심하고 쓸 수 있습니다. 읽으면서 직접 체크해 보세요.</p>
+        </div>
+        <span class="pill pill-blue" id="safetyProgress" style="padding:7px 14px;font-size:13px;">확인 완료 0 / 5</span>
+      </div>
+
+      <div class="checklist-surface" id="safetyList">
+        <label class="check-row" data-key="safe1">
+          <span class="check-box-wrap"><input type="checkbox" /></span>
+          <div>
+            <div class="check-title">1. 중요한 원본은 백업하고, 항상 ‘연습 폴더 · 사본’에서 먼저 실행하기</div>
+            <div class="check-desc">처음 시켜보는 작업은 원본 폴더 대신 복사본 폴더에서 먼저 테스트하세요. 프롬프트에 “원본은 수정하지 말고 새 폴더에 저장해줘”를 습관처럼 붙이면 안전합니다.</div>
+          </div>
+        </label>
+
+        <label class="check-row" data-key="safe2">
+          <span class="check-box-wrap"><input type="checkbox" /></span>
+          <div>
+            <div class="check-title">2. 비밀번호 · API 키 · 개인정보 · 회사 기밀은 채팅창에 절대 넣지 않기</div>
+            <div class="check-desc">로그인 비밀번호, 카드번호, 주민등록번호, 보안 토큰, 외부 반출이 금지된 사내 기밀 문서는 대화창이나 규칙 파일에 붙여넣지 마세요.</div>
+          </div>
+        </label>
+
+        <label class="check-row" data-key="safe3">
+          <span class="check-box-wrap"><input type="checkbox" /></span>
+          <div>
+            <div class="check-title">3. 파일 삭제 · 외부 전송 · 결제 · 공개 게시 전에는 반드시 승인 확인하기</div>
+            <div class="check-desc">권한 설정은 처음에 “실행 전 물어보기(Ask for approval)”로 두고, 되돌릴 수 없는 삭제·메일 발송·결제·외부 업로드 단계는 꼭 내용을 확인한 뒤 허락하세요.</div>
+          </div>
+        </label>
+
+        <label class="check-row" data-key="safe4">
+          <span class="check-box-wrap"><input type="checkbox" /></span>
+          <div>
+            <div class="check-title">4. “완료했습니다” 말만 믿지 말고 결과물을 직접 눈으로 검수하기</div>
+            <div class="check-desc">AI가 자신 있게 완료했다고 답해도 파일이 비어 있거나 숫자·링크가 틀릴 수 있습니다. 마지막 1분은 생성된 파일을 직접 열어 핵심 숫자·문구·화면을 눈으로 확인하세요.</div>
+          </div>
+        </label>
+
+        <label class="check-row" data-key="safe5">
+          <span class="check-box-wrap"><input type="checkbox" /></span>
+          <div>
+            <div class="check-title">5. 한 번에 거대하게 시키지 말고 2~3단계로 쪼개서 확인하기</div>
+            <div class="check-desc">“기획부터 최종 완성까지 한 번에 다 해줘”보다 ① 계획·목록 확인 → ② 샘플 1개 테스트 → ③ 전체 적용 순서로 쪼개면 오류도 줄고 사용량도 훨씬 아낄 수 있습니다.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- 07. PROMPT LIBRARY + FAQ -->
+    <section id="sec-library" class="guide-sec" aria-labelledby="title-library">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">07 · READY-TO-COPY PROMPTS &amp; FAQ</div>
+          <h2 id="title-library">바로 복사하는 상황별 프롬프트 모음 &amp; 자주 묻는 질문</h2>
+          <p class="sec-desc">어떤 AI 에이전트에서든 그대로 복사해 붙여넣을 수 있는 범용 프롬프트 6선입니다.</p>
+        </div>
+      </div>
+
+      <div class="lib-controls">
+        <div class="filter-pills" id="promptFilters" role="tablist" aria-label="프롬프트 분류 필터">
+          <button class="filter-btn active" type="button" data-cat="ALL">전체 (6)</button>
+          <button class="filter-btn" type="button" data-cat="시작·규칙">시작 · 규칙</button>
+          <button class="filter-btn" type="button" data-cat="문서·리서치">문서 · 리서치</button>
+          <button class="filter-btn" type="button" data-cat="도구·스킬">도구 · 스킬</button>
+        </div>
+        <div class="search-box">
+          <span class="search-ico" aria-hidden="true">⌕</span>
+          <input class="search-input" id="promptSearch" type="search" placeholder="프롬프트 검색 (예: 규칙, 비교표, 스킬)" aria-label="상황별 프롬프트 검색" />
+        </div>
+      </div>
+
+      <div class="grid-3" id="promptGrid">
+        <article class="prompt-card" data-cat="시작·규칙">
+          <div class="prompt-card-top">
+            <span class="pill pill-blue">시작 · 규칙</span>
+            <button class="btn-copy-light" type="button" data-copy-id="lib-1">복사</button>
+          </div>
+          <h3>입문자 공용 기본 규칙 세팅</h3>
+          <div class="prompt-body" id="lib-1">나는 AI 에이전트를 처음 사용하는 입문자야. 앞으로 이 워크스페이스에서 다음 기본 원칙으로 도와줘.
+1. 한국어로 핵심 결론부터 쉽게 설명하고, 전문 용어는 뜻을 풀어 써줘.
+2. 원본 파일은 절대 덮어쓰지 말고 항상 사본이나 새 결과 폴더로 저장해줘.
+3. 자료에 없는 사실은 지어내지 말고, 확인 못 한 항목은 '미확인'으로 밝혀줘.
+4. 삭제·외부 전송·결제처럼 되돌리기 어려운 작업은 실행 전 꼭 물어봐줘.
+5. 과잉 설계 대신 내 목적을 달성하는 가장 단순하고 확실한 방법부터 제안하고, 완료 후 실제로 확인한 결과만 보고해줘.</div>
+        </article>
+
+        <article class="prompt-card" data-cat="문서·리서치">
+          <div class="prompt-card-top">
+            <span class="pill pill-violet">문서 · 리서치</span>
+            <button class="btn-copy-light" type="button" data-copy-id="lib-2">복사</button>
+          </div>
+          <h3>두 버전 문서·표 1글자 차이 대조</h3>
+          <div class="prompt-body" id="lib-2">이 폴더에 있는 [기준 문서 A]와 [수정본 문서 B]를 서로 대조해줘.
+1) 누락된 항목, 바뀐 숫자·날짜, 띄어쓰기·문구 차이를 빠짐없이 찾아 표로 정리해줘.
+2) 중요한 변경(금액·일정·조건)은 맨 위에 별도 요약해줘.
+3) 결과를 `변경점_비교표.html`로 저장하고, 원본 파일은 건드리지 마.</div>
+        </article>
+
+        <article class="prompt-card" data-cat="문서·리서치">
+          <div class="prompt-card-top">
+            <span class="pill pill-violet">문서 · 리서치</span>
+            <button class="btn-copy-light" type="button" data-copy-id="lib-3">복사</button>
+          </div>
+          <h3>자료 조사 → 깔끔한 HTML 비교 리포트</h3>
+          <div class="prompt-body" id="lib-3">[조사하고 싶은 주제]에 대해 공식 자료와 신뢰할 수 있는 출처를 조사해줘.
+- 비교 대상 3~5개를 같은 기준(가격·핵심 기능·장단점·추천 상황)으로 정리해줘.
+- PC와 스마트폰에서 모두 보기 편한 단일 `리서치_리포트.html` 파일로 만들어줘.
+- 각 정보의 확인 날짜와 출처 링크를 반드시 적고, 확인 못 한 정보는 추측하지 마.</div>
+        </article>
+
+        <article class="prompt-card" data-cat="도구·스킬">
+          <div class="prompt-card-top">
+            <span class="pill pill-teal">도구 · 스킬</span>
+            <button class="btn-copy-light" type="button" data-copy-id="lib-4">복사</button>
+          </div>
+          <h3>반복 작업 → 토큰 0원 로컬 도구 제작</h3>
+          <div class="prompt-body" id="lib-4">아래 반복 작업은 규칙이 명확해서 매번 AI를 부르지 않고 직접 실행하고 싶어.
+- 작업 내용: [예: 폴더 안 이미지를 가로 4칸 콘택트 시트로 묶기 / PDF 페이지 분할 / 파일명 일괄 치환]
+- 조건: 원본은 절대 건드리지 않고 새 결과 폴더에 저장, 초보자도 더블클릭이나 브라우저로 바로 실행할 수 있게 만들어줘.
+- 완료 후 간단한 사용법(README.txt)과 샘플 테스트 결과를 같이 알려줘.</div>
+        </article>
+
+        <article class="prompt-card" data-cat="도구·스킬">
+          <div class="prompt-card-top">
+            <span class="pill pill-teal">도구 · 스킬</span>
+            <button class="btn-copy-light" type="button" data-copy-id="lib-5">복사</button>
+          </div>
+          <h3>방금 잘된 작업 → 나만의 스킬로 저장</h3>
+          <div class="prompt-body" id="lib-5">방금 우리가 완성한 작업 방식이 마음에 들어. 다음에 다른 자료에도 똑같이 쓸 수 있도록 재사용 가능한 '스킬(작업 매뉴얼)'로 정리해줘.
+- 이번 작업만의 고유 이름·날짜·개인정보는 빼고 일반 입력 항목으로 바꿔줘.
+- 사용할 상황, 진행 순서, 출력 형식, 완료 확인 기준만 간결하게 담아줘.
+- 기존 스킬과 중복되는지 확인하고, 실제 저장 위치와 다음 호출 예시를 알려줘.</div>
+        </article>
+
+        <article class="prompt-card" data-cat="시작·규칙">
+          <div class="prompt-card-top">
+            <span class="pill pill-blue">시작 · 규칙</span>
+            <button class="btn-copy-light" type="button" data-copy-id="lib-6">복사</button>
+          </div>
+          <h3>오류 발생 · 방향 이탈 시 1분 복구</h3>
+          <div class="prompt-body" id="lib-6">지금 아래 문제가 생겼어: [오류 메시지 또는 아쉬운 점 붙여넣기]
+1) 무작정 파일을 다 고치지 말고, 먼저 원인이 무엇인지 쉬운 말로 2~3줄 설명해줘.
+2) 원본 파일은 보존한 채 문제 원인만 최소 범위로 고쳐줘.
+3) 고친 뒤 직접 다시 실행해서 정상 동작 여부를 확인하고, 확인된 결과만 알려줘.</div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="promptEmpty">검색 조건에 맞는 프롬프트가 없습니다. 다른 키워드를 입력하거나 ‘전체’를 눌러 보세요.</div>
+
+      <!-- FAQ -->
+      <div style="margin-top:12px; display:flex; flex-direction:column; gap:14px;">
+        <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">자주 묻는 질문 (FAQ)</h3>
+        <div class="faq-surface">
+          <details open>
+            <summary>코딩을 전혀 모르는 비개발자도 AI 에이전트를 쓸 수 있나요?</summary>
+            <div class="faq-answer">
+              네, 충분히 쓸 수 있습니다. 코드를 직접 짤 필요 없이 일상적인 한국어로 “이 폴더 문서를 표로 정리해줘”, “비교 리포트 HTML을 만들어줘”라고 말하면 에이전트가 알아서 필요한 작업과 검증을 수행합니다. 사용자는 지시하고 결과물만 눈으로 확인하면 됩니다.
+            </div>
+          </details>
+
+          <details>
+            <summary>무료로 시작할 수 있나요? API 요금 폭탄이 무서워요.</summary>
+            <div class="faq-answer">
+              가능합니다. 각 공식 앱이나 CLI의 무료 체험 한도 또는 월정액 구독 계정으로 로그인해 시작하면 예상치 못한 추가 요금이 나오지 않습니다. 반대로 개발자 콘솔에서 ‘API 키’를 발급해 넣는 종량제 방식은 쓴 만큼 실시간 과금되므로, 입문자 단계에서는 일반 계정 로그인 방식을 강력히 권장합니다.
+            </div>
+          </details>
+
+          <details>
+            <summary>에이전트가 내 컴퓨터의 중요한 파일을 마음대로 지우면 어떡하죠?</summary>
+            <div class="faq-answer">
+              두 가지 안전장치만 지키면 됩니다. ① 처음에는 바탕화면이나 문서 안에 만든 작은 <strong>연습 폴더(사본)</strong>만 작업 폴더로 열어 주세요. ② 권한 설정을 <strong>실행 전 승인 요청(Ask for approval)</strong>으로 두면 파일을 지우거나 외부 명령을 실행하기 전에 반드시 화면에 물어봅니다.
+            </div>
+          </details>
+
+          <details>
+            <summary>스킬이나 플러그인을 많이 설치할수록 AI가 더 똑똑해지나요?</summary>
+            <div class="faq-answer">
+              아니요, 오히려 반대입니다! AI가 한 번에 읽을 수 있는 기억 예산(Context Budget)은 한정되어 있어서, 안 쓰는 스킬을 수십 개 깔아 두면 목록만 읽느라 집중력과 토큰이 낭비되고 정작 필요한 규칙을 놓치기 쉽습니다. 내가 매주 쓰는 핵심 5~10개만 깔끔하게 유지하고, 안 쓰는 스킬은 과감히 정리하세요.
+            </div>
+          </details>
+
+          <details>
+            <summary>대화가 길어지니까 에이전트가 앞 내용을 헷갈려하거나 느려졌어요.</summary>
+            <div class="faq-answer">
+              한 채팅창이 너무 길어지면 대화 기록이 쌓여 혼선이 생기기 쉽습니다. 새로운 주제로 넘어가거나 작업이 마무리되면 과감하게 <strong>새 채팅</strong>을 열어 시작하세요. 앞선 작업 내용을 이어 가야 한다면 “지금까지 완료한 내용과 남은 할 일을 5줄로 요약해줘”라고 정리한 뒤 그 요약만 새 채팅에 붙여넣으면 훨씬 쾌적해집니다.
+            </div>
+          </details>
+
+          <details>
+            <summary>Antigravity, Codex, Claude Code, Cursor 중 딱 하나만 고른다면?</summary>
+            <div class="faq-answer">
+              가장 쉬운 기준은 <strong>“이미 쓰고 있는 구독”</strong>입니다. ChatGPT를 쓰고 있다면 Codex, Claude를 쓰고 있다면 Claude Code, Google 계정으로 문서·이미지·긴 작업을 폭넓게 쓰고 싶다면 Antigravity나 Gemini CLI, 화면에서 수정 전후를 직접 눈으로 보며 편집하고 싶다면 Cursor가 편합니다. 어느 도구든 이 가이드의 개념과 프롬프트는 그대로 통합니다.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>AI 에이전트 첫걸음</strong> · 모든 AI 에이전트 입문자를 위한 공용 가이드 (외부 라이브러리 없는 경량 단일 HTML)</div>
+    <div class="footer-links">
+      <a href="../index.html">← ZZEE Index</a>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      async function copyById(targetId) {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const text = (el.value !== undefined ? el.value : el.textContent).trim();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error('clipboard-fallback');
+          }
+          showToast('복사했어요 — 사용 중인 AI 에이전트 채팅창에 바로 붙여넣으세요.');
+        } catch (_err) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('복사했어요 — 사용 중인 AI 에이전트 채팅창에 바로 붙여넣으세요.');
+          } catch (_fallbackErr) {
+            showToast('자동 복사가 제한되었어요. 텍스트를 길게 눌러 직접 복사해 주세요.');
+          }
+          ta.remove();
+        }
+      }
+
+      document.querySelectorAll('[data-copy-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyById(btn.getAttribute('data-copy-id'));
+        });
+      });
+
+      /* Safety Checklist with localStorage persistence */
+      const STORAGE_KEY = 'ai_agent_first_steps_safety_v1';
+      const checkRows = Array.from(document.querySelectorAll('#safetyList .check-row'));
+      const progressEl = document.getElementById('safetyProgress');
+
+      function updateSafetyProgress() {
+        const done = checkRows.filter(function (row) {
+          const input = row.querySelector('input[type="checkbox"]');
+          return input && input.checked;
+        }).length;
+        if (progressEl) {
+          progressEl.textContent = '확인 완료 ' + done + ' / ' + checkRows.length;
+          progressEl.className = done === checkRows.length ? 'pill pill-teal' : 'pill pill-blue';
+        }
+      }
+
+      function loadSafetyState() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch (_err) {
+          saved = {};
+        }
+        checkRows.forEach(function (row) {
+          const key = row.getAttribute('data-key');
+          const input = row.querySelector('input[type="checkbox"]');
+          if (!input) return;
+          input.checked = Boolean(saved[key]);
+          row.classList.toggle('checked', input.checked);
+        });
+        updateSafetyProgress();
+      }
+
+      checkRows.forEach(function (row) {
+        const input = row.querySelector('input[type="checkbox"]');
+        if (!input) return;
+        input.addEventListener('change', function () {
+          row.classList.toggle('checked', input.checked);
+          const state = {};
+          checkRows.forEach(function (r) {
+            const k = r.getAttribute('data-key');
+            const cb = r.querySelector('input[type="checkbox"]');
+            state[k] = Boolean(cb && cb.checked);
+          });
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (_err) {}
+          updateSafetyProgress();
+        });
+      });
+      loadSafetyState();
+
+      /* Prompt Library Category Filter + Search */
+      const filterBtns = Array.from(document.querySelectorAll('#promptFilters .filter-btn'));
+      const searchInput = document.getElementById('promptSearch');
+      const promptCards = Array.from(document.querySelectorAll('#promptGrid .prompt-card'));
+      const emptyEl = document.getElementById('promptEmpty');
+      let currentCat = 'ALL';
+
+      function applyPromptFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+        promptCards.forEach(function (card) {
+          const cat = card.getAttribute('data-cat') || '';
+          const text = card.textContent.toLowerCase();
+          const matchCat = currentCat === 'ALL' || cat === currentCat;
+          const matchQuery = !q || text.indexOf(q) !== -1;
+          const show = matchCat && matchQuery;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+        if (emptyEl) {
+          emptyEl.classList.toggle('show', visibleCount === 0);
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentCat = btn.getAttribute('data-cat') || 'ALL';
+          filterBtns.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          applyPromptFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyPromptFilters);
+      }
+    })();
+  </script>
+</body>
+</html>
