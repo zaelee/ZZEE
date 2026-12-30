@@ -1,12 +1,12 @@
 // Generated lossless unified dataset for ZZEE Home Board (2026-12-29)
 window.ZZEE_HOME_DATA = {
   "meta": {
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "title": "이사 · 인테리어 · 자취방 주방 · 위시리스트 통합 보드"
   },
   "moving": {
-    "asOf": "2026-12-29",
-    "priceAsOf": "2026-12-29 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 헤즈로 · 리앤룸 반창숏 3곳 커튼 · 수프로 월넛 스위치 포함 · 총 2,881,350원) / 이사 선택 5종 (379,170원)",
+    "asOf": "2026-12-30",
+    "priceAsOf": "2026-12-30 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 헤즈로 · 리앤룸 반창숏 3곳 커튼 · 노엘리안+창안애 올블랙 6개 분리 하드웨어 91,100원 · 수프로 월넛 스위치 포함 · 총 2,894,850원) / 이사 선택 5종 (379,170원)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -2696,58 +2696,108 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "no-drill-window-hardware",
         "category": "창문·바닥",
-        "label": "★ 3곳 무타공 커튼·빔스크린 하드웨어 풀세트 (노엘리안 5+2 + 타이탄 32mm 압착봉)",
+        "label": "★ 3곳 무타공 올블랙 커튼·빔스크린 하드웨어 완전체 (노엘리안 6+2 + 창안애 스냅형 블랙 + 타이탄 블랙)",
         "kind": "candidate",
         "selected": true,
         "options": [
           {
             "id": "planA-3spots-nodrill-hw",
-            "name": "★ 3곳 무타공 하드웨어 풀세트 (노엘리안 큰방 5개·롱3·8자봉 + 침대창문 2개·6자봉 + 타이탄 32mm 압착봉 + 지지대)",
+            "name": "★ 올블랙 원스톱 완전체 (노엘리안 블랙 8개·롱3 + 창안애 25mm 스냅형 블랙 08자·06자 + 타이탄 32mm 블랙 + 투명 지지대)",
+            "priceMin": 82100,
+            "priceMax": 82100,
+            "shippingMin": 9000,
+            "shippingMax": 9000,
+            "priceCheckedAt": "2026-12-30",
+            "priceNote": "오늘의집 2026-12-30 원스톱 검증 합계: ① 노엘리안 블랙 노피스슬림 8개(3+3+2=30,000)+롱브라켓 3개(6,500)+배송 3,000 = 39,500원 ② 창안애 25mm 스냅형 블랙 08자(16,000)+06자(11,000)+배송 3,000 = 30,000원(블랙 스냅 봉걸이 6개+금속 스냅판 6개 기본 동봉 · 추가 브라켓 0원!) ③ 타이탄 32mm 1호 블랙 16,900원(무배) ④ 제이라이프 지지대 2P 투명(1,700+배송 3,000 = 4,700원) = 총 91,100원.",
+            "dimensions": "큰방 6개 분리(짧은 3=롤스크린 · 롱12cm 3=창안애 08자 2단봉 123~240cm) + 침대창문 2개·06자 2단봉(93~180cm) + 작은방문 32mm 블랙 압축봉(70~110cm)",
+            "deliveryTime": "1~3영업일",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://ohou.se/productions/1313307/selling",
+            "buyUrl": "https://ohou.se/productions/1313307/selling",
+            "buyLinkLabel": "오늘의집 창안애 스냅형 1313307",
+            "imageUrl": "./assets/moving/planA_hw_allblack_changane.jpg",
+            "imageExact": true,
+            "checks": [
+              "✅ 추가 스냅 브라켓 구매 0원: 창안애 1313307(스냅형) 본품에 블랙 스냅 봉걸이 6개+금속 스냅판 6개가 기본 동봉되어 노엘리안 블랙 슬롯에 바로 딸깍 직결!",
+              "✅ 큰방 180cm 창틀 6개 분리(폭 3cm×6=18cm, 창틀 10%만 점유): 안쪽 짧은 3개=롤 빔스크린(당김 하중 3점 분산) · 바깥쪽 12cm 롱브라켓 3개=창안애 08자 2단봉(220cm 중앙 이음매 처짐 0%).",
+              "⚠️ 설치 전 실물 확인: 보유 롤스크린 상단이 레일/클립 이동식이면 180cm보다 몇 cm 커도 100% 장착(구형 끝단 D링 고정형이면 간격 180cm 이내 확인). 이음부 안쪽 검정 전기테이프 1바퀴 보강 추천."
+            ],
+            "links": [
+              {
+                "label": "① 노엘리안 블랙 노피스슬림 8개(3+3+2)+롱3 (407013 · 39,500원)",
+                "url": "https://ohou.se/productions/407013/selling"
+              },
+              {
+                "label": "② 창안애 25mm 플레인 스냅형 블랙 08자+06자 (1313307 · 30,000원)",
+                "url": "https://ohou.se/productions/1313307/selling"
+              },
+              {
+                "label": "③ 타이탄 32mm 강력압축봉 1호 블랙 (1471905 · 16,900원 무배)",
+                "url": "https://ohou.se/productions/1471905/selling"
+              },
+              {
+                "label": "④ 제이라이프 추락방지 지지대 2P 투명 (2898968 · 4,700원)",
+                "url": "https://ohou.se/productions/2898968/selling"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 원스톱 (노엘리안·창안애·타이탄·제이라이프)",
+                "url": "https://ohou.se/productions/1313307/selling",
+                "price": 82100,
+                "shipping": 9000,
+                "delivered": 91100,
+                "verified": true,
+                "statusLabel": "2026-12-30 올블랙 6+2 완전체 합계",
+                "checkedAt": "2026-12-30",
+                "conditions": "오늘의집 1곳 일괄 결제 · 노엘리안 39,500(배송 3,000) + 창안애 30,000(배송 3,000 · 블랙 스냅 6세트 동봉) + 타이탄 16,900(무배) + 지지대 4,700(배송 3,000)."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "1~3일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "planA-3spots-nodrill-hw-white-ref",
+            "name": "참고: 기존 화이트 5+2 풀세트 (노엘리안 화이트봉 · 77,600원)",
             "priceMin": 74600,
             "priceMax": 77600,
             "shippingMin": 3000,
             "shippingMax": 3000,
             "priceCheckedAt": "2026-12-28",
-            "priceNote": "오늘의집 2026-12-28 검증 합계: 노엘리안 큰방(38,000) + 침대창문(18,000, 5만↑ 무배) + 타이탄 32mm 1호(16,900 무배) + 제이라이프 지지대(1,700+배송 3,000) = 총 77,600원.",
-            "dimensions": "큰방 8자봉(240cm)·롱12cm 3개 + 침대창문 6자봉(180cm) + 작은방문 32mm 압축봉(70~110cm)",
+            "priceNote": "참고용 기존 화이트 합계: 노엘리안 큰방(38,000) + 침대창문(18,000, 5만↑ 무배) + 타이탄 1호 화이트(16,900) + 제이라이프 지지대(4,700) = 총 77,600원 (올블랙 6+2 완전체 확정으로 교체).",
+            "dimensions": "큰방 5개 분리(짧은 2+긴 3·화이트 8자봉) + 침대창문 2개·6자봉 + 작은방문 32mm 화이트 압축봉",
             "deliveryTime": "1~3영업일",
             "unattendedDelivery": "문앞 수령 O",
             "unattendedType": "parcel",
             "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/407013",
-            "buyUrl": "https://store.ohou.se/goods/407013",
+            "preferredUrl": "https://ohou.se/productions/407013/selling",
+            "buyUrl": "https://ohou.se/productions/407013/selling",
             "buyLinkLabel": "오늘의집 노엘리안 407013",
             "imageUrl": "./assets/moving/planA_hw_noellean.jpg",
             "imageExact": true,
             "checks": [
-              "노출 창틀(커튼박스 없음)에 브라켓 5개 좌우 분리 장착 → 하중 100% 분산 + 빔스크린·커튼 독립 운용!",
-              "작은방 75cm 문틀에 타이탄 32mm 강력압축봉 + 제이라이프 추락방지 지지대로 아일렛 커튼 10초 탈부착."
+              "기존 화이트 5+2 구성(롤스크린 2개) 참고 기록 — 올블랙 6+2 완전체(91,100원)로 최종 확정 교체됨."
             ],
             "links": [
               {
-                "label": "노엘리안 노피스슬림+롱브라켓+봉 (407013)",
-                "url": "https://store.ohou.se/goods/407013"
-              },
-              {
-                "label": "타이탄 32mm 강력압축봉 1호 (1471905)",
-                "url": "https://store.ohou.se/goods/1471905"
-              },
-              {
-                "label": "제이라이프 추락방지 지지대 2P (2898968)",
-                "url": "https://store.ohou.se/goods/2898968"
+                "label": "노엘리안 노피스슬림+롱브라켓+화이트봉 (407013)",
+                "url": "https://ohou.se/productions/407013/selling"
               }
             ],
             "offers": [
               {
-                "seller": "오늘의집 (노엘리안·타이탄·제이라이프)",
-                "url": "https://store.ohou.se/goods/407013",
+                "seller": "오늘의집 (기존 화이트 참고)",
+                "url": "https://ohou.se/productions/407013/selling",
                 "price": 74600,
                 "shipping": 3000,
                 "delivered": 77600,
                 "verified": true,
-                "statusLabel": "2026-12-28 3곳 풀세트 합계",
+                "statusLabel": "기존 화이트 5+2 참고가",
                 "checkedAt": "2026-12-28",
-                "conditions": "노엘리안 5만 이상 묶음무배 + 타이탄 무배 + 지지대 배송 3,000원."
+                "conditions": "올블랙 6+2 완전체 확정으로 대체."
               }
             ],
             "timingShort": "3일 전",
@@ -2756,9 +2806,9 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "defaultOption": "planA-3spots-nodrill-hw",
-        "notes": "플랜 A 확정 · 큰방 창틀 5개 분리(짧은 2=보유 빔스크린 · 긴 3=25mm 8자봉) + 침대창문 반창 숏커튼용 노엘리안 2개+6자봉 + 작은방 문 75cm 타이탄 32mm 강력압축봉(1호)+추락방지 지지대 2P 풀세트! (원단 161,500 + 하드웨어 77,600 = 239,100원)",
+        "notes": "플랜 A 최종 확정(올블랙 원스톱) · 큰방 창틀 6개 분리(안쪽 짧은 3=보유 롤 빔스크린 · 바깥쪽 긴 12cm 3=창안애 25mm 스냅형 블랙 08자 2단봉) + 침대창문 노엘리안 블랙 2개·창안애 06자 블랙 2단봉 + 작은방 문 75cm 타이탄 32mm 블랙 압축봉(1호)+제이라이프 투명 지지대 2P 완전체! 창안애 스냅형 본품에 블랙 스냅 봉걸이 6개+금속 스냅판 6개가 기본 동봉되어 추가 브라켓 0원! (원단 161,500 + 하드웨어 91,100 = 252,600원)",
         "budgetRole": "main",
-        "purchaseChannel": "네이버",
+        "purchaseChannel": "오늘의집",
         "deliveryTime": "1~3영업일 (택배 발송)",
         "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
         "unattendedType": "parcel",
