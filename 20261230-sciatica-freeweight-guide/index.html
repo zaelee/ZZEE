@@ -519,10 +519,377 @@
     .ex-card {
       background: var(--surface-subtle);
       border-radius: var(--radius-md);
-      padding: 20px 22px;
+      padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    /* Exercise Clinical Illustration Card & Pose Checkpoint (Borderless Surface Hierarchy) */
+    .ex-figure {
+      margin: 0;
+      border-radius: 12px;
+      background: #F8FAFC;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ex-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      border: none;
+      background: #F8FAFC;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .ex-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+
+    .ex-thumb-btn:hover img,
+    .ex-thumb-btn:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    .ex-thumb-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .pose-check {
+      background: var(--surface);
+      padding: 9px 12px;
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.42;
+    }
+
+    .pose-check::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .alt-pose-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: -2px;
+    }
+
+    .alt-pose-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .alt-pose-btn:hover,
+    .alt-pose-btn:focus-visible {
+      background: var(--primary);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    /* Routine compact 4:3 thumbnail list */
+    .routine-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .routine-list li {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .routine-list li + li::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 122px;
+      right: 0;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .routine-thumb-btn {
+      position: relative;
+      flex: 0 0 108px;
+      width: 108px;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      border: none;
+      padding: 0;
+      background: #F8FAFC;
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-top: 2px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .routine-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .routine-thumb-btn:hover img {
+      transform: scale(1.05);
+    }
+
+    .routine-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .routine-body h4 {
+      font-size: 14.6px;
+      font-weight: 800;
+      line-height: 1.38;
+    }
+
+    .routine-body p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .routine-check {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.4;
+    }
+
+    /* Section 06 Green Core/Rehab 4-Card Showcase */
+    .rehab-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rehab-visual-card {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rehab-visual-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .rehab-visual-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    /* Lightbox Modal */
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lb-backdrop.is-open {
+      display: flex;
+    }
+
+    .lb-dialog {
+      width: min(920px, 100%);
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+    }
+
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--surface);
+    }
+
+    .lb-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lb-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .lb-en {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .lb-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid #64748B;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lb-close:hover,
+    .lb-close:focus-visible {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    .lb-stage {
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 64vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .lb-foot {
+      padding: 14px 20px 18px;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lb-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--emerald-bg);
+      color: #065F46;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .lb-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-nav-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #64748B;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-nav-btn:hover,
+    .lb-nav-btn:focus-visible {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      outline: none;
     }
 
     .ex-top {
@@ -573,8 +940,8 @@
     /* Routine & Prehab */
     .prehab-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .prehab-step {
@@ -583,7 +950,7 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .prehab-step h4 {
@@ -885,15 +1252,35 @@
 
     .stretch-card.is-wide {
       grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .stretch-wide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     /* Responsive */
     @media (max-width: 900px) {
-      .exec-grid, .prehab-grid, .signal-grid, .phase-grid, .central-grid, .avoid-grid, .stretch-grid {
+      .exec-grid, .prehab-grid, .signal-grid, .phase-grid, .central-grid, .avoid-grid, .stretch-grid, .rehab-visual-grid {
         grid-template-columns: 1fr;
       }
       .stretch-card.is-wide {
         grid-column: span 1;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .routine-list li + li::before {
+        left: 0;
+      }
+      .routine-thumb-btn {
+        flex: 0 0 92px;
+        width: 92px;
       }
       .grid-2 {
         grid-template-columns: 1fr;
@@ -915,8 +1302,9 @@
           <span class="pill pill-primary">스포츠의학 · 생체역학 리서치</span>
           <span class="pill pill-emerald">근거 기반 팩트체크</span>
           <span class="pill pill-crimson">레드플래그 안전 수정 포함</span>
+          <span class="pill pill-violet">자세 일러스트 24종 검수</span>
         </div>
-        <span class="hero-meta tnum">2026-12-30 v2 · 교육용 참고 가이드</span>
+        <span class="hero-meta tnum">2026-12-30 v3 · 자세 예시 통합 가이드</span>
       </div>
 
       <h1>고중량 스쿼트·데드리프트 락아웃 시 왼쪽 깊은 엉덩이 찌릿함<br />좌골신경통 원인 분석 &amp; 프리웨이트·안전 스트레칭 가이드</h1>
@@ -1411,6 +1799,13 @@
 
           <div class="grid-2">
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/01_barbell_rdl.webp" data-lb-title="바벨 / 덤벨 루마니안 데드리프트 (RDL)" data-lb-en="Barbell / Dumbbell Romanian Deadlift" data-lb-check="정강이 수직 · 중립 척추 힙힌지 · 정점 95% 수직 정지(허리 젖힘 금지)">
+                  <img src="img_exercises/01_barbell_rdl.webp" alt="바벨 루마니안 데드리프트 중립 척추 힙힌지 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">정강이 수직 · 중립 척추 유지 · 정점 95% 수직 정지</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">1. 바벨 / 덤벨 루마니안 데드리프트 (RDL)</div>
@@ -1427,6 +1822,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/02_bstance_db_rdl.webp" data-lb-title="B-스탠스 (킥스탠드) 덤벨 RDL" data-lb-en="B-Stance / Kickstand Dumbbell RDL" data-lb-check="뒷발 뒤꿈치 들고 발끝만 앞발 뒤꿈치 옆 지지 · 양 골반 수평 유지">
+                  <img src="img_exercises/02_bstance_db_rdl.webp" alt="B-스탠스 덤벨 루마니안 데드리프트 킥스탠드 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">뒷발 뒤꿈치 들고 발끝 지지 · 양쪽 골반 수평 유지</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">2. B-스탠스 (또는 싱글레그) 덤벨 RDL</div>
@@ -1443,6 +1845,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/03_db_sldl.webp" data-lb-title="덤벨 스티프레그 데드리프트 (SLDL)" data-lb-en="DB Stiff-Leg Deadlift" data-lb-check="무릎 5~8° 미세 잠금 해제 · 허리 말리기 직전(정강이 중간)까지만 하강">
+                  <img src="img_exercises/03_db_sldl.webp" alt="덤벨 스티프레그 데드리프트 중립 척추 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">무릎 5~8° 미세 굽힘 · 허리 말리기 직전까지만 하강</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">3. 덤벨 스티프레그 데드리프트 / 저중량 굿모닝</div>
@@ -1459,6 +1868,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/04_nordic_hamstring_curl.webp" data-lb-title="노르딕 햄스트링 컬 (원심성 하강)" data-lb-en="Nordic Hamstring Curl" data-lb-check="발목 고정 · 무릎–골반–어깨 일직선 전방 하강(엉덩이 뒤로 접힘 금지)">
+                  <img src="img_exercises/04_nordic_hamstring_curl.webp" alt="노르딕 햄스트링 컬 일직선 원심성 하강 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">무릎–골반–어깨 일직선 전방 하강 · 엉덩이 접힘 금지</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">4. 노르딕 햄스트링 컬 (또는 슬라이더 컬)</div>
@@ -1469,6 +1885,9 @@
               <div class="ex-meta">
                 <span class="pill pill-primary tnum">3세트 × 5~8회 (노르딕)</span>
                 <span class="pill pill-emerald">무릎 굴곡 원심성</span>
+              </div>
+              <div class="alt-pose-row">
+                <button type="button" class="alt-pose-btn" data-lb-src="img_exercises/18_slider_hamstring_curl.webp" data-lb-title="수파인 브릿지 슬라이더 햄스트링 컬 (대체)" data-lb-en="Supine Bridge Floor Slider Hamstring Curl" data-lb-check="어깨–골반–무릎 브릿지 일직선 유지 · 뒤꿈치로 슬라이더 당기기">대체 자세 보기: 슬라이더 컬 ↗</button>
               </div>
               <p class="ex-why">RDL이 고관절 힌지 축이라면 노르딕·슬라이더 컬은 <strong>무릎 굴곡 축(특히 반건양근·대퇴이두근)</strong>을 강하게 자극해 햄스트링 전 영역을 균형 있게 채워줍니다.</p>
               <div class="ex-cue"><strong>좌골신경 안전 큐잉:</strong> 내려갈 때 엉덩이가 뒤로 접히지 않게 <strong>골반–허리 중립 일직선</strong>을 유지하세요. 노르딕이 너무 무거우면 <strong>슬라이더(또는 수건/짐볼) 브릿지 컬 3×10~12회</strong>로 시작합니다.</div>
@@ -1488,6 +1907,13 @@
 
           <div class="grid-2">
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/05_copenhagen_plank.webp" data-lb-title="코펜하겐 어덕터 플랭크 (Lv1~Lv2)" data-lb-en="Copenhagen Adductor Plank (Short to Mid Lever)" data-lb-check="위쪽 안쪽 무릎·정강이 벤치 위 지지 · 아래 다리는 벤치 아래 공중 띄워 머리~다리 일직선">
+                  <img src="img_exercises/05_copenhagen_plank.webp" alt="코펜하겐 어덕터 플랭크 위쪽 다리 벤치 지지 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">위쪽 무릎·정강이 벤치 위 · 아래 다리 공중 일직선</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">1. 코펜하겐 어덕터 플랭크 (단계별)</div>
@@ -1504,6 +1930,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/06_cossack_squat.webp" data-lb-title="덤벨 / 케틀벨 코삭 스쿼트" data-lb-en="Goblet Cossack Squat" data-lb-check="지지 발뒤꿈치 바닥 밀착 · 반대 다리 완전히 펴고 발끝 천장 방향 · 상체 직립">
+                  <img src="img_exercises/06_cossack_squat.webp" alt="고블릿 케틀벨 코삭 스쿼트 내전근 스트레치 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">지지 발뒤꿈치 바닥 고정 · 편 다리 발끝 천장 · 상체 중립</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">2. 덤벨 / 케틀벨 코삭 스쿼트</div>
@@ -1520,6 +1953,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/07_wide_goblet_squat.webp" data-lb-title="와이드 스탠스 고블릿 / 스모 덤벨 스쿼트" data-lb-en="Wide-Stance Goblet / Sumo Dumbbell Squat" data-lb-check="발끝 35~45° 외회전 · 무릎 발끝 방향 바깥 궤적 · 상체 직립 유지">
+                  <img src="img_exercises/07_wide_goblet_squat.webp" alt="와이드 스탠스 고블릿 스쿼트 내전근 강화 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">발끝 35~45° 외회전 · 무릎 안쪽 무너짐 금지 · 상체 직립</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">3. 와이드 스탠스 고블릿 / 스모 덤벨 스쿼트</div>
@@ -1536,6 +1976,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/08_lateral_lunge.webp" data-lb-title="덤벨 / 케틀벨 사이드 런지" data-lb-en="Dumbbell / Kettlebell Lateral Lunge" data-lb-check="지지 발뒤꿈치 고정 · 반대 다리 곧게 펴고 엉덩이 뒤로 힙힌지 혼합">
+                  <img src="img_exercises/08_lateral_lunge.webp" alt="덤벨 사이드 런지 측면 하중 제어 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">지지 발뒤꿈치 밀착 · 엉덩이 뒤로 힙힌지 · 중립 척추</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">4. 덤벨 / 케틀벨 사이드 런지</div>
@@ -1565,6 +2012,13 @@
 
           <div class="grid-2">
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/09_standing_calf_raise.webp" data-lb-title="스탠딩 카프 레이즈 (원판/블록 위)" data-lb-en="Standing Dumbbell / Barbell Calf Raise on Step" data-lb-check="무릎 편 수직 직립 · 블록 최하단 2초 완전 정지 후 반동 없이 수직 상승">
+                  <img src="img_exercises/09_standing_calf_raise.webp" alt="스탠딩 덤벨 카프 레이즈 원판 블록 위 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">무릎 편 수직 직립 · 블록 최하단 2초 완전 정지</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">1. 바벨 / 덤벨 스탠딩 카프 레이즈 (원판 위)</div>
@@ -1581,6 +2035,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/10_single_leg_calf_raise.webp" data-lb-title="원레그 덤벨 카프 레이즈" data-lb-en="Single-Leg Dumbbell Calf Raise" data-lb-check="한 손 랙 가볍게 지지 · 엄지·검지 발볼 수직 압력 · 발목 바깥 꺾임 금지">
+                  <img src="img_exercises/10_single_leg_calf_raise.webp" alt="원레그 덤벨 카프 레이즈 랙 지지 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">엄지·검지 발볼 수직 지지 · 발목 바깥 꺾임 금지</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">2. 원레그 덤벨 카프 레이즈</div>
@@ -1597,6 +2058,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/11_seated_calf_raise.webp" data-lb-title="프리웨이트 시티드 카프 레이즈 (무릎 90°)" data-lb-en="Seated Dumbbell Calf Raise on Bench" data-lb-check="무릎 90° 고정 · 허벅지 끝 패드 위 덤벨 · 블록 아래 깊은 최하단 스트레치">
+                  <img src="img_exercises/11_seated_calf_raise.webp" alt="프리웨이트 시티드 카프 레이즈 벤치 무릎 90도 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">무릎 90° 고정 · 블록 아래 최하단 2초 정지 후 상승</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">3. 프리웨이트 시티드 카프 레이즈 (무릎 90°)</div>
@@ -1613,6 +2081,13 @@
             </article>
 
             <article class="ex-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/12_tiptoe_farmers_walk.webp" data-lb-title="덤벨 팁토 파머스 워크" data-lb-en="Dumbbell Tiptoe Farmer's Walk" data-lb-check="양쪽 뒤꿈치 높이 든 채 늑골–골반 수직 정렬 유지하며 천천히 보행">
+                  <img src="img_exercises/12_tiptoe_farmers_walk.webp" alt="덤벨 팁토 파머스 워크 발 아치 종아리 보행 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">뒤꿈치 높이 든 채 늑골–골반 수직 유지 보행</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">4. 덤벨 팁토 파머스 워크 (옵션 마무리)</div>
@@ -1649,21 +2124,49 @@
           </div>
           <div class="prehab-grid">
             <div class="prehab-step">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/13_9090_hip_switches.webp" data-lb-title="① 90/90 고관절 전환" data-lb-en="Seated 90/90 Hip Switches" data-lb-check="앞·뒤 양 무릎 90° L자 유지 · 척추 곧게 세워 좌우 천천히 전환">
+                  <img src="img_exercises/13_9090_hip_switches.webp" alt="90/90 고관절 전환 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">양 무릎 90° L자 유지 · 척추 곧게 세워 좌우 전환</figcaption>
+              </figure>
               <span class="pill pill-primary tnum" style="align-self:flex-start;">1분 · 8회씩</span>
               <h4>① 90/90 고관절 전환</h4>
               <p>바닥에 앉아 양 무릎 90°로 좌우 천천히 넘기며 뻣뻣한 고관절 내·외회전을 부드럽게 풉니다.</p>
             </div>
             <div class="prehab-step">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/14_sciatic_nerve_slider.webp" data-lb-title="② 좌골신경 플로싱 (슬라이더)" data-lb-en="Seated Sciatic Nerve Slider (NO Tensioner)" data-lb-check="좌: 고개 들며 무릎 펴기(발끝 이완) ↔ 우: 고개 숙이며 무릎 굽히기 · 무통 범위만">
+                  <img src="img_exercises/14_sciatic_nerve_slider.webp" alt="좌골신경 슬라이더 플로싱 2컷 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">고개 들며 무릎 펴기 ↔ 고개 숙이며 굽히기 (텐셔너 금지)</figcaption>
+              </figure>
               <span class="pill pill-emerald tnum" style="align-self:flex-start;">1분 · 8~10회</span>
               <h4>② 좌골신경 플로싱</h4>
               <p>벤치에 앉아 <strong>무릎 펴며 고개 들기 ↔ 무릎 굽히며 고개 숙이기</strong>. 당김·찌릿함 절대 없는 부드러운 범위만!</p>
             </div>
             <div class="prehab-step">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/15_knee_to_wall_ankle.webp" data-lb-title="③ 벽 터치 발목 가동성 (Knee-to-Wall)" data-lb-en="Weight-Bearing Knee-to-Wall Ankle Dorsiflexion" data-lb-check="앞발 뒤꿈치 바닥 100% 밀착 고정(들림 금지) · 무릎만 수직으로 벽 터치">
+                  <img src="img_exercises/15_knee_to_wall_ankle.webp" alt="벽 터치 발목 가동성 뒤꿈치 밀착 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">앞발 뒤꿈치 바닥 100% 밀착 · 무릎만 수직 벽 터치</figcaption>
+              </figure>
               <span class="pill pill-violet tnum" style="align-self:flex-start;">1.5분 · 좌우 비교</span>
               <h4>③ 벽 터치 발목 가동성</h4>
               <p>뒤꿈치를 붙인 채 무릎으로 벽 터치(Knee-to-Wall). 덜 나가는 발목 쪽을 20초 추가해 쉬프트 예방.</p>
             </div>
             <div class="prehab-step">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/16_deadbug_neutral_lockout.webp" data-lb-title="④ 복압 + 95% 락아웃 리허설" data-lb-en="Dead Bug Core Bracing + 95% Neutral Stacked Lockout" data-lb-check="좌: 데드버그 허리 바닥 밀착 반대 팔다리 뻗기 · 우: 귀–어깨–골반–발목 수직 락아웃">
+                  <img src="img_exercises/16_deadbug_neutral_lockout.webp" alt="데드버그 복압 및 95% 중립 수직 락아웃 리허설 2컷 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">데드버그 허리 밀착 + 직립 늑골–골반 수직 정렬</figcaption>
+              </figure>
               <span class="pill pill-amber tnum" style="align-self:flex-start;">1.5분 · 10회</span>
               <h4>④ 복압 + 95% 락아웃 리허설</h4>
               <p>데드버그 6회 후 맨몸/빈봉으로 <strong>늑골 내린 수직 95% 락아웃</strong>을 10회 연습해 패턴을 각인합니다.</p>
@@ -1678,33 +2181,58 @@
               <span class="pill pill-primary">Day A · 스쿼트 중심 날</span>
               <span class="tnum" style="font-size:12.5px; color:var(--ink-muted); font-weight:700;">내전근 + 발목/종아리 강조</span>
             </div>
-            <ul class="inset-list">
+            <ul class="routine-list">
               <li>
-                <div class="inset-icon" style="background:var(--primary-bg); color:var(--primary);">메인</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/17_barbell_back_squat_neutral.webp" data-lb-title="바벨 백스쿼트 (중립 정렬 · 95% 락아웃)" data-lb-en="Barbell Back Squat — Neutral Stacked Alignment" data-lb-check="발뒤꿈치 밀착 · 무릎 발끝 궤적 · 허리 말림/과신전 없이 늑골–골반 수직 정렬">
+                  <img src="img_exercises/17_barbell_back_squat_neutral.webp" alt="바벨 백스쿼트 중립 정렬 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-primary">메인</span>
+                  </div>
                   <h4>백/프론트 스쿼트 (3~4세트 × 5~6회 · RPE 7.5~8)</h4>
                   <p>2~3주간 최대 중량(1~3RM) 대신 <strong>좌우 골반 대칭 + 95% 중립 락아웃</strong> 유지 가능한 중량으로 교정.</p>
+                  <div class="routine-check">✓ 중립 척추 · 360° 복압 유지</div>
                 </div>
               </li>
               <li>
-                <div class="inset-icon" style="background:var(--emerald-bg); color:var(--emerald);">내전</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/06_cossack_squat.webp" data-lb-title="덤벨 / 케틀벨 코삭 스쿼트" data-lb-en="Goblet Cossack Squat" data-lb-check="지지 발뒤꿈치 바닥 밀착 · 반대 다리 발끝 천장 방향 · 상체 직립">
+                  <img src="img_exercises/06_cossack_squat.webp" alt="코삭 스쿼트 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-emerald">내전</span>
+                    <button type="button" class="alt-pose-btn" data-lb-src="img_exercises/07_wide_goblet_squat.webp" data-lb-title="와이드 고블릿 스쿼트 (대체)" data-lb-en="Wide-Stance Goblet Squat" data-lb-check="발끝 35~45° 외회전 · 무릎 바깥 궤적 · 상체 직립">와이드 고블릿 보기 ↗</button>
+                  </div>
                   <h4>덤벨 코삭 스쿼트 (각 3×6~8회) 또는 와이드 고블릿 스쿼트 (3×10회)</h4>
                   <p>대내전근 신전 참여 &amp; 고관절 좌우 깊이 대칭 확보.</p>
+                  <div class="routine-check">✓ 뒤꿈치 고정 · 편 다리 발끝 천장</div>
                 </div>
               </li>
               <li>
-                <div class="inset-icon" style="background:var(--primary-bg); color:var(--primary);">후면</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/02_bstance_db_rdl.webp" data-lb-title="B-스탠스 덤벨 RDL" data-lb-en="B-Stance Dumbbell RDL" data-lb-check="뒷발 뒤꿈치 들고 발끝만 앞발 뒤꿈치 옆 지지 · 양 골반 수평 유지">
+                  <img src="img_exercises/02_bstance_db_rdl.webp" alt="B-스탠스 덤벨 RDL 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-primary">후면</span>
+                  </div>
                   <h4>B-스탠스 덤벨 RDL (각 3×8~10회)</h4>
                   <p>왼쪽/오른쪽 편측 햄스트링·중둔근 밸런스 교정.</p>
+                  <div class="routine-check">✓ 뒷발 킥스탠드 · 골반 수평 유지</div>
                 </div>
               </li>
               <li>
-                <div class="inset-icon" style="background:var(--violet-bg); color:var(--violet);">종아리</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/11_seated_calf_raise.webp" data-lb-title="프리웨이트 시티드 카프 레이즈" data-lb-en="Seated Dumbbell Calf Raise (90° Knee)" data-lb-check="무릎 90° 고정 · 블록 최하단 2초 정지 후 천천히 상승">
+                  <img src="img_exercises/11_seated_calf_raise.webp" alt="프리웨이트 시티드 카프 레이즈 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-violet">종아리</span>
+                  </div>
                   <h4>프리웨이트 시티드 카프 레이즈 (3×12~15회 · 하단 2초 정지)</h4>
                   <p>스쿼트 무릎 각도(90°)의 가자미근·발목 안정성 강화.</p>
+                  <div class="routine-check">✓ 무릎 90° · 최하단 2초 정지</div>
                 </div>
               </li>
             </ul>
@@ -1715,33 +2243,59 @@
               <span class="pill pill-emerald">Day B · 힙힌지 / 데드리프트 날</span>
               <span class="tnum" style="font-size:12.5px; color:var(--ink-muted); font-weight:700;">햄스트링 + 코펜하겐/스탠딩 종아리</span>
             </div>
-            <ul class="inset-list">
+            <ul class="routine-list">
               <li>
-                <div class="inset-icon" style="background:var(--emerald-bg); color:var(--emerald);">메인</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/01_barbell_rdl.webp" data-lb-title="루마니안 데드리프트 (RDL · 더블 오버핸드)" data-lb-en="Barbell Romanian Deadlift" data-lb-check="더블 오버핸드 · 정강이 수직 · 락아웃 허리 젖힘 없이 95% 수직 정지">
+                  <img src="img_exercises/01_barbell_rdl.webp" alt="바벨 루마니안 데드리프트 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-emerald">메인</span>
+                  </div>
                   <h4>루마니안 데드리프트 또는 컨벤셔널 데드 (3~4세트 × 5~8회)</h4>
                   <p>혼합 그립 사용 중이라면 <strong>스트랩 + 더블 오버핸드</strong>로 바꿔 좌우 회전 토크 비대칭 여부 확인. 락아웃 허리 젖힘 금지.</p>
+                  <div class="routine-check">✓ 대칭 그립 · 정점 95% 수직 정지</div>
                 </div>
               </li>
               <li>
-                <div class="inset-icon" style="background:var(--emerald-bg); color:var(--emerald);">내전</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/05_copenhagen_plank.webp" data-lb-title="코펜하겐 어덕터 플랭크" data-lb-en="Copenhagen Adductor Plank" data-lb-check="위쪽 안쪽 무릎·정강이 벤치 위 · 아래 다리 공중 띄워 머리~다리 일직선">
+                  <img src="img_exercises/05_copenhagen_plank.webp" alt="코펜하겐 어덕터 플랭크 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-emerald">내전</span>
+                  </div>
                   <h4>코펜하겐 어덕터 플랭크 (각 3×20~30초 · Lv1→Lv3 점진)</h4>
                   <p>짧은 시간으로 내전근·서혜부 근력 &amp; 골반 전두면 제어 극대화.</p>
+                  <div class="routine-check">✓ 위쪽 다리 벤치 위 · 골반 처짐 금지</div>
                 </div>
               </li>
               <li>
-                <div class="inset-icon" style="background:var(--primary-bg); color:var(--primary);">후면</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/04_nordic_hamstring_curl.webp" data-lb-title="노르딕 햄스트링 컬" data-lb-en="Nordic Hamstring Curl" data-lb-check="발목 고정 · 무릎–골반–어깨 일직선 전방 하강">
+                  <img src="img_exercises/04_nordic_hamstring_curl.webp" alt="노르딕 햄스트링 컬 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-primary">후면</span>
+                    <button type="button" class="alt-pose-btn" data-lb-src="img_exercises/18_slider_hamstring_curl.webp" data-lb-title="수파인 슬라이더 햄스트링 컬 (대체)" data-lb-en="Supine Slider Hamstring Curl" data-lb-check="어깨–골반–무릎 브릿지 일직선 · 뒤꿈치로 슬라이더 당기기">슬라이더 컬 보기 ↗</button>
+                  </div>
                   <h4>노르딕 햄스트링 컬 (3×5~8회) 또는 슬라이더 컬 (3×10~12회)</h4>
                   <p>무릎 굴곡 원심성 자극으로 햄스트링 전 영역 보강.</p>
+                  <div class="routine-check">✓ 무릎~어깨 일직선 원심성 제어</div>
                 </div>
               </li>
               <li>
-                <div class="inset-icon" style="background:var(--violet-bg); color:var(--violet);">종아리</div>
-                <div class="inset-body">
+                <button type="button" class="routine-thumb-btn" data-lb-src="img_exercises/09_standing_calf_raise.webp" data-lb-title="스탠딩 카프 레이즈 (원판 위)" data-lb-en="Standing Calf Raise on Step" data-lb-check="무릎 편 수직 직립 · 블록 최하단 2초 정지 후 상승">
+                  <img src="img_exercises/09_standing_calf_raise.webp" alt="스탠딩 카프 레이즈 예시" loading="lazy" width="960" height="720" />
+                </button>
+                <div class="routine-body">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <span class="pill pill-violet">종아리</span>
+                    <button type="button" class="alt-pose-btn" data-lb-src="img_exercises/10_single_leg_calf_raise.webp" data-lb-title="원레그 덤벨 카프 레이즈 (보완)" data-lb-en="Single-Leg Dumbbell Calf Raise" data-lb-check="엄지·검지 발볼 수직 지지 · 발목 바깥 꺾임 금지">원레그 보기 ↗</button>
+                  </div>
                   <h4>스탠딩 카프 레이즈 (3~4×10~15회) + 원레그 보완 (하단 2초 정지)</h4>
                   <p>긴 근육 길이 신장성 장력으로 비복근·가자미근·발목 접지력 강화.</p>
+                  <div class="routine-check">✓ 무릎 펴고 최하단 2초 완전 정지</div>
                 </div>
               </li>
             </ul>
@@ -1901,6 +2455,77 @@
             </div>
           </div>
 
+          <!-- ZERO-COMPRESSION REHAB & MCGILL BIG 3 VISUAL GUIDE -->
+          <div class="group-head" style="padding-top:6px;">
+            <div class="group-title-wrap">
+              <span class="pill pill-emerald">🟢 척추 축압 0 핵심 대체 &amp; McGill Big 3 자세 예시 (4종)</span>
+              <h3>허리 눌림 0 kg로 햄스트링·요추 코어 잠금을 지키는 핵심 동작</h3>
+            </div>
+            <span class="group-sub">McGill (2010) · 8~10초 홀드 × 4~6회 (피로 전 중단)</span>
+          </div>
+
+          <div class="rehab-visual-grid">
+            <article class="rehab-visual-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/18_slider_hamstring_curl.webp" data-lb-title="수파인 브릿지 슬라이더 햄스트링 컬" data-lb-en="Supine Bridge Floor Slider Hamstring Curl" data-lb-check="어깨–골반–무릎 브릿지 일직선 유지(허리 꺾임 금지) · 뒤꿈치로 슬라이더 천천히 왕복">
+                  <img src="img_exercises/18_slider_hamstring_curl.webp" alt="수파인 브릿지 슬라이더 햄스트링 컬 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">브릿지 일직선 유지 · 척추 축압 0 · 뒤꿈치 슬라이드</figcaption>
+              </figure>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4>척추 압박 0 대체 · 수파인 슬라이더 햄스트링 컬</h4>
+                <span class="pill pill-emerald tnum">3×10~12회</span>
+              </div>
+              <p>바벨 RDL 대신 등을 바닥에 댄 브릿지 상태로 수건·슬라이더를 끌어당겨 요추 압박 0으로 햄스트링만 안전하게 강화합니다.</p>
+            </article>
+
+            <article class="rehab-visual-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/19_mcgill_modified_curlup.webp" data-lb-title="McGill Big 3 ① 모디파이드 컬업" data-lb-en="McGill Modified Curl-Up" data-lb-check="한쪽 무릎 90° 세움 · 양손 허리 자연 아치 아래 받침 · 목·어깨만 2~3cm 수직 리프트">
+                  <img src="img_exercises/19_mcgill_modified_curlup.webp" alt="McGill 모디파이드 컬업 양손 허리 아래 지지 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">한쪽 무릎 세움 · 양손 허리 아래 받침 · 어깨만 2~3cm 수직</figcaption>
+              </figure>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4>McGill ① 모디파이드 컬업 (Modified Curl-Up)</h4>
+                <span class="pill pill-primary tnum">8~10초 × 4~6회</span>
+              </div>
+              <p>양손을 허리 아래에 깔아 요추 자연 커브를 보존한 채 윗몸일으키기처럼 말지 않고 머리와 견갑골만 수직으로 살짝 띄워 복압을 잠급니다.</p>
+            </article>
+
+            <article class="rehab-visual-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/20_mcgill_side_plank.webp" data-lb-title="McGill Big 3 ② 사이드 플랭크" data-lb-en="McGill Side Plank / Side Bridge" data-lb-check="어깨 아래 팔꿈치 수직 · 반대 어깨에 손 · 골반 처짐·회전 없이 일직선 유지">
+                  <img src="img_exercises/20_mcgill_side_plank.webp" alt="McGill 사이드 플랭크 측면 코어 안정화 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">어깨 아래 팔꿈치 수직 · 반대 어깨에 손 · 머리~발 일직선</figcaption>
+              </figure>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4>McGill ② 사이드 플랭크 (Side Bridge)</h4>
+                <span class="pill pill-primary tnum">좌우 8~10초 × 4회</span>
+              </div>
+              <p>요방형근(QL)과 복사근의 측면 척추 안정성을 길러 스쿼트·보행 시 좌우 골반 흔들림과 측면 전단을 차단합니다.</p>
+            </article>
+
+            <article class="rehab-visual-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/21_mcgill_bird_dog.webp" data-lb-title="McGill Big 3 ③ 버드독" data-lb-en="McGill Bird Dog (Contralateral)" data-lb-check="반대쪽 팔·다리 수평 뻗기 · 허리 꺾임(처짐) 금지 · 뒷다리는 골반 높이 이하">
+                  <img src="img_exercises/21_mcgill_bird_dog.webp" alt="McGill 버드독 반대쪽 팔다리 수평 중립 척추 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">반대 팔·다리 수평 뻗기 · 허리 처짐·다리 과상승 금지</figcaption>
+              </figure>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4>McGill ③ 버드독 (Bird Dog)</h4>
+                <span class="pill pill-primary tnum">좌우 8~10초 × 4회</span>
+              </div>
+              <p>네발기기 중립 테이블탑에서 반대쪽 주먹과 뒤꿈치를 "높이"가 아닌 "앞뒤로 길게" 밀어내며 요추 흔들림 없는 항회전 안정성을 훈련합니다.</p>
+            </article>
+          </div>
+
           <!-- CENTRALIZATION VS PERIPHERALIZATION -->
           <div class="central-grid">
             <div class="subcard subcard-crimson">
@@ -1957,6 +2582,13 @@
 
           <div class="stretch-grid">
             <article class="stretch-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/14_sciatic_nerve_slider.webp" data-lb-title="1. 좌골신경 슬라이더 플로싱" data-lb-en="Seated Sciatic Nerve Slider (NO Tensioner)" data-lb-check="좌: 고개 들며 무릎 펴기(발끝 이완) ↔ 우: 고개 숙이며 무릎 굽히기 · 100% 무통 범위만">
+                  <img src="img_exercises/14_sciatic_nerve_slider.webp" alt="좌골신경 슬라이더 플로싱 2컷 안전 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">고개 들며 무릎 펴기(발끝 이완) ↔ 고개 숙이며 굽히기</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">1. 좌골신경 슬라이더 플로싱</div>
@@ -1969,6 +2601,13 @@
             </article>
 
             <article class="stretch-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/22_supine_figure4_stretch.webp" data-lb-title="2. 누워서 4자 (Supine Figure-4) 둔근·이상근" data-lb-en="Gentle Supine Figure-4 Glute / Piriformis Stretch" data-lb-check="머리·어깨·허리 바닥 완전 밀착 · 꼬인 쪽 발목 반대 무릎 위 4자 · 3/10 이하 약한 당김">
+                  <img src="img_exercises/22_supine_figure4_stretch.webp" alt="누워서 4자 이상근 스트레칭 허리 밀착 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">허리·천골 바닥 밀착 · 4자 다리 부드럽게 3/10 이하 당김</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">2. 누워서 4자 (Supine Figure-4) 부드러운 둔근·이상근</div>
@@ -1981,6 +2620,13 @@
             </article>
 
             <article class="stretch-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/13_9090_hip_switches.webp" data-lb-title="3. 90/90 고관절 내·외회전 모빌리티" data-lb-en="Seated 90/90 Hip Internal & External Rotation" data-lb-check="양손 뒤로 가볍게 짚어 척추 수직 유지 · 앞·뒤 양 무릎 90° 상태로 부드럽게 전환">
+                  <img src="img_exercises/13_9090_hip_switches.webp" alt="90/90 고관절 내외회전 모빌리티 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">척추 곧게 세운 중립 · 양 무릎 90° 유지하며 부드럽게 회전</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">3. 90/90 고관절 내·외회전 모빌리티</div>
@@ -1993,6 +2639,13 @@
             </article>
 
             <article class="stretch-card">
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/23_half_kneeling_hip_flexor.webp" data-lb-title="4. 반무릎 장요근 스트레칭 (후방경사)" data-lb-en="Half-Kneeling Hip Flexor Stretch (Posterior Pelvic Tilt)" data-lb-check="상체 수직 고정(허리 뒤로 젖힘 금지) · 뒷다리 둔근 조여 골반만 후방경사 말기">
+                  <img src="img_exercises/23_half_kneeling_hip_flexor.webp" alt="반무릎 장요근 스트레칭 골반 후방경사 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">상체 수직 · 허리 젖히지 말고 골반 후방경사(말기)만 적용</figcaption>
+              </figure>
               <div class="ex-top">
                 <div>
                   <div class="ex-name">4. 반무릎 장요근 (고관절 굴곡근) 스트레칭</div>
@@ -2005,15 +2658,24 @@
             </article>
 
             <article class="stretch-card is-wide">
-              <div class="ex-top">
-                <div>
-                  <div class="ex-name">5. 매켄지 엎드려 팔꿈치 지지 (Prone on Elbows) — 중심화 자가 테스트</div>
-                  <div class="ex-en">McKenzie Prone-on-Elbows Directional Preference Check</div>
+              <figure class="ex-figure">
+                <button type="button" class="ex-thumb-btn" data-lb-src="img_exercises/24_mckenzie_prone_elbows.webp" data-lb-title="5. 매켄지 엎드려 팔꿈치 지지 (Prone on Elbows)" data-lb-en="McKenzie Prone-on-Elbows Directional Preference Check" data-lb-check="어깨 아래 팔꿈치 수직 지지 · 골반·엉덩이 힘 완전히 빼고 바닥 밀착(중심화 확인)">
+                  <img src="img_exercises/24_mckenzie_prone_elbows.webp" alt="매켄지 엎드려 팔꿈치 지지 자세 예시" loading="lazy" width="960" height="720" />
+                  <span class="zoom-chip">확대 보기</span>
+                </button>
+                <figcaption class="pose-check">어깨 아래 팔꿈치 지지 · 골반·엉덩이 완전 이완 · 중심화 판독</figcaption>
+              </figure>
+              <div class="stretch-wide-body">
+                <div class="ex-top">
+                  <div>
+                    <div class="ex-name">5. 매켄지 엎드려 팔꿈치 지지 (Prone on Elbows) — 중심화 자가 테스트</div>
+                    <div class="ex-en">McKenzie Prone-on-Elbows Directional Preference Check</div>
+                  </div>
+                  <span class="pill pill-amber tnum">1~2분 유지 · 반응 확인 필수</span>
                 </div>
-                <span class="pill pill-amber tnum">1~2분 유지 · 반응 확인 필수</span>
+                <p class="ex-why">디스크 후방 팽윤에 의한 경미한 신경근 자극(굴곡 민감성)인지, 요추 후관절/신전 민감성인지 구분하는 안전한 비하중(무체중) 방향성 테스트입니다 (May &amp; Aina, 2012).</p>
+                <div class="ex-cue"><strong>안전 판독 기준:</strong> 바닥에 엎드려 팔꿈치로 상체를 가볍게 받치고 <strong>엉덩이·허리 힘을 완전히 뺀 채 1~2분 유지</strong>해 보세요. ① <strong>다리 아래 저림이 줄어들거나 엉덩이 쪽으로 올라오면(중심화)</strong> 하루 2~3회 활용 유리 · ② 반대로 <strong>엉덩이 깊은 곳 찌릿함이나 다리 저림이 커지면 즉시 중단</strong>하고 중립 코어(McGill Big 3) 위주로만 유지하세요.</div>
               </div>
-              <p class="ex-why">디스크 후방 팽윤에 의한 경미한 신경근 자극(굴곡 민감성)인지, 요추 후관절/신전 민감성인지 구분하는 안전한 비하중(무체중) 방향성 테스트입니다 (May &amp; Aina, 2012).</p>
-              <div class="ex-cue"><strong>안전 판독 기준:</strong> 바닥에 엎드려 팔꿈치로 상체를 가볍게 받치고 <strong>엉덩이·허리 힘을 완전히 뺀 채 1~2분 유지</strong>해 보세요. ① <strong>다리 아래 저림이 줄어들거나 엉덩이 쪽으로 올라오면(중심화)</strong> 하루 2~3회 활용 유리 · ② 반대로 <strong>엉덩이 깊은 곳 찌릿함이나 다리 저림이 커지면 즉시 중단</strong>하고 중립 코어(McGill Big 3) 위주로만 유지하세요.</div>
             </article>
           </div>
         </div>
@@ -2096,6 +2758,29 @@
 
   </main>
 
+  <!-- LIGHTBOX MODAL -->
+  <div id="poseLightbox" class="lb-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lb-dialog">
+      <div class="lb-head">
+        <div class="lb-title-group">
+          <div id="lbTitle" class="lb-title"></div>
+          <div id="lbEn" class="lb-en"></div>
+        </div>
+        <button type="button" id="lbClose" class="lb-close" aria-label="확대 창 닫기">×</button>
+      </div>
+      <div class="lb-stage">
+        <img id="lbImg" alt="" />
+      </div>
+      <div class="lb-foot">
+        <div id="lbCheck" class="lb-check-pill"></div>
+        <div class="lb-nav">
+          <button type="button" id="lbPrev" class="lb-nav-btn">← 이전 자세</button>
+          <button type="button" id="lbNext" class="lb-nav-btn">다음 자세 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const boxes = Array.from(document.querySelectorAll('.qa-check'));
@@ -2109,6 +2794,90 @@
       }
       boxes.forEach(b => b.addEventListener('change', sync));
       sync();
+
+      /* Lightbox gallery */
+      const triggers = Array.from(document.querySelectorAll('[data-lb-src]'));
+      const uniqueItems = [];
+      const seenSrc = new Set();
+      triggers.forEach(el => {
+        const src = el.getAttribute('data-lb-src');
+        if (src && !seenSrc.has(src)) {
+          seenSrc.add(src);
+          uniqueItems.push({
+            src,
+            title: el.getAttribute('data-lb-title') || '',
+            en: el.getAttribute('data-lb-en') || '',
+            check: el.getAttribute('data-lb-check') || ''
+          });
+        }
+      });
+
+      const backdrop = document.getElementById('poseLightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbEn = document.getElementById('lbEn');
+      const lbCheck = document.getElementById('lbCheck');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      let currentIndex = 0;
+      let lastFocused = null;
+
+      function renderModal(item) {
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbTitle.textContent = item.title;
+        lbEn.textContent = item.en;
+        lbCheck.textContent = item.check ? `✓ 핵심 체크포인트: ${item.check}` : '';
+      }
+
+      function openLightbox(triggerEl) {
+        const src = triggerEl.getAttribute('data-lb-src');
+        const idx = uniqueItems.findIndex(item => item.src === src);
+        currentIndex = idx >= 0 ? idx : 0;
+        renderModal({
+          src,
+          title: triggerEl.getAttribute('data-lb-title') || uniqueItems[currentIndex].title,
+          en: triggerEl.getAttribute('data-lb-en') || uniqueItems[currentIndex].en,
+          check: triggerEl.getAttribute('data-lb-check') || uniqueItems[currentIndex].check
+        });
+        lastFocused = triggerEl;
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      function stepLightbox(delta) {
+        if (!uniqueItems.length) return;
+        currentIndex = (currentIndex + delta + uniqueItems.length) % uniqueItems.length;
+        renderModal(uniqueItems[currentIndex]);
+      }
+
+      triggers.forEach(el => {
+        el.addEventListener('click', () => openLightbox(el));
+      });
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => stepLightbox(-1));
+      lbNext.addEventListener('click', () => stepLightbox(1));
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) closeLightbox();
+      });
+      document.addEventListener('keydown', e => {
+        if (!backdrop.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
     })();
   </script>
 </body>
