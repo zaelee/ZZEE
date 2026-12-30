@@ -236,12 +236,20 @@
   .insp-note.err { background: var(--danger-bg); color: var(--danger); }
 
   .item-list { display: flex; flex-direction: column; }
-  .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 8px; border-radius: var(--radius-sm); cursor: pointer; position: relative; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--radius-sm); cursor: pointer; position: relative; transition: opacity 0.15s ease; }
   .item-row + .item-row::before { content: ''; position: absolute; left: 10px; right: 10px; top: 0; height: 1px; background: var(--hairline); }
   .item-row:hover { background: var(--canvas); }
   .item-row.selected { background: var(--walnut-bg); }
+  .item-row.is-hidden { opacity: 0.56; }
+  .item-row.is-hidden .item-row-t { text-decoration: line-through; color: var(--ink-muted); }
   .item-row-t { font-size: 12px; font-weight: 700; }
   .item-row-s { font-size: 10.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .item-row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .vis-btn { border: none; border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; background: var(--forest-bg); color: var(--forest); white-space: nowrap; transition: all 0.12s ease; }
+  .vis-btn:hover { filter: brightness(0.95); }
+  .vis-btn.off { background: var(--surface-subtle); color: var(--ink-muted); }
+  .pill-btn { border: none; cursor: pointer; font-family: inherit; transition: filter 0.12s ease; }
+  .pill-btn:hover { filter: brightness(0.94); }
 
   .switch-btn { border: none; border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--canvas); color: var(--ink); white-space: nowrap; }
   .switch-btn.on { background: #1d4ed8; color: #fff; }
@@ -296,7 +304,7 @@
             <a class="nav-pill" href="./index.html#interior">← 이사 플랜</a>
             <a class="nav-pill accent" href="./real-floorplan-layout.html?preset=planA">2D 평면도 ↗</a>
           </div>
-          <div class="brand-sub">실옵션 컬러(소파·듀블·러그·커튼)·카키/샌드 쿠션·건조기 가림천·모보 2in1·벽 낮추기(W) · 19종 개폐</div>
+          <div class="brand-sub">구매리스트 실색상·하운드투스 러그·NB F100A 2포지션 스윙·전 가구 넣기/빼기·자동저장 · 19종 개폐</div>
         </div>
 
         <div class="mode-bar" role="group" aria-label="작업 모드">
@@ -401,6 +409,17 @@
 
         <div class="style-group">
           <div class="style-row-head">
+            <span class="style-label">NB F100A 모니터암 (65cm 스윙)</span>
+            <span class="style-val" id="monitorArmLabel">데스크 정면</span>
+          </div>
+          <div class="seg-row">
+            <button class="seg-btn active" id="btnArmDesk" onclick="setMonitorArmPos(false)">데스크 정면 (기본)</button>
+            <button class="seg-btn" id="btnArmSofa" onclick="setMonitorArmPos(true)">소파 시청 (65cm)</button>
+          </div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-row-head">
             <span class="style-label">소파 앞 탁자 전환</span>
             <span class="style-val" id="tableVariantLabel">미스바 월넛</span>
           </div>
@@ -451,8 +470,8 @@
 
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">이동 가능 가구 (14모듈)</h2>
-          <span class="pill">클릭 선택</span>
+          <h2 class="panel-title">전 가구 넣기·빼기 &amp; 이동 (<span id="visCountBadge">20/20</span>)</h2>
+          <button class="pill forest pill-btn" id="btnShowAllFurn" onclick="showAllItems()">전체 표시</button>
         </div>
         <div class="item-list" id="furnitureList"></div>
       </div>
@@ -532,6 +551,15 @@
   const T_EXT = 140;
   const T_INT = 100;
   const STORAGE_KEY = 'planA-v3-exact-3d-layout-v3';
+  const DEFAULT_STYLE = {
+    sofaColor: 'green',
+    sofaArm: 'south',
+    chairColor: 'darkgreen',
+    rugColor: 'deepgreen',
+    curtainColor: 'deepgreen',
+    tableVariant: 'misba_walnut',
+    armSofaMode: false,
+  };
 
   const ROOM_BOUNDS = {
     main:    { name: '큰방', x0: 0,    x1: 3750, z0: 0,     z1: 3500 },
@@ -634,15 +662,15 @@
     },
   ];
 
-  // Official Live Ohouse Color & Table Variant Catalogs (Verified 2026-12-30)
+  // Official Live Ohouse & Purchase-List Calibrated Color & Table Catalogs (Verified 2026-12-30)
   const BAOT_COLORS = [
-    { id: 'green', label: '그린', hex: '#275940', sheen: '#74b092', seam: '#122c1f', swatch: '#214d36' },
+    { id: 'green', label: '그린 (딥파인)', hex: '#1a3b2a', sheen: '#45705a', seam: '#0b1b12', swatch: '#183726' },
     { id: 'ivory', label: '아이보리', hex: '#ece5d8', sheen: '#fffaf0', seam: '#bfb6a6', swatch: '#ebe4d6' },
     { id: 'camel', label: '카멜', hex: '#a86529', sheen: '#e0a568', seam: '#633711', swatch: '#9f5e24' },
     { id: 'black', label: '블랙', hex: '#26292e', sheen: '#6a7280', seam: '#0e1013', swatch: '#202328' },
   ];
   const DUVEL_COLORS = [
-    { id: 'darkgreen',  label: '다크그린',        short: '다크그린', hex: '#1e503a', sheen: '#6ba68a', btn: '#0e281d', swatch: '#1c4b37' },
+    { id: 'darkgreen',  label: '다크그린 (딥틸)', short: '다크그린', hex: '#16453c', sheen: '#4a8579', btn: '#0a211c', swatch: '#15423a' },
     { id: 'kellygreen', label: '켈리그린',        short: '켈리그린', hex: '#1f9651', sheen: '#75e6a4', btn: '#10572d', swatch: '#1b8b4b' },
     { id: 'ivory',      label: '아이보리 (품절)', short: '아이보리', hex: '#ede7db', sheen: '#fffbf2', btn: '#c4bcad', swatch: '#eae4d8', soldOut: true },
     { id: 'yellow',     label: '옐로우',          short: '옐로우',   hex: '#e8ae22', sheen: '#ffe285', btn: '#9c6f0d', swatch: '#e2a81d' },
@@ -652,7 +680,7 @@
     { id: 'black',      label: '블랙',            short: '블랙',     hex: '#24282e', sheen: '#6a7280', btn: '#0d0f12', swatch: '#1f2227' },
   ];
   const RUG_COLORS = [
-    { id: 'deepgreen',  label: '딥그린 (기본)', short: '딥그린',   hex: '#224534', sheen: '#568a70', swatch: '#1f3e2f' },
+    { id: 'deepgreen',  label: '포레스트그린 (하운드투스)', short: '포레스트그린', hex: '#203632', sheen: '#486862', swatch: '#1d322e' },
     { id: 'sand',       label: '샌드·오트밀',   short: '샌드',     hex: '#cabba3', sheen: '#f0e5d2', swatch: '#c7b89f' },
     { id: 'olive',      label: '더스티 올리브', short: '올리브',   hex: '#677352', sheen: '#a1ad88', swatch: '#64704f' },
     { id: 'mocha',      label: '모카 브라운',   short: '모카',     hex: '#6d5240', sheen: '#a68772', swatch: '#684e3d' },
@@ -661,11 +689,11 @@
     { id: 'cream',      label: '크림 아이보리', short: '크림',     hex: '#e6dfd1', sheen: '#fffaf0', swatch: '#e4ddd0' },
   ];
   const CURTAIN_COLORS = [
-    { id: 'deepgreen', label: '딥그린 (기본)',   short: '딥그린',   hex: '#193b2a', sheen: '#4e8569', swatch: '#173828' },
-    { id: 'charcoal',  label: '차콜 그레이',     short: '차콜',     hex: '#34383e', sheen: '#6d7480', swatch: '#32363c' },
-    { id: 'mocha',     label: '모카 브라운',     short: '모카',     hex: '#634c3c', sheen: '#9e826e', swatch: '#604939' },
-    { id: 'warmgray',  label: '웜그레이',        short: '웜그레이', hex: '#8f8b84', sheen: '#c7c2b8', swatch: '#8b8780' },
-    { id: 'oatmeal',   label: '오트밀 아이보리', short: '오트밀',   hex: '#ddd4c4', sheen: '#fff8ec', swatch: '#dbd2c2' },
+    { id: 'deepgreen', label: '레인포레스트 그린', short: '레인포레스트', hex: '#274636', sheen: '#5c826d', swatch: '#244233' },
+    { id: 'charcoal',  label: '차콜 그레이',       short: '차콜',       hex: '#34383e', sheen: '#6d7480', swatch: '#32363c' },
+    { id: 'mocha',     label: '모카 브라운',       short: '모카',       hex: '#634c3c', sheen: '#9e826e', swatch: '#604939' },
+    { id: 'warmgray',  label: '웜그레이',          short: '웜그레이',   hex: '#8f8b84', sheen: '#c7c2b8', swatch: '#8b8780' },
+    { id: 'oatmeal',   label: '오트밀 아이보리',   short: '오트밀',     hex: '#ddd4c4', sheen: '#fff8ec', swatch: '#dbd2c2' },
   ];
   const TABLE_VARIANTS = {
     misba_walnut: {
@@ -838,23 +866,40 @@
       }
     });
 
-    // Neutral Grayscale Woven Houndstooth Rug Luminance Map (supports true 7-color real-time switching!)
+    // Authentic Two-Tone Micro Houndstooth Weave Rug Luminance Map (matches Bybeam Houndstooth 3829451 across all 7 colors!)
     const rugLuma = makeCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#c8c8c8'; ctx.fillRect(0, 0, w, h);
-      const s = 16;
-      for (let y = 0; y < h; y += s) for (let x = 0; x < w; x += s) {
-        const even = ((x / s) + (y / s)) % 2 === 0;
-        ctx.fillStyle = even ? '#f0f0f0' : '#969696'; ctx.fillRect(x, y, s * 0.72, s * 0.72);
-        ctx.fillStyle = even ? '#ffffff' : '#b2b2b2'; ctx.fillRect(x + s * 0.45, y + s * 0.45, s * 0.55, s * 0.55);
+      ctx.fillStyle = '#a8a8a8'; ctx.fillRect(0, 0, w, h);
+      const cell = 32; // crisp classic houndstooth tile
+      const q = cell / 4;
+      for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
+        // Light woven ground
+        ctx.fillStyle = '#efefef'; ctx.fillRect(x, y, cell, cell);
+        // Dark houndstooth core block + jagged diagonal teeth
+        ctx.fillStyle = '#484848';
+        ctx.fillRect(x, y, q * 2, q * 2);
+        // Top-right & bottom-left houndstooth fangs
+        ctx.beginPath();
+        ctx.moveTo(x + q * 2, y); ctx.lineTo(x + q * 3, y); ctx.lineTo(x + q * 2, y + q); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x, y + q * 2); ctx.lineTo(x + q, y + q * 2); ctx.lineTo(x, y + q * 3); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x + q * 2, y + q * 2); ctx.lineTo(x + q * 4, y + q * 2); ctx.lineTo(x + q * 4, y + q * 3); ctx.lineTo(x + q * 3, y + q * 3); ctx.lineTo(x + q * 2, y + q * 4); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x + q * 3, y + q); ctx.lineTo(x + q * 4, y); ctx.lineTo(x + q * 4, y + q); ctx.closePath(); ctx.fill();
       }
-      for (let n = 0; n < 2400; n++) {
-        ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+      // Fine short-pile diagonal twill grain across weave
+      for (let i = 0; i < w + h; i += 4) {
+        ctx.strokeStyle = (i % 8 === 0) ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.09)';
+        ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(0, i); ctx.stroke();
+      }
+      for (let n = 0; n < 3600; n++) {
+        ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
         ctx.fillRect(rnd() * w, rnd() * h, 2, 2);
       }
     });
     const rugBump = makeCanvas(256, 256, (ctx, w, h) => {
       for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) {
-        const v = ((x + y) % 8 === 0) ? 190 : 95;
+        const v = ((x + y) % 8 === 0) ? 185 : 96;
         ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, y, 4, 4);
       }
     });
@@ -1219,23 +1264,36 @@
     sashAlu: new THREE.MeshStandardMaterial({ color: 0xdcdfe3, roughness: 0.28, metalness: 0.48 }),
     glass: new THREE.MeshPhysicalMaterial({ color: 0xdff0fa, roughness: 0.05, metalness: 0.05, clearcoat: 0.9, transparent: true, opacity: 0.18, depthWrite: false }),
     darkGlass: new THREE.MeshPhysicalMaterial({ color: 0x0f1217, roughness: 0.05, metalness: 0.52, clearcoat: 0.95, clearcoatRoughness: 0.06 }),
-    // Natural Matte/Satin Oiled Solid Wood Materials (Zero Glassy Plastic Glare!)
-    merbau: new THREE.MeshPhysicalMaterial({ map: P.mbColor, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.56, metalness: 0.0, clearcoat: 0.06, clearcoatRoughness: 0.52, envMapIntensity: 0.30 }),
-    walnutV: new THREE.MeshPhysicalMaterial({ map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.62, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
-    walnutH: new THREE.MeshPhysicalMaterial({ map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.62, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
-    misbaWalnutH: new THREE.MeshStandardMaterial({ map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0048, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.22, transparent: false, opacity: 1.0 }),
-    misbaWalnutV: new THREE.MeshStandardMaterial({ map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0048, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.22, transparent: false, opacity: 1.0 }),
+    // 6 Distinct Purchase-List Calibrated Wood Finishes (Sorano Warm Chestnut / Truve Deep Cocoa / Misba Matte Smoky / Parent Merbau / Bonita Neutral Oak-Walnut / Soopro Warm Switch!)
+    merbau: new THREE.MeshPhysicalMaterial({ color: srgbCol('#ebe2da'), map: P.mbColor, bumpMap: P.mbBump, bumpScale: 0.0044, roughness: 0.58, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
+    walnutV: new THREE.MeshPhysicalMaterial({ color: srgbCol('#d8b298'), map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.62, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
+    walnutH: new THREE.MeshPhysicalMaterial({ color: srgbCol('#d8b298'), map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.62, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
+    walnutSoranoH: new THREE.MeshPhysicalMaterial({ color: srgbCol('#f4b48a'), map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0044, roughness: 0.56, metalness: 0.0, clearcoat: 0.06, clearcoatRoughness: 0.50, envMapIntensity: 0.30 }),
+    walnutSoranoV: new THREE.MeshPhysicalMaterial({ color: srgbCol('#f4b48a'), map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0044, roughness: 0.56, metalness: 0.0, clearcoat: 0.06, clearcoatRoughness: 0.50, envMapIntensity: 0.30 }),
+    walnutTruveH: new THREE.MeshStandardMaterial({ color: srgbCol('#a88473'), map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0038, roughness: 0.66, metalness: 0.0, envMapIntensity: 0.24 }),
+    walnutTruveV: new THREE.MeshStandardMaterial({ color: srgbCol('#a88473'), map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0038, roughness: 0.66, metalness: 0.0, envMapIntensity: 0.24 }),
+    walnutBonitaH: new THREE.MeshStandardMaterial({ color: srgbCol('#b89b84'), map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0040, roughness: 0.68, metalness: 0.0, envMapIntensity: 0.22 }),
+    walnutBonitaV: new THREE.MeshStandardMaterial({ color: srgbCol('#b89b84'), map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0040, roughness: 0.68, metalness: 0.0, envMapIntensity: 0.22 }),
+    walnutSwitch: new THREE.MeshStandardMaterial({ color: srgbCol('#f5be96'), map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0035, roughness: 0.60, metalness: 0.0, envMapIntensity: 0.26 }),
+    misbaWalnutH: new THREE.MeshStandardMaterial({ color: srgbCol('#c0a28c'), map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0048, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.22, transparent: false, opacity: 1.0 }),
+    misbaWalnutV: new THREE.MeshStandardMaterial({ color: srgbCol('#c0a28c'), map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0048, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.22, transparent: false, opacity: 1.0 }),
     oak: new THREE.MeshPhysicalMaterial({ color: 0xbe9364, roughness: 0.48, clearcoat: 0.18, clearcoatRoughness: 0.40 }),
-    // Velvet / Corduroy / Easy-Clean Fabric Materials (True sRGB->Linear Dynamic Color Channels!)
-    baotCorduroy: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#24523b'), map: P.cordLuma, bumpMap: P.cordBump, bumpScale: 0.018, roughness: 0.90 }), srgbCol('#6ba68a').getHex(), 2.2, 0.42, 0.0, 'baot_dyn'),
-    baotSeam: new THREE.MeshStandardMaterial({ color: srgbCol('#10261b'), roughness: 0.88 }),
-    duvelChairFab: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#1c4b37'), map: P.duvelLuma, bumpMap: P.duvelBump, bumpScale: 0.008, roughness: 0.86 }), srgbCol('#5e967b').getHex(), 2.3, 0.36, 0.0, 'duvel_chair_dyn'),
-    duvelChairBtn: new THREE.MeshStandardMaterial({ color: srgbCol('#0c2419'), roughness: 0.86 }),
-    // Khaki (Dusty Olive) & Sand (Oatmeal) Sculpted Sofa Cushions + Deep-Green Woven Throw / Dryer Drape
+    // Velvet / Corduroy / Easy-Clean Fabric Materials (Purchase-List Calibrated True sRGB->Linear Dynamic Channels!)
+    baotCorduroy: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#1a3b2a'), map: P.cordLuma, bumpMap: P.cordBump, bumpScale: 0.018, roughness: 0.90 }), srgbCol('#45705a').getHex(), 2.2, 0.42, 0.0, 'baot_dyn'),
+    baotSeam: new THREE.MeshStandardMaterial({ color: srgbCol('#0b1b12'), roughness: 0.88 }),
+    duvelChairFab: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#16453c'), map: P.duvelLuma, bumpMap: P.duvelBump, bumpScale: 0.008, roughness: 0.86 }), srgbCol('#4a8579').getHex(), 2.3, 0.36, 0.0, 'duvel_chair_dyn'),
+    duvelChairBtn: new THREE.MeshStandardMaterial({ color: srgbCol('#0a211c'), roughness: 0.86 }),
+    // Khaki (Dusty Olive) & Sand (Oatmeal) Sculpted Sofa Cushions + Deep-Green Woven Throw / Dryer Drape + Sage-Green Bedroom Duvet
     cushKhaki: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#5a6646'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.009, roughness: 0.90 }), srgbCol('#9ba884').getHex(), 2.3, 0.34, 0.0, 'cush_khaki'),
     cushSand: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#cbbba0'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.009, roughness: 0.90 }), srgbCol('#f3e7d1').getHex(), 2.4, 0.32, 0.0, 'cush_sand'),
-    deepGreenCloth: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#153b28'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.011, roughness: 0.91, side: THREE.DoubleSide }), srgbCol('#4d8c6b').getHex(), 2.1, 0.40, 0.14, 'dg_cloth'),
-    deepGreenFringe: new THREE.MeshStandardMaterial({ color: srgbCol('#2a5941'), roughness: 0.92 }),
+    deepGreenCloth: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#1d422d'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.011, roughness: 0.91, side: THREE.DoubleSide }), srgbCol('#4e7d62').getHex(), 2.1, 0.40, 0.14, 'dg_cloth'),
+    deepGreenFringe: new THREE.MeshStandardMaterial({ color: srgbCol('#2f5d43'), roughness: 0.92 }),
+    bedDuvet: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#526658'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.008, roughness: 0.90, side: THREE.DoubleSide }), srgbCol('#8ba392').getHex(), 2.4, 0.34, 0.10, 'bed_duvet'),
+    aceMattBand: new THREE.MeshStandardMaterial({ color: srgbCol('#3c352f'), roughness: 0.88 }),
+    minixBody: new THREE.MeshPhysicalMaterial({ color: srgbCol('#e6e0d5'), roughness: 0.24, clearcoat: 0.34, clearcoatRoughness: 0.22, envMapIntensity: 0.42 }),
+    satinSteel: new THREE.MeshStandardMaterial({ color: srgbCol('#cdc8be'), roughnessMap: P.steelRough, roughness: 0.26, metalness: 0.84, envMapIntensity: 0.82 }),
+    f100aBlack: new THREE.MeshStandardMaterial({ color: srgbCol('#202328'), roughness: 0.42, metalness: 0.56, envMapIntensity: 0.55 }),
+    f100aYellow: new THREE.MeshStandardMaterial({ color: srgbCol('#eab308'), roughness: 0.38, metalness: 0.12 }),
     leatherStrap: new THREE.MeshStandardMaterial({ color: srgbCol('#6e482b'), roughness: 0.52 }),
     // Nookten Mobo Vintage 201 Brushed Stainless + 100% Opaque Pure Matte E0 LPM Board (ZERO glass reflection!)
     moboSteel: new THREE.MeshStandardMaterial({ color: srgbCol('#b4b9be'), roughnessMap: P.steelRough, roughness: 0.26, metalness: 0.86, envMapIntensity: 0.78 }),
@@ -1244,8 +1302,8 @@
     moboScissor: new THREE.MeshStandardMaterial({ color: srgbCol('#181a1e'), roughness: 0.36, metalness: 0.72 }),
     moboBook1: new THREE.MeshStandardMaterial({ color: srgbCol('#e0d8c8'), roughness: 0.68 }),
     moboBook2: new THREE.MeshStandardMaterial({ color: srgbCol('#26384d'), roughness: 0.60 }),
-    rug: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#224534'), map: P.rugLuma, bumpMap: P.rugBump, bumpScale: 0.010, roughness: 0.95 }), srgbCol('#568a70').getHex(), 2.8, 0.26, 0.0, 'rug_dyn'),
-    curtain: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#193b2a'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.008, roughness: 0.90, side: THREE.DoubleSide }), srgbCol('#4e8569').getHex(), 2.1, 0.38, 0.28, 'curtain_dyn'),
+    rug: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#203632'), map: P.rugLuma, bumpMap: P.rugBump, bumpScale: 0.012, roughness: 0.95 }), srgbCol('#486862').getHex(), 2.8, 0.26, 0.0, 'rug_dyn'),
+    curtain: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#274636'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.008, roughness: 0.90, side: THREE.DoubleSide }), srgbCol('#5c826d').getHex(), 2.1, 0.38, 0.28, 'curtain_dyn'),
     ivory: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xf1ece3, roughness: 0.88, side: THREE.DoubleSide }), 0xfff8ec, 2.4, 0.34, 0.18),
     oatmeal: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xd9d1c3, roughness: 0.90, side: THREE.DoubleSide }), 0xf7eee0, 2.5, 0.30, 0.10),
     knitThrow: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xc2b29a, roughness: 0.94, side: THREE.DoubleSide }), 0xf2e4cf, 2.0, 0.38, 0.08),
@@ -1683,6 +1741,7 @@
     addBox(southGroup, 'Curtain_Main_BrkC', 1850, 1870, 3420, 3500, 2232, 2258, MAT.black),
     addBox(southGroup, 'Curtain_Main_BrkR', 2905, 2925, 3420, 3500, 2232, 2258, MAT.black),
   ];
+  const curtainMainMeshes = sMeshes.slice(-6);
   for (let rx = 1095; rx <= 2655; rx += 195) {
     sMeshes.push(addBox(southGroup, `Win_Main_RailBar_${rx}`, rx - 6, rx + 6, 3713, 3725, 935, 1222, MAT.extRail));
   }
@@ -1732,6 +1791,7 @@
   const mainCurtR = addPleatedCurtain(mainCurtRPivot, 'Curtain_Main_R', 1075, 1445, 9, 32, 2245, MAT.curtain, MAT.stainless, mco);
   mainCurtR.rotation.y = Math.PI; // extends from X=2935 leftward to X=1860 with authentic outward normals!
   sMeshes.push(mainCurtLPivot, mainCurtRPivot);
+  curtainMainMeshes.push(mainCurtLPivot, mainCurtRPivot);
 
   wallBuckets.south = sMeshes;
   const isoSouthStub = addBox(archGroup, 'Iso_SouthStub', -T_EXT, 3750 + T_EXT, 3500, 3500 + T_EXT, 0, 200, MAT.wallCut, { ray: false });
@@ -1756,10 +1816,10 @@
     addBox(archGroup, 'Crown_N', 0, 3750, 0, 26, H_CEIL - 42, H_CEIL, MAT.molding),
     addBox(archGroup, 'Crown_E', 3724, 3750, 0, 3500, H_CEIL - 42, H_CEIL, MAT.molding),
     mainWestCrown,
-    // Detailed Soopro Walnut Wide Switch Plate + 2 Tactile Rocker Buttons!
-    addRoundedBox(archGroup, 'Switch_Soopro_Plate', 974, 1046, 0, 14, 1120, 1242, 6, 2, MAT.walnutV),
-    addBox(archGroup, 'Switch_Soopro_Btn1', 986, 1034, 12, 20, 1184, 1226, MAT.walnutH),
-    addBox(archGroup, 'Switch_Soopro_Btn2', 986, 1034, 12, 20, 1136, 1178, MAT.walnutH),
+    // Detailed Soopro Walnut Wide Switch Plate + 2 Tactile Rocker Buttons (Warm Natural Walnut!)
+    addRoundedBox(archGroup, 'Switch_Soopro_Plate', 974, 1046, 0, 14, 1120, 1242, 6, 2, MAT.walnutSwitch),
+    addBox(archGroup, 'Switch_Soopro_Btn1', 986, 1034, 12, 20, 1184, 1226, MAT.walnutSwitch),
+    addBox(archGroup, 'Switch_Soopro_Btn2', 986, 1034, 12, 20, 1136, 1178, MAT.walnutSwitch),
     // Bathroom
     addBox(archGroup, 'Wall_Bath_N', 1192 - T_INT, 3592 + T_EXT, -1020 - T_INT, -1020, 0, H_CEIL, MAT.wall),
     addBox(archGroup, 'Wall_Bath_E', 3592, 3592 + T_EXT, -1020, 0, 0, H_CEIL, MAT.bath),
@@ -1961,13 +2021,16 @@
   }
   addBox(archGroup, 'DS_Threshold', 1090, 1196, -1918, -1168, 0, 10, MAT.doorThreshold);
   // 32mm Tension Rod w/ rubber end caps
-  addRod(archGroup, 'SmallDoor_Rod', [1152, -1918, 2005], [1152, -1168, 2005], 16, MAT.black);
-  addCyl(archGroup, 'SmallDoor_CapN', 1152, -1912, 1982, 2028, 22, 22, MAT.black, 14);
-  addCyl(archGroup, 'SmallDoor_CapS', 1152, -1174, 1982, 2028, 22, 22, MAT.black, 14);
+  const curtainSmallDoorMeshes = [
+    addRod(archGroup, 'SmallDoor_Rod', [1152, -1918, 2005], [1152, -1168, 2005], 16, MAT.black),
+    addCyl(archGroup, 'SmallDoor_CapN', 1152, -1912, 1982, 2028, 22, 22, MAT.black, 14),
+    addCyl(archGroup, 'SmallDoor_CapS', 1152, -1174, 1982, 2028, 22, 22, MAT.black, 14),
+  ];
 
   const smallCurtainPivot = new THREE.Group();
   smallCurtainPivot.position.set(1152 * MM, 0, -1918 * MM);
   archGroup.add(smallCurtainPivot);
+  curtainSmallDoorMeshes.push(smallCurtainPivot);
   registerInteractable({
     id: 'curtain_small_door', name: '작은방 750mm 아일렛 암막커튼', group: '방문·커튼',
     apply: (p) => { smallCurtainPivot.scale.z = THREE.MathUtils.lerp(1.0, 0.28, p); }
@@ -1976,17 +2039,20 @@
   smallDoorCurtain.rotation.y = -Math.PI / 2; // runs along +Z from -1918 to -1168!
 
   // INTERACTABLE #19: 침대 옆 작은방 창문 (150×120cm) 170cm 무광블랙 25mm 봉 + 양개 딥그린 암막 숏커튼 (Y=990 > 980 헤드보드!)
-  addRod(archGroup, 'SmallWin_Rod', [3542, -2905, 2245], [3542, -1235, 2245], 12.5, MAT.black);
-  addCyl(archGroup, 'SmallWin_CapN', 3542, -2912, 2226, 2264, 19, 19, MAT.black, 14);
-  addCyl(archGroup, 'SmallWin_CapS', 3542, -1228, 2226, 2264, 19, 19, MAT.black, 14);
-  addBox(archGroup, 'SmallWin_BrkN', 3542, 3592, -2885, -2865, 2232, 2258, MAT.black);
-  addBox(archGroup, 'SmallWin_BrkC', 3542, 3592, -2080, -2060, 2232, 2258, MAT.black);
-  addBox(archGroup, 'SmallWin_BrkS', 3542, 3592, -1275, -1255, 2232, 2258, MAT.black);
+  const curtainSmallWinMeshes = [
+    addRod(archGroup, 'SmallWin_Rod', [3542, -2905, 2245], [3542, -1235, 2245], 12.5, MAT.black),
+    addCyl(archGroup, 'SmallWin_CapN', 3542, -2912, 2226, 2264, 19, 19, MAT.black, 14),
+    addCyl(archGroup, 'SmallWin_CapS', 3542, -1228, 2226, 2264, 19, 19, MAT.black, 14),
+    addBox(archGroup, 'SmallWin_BrkN', 3542, 3592, -2885, -2865, 2232, 2258, MAT.black),
+    addBox(archGroup, 'SmallWin_BrkC', 3542, 3592, -2080, -2060, 2232, 2258, MAT.black),
+    addBox(archGroup, 'SmallWin_BrkS', 3542, 3592, -1275, -1255, 2232, 2258, MAT.black),
+  ];
 
   const swCurtNPivot = new THREE.Group(); swCurtNPivot.name = 'SmallWin_CNPivot';
   swCurtNPivot.position.set(3542 * MM, 0, -2885 * MM); archGroup.add(swCurtNPivot);
   const swCurtSPivot = new THREE.Group(); swCurtSPivot.name = 'SmallWin_CSPivot';
   swCurtSPivot.position.set(3542 * MM, 0, -1255 * MM); archGroup.add(swCurtSPivot);
+  curtainSmallWinMeshes.push(swCurtNPivot, swCurtSPivot);
   registerInteractable({
     id: 'curtain_small_win', name: '침대 옆 창문 170cm 암막커튼', group: '방문·커튼',
     apply: (p) => {
@@ -2250,23 +2316,23 @@
     return g;
   }
 
-  // ---- 6.1 ECO SORANO SOLID WALNUT DESK (ROUNDED TOP + SPLAYED TAPER LEGS + FULL DESK SETUP + NB F100A!) ----
-  const armJoint1 = new THREE.Group(), armJoint2 = new THREE.Group(), armMonHead = new THREE.Group();
-  let sightlineMesh = null;
+  // ---- 6.1 ECO SORANO SOLID WALNUT DESK (WARM CHESTNUT + DETACHABLE DRYER DRAPE + AUTHENTIC 2-POS NB F100A 65CM ARM!) ----
+  const armJoint1 = new THREE.Group(), armJoint2 = new THREE.Group(), armUpperPitch = new THREE.Group(), armHeadCarrier = new THREE.Group(), armMonHead = new THREE.Group();
+  let sightlineMesh = null, deskDryerClothGroup = null;
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'desk_sorano_1600');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
-    // Rounded-corner beveled solid walnut tabletop (1600x500x26)
-    addRoundedBox(g, 'Sorano_Top', -800, 800, -250, 250, 724, 750, 24, 5, MAT.walnutH, o);
+    // Rounded-corner beveled warm chestnut walnut tabletop (1600x500x26 — matches 06_소라노1600_책상!)
+    addRoundedBox(g, 'Sorano_Top', -800, 800, -250, 250, 724, 750, 24, 5, MAT.walnutSoranoH, o);
     // 60mm solid walnut apron recessed cleanly
-    addBox(g, 'Sorano_ApronF', -755, 755, -220, -198, 666, 724, MAT.walnutH, o);
-    addBox(g, 'Sorano_ApronB', -755, 755, 198, 220, 666, 724, MAT.walnutH, o);
-    addBox(g, 'Sorano_ApronL', -755, -733, -198, 198, 666, 724, MAT.walnutV, o);
-    addBox(g, 'Sorano_ApronR', 733, 755, -198, 198, 666, 724, MAT.walnutV, o);
+    addBox(g, 'Sorano_ApronF', -755, 755, -220, -198, 666, 724, MAT.walnutSoranoH, o);
+    addBox(g, 'Sorano_ApronB', -755, 755, 198, 220, 666, 724, MAT.walnutSoranoH, o);
+    addBox(g, 'Sorano_ApronL', -755, -733, -198, 198, 666, 724, MAT.walnutSoranoV, o);
+    addBox(g, 'Sorano_ApronR', 733, 755, -198, 198, 666, 724, MAT.walnutSoranoV, o);
     // 4 Outward-Splayed Tapered Round Solid Walnut Legs (authentic Scandinavian wooden legs!)
     [[-735, -192, -1, -1], [735, -192, 1, -1], [-735, 192, -1, 1], [735, 192, 1, 1]].forEach(([lx, lz, sx, sz], i) => {
-      const leg = addCyl(g, `Sorano_WoodLeg_${i}`, lx, lz, 0, 726, 15, 25, MAT.walnutV, 18, o);
+      const leg = addCyl(g, `Sorano_WoodLeg_${i}`, lx, lz, 0, 726, 15, 25, MAT.walnutSoranoV, 18, o);
       leg.rotation.z = sx * 0.048; leg.rotation.x = -sz * 0.042;
       leg.position.x += sx * 0.016; leg.position.z += sz * 0.014;
     });
@@ -2276,17 +2342,20 @@
     addRoundedBox(g, 'Mech_KB', -255, 65, -172, -52, 754, 774, 8, 3, MAT.kbMat, o);
     addRoundedBox(g, 'Ergo_Mouse', -368, -303, -155, -52, 754, 788, 26, 12, MAT.appliance, o);
 
-    // ---- INTERACTABLE #17: 책상 위로 씌우는 건조기 앞·뒤 딥그린 천 (닫힘 시 앞·뒤 바닥까지 늘어뜨림 ↔ 클릭 시 앞천 책상 위로 젖힘!) ----
+    // ---- INTERACTABLE #17: 책상 위로 씌우는 건조기 앞·뒤 딥그린 천 (단독 표시/숨김 가능 + 클릭 시 앞천 젖힘!) ----
+    deskDryerClothGroup = new THREE.Group();
+    deskDryerClothGroup.name = 'DeskDryerCloth_Root';
+    g.add(deskDryerClothGroup);
     const dco = { furnId: spec.id, interactId: 'dryer_curtain' };
     // 1. Flat Woven Deep-Green Runner resting flush ON TOP of Sorano walnut tabletop (X:+195..+775, Z:-254..+254, Y:750..757mm!)
-    addRoundedBox(g, 'DeskDrape_Top', 195, 775, -254, 254, 750, 757, 10, 3, MAT.deepGreenCloth, dco);
+    addRoundedBox(deskDryerClothGroup, 'DeskDrape_Top', 195, 775, -254, 254, 750, 757, 10, 3, MAT.deepGreenCloth, dco);
     // Soft rounded waterfall edge shoulders wrapping smoothly over front (Z=-254) and back (Z=+254) walnut lips!
     const fLip = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.580, 14), MAT.deepGreenCloth);
     fLip.rotation.z = Math.PI / 2; fLip.position.set(485 * MM, 746 * MM, -255 * MM);
-    fLip.castShadow = true; fLip.receiveShadow = true; tagMesh(fLip, dco); g.add(fLip);
+    fLip.castShadow = true; fLip.receiveShadow = true; tagMesh(fLip, dco); deskDryerClothGroup.add(fLip);
     const bLip = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.580, 14), MAT.deepGreenCloth);
     bLip.rotation.z = Math.PI / 2; bLip.position.set(485 * MM, 746 * MM, 255 * MM);
-    bLip.castShadow = true; bLip.receiveShadow = true; tagMesh(bLip, dco); g.add(bLip);
+    bLip.castShadow = true; bLip.receiveShadow = true; tagMesh(bLip, dco); deskDryerClothGroup.add(bLip);
 
     // Helper: soft vertical pleated linen cascade hanging from desk edge (Y=748 -> Y=22mm above floor!)
     function makeDeskCascadePanel(pName, wMm, hMm, folds, ampMm) {
@@ -2311,7 +2380,7 @@
     const deskDrapeFrontPivot = new THREE.Group();
     deskDrapeFrontPivot.name = 'DeskDrape_FrontPivot';
     deskDrapeFrontPivot.position.set(485 * MM, 748 * MM, -259 * MM);
-    g.add(deskDrapeFrontPivot);
+    deskDryerClothGroup.add(deskDrapeFrontPivot);
     deskDrapeFrontPivot.add(makeDeskCascadePanel('DeskDrape_Front', 580, 726, 8, 8.5));
     addBox(deskDrapeFrontPivot, 'DeskDrape_FrontHem', -290, 290, -5, 5, -726, -710, MAT.deepGreenFringe, dco);
 
@@ -2319,7 +2388,7 @@
     const deskDrapeFolded = new THREE.Group();
     deskDrapeFolded.name = 'DeskDrape_FoldedOnDesk';
     deskDrapeFolded.position.set(485 * MM, 757 * MM, -206 * MM);
-    g.add(deskDrapeFolded);
+    deskDryerClothGroup.add(deskDrapeFolded);
     addRoundedBox(deskDrapeFolded, 'DeskDrape_Fold1', -288, 288, -50, 52, 0, 18, 12, 6, MAT.deepGreenCloth, dco);
     addRoundedBox(deskDrapeFolded, 'DeskDrape_Fold2', -284, 284, -42, 40, 15, 34, 12, 6, MAT.deepGreenCloth, dco);
     addRoundedBox(deskDrapeFolded, 'DeskDrape_FoldTrim', -284, 284, 34, 48, 20, 32, 6, 3, MAT.deepGreenFringe, dco);
@@ -2329,15 +2398,13 @@
     const deskDrapeBackPivot = new THREE.Group();
     deskDrapeBackPivot.name = 'DeskDrape_BackPivot';
     deskDrapeBackPivot.position.set(485 * MM, 748 * MM, 259 * MM);
-    g.add(deskDrapeBackPivot);
+    deskDryerClothGroup.add(deskDrapeBackPivot);
     deskDrapeBackPivot.add(makeDeskCascadePanel('DeskDrape_Back', 580, 726, 8, 8.0));
     addBox(deskDrapeBackPivot, 'DeskDrape_BackHem', -290, 290, -5, 5, -726, -710, MAT.deepGreenFringe, dco);
 
     registerInteractable({
       id: 'dryer_curtain', name: '책상 위 건조기 딥그린 앞·뒤 천', group: '가구 도어·서랍',
       apply: (p) => {
-        // Closed (p=0): front cloth cascades straight down from desk top to floor hiding Minix!
-        // Open (p=1): front cloth flips cleanly up & folds onto front edge of desk exposing Minix!
         deskDrapeFrontPivot.scale.y = THREE.MathUtils.lerp(1.0, 0.035, p);
         deskDrapeFrontPivot.visible = p < 0.96;
         deskDrapeFolded.visible = p > 0.08;
@@ -2359,75 +2426,96 @@
     mbLid.rotation.x = 0.17; mbLid.position.z = 122 * MM;
     const mbScr = addBox(macGroup, 'MacBook_Scr', -148, 148, 94, 98, 22, 214, MAT.screen, o);
     mbScr.rotation.x = 0.17; mbScr.position.z = 116.5 * MM;
-    // Curved Arch Desk Lamp tucked neatly at rear-left corner of Deep-Green Runner (front drape folds open with 0mm interference!)
-    addCyl(g, 'DL_Base', 485, 138, 757, 777, 68, 62, MAT.black, 20, o);
-    addBentTube(g, 'DL_Neck', [[485, 138, 777], [495, 178, 987], [470, 144, 1152], [430, 92, 1112]], 7.5, MAT.brass, 20, o);
-    addLathe(g, 'DL_Shade', 430, 92, 1027, [[118,0],[108,45],[65,86],[28,96]], MAT.lampGlow, 22, o);
+    // Curved Arch Desk Lamp tucked cleanly at rear-left corner of Deep-Green Runner (>55mm clear of 32" screen edge in Sofa Swing!)
+    addCyl(g, 'DL_Base', 655, 168, 757, 777, 68, 62, MAT.black, 20, o);
+    addBentTube(g, 'DL_Neck', [[655, 168, 777], [662, 198, 987], [642, 175, 1152], [615, 145, 1112]], 7.5, MAT.brass, 20, o);
+    addLathe(g, 'DL_Shade', 615, 145, 1027, [[118,0],[108,45],[65,86],[28,96]], MAT.lampGlow, 22, o);
 
-    // Multi-Detail NB F100A Gas-Spring Monitor Arm (C-clamp + gas piston + knuckles + VESA + 32" slim bezel display)
+    // Authentic NB F100A Matte-Black 65cm Long-Reach 2-Position Gas-Spring Monitor Arm (Desk Front <-> Baot Sofa Cinema Swing!)
+    // Clamped cleanly behind Matte-Black Desk Pad at local X=+152, Z=+224 (43mm clear of green dryer cloth, 0mm clash across entire sweep!)
     registerInteractable({
-      id: 'monitor_arm', name: 'NB F100A 모니터암 (작업↔소파)', group: '가구 도어·서랍',
+      id: 'monitor_arm', name: 'NB F100A 모니터암 (데스크 정면 ↔ 소파 시청)', group: '가구 도어·서랍',
       apply: (p) => {
-        armJoint1.rotation.y = THREE.MathUtils.lerp(0.18, 2.12, p);
-        armJoint2.rotation.y = THREE.MathUtils.lerp(-0.15, -0.32, p);
-        armMonHead.rotation.y = THREE.MathUtils.lerp(-0.03, -2.62, p);
+        // Smooth S-curve easing for realistic hydraulic gas-spring motion!
+        const e = p * p * (3 - 2 * p);
+        const th1 = THREE.MathUtils.lerp(3.06, 1.28, e);
+        const th2 = THREE.MathUtils.lerp(-1.56, -0.32, e);
+        const pitch2 = THREE.MathUtils.lerp(1.06, 0.72, e);
+        const thH = THREE.MathUtils.lerp(-1.50, -1.96, e);
+        armJoint1.rotation.y = th1;
+        armJoint2.rotation.y = th2;
+        armUpperPitch.rotation.z = pitch2;
+        armHeadCarrier.rotation.z = -pitch2; // true 4-bar parallelogram keeps 32" screen perfectly upright!
+        armMonHead.rotation.y = thH;
+        armMonHead.rotation.x = THREE.MathUtils.lerp(0.0, -0.04, e);
         if (sightlineMesh) sightlineMesh.visible = p > 0.35;
         if (sightEl) sightEl.style.display = p > 0.35 ? 'block' : 'none';
       }
     });
     const ao = { furnId: spec.id, interactId: 'monitor_arm' };
-    addRoundedBox(g, 'F100A_Clamp', 615, 705, 198, 268, 666, 772, 10, 3, MAT.black, ao);
-    addCyl(g, 'F100A_Bolt', 660, 232, 620, 668, 12, 12, MAT.stainless, 12, ao);
-    addCyl(g, 'F100A_Post', 660, 225, 750, 888, 27, 25, MAT.black, 16, ao);
+    addRoundedBox(g, 'F100A_Clamp', 108, 196, 196, 266, 666, 774, 10, 3, MAT.f100aBlack, ao);
+    addCyl(g, 'F100A_Bolt', 152, 230, 622, 668, 12, 12, MAT.stainless, 12, ao);
+    addCyl(g, 'F100A_BaseCol', 152, 224, 750, 810, 30, 26, MAT.f100aBlack, 16, ao);
+    // USB 3.0 Front Hub Accent on NB F100A Base
+    addBox(g, 'F100A_UsbPort', 138, 166, 192, 198, 758, 770, MAT.stainless, ao);
 
-    armJoint1.position.set(660 * MM, 885 * MM, 225 * MM); g.add(armJoint1);
-    const lArm = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.044, 0.038), MAT.black);
-    lArm.position.set(-0.155, 0.055, 0); lArm.rotation.z = -0.32; tagMesh(lArm, ao); armJoint1.add(lArm);
-    const lKnuck = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.068, 14), MAT.stainless);
-    lKnuck.position.set(-0.30, 0.11, 0); tagMesh(lKnuck, ao); armJoint1.add(lKnuck);
+    armJoint1.position.set(152 * MM, 795 * MM, 224 * MM); g.add(armJoint1);
+    const lArm = new THREE.Mesh(new THREE.BoxGeometry(0.272, 0.042, 0.040), MAT.f100aBlack);
+    lArm.position.set(0.133, 0.028, 0); lArm.rotation.z = 0.204; lArm.castShadow = true; tagMesh(lArm, ao); armJoint1.add(lArm);
+    const lKnuck = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.068, 14), MAT.f100aBlack);
+    lKnuck.position.set(0.266, 0.055, 0); tagMesh(lKnuck, ao); armJoint1.add(lKnuck);
+    const lCap = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.072, 12), MAT.satinSteel);
+    lCap.position.set(0.266, 0.055, 0); tagMesh(lCap, ao); armJoint1.add(lCap);
 
-    armJoint2.position.set(-0.30, 0.11, 0); armJoint1.add(armJoint2);
-    const uArm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.042, 0.036), MAT.black);
-    uArm.position.set(-0.17, 0.05, 0); uArm.rotation.z = -0.26; tagMesh(uArm, ao); armJoint2.add(uArm);
-    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.25, 10), MAT.chrome);
-    piston.rotation.z = Math.PI / 2 - 0.26; piston.position.set(-0.17, 0.018, 0); tagMesh(piston, ao); armJoint2.add(piston);
+    armJoint2.position.set(0.266, 0.055, 0); armJoint1.add(armJoint2);
+    armJoint2.add(armUpperPitch);
+    const uArm = new THREE.Mesh(new THREE.BoxGeometry(0.330, 0.046, 0.038), MAT.f100aBlack);
+    uArm.position.set(0.165, 0, 0); uArm.castShadow = true; tagMesh(uArm, ao); armUpperPitch.add(uArm);
+    // Authentic NB F100A Black Signature Yellow Tension-Gauge Accent Dot & Chrome Gas Strut Rod!
+    const uGauge = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.014, 0.042), MAT.f100aYellow);
+    uGauge.position.set(0.235, 0.008, 0); tagMesh(uGauge, ao); armUpperPitch.add(uGauge);
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.26, 10), MAT.chrome);
+    piston.rotation.z = Math.PI / 2; piston.position.set(0.165, -0.028, 0); tagMesh(piston, ao); armUpperPitch.add(piston);
 
-    armMonHead.position.set(-0.33, 0.11, 0); armJoint2.add(armMonHead);
-    const vesa = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.025), MAT.black);
-    vesa.position.set(0, 0, -0.008); tagMesh(vesa, ao); armMonHead.add(vesa);
-    const mFrame = new THREE.Mesh(new THREE.BoxGeometry(0.718, 0.426, 0.026), MAT.black);
-    mFrame.position.set(0, 0, -0.028); mFrame.castShadow = true; tagMesh(mFrame, ao); armMonHead.add(mFrame);
-    const mChin = new THREE.Mesh(new THREE.BoxGeometry(0.718, 0.014, 0.030), MAT.stainless);
-    mChin.position.set(0, -0.207, -0.028); tagMesh(mChin, ao); armMonHead.add(mChin);
+    armHeadCarrier.position.set(0.330, 0, 0); armUpperPitch.add(armHeadCarrier);
+    armHeadCarrier.add(armMonHead);
+    const vesaJoint = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.054, 12), MAT.f100aBlack);
+    vesaJoint.position.set(0, 0, -0.016); tagMesh(vesaJoint, ao); armMonHead.add(vesaJoint);
+    const vesa = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.115, 0.024), MAT.f100aBlack);
+    vesa.position.set(0, 0, -0.034); tagMesh(vesa, ao); armMonHead.add(vesa);
+    const mFrame = new THREE.Mesh(new THREE.BoxGeometry(0.718, 0.426, 0.026), MAT.f100aBlack);
+    mFrame.position.set(0, 0, -0.054); mFrame.castShadow = true; tagMesh(mFrame, ao); armMonHead.add(mFrame);
+    const mChin = new THREE.Mesh(new THREE.BoxGeometry(0.718, 0.014, 0.030), MAT.satinSteel);
+    mChin.position.set(0, -0.207, -0.054); tagMesh(mChin, ao); armMonHead.add(mChin);
     const mScr = new THREE.Mesh(new THREE.BoxGeometry(0.704, 0.402, 0.006), MAT.screen);
-    mScr.position.set(0, 0.006, -0.042); tagMesh(mScr, ao); armMonHead.add(mScr);
+    mScr.position.set(0, 0.006, -0.069); tagMesh(mScr, ao); armMonHead.add(mScr);
 
     sightlineMesh = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(1.88, 1.12, 2.95), new THREE.Vector3(3.23, 0.92, 1.85)]),
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(1.30, 1.06, 2.81), new THREE.Vector3(3.23, 0.96, 1.85)]),
       new THREE.LineDashedMaterial({ color: 0xb45309, dashSize: 0.08, gapSize: 0.05 })
     );
     sightlineMesh.computeLineDistances(); sightlineMesh.visible = false; scene.add(sightlineMesh);
   }
 
-  // ---- 6.2 MINIX MINI DRYER (ROUNDED HOUSING + CHROME BEZEL + CONCAVE GLASS DOOR + LED + HOSE!) ----
+  // ---- 6.2 MINIX MINI DRYER (WARM GREIGE HOUSING + CHROME BEZEL + CONCAVE GLASS DOOR + LED + HOSE!) ----
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'dryer_minix');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
-    // Smooth rounded cube outer housing with front recessed circular drum cavity
-    addRoundedBox(g, 'Minix_Back', -245, 245, 80, 209, 14, 631, 36, 18, MAT.appliance, o);
-    addRoundedBox(g, 'Minix_Top', -245, 245, -209, 209, 495, 631, 36, 18, MAT.appliance, o);
-    addRoundedBox(g, 'Minix_Bot', -245, 245, -209, 209, 14, 130, 36, 18, MAT.appliance, o);
-    addRoundedBox(g, 'Minix_L', -245, -135, -209, 160, 100, 530, 24, 14, MAT.appliance, o);
-    addRoundedBox(g, 'Minix_R', 135, 245, -209, 160, 100, 530, 24, 14, MAT.appliance, o);
+    // Smooth rounded cube outer housing in Warm Greige/Ivory-Sand (matches 16_미닉스_랙참고!)
+    addRoundedBox(g, 'Minix_Back', -245, 245, 80, 209, 14, 631, 36, 18, MAT.minixBody, o);
+    addRoundedBox(g, 'Minix_Top', -245, 245, -209, 209, 495, 631, 36, 18, MAT.minixBody, o);
+    addRoundedBox(g, 'Minix_Bot', -245, 245, -209, 209, 14, 130, 36, 18, MAT.minixBody, o);
+    addRoundedBox(g, 'Minix_L', -245, -135, -209, 160, 100, 530, 24, 14, MAT.minixBody, o);
+    addRoundedBox(g, 'Minix_R', 135, 245, -209, 160, 100, 530, 24, 14, MAT.minixBody, o);
     // Stainless inner drum + inner back baffle
-    const drum = addCyl(g, 'Minix_Drum', 0, 0, 0, 290, 142, 142, MAT.stainless, 26, o);
+    const drum = addCyl(g, 'Minix_Drum', 0, 0, 0, 290, 142, 142, MAT.satinSteel, 26, o);
     drum.rotation.x = Math.PI / 2; drum.position.set(0, 312 * MM, 0);
     for (const lx of [-195, 195]) for (const lz of [-158, 158]) addCyl(g, 'Minix_Foot', lx, lz, 0, 16, 18, 16, MAT.black, 12, o);
     // Illuminated LED Touch Display Strip
     addRoundedBox(g, 'Minix_LED', -95, 95, -214, -206, 542, 582, 12, 2, MAT.minixLed, o);
     // Corrugated Rear Exhaust Hose curving smoothly toward window exhaust kit
-    addBentTube(g, 'Minix_Hose', [[110, 210, 420], [285, 290, 540], [375, 325, 760], [375, 345, 960]], 34, MAT.appliance, 24, o);
+    addBentTube(g, 'Minix_Hose', [[110, 210, 420], [285, 290, 540], [375, 325, 760], [375, 345, 960]], 34, MAT.minixBody, 24, o);
 
     // Hinged Circular Door with Shiny Chrome Bezel Rim + Concave Dark Glass Window!
     const minixDoorPivot = new THREE.Group();
@@ -2447,32 +2535,31 @@
     mPull.position.set(-0.312, 0, -0.008); tagMesh(mPull, mdo); minixDoorPivot.add(mPull);
   }
 
-  // ---- 6.3 TRUVE GAMGAK 2000 (3mm SHADOW REVEALS + 20" SUITCASE + OPEN-BACK BOOKS/POTHOS LEAVES/MUSHROOM LAMP!) ----
+  // ---- 6.3 TRUVE GAMGAK 2000 (DEEP COCOA WALNUT — SPLIT INTO 3 INDEPENDENT TOGGLEABLE GROUPS: 1200 LOW / 800 LOW / 800 UPPER HUTCH!) ----
+  let truve1200Group = null, truve800LowGroup = null, truve800UpGroup = null;
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'truve_2000');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
-    addBox(g, 'Tr_Plinth', -990, 990, -172, 205, 0, 22, MAT.black, o);
-    addBox(g, 'Tr_Bot', -1000, 1000, -185, 205, 22, 42, MAT.walnutH, o);
-    addBox(g, 'Tr_Top', -1000, 1000, -205, 205, 778, 800, MAT.walnutH, o);
-    addBox(g, 'Tr_Back', -1000, 1000, 185, 205, 42, 778, MAT.walnutV, o);
-    addBox(g, 'Tr_SideL', -1000, -980, -185, 185, 42, 778, MAT.walnutV, o);
-    addBox(g, 'Tr_Div1', -210, -190, -185, 185, 42, 778, MAT.walnutV, o);
-    addBox(g, 'Tr_Div2', 190, 210, -185, 185, 42, 778, MAT.walnutV, o);
-    addBox(g, 'Tr_SideR', 980, 1000, -185, 185, 42, 778, MAT.walnutV, o);
-    // Dark inner shadow reveal strip behind doors!
-    addBox(g, 'Tr_RevealBack', -996, 996, -188, -184, 24, 776, MAT.shadowGap, o);
-    // Interior Shelves + Ridged 20" Carry-On Suitcase w/ Wheels & Telescoping Handle + Woven Storage Boxes!
-    addBox(g, 'Tr_ShelfL', -980, -210, -165, 185, 405, 425, MAT.oak, o);
-    addBox(g, 'Tr_ShelfR', 210, 980, -165, 185, 405, 425, MAT.oak, o);
-    addRoundedBox(g, 'Tr_Suitcase', -155, 155, -135, 135, 68, 560, 28, 12, MAT.suitcase, o);
-    addRod(g, 'Tr_SuitH1', [-55, 0, 560], [-55, 0, 685], 7, MAT.chrome, 8, o);
-    addRod(g, 'Tr_SuitH2', [55, 0, 560], [55, 0, 685], 7, MAT.chrome, 8, o);
-    addRod(g, 'Tr_SuitTop', [-60, 0, 685], [60, 0, 685], 9, MAT.black, 8, o);
-    addRoundedBox(g, 'Tr_Basket1', -930, -605, -135, 145, 46, 265, 16, 6, MAT.oatmeal, o);
-    addRoundedBox(g, 'Tr_Basket2', -565, -240, -135, 145, 46, 265, 16, 6, MAT.oatmeal, o);
 
-    // 3 Push Doors on 1200 + 2 Push Doors on 800 (4mm crisp shadow gap between each!)
+    // (1) Left 1200 Lower Cabinet (X:-1000..+200)
+    truve1200Group = new THREE.Group(); truve1200Group.name = 'Truve_1200_Low'; g.add(truve1200Group);
+    addBox(truve1200Group, 'Tr12_Plinth', -990, 196, -172, 205, 0, 22, MAT.black, o);
+    addBox(truve1200Group, 'Tr12_Bot', -1000, 200, -185, 205, 22, 42, MAT.walnutTruveH, o);
+    addBox(truve1200Group, 'Tr12_Top', -1000, 200, -205, 205, 778, 800, MAT.walnutTruveH, o);
+    addBox(truve1200Group, 'Tr12_Back', -1000, 200, 185, 205, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve1200Group, 'Tr12_SideL', -1000, -980, -185, 185, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve1200Group, 'Tr12_Div1', -210, -190, -185, 185, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve1200Group, 'Tr12_SideR', 182, 200, -185, 185, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve1200Group, 'Tr12_RevealBack', -996, 198, -188, -184, 24, 776, MAT.shadowGap, o);
+    addBox(truve1200Group, 'Tr_ShelfL', -980, -210, -165, 185, 405, 425, MAT.oak, o);
+    addRoundedBox(truve1200Group, 'Tr_Suitcase', -155, 155, -135, 135, 68, 560, 28, 12, MAT.suitcase, o);
+    addRod(truve1200Group, 'Tr_SuitH1', [-55, 0, 560], [-55, 0, 685], 7, MAT.chrome, 8, o);
+    addRod(truve1200Group, 'Tr_SuitH2', [55, 0, 560], [55, 0, 685], 7, MAT.chrome, 8, o);
+    addRod(truve1200Group, 'Tr_SuitTop', [-60, 0, 685], [60, 0, 685], 9, MAT.black, 8, o);
+    addRoundedBox(truve1200Group, 'Tr_Basket1', -930, -605, -135, 145, 46, 265, 16, 6, MAT.oatmeal, o);
+    addRoundedBox(truve1200Group, 'Tr_Basket2', -565, -240, -135, 145, 46, 265, 16, 6, MAT.oatmeal, o);
+
     const t12Pivots = [];
     const t12Spec = [{ hx: -998, w: 394, dir: -1 }, { hx: -202, w: -394, dir: 1 }, { hx: 196, w: -392, dir: 1 }];
     registerInteractable({
@@ -2480,34 +2567,47 @@
       apply: (p) => { t12Pivots.forEach((pv, i) => { pv.rotation.y = t12Spec[i].dir * p * THREE.MathUtils.degToRad(95); }); }
     });
     t12Spec.forEach((ds, i) => {
-      const pv = new THREE.Group(); pv.position.set(ds.hx * MM, 0, -195 * MM); g.add(pv);
-      addBox(pv, `Tr1200_D_${i}`, Math.min(0, ds.w), Math.max(0, ds.w), -10, 8, 25, 775, MAT.walnutV, { furnId: spec.id, interactId: 'truve1200_doors' });
+      const pv = new THREE.Group(); pv.position.set(ds.hx * MM, 0, -195 * MM); truve1200Group.add(pv);
+      addBox(pv, `Tr1200_D_${i}`, Math.min(0, ds.w), Math.max(0, ds.w), -10, 8, 25, 775, MAT.walnutTruveV, { furnId: spec.id, interactId: 'truve1200_doors' });
       t12Pivots.push(pv);
     });
-    const t8L = new THREE.Group(); t8L.position.set(204 * MM, 0, -195 * MM); g.add(t8L);
-    const t8R = new THREE.Group(); t8R.position.set(998 * MM, 0, -195 * MM); g.add(t8R);
+
+    // (2) Right 800 Lower Cabinet (X:+200..+1000)
+    truve800LowGroup = new THREE.Group(); truve800LowGroup.name = 'Truve_800_Low'; g.add(truve800LowGroup);
+    addBox(truve800LowGroup, 'Tr8_Plinth', 204, 990, -172, 205, 0, 22, MAT.black, o);
+    addBox(truve800LowGroup, 'Tr8_Bot', 200, 1000, -185, 205, 22, 42, MAT.walnutTruveH, o);
+    addBox(truve800LowGroup, 'Tr8_Top', 200, 1000, -205, 205, 778, 800, MAT.walnutTruveH, o);
+    addBox(truve800LowGroup, 'Tr8_Back', 200, 1000, 185, 205, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve800LowGroup, 'Tr8_SideL', 200, 218, -185, 185, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve800LowGroup, 'Tr8_SideR', 980, 1000, -185, 185, 42, 778, MAT.walnutTruveV, o);
+    addBox(truve800LowGroup, 'Tr8_RevealBack', 202, 996, -188, -184, 24, 776, MAT.shadowGap, o);
+    addBox(truve800LowGroup, 'Tr_ShelfR', 218, 980, -165, 185, 405, 425, MAT.oak, o);
+
+    const t8L = new THREE.Group(); t8L.position.set(204 * MM, 0, -195 * MM); truve800LowGroup.add(t8L);
+    const t8R = new THREE.Group(); t8R.position.set(998 * MM, 0, -195 * MM); truve800LowGroup.add(t8R);
     registerInteractable({
       id: 'truve800_doors', name: '트루베 800 하부 양문', group: '가구 도어·서랍',
       apply: (p) => { t8L.rotation.y = -p * THREE.MathUtils.degToRad(95); t8R.rotation.y = p * THREE.MathUtils.degToRad(95); }
     });
-    addBox(t8L, 'Tr800_DL', 0, 392, -10, 8, 25, 775, MAT.walnutV, { furnId: spec.id, interactId: 'truve800_doors' });
-    addBox(t8R, 'Tr800_DR', -392, 0, -10, 8, 25, 775, MAT.walnutV, { furnId: spec.id, interactId: 'truve800_doors' });
+    addBox(t8L, 'Tr800_DL', 0, 392, -10, 8, 25, 775, MAT.walnutTruveV, { furnId: spec.id, interactId: 'truve800_doors' });
+    addBox(t8R, 'Tr800_DR', -392, 0, -10, 8, 25, 775, MAT.walnutTruveV, { furnId: spec.id, interactId: 'truve800_doors' });
 
-    // Open-Back 800 Upper Hutch (D240 -> 170mm deck!)
-    addBox(g, 'Tr800U_SL', 200, 222, -35, 205, 800, 1600, MAT.walnutV, o);
-    addBox(g, 'Tr800U_SR', 978, 1000, -35, 205, 800, 1600, MAT.walnutV, o);
-    addBox(g, 'Tr800U_Top', 200, 1000, -35, 205, 1578, 1600, MAT.walnutH, o);
-    addBox(g, 'Tr800U_Mid', 222, 978, -35, 205, 1180, 1202, MAT.walnutH, o);
+    // (3) Standalone Toggleable Open-Back 800 Upper Hutch (D240 + Mushroom Lamp + Books + Pothos!)
+    truve800UpGroup = new THREE.Group(); truve800UpGroup.name = 'Truve_800_UpperHutch'; g.add(truve800UpGroup);
+    addBox(truve800UpGroup, 'Tr800U_SL', 200, 222, -35, 205, 800, 1600, MAT.walnutTruveV, o);
+    addBox(truve800UpGroup, 'Tr800U_SR', 978, 1000, -35, 205, 800, 1600, MAT.walnutTruveV, o);
+    addBox(truve800UpGroup, 'Tr800U_Top', 200, 1000, -35, 205, 1578, 1600, MAT.walnutTruveH, o);
+    addBox(truve800UpGroup, 'Tr800U_Mid', 222, 978, -35, 205, 1180, 1202, MAT.walnutTruveH, o);
     // Lathe Mushroom Table Lamp!
-    addLathe(g, 'Tr_MushroomLamp', 720, 75, 800, [[52,0],[46,18],[28,90],[36,125],[104,132],[112,165],[88,215],[40,242],[2,248]], MAT.lampGlow, 28, o);
+    addLathe(truve800UpGroup, 'Tr_MushroomLamp', 720, 75, 800, [[52,0],[46,18],[28,90],[36,125],[104,132],[112,165],[88,215],[40,242],[2,248]], MAT.lampGlow, 28, o);
     // Standing & Naturally Tilted Hardcover Books
-    const bkCols = [MAT.black, MAT.coatBeige, MAT.coatOlive, MAT.oatmeal, MAT.coatNavy, MAT.walnutV];
+    const bkCols = [MAT.black, MAT.coatBeige, MAT.coatOlive, MAT.oatmeal, MAT.coatNavy, MAT.walnutTruveV];
     for (let bi = 0; bi < 6; bi++) {
-      const bk = addRoundedBox(g, `Tr_Bk_${bi}`, 255 + bi * 28, 278 + bi * 28, 10, 168, 1202, 1410 + (bi % 3) * 28, 3, 1, bkCols[bi], o);
+      const bk = addRoundedBox(truve800UpGroup, `Tr_Bk_${bi}`, 255 + bi * 28, 278 + bi * 28, 10, 168, 1202, 1410 + (bi % 3) * 28, 3, 1, bkCols[bi], o);
       if (bi === 5) { bk.rotation.z = -0.24; bk.position.x += 0.032; bk.position.y -= 0.008; }
     }
     // Ceramic Pot + Sculpted Trailing Pothos Vines & Individual Heart-Shaped Leaves!
-    addLathe(g, 'Tr_CerPot', 560, 65, 1202, [[48,0],[66,65],[70,132],[62,135],[56,126]], MAT.ceramic, 20, o);
+    addLathe(truve800UpGroup, 'Tr_CerPot', 560, 65, 1202, [[48,0],[66,65],[70,132],[62,135],[56,126]], MAT.ceramic, 20, o);
     const leafShape = new THREE.Shape();
     leafShape.moveTo(0, 0);
     leafShape.bezierCurveTo(0.028, 0.015, 0.032, 0.055, 0, 0.075);
@@ -2517,42 +2617,42 @@
       [560, 65, 1340], [530, 15, 1370], [495, -25, 1315], [470, -45, 1215], [460, -50, 1110],
       [590, 20, 1365], [625, -15, 1300], [645, -35, 1190], [555, 45, 1410], [585, 80, 1390]
     ];
-    addBentTube(g, 'Pothos_Vine1', [[560, 65, 1325], [520, 10, 1375], [478, -35, 1260], [458, -50, 1090]], 3.5, MAT.plant, 16, o);
-    addBentTube(g, 'Pothos_Vine2', [[565, 65, 1325], [610, 10, 1365], [645, -32, 1210]], 3.5, MAT.plant, 14, o);
+    addBentTube(truve800UpGroup, 'Pothos_Vine1', [[560, 65, 1325], [520, 10, 1375], [478, -35, 1260], [458, -50, 1090]], 3.5, MAT.plant, 16, o);
+    addBentTube(truve800UpGroup, 'Pothos_Vine2', [[565, 65, 1325], [610, 10, 1365], [645, -32, 1210]], 3.5, MAT.plant, 14, o);
     vineCoords.forEach(([lx, lz, ly], idx) => {
       const lf = new THREE.Mesh(leafGeo, MAT.plant);
       lf.position.set(lx * MM, ly * MM, lz * MM);
       lf.rotation.set(0.75 + (idx % 3) * 0.25, idx * 0.85, (idx % 2 ? 0.35 : -0.35));
-      tagMesh(lf, o); g.add(lf);
+      tagMesh(lf, o); truve800UpGroup.add(lf);
     });
   }
 
-  // ---- 6.4 ROOMNHOME ZIA 3-PANEL STAINLESS HANGER (CONTINUOUS BENT U-ARCH TUBES + WIRE GRID + CURVED COATS + CAP!) ----
+  // ---- 6.4 ROOMNHOME ZIA 3-PANEL STAINLESS HANGER (CHAMPAGNE-SATIN BRUSHED STEEL!) ----
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'zia_hanger');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
     const off = (p) => [p[0] - 1319, p[1] - 280, p[2]];
-    // 3 Continuous Bent U-Arch Stainless Steel Frames (TubeGeometry with smooth rounded top bends!)
-    addBentTube(g, 'Zia_ArchL', [off([960,520,12]), off([960,520,1445]), off([960,475,1505]), off([960,85,1505]), off([960,40,1445]), off([960,40,12])], 11, MAT.stainless, 36, o);
-    addBentTube(g, 'Zia_ArchM', [off([990,40,12]), off([990,40,1415]), off([1030,40,1465]), off([1290,40,1465]), off([1330,40,1415]), off([1330,40,12])], 11, MAT.stainless, 36, o);
-    addBentTube(g, 'Zia_ArchR', [off([1360,40,12]), off([1360,40,1455]), off([1405,60,1515]), off([1640,170,1515]), off([1685,190,1455]), off([1685,190,12])], 11, MAT.stainless, 36, o);
+    // 3 Continuous Bent U-Arch Satin Stainless Frames (matches 11_지아_스텐행거!)
+    addBentTube(g, 'Zia_ArchL', [off([960,520,12]), off([960,520,1445]), off([960,475,1505]), off([960,85,1505]), off([960,40,1445]), off([960,40,12])], 11, MAT.satinSteel, 36, o);
+    addBentTube(g, 'Zia_ArchM', [off([990,40,12]), off([990,40,1415]), off([1030,40,1465]), off([1290,40,1465]), off([1330,40,1415]), off([1330,40,12])], 11, MAT.satinSteel, 36, o);
+    addBentTube(g, 'Zia_ArchR', [off([1360,40,12]), off([1360,40,1455]), off([1405,60,1515]), off([1640,170,1515]), off([1685,190,1455]), off([1685,190,12])], 11, MAT.satinSteel, 36, o);
     // Lower tie bars + upper hanging rails + folding pivot hinges
-    addRod(g, 'Zia_BotL', off([960,520,24]), off([960,40,24]), 9, MAT.stainless, 10, o);
-    addRod(g, 'Zia_RailL', off([960,515,1395]), off([960,45,1395]), 9, MAT.stainless, 10, o);
-    addRod(g, 'Zia_BotM', off([990,40,24]), off([1330,40,24]), 9, MAT.stainless, 10, o);
-    addRod(g, 'Zia_BotR', off([1360,40,24]), off([1685,190,24]), 9, MAT.stainless, 10, o);
-    addRod(g, 'Zia_RailR', off([1360,45,1405]), off([1685,185,1405]), 9, MAT.stainless, 10, o);
+    addRod(g, 'Zia_BotL', off([960,520,24]), off([960,40,24]), 9, MAT.satinSteel, 10, o);
+    addRod(g, 'Zia_RailL', off([960,515,1395]), off([960,45,1395]), 9, MAT.satinSteel, 10, o);
+    addRod(g, 'Zia_BotM', off([990,40,24]), off([1330,40,24]), 9, MAT.satinSteel, 10, o);
+    addRod(g, 'Zia_BotR', off([1360,40,24]), off([1685,190,24]), 9, MAT.satinSteel, 10, o);
+    addRod(g, 'Zia_RailR', off([1360,45,1405]), off([1685,185,1405]), 9, MAT.satinSteel, 10, o);
     for (const hz of [360, 1180]) {
       addBox(g, 'Zia_Hinge1', -352, -326, -252, -228, hz - 16, hz + 16, MAT.black, o);
       addBox(g, 'Zia_Hinge2', 10, 38, -252, -228, hz - 16, hz + 16, MAT.black, o);
     }
     // Real Cross-Hatched Wire Grid Shelf + Baseball Cap & Woven Basket!
-    addRod(g, 'Zia_ShF', [-322, -5, 622], [4, -5, 622], 5, MAT.stainless, 8, o);
-    addRod(g, 'Zia_ShL', [-322, -240, 622], [-322, -5, 622], 5, MAT.stainless, 8, o);
-    addRod(g, 'Zia_ShR', [4, -240, 622], [4, -5, 622], 5, MAT.stainless, 8, o);
-    for (let wz = -220; wz <= -20; wz += 34) addRod(g, `Zia_Wg_${wz}`, [-320, wz, 622], [2, wz, 622], 2.5, MAT.stainless, 6, o);
-    for (let wx = -290; wx <= -25; wx += 44) addRod(g, `Zia_Wx_${wx}`, [wx, -240, 622], [wx, -5, 622], 2.5, MAT.stainless, 6, o);
+    addRod(g, 'Zia_ShF', [-322, -5, 622], [4, -5, 622], 5, MAT.satinSteel, 8, o);
+    addRod(g, 'Zia_ShL', [-322, -240, 622], [-322, -5, 622], 5, MAT.satinSteel, 8, o);
+    addRod(g, 'Zia_ShR', [4, -240, 622], [4, -5, 622], 5, MAT.satinSteel, 8, o);
+    for (let wz = -220; wz <= -20; wz += 34) addRod(g, `Zia_Wg_${wz}`, [-320, wz, 622], [2, wz, 622], 2.5, MAT.satinSteel, 6, o);
+    for (let wx = -290; wx <= -25; wx += 44) addRod(g, `Zia_Wx_${wx}`, [wx, -240, 622], [wx, -5, 622], 2.5, MAT.satinSteel, 6, o);
     // Baseball Cap + Perfume Bottle on Wire Shelf!
     const capDome = new THREE.Mesh(new THREE.SphereGeometry(0.088, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), MAT.oatmeal);
     capDome.position.set(-225 * MM, 626 * MM, -110 * MM); tagMesh(capDome, o); g.add(capDome);
@@ -2884,26 +2984,27 @@
     addRoundedBox(g, 'Rug_Bybeam', -1150, 1150, -850, 850, 0, 10, 22, 3, MAT.rug, { furnId: spec.id, cast: false });
   }
 
-  // ---- 6.11 SMALL ROOM BONITA Q BED (SCULPTED VERTEX-WAVE DRAPED DUVET + PUFFED PILLOWS + LED HEADBOARD + 3 DRAWERS!) ----
+  // ---- 6.11 SMALL ROOM BONITA Q BED (MATTE NEUTRAL OAK-WALNUT + ACE CA LQ DARK-BAND MATTRESS + SAGE-GREEN DUVET!) ----
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'bed_bonita_q');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
     // Walnut LED Storage Headboard with Recessed Shelf, Digital Clock & Charging Cord
-    addBox(g, 'Bon_HeadLow', 940, 1080, -750, 750, 0, 680, MAT.walnutV, o);
-    addBox(g, 'Bon_HeadBk', 1042, 1080, -750, 750, 680, 980, MAT.walnutV, o);
-    addRoundedBox(g, 'Bon_HeadTop', 936, 1080, -750, 750, 935, 980, 6, 3, MAT.walnutH, o);
-    addBox(g, 'Bon_HeadSN', 940, 1080, -750, -712, 680, 935, MAT.walnutV, o);
-    addBox(g, 'Bon_HeadSS', 940, 1080, 712, 750, 680, 935, MAT.walnutV, o);
+    addBox(g, 'Bon_HeadLow', 940, 1080, -750, 750, 0, 680, MAT.walnutBonitaV, o);
+    addBox(g, 'Bon_HeadBk', 1042, 1080, -750, 750, 680, 980, MAT.walnutBonitaV, o);
+    addRoundedBox(g, 'Bon_HeadTop', 936, 1080, -750, 750, 935, 980, 6, 3, MAT.walnutBonitaH, o);
+    addBox(g, 'Bon_HeadSN', 940, 1080, -750, -712, 680, 935, MAT.walnutBonitaV, o);
+    addBox(g, 'Bon_HeadSS', 940, 1080, 712, 750, 680, 935, MAT.walnutBonitaV, o);
     addBox(g, 'Bon_LED', 1022, 1042, -692, 692, 912, 932, MAT.ledWarm, o);
     addRoundedBox(g, 'Bon_Clock', 962, 1005, 255, 375, 682, 738, 8, 2, MAT.minixLed, o);
-    addBox(g, 'Bon_Base', -1080, 940, -750, 726, 0, 300, MAT.walnutH, o);
+    addBox(g, 'Bon_Base', -1080, 940, -750, 726, 0, 300, MAT.walnutBonitaH, o);
     addBox(g, 'Bon_GapBack', -1076, 936, 722, 728, 10, 294, MAT.shadowGap, o);
 
-    // Ace CA LQ Rounded Bevel Queen Mattress (2000x1500x250)
-    addRoundedBox(g, 'Ace_Mattress', -1070, 930, -745, 745, 300, 550, 55, 28, MAT.ivory, o);
+    // Ace CA LQ Rounded Bevel Queen Mattress (2000x1500x250 — Dark Charcoal-Brown Side Band + White Quilted Top!)
+    addRoundedBox(g, 'Ace_MattressBand', -1072, 932, -746, 746, 300, 485, 48, 12, MAT.aceMattBand, o);
+    addRoundedBox(g, 'Ace_Mattress', -1070, 930, -744, 744, 468, 550, 52, 24, MAT.ivory, o);
 
-    // Sculpted Vertex-Wave Draped Ivory Duvet (organic wrinkles + draped side/foot overhangs!)
+    // Sculpted Vertex-Wave Draped Muted Sage Gray-Green Duvet (Purchase List Green Bedding Point!)
     const duvW = 1.68, duvD = 1.56;
     const dGeo = new THREE.PlaneGeometry(duvW, duvD, 28, 24);
     dGeo.rotateX(-Math.PI / 2);
@@ -2922,12 +3023,12 @@
       dPos.setY(i, py);
     }
     dGeo.computeVertexNormals();
-    const duvetMesh = new THREE.Mesh(dGeo, MAT.ivory);
+    const duvetMesh = new THREE.Mesh(dGeo, MAT.bedDuvet);
     duvetMesh.position.set(-0.26, 0.548, 0.02);
     duvetMesh.castShadow = true; duvetMesh.receiveShadow = true;
     tagMesh(duvetMesh, o); g.add(duvetMesh);
 
-    // 2 Puffed Sculpted Pillows (soft organic squish!)
+    // 2 Puffed Sculpted Pillows (warm oatmeal contrast against sage-green duvet!)
     for (const pz of [-345, 345]) {
       const pGeo = new THREE.SphereGeometry(0.32, 20, 14);
       pGeo.scale(0.58, 0.24, 0.94);
@@ -2946,7 +3047,7 @@
     const bdo = { furnId: spec.id, interactId: 'bonita_drawers' };
     for (let di = 0; di < 3; di++) {
       const x0 = -1070 + di * 668;
-      addBox(bDrws, `Bon_DrwF_${di}`, x0, x0 + 660, 728, 752, 14, 290, MAT.walnutH, bdo);
+      addBox(bDrws, `Bon_DrwF_${di}`, x0, x0 + 660, 728, 752, 14, 290, MAT.walnutBonitaH, bdo);
       addBox(bDrws, `Bon_DrwGrip_${di}`, x0 + 250, x0 + 410, 746, 754, 255, 275, MAT.shadowGap, bdo);
       addBox(bDrws, `Bon_DrwL_${di}`, x0 + 18, x0 + 36, 330, 728, 22, 240, MAT.oak, bdo);
       addBox(bDrws, `Bon_DrwR_${di}`, x0 + 624, x0 + 642, 330, 728, 22, 240, MAT.oak, bdo);
@@ -2955,19 +3056,19 @@
     }
   }
 
-  // ---- 6.12 MATRIX TROLLEY (BENT TUBE FRAME + CASTER WHEELS + STACKED TOWELS) & STORAGE A1 MINI ----
+  // ---- 6.12 MATRIX TROLLEY (SATIN BRUSHED STEEL FRAME + CASTER WHEELS + STACKED TOWELS) & STORAGE A1 MINI ----
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'trolley_matrix');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
     for (const cx of [-160, 160]) {
-      addBentTube(g, `Trol_U_${cx}`, [[cx, -250, 48], [cx, -250, 770], [cx, -210, 815], [cx, 210, 815], [cx, 250, 770], [cx, 250, 48]], 9.5, MAT.stainless, 24, o);
+      addBentTube(g, `Trol_U_${cx}`, [[cx, -250, 48], [cx, -250, 770], [cx, -210, 815], [cx, 210, 815], [cx, 250, 770], [cx, 250, 48]], 9.5, MAT.satinSteel, 24, o);
       for (const cz of [-250, 250]) {
         const wh = addCyl(g, 'Trol_W', cx, cz, 0, 44, 22, 22, MAT.black, 14, o);
         wh.rotation.z = Math.PI / 2; wh.position.set(cx * MM, 22 * MM, cz * MM);
       }
     }
-    for (const sy of [130, 430, 735]) addRoundedBox(g, `Trol_Tray_${sy}`, -164, 164, -254, 254, sy, sy + 24, 12, 3, MAT.stainless, o);
+    for (const sy of [130, 430, 735]) addRoundedBox(g, `Trol_Tray_${sy}`, -164, 164, -254, 254, sy, sy + 24, 12, 3, MAT.satinSteel, o);
     addRoundedBox(g, 'Trol_Towel1', -115, 115, -175, 175, 456, 515, 18, 8, MAT.ivory, o);
     addRoundedBox(g, 'Trol_Towel2', -110, 110, -165, 165, 515, 570, 18, 8, MAT.oatmeal, o);
     addLathe(g, 'Trol_Lamp', 0, -110, 760, [[34,0],[24,55],[75,75],[68,122],[2,136]], MAT.lampGlow, 18, o);
@@ -3327,14 +3428,16 @@
       }`
   });
   const eveningHaloGroup = new THREE.Group();
+  const haloMap = {};
   [
-    [3.47, 0.96, 3.37, 0.72],  // Truve Mushroom Lamp
-    [1.20, 1.06, 3.20, 0.68],  // Eco Sorano Arch Lamp
-    [3.48, 0.92, -2.35, 0.85], // Bonita Headboard LED
-    [0.29, 0.85, -1.05, 0.48], // Kitchen Trolley Lamp
-  ].forEach(([hx, hy, hz, sz]) => {
+    ['truve_800_upper', 3.47, 0.96, 3.37, 0.72],  // Truve Mushroom Lamp
+    ['desk_sorano_1600', 1.40, 1.06, 3.24, 0.68], // Eco Sorano Arch Lamp
+    ['bed_bonita_q', 3.48, 0.92, -2.35, 0.85],    // Bonita Headboard LED
+    ['trolley_matrix', 0.29, 0.85, -1.05, 0.48],  // Kitchen Trolley Lamp
+  ].forEach(([key, hx, hy, hz, sz]) => {
     const hm = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), haloMat);
     hm.position.set(hx, hy, hz); hm.renderOrder = 6;
+    haloMap[key] = hm;
     eveningHaloGroup.add(hm);
   });
   scene.add(eveningHaloGroup);
@@ -3364,6 +3467,10 @@
     return ROOM_BOUNDS.main;
   }
 
+  function isFurnHidden(id) {
+    if (id === 'truve_2000') return !!(state.hiddenItems.truve_1200 && state.hiddenItems.truve_800_low && state.hiddenItems.truve_800_upper);
+    return !!state.hiddenItems[id];
+  }
   function computeCollisionState() {
     const ids = Object.keys(FURNITURE), boxes = {};
     ids.forEach(id => { boxes[id] = getFurnWorldBox(FURNITURE[id]); });
@@ -3372,9 +3479,9 @@
     ids.forEach(id => { perFurnIssues[id] = []; });
 
     for (let i = 0; i < ids.length; i++) {
-      const aId = ids[i]; if (FURNITURE[aId].spec.isFloor) continue;
+      const aId = ids[i]; if (FURNITURE[aId].spec.isFloor || isFurnHidden(aId)) continue;
       for (let j = i + 1; j < ids.length; j++) {
-        const bId = ids[j]; if (FURNITURE[bId].spec.isFloor || allowedNested.has(aId + '|' + bId)) continue;
+        const bId = ids[j]; if (FURNITURE[bId].spec.isFloor || isFurnHidden(bId) || allowedNested.has(aId + '|' + bId)) continue;
         const a = boxes[aId], b = boxes[bId];
         const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
         const oz = Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0);
@@ -3388,6 +3495,7 @@
       }
     }
     ids.forEach(id => {
+      if (isFurnHidden(id)) return;
       const f = FURNITURE[id], b = boxes[id], r = ROOM_BOUNDS[f.spec.room] || detectRoomForPoint(f.cx, f.cz);
       const maxOut = Math.max(r.x0 - b.x0, b.x1 - r.x1, r.z0 - b.z0, b.z1 - r.z1);
       if (maxOut > 2) {
@@ -3544,7 +3652,7 @@
     dimTagEls.push({ id: d.id || '', el, mid: v0.clone().add(v1).multiplyScalar(0.5), cams: d.cams });
   });
 
-  const sightEl = document.createElement('div'); sightEl.className = 'dim-tag sight'; sightEl.textContent = '32" 소파 시청 거리 1,690mm (27°)'; sightEl.style.display = 'none'; overlayLayer.appendChild(sightEl);
+  const sightEl = document.createElement('div'); sightEl.className = 'dim-tag sight'; sightEl.textContent = '32" 소파 시청 거리 2,210mm · 정면 정렬'; sightEl.style.display = 'none'; overlayLayer.appendChild(sightEl);
   const measureGroup = new THREE.Group(); scene.add(measureGroup);
   let measurePts = [], measureMid3D = null;
   const measureTagEl = document.createElement('div'); measureTagEl.className = 'dim-tag measure'; measureTagEl.style.display = 'none'; overlayLayer.appendChild(measureTagEl);
@@ -3589,9 +3697,96 @@
   let curCamKey = 'hero', toolMode = 'view', selectedFurnId = null, clampWalls = true;
   const state = {
     dims: true, evening: false, wallMode: 'auto', shaderPreset: 'cinematic',
-    sofaColor: 'green', sofaArm: 'south', chairColor: 'darkgreen', rugColor: 'deepgreen', curtainColor: 'deepgreen',
-    tableVariant: 'misba_walnut', moboSize: 1000, moboColor: 'black',
+    sofaColor: DEFAULT_STYLE.sofaColor, sofaArm: DEFAULT_STYLE.sofaArm,
+    chairColor: DEFAULT_STYLE.chairColor, rugColor: DEFAULT_STYLE.rugColor,
+    curtainColor: DEFAULT_STYLE.curtainColor, tableVariant: DEFAULT_STYLE.tableVariant,
+    moboSize: 1000, moboColor: 'black',
+    hiddenItems: {},
   };
+
+  // Unified 20-Item Visibility Catalog (All Movable Furniture + Truve 800 Upper Hutch/1200/800 Split + Dryer Cloth + 3 Curtains!)
+  const VIS_CATALOG = [
+    { key: 'truve_800_upper',   furnId: 'truve_2000',        name: '트루베 800 상부장 (오픈 선반·소품)', sub: 'W800×D240×H800 · 단독 넣기/빼기' },
+    { key: 'truve_1200',        furnId: 'truve_2000',        name: '트루베 1200 하부장 (3문)', sub: 'W1200×D410×H800 · 캐리어 수납' },
+    { key: 'truve_800_low',     furnId: 'truve_2000',        name: '트루베 800 하부장 (2문)', sub: 'W800×D410×H800 · 우측 코너' },
+    { key: 'sofa_baot_2p',      furnId: 'sofa_baot_2p',      name: '바오트 오브 2P 소파 (1팔걸이)', sub: 'W1600×D1000×H686 · 카키+샌드 쿠션' },
+    { key: 'chair_duvel',       furnId: 'chair_duvel',       name: '듀블 회전의자 (+딥그린 천)', sub: 'W650×D830×H750 · 크롬 5발' },
+    { key: 'table_hezro_misba', furnId: 'table_hezro_misba', name: '소파 앞 탁자 (미스바 / 모보)', sub: '미스바 월넛 ↔ 모보 2in1 블랙/화이트' },
+    { key: 'rug_bybeam',        furnId: 'rug_bybeam',        name: '바이빔 하운드투스 대형 러그', sub: 'W2300×D1700 · 포레스트그린/7색' },
+    { key: 'desk_sorano_1600',  furnId: 'desk_sorano_1600',  name: '1600 메인 책상 (+모니터암·노트북)', sub: 'W1600×D500×H750 · 블랙 패드' },
+    { key: 'dryer_minix',       furnId: 'dryer_minix',       name: '미닉스 미니 건조기', sub: 'W490×D418×H631 · 그레이지' },
+    { key: 'dryer_cloth',       furnId: 'desk_sorano_1600',  name: '책상 위 건조기 딥그린 천', sub: 'W580 앞·뒤 가림 드레이프' },
+    { key: 'parent_400_mirror', furnId: 'parent_400_mirror', name: '패런트 400 전신거울 옷장', sub: 'W408×D560×H1970 · 실시간 반사' },
+    { key: 'parent_800_drawer', furnId: 'parent_800_drawer', name: '패런트 800 외부 3단서랍 옷장', sub: 'W808×D560×H1970 · 중앙' },
+    { key: 'parent_800_full',   furnId: 'parent_800_full',   name: '패런트 800 풀도어 옷장', sub: 'W808×D560×H1970 · 우측' },
+    { key: 'zia_hanger',        furnId: 'zia_hanger',        name: '룸앤홈 지아 3단 스텐 행거', sub: 'W750×D540×H1550 · ㄱ자 폴딩' },
+    { key: 'bed_bonita_q',      furnId: 'bed_bonita_q',      name: '몬트디자인 보니타 Q 올월넛 침대', sub: 'L2160×W1500×H980 · 그린 침구' },
+    { key: 'trolley_matrix',    furnId: 'trolley_matrix',    name: '매트릭 이동식 스틸 트롤리', sub: 'W345×D525×H790 · 주방/드레스' },
+    { key: 'storage_a1mini',    furnId: 'storage_a1mini',    name: '창고 작업대 + A1 mini', sub: 'W800×D550×H1110 · 3D 프린터' },
+    { key: 'curtain_main',      furnId: null,                name: '큰방 주창문 220cm 암막커튼', sub: '리앤룸 엘리자베스 레인포레스트' },
+    { key: 'curtain_small_win', furnId: null,                name: '침대 옆 창문 170cm 숏커튼', sub: '리앤룸 포에버 반창숏' },
+    { key: 'curtain_small_door',furnId: null,                name: '작은방 문틀 75cm 커튼', sub: '32mm 블랙 압축봉 + 아일렛' },
+  ];
+
+  function applyVisibilityState() {
+    const H = state.hiddenItems || {};
+    // 1. Standard movable furniture roots (skip truve_2000 handled via 3 independent sub-groups!)
+    Object.keys(FURNITURE).forEach(id => {
+      if (id === 'truve_2000') return;
+      const show = !H[id];
+      FURNITURE[id].group.visible = show;
+      if (FURNITURE[id].aoMesh) FURNITURE[id].aoMesh.visible = show;
+    });
+    // 2. Truve 2000 independent 3-part visibility (1200 lower / 800 lower / 800 upper open hutch!)
+    if (truve1200Group) truve1200Group.visible = !H.truve_1200;
+    if (truve800LowGroup) truve800LowGroup.visible = !H.truve_800_low;
+    if (truve800UpGroup) truve800UpGroup.visible = !H.truve_800_upper;
+    const anyTruve = !(H.truve_1200 && H.truve_800_low && H.truve_800_upper);
+    if (FURNITURE.truve_2000) {
+      FURNITURE.truve_2000.group.visible = anyTruve;
+      if (FURNITURE.truve_2000.aoMesh) FURNITURE.truve_2000.aoMesh.visible = !(H.truve_1200 && H.truve_800_low);
+    }
+    // 3. Over-the-Desk Dryer Deep-Green Cloth
+    if (deskDryerClothGroup) deskDryerClothGroup.visible = !H.dryer_cloth;
+    // 4. Evening Halos & Accent Point Lights
+    if (haloMap.truve_800_upper) haloMap.truve_800_upper.visible = !H.truve_800_upper;
+    if (haloMap.desk_sorano_1600) haloMap.desk_sorano_1600.visible = !H.desk_sorano_1600;
+    if (haloMap.bed_bonita_q) haloMap.bed_bonita_q.visible = !H.bed_bonita_q;
+    if (haloMap.trolley_matrix) haloMap.trolley_matrix.visible = !H.trolley_matrix;
+    if (H.desk_sorano_1600 && sightlineMesh) { sightlineMesh.visible = false; if (sightEl) sightEl.style.display = 'none'; }
+    // 5. Deselect if hidden
+    if (selectedFurnId && isFurnHidden(selectedFurnId)) selectedFurnId = null;
+    updateWallVisibility();
+    updateGizmoAndAudit(toolMode === 'move');
+    populateFurnitureList();
+  }
+  function toggleItemVisibility(key, forceHidden) {
+    const curHidden = !!state.hiddenItems[key];
+    const nextHidden = (forceHidden !== undefined) ? !!forceHidden : !curHidden;
+    if (nextHidden) state.hiddenItems[key] = true;
+    else delete state.hiddenItems[key];
+    applyVisibilityState();
+    autoSaveLayout();
+    const meta = VIS_CATALOG.find(v => v.key === key);
+    if (meta && forceHidden === undefined) showToast(`${meta.name} → ${nextHidden ? '숨김' : '표시'}`);
+  }
+  function showAllItems() {
+    state.hiddenItems = {};
+    applyVisibilityState();
+    autoSaveLayout();
+    showToast('모든 가구·상부장·커튼(20종)을 표시했습니다');
+  }
+  function setMonitorArmPos(isSofa, silent = false) {
+    const it = interactById.monitor_arm;
+    if (!it) return;
+    it.open = !!isSofa;
+    renderDoorsList(); updateAllOpenBtn(); renderStyleUI();
+    if (!silent) {
+      autoSaveLayout();
+      showToast(it.open ? 'NB F100A 모니터암 → 소파 시청 위치 (65cm 스윙)' : 'NB F100A 모니터암 → 데스크 정면 (작업 위치)');
+    }
+  }
+
   const undoStack = [], redoStack = [];
   function snapshotLayout() {
     const poses = {};
@@ -3602,8 +3797,13 @@
         sofaColor: state.sofaColor, sofaArm: state.sofaArm, chairColor: state.chairColor,
         rugColor: state.rugColor, curtainColor: state.curtainColor,
         tableVariant: state.tableVariant,
-      }
+        armSofaMode: !!(interactById.monitor_arm && interactById.monitor_arm.open),
+      },
+      hiddenItems: Object.assign({}, state.hiddenItems),
     };
+  }
+  function autoSaveLayout() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotLayout())); } catch {}
   }
   function pushUndo() { undoStack.push(snapshotLayout()); if (undoStack.length > 40) undoStack.shift(); redoStack.length = 0; document.getElementById('btnUndo').disabled = false; }
   function applyLayoutSnapshot(snap) {
@@ -3616,27 +3816,29 @@
       if (snap.style.rugColor) setRugColor(snap.style.rugColor, true);
       if (snap.style.curtainColor) setCurtainColor(snap.style.curtainColor, true);
       if (snap.style.tableVariant) setTableVariant(snap.style.tableVariant, true);
+      if (snap.style.armSofaMode !== undefined) setMonitorArmPos(!!snap.style.armSofaMode, true);
     }
+    state.hiddenItems = (snap.hiddenItems && typeof snap.hiddenItems === 'object') ? Object.assign({}, snap.hiddenItems) : {};
     Object.keys(poses).forEach(id => { const f = FURNITURE[id]; if (!f || !poses[id] || poses[id].cx === undefined) return; f.cx = poses[id].cx; f.cz = poses[id].cz; f.rot = poses[id].rot; f.group.position.set(f.cx * MM, 0, f.cz * MM); f.group.rotation.y = THREE.MathUtils.degToRad(f.rot); });
-    updateGizmoAndAudit(toolMode === 'move');
+    applyVisibilityState();
     renderStyleUI();
   }
-  function undoLayout() { if (!undoStack.length) return; redoStack.push(snapshotLayout()); applyLayoutSnapshot(undoStack.pop()); document.getElementById('btnUndo').disabled = undoStack.length === 0; showToast('이전 배치로 되돌렸습니다 (Ctrl+Z)'); }
-  function redoLayout() { if (!redoStack.length) return; undoStack.push(snapshotLayout()); applyLayoutSnapshot(redoStack.pop()); document.getElementById('btnUndo').disabled = false; }
-  function saveLayout() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotLayout())); showToast('현재 커스텀 배치·컬러·러그·커튼·탁자를 저장했습니다'); } catch {} }
+  function undoLayout() { if (!undoStack.length) return; redoStack.push(snapshotLayout()); applyLayoutSnapshot(undoStack.pop()); autoSaveLayout(); document.getElementById('btnUndo').disabled = undoStack.length === 0; showToast('이전 배치로 되돌렸습니다 (Ctrl+Z)'); }
+  function redoLayout() { if (!redoStack.length) return; undoStack.push(snapshotLayout()); applyLayoutSnapshot(redoStack.pop()); autoSaveLayout(); document.getElementById('btnUndo').disabled = false; }
+  function saveLayout() { autoSaveLayout(); showToast('현재 커스텀 배치·컬러·숨김 설정을 저장했습니다'); }
   function resetLayout() {
     pushUndo();
     const poses = {};
     FURNITURE_SPECS.forEach(s => { poses[s.id] = { cx: s.cx, cz: s.cz, rot: s.rot }; });
     poses.table_hezro_misba = { cx: 2160, cz: 1850, rot: 0 };
-    ['mobo_lift_mode', 'dryer_curtain', 'curtain_main_win', 'curtain_small_win'].forEach(k => { if (interactById[k]) interactById[k].open = false; });
-    applyLayoutSnapshot({ poses, style: { sofaColor: 'green', sofaArm: 'south', chairColor: 'darkgreen', rugColor: 'deepgreen', curtainColor: 'deepgreen', tableVariant: 'misba_walnut' } });
+    ['mobo_lift_mode', 'dryer_curtain', 'curtain_main_win', 'curtain_small_win', 'monitor_arm'].forEach(k => { if (interactById[k]) interactById[k].open = false; });
+    applyLayoutSnapshot({ poses, style: Object.assign({}, DEFAULT_STYLE), hiddenItems: {} });
     renderDoorsList(); updateAllOpenBtn();
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
-    showToast('플랜 A v3 기본 배치·컬러로 초기화했습니다');
+    showToast('플랜 A v3 기본 배치·컬러·전체 표시로 초기화했습니다');
   }
 
-  // ---- REAL-TIME OFFICIAL COLOR & TABLE VARIANT CONTROLLERS ----
+  // ---- REAL-TIME OFFICIAL COLOR & TABLE VARIANT CONTROLLERS (AUTO-SAVED TO localStorage!) ----
   function setSofaArm(side, silent = false) {
     const isNorth = side === 'north';
     state.sofaArm = isNorth ? 'north' : 'south';
@@ -3644,13 +3846,11 @@
     if (baotArmNorth) baotArmNorth.visible = isNorth;
     if (baotPilKhaki && baotPilSand) {
       if (!isNorth) {
-        // South (Window side) armrest -> Khaki tucked in South L-corner, Sand on open North side
         baotPilKhaki.position.set(122 * MM, 545 * MM, 335 * MM);
         baotPilKhaki.rotation.set(-0.06, 0.42, -0.26);
         baotPilSand.position.set(148 * MM, 538 * MM, -245 * MM);
         baotPilSand.rotation.set(0.04, -0.18, -0.28);
       } else {
-        // North (Wardrobe side) armrest -> Khaki tucked in North L-corner, Sand on open South side
         baotPilKhaki.position.set(122 * MM, 545 * MM, -335 * MM);
         baotPilKhaki.rotation.set(0.06, -0.42, -0.26);
         baotPilSand.position.set(148 * MM, 538 * MM, 245 * MM);
@@ -3658,7 +3858,7 @@
       }
     }
     renderStyleUI();
-    if (!silent) showToast(`바오트 2P 팔걸이 → ${isNorth ? '우측 (옷장쪽)' : '좌측 (창가쪽)'}`);
+    if (!silent) { autoSaveLayout(); showToast(`바오트 2P 팔걸이 → ${isNorth ? '우측 (옷장쪽)' : '좌측 (창가쪽)'}`); }
   }
   function setSofaColor(id, silent = false) {
     const opt = BAOT_COLORS.find(c => c.id === id);
@@ -3670,7 +3870,7 @@
     const f = FURNITURE.sofa_baot_2p;
     if (f) f.spec.name = `바오트 오브 코듀로이 2P 소파 (${opt.label})`;
     renderStyleUI(); populateFurnitureList(); refreshInspectorHTML();
-    if (!silent) showToast(`바오트 2P 소파 → ${opt.label}`);
+    if (!silent) { autoSaveLayout(); showToast(`바오트 2P 소파 → ${opt.label} (자동 저장됨)`); }
   }
   function setChairColor(id, silent = false) {
     const opt = DUVEL_COLORS.find(c => c.id === id);
@@ -3682,7 +3882,7 @@
     const fc = FURNITURE.chair_duvel;
     if (fc) fc.spec.name = `에이비퍼니쳐 듀블 회전의자 (${opt.short})`;
     renderStyleUI(); populateFurnitureList(); refreshInspectorHTML();
-    if (!silent) showToast(`듀블 회전의자 → ${opt.short}`);
+    if (!silent) { autoSaveLayout(); showToast(`듀블 회전의자 → ${opt.short} (자동 저장됨)`); }
   }
   function setRugColor(id, silent = false) {
     const opt = RUG_COLORS.find(c => c.id === id);
@@ -3693,7 +3893,7 @@
     const fr = FURNITURE.rug_bybeam;
     if (fr) fr.spec.name = `바이빔 하운드투스 대형 러그 (${opt.short})`;
     renderStyleUI(); populateFurnitureList(); refreshInspectorHTML();
-    if (!silent) showToast(`거실 대형 러그 → ${opt.label}`);
+    if (!silent) { autoSaveLayout(); showToast(`거실 대형 러그 → ${opt.label} (자동 저장됨)`); }
   }
   function setCurtainColor(id, silent = false) {
     const opt = CURTAIN_COLORS.find(c => c.id === id);
@@ -3702,7 +3902,7 @@
     MAT.curtain.color.copy(srgbCol(opt.hex));
     if (MAT.curtain.userData.uSheenColor) MAT.curtain.userData.uSheenColor.value.copy(srgbCol(opt.sheen));
     renderStyleUI();
-    if (!silent) showToast(`암막 커튼 3곳 → ${opt.label}`);
+    if (!silent) { autoSaveLayout(); showToast(`암막 커튼 3곳 → ${opt.label} (자동 저장됨)`); }
   }
   function setTableVariant(variantId, silent = false) {
     const v = TABLE_VARIANTS[variantId];
@@ -3742,7 +3942,7 @@
       gapTag.el.textContent = isMobo ? `소파↔모보 ${gap}mm` : `소파↔미스바 ${gap}mm`;
     }
     renderStyleUI(); populateFurnitureList(); renderDoorsList(); updateGizmoAndAudit(toolMode === 'move'); refreshInspectorHTML();
-    if (!silent) showToast(`소파 앞 탁자 → ${v.shortLabel}`);
+    if (!silent) { autoSaveLayout(); showToast(`소파 앞 탁자 → ${v.shortLabel} (자동 저장됨)`); }
   }
   function selectMoboColor(col) {
     setTableVariant(`mobo_${state.moboSize}_${col === 'white' ? 'white' : 'black'}`);
@@ -3814,6 +4014,10 @@
       liftBtn.textContent = lifted ? '입식 H700 → 좌식 H380 (90° 변환)' : '좌식 H380 → 입식 H700 (90° 변환)';
       liftBtn.className = 'mini-btn ' + (lifted ? 'primary' : 'forest');
     }
+    const armSofa = !!(interactById.monitor_arm && interactById.monitor_arm.open);
+    const armLbl = document.getElementById('monitorArmLabel'); if (armLbl) armLbl.textContent = armSofa ? '소파 시청 (65cm)' : '데스크 정면';
+    const bAD = document.getElementById('btnArmDesk'); if (bAD) bAD.classList.toggle('active', !armSofa);
+    const bAS = document.getElementById('btnArmSofa'); if (bAS) bAS.classList.toggle('active', armSofa);
   }
   function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2200); }
   function setClampWalls(v) { clampWalls = !!v; }
@@ -3832,7 +4036,7 @@
     f.group.position.set(f.cx * MM, 0, f.cz * MM); f.group.rotation.y = THREE.MathUtils.degToRad(f.rot);
     updateGizmoAndAudit(true);
   }
-  function rotateSelected(deltaDeg) { if (!selectedFurnId || !FURNITURE[selectedFurnId]) return; const f = FURNITURE[selectedFurnId]; setFurniturePose(selectedFurnId, f.cx, f.cz, f.rot + deltaDeg, true); }
+  function rotateSelected(deltaDeg) { if (!selectedFurnId || !FURNITURE[selectedFurnId]) return; const f = FURNITURE[selectedFurnId]; setFurniturePose(selectedFurnId, f.cx, f.cz, f.rot + deltaDeg, true); autoSaveLayout(); }
 
   const camTarget = new THREE.Vector3(1.48, 0.25, -0.45), camGoalTarget = camTarget.clone();
   const camSph = new THREE.Spherical(), camGoalSph = new THREE.Spherical();
@@ -3963,7 +4167,8 @@
   canvas.addEventListener('pointerup', (e) => {
     canvas.classList.remove('dragging'); const wasMoved = dragMoved, prevState = pointerState;
     pointerState = null; dragFurnId = null;
-    if (wasMoved || prevState === 'dragFurn') return;
+    if (prevState === 'dragFurn') { autoSaveLayout(); return; }
+    if (wasMoved) return;
     setPointerNDC(e);
     if (toolMode === 'measure') { const hits = rayHitsVisible(rayMeshes); if (hits.length > 0) addMeasurePoint(hits[0].point); return; }
     const iHits = rayHitsVisible(interactMeshes);
@@ -3987,6 +4192,7 @@
       setTableVariant(`mobo_${state.moboSize}_${state.moboColor}`, true);
     }
     it.open = nextOpen;
+    if (id === 'monitor_arm') autoSaveLayout();
     renderDoorsList(); updateAllOpenBtn(); renderStyleUI();
   }
   function setAllInteractables(openVal) { INTERACTABLES.forEach(it => { it.open = !!openVal; }); renderDoorsList(); updateAllOpenBtn(); renderStyleUI(); }
@@ -4005,8 +4211,9 @@
     `).join('');
   }
   function selectFurniture(id, switchTab = true) {
+    if (id && isFurnHidden(id)) return;
     selectedFurnId = id; document.getElementById('moveControls').style.display = id ? 'flex' : 'none';
-    document.querySelectorAll('#furnitureList .item-row').forEach(r => r.classList.toggle('selected', r.dataset.id === id));
+    document.querySelectorAll('#furnitureList .item-row').forEach(r => r.classList.toggle('selected', r.dataset.id === id && r.dataset.vkey === id));
     if (switchTab && toolMode !== 'open') switchSideTab('inspect');
     updateGizmoAndAudit(toolMode === 'move');
   }
@@ -4027,12 +4234,26 @@
     `;
   }
   function populateFurnitureList() {
-    document.getElementById('furnitureList').innerHTML = FURNITURE_SPECS.map(s => `
-      <div class="item-row" data-id="${s.id}" onclick="selectFurniture('${s.id}', true)">
-        <div><div class="item-row-t">${s.name}</div><div class="item-row-s">${s.dims}</div></div>
-        <span class="pill">${s.zone.split(' ')[0]}</span>
-      </div>
-    `).join('');
+    const H = state.hiddenItems || {};
+    const visCnt = VIS_CATALOG.filter(v => !H[v.key]).length;
+    const badge = document.getElementById('visCountBadge');
+    if (badge) badge.textContent = `${visCnt}/${VIS_CATALOG.length}`;
+    const btnAll = document.getElementById('btnShowAllFurn');
+    if (btnAll) btnAll.textContent = visCnt < VIS_CATALOG.length ? `전체 표시 (+${VIS_CATALOG.length - visCnt})` : '전체 표시';
+    document.getElementById('furnitureList').innerHTML = VIS_CATALOG.map(v => {
+      const hidden = !!H[v.key];
+      const f = v.furnId ? FURNITURE[v.furnId] : null;
+      const dispName = (f && v.key === v.furnId) ? f.spec.name : v.name;
+      const selCls = (v.furnId && selectedFurnId === v.furnId && v.key === v.furnId) ? 'selected' : '';
+      const clickAttr = v.furnId ? `onclick="selectFurniture('${v.furnId}', true)"` : `onclick="toggleItemVisibility('${v.key}')"`;
+      return `
+        <div class="item-row ${selCls} ${hidden ? 'is-hidden' : ''}" data-id="${v.furnId || v.key}" data-vkey="${v.key}" ${clickAttr}>
+          <div style="min-width:0;"><div class="item-row-t">${dispName}</div><div class="item-row-s">${v.sub}</div></div>
+          <div class="item-row-actions">
+            <button class="vis-btn ${hidden ? 'off' : ''}" onclick="event.stopPropagation();toggleItemVisibility('${v.key}')" title="${dispName} ${hidden ? '표시' : '숨김'}">${hidden ? '숨김' : '표시'}</button>
+          </div>
+        </div>`;
+    }).join('');
   }
   function syncLightRig() {
     const on = state.evening;
@@ -4101,6 +4322,11 @@
     archMidHide.forEach(m => { m.visible = !isFloor; });
     westCutMeshes.forEach(m => { if (cutWest) m.visible = false; else if (!archHighHide.includes(m)) m.visible = true; });
     isoWestStub.visible = cutWest;
+    // Respect individual 1-click Curtain Show/Hide toggles!
+    const Hc = state.hiddenItems || {};
+    if (Hc.curtain_main) curtainMainMeshes.forEach(m => { m.visible = false; });
+    if (Hc.curtain_small_win) curtainSmallWinMeshes.forEach(m => { m.visible = false; });
+    if (Hc.curtain_small_door) curtainSmallDoorMeshes.forEach(m => { m.visible = false; });
 
     // 4. Real 3D Outdoor Sky & Distant Seoul Skyline (visible in interior eye-level views; clean studio diorama grid in elevated/cutaway/top views!)
     const showExterior = !isOrtho && !isLowCut && !elevated && curCamKey !== 'iso';
@@ -4108,15 +4334,15 @@
     gridHelper.visible = !showExterior;
 
     // 5. Volumetric Sun Shafts & Patches (aligned to punched window openings, dimmed/off when blackout curtains are closed or wall cutaway!)
-    const mainCurtOpen = !interactById.curtain_main_win || interactById.curtain_main_win.prog > 0.25;
-    const smallCurtOpen = !interactById.curtain_small_win || interactById.curtain_small_win.prog > 0.25;
+    const mainCurtOpen = !!Hc.curtain_main || !interactById.curtain_main_win || interactById.curtain_main_win.prog > 0.25;
+    const smallCurtOpen = !!Hc.curtain_small_win || !interactById.curtain_small_win || interactById.curtain_small_win.prog > 0.25;
     sunShaftMain.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
     sunShaftSmall.visible = !isLowCut && !isOrtho && smallCurtOpen && state.shaderPreset === 'cinematic';
     sunPatchMain.visible = !isOrtho && mainCurtOpen && state.shaderPreset !== 'raw';
     sunPatchSmall.visible = !isOrtho && smallCurtOpen && state.shaderPreset !== 'raw';
     dustPoints.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
     eveningHaloGroup.visible = state.shaderPreset !== 'raw';
-    liveMirrorMesh.visible = state.shaderPreset !== 'raw' && !isOrtho;
+    liveMirrorMesh.visible = state.shaderPreset !== 'raw' && !isOrtho && !Hc.parent_400_mirror;
 
     // 6. Glass Wall Mode (update both base & clipped wall material)
     [MAT.wall, archWallClippedMat].forEach(wm => {
@@ -4691,7 +4917,7 @@
     liveTagPool.forEach(t => { if (t.active) projectToOverlay(t.pos3, t.el); });
     if (clashTagEl.style.display !== 'none') projectToOverlay(clashPos3, clashTagEl);
     if (measureMid3D && measureTagEl.style.display !== 'none') projectToOverlay(measureMid3D, measureTagEl);
-    if (sightEl.style.display !== 'none') projectToOverlay(new THREE.Vector3(2.55, 1.08, 2.40), sightEl);
+    if (sightEl.style.display !== 'none') projectToOverlay(new THREE.Vector3(2.32, 1.02, 2.40), sightEl);
   }
   const clockStart = performance.now();
   function renderFrame() {
@@ -4731,6 +4957,7 @@
     saveLayout, resetLayout, clearMeasurement, switchSideTab,
     setSofaColor, setSofaArm, setChairColor, setRugColor, setCurtainColor,
     setTableVariant, selectMoboColor, setMoboSize,
+    setMonitorArmPos, toggleItemVisibility, showAllItems,
     exportLiveGLB,
     __QA_API__: {
       getAudit: () => latestAudit,
@@ -4738,6 +4965,9 @@
         sofaColor: state.sofaColor, sofaArm: state.sofaArm, chairColor: state.chairColor,
         rugColor: state.rugColor, curtainColor: state.curtainColor,
         tableVariant: state.tableVariant, moboSize: state.moboSize, moboColor: state.moboColor,
+        armSofaMode: !!(interactById.monitor_arm && interactById.monitor_arm.open),
+        hiddenItems: Object.assign({}, state.hiddenItems),
+        visCatalogCount: VIS_CATALOG.length,
         baotColors: BAOT_COLORS.map(c => c.id), duvelColors: DUVEL_COLORS.map(c => c.id),
         rugColors: RUG_COLORS.map(c => c.id), curtainColors: CURTAIN_COLORS.map(c => c.id),
         tableVariants: Object.keys(TABLE_VARIANTS), furnitureCount: Object.keys(FURNITURE).length,
@@ -4749,15 +4979,17 @@
         selectFurniture(id, true); setFurniturePose(id, cx, cz, rot, recordUndo);
         renderPipeline(); updateAllOverlays(); return latestAudit;
       },
-      setSceneState: ({ cam, customCam, mode, shader, wallMode, dims, evening, openIds, closeAll, selectId, tab, sofaColor, sofaArm, chairColor, rugColor, curtainColor, tableVariant }) => {
+      setSceneState: ({ cam, customCam, mode, shader, wallMode, dims, evening, openIds, closeAll, selectId, tab, sofaColor, sofaArm, chairColor, rugColor, curtainColor, tableVariant, hiddenItems, armSofaMode }) => {
         if (sofaColor) setSofaColor(sofaColor, true);
         if (sofaArm) setSofaArm(sofaArm, true);
         if (chairColor) setChairColor(chairColor, true);
         if (rugColor) setRugColor(rugColor, true);
         if (curtainColor) setCurtainColor(curtainColor, true);
         if (tableVariant) setTableVariant(tableVariant, true);
+        if (hiddenItems !== undefined) { state.hiddenItems = Object.assign({}, hiddenItems); applyVisibilityState(); }
         if (closeAll) INTERACTABLES.forEach(i => { i.open = false; });
         if (Array.isArray(openIds)) openIds.forEach(id => { if (interactById[id]) interactById[id].open = true; });
+        if (armSofaMode !== undefined && interactById.monitor_arm) interactById.monitor_arm.open = !!armSofaMode;
         renderDoorsList(); updateAllOpenBtn(); renderStyleUI();
         if (mode) setToolMode(mode);
         if (shader) setShaderPreset(shader);
