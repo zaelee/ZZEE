@@ -378,7 +378,7 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const PLAN_A_SYNC_VER = '2026-12-30-dyvlinge-mobo-v3';
+    const PLAN_A_SYNC_VER = '2026-12-30-ecosorano-v4';
     const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
     state.planASyncVer = PLAN_A_SYNC_VER;
     const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);
@@ -1439,7 +1439,7 @@
       ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
           <div class="wood-plan-copy">
             <strong>🪵 플랜 A 월넛/멀바우 최종 확정</strong>
-            <p>트루베 2000 세트 · 1600×600 책상 · 몬트디자인 보니타 Q · 눅텐 모보 1000 블랙 · IKEA 뒤블링에 블랙 · 패런트 202 · 룸앤홈 지아 · 리앤룸 2곳+데코지오 100% 암막</p>
+            <p>트루베 2000 세트 · 에코 소라노 원목 책상 · 몬트디자인 보니타 Q · 눅텐 모보 1000 블랙 · IKEA 뒤블링에 블랙 · 패런트 202 · 룸앤홈 지아 · 리앤룸 2곳+데코지오 100% 암막</p>
           </div>
           <div class="wood-plan-btns">
             <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">★ 플랜 A · 월넛/멀바우 확정</button>
@@ -1495,7 +1495,7 @@
     }
 
     const categoryOrder = [
-      { key: '생활가구', title: '생활가구 · 1600책상 · 트루베 1200+800상부 · 바오트 2P · 눅텐 모보 · 뒤블링에', sub: '플랜 A 확정 핵심 가구' },
+      { key: '생활가구', title: '생활가구 · 에코 소라노 원목 책상 · 트루베 2000 · 바오트 2P · 눅텐 모보 · 뒤블링에', sub: '플랜 A 확정 핵심 가구' },
       { key: '가전·화면', title: '화면·데스크 암 · 노스바유 NB F100A 65cm 롱 모니터암', sub: 'B1 우측뒤(X=158) 장착 · 소파·책상 2-모드 확정' },
       { key: '드레스룸', title: '드레스룸 · 패런트 202 거울장 · 룸앤홈 지아 스텐 행거', sub: '큰방 윗벽 284.6cm 확정 · 외투+빨래건조 2-in-1' },
       { key: '침실', title: '침실 · 몬트디자인 보니타 Q · 에이스 CA LQ · 패브릭', sub: '작은방 가로 216×150 LED헤드 + 3칸 서랍 확정' },
@@ -2742,17 +2742,20 @@
           ${
             hasThumbOpts
               ? `<div class="modal-block">
-                  <strong class="blk-label">원목 톤 / 후보 직접 비교 (${item.options.length}종 · 클릭 시 즉시 전환)</strong>
+                  <strong class="blk-label">확정 옵션 · 보조 대안 비교 (${item.options.length}종 · 클릭 시 즉시 전환)</strong>
                   <div class="opt-thumb-grid">
                     ${item.options
                       .map((o) => {
                         const oImg = o.imageUrl || item.imageUrl || '';
                         const oStore = o.preferredStore || item.purchaseChannel || '';
+                        const isDefaultOpt = o.id === (item.defaultOption || item.options[0]?.id);
                         const oBadge = item.planGroup === 'planB'
                           ? '✨ 이사 플랜 B'
                           : o.theme === 'muji'
                             ? '☀️ 플랜 B · 밝은 나무'
-                            : '🌙 플랜 A · 기존';
+                            : isDefaultOpt
+                              ? '★ 플랜 A 확정'
+                              : '보조 대안';
                         const oShip = o.shippingMin === 0 && o.shippingMax === 0 ? '무료배송' : `배송 +${compactKrw(o.shippingMin || 0)}`;
                         return `<button type="button" class="opt-thumb-card${o.id === opt.id ? ' is-active' : ''}${o.theme === 'muji' ? ' is-muji' : ''}" data-pick-moving-opt="${esc(item.id)}" data-pick-opt-id="${esc(o.id)}">
                           ${oImg ? `<img src="${esc(oImg)}" alt="${esc(o.cardLabel || o.name)}" loading="lazy" />` : '<div class="opt-thumb-empty"></div>'}

@@ -6,7 +6,7 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-30",
-    "priceAsOf": "2026-12-30 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 눅텐 모보 1000 블랙 129,000원 무배 · IKEA 뒤블링에 블랙 258,000원[⚠️ 단종예정/품절] · 리앤룸 2곳+데코지오 침대 100% 암막 137,000원 · 노엘리안 9개+창안애 봉·링 올블랙 하드웨어 98,100원 · 수프로 월넛 스위치 포함 · 총 2,958,350원) / 이사 선택 5종 (379,170원)",
+    "priceAsOf": "2026-12-30 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · 에코 소라노 엔틱 월넛 원목 책상 155,000원 무배 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 눅텐 모보 1000 블랙 129,000원 무배 · IKEA 뒤블링에 블랙 258,000원[⚠️ 단종예정/품절] · 리앤룸 2곳+데코지오 침대 100% 암막 137,000원 · 노엘리안 9개+창안애 봉·링 올블랙 하드웨어 98,100원 · 수프로 월넛 스위치 포함 · 총 3,033,390원) / 이사 선택 5종 (379,170원)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -183,20 +183,71 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "allso-workit-1200-walnut",
         "category": "생활가구",
-        "label": "★ 1600×600 브라운 멀바우/월넛 메인 책상 (하부 미닉스 · B1 모니터암 확정)",
+        "label": "★ 에코 소라노 엔틱 월넛 원목 책상 (1600×500 · 쿠팡 로켓 확정)",
         "kind": "cart",
         "selected": true,
         "confirmed": true,
         "options": [
           {
+            "id": "eco-sorano-1600x500",
+            "cardLabel": "★ 에코 소라노 엔틱 월넛 원목 (1600×500)",
+            "name": "에코 소라노 엔틱 월넛 원목 책상 (1600×500×750mm · 월넛 RF-HD630N)",
+            "priceMin": 155000,
+            "priceMax": 155000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-30",
+            "priceNote": "쿠팡 8966056823 라이브 검증(2026-12-30): 월넛 RF-HD630N 160×50×75 실판매가 155,000원(정가 208,000원 · 25% 할인) + 쿠팡 로켓 무료배송 0원 = 총 155,000원 (리뷰 258 · 30일 무료반품 · 정상 판매 중).",
+            "dimensions": "W1600 × D500 × H750mm · 천연 원목(엔틱 월넛 RF-HD630N) · 하부 에이프런 666mm(미닉스 H631 +35mm 여유)",
+            "deliveryTime": "쿠팡 로켓 무료배송 1~2일 (내일 도착)",
+            "unattendedDelivery": "문앞 수령 가능 (로켓 무료배송 · 30일 무료반품)",
+            "unattendedType": "parcel",
+            "preferredStore": "쿠팡",
+            "preferredUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+            "buyUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+            "buyLinkLabel": "쿠팡 에코 소라노 원목 1600",
+            "imageUrl": "./assets/moving/planA_desk_sorano_1600.jpg",
+            "imageSourceUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+            "imageLabel": "쿠팡 에코 소라노 엔틱 월넛 원목 책상 공식 이미지",
+            "imageExact": true,
+            "checks": [
+              "✅ 플랜 A 단독 확정 · 3D 뷰어 반영 실물 원목 모델(라운드 베벨 엔틱 월넛 상판 + 원목 테이퍼드 다리)!",
+              "✅ 하부 에이프런 내경 666mm로 미닉스 건조기(H631) +35mm 여유 · 깊이 500mm로 미닉스(D418) +82mm 수용.",
+              "✅ 쿠팡 로켓 무료배송 155,000원(도서산간 추가비 없음 · 30일 무료반품 · 리뷰 258)."
+            ],
+            "links": [
+              {
+                "label": "쿠팡 에코 소라노 엔틱 월넛 원목 1600×500 (155,000원 로켓무배)",
+                "url": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "쿠팡 로켓배송 / 프레스티지네스트",
+                "url": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
+                "price": 155000,
+                "shipping": 0,
+                "delivered": 155000,
+                "verified": true,
+                "statusLabel": "2026-12-30 라이브 확인 · 쿠팡 로켓무배",
+                "checkedAt": "2026-12-30",
+                "conditions": "월넛 RF-HD630N · 160×50×75 · 무료배송 · 30일 무료반품."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "로켓 1~2일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
             "id": "bono-merbau-1600x600",
-            "name": "★ 보노 / 이반 멀바우 1600×600 브라운 책상 (하부 ~700mm 미닉스 +69mm 여유 · 무배 · 패런트 톤매칭 1위)",
+            "cardLabel": "[보조 대안] 보노 멀바우 1600×600 브라운 책상",
+            "name": "[보조 대안] 보노 멀바우 1600×600 브라운 책상 (가성비 · 하부 ~700mm · 무배)",
             "priceMin": 79960,
-            "priceMax": 127900,
+            "priceMax": 79960,
             "shippingMin": 0,
             "shippingMax": 0,
             "priceCheckedAt": "2026-12-28",
-            "priceNote": "쿠팡 로켓 79,960원 무료배송 (국산 이반 1600×600 멀바우 대안 127,900원 무배).",
+            "priceNote": "쿠팡 로켓 79,960원 무료배송 (가성비·깊이 D600 필요 시 보조 대안).",
             "dimensions": "W1600 × D600 × H735mm (슬림 프레임 하부 내경 ~700mm · 미닉스 H631 대비 +69mm 열배출 여유)",
             "deliveryTime": "쿠팡 로켓 1~2일",
             "unattendedDelivery": "문앞 수령 가능",
@@ -208,9 +259,8 @@ window.ZZEE_HOME_DATA = {
             "imageUrl": "./assets/moving/planA_desk_merbau_1600.jpg",
             "imageExact": true,
             "checks": [
-              "잉글랜더 패런트 멀바우 옷장·몬트디자인 보니타 올월넛과 따뜻한 브라운 우드 톤 일체감 1위.",
-              "하부 내경 ~700mm로 미닉스 건조기(H631mm) 진입 + 상부 열방출 여유 +69mm 확보.",
-              "책상 우측 뒤 모서리(B1 · X=158)에 노스바유 NB F100A(65cm) 무간섭 장착 → 맥북 작업(X=95~106) + 바오트 2P 소파 시청(1.44~1.69m) 완벽!"
+              "깊이 600mm 및 최저가(79,960원 무배)가 필요할 때 참고하는 보조 대안(확정: 에코 소라노 엔틱 월넛 원목).",
+              "하부 내경 ~700mm로 미닉스 건조기(H631mm) 진입 + 상부 열방출 여유 +69mm 확보."
             ],
             "links": [
               {
@@ -226,7 +276,7 @@ window.ZZEE_HOME_DATA = {
                 "shipping": 0,
                 "delivered": 79960,
                 "verified": true,
-                "statusLabel": "2026-12-28 라이브 확인 · 로켓무배",
+                "statusLabel": "2026-12-28 라이브 확인 · 보조 대안",
                 "checkedAt": "2026-12-28",
                 "conditions": "무료배송 · 멀바우 1600×600 옵션."
               }
@@ -237,13 +287,14 @@ window.ZZEE_HOME_DATA = {
           },
           {
             "id": "sodam-classico-1600x600",
-            "name": "[상위 · 에이프런 0 · 하부 710mm 최강] 소담갤러리 국내제작 클래시코 1600×600 · 아뜰리에오크 (E0 22T · ★4.9)",
+            "cardLabel": "[보조 대안] 소담갤러리 클래시코 1600×600",
+            "name": "[보조 대안] 소담갤러리 국내제작 클래시코 1600×600 · 아뜰리에오크 (E0 22T · 에이프런 0)",
             "priceMin": 154000,
             "priceMax": 154000,
             "shippingMin": 27500,
             "shippingMax": 27500,
             "priceCheckedAt": "2026-12-28",
-            "priceNote": "오늘의집 라이브 검증(2026-12-28): 154,000원 + 착불 27,500원 = 181,500원 (리뷰 429).",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 154,000원 + 착불 27,500원 = 181,500원 (리뷰 429 · 보조 대안).",
             "dimensions": "W1600 × D600 × H740mm (E0 22T · 상판 밑 에이프런 0mm → 하부 내경 710mm +79mm!)",
             "deliveryTime": "업체직접배송 약 1~2주",
             "unattendedDelivery": "해피콜 협의",
@@ -255,8 +306,8 @@ window.ZZEE_HOME_DATA = {
             "imageUrl": "./assets/moving/planA_desk_sodam_1600.jpg",
             "imageExact": true,
             "checks": [
-              "상판 밑 가로 에이프런이 없어 모니터암 C-클램프 100% 직결 + 미닉스 열기 배출 공간 최강(+79mm).",
-              "철제다리 없는 깔끔한 우드 판다리 디자인."
+              "에이프런 없는 D600 국내제작 우드 판다리 보조 대안(확정: 에코 소라노 엔틱 월넛 원목).",
+              "상판 밑 가로 에이프런이 없어 모니터암 C-클램프 직결 및 하부 710mm 확보."
             ],
             "links": [
               {
@@ -272,7 +323,7 @@ window.ZZEE_HOME_DATA = {
                 "shipping": 27500,
                 "delivered": 181500,
                 "verified": true,
-                "statusLabel": "2026-12-28 라이브 확인 · ★4.9",
+                "statusLabel": "2026-12-28 라이브 확인 · 보조 대안",
                 "checkedAt": "2026-12-28",
                 "conditions": "국내제작 · 착불 27,500원."
               }
@@ -280,66 +331,21 @@ window.ZZEE_HOME_DATA = {
             "timingShort": "2주 전",
             "delivShort": "1~2주",
             "unattShort": "해피콜 협의"
-          },
-          {
-            "id": "eco-sorano-1600x500",
-            "name": "[참고 · 원목 감성 · D500 주의] 쿠팡 에코 소라노 엔틱 월넛 원목 1600×500×750mm",
-            "priceMin": 135000,
-            "priceMax": 135000,
-            "shippingMin": 20000,
-            "shippingMax": 20000,
-            "priceCheckedAt": "2026-12-28",
-            "priceNote": "쿠팡 8966056823 라이브 검증(2026-12-28): 135,000원 + 착불 20,000원 = 155,000원.",
-            "dimensions": "W1600 × D500 × H750mm (하부 내경 ~670mm · D500 얕음 & H750 높음 주의)",
-            "deliveryTime": "화물배송 약 1주",
-            "unattendedDelivery": "해피콜 협의",
-            "unattendedType": "call",
-            "preferredStore": "쿠팡",
-            "preferredUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
-            "buyUrl": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
-            "buyLinkLabel": "쿠팡 에코 소라노 1600",
-            "imageUrl": "./assets/moving/planA_desk_sorano_1600.jpg",
-            "imageExact": true,
-            "checks": [
-              "엔틱 월넛 원목 감성은 뛰어나나 D500 얕은 깊이 + 6cm 원목 에이프런(모니터암 클램프 체크) 감안 필요."
-            ],
-            "links": [
-              {
-                "label": "쿠팡 에코 소라노 엔틱 월넛 1600 (135,000+착불 2만)",
-                "url": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305"
-              }
-            ],
-            "offers": [
-              {
-                "seller": "쿠팡",
-                "url": "https://www.coupang.com/vp/products/8966056823?itemId=26238920195&vendorItemId=93203310305",
-                "price": 135000,
-                "shipping": 20000,
-                "delivered": 155000,
-                "verified": true,
-                "statusLabel": "2026-12-28 라이브 확인",
-                "checkedAt": "2026-12-28",
-                "conditions": "1600×500×750 + 착불 2만."
-              }
-            ],
-            "timingShort": "1주 전",
-            "delivShort": "5~7일",
-            "unattShort": "해피콜 협의"
           }
         ],
-        "defaultOption": "bono-merbau-1600x600",
-        "notes": "플랜 A 확정 · 큰방 아랫벽 좌측(X=2~162cm · 뒤 10~12cm 띄움)에 배치! 하부 내경 ~700mm에 미닉스 건조기(H631)가 여유 있게 들어가고, 책상 우측 뒤 모서리(B1 · X=158)에 노스바유 NB F100A(65cm) 클램프를 장착해 작업↔소파 2-모드로 스윙!",
+        "defaultOption": "eco-sorano-1600x500",
+        "notes": "플랜 A 단독 확정 · 쿠팡 에코 소라노 엔틱 월넛 원목 책상(1600×500×750mm · 월넛 RF-HD630N · 155,000원 쿠팡 로켓 무료배송)! 3D 플랜 A v3 반영 실물 원목 모델로 큰방 아랫벽 좌측 배치, 하부 내경 666mm에 미닉스 건조기(H631) 수납 및 노스바유 NB F100A(65cm) 스윙 운용.",
         "budgetRole": "main",
-        "purchaseChannel": "오늘의집",
-        "deliveryTime": "업체직접배송 약 1~2주 (12/23 기준 1/5(화) 이내 예정 · DIY 자가조립)",
-        "unattendedDelivery": "DIY 박스 배송 · 해피콜 시 문앞/부재중 수령 협의 가능",
-        "unattendedType": "call",
+        "purchaseChannel": "쿠팡",
+        "deliveryTime": "쿠팡 로켓 무료배송 1~2일 (내일 도착)",
+        "unattendedDelivery": "문앞 수령 가능 (로켓 무료배송 · 30일 무료반품)",
+        "unattendedType": "parcel",
         "orderTiming": "d7",
-        "orderTimingLabel": "입주 전 수령 시 1/2~1/5 주문 (또는 1/8~이사 후 주문)",
+        "orderTimingLabel": "입주 3~7일 전 주문",
         "purchaseWave": "wave1",
-        "timingShort": "1~2주 전",
-        "delivShort": "1~2주(1/5예정)",
-        "unattShort": "DIY 자가조립",
+        "timingShort": "3일 전",
+        "delivShort": "로켓 1~2일",
+        "unattShort": "문앞 수령 O",
         "boardTab": "interior"
       },
       {
@@ -5034,7 +5040,7 @@ window.ZZEE_HOME_DATA = {
       "planA": {
         "label": "★ 플랜 A 최종 확정 (보니타 Q · 패런트 202 · 룸앤홈 지아 · 바오트 2P · 눅텐 모보 · 뒤블링에 · 트루베 2000 · NB F100A)",
         "shortLabel": "★ 플랜 A 최종 확정",
-        "summary": "작은방(240×210) 몬트디자인 보니타 Q 올월넛(216×150 · LED 수납헤드+3칸 서랍) + 침대 100% 암막 핀형 반창커튼(데코지오 160cm · 발치 22cm) + 32mm 양면암막 문커튼 · 큰방(375×350) 윗벽 패런트 202 거울장 + 룸앤홈 지아 스텐 파티션 행거(빨래건조 겸용), 우측벽 바오트 2P + 눅텐 모보 2in1 1000 블랙 + 큰 러그 170×230 + IKEA 뒤블링에 블랙, 아랫벽 1600×600 브라운 책상·하부 미닉스·B1 NB F100A(65cm) + 트루베 감각 2000 세트(창문 0mm) · 주방 매트릭 트롤리.",
+        "summary": "작은방(240×210) 몬트디자인 보니타 Q 올월넛(216×150 · LED 수납헤드+3칸 서랍) + 침대 100% 암막 핀형 반창커튼(데코지오 160cm · 발치 22cm) + 32mm 양면암막 문커튼 · 큰방(375×350) 윗벽 패런트 202 거울장 + 룸앤홈 지아 스텐 파티션 행거(빨래건조 겸용), 우측벽 바오트 2P + 눅텐 모보 2in1 1000 블랙 + 큰 러그 170×230 + IKEA 뒤블링에 블랙, 아랫벽 에코 소라노 엔틱 월넛 원목 책상(1600×500)·하부 미닉스·NB F100A(65cm) + 트루베 감각 2000 세트(창문 0mm) · 주방 매트릭 트롤리.",
         "floorplanUrl": "./real-floorplan-layout.html?preset=planA",
         "enableIds": [
           "planb-walnut-wide-wardrobe",
@@ -5055,8 +5061,8 @@ window.ZZEE_HOME_DATA = {
             "desc": "바오트 2인용(160×100 · 딥그린) + 눅텐 모보 2in1 스틸 테이블(100×68 · 블랙 · 좌식 H380↔입식 H700) + IKEA 뒤블링에 셸링에 블랙(63×75 · 단품) + 바이빔 대형 러그(170×230 · 포레스트그린) 배치."
           },
           {
-            "title": "아랫벽 1600 책상·B1 NB F100A + 트루베 감각 2000",
-            "desc": "좌측 1600×600 브라운 책상 하부 미닉스 + 우측뒤(B1 · X=158) 노스바유 F100A(65cm · 소파 시청 1.44~1.69m) + 우측 트루베 감각 1200 하부 + 800 상하부 장식장(창문 가림 0mm!)."
+            "title": "아랫벽 에코 소라노 원목 책상·NB F100A + 트루베 감각 2000",
+            "desc": "좌측 에코 소라노 엔틱 월넛 원목 1600×500 책상(하부 에이프런 666mm · 미닉스 H631 수납) + 노스바유 F100A(65cm · 소파 시청) + 우측 트루베 감각 1200 하부 + 800 상하부 장식장(창문 가림 0mm!)."
           }
         ]
       }
