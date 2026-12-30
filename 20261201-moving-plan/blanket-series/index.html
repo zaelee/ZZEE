@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>플랜 A v3 · 톤온톤·여린 워시드 소파 블랭킷 &amp; 무릎담요 50선 (실색상 201옵션)</title>
+<style>
+  :root {
+    --bg: #F3F2EE;
+    --surface: #FFFFFF;
+    --surface-2: #EAE8E1;
+    --surface-3: #F8F7F4;
+    --ink: #1C1B18;
+    --ink-2: #57534E;
+    --ink-3: #78716C;
+    --accent: #2D4A3E;
+    --accent-soft: #E4ECE8;
+    --warm: #8A5A3B;
+    --warm-soft: #F3EAE2;
+    --hairline: rgba(28, 27, 24, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 20px 72px;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .surface { background: var(--surface); border-radius: var(--radius-lg); padding: 28px 32px; }
+  .eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--surface-2); color: var(--ink-2); white-space: nowrap;
+  }
+  .pill-dark { background: #262522; color: #FAF9F6; }
+  .pill-accent { background: var(--accent-soft); color: var(--accent); }
+  .pill-warm { background: var(--warm-soft); color: var(--warm); }
+  h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.26; margin-bottom: 8px; }
+  .lead { font-size: 14.5px; color: var(--ink-2); max-width: 920px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .kpi { background: var(--bg); border-radius: var(--radius-md); padding: 16px 18px; }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; color: var(--ink); }
+  .kpi-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.025em; }
+  .section-sub { font-size: 13px; color: var(--ink-3); }
+  .picks-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .pick-mini {
+    background: var(--bg); border-radius: var(--radius-md); overflow: hidden;
+    text-decoration: none; color: inherit; display: flex; flex-direction: column;
+    transition: transform .16s ease;
+  }
+  .pick-mini:hover { transform: translateY(-2px); }
+  .pick-mini img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--surface-2); }
+  .pick-mini-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .pick-mini-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .pick-mini-price { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+  .pick-mini-kind { font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+  .pick-mini-kind.kind-lap { color: var(--warm); }
+  .pick-mini-title {
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pick-mini-pal { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .controls {
+    position: sticky; top: 12px; z-index: 20;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg); padding: 18px 22px;
+    box-shadow: 0 8px 28px rgba(28, 27, 24, 0.06);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctrl-group-label { font-size: 11.5px; font-weight: 800; color: var(--ink-3); margin-right: 4px; min-width: 52px; }
+  .fbtn {
+    border: none; background: var(--bg); color: var(--ink-2);
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: background .15s, color .15s;
+  }
+  .fbtn:hover { background: var(--surface-2); color: var(--ink); }
+  .fbtn.active { background: var(--accent); color: #FFFFFF; }
+  .fbtn.warm-active { background: var(--warm); color: #FFFFFF; }
+  .search-wrap { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .search-input, .sort-select {
+    font-family: inherit; font-size: 13px; padding: 7px 13px; border-radius: 10px;
+    border: 1.5px solid #9A958C; background: #FFFFFF; color: var(--ink); outline: none;
+  }
+  .search-input:focus, .sort-select:focus { border-color: var(--accent); }
+  .search-input { width: 220px; }
+  .status-line {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--ink-2); padding-top: 8px;
+    border-top: 1px solid var(--hairline); flex-wrap: wrap; gap: 10px;
+  }
+  .copy-fav-btn {
+    border: none; background: var(--warm-soft); color: var(--warm);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .copy-fav-btn:hover { background: #E9D9CA; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius-lg); overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(28, 27, 24, 0.07); }
+  .thumb-box { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
+  .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .15s ease; }
+  .badge-tl { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; max-width: calc(100% - 54px); }
+  .img-pill { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; backdrop-filter: blur(8px); }
+  .img-pill-src { background: rgba(28, 27, 24, 0.78); color: #FFF; }
+  .img-pill-tone { background: rgba(45, 74, 62, 0.9); color: #FFF; }
+  .img-pill-faded { background: rgba(59, 78, 99, 0.9); color: #FFF; }
+  .img-pill-lap { background: rgba(138, 90, 59, 0.92); color: #FFF; }
+  .img-pill-col { background: rgba(255, 255, 255, 0.92); color: #1C1B18; }
+  .fav-btn {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: rgba(255, 255, 255, 0.92); color: #9A958C; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .fav-btn.is-fav { color: #C2410C; background: #FFF7ED; }
+  .card-body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .price { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+  .size-tag {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--bg); color: var(--ink-2); white-space: nowrap;
+  }
+  .size-tag.is-lap { background: var(--warm-soft); color: var(--warm); }
+  .card-title {
+    font-size: 13.8px; font-weight: 700; line-height: 1.38; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  /* Color Swatch Selector Block */
+  .color-panel {
+    background: var(--surface-3);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .color-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .color-active-name {
+    font-weight: 800;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .color-hint {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .swatch-btn {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(28, 27, 24, 0.16);
+    cursor: pointer;
+    padding: 0;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .swatch-btn:hover { transform: scale(1.12); }
+  .swatch-btn.active {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--accent);
+    transform: scale(1.08);
+  }
+  .swatch-btn.has-img::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 1.5px solid #FFFFFF;
+  }
+  .swatch-btn.sold-out {
+    opacity: 0.42;
+  }
+  .swatch-btn.sold-out::before {
+    content: '';
+    position: absolute;
+    left: -1px; right: -1px; top: 50%;
+    height: 2px;
+    background: #DC2626;
+    transform: rotate(-45deg);
+  }
+  .color-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .cchip {
+    border: none;
+    background: #FFFFFF;
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cchip.active { background: var(--accent); color: #FFFFFF; }
+  .cchip.sold-out { text-decoration: line-through; opacity: 0.55; }
+  .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mini-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .note { font-size: 12px; color: var(--ink-2); line-height: 1.46; flex: 1; }
+  .buy-link {
+    margin-top: 4px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg); color: var(--ink);
+    text-decoration: none; font-size: 12.5px; font-weight: 800; transition: background .15s, color .15s;
+  }
+  .buy-link:hover { background: var(--accent); color: #FFF; }
+
+  .footer {
+    background: var(--surface); border-radius: var(--radius-lg); padding: 20px 26px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--ink-2);
+  }
+  .footer a {
+    color: var(--accent); font-weight: 700; text-decoration: none;
+    padding: 6px 12px; border-radius: 999px; background: var(--accent-soft);
+  }
+  .empty { grid-column: 1 / -1; background: var(--surface); border-radius: var(--radius-lg); padding: 48px 24px; text-align: center; color: var(--ink-3); font-size: 14.5px; }
+
+  @media (max-width: 1120px) { .grid { grid-template-columns: repeat(3, 1fr); } .picks-row { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } .kpi-grid { grid-template-columns: repeat(2, 1fr); } .picks-row { grid-template-columns: repeat(2, 1fr); } .search-wrap { margin-left: 0; width: 100%; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+  .series-nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px;
+  }
+  .series-nav-left, .series-nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .snav-link {
+    text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 13px;
+    border-radius: 999px; background: #F3F2EE; color: #57534E; transition: background .15s, color .15s;
+  }
+  .snav-link:hover { background: #EAE8E1; color: #1C1B18; }
+  .snav-link.is-active { background: #2D4A3E; color: #FFFFFF; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="series-nav" aria-label="블랭킷 시리즈 이동">
+    <div class="series-nav-left">
+      <a class="snav-link" href="../index.html#interior">← 인테리어 인벤토리</a>
+    </div>
+    <div class="series-nav-tabs">
+      <a class="snav-link is-active" href="./index.html">톤온톤·여린패턴·무릎담요 50선 (201색상)</a>
+      <a class="snav-link " href="./boho-pattern-60.html">저채도 보헤미안·빈티지 패턴 60선</a>
+      <a class="snav-link" href="../planA-v3-3d-viewer.html">플랜 A 3D 뷰어 ↗</a>
+    </div>
+  </nav>
+
+  <section class="surface">
+    <div class="eyebrow-row">
+      <span class="pill pill-dark">실판매 색상 201옵션 · 실사진 147장 클릭 전환</span>
+      <span class="pill pill-accent">소파 톤온톤 (14) · 여린 워시드 (12)</span>
+      <span class="pill pill-warm">작은 무릎담요 70×100~100×150cm (24)</span>
+      <span class="pill">다색 상품 36종 전수 스와치 탑재</span>
+    </div>
+    <h1>톤온톤·여린 워시드 소파 블랭킷 &amp; 작은 무릎담요 50선 (색상 선택지 완비)</h1>
+    <p class="lead">각 카드의 <strong>색상 동그라미·칩을 클릭하면 해당 색상의 실물 사진과 가격(옵션가 상이 시)·품절 여부가 즉시 전환</strong>됩니다. 초록 점(●)이 붙은 스와치는 옵션별 단독 실사진이 확보된 색상입니다.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">총 색상 선택지 (다색 36종)</div>
+        <div class="kpi-val">201옵션</div>
+        <div class="kpi-sub">실사진 즉시 전환 147장 · 품절 표시 포함</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">소파용 (톤온톤 14 · 여린패턴 12)</div>
+        <div class="kpi-val">26종</div>
+        <div class="kpi-sub">120×170~210×310cm · 최저 ₩14,600 / 평균 ₩26,570</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">작은 무릎담요 (1인 체어·책상)</div>
+        <div class="kpi-val">24종</div>
+        <div class="kpi-sub">70×100~100×150cm · 최저 ₩7,300 / 평균 ₩15,096</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">채널 분포</div>
+        <div class="kpi-val">국내 30 · 알리 20</div>
+        <div class="kpi-sub">오늘의집 22 · 네이버 5 · 쿠팡 3 · 알리 20</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface">
+    <div class="section-head">
+      <div>
+        <h2>플랜 A v3 베스트 조합 TOP 10 (소파·의자·무릎담요)</h2>
+        <div class="section-sub">딥그린 암막커튼 · 바오트 1팔걸이 소파 · 듀블 회전의자 · 월넛/블랙/스텐 조합 추천 픽</div>
+      </div>
+      <span class="pill pill-accent">아래 카드에서 각 상품의 전체 색상 옵션 클릭 비교</span>
+    </div>
+    <div class="picks-row"><a class="pick-mini" href="https://ko.aliexpress.com/item/1005008932793372.html" target="_blank" rel="noopener">
+  <img src="img_sofa/sofa_06.jpg" alt="더스티 올리브그린 미세 헤링본 셔닐 프린지 소파 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩15,250</span>
+      <span class="pick-mini-kind ">소파용 · 6색</span>
+    </div>
+    <div class="pick-mini-title">더스티 올리브그린 미세 헤링본 셔닐 프린지 소파 블랭킷</div>
+    <div class="pick-mini-pal">180×180cm (180×230 / 180×300 옵션) · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://store.ohou.se/goods/2837781" target="_blank" rel="noopener">
+  <img src="img_sofa/sofa_11.jpg" alt="이케아 발크라싱(VALLKRASSING) 그레이그린 2중직 와플 프린지 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩32,300</span>
+      <span class="pick-mini-kind ">소파용 · 1색</span>
+    </div>
+    <div class="pick-mini-title">이케아 발크라싱(VALLKRASSING) 그레이그린 2중직 와플 프린지 블랭킷</div>
+    <div class="pick-mini-pal">150×200cm · 오늘의집</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005012997921013.html" target="_blank" rel="noopener">
+  <img src="img_sofa/sofa_03.jpg" alt="딥 모카 브라운 순면 4겹 와플 무슬린 프린지 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩21,942</span>
+      <span class="pick-mini-kind ">소파용 · 6색</span>
+    </div>
+    <div class="pick-mini-title">딥 모카 브라운 순면 4겹 와플 무슬린 프린지 블랭킷</div>
+    <div class="pick-mini-pal">130×170cm (200×230 옵션) · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005012185278482.html" target="_blank" rel="noopener">
+  <img src="img_sofa/sofa_01.jpg" alt="[기준 A] 머드브라운·토프·차콜 헤링본 쉐브론 직조 프린지 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩24,850</span>
+      <span class="pick-mini-kind ">소파용 · 3색</span>
+    </div>
+    <div class="pick-mini-title">[기준 A] 머드브라운·토프·차콜 헤링본 쉐브론 직조 프린지 블랭킷</div>
+    <div class="pick-mini-pal">130×180cm (130×240 옵션) · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005002305515318.html" target="_blank" rel="noopener">
+  <img src="img_sofa/sofa_15.jpg" alt="[기준 B] 워시드 샌드·연슬레이트 킬림 양면 자카드 사방 프린지 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩29,500</span>
+      <span class="pick-mini-kind ">소파용 · 1색</span>
+    </div>
+    <div class="pick-mini-title">[기준 B] 워시드 샌드·연슬레이트 킬림 양면 자카드 사방 프린지 블랭킷</div>
+    <div class="pick-mini-pal">150×200cm (100×160 옵션 18,950원 · 200×230 옵션) · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005002850695416.html" target="_blank" rel="noopener">
+  <img src="img_sofa/sofa_19.jpg" alt="워시드 세이지오트밀·연차콜 물 빠진 만다라 코튼 자카드 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩36,500</span>
+      <span class="pick-mini-kind ">소파용 · 2색</span>
+    </div>
+    <div class="pick-mini-title">워시드 세이지오트밀·연차콜 물 빠진 만다라 코튼 자카드 블랭킷</div>
+    <div class="pick-mini-pal">150×200cm (200×230 옵션) · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005013172599263.html" target="_blank" rel="noopener">
+  <img src="img_lap/lap_13.jpg" alt="올리브그린 100% 순면 4겹 와플 거즈 프린지 무릎 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩19,050</span>
+      <span class="pick-mini-kind kind-lap">무릎담요 · 10색</span>
+    </div>
+    <div class="pick-mini-title">올리브그린 100% 순면 4겹 와플 거즈 프린지 무릎 블랭킷</div>
+    <div class="pick-mini-pal">100×150cm · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005009788513161.html" target="_blank" rel="noopener">
+  <img src="img_lap/lap_10.jpg" alt="차콜·토프 100% 순면 기하학 와플 니트 무릎 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩9,972</span>
+      <span class="pick-mini-kind kind-lap">무릎담요 · 6색</span>
+    </div>
+    <div class="pick-mini-title">차콜·토프 100% 순면 기하학 와플 니트 무릎 블랭킷</div>
+    <div class="pick-mini-pal">100×150cm · 알리익스프레스</div>
+  </div>
+</a><a class="pick-mini" href="https://store.ohou.se/goods/117518" target="_blank" rel="noopener">
+  <img src="img_lap/lap_02.jpg" alt="아르페지오 국내생산 피그먼트워싱 모달와플 무릎 블랭킷 S" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩24,900</span>
+      <span class="pick-mini-kind kind-lap">무릎담요 · 7색</span>
+    </div>
+    <div class="pick-mini-title">아르페지오 국내생산 피그먼트워싱 모달와플 무릎 블랭킷 S</div>
+    <div class="pick-mini-pal">95×105cm · 오늘의집</div>
+  </div>
+</a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005004651648500.html" target="_blank" rel="noopener">
+  <img src="img_lap/lap_11.jpg" alt="워시드 차콜·오트밀 컨센트릭 미니다이아 자카드 태슬 무릎 블랭킷" loading="lazy" />
+  <div class="pick-mini-body">
+    <div class="pick-mini-top">
+      <span class="pick-mini-price">₩15,100</span>
+      <span class="pick-mini-kind kind-lap">무릎담요 · 3색</span>
+    </div>
+    <div class="pick-mini-title">워시드 차콜·오트밀 컨센트릭 미니다이아 자카드 태슬 무릎 블랭킷</div>
+    <div class="pick-mini-pal">80×100cm · 알리익스프레스</div>
+  </div>
+</a></div>
+  </section>
+
+  <section class="controls" aria-label="필터 및 정렬">
+    <div class="ctrl-row">
+      <span class="ctrl-group-label">분류</span>
+      <button class="fbtn active" data-filter="grp" data-val="all">전체 (50)</button>
+      <button class="fbtn" data-filter="grp" data-val="tone_on_tone">소파 · 톤온톤 (14)</button>
+      <button class="fbtn" data-filter="grp" data-val="faded_subtle">소파 · 여린 워시드 (12)</button>
+      <button class="fbtn" data-filter="grp" data-val="lap_all">★ 작은 무릎담요 전체 (24)</button>
+      <button class="fbtn" data-filter="grp" data-val="lap_tone">무릎 · 톤온톤 (13)</button>
+      <button class="fbtn" data-filter="grp" data-val="lap_faded">무릎 · 여린 빈티지 (11)</button>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-group-label">쇼핑몰</span>
+      <button class="fbtn active" data-filter="src" data-val="all">전체</button>
+      <button class="fbtn" data-filter="src" data-val="dom">국내 (30)</button>
+      <button class="fbtn" data-filter="src" data-val="ohouse">오늘의집 (22)</button>
+      <button class="fbtn" data-filter="src" data-val="naver">네이버 (5)</button>
+      <button class="fbtn" data-filter="src" data-val="coupang">쿠팡 (3)</button>
+      <button class="fbtn" data-filter="src" data-val="ali">알리익스프레스 (20)</button>
+      <div class="search-wrap">
+        <input id="qInput" class="search-input" type="search" placeholder="색상·소재 검색 (올리브, 차콜, 모카, 와플...)" />
+        <select id="sortSel" class="sort-select" aria-label="정렬">
+          <option value="default">분류 추천순</option>
+          <option value="colors-desc">색상 많은 순</option>
+          <option value="price-asc">낮은 가격순</option>
+          <option value="price-desc">높은 가격순</option>
+          <option value="lap-first">무릎담요 먼저</option>
+        </select>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-group-label">조건</span>
+      <button class="fbtn active" data-filter="price" data-val="all">전체 가격</button>
+      <button class="fbtn" data-filter="price" data-val="u15">1.5만원 이하</button>
+      <button class="fbtn" data-filter="price" data-val="u25">2.5만원 이하</button>
+      <button class="fbtn" data-filter="price" data-val="o25">2.5만원 초과</button>
+      <button class="fbtn" id="multiOnlyBtn">다색 선택지 상품만 (36)</button>
+      <button class="fbtn" id="favOnlyBtn">♥ 찜한 항목 (<span id="favCount">0</span>)</button>
+    </div>
+    <div class="status-line">
+      <span id="countText">표시 중: <strong>50</strong> / 50종</span>
+      <button class="copy-fav-btn" id="copyFavBtn">찜한 상품(선택 색상 포함) 복사</button>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="footer">
+    <div>2026-12-30 실조회 · 50종 201색상 옵션 · 로컬 실사진 197장 저장(깨짐 0%)</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="https://zaelee.github.io/ZZEE/20261201-moving-plan/planA-v3-3d-viewer.html" target="_blank" rel="noopener">플랜 A v3 3D 뷰어 열기 ↗</a>
+      <a href="./boho-pattern-60.html">저채도 보헤미안·빈티지 패턴 60선 →</a>
+      <a href="../index.html#interior">← 인테리어 인벤토리</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const ITEMS = [{"id": "sofa_01", "group": "tone_on_tone", "source": "알리익스프레스", "title": "[기준 A] 머드브라운·토프·차콜 헤링본 쉐브론 직조 프린지 블랭킷", "url": "https://ko.aliexpress.com/item/1005012185278482.html", "price_krw": 24850, "size": "130×180cm (130×240 옵션)", "weave_type": "미세 헤링본·미니다이아 직조 · 꼬임 프린지", "palette": "머드 브라운 · 토프 · 차콜 · 워시드 베이지", "note": "[레퍼런스 A 원본·global_24] 멀리선 차분한 단색 느낌, 가까이선 촘촘한 헤링본·미니다이아 결이 살아있는 기준 모델(무료배송).", "img_rel": "img_sofa/sofa_01.jpg", "is_ref": true, "colors": [{"name": "차콜 블랙 (Black White)", "hex": "#4B4D4E", "img_rel": "img_sofa_colors/sofa_01_c1.jpg", "sold_out": false}, {"name": "머드 브라운 (Brown)", "hex": "#7A5B44", "img_rel": "img_sofa_colors/sofa_01_c2.jpg", "sold_out": false}, {"name": "워시드 토프 베이지 (Beige)", "hex": "#D9CBBF", "img_rel": "img_sofa_colors/sofa_01_c3.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": true, "rank": 1}, {"id": "sofa_02", "group": "tone_on_tone", "source": "알리익스프레스", "title": "머드브라운 톤온톤 다이아·와플 입체 니트 태슬 블랭킷", "url": "https://ko.aliexpress.com/item/1005008563695866.html", "price_krw": 30200, "size": "130×170cm (150×200 옵션)", "weave_type": "톤온톤 다이아 격자·와플 니트 · 코너 태슬", "palette": "머드 브라운 · 딥 모카 (단색 톤온톤)", "note": "레퍼런스 A 상단 머드브라운 색감을 그대로 살린 단색조 입체 다이아 니트. 130×170cm 실판매가 30,200원(무료배송).", "img_rel": "img_sofa/sofa_02.jpg", "is_ref": false, "colors": [{"name": "오트밀 베이지 (Beige)", "hex": "#DFD8C8", "img_rel": "img_sofa_colors/sofa_02_c1.jpg", "sold_out": false}, {"name": "머드 다크브라운 (Dark Brown)", "hex": "#69503B", "img_rel": "img_sofa_colors/sofa_02_c2.jpg", "sold_out": false}, {"name": "차콜 그레이 (Gray)", "hex": "#5A6264", "img_rel": "img_sofa_colors/sofa_02_c3.jpg", "sold_out": false}, {"name": "더스티 세이지 (Green)", "hex": "#6C8B8A", "img_rel": "img_sofa_colors/sofa_02_c4.jpg", "sold_out": false}, {"name": "딥 포레스트 그린 (Blackish Green)", "hex": "#1D5A45", "img_rel": "img_sofa_colors/sofa_02_c5.jpg", "sold_out": false}, {"name": "웜 카멜 토프 (Camel)", "hex": "#B7A089", "img_rel": "img_sofa_colors/sofa_02_c6.jpg", "sold_out": false}, {"name": "샌드 애프리콧 (Apricot)", "hex": "#C7B892", "img_rel": "img_sofa_colors/sofa_02_c7.jpg", "sold_out": false}, {"name": "크림 민트화이트 (Creamy-white)", "hex": "#DCE5DD", "img_rel": "img_sofa_colors/sofa_02_c8.jpg", "sold_out": false}, {"name": "더스티 핑크 (Pink)", "hex": "#D799A2", "img_rel": "img_sofa_colors/sofa_02_c9.jpg", "sold_out": false}, {"name": "라이트 그레이 (Light gray)", "hex": "#9EA09F", "img_rel": "img_sofa_colors/sofa_02_c10.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 2}, {"id": "sofa_03", "group": "tone_on_tone", "source": "알리익스프레스", "title": "딥 모카 브라운 순면 4겹 와플 무슬린 프린지 블랭킷", "url": "https://ko.aliexpress.com/item/1005012997921013.html", "price_krw": 21942, "size": "130×170cm (200×230 옵션)", "weave_type": "순면 100% 4겹 와플 무슬린 직조 · 동색 프린지", "palette": "딥 모카 · 에스프레소 브라운", "note": "5.0★ 검증 순면 4겹 무슬린 와플 조직. 프린지까지 동일 모카 톤으로 맞춰 시각 잡음 없이 월넛·그린 공간에 안착(무료배송).", "img_rel": "img_sofa/sofa_03.jpg", "is_ref": false, "colors": [{"name": "모브 토프 (보라색 회색)", "hex": "#786868", "img_rel": "img_sofa_colors/sofa_03_c1.jpg", "sold_out": false}, {"name": "딥 초콜릿 (초콜릿)", "hex": "#523526", "img_rel": "img_sofa_colors/sofa_03_c2.jpg", "sold_out": false}, {"name": "올리브 카키브라운 (브린)", "hex": "#5B5443", "img_rel": "img_sofa_colors/sofa_03_c3.jpg", "sold_out": false}, {"name": "차콜 블랙그레이 (Black-gray)", "hex": "#403E40", "img_rel": "img_sofa_colors/sofa_03_c4.jpg", "sold_out": false}, {"name": "크림 아이보리 (아이보리)", "hex": "#DED7CB", "img_rel": "img_sofa_colors/sofa_03_c5.jpg", "sold_out": false}, {"name": "슬레이트 그레이블루 (Gray-blue)", "hex": "#7A8086", "img_rel": "img_sofa_colors/sofa_03_c6.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": true, "rank": 3}, {"id": "sofa_04", "group": "tone_on_tone", "source": "알리익스프레스", "title": "모카·토프 엠보 와플 니트 청키 태슬 소파 블랭킷", "url": "https://ko.aliexpress.com/item/1005012667391456.html", "price_krw": 17550, "size": "130×170cm (130×230 옵션)", "weave_type": "엠보 와플·도트 조직 니트 · 굵은 코너 태슬", "palette": "모카 브라운 · 웜 토프 · 오트밀", "note": "130×170cm 실판매가 17,550원(무료배송) 가성비! 패턴 인쇄 없이 올록볼록한 와플 짜임과 동색 청키 태슬만으로 깊이감 구현.", "img_rel": "img_sofa/sofa_04.jpg", "is_ref": false, "colors": [{"name": "딥 차콜그레이 (Deep Gray)", "hex": "#3D3E3C", "img_rel": "img_sofa_colors/sofa_04_c1.jpg", "sold_out": false}, {"name": "샌드 카키 (Khaki)", "hex": "#C2AE8E", "img_rel": "img_sofa_colors/sofa_04_c2.jpg", "sold_out": false}, {"name": "딥 틸블루 (Light blue)", "hex": "#375B5C", "img_rel": "img_sofa_colors/sofa_04_c3.jpg", "sold_out": false}, {"name": "모카 브라운 (브라운)", "hex": "#87643C", "img_rel": "img_sofa_colors/sofa_04_c4.jpg", "sold_out": false}, {"name": "머스타드 옐로우 (노란색)", "hex": "#C99D30", "img_rel": "img_sofa_colors/sofa_04_c5.jpg", "sold_out": false}, {"name": "크림 화이트 (White)", "hex": "#EAE2D2", "img_rel": "img_sofa_colors/sofa_04_c6.jpg", "sold_out": false}, {"name": "더스티 로즈핑크 (핑크)", "hex": "#C98C86", "img_rel": "img_sofa_colors/sofa_04_c7.jpg", "sold_out": false}, {"name": "에메랄드 그린 (Green)", "hex": "#156360", "img_rel": "img_sofa_colors/sofa_04_c8.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 4}, {"id": "sofa_05", "group": "tone_on_tone", "source": "알리익스프레스", "title": "도브그레이 3D 모로칸 다이아 엠보 셔닐 프린지 소파 블랭킷", "url": "https://ko.aliexpress.com/item/1005013470727051.html", "price_krw": 15100, "size": "130×180cm (180×180 / 180×230 옵션)", "weave_type": "3D 양각 모로칸 다이아 셔닐 자카드 · 프린지", "palette": "도브 그레이 · 웜 슬레이트 그레이", "note": "색 대비 0% 단색 바탕에 입체 양각으로만 모로칸 마름모를 새긴 셔닐 자카드. 130×180cm 15,100원(무료배송) 초가성비.", "img_rel": "img_sofa/sofa_05.jpg", "is_ref": false, "colors": [{"name": "웜 베이지 (beige)", "hex": "#D3BE9E", "img_rel": "img_sofa_colors/sofa_05_c1.jpg", "sold_out": false}, {"name": "다크 그레이 (dark gray)", "hex": "#8B8E93", "img_rel": "img_sofa_colors/sofa_05_c2.jpg", "sold_out": false}, {"name": "도브 라이트그레이 (light gray)", "hex": "#B4B6B9", "img_rel": "img_sofa_colors/sofa_05_c3.jpg", "sold_out": false}, {"name": "토프 커피 (coffee)", "hex": "#A29B96", "img_rel": "img_sofa_colors/sofa_05_c4.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 5}, {"id": "sofa_06", "group": "tone_on_tone", "source": "알리익스프레스", "title": "더스티 올리브그린 미세 헤링본 셔닐 프린지 소파 블랭킷", "url": "https://ko.aliexpress.com/item/1005008932793372.html", "price_krw": 15250, "size": "180×180cm (180×230 / 180×300 옵션)", "weave_type": "미세 헤링본 셔닐 자카드 · 사방 프린지", "palette": "더스티 올리브 · 뮤트 카키 그린", "note": "누적 1,000+ 판매·4.9★ 검증작. 180×180cm 대형이 15,250원(무료배송)이며 멀리선 차분한 올리브 단색, 가까이선 헤링본 결이 돋보임.", "img_rel": "img_sofa/sofa_06.jpg", "is_ref": false, "colors": [{"name": "더스티 올리브그린 (Green)", "hex": "#6E784B", "img_rel": "img_sofa_colors/sofa_06_c1.jpg", "sold_out": false}, {"name": "워시드 슬레이트블루 (Blue)", "hex": "#6E818F", "img_rel": "img_sofa_colors/sofa_06_c2.jpg", "sold_out": false}, {"name": "크림 아이보리 (Ivory)", "hex": "#D5CCC0", "img_rel": "img_sofa_colors/sofa_06_c3.jpg", "sold_out": false}, {"name": "딥 브라운 (Brown)", "hex": "#6B452E", "img_rel": "img_sofa_colors/sofa_06_c4.jpg", "sold_out": false}, {"name": "워시드 그레이 (Grey)", "hex": "#8C918E", "img_rel": "img_sofa_colors/sofa_06_c5.jpg", "sold_out": false}, {"name": "테라코타 카키 (다크 카키)", "hex": "#BA8961", "img_rel": "img_sofa_colors/sofa_06_c6.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": true, "rank": 6}, {"id": "sofa_07", "group": "tone_on_tone", "source": "오늘의집", "title": "이케아 군네모르(GUNNEMOR) 오트밀·토프 양면 우븐 프린지 블랭킷", "url": "https://store.ohou.se/goods/2104810", "price_krw": 14600, "size": "130×170cm", "weave_type": "굵은 바스켓·헤링본 양면 우븐 직조 · 로우 프린지", "palette": "오트밀 오프화이트 · 그레이 베이지 (양면 톤온톤)", "note": "리뷰 570개·14,600원 무료배송. 앞면 오트밀·뒷면 그레이베이지가 굵은 날실·씨실로 교차해 담백한 단색 직조 무드 완성.", "img_rel": "img_sofa/sofa_07.jpg", "is_ref": false, "colors": [{"name": "오프화이트+그레이베이지 (단일)", "hex": "#E2DCCE", "img_rel": "img_sofa_colors/sofa_07_c1.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 7}, {"id": "sofa_08", "group": "tone_on_tone", "source": "오늘의집", "title": "까사재클린 크림·올리브·차콜 미세 헤링본 셔닐 소파 블랭킷", "url": "https://store.ohou.se/goods/4349788", "price_krw": 24900, "size": "130×180cm (180×260 옵션)", "weave_type": "미세 헤링본 셔닐 직조 · 사방 프린지", "palette": "크림 오트밀 · 올리브그린 · 웜 그레이 · 쉘블랙", "note": "130×180cm 24,900원(크림·올리브·그레이·차콜 4색). 매트하고 촘촘한 셔닐 헤링본 조직이라 소파에 툭 걸쳐도 정돈됨.", "img_rel": "img_sofa/sofa_08.jpg", "is_ref": false, "colors": [{"name": "크림", "hex": "#E3DCCF", "img_rel": "img_sofa_colors/sofa_08_c1.jpg", "sold_out": false}, {"name": "올리브그린", "hex": "#7A8455", "img_rel": "img_sofa_colors/sofa_08_c2.jpg", "sold_out": false}, {"name": "그레이", "hex": "#6E7276", "img_rel": "img_sofa_colors/sofa_08_c3.jpg", "sold_out": false}, {"name": "쉘블랙", "hex": "#2E3033", "img_rel": "img_sofa_colors/sofa_08_c4.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 8}, {"id": "sofa_09", "group": "tone_on_tone", "source": "오늘의집", "title": "까사베르데 오트밀·슬레이트 멜란지 니트 보더 소파 블랭킷", "url": "https://store.ohou.se/goods/544325", "price_krw": 29900, "size": "150×200cm", "weave_type": "멜란지 톤온톤 니트 직조 · 은은한 보더 라인", "palette": "오트밀 멜란지 · 워시드 슬레이트 블루", "note": "150×200cm 29,900원 무료배송(5.0★). 은은한 멜란지 원사 결로 멀리선 차분한 단색 느낌, 가까이선 포근한 니트 짜임이 살아있음.", "img_rel": "img_sofa/sofa_09.jpg", "is_ref": false, "colors": [{"name": "아이보리", "hex": "#DFDBD0", "img_rel": "img_sofa_colors/sofa_09_c1.jpg", "sold_out": false}, {"name": "블루 (멜란지 슬레이트)", "hex": "#9BA3AE", "img_rel": "img_sofa_colors/sofa_09_c2.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 9}, {"id": "sofa_10", "group": "tone_on_tone", "source": "오늘의집", "title": "씨엘 안나 면100% 브라운·그레이 미세 니트 태슬 블랭킷", "url": "https://store.ohou.se/goods/170233", "price_krw": 31900, "size": "135×160cm", "weave_type": "순면 100% 톤온톤 니트 직조 · 양단 긴 프린지", "palette": "머드 브라운 · 애쉬 그레이 · 아이보리", "note": "오늘의집 리뷰 3,026개 검증 스테디셀러. 순면 100%의 차분한 브라운·그레이 단색 니트 조직과 긴 프린지가 레퍼런스 A 무드와 직결.", "img_rel": "img_sofa/sofa_10.jpg", "is_ref": false, "colors": [{"name": "1. 아이보리", "hex": "#E6DDD0", "img_rel": "img_sofa_colors/sofa_10_c1.jpg", "sold_out": false}, {"name": "2. 브라운", "hex": "#85705F", "img_rel": "img_sofa_colors/sofa_10_c2.jpg", "sold_out": false}, {"name": "3. 차콜", "hex": "#424446", "img_rel": "img_sofa_colors/sofa_10_c3.jpg", "sold_out": true}, {"name": "4. 그레이", "hex": "#7B7E82", "img_rel": "img_sofa_colors/sofa_10_c4.jpg", "sold_out": false}, {"name": "5. 민트", "hex": "#4D7A7E", "img_rel": "img_sofa_colors/sofa_10_c5.jpg", "sold_out": true}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 10}, {"id": "sofa_11", "group": "tone_on_tone", "source": "오늘의집", "title": "이케아 발크라싱(VALLKRASSING) 그레이그린 2중직 와플 프린지 블랭킷", "url": "https://store.ohou.se/goods/2837781", "price_krw": 32300, "size": "150×200cm", "weave_type": "순면 100% 2중직 크링클 와플 직조 · 로우 프린지", "palette": "더스티 그레이그린 · 딥 모스 올리브 (양면 톤온톤)", "note": "리뷰 135개·32,300원 무료배송. 면 100% 자연스러운 와플 주름과 앞뒤 미세한 명도 차의 그레이그린이 소파 톤을 차분히 눌러줌.", "img_rel": "img_sofa/sofa_11.jpg", "is_ref": false, "colors": [{"name": "그레이그린 (단일)", "hex": "#6B7E58", "img_rel": "img_sofa_colors/sofa_11_c1.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": true, "rank": 11}, {"id": "sofa_12", "group": "tone_on_tone", "source": "네이버", "title": "햇살리테일 딥 모카브라운·카키 입체 자카드 직조 프린지 블랭킷", "url": "https://smartstore.naver.com/sunlightretail/products/13789807154", "price_krw": 21040, "size": "120×170cm (120×240 옵션 24,130원)", "weave_type": "입체 케이블·다이아 톤온톤 니트 자카드 · 긴 프린지", "palette": "딥 모카 브라운 · 샌드 카키", "note": "21,040원 무료배송(120×240cm 대형도 24,130원). 색 섞임 없이 깊은 모카 브라운·샌드 카키 단색에 입체 직조 결만 살린 가성비 픽.", "img_rel": "img_sofa/sofa_12.jpg", "is_ref": false, "colors": [{"name": "브라운", "hex": "#5D3C2C", "img_rel": "", "sold_out": false}, {"name": "카키", "hex": "#D3B68B", "img_rel": "", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "naver", "region": "국내", "is_pick": false, "rank": 12}, {"id": "sofa_13", "group": "tone_on_tone", "source": "네이버", "title": "몰썸모어 오트밀 아이보리 미세 래티스·다이아 헤링본 소파 블랭킷", "url": "https://smartstore.naver.com/mallsomemore/products/4200590225", "price_krw": 22000, "size": "130×180cm (130×230 / 180×230 옵션)", "weave_type": "미세 래티스·다이아몬드 우븐 자카드 · 사방 프린지", "palette": "오트밀 아이보리 · 크림 샌드", "note": "130×180cm 실판매가 22,000원(래티스/다이아 2종). 멀리선 담백한 오트밀 무지처럼 보이고 가까이서만 미세 격자 결이 드러남.", "img_rel": "img_sofa/sofa_13.jpg", "is_ref": false, "colors": [{"name": "A타입-래티스 (아이보리)", "hex": "#E6E0D5", "img_rel": "img_sofa_colors/sofa_13_c1.jpg", "sold_out": false}, {"name": "B타입-다이아몬드 (아이보리)", "hex": "#E4DED2", "img_rel": "img_sofa_colors/sofa_13_c2.jpg", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "naver", "region": "국내", "is_pick": false, "rank": 13}, {"id": "sofa_14", "group": "tone_on_tone", "source": "네이버", "title": "무스 그레이·브라운·말차그린 미세 헤링본 셔닐 소파 블랭킷", "url": "https://smartstore.naver.com/my_little_cave/products/13838955344", "price_krw": 31540, "size": "130×180cm (180×180 / 180×230 옵션)", "weave_type": "초미세 헤링본 셔닐 직조 · 프린지 마감", "palette": "무스 그레이 · 무스 브라운 · 말차 그린 · 안개 블루", "note": "31,540원 무료배송. 레퍼런스 A 하단 차콜·그레이 결처럼 촘촘한 초미세 헤링본 셔닐로 어떤 소파에도 차분하게 안착.", "img_rel": "img_sofa/sofa_14.jpg", "is_ref": false, "colors": [{"name": "무스 그레이", "hex": "#7A7D80", "img_rel": "img_sofa_colors/sofa_14_c1.jpg", "sold_out": false}, {"name": "무스 말차 그린", "hex": "#7C8B69", "img_rel": "", "sold_out": false}, {"name": "무스 화이트 블랙라인", "hex": "#DFDDD7", "img_rel": "", "sold_out": false}, {"name": "무스 브라운", "hex": "#7A6252", "img_rel": "", "sold_out": false}, {"name": "무스 안개 블루", "hex": "#7B8C99", "img_rel": "", "sold_out": false}, {"name": "스타만화 블랙 화이트", "hex": "#444648", "img_rel": "", "sold_out": false}, {"name": "스타만화 미색 브라운", "hex": "#C8B9A6", "img_rel": "", "sold_out": false}, {"name": "버들꽃 블랙", "hex": "#3C3E40", "img_rel": "", "sold_out": false}, {"name": "버들꽃 그레이", "hex": "#8B8E92", "img_rel": "", "sold_out": false}, {"name": "버들꽃 그린", "hex": "#6E7F6B", "img_rel": "", "sold_out": false}, {"name": "버들꽃 오렌지", "hex": "#C67D53", "img_rel": "", "sold_out": false}, {"name": "버들꽃 브라운", "hex": "#7D614D", "img_rel": "", "sold_out": false}, {"name": "흐르는 세월 그린", "hex": "#6C7D68", "img_rel": "", "sold_out": false}, {"name": "흐르는 세월 브라운", "hex": "#826956", "img_rel": "", "sold_out": false}, {"name": "흐르는 세월 그레이", "hex": "#85888C", "img_rel": "", "sold_out": false}, {"name": "흐르는 세월 베이지", "hex": "#D5CBB8", "img_rel": "", "sold_out": false}, {"name": "흐르는 세월 블랙", "hex": "#36383A", "img_rel": "", "sold_out": false}], "group_label": "소파 · 톤온톤 단색직조", "kind": "sofa", "src_key": "naver", "region": "국내", "is_pick": false, "rank": 14}, {"id": "sofa_15", "group": "faded_subtle", "source": "알리익스프레스", "title": "[기준 B] 워시드 샌드·연슬레이트 킬림 양면 자카드 사방 프린지 블랭킷", "url": "https://ko.aliexpress.com/item/1005002305515318.html", "price_krw": 29500, "size": "150×200cm (100×160 옵션 18,950원 · 200×230 옵션)", "weave_type": "양면 워시드 킬림 자카드 직조 · 사방 프린지", "palette": "워시드 샌드 · 연슬레이트 블루 · 연토프", "note": "[레퍼런스 B 원본·global_28] 물 빠진 듯 여린 저대비 킬림 양면 자카드 기준 모델. 150×200cm 실판매가 29,500원(100×160 기본 18,950원, 무료배송).", "img_rel": "img_sofa/sofa_15.jpg", "is_ref": true, "colors": [{"name": "워시드 샌드·연슬레이트 (단일)", "hex": "#C5BEB3", "img_rel": "img_sofa_colors/sofa_15_c1.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": true, "rank": 15}, {"id": "sofa_16", "group": "faded_subtle", "source": "알리익스프레스", "title": "워시드 오트밀·연토프 밀이삭 보더 양면 자카드 셔닐 프린지 블랭킷", "url": "https://ko.aliexpress.com/item/1005013906254441.html", "price_krw": 30400, "size": "130×180cm (180×180 / 180×230 옵션)", "weave_type": "양면 셔닐 자카드 · 가장자리 여린 쉐브론 보더 · 프린지", "palette": "워시드 오트밀 · 연토프 샌드 (양면 반전)", "note": "중앙은 고요한 단색 셔닐로 비우고 하단에만 아주 여린 오트밀·토프 쉐브론 보더를 넣은 양면 자카드(130×180cm 30,400원, 무료배송).", "img_rel": "img_sofa/sofa_16.jpg", "is_ref": false, "colors": [{"name": "오트밀 밀이삭 보더 양면 (옵션 1)", "hex": "#DBD3C6", "img_rel": "img_sofa_colors/sofa_16_c1.jpg", "sold_out": false}, {"name": "세이지 밀이삭 보더 양면 (옵션 2)", "hex": "#D6D4CA", "img_rel": "img_sofa_colors/sofa_16_c2.jpg", "sold_out": false}, {"name": "웜 베이지·크림 기하학 (옵션 3)", "hex": "#CFC1AC", "img_rel": "img_sofa_colors/sofa_16_c3.jpg", "sold_out": false}, {"name": "슬레이트그레이·오트밀 웨이브 (옵션 4)", "hex": "#9498A1", "img_rel": "img_sofa_colors/sofa_16_c4.jpg", "sold_out": false}, {"name": "워시드 세이지그린 아치 (옵션 5)", "hex": "#8A948A", "img_rel": "img_sofa_colors/sofa_16_c5.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 16}, {"id": "sofa_17", "group": "faded_subtle", "source": "알리익스프레스", "title": "워시드 샌드·연차콜 여린 보헤미안 메달리온 코튼 태피스트리 블랭킷", "url": "https://ko.aliexpress.com/item/1005004767552792.html", "price_krw": 20950, "size": "130×160cm (160×220 옵션)", "weave_type": "면 자카드 태피스트리 직조 · 사방 프린지", "palette": "워시드 샌드 크림 · 연차콜 토프", "note": "여백이 넓은 워시드 크림 바탕에 가는 선으로 여리게 짠 빈티지 보헤미안 메달리온. 130×160cm 실판매가 20,950원(무료배송).", "img_rel": "img_sofa/sofa_17.jpg", "is_ref": false, "colors": [{"name": "워시드 샌드·연차콜 메달리온 (옵션 B)", "hex": "#D9D2C4", "img_rel": "img_sofa_colors/sofa_17_c1.jpg", "sold_out": false}, {"name": "워시드 테라코타·블루 만다라 (옵션 A)", "hex": "#C9B9A6", "img_rel": "img_sofa_colors/sofa_17_c2.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 17}, {"id": "sofa_18", "group": "faded_subtle", "source": "알리익스프레스", "title": "워시드 카멜샌드·토프 물 빠진 보헤미안 킬림 코튼 자카드 블랭킷", "url": "https://ko.aliexpress.com/item/1005005605632832.html", "price_krw": 24850, "size": "130×160cm", "weave_type": "코튼 멀티스레드 자카드 직조 · 사방 프린지", "palette": "워시드 카멜 샌드 · 연토프 · 크림 아이보리", "note": "레퍼런스 B의 웜톤 카멜·샌드 자매작. 햇볕에 바랜 카멜 바탕에 크림빛 기하학 무늬가 은은히 스며 월넛 가구와 찰떡(무료배송).", "img_rel": "img_sofa/sofa_18.jpg", "is_ref": false, "colors": [{"name": "워시드 카멜샌드 킬림 (a)", "hex": "#B88652", "img_rel": "img_sofa_colors/sofa_18_c1.jpg", "sold_out": false}, {"name": "워시드 크림·세이지 킬림 (o)", "hex": "#D4CBC1", "img_rel": "img_sofa_colors/sofa_18_c2.jpg", "sold_out": false}, {"name": "차콜·머스타드 메달리온 (b)", "hex": "#6A614A", "img_rel": "img_sofa_colors/sofa_18_c3.jpg", "sold_out": false}, {"name": "브라운·그린 에스닉 (c)", "hex": "#8C6F52", "img_rel": "img_sofa_colors/sofa_18_c4.jpg", "sold_out": false}, {"name": "아이보리 아즈텍 기하학 (d)", "hex": "#DFDBD2", "img_rel": "img_sofa_colors/sofa_18_c5.jpg", "sold_out": false}, {"name": "샌드·네이비 보헤미안 (e)", "hex": "#B9A386", "img_rel": "img_sofa_colors/sofa_18_c6.jpg", "sold_out": false}, {"name": "블루·크림 지그재그 (f)", "hex": "#8EA6BA", "img_rel": "img_sofa_colors/sofa_18_c7.jpg", "sold_out": false}, {"name": "블루 공작 패턴 (g)", "hex": "#6B94AE", "img_rel": "img_sofa_colors/sofa_18_c8.jpg", "sold_out": false}, {"name": "멀티 나비 패턴 (h)", "hex": "#996E88", "img_rel": "img_sofa_colors/sofa_18_c9.jpg", "sold_out": false}, {"name": "레트로 플라워 오렌지 (i)", "hex": "#D69955", "img_rel": "img_sofa_colors/sofa_18_c10.jpg", "sold_out": false}, {"name": "카멜·브라운 리프 기하학 (j)", "hex": "#BA9670", "img_rel": "img_sofa_colors/sofa_18_c11.jpg", "sold_out": false}, {"name": "피치·핑크 에스닉 (k)", "hex": "#D6B4A7", "img_rel": "img_sofa_colors/sofa_18_c12.jpg", "sold_out": false}, {"name": "아이보리 빈티지 라인 (l)", "hex": "#CFC8BD", "img_rel": "img_sofa_colors/sofa_18_c13.jpg", "sold_out": false}, {"name": "그린 몬스테라 리프 (m)", "hex": "#89AB94", "img_rel": "img_sofa_colors/sofa_18_c14.jpg", "sold_out": false}, {"name": "오트밀 멀티 아즈텍 (n)", "hex": "#C7A688", "img_rel": "img_sofa_colors/sofa_18_c15.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 18}, {"id": "sofa_19", "group": "faded_subtle", "source": "알리익스프레스", "title": "워시드 세이지오트밀·연차콜 물 빠진 만다라 코튼 자카드 블랭킷", "url": "https://ko.aliexpress.com/item/1005002850695416.html", "price_krw": 36500, "size": "150×200cm (200×230 옵션)", "weave_type": "순면 거즈 워시드 자카드 직조", "palette": "워시드 연세이지 오트밀 · 페이드 차콜", "note": "채도를 극도로 뺀 물 빠진 세이지·오트밀 바탕에 연필 스케치처럼 옅게 스며든 보헤미안 만다라(150×200cm 36,500원, 무료배송).", "img_rel": "img_sofa/sofa_19.jpg", "is_ref": false, "colors": [{"name": "워시드 세이지그레이 만다라 (회색)", "hex": "#C5C8BE", "img_rel": "img_sofa_colors/sofa_19_c1.jpg", "sold_out": false}, {"name": "워시드 브라운·크림 보헤미안 (초콜릿)", "hex": "#C9BCAE", "img_rel": "img_sofa_colors/sofa_19_c2.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": true, "rank": 19}, {"id": "sofa_20", "group": "faded_subtle", "source": "알리익스프레스", "title": "워시드 토프·오트밀 2톤 미니멀 아치 자카드 니트 블랭킷", "url": "https://ko.aliexpress.com/item/1005012838218646.html", "price_krw": 15850, "size": "130×170cm (130×210 옵션)", "weave_type": "2톤 저대비 자카드 니트 직조", "palette": "워시드 토프 브라운 · 크림 오트밀", "note": "130×170cm 15,850원 무료배송. 복잡한 민속 문양 대신 부드러운 토프·오트밀 2색 곡선 아치만 얹어 시각 피로감 최소화.", "img_rel": "img_sofa/sofa_20.jpg", "is_ref": false, "colors": [{"name": "워시드 토프 카키 (khaki)", "hex": "#B69F83", "img_rel": "img_sofa_colors/sofa_20_c1.jpg", "sold_out": false}, {"name": "워시드 스모키 그레이 (gray)", "hex": "#7D7F82", "img_rel": "img_sofa_colors/sofa_20_c2.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ali", "region": "해외", "is_pick": false, "rank": 20}, {"id": "sofa_21", "group": "faded_subtle", "source": "오늘의집", "title": "착한연구소 워시드 베이지·그레이 여린 다이아·헤링본 직조 블랭킷", "url": "https://store.ohou.se/goods/661070", "price_krw": 15900, "size": "130×180cm (중형)", "weave_type": "워시드 미니다이아·헤링본 자카드 직조 · 사방 프린지", "palette": "워시드 베이지 · 연토프 그레이 · 크림", "note": "리뷰 123개·베이지패턴/그레이패턴 130×180cm 15,900원(무지 화이트/그레이 13,900원). 물 빠진 톤 위에 잔잔한 마름모 결이 부드럽게 스밈.", "img_rel": "img_sofa/sofa_21.jpg", "is_ref": false, "colors": [{"name": "베이지패턴", "hex": "#E3CBB8", "img_rel": "img_sofa_colors/sofa_21_c1.jpg", "sold_out": false, "price_krw": 15900}, {"name": "그레이패턴", "hex": "#B0B4B7", "img_rel": "img_sofa_colors/sofa_21_c2.jpg", "sold_out": false, "price_krw": 15900}, {"name": "화이트 (무지)", "hex": "#EAEAE6", "img_rel": "img_sofa_colors/sofa_21_c3.jpg", "sold_out": false, "price_krw": 13900}, {"name": "그레이 (무지)", "hex": "#6E7579", "img_rel": "img_sofa_colors/sofa_21_c4.jpg", "sold_out": false, "price_krw": 13900}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 21}, {"id": "sofa_22", "group": "faded_subtle", "source": "오늘의집", "title": "어가네닷컴 CV-02 오트밀·크림 초저대비 보헤미안 니트 프린지 블랭킷", "url": "https://store.ohou.se/goods/876143", "price_krw": 32900, "size": "130×180cm (M · L 180×230 옵션 38,900원)", "weave_type": "오트밀 톤온톤 보헤미안 니트 자카드 · 사방 프린지", "palette": "크림 오트밀 · 연샌드 베이지", "note": "4.9★ 무료배송. 오트밀 바탕에 거의 같은 명도의 연샌드로 보헤미안 기하학만 아주 여리게 짜내 단색과 패턴 사이의 이상적 균형.", "img_rel": "img_sofa/sofa_22.jpg", "is_ref": false, "colors": [{"name": "오트밀 크림 CV-02 (단일)", "hex": "#E5DEC9", "img_rel": "img_sofa_colors/sofa_22_c1.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 22}, {"id": "sofa_23", "group": "faded_subtle", "source": "오늘의집", "title": "까사베르데 워시드 슬레이트 연웨이브 자카드 프린지 소파 블랭킷", "url": "https://store.ohou.se/goods/311262", "price_krw": 38800, "size": "210×310cm (2인 소파 풀커버형 · 3인 옵션)", "weave_type": "워시드 저대비 웨이브 자카드 직조 · 사방 프린지", "palette": "워시드 슬레이트 그레이블루 · 연크림", "note": "38,800원 무료배송(5.0★). 물 빠진 슬레이트 바탕에 명도 차를 극도로 줄인 연크림 웨이브 무늬가 잔잔하게 깔린 대형 소파커버.", "img_rel": "img_sofa/sofa_23.jpg", "is_ref": false, "colors": [{"name": "워시드 슬레이트 네이비 (단일)", "hex": "#7D8892", "img_rel": "img_sofa_colors/sofa_23_c1.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 23}, {"id": "sofa_24", "group": "faded_subtle", "source": "오늘의집", "title": "블랑쉬하우스 워시드 그레이지·오트밀 여린 보헤미안 자카드 코튼 블랭킷", "url": "https://store.ohou.se/goods/3985499", "price_krw": 35800, "size": "130×180cm", "weave_type": "면 보헤미안 라인 자카드 직조 · 사방 프린지", "palette": "워시드 연그레이지 · 오트밀 · 페이드 차콜", "note": "원색을 완전히 배제하고 옅은 그레이지 바탕에 물 빠진 차콜 보헤미안 라인만 정갈하게 직조한 130×180cm 코튼 프린지 스로우.", "img_rel": "img_sofa/sofa_24.jpg", "is_ref": false, "colors": [{"name": "워시드 그레이지·차콜 (단일)", "hex": "#C9C7C1", "img_rel": "img_sofa_colors/sofa_24_c1.jpg", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 24}, {"id": "sofa_25", "group": "faded_subtle", "source": "오늘의집", "title": "씨엘 뮤즈 더스티 세이지·오트밀·브라운 미니다이아 면 태슬 블랭킷", "url": "https://store.ohou.se/goods/4385116", "price_krw": 36800, "size": "120×180cm", "weave_type": "순면 양면 미니다이아·와플 직조 · 긴 꼬임 태슬", "palette": "더스티 세이지 · 오트밀 · 머드 브라운", "note": "36,800원 무료배송. 세이지 믹스·브라운 다이아·오트밀 와플 모두 바탕과 무늬의 명도 차가 극도로 부드러워 단색처럼 차분함.", "img_rel": "img_sofa/sofa_25.jpg", "is_ref": false, "colors": [{"name": "1. 오트밀 와플", "hex": "#DDD5C6", "img_rel": "", "sold_out": false}, {"name": "2. 세이지 믹스", "hex": "#7E8A78", "img_rel": "img_sofa_colors/sofa_25_c2.jpg", "sold_out": false}, {"name": "3. 브라운 다이아", "hex": "#9A816E", "img_rel": "img_sofa_colors/sofa_25_c3.jpg", "sold_out": false}, {"name": "4. 블랙 체크", "hex": "#333538", "img_rel": "", "sold_out": false}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 25}, {"id": "sofa_26", "group": "faded_subtle", "source": "오늘의집", "title": "아둥놀이터 워시드 크림·연슬레이트·연샌드 에스닉 거즈 면 블랭킷", "url": "https://store.ohou.se/goods/953673", "price_krw": 39500, "size": "150×200cm (M · L 200×230 옵션)", "weave_type": "면 거즈 워시드 양면 에스닉 자카드 직조", "palette": "워시드 크림 · 연슬레이트 블루 · 연샌드 베이지", "note": "리뷰 47개·39,500원 무료배송(B/C타입 M 150×200 재고 보유). 실구매 리뷰에서도 '흐릿하고 은은한 워시드 색감'으로 검증된 레퍼런스 B 국내 대안.", "img_rel": "img_sofa/sofa_26.jpg", "is_ref": false, "colors": [{"name": "B타입 (워시드 크림·슬레이트 메달리온)", "hex": "#D6D1C6", "img_rel": "img_sofa_colors/sofa_26_c1.jpg", "sold_out": false}, {"name": "C타입 (워시드 크림·피치 기하학)", "hex": "#D7C9BE", "img_rel": "img_sofa_colors/sofa_26_c2.jpg", "sold_out": false}, {"name": "D타입 (슬레이트·샌드 · M품절/L 49,500원)", "hex": "#5B778C", "img_rel": "img_sofa_colors/sofa_26_c3.jpg", "sold_out": true, "price_krw": 49500}, {"name": "A타입", "hex": "#C9BFA8", "img_rel": "", "sold_out": true}], "group_label": "소파 · 여린 워시드패턴", "kind": "sofa", "src_key": "ohouse", "region": "국내", "is_pick": false, "rank": 26}, {"id": "lap_01", "group": "lap_tone", "source": "오늘의집", "title": "맨드롱 포근 모달 와플 사계절 무릎 블랭킷", "url": "https://store.ohou.se/goods/395263", "price_krw": 19900, "size": "85×100cm (미니와플 80×140cm 동가 옵션)", "weave_type": "모달·순면 입체 와플 직조", "palette": "크림 · 내추럴 오트밀 · 딥그린 · 차콜", "note": "무릎에 딱 감기는 85×100cm 컴팩트 모달 와플 직조. 크림·오트밀·딥그린·차콜 구성이라 딥그린 커튼과 바오트 소파 어느 쪽에도 자연스럽게 녹아듬.", "img_rel": "img_lap/lap_01.jpg", "colors": [{"name": "와플크림", "hex": "#ECE7DB", "img_rel": "img_lap_colors/lap_01_c1.jpg", "sold_out": false}, {"name": "와플네츄럴", "hex": "#C9BDA8", "img_rel": "img_lap_colors/lap_01_c2.jpg", "sold_out": false}, {"name": "와플진그린", "hex": "#2F504B", "img_rel": "img_lap_colors/lap_01_c3.jpg", "sold_out": false}, {"name": "와플차콜", "hex": "#4F5154", "img_rel": "", "sold_out": false}, {"name": "와플머스타드", "hex": "#D4A74F", "img_rel": "img_lap_colors/lap_01_c4.jpg", "sold_out": false}, {"name": "와플라일락", "hex": "#9B869C", "img_rel": "img_lap_colors/lap_01_c5.jpg", "sold_out": false}, {"name": "미니와플 연그레이 (80×140)", "hex": "#C7C8CA", "img_rel": "", "sold_out": false}, {"name": "미니와플 베이지 (80×140)", "hex": "#D7C9B6", "img_rel": "", "sold_out": false}, {"name": "미니와플 노랑 (80×140)", "hex": "#E8D48B", "img_rel": "img_lap_colors/lap_01_c6.jpg", "sold_out": false}, {"name": "미니와플 민트 (80×140)", "hex": "#A7CFC4", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 27}, {"id": "lap_02", "group": "lap_tone", "source": "오늘의집", "title": "아르페지오 국내생산 피그먼트워싱 모달와플 무릎 블랭킷 S", "url": "https://store.ohou.se/goods/117518", "price_krw": 24900, "size": "95×105cm", "weave_type": "피그먼트 워싱 모달·면 입체 와플 직조", "palette": "토프 베이지 · 웜그레이 · 아이보리 · 세이지그린", "note": "피그먼트 워싱으로 채도를 차분하게 뺀 95×105cm 1인 체어 전용 규격. 듀블 회전의자 등받이나 팔걸이에 걸쳐두면 오브제처럼 깔끔한 실루엣.", "img_rel": "img_lap/lap_02.jpg", "colors": [{"name": "베이지", "hex": "#BEACA0", "img_rel": "img_lap_colors/lap_02_c1.jpg", "sold_out": false}, {"name": "그레이", "hex": "#8D9197", "img_rel": "img_lap_colors/lap_02_c2.jpg", "sold_out": false}, {"name": "아이보리", "hex": "#EAE4D7", "img_rel": "img_lap_colors/lap_02_c3.jpg", "sold_out": false}, {"name": "그린", "hex": "#647D6A", "img_rel": "", "sold_out": false}, {"name": "옐로우", "hex": "#DEC683", "img_rel": "", "sold_out": false}, {"name": "블루 (S 품절)", "hex": "#849CB0", "img_rel": "", "sold_out": true}, {"name": "핑크 (S 품절)", "hex": "#D7B2B0", "img_rel": "", "sold_out": true}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": true, "is_ref": false, "rank": 28}, {"id": "lap_03", "group": "lap_tone", "source": "오늘의집", "title": "맨드롱 양면 2겹 린넨체크·멜란지 면거즈 미니 블랭킷", "url": "https://store.ohou.se/goods/1463722", "price_krw": 20900, "size": "70×110cm", "weave_type": "2겹 린넨·면 거즈 톤온톤 잔체크 직조", "palette": "워시드 샌드 · 오트밀 · 멜란지 브라운", "note": "멀리서는 단색처럼 보이는 여린 톤온톤 잔체크 린넨·면 거즈. 70×110cm 초컴팩트 무릎 사이즈로 책상·1인 의자 작업 시 부담 없이 덮기 좋음(린넨체크 옵션 23,900원).", "img_rel": "img_lap/lap_03.jpg", "colors": [{"name": "린넨체크", "hex": "#D4C8B4", "img_rel": "img_lap_colors/lap_03_c1.jpg", "sold_out": false}, {"name": "멜란지 브라운체크", "hex": "#B9A590", "img_rel": "img_lap_colors/lap_03_c2.jpg", "sold_out": false}, {"name": "멜란지 민트체크", "hex": "#B3C2B7", "img_rel": "img_lap_colors/lap_03_c3.jpg", "sold_out": false}, {"name": "멜란지 옐로우체크", "hex": "#DDD6A6", "img_rel": "img_lap_colors/lap_03_c4.jpg", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 29}, {"id": "lap_04", "group": "lap_tone", "source": "오늘의집", "title": "쿠션마켓 4중 요루 크링클 순면 거즈 미니 무릎 블랭킷", "url": "https://store.ohou.se/goods/3829115", "price_krw": 13500, "size": "70×100cm (90×140cm 27,500원 옵션)", "weave_type": "4중 요루 주름(크링클) 100% 순면 거즈 직조", "palette": "내추럴 오트밀 · 레드빈 브라운 · 화이트", "note": "자연스러운 요루 주름결이 살아 있는 100% 순면 4중 거즈. 70×100cm 미니 무릎담요가 13,500원 초가성비이며 사계절 가볍게 쓰기 좋음.", "img_rel": "img_lap/lap_04.jpg", "colors": [{"name": "내츄럴", "hex": "#DDD5C6", "img_rel": "", "sold_out": false}, {"name": "화이트", "hex": "#F3F1EC", "img_rel": "", "sold_out": false}, {"name": "레드빈브라운", "hex": "#9B867E", "img_rel": "img_lap_colors/lap_04_c1.jpg", "sold_out": false}, {"name": "카키", "hex": "#7F7D63", "img_rel": "", "sold_out": false}, {"name": "그레이", "hex": "#9B9C9E", "img_rel": "", "sold_out": false}, {"name": "차콜", "hex": "#4A4D50", "img_rel": "img_lap_colors/lap_04_c2.jpg", "sold_out": false}, {"name": "인디핑크", "hex": "#D9B8B4", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 30}, {"id": "lap_05", "group": "lap_tone", "source": "오늘의집", "title": "꾸밈하우스 도톰한 와플 프린지 소형 블랭킷", "url": "https://store.ohou.se/goods/1883176", "price_krw": 7300, "size": "90×90cm (90×150cm 그레이 9,400원 옵션)", "weave_type": "도톰한 코튼 혼방 와플 직조 · 프린지", "palette": "토프 브라운 · 오트밀 · 웜그레이", "note": "7,300원 초가성비 소형 와플 직조 프린지 블랭킷. 무늬 없는 담백한 토프·그레이 톤이라 1인 의자 시트·무릎 겸용으로 가볍게 들이기 좋음.", "img_rel": "img_lap/lap_05.jpg", "colors": [{"name": "브라운", "hex": "#C9B9A6", "img_rel": "img_lap_colors/lap_05_c1.jpg", "sold_out": false}, {"name": "그레이", "hex": "#9FA4A8", "img_rel": "img_lap_colors/lap_05_c2.jpg", "sold_out": false}, {"name": "옐로우", "hex": "#E2B96A", "img_rel": "img_lap_colors/lap_05_c3.jpg", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 31}, {"id": "lap_06", "group": "lap_tone", "source": "오늘의집", "title": "보니타나인 톤온톤 슬레이트그레이 다이아 자카드 프린지 블랭킷", "url": "https://store.ohou.se/goods/414422", "price_krw": 25680, "size": "90×90cm (90×150cm 27,850원 옵션)", "weave_type": "톤온톤 미니다이아 자카드 직조 · 사방 프린지", "palette": "더스티 슬레이트 그레이 · 차콜", "note": "레퍼런스 A와 가장 닮은 단색 느낌 톤온톤 미니다이아 자카드 조직. 슬레이트 그레이 색감이 스텐·월넛 가구와 모던하게 어우러짐.", "img_rel": "img_lap/lap_06.jpg", "colors": [{"name": "슬레이트 그레이", "hex": "#8B9196", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 32}, {"id": "lap_07", "group": "lap_tone", "source": "네이버", "title": "다이너몰 헤링본 코튼 프린지 소형 블랭킷", "url": "https://smartstore.naver.com/deinemall1/products/7285590783", "price_krw": 13900, "size": "90×150cm", "weave_type": "톤온톤 헤링본 코튼 혼방 직조 · 프린지", "palette": "차콜 그레이 · 오트밀 크림", "note": "군더더기 없는 톤온톤 헤링본 직조와 짧은 프린지 마감. 90×150cm 넉넉한 무릎·1인 체어 규격이 13,900원으로 가성비 우수.", "img_rel": "img_lap/lap_07.jpg", "colors": [{"name": "그레이", "hex": "#6D7073", "img_rel": "img_lap_colors/lap_07_c1.jpg", "sold_out": false}, {"name": "화이트", "hex": "#EFECE4", "img_rel": "img_lap_colors/lap_07_c2.jpg", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "naver", "region": "국내", "is_pick": false, "is_ref": false, "rank": 33}, {"id": "lap_08", "group": "lap_tone", "source": "네이버", "title": "20세기상점 워시드 헤링본 코튼 체어 프린지 블랭킷", "url": "https://smartstore.naver.com/20cshop/products/5183729777", "price_krw": 8900, "size": "90×150cm", "weave_type": "코튼 혼방 헤링본 직조 · 프린지", "palette": "더스티 슬레이트 그레이 · 워시드 아이보리", "note": "8,900원 초가성비 90×150cm 1인 체어용 코튼 헤링본 블랭킷. 물 빠진 슬레이트·아이보리 톤이라 듀블 체어에 무심하게 걸치기 좋음.", "img_rel": "img_lap/lap_08.jpg", "colors": [{"name": "에스닉 그레이", "hex": "#7E8F9F", "img_rel": "img_lap_colors/lap_08_c1.jpg", "sold_out": false}, {"name": "에스닉 아이보리", "hex": "#E8E3D8", "img_rel": "", "sold_out": false}, {"name": "에스닉 크림아이보리", "hex": "#EFEAD9", "img_rel": "", "sold_out": false}, {"name": "에스닉 베이지", "hex": "#CBBFA9", "img_rel": "", "sold_out": false}, {"name": "화이트 다이아몬드", "hex": "#F1EFE9", "img_rel": "img_lap_colors/lap_08_c2.jpg", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "naver", "region": "국내", "is_pick": false, "is_ref": false, "rank": 34}, {"id": "lap_09", "group": "lap_tone", "source": "쿠팡", "title": "모달 와플 피그먼트 워싱 순면 무릎담요", "url": "https://www.coupang.com/vp/products/2120986528", "price_krw": 22000, "size": "75×100cm", "weave_type": "피그먼트 워싱 순면·모달 입체 와플 직조", "palette": "더스티 슬레이트 블루 · 차콜 톤", "note": "책상 앞 1인 의자에서 바닥에 끌리지 않는 75×100cm 정통 무릎담요 규격. 매트한 피그먼트 와플 조직으로 극세사 특유의 번들거림이 전혀 없음.", "img_rel": "img_lap/lap_09.jpg", "colors": [{"name": "슬레이트 블루", "hex": "#64748B", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "coupang", "region": "국내", "is_pick": false, "is_ref": false, "rank": 35}, {"id": "lap_10", "group": "lap_tone", "source": "알리익스프레스", "title": "차콜·토프 100% 순면 기하학 와플 니트 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005009788513161.html", "price_krw": 9972, "size": "100×150cm", "weave_type": "100% 순면 입체 와플·미니격자 니트 직조", "palette": "차콜 토프 · 다크 그레이지", "note": "9,972원 무료배송 100% 순면 100×150cm 소형 옵션. 톤온톤 입체 격자·와플 조직이라 단색이면서도 레퍼런스 A처럼 깊이 있는 질감을 냄.", "img_rel": "img_lap/lap_10.jpg", "colors": [{"name": "차콜 토프", "hex": "#645E5A", "img_rel": "img_lap_colors/lap_10_c1.jpg", "sold_out": false}, {"name": "라이트그레이", "hex": "#9B9A98", "img_rel": "img_lap_colors/lap_10_c2.jpg", "sold_out": false}, {"name": "슬레이트 블루", "hex": "#5C7686", "img_rel": "img_lap_colors/lap_10_c3.jpg", "sold_out": false}, {"name": "세이지 민트", "hex": "#9DC4B0", "img_rel": "img_lap_colors/lap_10_c4.jpg", "sold_out": false}, {"name": "버터 옐로우", "hex": "#E8C975", "img_rel": "img_lap_colors/lap_10_c5.jpg", "sold_out": false}, {"name": "살몬 피치", "hex": "#E29E88", "img_rel": "img_lap_colors/lap_10_c6.jpg", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": true, "is_ref": false, "rank": 36}, {"id": "lap_11", "group": "lap_tone", "source": "알리익스프레스", "title": "워시드 차콜·오트밀 컨센트릭 미니다이아 자카드 태슬 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005004651648500.html", "price_krw": 15100, "size": "80×100cm", "weave_type": "촘촘한 동심 미니다이아 자카드 직조 · 청키 코너 태슬", "palette": "워시드 차콜 · 오트밀 크림", "note": "레퍼런스 A 하단 차콜 다이아 조직의 완벽한 80×100cm 무릎담요 버전. 촘촘한 잔기하학 직조와 도톰한 크림 태슬로 1인 의자 포인트로 최상.", "img_rel": "img_lap/lap_11.jpg", "colors": [{"name": "워시드 차콜", "hex": "#4E4F52", "img_rel": "img_lap_colors/lap_11_c1.jpg", "sold_out": false}, {"name": "모카 브라운", "hex": "#8B7563", "img_rel": "img_lap_colors/lap_11_c2.jpg", "sold_out": false}, {"name": "더스티 로즈브릭", "hex": "#B17879", "img_rel": "img_lap_colors/lap_11_c3.jpg", "sold_out": false}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": true, "is_ref": false, "rank": 37}, {"id": "lap_12", "group": "lap_tone", "source": "알리익스프레스", "title": "크림샌드 100% 순면 6겹 와플 거즈 프린지 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005010433708894.html", "price_krw": 15600, "size": "80×130cm (100×150cm 옵션)", "weave_type": "100% 순면 6겹 거즈·와플 직조 · 사방 프린지", "palette": "크림 샌드 · 웜 아이보리", "note": "6겹 순면 거즈 특유의 폭신한 주름결에 사방 프린지를 더한 80×130cm 컴팩트 블랭킷. 바오트 소파 팔걸이에 자연스럽게 얹기 좋은 따뜻한 크림 톤.", "img_rel": "img_lap/lap_12.jpg", "colors": [{"name": "크림 화이트", "hex": "#DDD6C7", "img_rel": "img_lap_colors/lap_12_c1.jpg", "sold_out": false}, {"name": "카키 샌드", "hex": "#A48F73", "img_rel": "img_lap_colors/lap_12_c2.jpg", "sold_out": false}, {"name": "올리브 그린", "hex": "#52643E", "img_rel": "img_lap_colors/lap_12_c3.jpg", "sold_out": false}, {"name": "딥 브라운", "hex": "#5C514B", "img_rel": "img_lap_colors/lap_12_c4.jpg", "sold_out": true}, {"name": "라이트 토프", "hex": "#B8AC9D", "img_rel": "img_lap_colors/lap_12_c5.jpg", "sold_out": true}, {"name": "더스티 핑크", "hex": "#D7B4A6", "img_rel": "img_lap_colors/lap_12_c6.jpg", "sold_out": true}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": false, "is_ref": false, "rank": 38}, {"id": "lap_13", "group": "lap_tone", "source": "알리익스프레스", "title": "올리브그린 100% 순면 4겹 와플 거즈 프린지 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005013172599263.html", "price_krw": 19050, "size": "100×150cm", "weave_type": "100% 순면 4겹 와플 거즈 직조 · 프린지", "palette": "더스티 올리브 · 모스 그린", "note": "플랜 A v3 딥그린 암막커튼과 톤온톤으로 이어지는 차분한 더스티 올리브 100% 순면 와플 거즈. 100×150cm 규격에 잔잔한 프린지 마감.", "img_rel": "img_lap/lap_13.jpg", "colors": [{"name": "올리브 그린", "hex": "#556741", "img_rel": "img_lap_colors/lap_13_c1.jpg", "sold_out": false}, {"name": "크림 화이트", "hex": "#DCD5C6", "img_rel": "img_lap_colors/lap_13_c2.jpg", "sold_out": false}, {"name": "머스타드 카키", "hex": "#A88D56", "img_rel": "img_lap_colors/lap_13_c3.jpg", "sold_out": false}, {"name": "더스티 스카이블루", "hex": "#A6B5C2", "img_rel": "img_lap_colors/lap_13_c4.jpg", "sold_out": false}, {"name": "더스티 라일락", "hex": "#9B8894", "img_rel": "img_lap_colors/lap_13_c5.jpg", "sold_out": false}, {"name": "더스티 핑크", "hex": "#D5B1A3", "img_rel": "img_lap_colors/lap_13_c6.jpg", "sold_out": false}, {"name": "라이트 토프", "hex": "#B5A899", "img_rel": "img_lap_colors/lap_13_c7.jpg", "sold_out": true}, {"name": "딥 브라운", "hex": "#5E524C", "img_rel": "img_lap_colors/lap_13_c8.jpg", "sold_out": true}, {"name": "웜 그레이", "hex": "#8B8884", "img_rel": "img_lap_colors/lap_13_c9.jpg", "sold_out": true}, {"name": "뮤트 테라코타", "hex": "#BE845B", "img_rel": "img_lap_colors/lap_13_c10.jpg", "sold_out": true}], "group_label": "무릎담요 · 톤온톤 직조", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": true, "is_ref": false, "rank": 39}, {"id": "lap_14", "group": "lap_faded", "source": "오늘의집", "title": "디홈 순면 데일리 보헤미안 미니모티프 태슬 무릎 블랭킷", "url": "https://store.ohou.se/goods/3523110", "price_krw": 18000, "size": "90×110cm", "weave_type": "순면 워시드 자카드·스티치 직조 · 코너 태슬", "palette": "워시드 오트밀 · 더스티 슬레이트 · 뮤트 테라코타", "note": "레퍼런스 B의 물 빠진 여린 감성을 90×110cm 무릎담요로 압축한 베스트 픽. 잔잔한 크림 바탕에 여린 보헤미안 자수·모티프와 태슬이 조화로움.", "img_rel": "img_lap/lap_14.jpg", "colors": [{"name": "보헤미안 인디", "hex": "#E4DCCD", "img_rel": "img_lap_colors/lap_14_c1.jpg", "sold_out": false}, {"name": "내추럴 크로스", "hex": "#EAE4D6", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 40}, {"id": "lap_15", "group": "lap_faded", "source": "오늘의집", "title": "러빙랩 워시드 에스닉 메달리온 자카드 소형 블랭킷", "url": "https://store.ohou.se/goods/1200450", "price_krw": 9800, "size": "90×150cm", "weave_type": "워시드 코튼 혼방 자카드 직조 · 프린지", "palette": "워시드 아이보리 · 더스티 차콜 · 슬레이트", "note": "9,800원 초가성비 90×150cm 소형 자카드. 원색 없이 아이보리와 물 빠진 차콜·슬레이트만으로 짜여 부담 없이 빈티지 무드를 더함.", "img_rel": "img_lap/lap_15.jpg", "colors": [{"name": "워시드 아이보리·차콜", "hex": "#D8D5CD", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 41}, {"id": "lap_16", "group": "lap_faded", "source": "오늘의집", "title": "블랑쉬하우스 반전 빈티지 다이아 자카드 소형 블랭킷", "url": "https://store.ohou.se/goods/761585", "price_krw": 14900, "size": "90×150cm", "weave_type": "양면 반전 코튼 자카드 직조 · 프린지", "palette": "워시드 차콜 그레이 · 오트밀 크림", "note": "앞뒤 명암 반전 연출이 가능한 90×150cm 전용 빈티지 자카드. 저채도 그레이·크림 다이아 패턴이라 모던 스텐·월넛 공간에 차분히 스며듦.", "img_rel": "img_lap/lap_16.jpg", "colors": [{"name": "반전 빈티지 그레이·크림", "hex": "#9B9A96", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 42}, {"id": "lap_17", "group": "lap_faded", "source": "오늘의집", "title": "밴프 양면 에스닉 킬림 소형 블랭킷", "url": "https://store.ohou.se/goods/847792", "price_krw": 14500, "size": "90×90cm", "weave_type": "양면 리버서블 킬림 자카드 직조 · 프린지", "palette": "워시드 샌드 · 모카 브라운 · 딥 세이지", "note": "오트밀 샌드 앞면과 딥 세이지 그린 뒷면을 번갈아 쓰는 90×90cm 정사각 소형 블랭킷. 월넛·딥그린 커튼과 색 조합이 탁월함.", "img_rel": "img_lap/lap_17.jpg", "colors": [{"name": "양면 에스닉 (샌드·딥세이지)", "hex": "#B8A48E", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 43}, {"id": "lap_18", "group": "lap_faded", "source": "오늘의집", "title": "라이프앤프리덤 빈티지 만다라·헤링본 소형 블랭킷", "url": "https://store.ohou.se/goods/3255002", "price_krw": 9900, "size": "90×90cm", "weave_type": "코튼 혼방 빈티지 자카드 직조 · 프린지", "palette": "워시드 크림 · 톤다운 차콜 · 토프", "note": "9,900원 90×90cm 초가성비 소형 자카드. 흐릿하게 눌린 크림·차콜 빈티지 만다라와 헤링본노블 옵션 모두 저채도로 깔끔함.", "img_rel": "img_lap/lap_18.jpg", "colors": [{"name": "만델라", "hex": "#DFD8C8", "img_rel": "", "sold_out": false}, {"name": "헤링본노블", "hex": "#ACA395", "img_rel": "", "sold_out": false}, {"name": "인디언", "hex": "#B5987C", "img_rel": "", "sold_out": false}, {"name": "메이플", "hex": "#B87D5B", "img_rel": "", "sold_out": false}, {"name": "에스닉", "hex": "#9B8A79", "img_rel": "", "sold_out": false}, {"name": "노르딕", "hex": "#7F8488", "img_rel": "", "sold_out": false}, {"name": "아이린", "hex": "#C8BFA8", "img_rel": "", "sold_out": false}, {"name": "보헤미안", "hex": "#A48F78", "img_rel": "", "sold_out": false}, {"name": "블랙앤화이트", "hex": "#3C3D40", "img_rel": "", "sold_out": true}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ohouse", "region": "국내", "is_pick": false, "is_ref": false, "rank": 44}, {"id": "lap_19", "group": "lap_faded", "source": "쿠팡", "title": "마리베 루나 패브릭 양면 워시드 빈티지 자카드 소형 블랭킷", "url": "https://www.coupang.com/vp/products/8042793642", "price_krw": 15400, "size": "90×150cm", "weave_type": "양면 코튼 패브릭 빈티지 자카드 직조 · 프린지", "palette": "더스티 슬레이트 · 워시드 크림 · 연차콜", "note": "레퍼런스 B 특유의 물 빠진 슬레이트·샌드 색감을 1인 암체어 규격(90×150cm)에 담은 양면 자카드. 여린 보타니컬·다이아 문양이 고급스러움.", "img_rel": "img_lap/lap_19.jpg", "colors": [{"name": "양면 rmb_60 (워시드 슬레이트·크림)", "hex": "#8F98A0", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "coupang", "region": "국내", "is_pick": false, "is_ref": false, "rank": 45}, {"id": "lap_20", "group": "lap_faded", "source": "쿠팡", "title": "20세기상점 나바호 워시드 킬림 스트라이프 소형 블랭킷", "url": "https://www.coupang.com/vp/products/9592883284", "price_krw": 15950, "size": "90×150cm", "weave_type": "코튼 혼방 킬림 기하학 자카드 직조 · 프린지", "palette": "워시드 샌드 · 모카 브라운 · 더스티 차콜 · 크림", "note": "샌드·모카·차콜의 정제된 어스 톤 잔줄 킬림 패턴. 90×150cm 1인 무릎·체어 규격에 무료배송 15,950원으로 실속 있는 빈티지 포인트.", "img_rel": "img_lap/lap_20.jpg", "colors": [{"name": "나바호 (샌드·모카·차콜)", "hex": "#B2967D", "img_rel": "", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "coupang", "region": "국내", "is_pick": false, "is_ref": false, "rank": 46}, {"id": "lap_21", "group": "lap_faded", "source": "알리익스프레스", "title": "오트밀·토프·뮤트오커 보헤미안 니트 청키 태슬 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005008111676217.html", "price_krw": 9430, "size": "80×120cm", "weave_type": "도톰한 멜란지 니트 자카드 직조 · 청키 코너 태슬", "palette": "오트밀 · 토프 · 뮤트 오커 · 워시드 차콜", "note": "80×120cm 딱 좋은 무릎담요 사이즈가 9,430원 초가성비. 물 빠진 오트밀·토프 멜란지 니트 조직에 풍성한 크림 태슬이 포인트.", "img_rel": "img_lap/lap_21.jpg", "colors": [{"name": "오트밀 베이지", "hex": "#C5B6A2", "img_rel": "img_lap_colors/lap_21_c1.jpg", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": false, "is_ref": false, "rank": 47}, {"id": "lap_22", "group": "lap_faded", "source": "알리익스프레스", "title": "머드브라운·토프 남서부 아즈텍 직조 태슬 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005012757626657.html", "price_krw": 14750, "size": "80×120cm", "weave_type": "코튼 니트 아즈텍 기하학 직조 · 코너 태슬", "palette": "머드 브라운 · 토프 · 오트밀 · 웜차콜", "note": "월넛 우드·스텐 1인 체어에 걸쳤을 때 가장 빛나는 머드브라운·오트밀 저채도 직조. 80×120cm 소형 옵션 14,750원.", "img_rel": "img_lap/lap_22.jpg", "colors": [{"name": "A (머드브라운·토프)", "hex": "#9F8A73", "img_rel": "img_lap_colors/lap_22_c1.jpg", "sold_out": false}, {"name": "B (테라코타·네이비)", "hex": "#B86C4A", "img_rel": "img_lap_colors/lap_22_c2.jpg", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": false, "is_ref": false, "rank": 48}, {"id": "lap_23", "group": "lap_faded", "source": "알리익스프레스", "title": "오트밀·머드브라운 여린 나바호 다이아 직조 태슬 무릎 블랭킷", "url": "https://ko.aliexpress.com/item/1005009304144102.html", "price_krw": 15150, "size": "80×120cm", "weave_type": "부드러운 저대비 나바호 니트 직조 · 코너 태슬", "palette": "오트밀 샌드 · 여린 머드 브라운 · 토프", "note": "대비를 한껏 낮춘 오트밀·머드브라운 잔다이아 직조로 멀리서는 따뜻한 베이지 단색처럼 읽힘. 80×120cm 무릎담요 규격 + 크림 태슬.", "img_rel": "img_lap/lap_23.jpg", "colors": [{"name": "A (오트밀·머드브라운)", "hex": "#B49B83", "img_rel": "img_lap_colors/lap_23_c1.jpg", "sold_out": false}, {"name": "B (크림·코랄네이비)", "hex": "#C66D50", "img_rel": "img_lap_colors/lap_23_c2.jpg", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": false, "is_ref": false, "rank": 49}, {"id": "lap_24", "group": "lap_faded", "source": "알리익스프레스", "title": "아이보리·뮤트세이지 워시드 아즈텍 양면 프린지 블랭킷", "url": "https://ko.aliexpress.com/item/1005010399859472.html", "price_krw": 7824, "size": "90×150cm (90×90cm 옵션)", "weave_type": "양면 코튼 직조 아즈텍 태피스트리 · 사방 프린지", "palette": "워시드 아이보리 · 더스티 세이지 · 뮤트 브릭", "note": "7,824원 초가성비 90×150cm 양면 코튼 직조. 밝은 워시드 아이보리 여백이 넓어 패턴이 과하지 않고 세이지·브릭 포인트가 은은함.", "img_rel": "img_lap/lap_24.jpg", "colors": [{"name": "슈크레 (아이보리·세이지)", "hex": "#D7CEBF", "img_rel": "img_lap_colors/lap_24_c1.jpg", "sold_out": false}, {"name": "메이플리프 (샌드·오커차콜)", "hex": "#A9886A", "img_rel": "img_lap_colors/lap_24_c2.jpg", "sold_out": false}], "group_label": "무릎담요 · 여린 빈티지", "kind": "lap", "src_key": "ali", "region": "해외", "is_pick": false, "is_ref": false, "rank": 50}];
+const FAV_KEY = 'zzae_subtle_lap_r4_favs_v1';
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch(e) {}
+const selectedColorIdx = {};
+const state = { grp: 'all', src: 'all', price: 'all', multiOnly: false, favOnly: false, q: '', sort: 'default' };
+
+const grid = document.getElementById('grid');
+const countText = document.getElementById('countText');
+const favCount = document.getElementById('favCount');
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function saveFavs() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch(e) {}
+  favCount.textContent = favs.size;
+}
+
+function activeColorOf(x) {
+  const cols = x.colors || [];
+  if (!cols.length) return null;
+  const idx = selectedColorIdx[x.id] ?? 0;
+  return cols[idx] || cols[0];
+}
+
+function render() {
+  let list = ITEMS.filter(x => {
+    if (state.grp === 'lap_all' && x.kind !== 'lap') return false;
+    else if (state.grp !== 'all' && state.grp !== 'lap_all' && x.group !== state.grp) return false;
+    if (state.src === 'dom' && x.region !== '국내') return false;
+    if (['ohouse','naver','coupang','ali'].includes(state.src) && x.src_key !== state.src) return false;
+    if (state.price === 'u15' && x.price_krw > 15000) return false;
+    if (state.price === 'u25' && x.price_krw > 25000) return false;
+    if (state.price === 'o25' && x.price_krw <= 25000) return false;
+    if (state.multiOnly && (x.colors || []).length <= 1) return false;
+    if (state.favOnly && !favs.has(x.id)) return false;
+    if (state.q) {
+      const colNames = (x.colors || []).map(c => c.name).join(' ');
+      const hay = [x.title, x.source, x.group_label, x.weave_type, x.palette, x.size, x.note, colNames].join(' ').toLowerCase();
+      if (!hay.includes(state.q)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === 'price-asc') list.sort((a,b) => a.price_krw - b.price_krw);
+  else if (state.sort === 'price-desc') list.sort((a,b) => b.price_krw - a.price_krw);
+  else if (state.sort === 'colors-desc') list.sort((a,b) => (b.colors?.length || 0) - (a.colors?.length || 0) || a.rank - b.rank);
+  else if (state.sort === 'lap-first') list.sort((a,b) => (a.kind === b.kind ? a.rank - b.rank : a.kind === 'lap' ? -1 : 1));
+
+  countText.innerHTML = `표시 중: <strong>${list.length}</strong> / ${ITEMS.length}종`;
+  favCount.textContent = favs.size;
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">조건에 맞는 블랭킷이 없습니다. 필터를 조정해 보세요.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(x => {
+    const isFav = favs.has(x.id);
+    const cols = x.colors || [];
+    const curIdx = selectedColorIdx[x.id] ?? 0;
+    const curCol = cols[curIdx] || null;
+    const imgSrc = (curCol && curCol.img_rel) ? curCol.img_rel : x.img_rel;
+    const showPrice = (curCol && curCol.price_krw) ? curCol.price_krw : x.price_krw;
+    const pillClass = x.kind === 'lap' ? 'img-pill-lap' : (x.group === 'tone_on_tone' ? 'img-pill-tone' : 'img-pill-faded');
+    const shortTag = x.kind === 'lap' ? '무릎담요' : (x.group === 'tone_on_tone' ? '톤온톤' : '여린워시드');
+    const colBadge = cols.length > 1 ? `<span class="img-pill img-pill-col">${cols.length}색</span>` : '';
+
+    let colorBlock = '';
+    if (cols.length > 0) {
+      const imgCnt = cols.filter(c => c.img_rel).length;
+      const hintTxt = cols.length > 1 ? (imgCnt > 0 ? `실사진 ${imgCnt}/${cols.length}` : `${cols.length}색 옵션`) : '단일 색상';
+      const activeLbl = curCol ? `${curCol.name}${curCol.sold_out ? ' (품절)' : ''}` : '';
+      const useChips = cols.length <= 6;
+      const controlsHtml = useChips
+        ? `<div class="color-chips">${cols.map((c, ci) => `<button type="button" class="cchip ${ci===curIdx?'active':''} ${c.sold_out?'sold-out':''}" data-id="${esc(x.id)}" data-ci="${ci}" title="${esc(c.name)}${c.sold_out?' (품절)':''}${c.img_rel?' · 실사진 보기':''}"><span class="cdot" style="background:${esc(c.hex)}"></span>${esc(c.name)}</button>`).join('')}</div>`
+        : `<div class="swatch-row">${cols.map((c, ci) => `<button type="button" class="swatch-btn ${ci===curIdx?'active':''} ${c.img_rel?'has-img':''} ${c.sold_out?'sold-out':''}" style="background:${esc(c.hex)}" data-id="${esc(x.id)}" data-ci="${ci}" title="${esc(c.name)}${c.sold_out?' (품절)':''}${c.img_rel?' · 클릭 시 실사진 전환':''}" aria-label="${esc(c.name)}"></button>`).join('')}</div>`;
+      colorBlock = `<div class="color-panel">
+        <div class="color-head">
+          <span class="color-active-name">색상: ${esc(activeLbl)}</span>
+          <span class="color-hint">${hintTxt}</span>
+        </div>
+        ${controlsHtml}
+      </div>`;
+    }
+
+    return `<article class="card" data-card-id="${esc(x.id)}">
+      <div class="thumb-box">
+        <img src="${esc(imgSrc)}" alt="${esc(x.title)}" loading="lazy" />
+        <div class="badge-tl">
+          <span class="img-pill img-pill-src">${esc(x.source)}</span>
+          <span class="img-pill ${pillClass}">${shortTag}</span>
+          ${colBadge}
+        </div>
+        <button class="fav-btn ${isFav ? 'is-fav' : ''}" data-id="${esc(x.id)}" title="찜하기" aria-label="찜하기">${isFav ? '♥' : '♡'}</button>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="price">₩${Number(showPrice).toLocaleString()}</span>
+          <span class="size-tag ${x.kind === 'lap' ? 'is-lap' : ''}">${esc(x.size)}</span>
+        </div>
+        <div class="card-title">${esc(x.title)}</div>
+        ${colorBlock}
+        <div class="tags-row">
+          <span class="mini-pill">${esc(x.weave_type)}</span>
+        </div>
+        <p class="note">${esc(x.note)}</p>
+        <a class="buy-link" href="${esc(x.url)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+document.querySelectorAll('.fbtn[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    state[f] = btn.dataset.val;
+    document.querySelectorAll(`.fbtn[data-filter="${f}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+});
+
+document.getElementById('multiOnlyBtn').addEventListener('click', e => {
+  state.multiOnly = !state.multiOnly;
+  e.currentTarget.classList.toggle('active', state.multiOnly);
+  render();
+});
+document.getElementById('favOnlyBtn').addEventListener('click', e => {
+  state.favOnly = !state.favOnly;
+  e.currentTarget.classList.toggle('warm-active', state.favOnly);
+  render();
+});
+document.getElementById('qInput').addEventListener('input', e => {
+  state.q = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById('sortSel').addEventListener('change', e => {
+  state.sort = e.target.value;
+  render();
+});
+grid.addEventListener('click', e => {
+  const sw = e.target.closest('.swatch-btn, .cchip');
+  if (sw) {
+    const id = sw.dataset.id;
+    const ci = Number(sw.dataset.ci);
+    selectedColorIdx[id] = ci;
+    render();
+    return;
+  }
+  const btn = e.target.closest('.fav-btn');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  saveFavs();
+  render();
+});
+document.getElementById('copyFavBtn').addEventListener('click', () => {
+  const picked = ITEMS.filter(x => favs.has(x.id));
+  if (!picked.length) { alert('먼저 마음에 드는 카드 우측 상단 ♡ 버튼을 눌러 찜해 주세요.'); return; }
+  const txt = picked.map((x, i) => {
+    const c = activeColorOf(x);
+    const colTxt = c ? ` · 선택색상: ${c.name}` : '';
+    const pr = (c && c.price_krw) ? c.price_krw : x.price_krw;
+    return `${i+1}. [${x.group_label} · ${x.source}] ${x.title}${colTxt} — ₩${Number(pr).toLocaleString()} (${x.size})\n   ${x.url}`;
+  }).join('\n');
+  navigator.clipboard.writeText(txt).then(() => alert(`찜한 ${picked.length}종 목록을 복사했습니다!`));
+});
+
+render();
+</script>
+</body>
+</html>

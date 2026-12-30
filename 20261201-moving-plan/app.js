@@ -1441,6 +1441,16 @@
             <small>120cm vs 160cm 공간·시야</small>
           </div>
         </a>
+        <a class="interior-hub-card" href="./blanket-series/index.html">
+          <div class="interior-hub-thumb">
+            <img src="./blanket-series-thumb.jpg?v=20261230" alt="블랭킷 시리즈" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill">110종 · 201색상</span>
+            <strong>블랭킷 시리즈 ↗</strong>
+            <small>톤온톤·무릎담요 50선 · 보헤미안 패턴 60선</small>
+          </div>
+        </a>
       </div>
     </section>`;
 
@@ -2231,6 +2241,7 @@
               <a class="mini-link" href="./storage-3d-viewer.html">창고 3D ↗</a>
               <a class="mini-link" href="./sofa-1p-vs-2p-compare.html">소파 비교 ↗</a>
               <a class="mini-link" href="./curtain-install-guide.html">커튼·빔 가이드 ↗</a>
+              <a class="mini-link" href="./blanket-series/index.html">블랭킷 시리즈 ↗</a>
             </div>
           </div>
         </details>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>플랜 A v3 · 그림 0% 저채도 톤다운 보헤미안·빈티지 패턴 블랭킷 60선</title>
+<style>
+  :root {
+    --bg: #F3F2EE;
+    --surface: #FFFFFF;
+    --surface-2: #EAE8E1;
+    --surface-3: #F8F7F4;
+    --ink: #1C1B18;
+    --ink-2: #57534E;
+    --ink-3: #78716C;
+    --accent: #2D4A3E;
+    --accent-soft: #E4ECE8;
+    --warm: #8A5A3B;
+    --warm-soft: #F3EAE2;
+    --slate-soft: #E7EAEE;
+    --slate: #334155;
+    --hairline: rgba(28, 27, 24, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 20px 72px;
+  }
+  .wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .surface {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+  }
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .pill-accent { background: var(--accent-soft); color: var(--accent); }
+  .pill-warm { background: var(--warm-soft); color: var(--warm); }
+  .pill-dark { background: #262522; color: #FAF9F6; }
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .lead {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    max-width: 880px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .kpi {
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; color: var(--ink); }
+  .kpi-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+  /* Editor Picks Strip */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .section-sub { font-size: 13px; color: var(--ink-3); }
+  .picks-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .pick-mini {
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform .16s ease;
+  }
+  .pick-mini:hover { transform: translateY(-2px); }
+  .pick-mini img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-2);
+  }
+  .pick-mini-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .pick-mini-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .pick-mini-price { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+  .pick-mini-src { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .pick-mini-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pick-mini-pal {
+    font-size: 11px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Filter Bar */
+  .controls {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    box-shadow: 0 8px 28px rgba(28, 27, 24, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-group-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-3);
+    margin-right: 4px;
+    min-width: 44px;
+  }
+  .fbtn {
+    border: none;
+    background: var(--bg);
+    color: var(--ink-2);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, color .15s;
+  }
+  .fbtn:hover { background: var(--surface-2); color: var(--ink); }
+  .fbtn.active { background: var(--accent); color: #FFFFFF; }
+  .fbtn.fav-active { background: var(--warm); color: #FFFFFF; }
+  .search-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-input, .sort-select {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #9A958C;
+    background: #FFFFFF;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-input:focus, .sort-select:focus { border-color: var(--accent); }
+  .search-input { width: 210px; }
+  .status-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-2);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .copy-fav-btn {
+    border: none;
+    background: var(--warm-soft);
+    color: var(--warm);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .copy-fav-btn:hover { background: #E9D9CA; }
+
+  /* Product Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(28, 27, 24, 0.07);
+  }
+  .thumb-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .badge-tl {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .img-pill {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+  }
+  .img-pill-src { background: rgba(28, 27, 24, 0.78); color: #FFF; }
+  .img-pill-new { background: rgba(45, 74, 62, 0.9); color: #FFF; }
+  .img-pill-best { background: rgba(138, 90, 59, 0.9); color: #FFF; }
+  .fav-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: #9A958C;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .fav-btn.is-fav { color: #C2410C; background: #FFF7ED; }
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .price {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .size-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .mini-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .mini-pill-pal {
+    background: var(--surface-3);
+    color: var(--ink-2);
+  }
+  .note {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.48;
+    flex: 1;
+  }
+  .buy-link {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 800;
+    transition: background .15s, color .15s;
+  }
+  .buy-link:hover { background: var(--accent); color: #FFF; }
+
+  .footer {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 20px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .footer a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+  }
+  .empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--ink-3);
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 1120px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .picks-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .picks-row { grid-template-columns: repeat(2, 1fr); }
+    .search-wrap { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .series-nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px;
+  }
+  .series-nav-left, .series-nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .snav-link {
+    text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 13px;
+    border-radius: 999px; background: #F3F2EE; color: #57534E; transition: background .15s, color .15s;
+  }
+  .snav-link:hover { background: #EAE8E1; color: #1C1B18; }
+  .snav-link.is-active { background: #2D4A3E; color: #FFFFFF; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="series-nav" aria-label="블랭킷 시리즈 이동">
+    <div class="series-nav-left">
+      <a class="snav-link" href="../index.html#interior">← 인테리어 인벤토리</a>
+    </div>
+    <div class="series-nav-tabs">
+      <a class="snav-link " href="./index.html">톤온톤·여린패턴·무릎담요 50선 (201색상)</a>
+      <a class="snav-link is-active" href="./boho-pattern-60.html">저채도 보헤미안·빈티지 패턴 60선</a>
+      <a class="snav-link" href="../planA-v3-3d-viewer.html">플랜 A 3D 뷰어 ↗</a>
+    </div>
+  </nav>
+
+  <section class="surface">
+    <div class="eyebrow-row">
+      <span class="pill pill-dark">그림·일러스트 0% · 순수 패턴 전용</span>
+      <span class="pill pill-accent">저채도 톤다운 보헤미안 · 빈티지</span>
+      <span class="pill pill-warm">플랜 A v3 딥그린·월넛·아이보리 매칭</span>
+      <span class="pill">실조회 · 육안 QA 60/60 통과</span>
+    </div>
+    <h1>저채도 톤다운 보헤미안·빈티지 패턴 블랭킷 60선</h1>
+    <p class="lead">풍경·동물·꽃 회화·토일 그림류와 쨍한 원색을 100% 배제하고, 킬림·모로칸·아즈텍·빈티지 체크·다마스크 직조 패턴만 국내(오늘의집 10 · 네이버 10 · 쿠팡 10)와 알리익스프레스(30)에서 실조회·육안 검수로 엄선했습니다.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">총 엄선 상품</div>
+        <div class="kpi-val">60종</div>
+        <div class="kpi-sub">신규 발굴 53종 · 베스트 재선별 7종</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">가성비 (3만원 이하)</div>
+        <div class="kpi-val">49종 (82%)</div>
+        <div class="kpi-sub">최저 ₩11,640 · 평균 ₩24,903</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">채널 구성</div>
+        <div class="kpi-val">국내 30 · 해외 30</div>
+        <div class="kpi-sub">오늘의집 10 · 네이버 10 · 쿠팡 10 · 알리 30</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">규격 · 필터링 기준</div>
+        <div class="kpi-val">130×160cm↑</div>
+        <div class="kpi-sub">2~3인 소파 실사용 · 원시 1,952건 중 엄선</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface">
+    <div class="section-head">
+      <div>
+        <h2>플랜 A v3 추천 매칭 TOP 10</h2>
+        <div class="section-sub">딥그린 암막커튼 · 바오트 소파 · 월넛/블랙/스텐 조합에 가장 자연스럽게 스며드는 저채도 핵심 픽</div>
+      </div>
+      <span class="pill pill-accent">더스티 올리브 · 모카 · 워시드 샌드 · 차콜</span>
+    </div>
+    <div class="picks-row">
+      <a class="pick-mini" href="https://ko.aliexpress.com/item/1005012670939811.html" target="_blank" rel="noopener">
+        <img src="img_global/ali_01.jpg" alt="샌드·더스티세이지 모로칸 킬림 다이아 자카드 소파 블랭킷 (Boho Kilim Jacquard)" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩24,250</span>
+            <span class="pick-mini-src">알리익스프레스</span>
+          </div>
+          <div class="pick-mini-title">샌드·더스티세이지 모로칸 킬림 다이아 자카드 소파 블랭킷 (Boho Kilim Jacquard)</div>
+          <div class="pick-mini-pal">워시드 샌드 · 더스티 세이지 · 뮤트 테라코타 · 오트밀</div>
+        </div>
+      </a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005003389985079.html" target="_blank" rel="noopener">
+        <img src="img_global/ali_02.jpg" alt="네팔 빈티지 다마스크·페르시안 패치워크 양각 자카드 프린지 블랭킷 (Vintage Damask Patchwork)" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩29,850</span>
+            <span class="pick-mini-src">알리익스프레스</span>
+          </div>
+          <div class="pick-mini-title">네팔 빈티지 다마스크·페르시안 패치워크 양각 자카드 프린지 블랭킷 (Vintage Damask Patchwork)</div>
+          <div class="pick-mini-pal">더스티 올리브 · 워시드 오커 · 뮤트 버건디 브릭 · 토프</div>
+        </div>
+      </a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005005528505567.html" target="_blank" rel="noopener">
+        <img src="img_global/ali_06.jpg" alt="더스티 올리브·크림 쉐브론 기하학 직조 태슬 블랭킷 (Dusty Olive Chevron Knit)" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩27,400</span>
+            <span class="pick-mini-src">알리익스프레스</span>
+          </div>
+          <div class="pick-mini-title">더스티 올리브·크림 쉐브론 기하학 직조 태슬 블랭킷 (Dusty Olive Chevron Knit)</div>
+          <div class="pick-mini-pal">더스티 올리브 · 세이지 · 오트밀 크림</div>
+        </div>
+      </a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005009366141637.html" target="_blank" rel="noopener">
+        <img src="img_global/ali_08.jpg" alt="차콜·크림 모로칸 라비린스 다이아몬드 자카드 소파 블랭킷 (Moroccan Labyrinth Diamond)" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩29,550</span>
+            <span class="pick-mini-src">알리익스프레스</span>
+          </div>
+          <div class="pick-mini-title">차콜·크림 모로칸 라비린스 다이아몬드 자카드 소파 블랭킷 (Moroccan Labyrinth Diamond)</div>
+          <div class="pick-mini-pal">차콜 블랙 · 크림 아이보리 · 워시드 그레이</div>
+        </div>
+      </a><a class="pick-mini" href="https://smartstore.naver.com/bestplay/products/7090677970" target="_blank" rel="noopener">
+        <img src="img_dom/dom_11.jpg" alt="슈퍼아재 보헤미안 감성 패턴 태슬 블랭킷 130×170" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩16,900</span>
+            <span class="pick-mini-src">네이버</span>
+          </div>
+          <div class="pick-mini-title">슈퍼아재 보헤미안 감성 패턴 태슬 블랭킷 130×170</div>
+          <div class="pick-mini-pal">딥 올리브 그린 · 오트밀 크림</div>
+        </div>
+      </a><a class="pick-mini" href="https://smartstore.naver.com/batoplaza/products/13966455388" target="_blank" rel="noopener">
+        <img src="img_dom/dom_13.jpg" alt="batoplaza 모로코 태슬형 자카드 다용도 블랭킷 130×180" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩23,780</span>
+            <span class="pick-mini-src">네이버</span>
+          </div>
+          <div class="pick-mini-title">batoplaza 모로코 태슬형 자카드 다용도 블랭킷 130×180</div>
+          <div class="pick-mini-pal">더스티 슬레이트 그린 · 오트밀 베이지</div>
+        </div>
+      </a><a class="pick-mini" href="https://smartstore.naver.com/mgfg0009/products/13977895147" target="_blank" rel="noopener">
+        <img src="img_dom/dom_17.jpg" alt="천경구상회 양면 웨이브 태슬 멀티 블랭킷 130×180" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩30,330</span>
+            <span class="pick-mini-src">네이버</span>
+          </div>
+          <div class="pick-mini-title">천경구상회 양면 웨이브 태슬 멀티 블랭킷 130×180</div>
+          <div class="pick-mini-pal">오트밀 · 더스티 세이지 · 웜 토프</div>
+        </div>
+      </a><a class="pick-mini" href="https://www.coupang.com/vp/products/9825955362?itemId=29430083261&amp;vendorItemId=96339906172" target="_blank" rel="noopener">
+        <img src="img_dom/dom_29.jpg" alt="모로코 양탄자 기하학 킬림 소파 블랭킷 130×180" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩31,500</span>
+            <span class="pick-mini-src">쿠팡</span>
+          </div>
+          <div class="pick-mini-title">모로코 양탄자 기하학 킬림 소파 블랭킷 130×180</div>
+          <div class="pick-mini-pal">더스티 올리브 · 머드 브라운 · 토프 · 오트밀</div>
+        </div>
+      </a><a class="pick-mini" href="https://ko.aliexpress.com/item/1005012639933273.html" target="_blank" rel="noopener">
+        <img src="img_global/ali_29.jpg" alt="더스티 올리브·카키 킬림 에스닉 자카드 사방 프린지 소파 블랭킷 (Dusty Olive Kilim)" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩24,900</span>
+            <span class="pick-mini-src">알리익스프레스</span>
+          </div>
+          <div class="pick-mini-title">더스티 올리브·카키 킬림 에스닉 자카드 사방 프린지 소파 블랭킷 (Dusty Olive Kilim)</div>
+          <div class="pick-mini-pal">더스티 올리브 · 카키 샌드 · 워시드 인디고 · 뮤트 오커</div>
+        </div>
+      </a><a class="pick-mini" href="https://www.coupang.com/vp/products/9842398506?itemId=29482219597&amp;vendorItemId=96390329858" target="_blank" rel="noopener">
+        <img src="img_dom/dom_30.jpg" alt="데이소이 모로칸 에스닉 자카드 소파커버 (04 다크그레이)" loading="lazy" />
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price">₩31,790</span>
+            <span class="pick-mini-src">쿠팡</span>
+          </div>
+          <div class="pick-mini-title">데이소이 모로칸 에스닉 자카드 소파커버 (04 다크그레이)</div>
+          <div class="pick-mini-pal">워시드 샌드 · 오트밀 · 다크 차콜</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="필터 및 정렬">
+    <div class="ctrl-row">
+      <span class="ctrl-group-label">쇼핑몰</span>
+      <button class="fbtn active" data-filter="src" data-val="all">전체 (60)</button>
+      <button class="fbtn" data-filter="src" data-val="dom">국내 (30)</button>
+      <button class="fbtn" data-filter="src" data-val="ohouse">오늘의집 (10)</button>
+      <button class="fbtn" data-filter="src" data-val="naver">네이버 (10)</button>
+      <button class="fbtn" data-filter="src" data-val="coupang">쿠팡 (10)</button>
+      <button class="fbtn" data-filter="src" data-val="ali">알리익스프레스 (30)</button>
+      <div class="search-wrap">
+        <input id="qInput" class="search-input" type="search" placeholder="키워드 (올리브, 킬림, 180, 체크...)" />
+        <select id="sortSel" class="sort-select" aria-label="정렬">
+          <option value="default">추천 교차순</option>
+          <option value="price-asc">낮은 가격순</option>
+          <option value="price-desc">높은 가격순</option>
+          <option value="dom-first">국내 먼저</option>
+          <option value="ali-first">알리 먼저</option>
+        </select>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-group-label">패턴류</span>
+      <button class="fbtn active" data-filter="cat" data-val="all">전체 패턴</button>
+      <button class="fbtn" data-filter="cat" data-val="kilim">킬림·보헤미안 (13)</button>
+      <button class="fbtn" data-filter="cat" data-val="moroccan">모로칸·베르베르 (22)</button>
+      <button class="fbtn" data-filter="cat" data-val="tribal">아즈텍·트라이벌 (11)</button>
+      <button class="fbtn" data-filter="cat" data-val="stripe">스트라이프·쉐브론 (7)</button>
+      <button class="fbtn" data-filter="cat" data-val="vintage">빈티지 체크·다마스크 (7)</button>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-group-label">조건</span>
+      <button class="fbtn active" data-filter="price" data-val="all">전체 가격</button>
+      <button class="fbtn" data-filter="price" data-val="u20">2만원 미만</button>
+      <button class="fbtn" data-filter="price" data-val="20to30">2~3만원</button>
+      <button class="fbtn" data-filter="price" data-val="o30">3만원 초과</button>
+      <button class="fbtn" id="newOnlyBtn">신규 발굴만 (53)</button>
+      <button class="fbtn" id="favOnlyBtn">♥ 찜한 항목 (<span id="favCount">0</span>)</button>
+    </div>
+    <div class="status-line">
+      <span id="countText">표시 중: <strong>60</strong> / 60종</span>
+      <button class="copy-fav-btn" id="copyFavBtn">찜한 상품 목록 복사</button>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="footer">
+    <div>2026-12-30 실조회 · 60종 전수 로컬 이미지 저장(깨짐 0%) · 그림류 0% / 고채도 0% 육안 QA 완료</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="https://zaelee.github.io/ZZEE/20261201-moving-plan/planA-v3-3d-viewer.html" target="_blank" rel="noopener">플랜 A v3 3D 뷰어 열기 ↗</a>
+      <a href="./index.html">톤온톤·여린패턴·무릎담요 50선 (201색상) →</a>
+      <a href="../index.html#interior">← 인테리어 인벤토리</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const ITEMS = [{"id": "dom_01", "source": "오늘의집", "title": "마켓비 MONOTRI 기하학 패턴 블랭킷 담요 130×170 (ISB0024)", "url": "https://store.ohou.se/goods/141099", "price_krw": 19000, "size": "130×170cm", "pattern_type": "기하학 트라이앵글·다이아", "palette": "차콜 · 오트밀 크림 (저대비 모노톤)", "mood_tags": ["저채도", "모노톤", "보헤미안기하학", "가성비", "무료배송"], "note": "1만원대 무료배송. 잔잔한 차콜·크림 기하학 반복 패턴으로 아이보리 소파와 블랙·스텐 포인트 사이를 깔끔하게 연결.", "img_rel": "img_dom/dom_01.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/1561445454_113394_1.jpg?w=720", "is_new": true, "region": "국내", "rank": 1, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_01", "source": "알리익스프레스", "title": "샌드·더스티세이지 모로칸 킬림 다이아 자카드 소파 블랭킷 (Boho Kilim Jacquard)", "url": "https://ko.aliexpress.com/item/1005012670939811.html", "price_krw": 24250, "size": "130×180cm (180×180 / 180×230 옵션)", "pattern_type": "보헤미안 킬림", "palette": "워시드 샌드 · 더스티 세이지 · 뮤트 테라코타 · 오트밀", "mood_tags": ["저채도 킬림", "고밀도 500gsm", "사방 프린지", "무료배송"], "note": "GIOMIGU 공식 스토어(4.6★) 500gsm 고밀도 자카드. 물 빠진 샌드·세이지·테라코타 배색이 딥그린 커튼과 아이보리 소파를 자연스럽게 연결(무료배송).", "img_rel": "img_global/ali_01.jpg", "is_new": true, "region": "해외", "rank": 2, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": true, "src_key": "ali"}, {"id": "dom_02", "source": "오늘의집", "title": "갤러리데코 양면 북유럽 에스닉 인디안 소파커버 블랭킷 180×230", "url": "https://store.ohou.se/goods/1531796", "price_krw": 32800, "size": "180×230cm", "pattern_type": "나바호·에스닉 기하학 (양면)", "palette": "오트밀 · 더스티 세이지 · 톤다운 러스트 · 차콜", "mood_tags": ["저채도", "나바호킬림", "대형180x230", "양면직조", "태슬프린지"], "note": "2~3인 소파 전체를 덮는 180×230cm 대형 양면 자카드. 오트밀 바탕에 톤다운 세이지·브라운 포인트라 딥그린 커튼과 조화로움.", "img_rel": "img_dom/dom_02.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/166063049065651282.jpg?w=720", "is_new": true, "region": "국내", "rank": 3, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_02", "source": "알리익스프레스", "title": "네팔 빈티지 다마스크·페르시안 패치워크 양각 자카드 프린지 블랭킷 (Vintage Damask Patchwork)", "url": "https://ko.aliexpress.com/item/1005003389985079.html", "price_krw": 29850, "size": "150×190cm", "pattern_type": "빈티지 페르시안·다마스크", "palette": "더스티 올리브 · 워시드 오커 · 뮤트 버건디 브릭 · 토프", "mood_tags": ["빈티지 다마스크", "패치워크 직조", "수술 프린지", "무료배송"], "note": "양각 다마스크·페르시안 문양을 더스티 올리브·오커·딥브릭으로 톤다운 직조한 150×190cm 헤비 태피스트리. 월넛·딥그린 공간에 무게감 부여(무료배송).", "img_rel": "img_global/ali_02.jpg", "is_new": true, "region": "해외", "rank": 4, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": true, "src_key": "ali"}, {"id": "dom_03", "source": "오늘의집", "title": "에르엔 사계절 초코 체크 모던 소파커버 덮개 천", "url": "https://store.ohou.se/goods/3916537", "price_krw": 35900, "size": "200×210cm (4size 선택)", "pattern_type": "빈티지 타탄 체크", "palette": "모카 브라운 · 워시드 슬레이트 · 오트밀", "mood_tags": ["저채도", "빈티지체크", "대형소파커버", "월넛매칭"], "note": "깊은 초코·모카 브라운과 톤다운 슬레이트가 교차하는 빈티지 체크. 월넛 가구와 딥그린 암막커튼 무드에 안정적으로 안착.", "img_rel": "img_dom/dom_03.jpg", "img_url": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-458084325646464.jpg?w=720", "is_new": true, "region": "국내", "rank": 5, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_03", "source": "알리익스프레스", "title": "오트밀·차콜 모로칸 베르베르 다이아몬드 자카드 소파 블랭킷 (Moroccan Berber Diamond)", "url": "https://ko.aliexpress.com/item/1005013258621422.html", "price_krw": 19700, "size": "130×180cm (대형 옵션 다수)", "pattern_type": "모로칸 기하학", "palette": "오트밀 · 차콜 · 뮤트 오커 · 워시드 베이지", "mood_tags": ["모로칸 다이아", "1만원대 가성비", "사방 프린지", "무료배송"], "note": "19,700원 무료배송에 130×180cm 정사이즈. 오트밀 바탕에 차콜·뮤트 오커 베르베르 마름모가 촘촘히 짜여 차분한 보헤미안 포인트 연출.", "img_rel": "img_global/ali_03.jpg", "is_new": true, "region": "해외", "rank": 6, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_04", "source": "오늘의집", "title": "피카우스 북유럽 에스닉 거즈 대형 소파커버 블랭킷 (2sizes)", "url": "https://store.ohou.se/goods/4117893", "price_krw": 36800, "size": "150×230cm (대형)", "pattern_type": "빈티지 페르시안 메달리온", "palette": "워시드 샌드 · 오트밀 · 더스티 슬레이트 블루", "mood_tags": ["저채도", "페르시안메달리온", "워시드감성", "대형150x230"], "note": "빛바랜 듯한 워시드 샌드·슬레이트 블루 페르시안 문양. 부드러운 면 거즈 터치로 아이보리 소파 위에 자연스럽게 드레이프됨.", "img_rel": "img_dom/dom_04.jpg", "img_url": "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-512266384195712.jpg?w=720", "is_new": true, "region": "국내", "rank": 7, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_04", "source": "알리익스프레스", "title": "나바호 쉐브론 기하학 태피스트리 태슬 소파 블랭킷 (Navajo Chevron Woven)", "url": "https://ko.aliexpress.com/item/1005003061046070.html", "price_krw": 27400, "size": "130×170cm", "pattern_type": "아즈텍·나바호", "palette": "워시드 샌드 · 차콜 · 토프 · 뮤트 브릭", "mood_tags": ["나바호 쉐브론", "직조 태피스트리", "청키 태슬", "무료배송"], "note": "샌드·차콜·토프 중심에 뮤트 브릭 한 줄로 절제미를 살린 나바호 쉐브론 직조. 모서리 굵은 태슬 마감으로 베이지 소파 드레이프에 최적(무료배송).", "img_rel": "img_global/ali_04.jpg", "is_new": true, "region": "해외", "rank": 8, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_05", "source": "오늘의집", "title": "마켓비 DINOBO 블랙패턴 빈티지 오너먼트 담요 145×200", "url": "https://store.ohou.se/goods/141108", "price_krw": 41000, "size": "145×200cm", "pattern_type": "빈티지 다마스크·보헤미안 오너먼트", "palette": "차콜 블랙 · 애쉬 그레이 (톤온톤)", "mood_tags": ["저채도", "다마스크오너먼트", "무채색시크", "프리미엄4만원대", "무료배송"], "note": "4만원대 프리미엄(무료배송). 채도를 완전히 뺀 차콜·애쉬 다마스크 반복 문양으로 스텐·블랙 소품이 있는 모던 빈티지 공간에 제격.", "img_rel": "img_dom/dom_05.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/1561445572_111236_1.jpg?w=720", "is_new": true, "region": "국내", "rank": 9, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_05", "source": "알리익스프레스", "title": "워시드 블랙·오트밀 에스닉 버티컬 트라이벌 스트라이프 자카드 블랭킷 (Tribal Vertical Stripe)", "url": "https://ko.aliexpress.com/item/1005007452849921.html", "price_krw": 13532, "size": "130×180cm", "pattern_type": "에스닉 스트라이프", "palette": "워시드 블랙 · 차콜 · 오트밀", "mood_tags": ["1만원대 초가성비", "Choice 무료배송", "모노톤 에스닉", "사방 프린지"], "note": "13,532원(1만원 이상 Choice 무료배송) 초가성비! 워시드 블랙·오트밀 세로 부족 문양 스트라이프라 블랙·스텐·월넛 포인트와 완벽한 모노톤 조화.", "img_rel": "img_global/ali_05.jpg", "is_new": true, "region": "해외", "rank": 10, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": false, "src_key": "ali"}, {"id": "dom_06", "source": "오늘의집", "title": "블랑쉬하우스 멀티 자가드 에스닉 페이즐리 블랭킷 140×220", "url": "https://store.ohou.se/goods/2448929", "price_krw": 44800, "size": "140×220cm", "pattern_type": "빈티지 페르시안 페이즐리·오너먼트", "palette": "톤다운 러스트 · 더스티 올리브 · 차콜", "mood_tags": ["저채도", "페이즐리", "자카드직조", "프리미엄4만원대", "대형140x220"], "note": "4만원대 프리미엄. 원색을 뺀 묵직한 빈티지 러스트·올리브·차콜 자카드 직조로 소파에 툭 걸치기만 해도 보헤미안 무드 완성.", "img_rel": "img_dom/dom_06.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/169952652284635561.jpg?w=720", "is_new": true, "region": "국내", "rank": 11, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_06", "source": "알리익스프레스", "title": "더스티 올리브·크림 쉐브론 기하학 직조 태슬 블랭킷 (Dusty Olive Chevron Knit)", "url": "https://ko.aliexpress.com/item/1005005528505567.html", "price_krw": 27400, "size": "127×170cm", "pattern_type": "에스닉 스트라이프", "palette": "더스티 올리브 · 세이지 · 오트밀 크림", "mood_tags": ["딥그린 톤온톤", "쉐브론 직조", "풍성한 태슬", "무료배송"], "note": "채도를 낮춘 더스티 올리브·크림 쉐브론 직조 패턴과 볼륨감 있는 태슬 마감. 딥그린 커튼과 자연스러운 동색조 레이어드 완성(무료배송).", "img_rel": "img_global/ali_06.jpg", "is_new": true, "region": "해외", "rank": 12, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": true, "src_key": "ali"}, {"id": "dom_07", "source": "오늘의집", "title": "블랑쉬하우스 클래식 기하학패턴 보헤미안 빈티지 코튼 블랭킷", "url": "https://store.ohou.se/goods/658155", "price_krw": 45800, "size": "130×160cm (술 포함)", "pattern_type": "모로칸 다이아·킬림 자카드", "palette": "오트밀 크림 · 워시드 차콜 (저대비)", "mood_tags": ["저채도", "모로칸다이아", "코튼직조", "프리미엄4만원대", "태슬프린지"], "note": "4만원대 프리미엄(코튼 소재). 세로로 정돈된 모로칸 다이아몬드와 킬림 보더 조합이 담백하고 고급스러움.", "img_rel": "img_dom/dom_07.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/161095127227524946.jpg?w=720", "is_new": true, "region": "국내", "rank": 13, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_07", "source": "알리익스프레스", "title": "뮤트 러스트·모카·올리브 보헤미안 지그재그 쉐브론 직조 블랭킷 (Earth Chevron Boho)", "url": "https://ko.aliexpress.com/item/1005007175335770.html", "price_krw": 22100, "size": "127×180cm (130×230 옵션)", "pattern_type": "에스닉 스트라이프", "palette": "뮤트 러스트 · 모카 브라운 · 더스티 올리브 · 차콜", "mood_tags": ["어스톤 쉐브론", "보헤미안 직조", "긴 프린지", "무료배송"], "note": "원색을 뺀 러스트·모카·올리브·차콜 어스톤 지그재그 패턴으로 월넛 가구와 딥그린 커튼 사이를 따뜻하게 이어주는 보헤미안 스로우(무료배송).", "img_rel": "img_global/ali_07.jpg", "is_new": true, "region": "해외", "rank": 14, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": false, "src_key": "ali"}, {"id": "dom_08", "source": "오늘의집", "title": "블랑쉬하우스 브라운 기하학 에스닉 빈티지 소파 블랭킷", "url": "https://store.ohou.se/goods/1591718", "price_krw": 45800, "size": "160×200cm", "pattern_type": "나바호·아즈텍 기하학 킬림", "palette": "모카 브라운 · 머드 토프 · 차콜 · 오트밀", "mood_tags": ["저채도", "나바호아즈텍", "어스톤", "프리미엄4만원대", "160x200"], "note": "4만원대 프리미엄(160×200cm). 따뜻한 브라운·토프·차콜 어스 팔레트의 정통 나바호 기하학 패턴으로 월넛 가구와 찰떡.", "img_rel": "img_dom/dom_08.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/166365022274581788.jpg?w=720", "is_new": true, "region": "국내", "rank": 15, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_08", "source": "알리익스프레스", "title": "차콜·크림 모로칸 라비린스 다이아몬드 자카드 소파 블랭킷 (Moroccan Labyrinth Diamond)", "url": "https://ko.aliexpress.com/item/1005009366141637.html", "price_krw": 29550, "size": "130×170cm", "pattern_type": "모로칸 기하학", "palette": "차콜 블랙 · 크림 아이보리 · 워시드 그레이", "mood_tags": ["모로칸 다이아", "모노톤 빈티지", "자카드 직조", "무료배송"], "note": "정교한 차콜·크림 모로칸 기하학 미로 마름모 자카드 직조. 색감을 모노톤으로 눌러 베이지 소파와 블랙 프레임에 세련된 에스닉 무드 부여(무료배송).", "img_rel": "img_global/ali_08.jpg", "is_new": true, "region": "해외", "rank": 16, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": true, "src_key": "ali"}, {"id": "dom_09", "source": "오늘의집", "title": "이케아 랍캇포트(RÅGKATTFOT) 순면 스트라이프 태슬 스로우 130×170", "url": "https://store.ohou.se/goods/3879239", "price_krw": 26400, "size": "130×170cm", "pattern_type": "빈티지 우븐 스트라이프 (프린지)", "palette": "모카 브라운 · 차콜 블랙 · 오트밀", "mood_tags": ["저채도", "빈티지스트라이프", "순면100%", "기존베스트선별"], "note": "기존 조사 베스트 재선별. 순면 100% 차분한 브라운·블랙 잔스트라이프와 프린지 마감으로 유행 타지 않는 빈티지 기본템.", "img_rel": "img_dom/dom_09.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/openapi/1239319/1765779640684.jpg?w=720", "is_new": false, "already_seen": true, "region": "국내", "rank": 17, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_09", "source": "알리익스프레스", "title": "워시드 차콜·오트밀 모로칸 컨센트릭 다이아몬드 자카드 태슬 블랭킷 (Concentric Moroccan Diamond)", "url": "https://ko.aliexpress.com/item/1005004651648500.html", "price_krw": 23650, "size": "130×170cm", "pattern_type": "모로칸 기하학", "palette": "워시드 차콜 · 오트밀 · 에크루", "mood_tags": ["동심원 다이아", "양면 자카드", "코너 태슬", "무료배송"], "note": "겹겹이 반복되는 모로칸 다이아몬드 자카드와 코너 폼폼 태슬 마감. 차분한 차콜·오트밀 대비로 패턴 존재감은 살리되 산만하지 않음(무료배송).", "img_rel": "img_global/ali_09.jpg", "is_new": true, "region": "해외", "rank": 18, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_10", "source": "오늘의집", "title": "러빙랩 감성 에스닉 보헤미안 소파커버 블랭킷 (2size)", "url": "https://store.ohou.se/goods/1123771", "price_krw": 26800, "size": "150×190cm (220×250cm 옵션)", "pattern_type": "보헤미안 다이아·에스닉 자카드", "palette": "딥 포레스트 그린 · 차콜 · 오트밀 크림", "mood_tags": ["저채도", "딥그린매칭", "보헤미안다이아", "기존베스트선별"], "note": "기존 조사 베스트 재선별. 플랜 A v3의 딥그린 암막커튼과 톤이 정확히 맞물리는 톤다운 그린·차콜 에스닉 패턴.", "img_rel": "img_dom/dom_10.jpg", "img_url": "https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/163886190348494697.jpg?w=720", "is_new": false, "already_seen": true, "region": "국내", "rank": 19, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ohouse"}, {"id": "global_10", "source": "알리익스프레스", "title": "워시드 블랙 엠보 인터로킹 트라이벌 자카드 소파 블랭킷 (Washed Black Tribal Embossed)", "url": "https://ko.aliexpress.com/item/1005012779563918.html", "price_krw": 14950, "size": "130×180cm (180×150 / 180×200 옵션)", "pattern_type": "트라이벌·부족 기하학", "palette": "워시드 블랙 · 스모키 차콜", "mood_tags": ["1만원대 가성비", "다크 모노톤", "인터로킹 기하학", "무료배송"], "note": "14,950원 무료배송. 워시드 블랙·스모키 차콜 톤온톤으로 인터로킹 트라이벌 기하학을 직조해 베이지 소파 위 무게감 있는 다크 포인트로 적합.", "img_rel": "img_global/ali_10.jpg", "is_new": true, "region": "해외", "rank": 20, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_11", "source": "네이버", "title": "슈퍼아재 보헤미안 감성 패턴 태슬 블랭킷 130×170", "url": "https://smartstore.naver.com/bestplay/products/7090677970", "price_krw": 16900, "size": "130×170cm", "pattern_type": "보헤미안 쉐브론·지그재그", "palette": "딥 올리브 그린 · 오트밀 크림", "mood_tags": ["저채도", "쉐브론지그재그", "딥그린매칭", "가성비", "태슬프린지"], "note": "1만원대 할인가(16,900원). 딥그린 암막커튼과 아이보리 소파 사이를 이어주는 톤다운 딥올리브·크림 쉐브론 직조.", "img_rel": "img_dom/dom_11.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_8463517/84635178292.jpg?type=f640", "is_new": true, "region": "국내", "rank": 21, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": true, "src_key": "naver"}, {"id": "global_11", "source": "알리익스프레스", "title": "워시드 블랙·에크루 트라이벌 스티치 라인 셔닐 자카드 블랭킷 (Tribal Stitch Chenille)", "url": "https://ko.aliexpress.com/item/1005008364369495.html", "price_krw": 26350, "size": "130×180cm", "pattern_type": "트라이벌·부족 기하학", "palette": "워시드 블랙 · 에크루 크림 · 차콜", "mood_tags": ["핸드스티치풍", "두툼한 셔닐", "사방 프린지", "무료배송"], "note": "아프리카 머드클로스(Mudcloth) 느낌의 에크루 기하학 스티치 패턴을 워시드 블랙 셔닐 자카드로 구현. 블랙·월넛 인테리어와 궁합 최고(무료배송).", "img_rel": "img_global/ali_11.jpg", "is_new": true, "region": "해외", "rank": 22, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_12", "source": "네이버", "title": "픽투컴퍼니 보헤미안 기하학 프린지 니트 소파 담요 130×160", "url": "https://smartstore.naver.com/sky88890/products/13885140499", "price_krw": 20260, "size": "130×160cm", "pattern_type": "모로칸·아즈텍 기하학 프린지", "palette": "오트밀 · 톤다운 테라코타 · 슬레이트 차콜", "mood_tags": ["저채도", "보헤미안기하학", "태슬프린지", "무료배송"], "note": "2만원 초반 무료배송. 오트밀 바탕에 차분히 눌린 테라코타·슬레이트 기하학 문양과 굵은 술 장식이 포인트.", "img_rel": "img_dom/dom_12.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_9142965/91429651877.jpg?type=f640", "is_new": true, "region": "국내", "rank": 23, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "naver"}, {"id": "global_12", "source": "알리익스프레스", "title": "오트밀·차콜 모로칸 베르베르 웨이브 스트라이프 자카드 소파 블랭킷 (Berber Wavy Stripe)", "url": "https://ko.aliexpress.com/item/1005010240464461.html", "price_krw": 14250, "size": "130×183cm", "pattern_type": "모로칸 기하학", "palette": "오트밀 크림 · 워시드 블랙 · 차콜", "mood_tags": ["1만원대 가성비", "베르베르 패턴", "사방 프린지", "무료배송"], "note": "14,250원 무료배송에 130×183cm 넉넉한 규격. 수공예 베르베르 러그에서 영감을 받은 자유로운 블랙 웨이브 라인과 도톰한 크림 직조감.", "img_rel": "img_global/ali_12.jpg", "is_new": true, "region": "해외", "rank": 24, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_13", "source": "네이버", "title": "batoplaza 모로코 태슬형 자카드 다용도 블랭킷 130×180", "url": "https://smartstore.naver.com/batoplaza/products/13966455388", "price_krw": 23780, "size": "130×180cm", "pattern_type": "모로칸 다이아 격자 자카드", "palette": "더스티 슬레이트 그린 · 오트밀 베이지", "mood_tags": ["저채도", "모로칸다이아", "더스티그린", "자카드직조"], "note": "채도를 낮춘 세이지·슬레이트 그린 바탕에 크림빛 모로칸 기하학 격자가 은은하게 짜여 딥그린 커튼과 자연스럽게 호응.", "img_rel": "img_dom/dom_13.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_9151096/91510966924.jpg?type=f640", "is_new": true, "region": "국내", "rank": 25, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": true, "src_key": "naver"}, {"id": "global_13", "source": "알리익스프레스", "title": "그레이지·크림 모로칸 아즈텍 양면 셔닐 자카드 소파 블랭킷 (Greige Aztec Reversible)", "url": "https://ko.aliexpress.com/item/1005009385385730.html", "price_krw": 20950, "size": "130×180cm", "pattern_type": "모로칸 기하학", "palette": "그레이지 · 토프 · 크림 아이보리", "mood_tags": ["양면 자카드", "초저채도 뉴트럴", "사방 프린지", "무료배송"], "note": "채도를 완전히 덜어낸 그레이지·크림 양면 셔닐 자카드. 기하학 트라이벌 라인이 은은하게 살아있어 어떤 톤의 소파에도 이질감 없이 녹아듦(무료배송).", "img_rel": "img_global/ali_13.jpg", "is_new": true, "region": "해외", "rank": 26, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_14", "source": "네이버", "title": "제이제이아울렛 북유럽 엔틱 에스닉 소파 블랭킷 130×180", "url": "https://smartstore.naver.com/gogojjcompany/products/11162486481", "price_krw": 24500, "size": "130×180cm (180×230cm 옵션)", "pattern_type": "나바호·에스닉 킬림 보더", "palette": "워시드 오트밀 · 더스티 올리브 · 머드 브라운", "mood_tags": ["저채도", "나바호킬림", "오트밀어스톤", "소파커버겸용"], "note": "따뜻한 오트밀 바탕에 머드 브라운·올리브 나바호 문양을 배치해 바오트 아이보리 소파에 이질감 없이 녹아듦.", "img_rel": "img_dom/dom_14.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_8870699/88706996803.1.jpg?type=f640", "is_new": true, "region": "국내", "rank": 27, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "naver"}, {"id": "global_14", "source": "알리익스프레스", "title": "토프 그레이지 선염 모로칸 다이아 도트 자카드 소파 블랭킷 (Yarn-Dyed Moroccan Dot)", "url": "https://ko.aliexpress.com/item/1005013642230732.html", "price_krw": 14250, "size": "130×180cm", "pattern_type": "모로칸 기하학", "palette": "토프 그레이지 · 차콜 프린지 · 워시드 그레이", "mood_tags": ["1만원대 초가성비", "Choice 무료배송", "선염 면사", "차콜 태슬"], "note": "14,250원(1만원 이상 Choice 무료배송). 선염 면사로 잔잔한 모로칸 마름모 도트를 직조하고 테두리에 차콜 프린지를 둘러 정돈된 빈티지 무드.", "img_rel": "img_global/ali_14.jpg", "is_new": true, "region": "해외", "rank": 28, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_15", "source": "네이버", "title": "누보피크 에스닉 보헤미안 아커쑤 멀티 커버 블랭킷 130×160", "url": "https://smartstore.naver.com/nouvopic/products/13605158117", "price_krw": 24900, "size": "130×160cm", "pattern_type": "나바호 킬림 다이아", "palette": "워시드 샌드 · 모카 브라운 · 차콜", "mood_tags": ["저채도", "킬림다이아", "샌드브라운", "빈티지무드"], "note": "할인가 24,900원. 워시드 샌드와 깊은 브라운·차콜이 겹치는 전형적인 빈티지 킬림 팔레트로 월넛 가구와 궁합 우수.", "img_rel": "img_dom/dom_15.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_9114966/91149668529.jpg?type=f640", "is_new": true, "region": "국내", "rank": 29, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "naver"}, {"id": "global_15", "source": "알리익스프레스", "title": "오트밀·머드브라운 나바호 다이아몬드 직조 태슬 블랭킷 (Navajo Mud Brown Diamond)", "url": "https://ko.aliexpress.com/item/1005009304144102.html", "price_krw": 28700, "size": "130×170cm", "pattern_type": "아즈텍·나바호", "palette": "오트밀 샌드 · 머드 브라운 · 토프", "mood_tags": ["나바호 다이아", "어스 뉴트럴", "코너 태슬", "무료배송"], "note": "오트밀 샌드 바탕에 머드 브라운·토프 단 두 계열로만 짠 나바호 기하학 직조. 월넛 가구와 베이지 소파 사이에서 가장 부드럽게 조화(무료배송).", "img_rel": "img_global/ali_15.jpg", "is_new": true, "region": "해외", "rank": 30, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_16", "source": "네이버", "title": "생활연구소 에스닉 코튼 태슬 사계절 소파 블랭킷 130×180", "url": "https://smartstore.naver.com/thelivinglifelab/products/13965640082", "price_krw": 27430, "size": "130×180cm (180×230cm 옵션)", "pattern_type": "아즈텍 기하학 태슬", "palette": "아이보리 · 카키 올리브 · 다크 모카", "mood_tags": ["저채도", "아즈텍기하학", "코튼태슬", "카키모카"], "note": "부드러운 아이보리 면직 위에 다크 모카와 카키 올리브로 굵직한 아즈텍 삼각·다이아 문양을 넣은 내추럴 보헤미안.", "img_rel": "img_dom/dom_16.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_9151015/91510151618.jpg?type=f640", "is_new": true, "region": "국내", "rank": 31, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "naver"}, {"id": "global_16", "source": "알리익스프레스", "title": "모카·샌드 에스닉 킬림 버티컬 스트라이프 셔닐 자카드 블랭킷 (Mocha Kilim Vertical Stripe)", "url": "https://ko.aliexpress.com/item/1005013685734815.html", "price_krw": 26650, "size": "130×180cm", "pattern_type": "보헤미안 킬림", "palette": "모카 브라운 · 워시드 샌드 · 토프 · 에크루", "mood_tags": ["모카 킬림", "버티컬 스트라이프", "사방 프린지", "무료배송"], "note": "따뜻한 모카 브라운과 워시드 샌드가 번갈아 흐르는 에스닉 킬림 스트라이프 셔닐 자카드. 월넛 우드 톤과 완벽하게 어우러지는 빈티지 감성(무료배송).", "img_rel": "img_global/ali_16.jpg", "is_new": true, "region": "해외", "rank": 32, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "ali"}, {"id": "dom_17", "source": "네이버", "title": "천경구상회 양면 웨이브 태슬 멀티 블랭킷 130×180", "url": "https://smartstore.naver.com/mgfg0009/products/13977895147", "price_krw": 30330, "size": "130×180cm", "pattern_type": "보헤미안 쉐브론 웨이브 자카드", "palette": "오트밀 · 더스티 세이지 · 웜 토프", "mood_tags": ["저채도", "쉐브론웨이브", "파스텔다운토프", "양면직조"], "note": "물결처럼 흐르는 오트밀·토프·세이지 쉐브론 자카드. 대비가 부드러워 패턴이 과하지 않고 차분한 빈티지 무드 유지.", "img_rel": "img_dom/dom_17.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_9152240/91522406789.jpg?type=f640", "is_new": true, "region": "국내", "rank": 33, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": true, "src_key": "naver"}, {"id": "global_17", "source": "알리익스프레스", "title": "머드브라운·토프 남서부 아즈텍 기하학 직조 태슬 블랭킷 (Earth Aztec Mud Brown)", "url": "https://ko.aliexpress.com/item/1005012757626657.html", "price_krw": 22600, "size": "130×170cm", "pattern_type": "아즈텍·나바호", "palette": "머드 브라운 · 토프 · 오트밀 · 차콜", "mood_tags": ["남서부 아즈텍", "어스 브라운", "청키 태슬", "무료배송"], "note": "붉은기 없이 흙빛 머드 브라운·토프·오트밀로 눌러낸 남서부 아즈텍 기하학 직조와 굵은 코너 태슬. 차분하고 묵직한 보헤미안 무드(무료배송).", "img_rel": "img_global/ali_17.jpg", "is_new": true, "region": "해외", "rank": 34, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_18", "source": "네이버", "title": "림블 깅엄체크블루 자카드 프린지 블랭킷 130×160", "url": "https://smartstore.naver.com/rimble/products/13962345311", "price_krw": 36000, "size": "130×160cm", "pattern_type": "빈티지 자카드 체크 (프린지)", "palette": "워시드 인디고 · 슬레이트 블루 · 크림", "mood_tags": ["저채도", "빈티지체크", "워시드인디고", "자카드직조"], "note": "할인가 36,000원. 채도 낮춘 워시드 인디고와 크림 격자에 사면 프린지 마감으로 스텐·우드 인테리어에 담백한 포인트.", "img_rel": "img_dom/dom_18.jpg", "img_url": "https://shopping-phinf.pstatic.net/main_9150685/91506856847.jpg?type=f640", "is_new": true, "region": "국내", "rank": 35, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": false, "src_key": "naver"}, {"id": "global_18", "source": "알리익스프레스", "title": "오트밀·토프 모로칸 지그재그 마크라메 프린지 직조 블랭킷 (Moroccan Macrame Zigzag)", "url": "https://ko.aliexpress.com/item/4001250507174.html", "price_krw": 28350, "size": "130×170cm", "pattern_type": "모로칸 기하학", "palette": "오트밀 · 토프 베이지 · 워시드 샌드", "mood_tags": ["마크라메 프린지", "초저채도 오트밀", "지그재그 직조", "무료배송"], "note": "오트밀·토프 2톤 지그재그 조직과 매듭진 긴 마크라메 프린지가 돋보이는 보헤미안 직조 블랭킷. 과한 색감 없이 질감으로 승부(무료배송).", "img_rel": "img_global/ali_18.jpg", "is_new": true, "region": "해외", "rank": 36, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_19", "source": "네이버", "title": "마랑하우스 에스닉 보헤미안 대형 양면 소파커버 블랭킷 180×230", "url": "https://smartstore.naver.com/olivegd/products/4462370462", "price_krw": 22500, "size": "180×230cm", "pattern_type": "보헤미안 킬림 스트라이프", "palette": "톤다운 러스트 · 모카 브라운 · 워시드 슬레이트", "mood_tags": ["저채도", "킬림스트라이프", "대형180x230", "가성비", "기존베스트선별"], "note": "기존 조사 베스트 재선별. 180×230cm 대형이 22,500원. 톤다운 러스트·모카·슬레이트 킬림 줄무늬로 빈티지 깊이감 탁월.", "img_rel": "img_dom/dom_19.jpg", "img_url": "https://shop-phinf.pstatic.net/20190423_161/with-aqua_1555992320842TJC7w_JPEG/38711179683757384_1099469492.jpg?type=o1000", "is_new": false, "already_seen": true, "region": "국내", "rank": 37, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "naver"}, {"id": "global_19", "source": "알리익스프레스", "title": "톤다운 러스트·에크루 보헤미안 웨이브 쉐브론 자카드 블랭킷 (Muted Rust Wave Chevron)", "url": "https://ko.aliexpress.com/item/1005013135885645.html", "price_krw": 19050, "size": "130×170cm", "pattern_type": "에스닉 스트라이프", "palette": "톤다운 러스트 · 테라코타 브라운 · 에크루", "mood_tags": ["1만원대 가성비", "웨이브 쉐브론", "긴 프린지", "무료배송"], "note": "19,050원 무료배송. 빛바랜 벽돌빛 러스트와 에크루의 부드러운 웨이브 쉐브론 자카드 직조로 딥그린 커튼과 고급스러운 보색 대비 형성.", "img_rel": "img_global/ali_19.jpg", "is_new": true, "region": "해외", "rank": 38, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": false, "src_key": "ali"}, {"id": "dom_20", "source": "네이버", "title": "유니크감성 기하학 아가일·킬림 양면 자카드 소파커버 130×160", "url": "https://smartstore.naver.com/uniquegamseong/products/13471068858", "price_krw": 29900, "size": "130×160cm (160×220cm 옵션)", "pattern_type": "기하학 아가일·킬림 다이아", "palette": "오트밀 샌드 · 머드 브라운 · 토프", "mood_tags": ["저채도", "아가일킬림", "오트밀토프", "양면자카드", "기존베스트선별"], "note": "기존 조사 베스트 재선별. 오트밀과 머드 브라운 2~3색만으로 절제해 짠 기하학 다이아 자카드라 가장 차분하고 실패 없는 톤.", "img_rel": "img_dom/dom_20.jpg", "img_url": "https://shop-phinf.pstatic.net/20260430_153/17775119753781s3LR_PNG/111644848490265576_481376726.PNG?type=o1000", "is_new": false, "already_seen": true, "region": "국내", "rank": 39, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "naver"}, {"id": "global_20", "source": "알리익스프레스", "title": "뮤트 테라코타·오트밀 보헤미안 지오메트릭 타일 체크 직조 블랭킷 (Boho Tile Grid Check)", "url": "https://ko.aliexpress.com/item/1005011546658565.html", "price_krw": 15550, "size": "127×172cm", "pattern_type": "에스닉 체크", "palette": "뮤트 테라코타 · 오트밀 샌드 · 워시드 브라운", "mood_tags": ["1만원대 초가성비", "타일 체크 직조", "프린지 마감", "무료배송"], "note": "15,550원 무료배송! 빈티지 모로칸 타일을 연상시키는 절제된 테라코타·오트밀 격자 직조 패턴으로 캐주얼하면서도 차분한 빈티지 무드.", "img_rel": "img_global/ali_20.jpg", "is_new": true, "region": "해외", "rank": 40, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": false, "src_key": "ali"}, {"id": "dom_21", "source": "쿠팡", "title": "쟈렐 에스닉 보헤미안 니트 태슬 블랭킷 130×170", "url": "https://www.coupang.com/vp/products/9045574348", "price_krw": 11640, "size": "130×170cm", "pattern_type": "보헤미안 기하학 니트 태슬", "palette": "오트밀 · 톤다운 테라코타 · 토프", "mood_tags": ["저채도", "보헤미안니트", "태슬프린지", "최고가성비1만원초반"], "note": "11,640원 최고 가성비. 부드러운 오트밀·토프·톤다운 러스트 기하학 편직에 풍성한 테슬이 달려 포근한 보헤미안 감성.", "img_rel": "img_dom/dom_21.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/600x600ex/image/vendor_inventory/image_audit/stage/manual/7f7b026297765fdb0985c019635bfc71e51bf7f3668c307a0a81ceb4e6f6_1756103419476.png", "is_new": true, "region": "국내", "rank": 41, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "coupang"}, {"id": "global_21", "source": "알리익스프레스", "title": "더스티세이지·브라운·테라코타 남서부 아즈텍 태피스트리 블랭킷 (Sage Aztec Tapestry)", "url": "https://ko.aliexpress.com/item/1005005830355405.html", "price_krw": 24700, "size": "130×160cm", "pattern_type": "아즈텍·나바호", "palette": "더스티 세이지 · 뮤트 테라코타 · 머드 브라운 · 차콜", "mood_tags": ["세이지+테라코타", "정통 태피스트리", "사방 프린지", "무료배송"], "note": "더스티 세이지 그린과 톤다운 테라코타·머드브라운·차콜이 어우러진 130×160cm 정통 아즈텍 태피스트리. 딥그린 커튼·월넛과 색 조화 탁월(무료배송).", "img_rel": "img_global/ali_21.jpg", "is_new": true, "region": "해외", "rank": 42, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_22", "source": "쿠팡", "title": "북유럽 감성 에스닉 트라이벌 소파커버 블랭킷 130×180", "url": "https://www.coupang.com/vp/products/9072656771?itemId=26646409614&vendorItemId=93619138282", "price_krw": 13900, "size": "130×180cm", "pattern_type": "미니멀 트라이벌·모로칸 패턴", "palette": "오트밀 크림 · 차콜 라인 (저대비)", "mood_tags": ["저채도", "미니멀보헤미안", "오트밀차콜", "가성비", "무료배송"], "note": "13,900원 무료배송. 여백이 넓은 오트밀 바탕에 가는 차콜 트라이벌 라인만 들어가 패턴 입문자도 부담 없이 매칭 가능.", "img_rel": "img_dom/dom_22.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/ab72/4dd30751c83c26b18d3d02ce3508d41b0530462dc9a86d005d84b5ac992c.jpg", "is_new": true, "region": "국내", "rank": 43, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "coupang"}, {"id": "global_22", "source": "알리익스프레스", "title": "워시드 베이지·머드브라운 남서부 아즈텍 양면 태피스트리 블랭킷 (Classic Aztec Reversible)", "url": "https://ko.aliexpress.com/item/1005010779145255.html", "price_krw": 14000, "size": "130×180cm (90×150 / 90×180 옵션)", "pattern_type": "아즈텍·나바호", "palette": "워시드 베이지 · 머드 브라운 · 뮤트 브릭 · 차콜", "mood_tags": ["1만원대 초가성비", "Choice 무료배송", "양면 태피스트리", "사방 프린지"], "note": "14,000원(1만원 이상 Choice 무료배송) 130×180cm 정통 남서부 아즈텍 양면 태피스트리. 물 빠진 베이지·브라운·브릭 배색의 클래식 입문 픽.", "img_rel": "img_global/ali_22.jpg", "is_new": true, "region": "해외", "rank": 44, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_23", "source": "쿠팡", "title": "러빙랩 레오나드 에스닉 만능 소파커버 (베이지+네이비)", "url": "https://www.coupang.com/vp/products/267011559?itemId=836896335&vendorItemId=5130653303", "price_krw": 17630, "size": "130×180cm", "pattern_type": "보헤미안 에스닉 메달리온·기하학", "palette": "워시드 베이지 · 차콜 네이비", "mood_tags": ["저채도", "에스닉메달리온", "리뷰검증189건", "가성비", "무료배송"], "note": "리뷰 189건 검증·17,630원 무료배송. 빈티지 베이지 바탕에 톤다운 네이비/차콜 기하학 보더가 어우러져 안정적인 밸런스.", "img_rel": "img_dom/dom_23.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2019/07/25/9/8/974acd21-473a-4ab4-ab20-30903c721bc4.jpg", "is_new": true, "region": "국내", "rank": 45, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "coupang"}, {"id": "global_23", "source": "알리익스프레스", "title": "오트밀·토프·뮤트오커 모로칸 기하학 청키 태슬 블랭킷 (Moroccan Chunky Tassel)", "url": "https://ko.aliexpress.com/item/1005008111676217.html", "price_krw": 16100, "size": "130×170cm (150×220 옵션)", "pattern_type": "모로칸 기하학", "palette": "오트밀 · 토프 · 뮤트 오커 · 차콜", "mood_tags": ["1만원대 가성비", "Choice 무료배송", "굵은 코너 태슬", "포근한 직조"], "note": "16,100원(1만원 이상 Choice 무료배송). 오트밀 바탕에 토프·차콜·뮤트 오커 모로칸 기하학이 은은하게 짜이고 풍성한 코너 태슬이 달린 인기 직조 천.", "img_rel": "img_global/ali_23.jpg", "is_new": true, "region": "해외", "rank": 46, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_24", "source": "쿠팡", "title": "20세기상점 모로칸 에스닉 자카드 소파 블랭킷", "url": "https://www.coupang.com/vp/products/9594192478?itemId=28640662888&vendorItemId=95913914591", "price_krw": 19900, "size": "180×230cm", "pattern_type": "모로칸 다이아·트라이벌 자카드", "palette": "아이보리 크림 · 워시드 차콜", "mood_tags": ["저채도", "모로칸다이아", "대형180x230", "가성비", "무료배송"], "note": "19,900원 180×230cm 대형(무료배송). 규칙적인 모로칸 마름모와 촘촘한 트라이벌 밴드가 모노톤으로 정갈하게 반복됨.", "img_rel": "img_dom/dom_24.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/5fe8/670b29413b75cbf4c0848e99bd8b2b8790833685eba27e234cd0a4da0171.jpg", "is_new": true, "region": "국내", "rank": 47, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "coupang"}, {"id": "global_24", "source": "알리익스프레스", "title": "머드브라운·토프·차콜 헤링본 쉐브론 직조 프린지 블랭킷 (Mocha Charcoal Herringbone)", "url": "https://ko.aliexpress.com/item/1005012185278482.html", "price_krw": 24850, "size": "130×180cm (130×240 옵션)", "pattern_type": "에스닉 체크", "palette": "머드 브라운 · 토프 · 차콜 · 워시드 베이지", "mood_tags": ["헤링본 직조", "저채도 어스톤", "사방 프린지", "무료배송"], "note": "머드 브라운·토프·차콜 중 선택 가능한 촘촘한 헤링본·쉐브론 기하학 직조. 복잡한 에스닉 문양이 부담스러울 때 가장 고급스러운 빈티지 대안(무료배송).", "img_rel": "img_global/ali_24.jpg", "is_new": true, "region": "해외", "rank": 48, "cat": "vintage", "cat_label": "빈티지 체크·다마스크", "editor_pick": false, "src_key": "ali"}, {"id": "dom_25", "source": "쿠팡", "title": "힐링스팟 보헤미안 핸드우븐 스트라이프 소파커버 (스트라이프 블랙)", "url": "https://www.coupang.com/vp/products/9466192074?itemId=28171584938&vendorItemId=95126465604", "price_krw": 23070, "size": "180×180cm", "pattern_type": "보헤미안 핸드우븐 스트라이프", "palette": "오트밀 크림 · 차콜 블랙", "mood_tags": ["저채도", "핸드우븐스트라이프", "모로칸무드", "무료배송"], "note": "손직조 느낌의 굵은 차콜 줄무늬와 크림 텍스처. 과한 장식 없이도 보헤미안·미드센추리 거실 분위기를 단번에 살려줌.", "img_rel": "img_dom/dom_25.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/rs_quotation_api/bjgpc5yp/f4a236458cf442f3bff2da218251c65c.png", "is_new": true, "region": "국내", "rank": 49, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "coupang"}, {"id": "global_25", "source": "알리익스프레스", "title": "뮤트 테라코타·오트밀 모로칸 지그재그 오지 자카드 블랭킷 (Terracotta Ogee Jacquard)", "url": "https://ko.aliexpress.com/item/1005002004107697.html", "price_krw": 21450, "size": "127×172cm", "pattern_type": "모로칸 기하학", "palette": "뮤트 테라코타 · 오트밀 크림", "mood_tags": ["모로칸 지그재그", "부드러운 자카드", "양단 프린지", "무료배송"], "note": "과하지 않은 물 빠진 테라코타·오트밀 2색 모로칸 지그재그 자카드. 베이지 소파 위에 툭 걸쳐두기만 해도 따뜻한 보헤미안 포인트 완성(무료배송).", "img_rel": "img_global/ali_25.jpg", "is_new": true, "region": "해외", "rank": 50, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "ali"}, {"id": "dom_26", "source": "쿠팡", "title": "크로퍼스 모로코 양면 기하학 블랭킷 180×220 (CGR-036)", "url": "https://www.coupang.com/vp/products/7011519646?itemId=17233170156&vendorItemId=84404854093", "price_krw": 23900, "size": "180×220cm", "pattern_type": "모로칸 기하학 킬림 다이아", "palette": "크림 · 모카 브라운 · 토프", "mood_tags": ["저채도", "모로칸킬림", "브라운크림", "대형180x220", "무료배송"], "note": "23,900원 180×220cm 대형 양면 자카드. 크림과 모카 브라운 단 두 계열로 정리된 모로칸 다이아몬드라 월넛 가구와 매칭 최상.", "img_rel": "img_dom/dom_26.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/3dae/308e6181d8126177d598d9a4973221bcdc4087c88882f14d6bb03584f836.jpg", "is_new": true, "region": "국내", "rank": 51, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "coupang"}, {"id": "global_26", "source": "알리익스프레스", "title": "차콜 블랙·아이보리 미니멀 트라이벌 애로우 스트라이프 자카드 블랭킷 (Minimal Tribal Arrow)", "url": "https://ko.aliexpress.com/item/1005009117028262.html", "price_krw": 13400, "size": "130×180cm", "pattern_type": "트라이벌·부족 기하학", "palette": "차콜 블랙 · 아이보리", "mood_tags": ["1만원대 최저가", "Choice 무료배송", "모노톤 트라이벌", "셔닐 자카드"], "note": "13,400원(1만원 이상 Choice 무료배송) 130×180cm 최강 가성비! 블랙·아이보리 미니멀 부족 화살촉 패턴이 스텐·블랙 모던 포인트와 깔끔하게 매치.", "img_rel": "img_global/ali_26.jpg", "is_new": true, "region": "해외", "rank": 52, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}, {"id": "dom_27", "source": "쿠팡", "title": "모로코 패턴 에스닉 킬림 양탄자 소파 블랭킷 130×180", "url": "https://www.coupang.com/vp/products/9705913918?itemId=29037206114&vendorItemId=95964505918", "price_krw": 26870, "size": "130×180cm", "pattern_type": "킬림·아즈텍 다이아 자카드", "palette": "워시드 샌드 · 모카 브라운 · 슬레이트 차콜", "mood_tags": ["저채도", "킬림아즈텍", "어스팔레트", "자카드직조"], "note": "워시드 샌드·모카·슬레이트가 계단식 킬림 문양으로 촘촘히 직조된 정통 빈티지 보헤미안. 채도가 낮아 시각 피로감 제로.", "img_rel": "img_dom/dom_27.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/c55d/aa12bfb640a8958ad8b88d3dd60a216d38d1bb6111087c136da07fb01094.jpeg", "is_new": true, "region": "국내", "rank": 53, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": false, "src_key": "coupang"}, {"id": "global_27", "source": "알리익스프레스", "title": "워시드 인디고·모카·오트밀 에스닉 쉐브론 지그재그 직조 블랭킷 (Washed Indigo Chevron)", "url": "https://ko.aliexpress.com/item/1005010391130564.html", "price_krw": 20450, "size": "127×170cm", "pattern_type": "에스닉 스트라이프", "palette": "워시드 인디고 · 슬레이트 블루 · 모카 브라운 · 오트밀", "mood_tags": ["워시드 인디고", "지그재그 직조", "멀티 프린지", "배송비 3,598원"], "note": "빛바랜 워시드 인디고·모카·오트밀 배색의 입체 쉐브론 직조(상품가 20,450원+배송비 3,598원=총 24,048원). 쿨톤 빈티지 보헤미안 변주에 제격.", "img_rel": "img_global/ali_27.jpg", "is_new": true, "region": "해외", "rank": 54, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": false, "src_key": "ali"}, {"id": "dom_28", "source": "쿠팡", "title": "라이팩 보헤미안 에스닉 양면 쉐브론 니트 블랭킷 130×170", "url": "https://www.coupang.com/vp/products/6167551634?itemId=12014624420&vendorItemId=79286967392", "price_krw": 29900, "size": "130×170cm", "pattern_type": "빈티지 쉐브론·웨이브 니트", "palette": "다크 모카 브라운 · 톤다운 러스트 · 더스티 올리브", "mood_tags": ["저채도", "쉐브론니트", "딥브라운러스트", "양면직조"], "note": "딥 모카 브라운을 중심으로 톤다운 러스트·올리브가 지그재그로 섞여 아이보리 소파에 무게감 있는 빈티지 포인트를 줌.", "img_rel": "img_dom/dom_28.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/847c/a2a633c1efc6caef90b0b3956bfa5c6b4553faa9b5a476bd33d8c5be0b65.jpg", "is_new": true, "region": "국내", "rank": 55, "cat": "stripe", "cat_label": "스트라이프·쉐브론", "editor_pick": false, "src_key": "coupang"}, {"id": "global_28", "source": "알리익스프레스", "title": "워시드 샌드·슬레이트 킬림 양면 자카드 사방 프린지 블랭킷 (Washed Sand Kilim)", "url": "https://ko.aliexpress.com/item/1005002305515318.html", "price_krw": 18950, "size": "150×200cm (100×160 / 200×230 옵션)", "pattern_type": "보헤미안 킬림", "palette": "워시드 샌드 · 더스티 슬레이트 · 토프", "mood_tags": ["기존 베스트 재선별", "양면 자카드", "1만원대 가성비", "무료배송"], "note": "[기존 베스트 재선별] 물 빠진 샌드·슬레이트 톤으로 채도를 극도로 낮춘 양면 킬림 자카드. 18,950원 무료배송에 앞뒤 반전 연출 가능.", "img_rel": "img_global/ali_28.jpg", "is_new": false, "region": "해외", "rank": 56, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": false, "src_key": "ali"}, {"id": "dom_29", "source": "쿠팡", "title": "모로코 양탄자 기하학 킬림 소파 블랭킷 130×180", "url": "https://www.coupang.com/vp/products/9825955362?itemId=29430083261&vendorItemId=96339906172", "price_krw": 31500, "size": "130×180cm", "pattern_type": "킬림·모로칸 기하학 격자", "palette": "더스티 올리브 · 머드 브라운 · 토프 · 오트밀", "mood_tags": ["저채도", "딥그린커튼매칭1순위", "킬림기하학", "무료배송"], "note": "플랜 A v3 추천 픽. 더스티 올리브·머드 브라운·오트밀이 절묘하게 섞인 킬림 자카드로 딥그린 커튼+아이보리 소파+월넛을 하나로 묶음.", "img_rel": "img_dom/dom_29.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/c5cd/3dd19b852bda39d5aed4cbd5541d140827cc8974c8749c37e8fbefc089a9.jpg", "is_new": true, "region": "국내", "rank": 57, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": true, "src_key": "coupang"}, {"id": "global_29", "source": "알리익스프레스", "title": "더스티 올리브·카키 킬림 에스닉 자카드 사방 프린지 소파 블랭킷 (Dusty Olive Kilim)", "url": "https://ko.aliexpress.com/item/1005012639933273.html", "price_krw": 24900, "size": "130×180cm (180×180 / 180×230 옵션)", "pattern_type": "보헤미안 킬림", "palette": "더스티 올리브 · 카키 샌드 · 워시드 인디고 · 뮤트 오커", "mood_tags": ["기존 베스트 재선별", "딥그린 톤온톤", "4.7★ 스토어", "무료배송"], "note": "[기존 베스트 재선별] 4.7★ 스토어. 저채도 더스티 올리브·카키 킬림 문양이 딥그린 커튼·베이지 소파 조합과 톤온톤 빈티지 레이어드를 완성(무료배송).", "img_rel": "img_global/ali_29.jpg", "is_new": false, "region": "해외", "rank": 58, "cat": "kilim", "cat_label": "킬림·보헤미안", "editor_pick": true, "src_key": "ali"}, {"id": "dom_30", "source": "쿠팡", "title": "데이소이 모로칸 에스닉 자카드 소파커버 (04 다크그레이)", "url": "https://www.coupang.com/vp/products/9842398506?itemId=29482219597&vendorItemId=96390329858", "price_krw": 31790, "size": "130×180cm", "pattern_type": "모로칸 베르베르 다이아 격자", "palette": "워시드 샌드 · 오트밀 · 다크 차콜", "mood_tags": ["저채도", "베르베르다이아", "모로칸자카드", "무료배송"], "note": "오트밀·샌드 바탕에 손그림 느낌의 다크 차콜 베르베르 마름모 격자를 직조해 깔끔하면서도 세련된 모던 보헤미안 무드.", "img_rel": "img_dom/dom_30.jpg", "img_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/rs_quotation_api/h3gfczb1/13639cc4fe2b49ba8fd5d6cd9b28b84e.jpg", "is_new": true, "region": "국내", "rank": 59, "cat": "moroccan", "cat_label": "모로칸·베르베르", "editor_pick": true, "src_key": "coupang"}, {"id": "global_30", "source": "알리익스프레스", "title": "스모키 차콜·토프 트라이벌 빈티지 태피스트리 프린지 블랭킷 (Smoky Charcoal Tribal)", "url": "https://ko.aliexpress.com/item/1005001451203108.html", "price_krw": 24600, "size": "130×160cm (160×220 옵션)", "pattern_type": "트라이벌·부족 기하학", "palette": "스모키 차콜 · 토프 브라운 · 뮤트 샌드 · 뮤트 테라코타", "mood_tags": ["기존 베스트 재선별", "5.0★ 363판매", "정통 태피스트리", "무료배송"], "note": "[기존 베스트 재선별] 5.0★ 누적 363건 판매 검증작. 짙은 차콜·토프 기반의 묵직한 트라이벌 태피스트리로 월넛·블랙 포인트 공간에 최적(무료배송).", "img_rel": "img_global/ali_30.jpg", "is_new": false, "region": "해외", "rank": 60, "cat": "tribal", "cat_label": "아즈텍·트라이벌", "editor_pick": false, "src_key": "ali"}];
+const FAV_KEY = 'zzae_boho_r3_favs_v1';
+let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch(e) {}
+const state = { src: 'all', cat: 'all', price: 'all', newOnly: false, favOnly: false, q: '', sort: 'default' };
+
+const grid = document.getElementById('grid');
+const countText = document.getElementById('countText');
+const favCount = document.getElementById('favCount');
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function saveFavs() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch(e) {}
+  favCount.textContent = favs.size;
+}
+
+function render() {
+  let list = ITEMS.filter(x => {
+    if (state.src === 'dom' && x.region !== '국내') return false;
+    if (['ohouse','naver','coupang','ali'].includes(state.src) && x.src_key !== state.src) return false;
+    if (state.cat !== 'all' && x.cat !== state.cat) return false;
+    if (state.price === 'u20' && x.price_krw >= 20000) return false;
+    if (state.price === '20to30' && (x.price_krw < 20000 || x.price_krw > 30000)) return false;
+    if (state.price === 'o30' && x.price_krw <= 30000) return false;
+    if (state.newOnly && !x.is_new) return false;
+    if (state.favOnly && !favs.has(x.id)) return false;
+    if (state.q) {
+      const hay = [x.title, x.source, x.pattern_type, x.palette, x.size, x.note, ...(x.mood_tags || [])].join(' ').toLowerCase();
+      if (!hay.includes(state.q)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === 'price-asc') list.sort((a,b) => a.price_krw - b.price_krw);
+  else if (state.sort === 'price-desc') list.sort((a,b) => b.price_krw - a.price_krw);
+  else if (state.sort === 'dom-first') list.sort((a,b) => (a.region === b.region ? a.rank - b.rank : a.region === '국내' ? -1 : 1));
+  else if (state.sort === 'ali-first') list.sort((a,b) => (a.region === b.region ? a.rank - b.rank : a.region === '해외' ? -1 : 1));
+
+  countText.innerHTML = `표시 중: <strong>${list.length}</strong> / ${ITEMS.length}종`;
+  favCount.textContent = favs.size;
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">조건에 맞는 블랭킷이 없습니다. 필터를 완화해 보세요.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(x => {
+    const isFav = favs.has(x.id);
+    const badgeNew = x.is_new
+      ? '<span class="img-pill img-pill-new">NEW</span>'
+      : '<span class="img-pill img-pill-best">BEST</span>';
+    const badgePick = x.editor_pick ? '<span class="img-pill img-pill-best">TOP10</span>' : '';
+    return `<article class="card">
+      <div class="thumb-box">
+        <img src="${esc(x.img_rel)}" alt="${esc(x.title)}" loading="lazy" />
+        <div class="badge-tl">
+          <span class="img-pill img-pill-src">${esc(x.source)}</span>
+          ${badgeNew}${badgePick}
+        </div>
+        <button class="fav-btn ${isFav ? 'is-fav' : ''}" data-id="${esc(x.id)}" title="찜하기" aria-label="찜하기">${isFav ? '♥' : '♡'}</button>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="price">₩${Number(x.price_krw).toLocaleString()}</span>
+          <span class="size-tag">${esc(x.size)}</span>
+        </div>
+        <div class="card-title">${esc(x.title)}</div>
+        <div class="tags-row">
+          <span class="mini-pill">${esc(x.pattern_type)}</span>
+          <span class="mini-pill mini-pill-pal">${esc(x.palette)}</span>
+        </div>
+        <p class="note">${esc(x.note)}</p>
+        <a class="buy-link" href="${esc(x.url)}" target="_blank" rel="noopener">상품 페이지 열기 ↗</a>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+document.querySelectorAll('.fbtn[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    state[f] = btn.dataset.val;
+    document.querySelectorAll(`.fbtn[data-filter="${f}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+});
+
+document.getElementById('newOnlyBtn').addEventListener('click', e => {
+  state.newOnly = !state.newOnly;
+  e.currentTarget.classList.toggle('active', state.newOnly);
+  render();
+});
+document.getElementById('favOnlyBtn').addEventListener('click', e => {
+  state.favOnly = !state.favOnly;
+  e.currentTarget.classList.toggle('fav-active', state.favOnly);
+  render();
+});
+document.getElementById('qInput').addEventListener('input', e => {
+  state.q = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById('sortSel').addEventListener('change', e => {
+  state.sort = e.target.value;
+  render();
+});
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('.fav-btn');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  saveFavs();
+  render();
+});
+document.getElementById('copyFavBtn').addEventListener('click', () => {
+  const picked = ITEMS.filter(x => favs.has(x.id));
+  if (!picked.length) { alert('먼저 마음에 드는 카드 우측 상단 ♡ 버튼을 눌러 찜해 주세요.'); return; }
+  const txt = picked.map((x, i) => `${i+1}. [${x.source}] ${x.title} — ₩${Number(x.price_krw).toLocaleString()} (${x.size})\n   ${x.url}`).join('\n');
+  navigator.clipboard.writeText(txt).then(() => alert(`찜한 ${picked.length}종 목록을 복사했습니다!`));
+});
+
+render();
+</script>
+</body>
+</html>
