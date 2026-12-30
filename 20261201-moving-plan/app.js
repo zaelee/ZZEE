@@ -1423,12 +1423,12 @@
         </a>
         <a class="interior-hub-card" href="./blanket-series/index.html">
           <div class="interior-hub-thumb">
-            <img src="./blanket-series-thumb.jpg?v=20261230" alt="블랭킷 시리즈" loading="lazy" />
+            <img src="./blanket-series-thumb.jpg?v=20261230" alt="블랭킷 + 러그 모음집" loading="lazy" />
           </div>
           <div class="interior-hub-body">
-            <span class="hub-pill">110종 · 201색상</span>
-            <strong>블랭킷 시리즈 ↗</strong>
-            <small>톤온톤·무릎담요 50선 · 보헤미안 패턴 60선</small>
+            <span class="hub-pill">블랭킷 110 · 러그 73</span>
+            <strong>블랭킷 + 러그 모음집 ↗</strong>
+            <small>블랭킷 110종 · 베이터·그린비 등 러그 73종</small>
           </div>
         </a>
       </div>
@@ -1439,7 +1439,7 @@
       ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
           <div class="wood-plan-copy">
             <strong>🪵 플랜 A 월넛/멀바우 최종 확정</strong>
-            <p>트루베 2000 세트 · 1600×600 책상 · 몬트디자인 보니타 Q · 헤즈로 접이식 · 패런트 202 · 룸앤홈 지아 · 리앤룸 3곳 커튼</p>
+            <p>트루베 2000 세트 · 1600×600 책상 · 몬트디자인 보니타 Q · 헤즈로 접이식 · 패런트 202 · 룸앤홈 지아 · 리앤룸 2곳+데코지오 100% 암막</p>
           </div>
           <div class="wood-plan-btns">
             <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">★ 플랜 A · 월넛/멀바우 확정</button>
@@ -1499,7 +1499,7 @@
       { key: '가전·화면', title: '화면·데스크 암 · 노스바유 NB F100A 65cm 롱 모니터암', sub: 'B1 우측뒤(X=158) 장착 · 소파·책상 2-모드 확정' },
       { key: '드레스룸', title: '드레스룸 · 패런트 202 거울장 · 룸앤홈 지아 스텐 행거', sub: '큰방 윗벽 284.6cm 확정 · 외투+빨래건조 2-in-1' },
       { key: '침실', title: '침실 · 몬트디자인 보니타 Q · 에이스 CA LQ · 패브릭', sub: '작은방 가로 216×150 LED헤드 + 3칸 서랍 확정' },
-      { key: '창문·바닥', title: '창문 · 리앤룸 3곳 암막커튼 · 하드웨어 · 대형 러그(170×230)', sub: '침대 반창숏(140~150) · 작은방문 양면암막 · 물세탁', guideHref: './curtain-install-guide.html', guideLabel: '커튼·빔 가이드 ↗' },
+      { key: '창문·바닥', title: '창문 · 리앤룸 2곳 + 데코지오 100% 암막 · 하드웨어 · 대형 러그', sub: '침대창 데코지오 100% 암막(핀형+블랙링) · 큰방/문 리앤룸 · 물세탁', guideHref: './curtain-install-guide.html', guideLabel: '커튼·빔 가이드 ↗' },
       { key: '오브제·소품', title: '인테리어 오브제 · 스위치 · 향', sub: '디테일 소품' },
     ];
     const extras = [...new Set(list.map((i) => i.category))].filter(
@@ -2219,7 +2219,7 @@
               <a class="mini-link" href="./planA-v3-3d-viewer.html">플랜 A 1:1 3D ↗</a>
               <a class="mini-link" href="./storage-3d-viewer.html">3D 프린터실 ↗</a>
               <a class="mini-link" href="./curtain-install-guide.html">커튼·빔 가이드 ↗</a>
-              <a class="mini-link" href="./blanket-series/index.html">블랭킷 시리즈 ↗</a>
+              <a class="mini-link" href="./blanket-series/index.html">블랭킷 + 러그 모음집 ↗</a>
             </div>
           </div>
         </details>

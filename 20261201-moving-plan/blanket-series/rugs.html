@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>블랭킷 + 러그 모음집 · ★ 최종 픽(베이터·그린비) &amp; 워셔블 대형 러그 73선</title>
+<style>
+  :root {
+    --bg: #F3F2EE;
+    --surface: #FFFFFF;
+    --surface-2: #EAE8E1;
+    --surface-3: #F8F7F4;
+    --ink: #1C1B18;
+    --ink-2: #57534E;
+    --ink-3: #78716C;
+    --wood: #5C402C;
+    --wood-soft: #F2EAE3;
+    --accent: #2D4A3E;
+    --accent-soft: #E4ECE8;
+    --olive: #4F5D3B;
+    --olive-soft: #EBF0E4;
+    --save: #1F5E43;
+    --hairline: rgba(28, 27, 24, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 26px 20px 76px;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .surface { background: var(--surface); border-radius: var(--radius-lg); padding: 26px 30px; }
+
+  /* Series Top Nav (matches blanket-series/index.html) */
+  .series-nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; background: var(--surface); border-radius: 16px; padding: 12px 18px;
+  }
+  .series-nav-left, .series-nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .snav-link {
+    text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 13px;
+    border-radius: 999px; background: var(--bg); color: var(--ink-2); transition: background .15s, color .15s;
+  }
+  .snav-link:hover { background: var(--surface-2); color: var(--ink); }
+  .snav-link.is-active { background: var(--accent); color: #FFFFFF; }
+
+  /* Final Picks Hero Section */
+  .final-hero {
+    background: var(--surface); border-radius: var(--radius-lg); padding: 26px 30px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .final-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .final-head h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.26; margin-top: 8px; }
+  .final-lead { font-size: 14px; color: var(--ink-2); margin-top: 6px; max-width: 920px; }
+  .final-top3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fp-card {
+    background: var(--bg); border-radius: var(--radius-md); overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .16s ease;
+  }
+  .fp-card:hover { transform: translateY(-2px); }
+  .fp-card.is-user-pick { background: #EEF3EF; }
+  .fp-thumb { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
+  .fp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fp-badge {
+    position: absolute; top: 10px; left: 10px; padding: 5px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; background: var(--accent); color: #FAF8F5;
+  }
+  .fp-badge.is-anchor { background: var(--wood); }
+  .fp-save {
+    position: absolute; bottom: 10px; right: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.95); color: var(--save);
+  }
+  .fp-body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .fp-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .fp-price { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+  .fp-brand { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .fp-brand.is-anchor { color: var(--wood); }
+  .fp-title { font-size: 14.5px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .fp-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; flex: 1; }
+  .fp-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .fp-btn {
+    flex: 1; border: none; text-decoration: none; text-align: center; cursor: pointer;
+    padding: 9px 10px; border-radius: var(--radius-sm); font-family: inherit;
+    font-size: 12.5px; font-weight: 800; transition: background .15s, color .15s;
+  }
+  .fp-btn-primary { background: var(--accent); color: #FFFFFF; }
+  .fp-btn-primary:hover { background: #21382E; }
+  .fp-btn-anchor { background: var(--wood); color: #FFFFFF; }
+  .fp-btn-anchor:hover { background: #463020; }
+  .fp-btn-ghost { background: var(--surface); color: var(--ink); }
+  .fp-btn-ghost:hover { background: var(--surface-2); }
+
+  .compare-strip-wrap {
+    padding-top: 18px; border-top: 1px solid var(--hairline);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .compare-strip-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .compare-strip-head h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .compare-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+  /* Collection Switcher */
+  .view-bar {
+    background: var(--surface); border-radius: var(--radius-lg); padding: 10px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .view-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vtab {
+    border: none; background: var(--bg); color: var(--ink-2);
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit; transition: background .15s, color .15s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .vtab:hover { background: var(--surface-2); color: var(--ink); }
+  .vtab.is-active-focus { background: var(--accent); color: #FAF8F5; }
+  .vtab.is-active-wood { background: var(--wood); color: #FAF8F5; }
+  .vtab.is-active-green { background: var(--olive); color: #FFFFFF; }
+  .vtab.is-active-dark { background: #262420; color: #FAF8F5; }
+  .new-chip {
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    background: #CFE0D4; color: #193125; letter-spacing: 0.02em;
+  }
+  .view-meta { font-size: 12px; color: var(--ink-3); font-weight: 600; padding-right: 6px; }
+
+  /* Pills & KPIs */
+  .eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--surface-2); color: var(--ink-2); white-space: nowrap;
+  }
+  .pill-focus { background: var(--accent); color: #FAF8F5; }
+  .pill-wood { background: var(--wood); color: #FAF8F5; }
+  .pill-wood-soft { background: var(--wood-soft); color: var(--wood); }
+  .pill-dark { background: #262420; color: #FAF8F5; }
+  .pill-accent { background: var(--accent-soft); color: var(--accent); }
+  .pill-olive { background: var(--olive-soft); color: var(--olive); }
+  .hero-title { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.3; margin-bottom: 8px; }
+  .lead { font-size: 14px; color: var(--ink-2); max-width: 1040px; }
+  .tip-strip {
+    margin-top: 14px; background: var(--surface-3); border-radius: var(--radius-sm);
+    padding: 10px 14px; font-size: 12.5px; color: var(--ink-2);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .kpi { background: var(--bg); border-radius: var(--radius-md); padding: 15px 18px; }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .kpi-val { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; color: var(--ink); }
+  .kpi-val.is-accent { color: var(--accent); }
+  .kpi-val.is-wood { color: var(--wood); }
+  .kpi-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+  /* Top 5 quick strip */
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; }
+  .section-sub { font-size: 13px; color: var(--ink-3); }
+  .picks-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .pick-mini {
+    background: var(--bg); border-radius: var(--radius-md); overflow: hidden;
+    text-decoration: none; color: inherit; display: flex; flex-direction: column;
+    cursor: pointer; transition: transform .16s ease;
+  }
+  .pick-mini:hover { transform: translateY(-2px); }
+  .pick-mini-thumb { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
+  .pick-mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pick-rank {
+    position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; background: rgba(45, 74, 62, 0.92); color: #FFF;
+  }
+  .pick-rank.is-wood { background: rgba(92, 64, 44, 0.92); }
+  .pick-save {
+    position: absolute; bottom: 8px; right: 8px; padding: 3px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; background: rgba(255,255,255,0.94); color: var(--save);
+  }
+  .pick-mini-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .pick-mini-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .pick-mini-price { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+  .pick-mini-price.is-wood { color: var(--wood); }
+  .pick-mini-sz { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .pick-mini-title {
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pick-mini-pal { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Sticky filter bar */
+  .controls {
+    position: sticky; top: 12px; z-index: 20;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg); padding: 16px 22px;
+    box-shadow: 0 8px 28px rgba(28, 26, 23, 0.06);
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .ctrl-label { font-size: 11.5px; font-weight: 800; color: var(--ink-3); min-width: 56px; }
+  .ctrl-sep { width: 10px; height: 1px; }
+  .fbtn {
+    border: none; background: var(--bg); color: var(--ink-2);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: background .15s, color .15s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .fbtn:hover { background: var(--surface-2); color: var(--ink); }
+  .fbtn.active { background: var(--wood); color: #FFFFFF; }
+  .fbtn.active-green { background: var(--accent); color: #FFFFFF; }
+  .fbtn.warm-active { background: #A24A23; color: #FFFFFF; }
+  .tone-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .search-wrap { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .search-input, .sort-select {
+    font-family: inherit; font-size: 13px; padding: 7px 12px; border-radius: 10px;
+    border: 1.5px solid #78716A; background: #FFFFFF; color: var(--ink); outline: none;
+  }
+  .search-input:focus, .sort-select:focus { border-color: var(--accent); }
+  .search-input { width: 205px; }
+  .status-line {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--ink-2); padding-top: 9px;
+    border-top: 1px solid var(--hairline); flex-wrap: wrap; gap: 10px;
+  }
+  .fav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .copy-fav-btn {
+    border: none; background: var(--accent-soft); color: var(--accent);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .copy-fav-btn:hover { background: #D2E1D9; }
+
+  /* Product Grid */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius-lg); overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(28, 26, 23, 0.08); }
+  .card.flash { box-shadow: 0 0 0 3px var(--accent), 0 12px 28px rgba(45, 74, 62, 0.28); }
+  .thumb-box { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
+  .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge-tl { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; max-width: calc(100% - 56px); }
+  .img-pill { padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; backdrop-filter: blur(8px); }
+  .img-pill-pick { background: rgba(25, 92, 61, 0.96); color: #FFF; }
+  .img-pill-t1 { background: rgba(45, 74, 62, 0.92); color: #FAF8F5; }
+  .img-pill-t2 { background: rgba(92, 64, 44, 0.92); color: #FAF8F5; }
+  .img-pill-new { background: rgba(92, 64, 44, 0.88); color: #FAF8F5; }
+  .img-pill-micro { background: rgba(45, 74, 62, 0.90); color: #FFF; }
+  .img-pill-faded { background: rgba(138, 90, 59, 0.92); color: #FFF; }
+  .img-pill-mall { background: rgba(28, 26, 23, 0.76); color: #FFF; }
+  .img-pill-nv { background: rgba(3, 138, 66, 0.90); color: #FFF; }
+  .save-badge {
+    position: absolute; bottom: 10px; left: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: rgba(255, 255, 255, 0.94); color: var(--save);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  }
+  .fav-btn {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: rgba(255, 255, 255, 0.92); color: #9A958C; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+  .fav-btn.is-fav { color: #C2410C; background: #FFF7ED; }
+
+  .card-body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .price { font-size: 19px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+  .size-pill {
+    font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--bg); color: var(--ink-2); white-space: nowrap;
+  }
+  .alt-sizes { font-size: 11.5px; color: var(--ink-3); margin-top: -4px; }
+  .card-brand { font-size: 11.5px; font-weight: 800; color: var(--wood); }
+  .card-brand.is-green { color: var(--accent); }
+  .card-title {
+    font-size: 14px; font-weight: 700; line-height: 1.36; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mini-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .mini-pill-wood { background: var(--wood-soft); color: var(--wood); }
+  .mini-pill-olive { background: var(--olive-soft); color: var(--olive); }
+  .mini-pill-neutral { background: var(--surface-3); color: var(--ink-2); }
+  .mini-pill-rev { background: var(--bg); color: var(--ink-2); }
+
+  /* Swatch row */
+  .swatch-box {
+    background: var(--surface-3); border-radius: var(--radius-sm); padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .swatch-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; }
+  .swatch-active-name { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .swatch-hint { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 10.5px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sw-btn {
+    width: 20px; height: 20px; border-radius: 50%; border: none; cursor: pointer;
+    position: relative; transition: transform .12s ease;
+    box-shadow: inset 0 0 0 1px rgba(28, 26, 23, 0.16);
+  }
+  .sw-btn:hover { transform: scale(1.14); }
+  .sw-btn.is-active { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--ink); }
+
+  .note { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; flex: 1; }
+  .buy-link {
+    margin-top: 4px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg); color: var(--ink);
+    text-decoration: none; font-size: 12.5px; font-weight: 800; transition: background .15s, color .15s;
+  }
+  .buy-link:hover { background: var(--accent); color: #FFFFFF; }
+  .buy-link.is-wood:hover { background: var(--wood); color: #FFFFFF; }
+  .buy-link.is-nv:hover { background: #038A42; color: #FFFFFF; }
+
+  .empty-state {
+    grid-column: 1 / -1; background: var(--surface); border-radius: var(--radius-lg);
+    padding: 48px 24px; text-align: center; color: var(--ink-2); font-size: 14.5px;
+  }
+  .footer {
+    background: var(--surface); border-radius: var(--radius-lg); padding: 20px 26px;
+    font-size: 12.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 10px;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+  .footer-links a {
+    color: var(--accent); font-weight: 700; text-decoration: none;
+    padding: 6px 12px; border-radius: 999px; background: var(--accent-soft);
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #262420; color: #FAF8F5; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .picks-row, .compare-strip { grid-template-columns: repeat(3, 1fr); }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .final-top3 { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .picks-row, .compare-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .surface, .final-hero { padding: 20px; }
+    .search-input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="series-nav" aria-label="블랭킷 + 러그 모음집 이동">
+    <div class="series-nav-left">
+      <a class="snav-link" href="../index.html#interior">← 인테리어 인벤토리</a>
+    </div>
+    <div class="series-nav-tabs">
+      <a class="snav-link" href="./index.html">블랭킷 110종 (톤온톤·무릎담요 50)</a>
+      <a class="snav-link" href="./boho-pattern-60.html">보헤미안 블랭킷 60선</a>
+      <a class="snav-link is-active" href="./rugs.html">★ 러그 73종 (현재)</a>
+      <a class="snav-link" href="../planA-v3-3d-viewer.html">플랜 A 3D 뷰어 ↗</a>
+    </div>
+  </nav>
+
+  <!-- ★ FINAL PICKS HERO (Always Visible First!) -->
+  <section class="final-hero" id="finalPicks" aria-label="최종 픽 최우선 후보">
+    <div class="final-head">
+      <div>
+        <div class="eyebrow-row">
+          <span class="pill pill-focus">★ 최종 픽 · 최우선 후보</span>
+          <span class="pill pill-olive">사용자 1차 픽 2종 + 기준 앵커 1종</span>
+          <span class="pill pill-wood-soft">워셔블 대형 170×230 기준 · 무료배송</span>
+        </div>
+        <h1>블랭킷 + 러그 모음집 — 최종 픽 &amp; 워셔블 대형 러그 73선</h1>
+        <p class="final-lead">
+          직접 고른 <strong>더프리그 베이터 체크(99,900원)</strong>와 <strong>더프리그 그린비 스트라이프(94,900원)</strong>를 기존 <strong>바이빔 하운드투스 기준 앵커(179,500원)</strong>와 나란히 두고 바로 비교할 수 있게 최상단에 고정했습니다. 아래에서 함께 비교할 핵심 5종과 전체 73종(3차 20 · 우디브라운 23 · 1차 30)을 필터링해 볼 수 있습니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="final-top3" id="finalTop3"></div>
+
+    <div class="compare-strip-wrap">
+      <div class="compare-strip-head">
+        <h2>함께 비교 추천 5종 (올리브·초록 믹스 + 잔잔 우디브라운)</h2>
+        <span class="section-sub">클릭하면 해당 컬렉션 탭의 상세 카드로 바로 이동합니다</span>
+      </div>
+      <div class="compare-strip" id="compareStrip"></div>
+    </div>
+  </section>
+
+  <!-- 4-Tab Collection Switcher -->
+  <nav class="view-bar" aria-label="러그 컬렉션 전환">
+    <div class="view-tabs" id="viewTabs">
+      <button type="button" class="vtab is-active-focus" data-view="focus">더프리그(초록+브라운) · 노미아(잔잔) <span class="new-chip">3차 · 20종</span></button>
+      <button type="button" class="vtab" data-view="woody">우디브라운 특집 (2차 · 23종)</button>
+      <button type="button" class="vtab" data-view="orig">기존 30선 (1차 · 30종)</button>
+      <button type="button" class="vtab" data-view="all">전체 통합 (73종)</button>
+    </div>
+    <div class="view-meta">총 73종 무중복 통합 · 기준 바이빔 179,500원 대비 절감액 실시간 표시</div>
+  </nav>
+
+  <!-- Dynamic Tab Summary & KPIs -->
+  <section class="surface" id="heroBox"></section>
+
+  <!-- Dynamic Top 5 Picks per Tab -->
+  <section class="surface" id="picksSection">
+    <div class="section-head">
+      <h2 id="picksTitle">3차 핀포인트 추천 TOP 5</h2>
+      <span class="section-sub" id="picksSub">클릭 시 해당 카드로 이동</span>
+    </div>
+    <div class="picks-row" id="picksRow"></div>
+  </section>
+
+  <!-- Sticky Filter Bar -->
+  <section class="controls" aria-label="러그 필터 및 정렬">
+    <div class="ctrl-row" id="filterRow1"></div>
+    <div class="ctrl-row" id="filterRow2"></div>
+    <div class="status-line">
+      <div id="countStatus">총 20종 표시 중</div>
+      <div class="fav-actions">
+        <button type="button" class="fbtn" id="favOnlyBtn">♥ 찜한 러그만 보기 (<span id="favCount">0</span>)</button>
+        <button type="button" class="copy-fav-btn" id="copyFavBtn">찜 목록 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <main class="grid" id="cardGrid"></main>
+
+  <footer class="footer">
+    <strong>검증 기준 (2026-12-30 실매물 통합 · 블랭킷 110종 + 러그 73종)</strong>
+    <div>· 최종 픽(베이터·그린비) 포함 전 제품 150×200 ~ 170×230cm 실제 판매 대형 옵션가 기준(S사이즈 미끼가 0%)이며, 물세탁/울코스 가능 단모·평직만 수록했습니다.</div>
+    <div class="footer-links">
+      <a href="../planA-v3-3d-viewer.html">플랜 A v3 3D 뷰어 ↗</a>
+      <a href="./index.html">블랭킷 110종 (톤온톤·무릎담요 50) →</a>
+      <a href="./boho-pattern-60.html">보헤미안 블랭킷 60선 →</a>
+      <a href="../index.html#interior">← 인테리어 인벤토리</a>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATALOG = {"baseline": {"id": "REF", "brand": "바이빔", "title": "하운드투스 빈티지 워셔블 단모 러그 (확정 기준)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3829451", "size": "170×230", "price": 179500, "shipping": 0, "altSizes": "150×200 119,700원 · 200×250 239,400원", "rating": 4.8, "reviews": 71, "wash": "워셔블 단모 (폴리 100%)", "img": "./rugs_img/r1_oh_3829451_green.jpg", "colors": [{"name": "포레스트그린", "hex": "#284135", "img": "./rugs_img/r1_oh_3829451_green.jpg"}, {"name": "우디브라운", "hex": "#6E5540", "img": "./rugs_img/r1_oh_3829451_brown.jpg"}, {"name": "리버네이비", "hex": "#2D3C4E", "img": "./rugs_img/r1_oh_3829451_navy.jpg"}, {"name": "블러디블루", "hex": "#3B4A59", "img": "./rugs_img/r1_oh_3829451_blue.jpg"}], "note": "현재 플랜 A v3 확정 기준 러그(포레스트그린). 잔잔한 마이크로 하운드투스 직조로 완성도는 높지만 170×230 실옵션가가 179,500원으로, 아래 30종은 이 기준 대비 6만~15만원을 절감하는 실매물입니다.", "noteWoody": "원래 고른 바이빔 하운드투스 우디브라운(170×230 · 179,500원)이 기준 앵커입니다. 짙은 월넛·에스프레소×오트밀 투톤 미세 직조의 미드센추리 감성을 그대로 이어받으면서 5.7만~13.5만원 더 합리적인 신규 우디브라운 워셔블 23종을 모았습니다.", "noteFocus": "원래 고른 바이빔 하운드투스(170×230 · 179,500원 · 포레스트그린/우디브라운)를 기준으로, 이번 3차 특집은 ① 더프리그에서 핑크·버건디를 쏙 빼고 올리브·세이지 초록과 우디브라운을 섞은 10종, ② 노미아(+동급)에서 강한 줄·도트를 빼고 은은하게 녹아드는 잔잔한 우디브라운·그린 10종만 중복 없이 20종 추렸습니다."}, "focus": [{"id": "R01", "collection": "focus", "track": "frigg_gb", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 1, "brand": "더프리그", "title": "빈티지 워셔블 올리부 스티푸 스트라이프 체크 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3518887", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원 · 100×150 36,900원", "rating": 4.8, "reviews": 126, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "brown"], "pattern": "올리브그린 × 다크 우디브라운 체크", "img": "./rugs_img/r01_3518887.jpg", "colors": [{"name": "올리브 그린 × 다크 브라운", "hex": "#6E7358"}], "note": "★트랙1 최우선 1순위 · 핑크기 0%. 차분한 올리브그린 바탕 위로 짙은 월넛·차콜 격자가 정갈하게 교차해 원목 가구와 바오트 딥그린 소파를 단번에 이어줍니다."}, {"id": "R02", "collection": "focus", "track": "frigg_gb", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 2, "brand": "더프리그", "title": "[오늘의집 단독] 베이터 고밀도 극세사 대형 체크 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4220268", "size": "170×230", "price": 99900, "shipping": 0, "altSizes": "150×200 65,900원 · 100×150 39,900원", "rating": 4.8, "reviews": 18, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "brown", "sand"], "pattern": "올리브그린 × 우디베이지 잔체크", "img": "./rugs_img/r02_4220268.jpg", "colors": [{"name": "올리브 × 우디베이지 체크", "hex": "#8B8A6B"}], "note": "★트랙1 TOP 2 · 핑크기 0%. 기존 2차 W14(레베카)의 포근한 격자 감성에서 핑크빛을 완전히 빼고 올리브그린과 웜 우디베이지로만 짜낸 이상적인 대안입니다."}, {"id": "R03", "collection": "focus", "track": "frigg_gb", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 3, "brand": "더프리그", "title": "모럴 워셔블 고밀도 극세사 단모 멀티 스트라이프 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4097164", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원 · 100×150 36,900원", "rating": 4.9, "reviews": 49, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "brown", "sand"], "pattern": "오트밀 × 올리브그린 × 우디브라운 잔줄", "img": "./rugs_img/r03_4097164.jpg", "colors": [{"name": "오트밀 × 올리브 × 브라운 멀티", "hex": "#6E745E"}], "note": "★트랙1 TOP 3 · ★4.9(리뷰 49). 기존 2차 W15(멜로브)의 버건디 줄 대신 올리브·카키그린과 모카브라운·오트밀이 조화롭게 섞인 미드센추리 멀티 스트라이프입니다."}, {"id": "R04", "collection": "focus", "track": "frigg_gb", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "워셔블 스트라이프 팔래트 대형 먼지없는 빈티지 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3778890", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원 · 100×150 36,900원", "rating": 5.0, "reviews": 72, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "sand", "brown"], "pattern": "세이지올리브 × 웜샌드 빈티지 줄", "img": "./rugs_img/r04_3778890.jpg", "colors": [{"name": "세이지 올리브 × 웜 샌드", "hex": "#7D8B74"}], "note": "★5.0 만점 · 리뷰 72개. 채도를 쫙 뺀 세이지 올리브와 따뜻한 샌드·오트밀 톤이 부드럽게 반복되어 원목 마루 위에서 핑크·레드기 없이 차분하게 어우러집니다."}, {"id": "R05", "collection": "focus", "track": "frigg_gb", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "그린비 워셔블 스트라이프 디자인 대형 거실 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4035174", "size": "170×230", "price": 94900, "shipping": 0, "altSizes": "150×200 58,900원 · 100×150 34,900원", "rating": 4.6, "reviews": 25, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "sand", "brown"], "pattern": "세이지그린 × 우디베이지 잔스트라이프", "img": "./rugs_img/r05_4035174.jpg", "colors": [{"name": "세이지 그린 × 베이지 브라운", "hex": "#6E7F65"}], "note": "가늘고 규칙적인 세이지 올리브와 웜 베이지 잔줄이 원목 침대·테이블 옆에 자연스레 녹아듭니다. 170×230 정사이즈 94,900원으로 가격 경쟁력도 좋습니다."}, {"id": "R06", "collection": "focus", "track": "frigg_gb", "fTone": "green_soft", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "워셔블 북유럽 무드 헤링본 극세사 사계절 러그 (카키그레이)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/493804", "size": "150×200", "price": 36900, "shipping": 0, "altSizes": "200×250 57,900원 · 100×150 22,900원", "rating": 4.7, "reviews": 712, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "charcoal", "sand"], "pattern": "카키올리브 미세 헤링본 직조", "img": "./rugs_img/r06_493804.jpg", "colors": [{"name": "카키그레이 (올리브톤 실사)", "hex": "#6B7465", "img": "./rugs_img/r06_493804.jpg"}, {"name": "아이보리", "hex": "#DDD6C7", "img": "./rugs_img/r06_493804_ivory.jpg"}, {"name": "그레이", "hex": "#6E7173", "img": "./rugs_img/r06_493804_gray.jpg"}], "note": "3차 20종 중 초가성비 1위(150×200 36,900원 · 200×250 특대형 57,900원 무배, 리뷰 712). 실사 확인 결과 카키그레이 옵션이 차분한 올리브그린 헤링본입니다."}, {"id": "R07", "collection": "focus", "track": "frigg_gb", "fTone": "green_soft", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "다노 먼지없는 고밀도 극세사 사계절 미니도트 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4121705", "size": "170×230", "price": 99900, "shipping": 0, "altSizes": "150×200 65,900원 · 100×150 39,900원", "rating": 4.9, "reviews": 19, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "sand"], "pattern": "더스티 세이지 × 잔잔한 오트밀 도트", "img": "./rugs_img/r07_4121705.jpg", "colors": [{"name": "더스티 세이지 × 오트밀 도트", "hex": "#7D8B82"}], "note": "★4.9 · 차분하게 가라앉은 세이지그린 바탕에 작은 크림·오트밀 도트가 여리게 흩어져 있어, 줄무늬나 체크보다 더 부드러운 초록 계열을 원할 때 좋습니다."}, {"id": "R08", "collection": "focus", "track": "frigg_gb", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "모던 클래식 체크 단모 사이잘룩 거실 러그 (그린)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/1344978", "size": "170×230", "price": 96900, "shipping": 0, "altSizes": "150×200 60,900원 · 100×150 34,900원", "rating": 4.8, "reviews": 2537, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "sand", "charcoal"], "pattern": "웜 오트밀 × 세이지그린 다이아 타일", "img": "./rugs_img/r08_1344978.jpg", "colors": [{"name": "그린 (세이지 실사)", "hex": "#7C8E75", "img": "./rugs_img/r08_1344978.jpg"}, {"name": "블랙", "hex": "#2E2E2D", "img": "./rugs_img/r08_1344978_black.jpg"}, {"name": "블루", "hex": "#7393B3", "img": "./rugs_img/r08_1344978_blue.jpg"}], "note": "★4.8 · 리뷰 2,537개 검증 스테디셀러. 평직 사이잘룩 오트밀 바탕에 뮤트 세이지그린 다이아 포인트만 정갈하게 들어가 원목 체어·스텐 가구와 산뜻하게 붙습니다."}, {"id": "R09", "collection": "focus", "track": "frigg_gb", "fTone": "green_soft", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "먼지없는 워셔블 보네르 스트라이프 셔닐 단모 러그 (그린)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2202988", "size": "170×230", "price": 93900, "shipping": 0, "altSizes": "100×150 34,900원", "rating": 4.7, "reviews": 6, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["green", "sand"], "pattern": "더스티 세이지 × 오트밀 셔닐 스트라이프", "img": "./rugs_img/r09_2202988.jpg", "colors": [{"name": "그린 (더스티 세이지 실사)", "hex": "#667D72", "img": "./rugs_img/r09_2202988.jpg"}, {"name": "블루", "hex": "#6584A4", "img": "./rugs_img/r09_2202988_blue.jpg"}], "note": "대표컷은 블루지만 실제 그린 옵션 실사(월넛·에스프레소 체어 매치)를 직접 연결했습니다. 셔닐 단모 특유의 보드라운 질감과 핑크기 없는 세이지그린 톤이 돋보입니다."}, {"id": "R10", "collection": "focus", "track": "frigg_gb", "fTone": "green_soft", "group": "faded_vintage", "pickRank": 0, "brand": "더프리그", "title": "워셔블 클루 모로칸 극세사 단모 거실 러그 (그린)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/1599802", "size": "170×230", "price": 119000, "shipping": 0, "altSizes": "150×200 84,600원 · 100×150 49,900원", "rating": 4.8, "reviews": 957, "wash": "워셔블 폴리 100% 단모", "tones": ["green"], "pattern": "딥 포레스트그린 톤온톤 여린 릴리프", "img": "./rugs_img/r10_1599802.jpg", "colors": [{"name": "그린 (딥 포레스트 실사)", "hex": "#255745", "img": "./rugs_img/r10_1599802.jpg"}, {"name": "브릭", "hex": "#A85649", "img": "./rugs_img/r10_1599802_brick.jpg"}, {"name": "블루", "hex": "#223E7A", "img": "./rugs_img/r10_1599802_blue.jpg"}, {"name": "아이보리", "hex": "#E7E2D8"}], "note": "★4.8 · 리뷰 957개. 색 대비 강한 무늬 없이 딥 포레스트 그린 단일 톤 안에 여린 음각 릴리프만 살짝 들어가, 딥그린 커튼·월넛 가구와 묵직하게 톤을 맞춥니다."}, {"id": "R11", "collection": "focus", "track": "nomia_soft", "fTone": "woody_soft", "group": "micro_weave", "pickRank": 4, "brand": "노미아", "title": "샤를 단모 워셔블 거실 러그 (시나몬 브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/502384", "size": "170×230", "price": 114900, "shipping": 0, "altSizes": "150×200 84,900원 · 200×265 149,900원", "rating": 4.8, "reviews": 172, "wash": "물세탁·찬물 울코스 단독세탁 공식 고시", "tones": ["brown", "sand", "charcoal"], "pattern": "시나몬 우디브라운 무패턴 단모", "img": "./rugs_img/r11_502384.jpg", "colors": [{"name": "시나몬 브라운 (실사)", "hex": "#9C846E", "img": "./rugs_img/r11_502384.jpg"}, {"name": "라이트 그레이", "hex": "#BEBEBA", "img": "./rugs_img/r11_502384_lgray.jpg"}, {"name": "딥 그레이", "hex": "#5C5D5E", "img": "./rugs_img/r11_502384_dgray.jpg"}, {"name": "오프화이트", "hex": "#ECE8DF"}], "note": "★트랙2 노미아 1순위 · 공식 워셔블 고시. 노미아 특유의 고급스럽고 따뜻한 시나몬 우디브라운 색감은 그대로 살리고, 부담스러운 패턴을 0%로 덜어낸 정숙한 단모 러그입니다."}, {"id": "R12", "collection": "focus", "track": "nomia_soft", "fTone": "woody_soft", "group": "micro_weave", "pickRank": 0, "brand": "노미아", "title": "레온 워셔블 러그 카페트 거실 사계절 맞춤 (베이지)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/554246", "size": "170×230", "price": 89900, "shipping": 0, "altSizes": "150×200 69,900원 · 200×265 109,900원 · cm맞춤 가능", "rating": 4.7, "reviews": 6081, "wash": "워셔블·공식 Q&A 물세탁 관리 안내", "tones": ["sand", "brown", "charcoal"], "pattern": "웜 오트밀·토프 멜란지 미세직조", "img": "./rugs_img/r12_554246.jpg", "colors": [{"name": "베이지 (토프 멜란지 실사)", "hex": "#B7A691", "img": "./rugs_img/r12_554246.jpg"}, {"name": "그레이 헤더", "hex": "#8F908D", "img": "./rugs_img/r12_554246_gray.jpg"}, {"name": "미드나잇 네이비", "hex": "#2E3A4D", "img": "./rugs_img/r12_554246_navy.jpg"}, {"name": "아이보리", "hex": "#E3DCD0"}, {"name": "옐로우", "hex": "#D8C27A"}], "note": "노미아 부동 베스트셀러(리뷰 6,081개 · 170×230 89,900원 무배). 강한 무늬 대신 웜 베이지와 토프 브라운 원사가 잔잔히 섞인 멜란지 직조라 질리지 않습니다."}, {"id": "R13", "collection": "focus", "track": "nomia_soft", "fTone": "woody_soft", "group": "micro_weave", "pickRank": 0, "brand": "노미아", "title": "오뜨 러그 카페트 워셔블 사계절 대형 (베이지)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2057308", "size": "170×230", "price": 104900, "shipping": 0, "altSizes": "150×200 79,900원 · 200×265 134,900원", "rating": 4.8, "reviews": 420, "wash": "물세탁·찬물 울코스 단독세탁 공식 고시", "tones": ["sand", "brown"], "pattern": "웜 우디베이지 무패턴 미세 평직", "img": "./rugs_img/r13_2057308.jpg", "colors": [{"name": "베이지 (웜 우디 실사)", "hex": "#B5A592", "img": "./rugs_img/r13_2057308.jpg"}, {"name": "아이보리", "hex": "#DFD9CE", "img": "./rugs_img/r13_2057308_ivory.jpg"}, {"name": "그레이", "hex": "#979794"}], "note": "★4.8 · 리뷰 420개 · 공식 워셔블 고시. 패턴이 강해 피곤한 디자인 대신 촘촘한 평직 결만 은은하게 드러나는 웜 베이지·토프 톤으로 월넛·스틸 체어에 매끄럽게 붙습니다."}, {"id": "R14", "collection": "focus", "track": "nomia_soft", "fTone": "woody_soft", "group": "micro_weave", "pickRank": 0, "brand": "노미아", "title": "위브 워셔블 거실 러그 카페트 (차콜브라운·스킨베이지)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/438667", "size": "170×230", "price": 87900, "shipping": 0, "altSizes": "150×200 58,900원 · 200×265 104,900원", "rating": 4.8, "reviews": 39, "wash": "상세페이지 워셔블·폴리 100% 국산", "tones": ["brown", "sand", "charcoal"], "pattern": "투톤 스킨베이지·차콜브라운 미세직조", "img": "./rugs_img/r14_438667.jpg", "colors": [{"name": "차콜 브라운·스킨베이지 (실사)", "hex": "#9A8B7E", "img": "./rugs_img/r14_438667.jpg"}, {"name": "라이트 그레이", "hex": "#B7B8B5", "img": "./rugs_img/r14_438667_lgray.jpg"}, {"name": "스킨 베이지", "hex": "#C2B4A3"}], "note": "170×230 87,900원 무배 · 국산 폴리 100%. 2차 노미아 디자인 라인보다 훨씬 저렴하고 패턴 대비가 약해 월넛 원목 소파 아래 은은한 배경 역할을 완벽히 수행합니다."}, {"id": "R15", "collection": "focus", "track": "nomia_soft", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 5, "brand": "노미아", "title": "라임 글로우 러그 단모 카페트 거실 사계절 대형", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3492280", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 100×150 42,900원", "rating": 4.9, "reviews": 496, "wash": "17kg 세탁기 170×230 세탁 가능(공식 Q&A)", "tones": ["green", "sand", "brown"], "pattern": "웜 오트밀 × 여린 세이지올리브 잔도트", "img": "./rugs_img/r15_3492280.jpg", "colors": [{"name": "오트밀 × 여린 올리브 스퀘어", "hex": "#C7C7B2"}], "note": "★트랙2 TOP 5 · ★4.9(리뷰 496) · 공식 Q&A 세탁기 가능 확인. 노미아 디자인 감성은 그대로 두면서 대비를 확 낮춘 여린 올리브그린 잔격자라 월넛 원목 테이블과 환상 궁합입니다."}, {"id": "R16", "collection": "focus", "track": "nomia_soft", "fTone": "green_soft", "group": "faded_vintage", "pickRank": 0, "brand": "노미아", "title": "시에나 세이지 그린 러그 카페트 거실 사계절 대형", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3748400", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 100×150 42,900원", "rating": 4.8, "reviews": 148, "wash": "노미아 3size 단모 물세탁·울코스 라인", "tones": ["green", "sand"], "pattern": "저대비 세이지그린 + 여린 실선 보더", "img": "./rugs_img/r16_3748400.jpg", "colors": [{"name": "뮤트 세이지 그린", "hex": "#929D87"}], "note": "★4.8 · 리뷰 148개. 멀리서 보면 단색에 가까울 만큼 패턴 대비가 약한 저채도 세이지 그린 바탕에 얇은 테두리선만 살짝 들어가 시각적 피로감이 전혀 없습니다."}, {"id": "R17", "collection": "focus", "track": "nomia_soft", "fTone": "gb_mix", "group": "faded_vintage", "pickRank": 0, "brand": "노미아", "title": "[오늘의집 단독] 소피아 러그 거실 침실 사계절 대형", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4302861", "size": "170×230", "price": 119900, "shipping": 0, "altSizes": "150×200 89,900원 · 100×150 45,900원", "rating": 4.7, "reviews": 32, "wash": "노미아 3size 단모 물세탁·울코스 라인", "tones": ["green", "brown"], "pattern": "딥 모스올리브 톤온톤 미세도트·보더", "img": "./rugs_img/r17_4302861.jpg", "colors": [{"name": "모스 올리브 브라운", "hex": "#6B6123"}], "note": "올리브와 우디 브라운 사이를 오가는 깊은 모스 톤에 동색계열 초미세 도트와 얇은 테두리만 얹어, 기존 노미아(헤일리·헤이즐) 대비 패턴 부담이 대폭 줄었습니다."}, {"id": "R18", "collection": "focus", "track": "nomia_soft", "fTone": "gb_mix", "group": "micro_weave", "pickRank": 0, "brand": "노미아", "title": "에크루 러그 거실 침실 사계절 디자인 대형 카페트", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4302858", "size": "170×230", "price": 119900, "shipping": 0, "altSizes": "150×200 89,900원 · 100×150 45,900원", "rating": 4.8, "reviews": 20, "wash": "노미아 3size 단모 물세탁·울코스 라인", "tones": ["sand", "green", "brown"], "pattern": "에크루 오트밀 × 올리브·브라운 극세줄", "img": "./rugs_img/r18_4302858.jpg", "colors": [{"name": "에크루 × 올리브·토프 핀스트라이프", "hex": "#C4BC9C"}], "note": "기존 W20(헤이즐)의 굵은 줄무늬가 부담스러웠다면 이쪽이 해답입니다. 밝은 에크루 바탕에 올리브그린과 브라운 실선이 가늘게 들어가 공간이 탁 트여 보입니다."}, {"id": "R19", "collection": "focus", "track": "nomia_soft", "fTone": "green_soft", "group": "faded_vintage", "pickRank": 0, "brand": "노미아", "title": "앨리스 러그 카페트 거실 사계절 디자인 대형", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3748399", "size": "150×200", "price": 85900, "shipping": 0, "altSizes": "100×150 42,900원", "rating": 4.8, "reviews": 39, "wash": "물세탁 가능(노미아 공식 Q&A 확인)", "tones": ["green"], "pattern": "딥 포레스트그린 극저대비 미세 점묘", "img": "./rugs_img/r19_3748399.jpg", "colors": [{"name": "딥 포레스트 그린", "hex": "#233C31"}], "note": "공식 Q&A 물세탁 가능 확인 · 150×200 85,900원. 짙은 숲속 그린 위에 아주 잔잔한 톤온톤 점묘만 스며 있어 1m만 떨어져도 고급 단색처럼 차분히 가라앉습니다."}, {"id": "R20", "collection": "focus", "track": "nomia_soft", "fTone": "woody_soft", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "레이븐 먼지없는 워셔블 사계절 단모 사이잘룩 러그 (브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2951750", "size": "170×230", "price": 82000, "shipping": 0, "altSizes": "150×200 59,000원 · 200×250 92,000원", "rating": 4.8, "reviews": 5, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["brown", "sand", "charcoal"], "pattern": "딥 월넛 우디브라운 무패턴 평직", "img": "./rugs_img/r20_2951750.jpg", "colors": [{"name": "브라운 (딥 월넛 실사)", "hex": "#54453B", "img": "./rugs_img/r20_2951750.jpg"}, {"name": "베이지", "hex": "#C2B9AC", "img": "./rugs_img/r20_2951750_beige.jpg"}, {"name": "그레이", "hex": "#A5A4A0", "img": "./rugs_img/r20_2951750_gray.jpg"}], "note": "★동급 잔잔 우디브라운 대안(170×230 82,000원 무배). 대표컷은 그레이지만 실제 브라운 옵션 실사를 직결했습니다. 붉은기 없는 딥 월넛 평직이라 어떤 가구에도 무난합니다."}], "woody": [{"id": "W01", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "espresso", "pickRank": 1, "brand": "한영카페트", "title": "플레어 사이잘룩 사계절 워셔블 러그 (브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/354195", "size": "170×230", "price": 75900, "shipping": 0, "altSizes": "140×200 62,900원 · 200×290 109,000원", "rating": 4.6, "reviews": 14, "wash": "찬물 울코스 물세탁 공식 고시", "tones": ["brown", "charcoal", "sand"], "pattern": "에스프레소×크림 초미세 직조", "img": "./rugs_img/oh_354195_brown.jpg", "colors": [{"name": "브라운 (우디 투톤)", "hex": "#4A3C32", "img": "./rugs_img/oh_354195_brown.jpg"}, {"name": "차콜", "hex": "#4D4E50", "img": "./rugs_img/oh_354195_charcoal.jpg"}, {"name": "그레이", "hex": "#9C9C98", "img": "./rugs_img/oh_354195_gray.jpg"}, {"name": "네이비", "hex": "#334152", "img": "./rugs_img/oh_354195_navy.jpg"}, {"name": "크림", "hex": "#E6E0D4", "img": "./rugs_img/oh_354195_cream.jpg"}], "note": "★우디브라운 TOP 1. 바이빔 우디브라운 하운드투스와 질감·색 대비가 가장 닮은 에스프레소×크림 초미세 다이아 평직. 정사이즈 170×230이 10.3만원 저렴합니다."}, {"id": "W02", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "espresso", "pickRank": 2, "brand": "더프리그", "title": "브리오토 워셔블 헤링본 스트라이프 사계절 면 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3473491", "size": "170×230", "price": 79000, "shipping": 0, "altSizes": "145×200 53,900원 · 70×160 29,900원", "rating": 4.9, "reviews": 986, "wash": "워셔블 면 혼방 단모", "tones": ["brown"], "pattern": "우디브라운 미세 헤링본 줄", "img": "./rugs_img/oh_3473491_brioto.jpg", "colors": [{"name": "우디 에스프레소 헤링본", "hex": "#5E493A"}], "note": "★우디브라운 TOP 2 · ★4.9(리뷰 986). 붉은기 쏙 빠진 차분한 월넛 브라운 바탕에 잔잔한 헤링본 핀스트라이프가 지나가 딥파인 그린 소파와 최상 궁합입니다."}, {"id": "W03", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "espresso", "pickRank": 3, "brand": "노미아", "title": "첼시 사이잘룩 사계절 대형 워셔블 러그 (브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/1315272", "size": "170×230", "price": 85900, "shipping": 0, "altSizes": "140×200 65,900원 · 200×290 134,900원", "rating": 4.9, "reviews": 80, "wash": "워셔블 사이잘룩 단모", "tones": ["brown", "charcoal", "sand"], "pattern": "로스팅 월넛 미세 평직", "img": "./rugs_img/oh_1315272_brown.jpg", "colors": [{"name": "브라운 (실내컷)", "hex": "#625246", "img": "./rugs_img/oh_1315272_brown.jpg"}, {"name": "브라운 (상면컷)", "hex": "#58493E", "img": "./rugs_img/oh_1315272_brown2.jpg"}, {"name": "아이보리", "hex": "#E2DDD2", "img": "./rugs_img/oh_1315272_ivory.jpg"}, {"name": "그레이·차콜(4색)", "hex": "#7D7D7A", "img": "./rugs_img/oh_1315272_all.jpg"}], "note": "★우디브라운 TOP 3 · ★4.9(리뷰 80). 월넛 원목 체어 아래 자연스럽게 녹아드는 딥 로스트 브라운 미세 평직으로, 먼지가 덜 타고 관리가 간편합니다."}, {"id": "W04", "collection": "woody", "group": "micro_weave", "wCat": "stripe", "wTone": "espresso", "pickRank": 4, "brand": "노미아", "title": "로스트 사계절 디자인 워셔블 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4215868", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 100×150 42,900원", "rating": 4.8, "reviews": 42, "wash": "워셔블·찬물 울코스 단독세탁 라인", "tones": ["brown", "charcoal"], "pattern": "로스트 월넛 잔스트라이프", "img": "./rugs_img/oh_4215868_lost.jpg", "colors": [{"name": "로스트 월넛(근접)", "hex": "#3B2D22", "img": "./rugs_img/oh_4215868_lost.jpg"}, {"name": "로스트 월넛(거실컷)", "hex": "#4E3D2E", "img": "./rugs_img/oh_4215868_room.jpg"}], "note": "★우디브라운 TOP 4. 진한 에스프레소·다크월넛·카키브라운 극세 줄무늬가 미드센추리 원목 가구와 완벽하게 호응하는 가장 세련된 우디 스트라이프입니다."}, {"id": "W05", "collection": "woody", "group": "micro_weave", "wCat": "check", "wTone": "taupe", "pickRank": 5, "brand": "더프리그", "title": "힐튼 빈티지 워셔블 미세 점선 다이아 단모 러그", "mall": "네이버 브랜드스토어", "url": "https://brand.naver.com/thefrigg/products/13751129074", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원 · 100×150 36,900원 (국산)", "rating": 4.78, "reviews": 65, "wash": "국산 워셔블 단모", "tones": ["brown", "sand", "green"], "pattern": "토프 브라운×딥그린 미세 점선 격자", "img": "./rugs_img/nv_thefrigg_hilton.jpg", "colors": [{"name": "그레이베이지·토프", "hex": "#A99B90"}], "note": "★우디브라운 TOP 5 (네이버 브랜드스토어). 차분한 우디 토프 바탕에 딥그린·브라운 실선 점선 다이아가 깔려 월넛·스텐 가구와 바오트 그린 소파를 하나로 묶어줍니다."}, {"id": "W06", "collection": "woody", "group": "micro_weave", "wCat": "stripe", "wTone": "mocha", "pickRank": 0, "brand": "더이든", "title": "스트라이프 사계절 워셔블 거실 러그 (브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3280345", "size": "170×230", "price": 44000, "shipping": 0, "altSizes": "150×200 39,000원 · 200×260 54,000원", "rating": 4.8, "reviews": 84, "wash": "찬물 울코스 단독세탁 공식 고시", "tones": ["brown", "sand"], "pattern": "모카 브라운×크림 핀스트라이프", "img": "./rugs_img/oh_3280345_brown.jpg", "colors": [{"name": "브라운", "hex": "#9F846A", "img": "./rugs_img/oh_3280345_brown.jpg"}, {"name": "아이보리", "hex": "#E6DED0", "img": "./rugs_img/oh_3280345_ivory.jpg"}, {"name": "블랙", "hex": "#3B3936", "img": "./rugs_img/oh_3280345_black.jpg"}, {"name": "그린", "hex": "#4B5D4E", "img": "./rugs_img/oh_3280345_green.jpg"}], "note": "우디브라운 23종 중 초가성비 1위(170×230 44,000원 무배·기준 대비 13.5만원 절감). 밝은 모카 브라운과 크림 잔줄이 깔끔해 좁은 방에서도 답답하지 않습니다."}, {"id": "W07", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "taupe", "pickRank": 0, "brand": "스칸디앤홈", "title": "먼지없는 네이쳐 사이잘룩 워셔블 러그 (멀티베이지)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2212181", "size": "150×200", "price": 49700, "shipping": 0, "altSizes": "200×250 79,700원 · 200×300 89,700원", "rating": 4.7, "reviews": 208, "wash": "30℃ 손세탁·세탁기 울코스 공식 고시", "tones": ["sand", "brown"], "pattern": "어스 토프·샌드 미세 평직", "img": "./rugs_img/oh_2212181_brown.jpg", "colors": [{"name": "멀티베이지 (우드톤)", "hex": "#BCAE9C", "img": "./rugs_img/oh_2212181_brown.jpg"}, {"name": "멀티베이지 (근접)", "hex": "#C8BCA9", "img": "./rugs_img/oh_2212181_beige.jpg"}, {"name": "크림오트밀", "hex": "#E3DCCD", "img": "./rugs_img/oh_2212181_oat.jpg"}, {"name": "멀티그레이", "hex": "#9E9F9C", "img": "./rugs_img/oh_2212181_gray.jpg"}], "note": "월넛 라운지 체어와 잘 붙는 어스 토프 평직 사이잘룩. 150×200 4.97만, 200×250 특대형도 7.97만원으로 가성비가 뛰어납니다."}, {"id": "W08", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "taupe", "pickRank": 0, "brand": "한빛카페트", "title": "맞춤 워셔블 헤링본 발탄 사이잘룩 (브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/750270", "size": "170×230", "price": 49900, "shipping": 0, "altSizes": "150×200 50,100원 · 200×250 53,900원 · cm맞춤 가능", "rating": 4.7, "reviews": 3565, "wash": "워셔블 폴리 100% 단모", "tones": ["brown", "sand", "charcoal"], "pattern": "우디 탄 미세 헤링본", "img": "./rugs_img/oh_750270_brown.jpg", "colors": [{"name": "브라운", "hex": "#B29F89", "img": "./rugs_img/oh_750270_brown.jpg"}, {"name": "다크그레이", "hex": "#5A5B5C", "img": "./rugs_img/oh_750270_dgray.jpg"}, {"name": "실버그레이", "hex": "#B1B0AC", "img": "./rugs_img/oh_750270_sgray.jpg"}, {"name": "네이비", "hex": "#34516A", "img": "./rugs_img/oh_750270_navy.jpg"}, {"name": "베이지(전체 5색)", "hex": "#CFC4B2", "img": "./rugs_img/oh_750270_all.jpg"}], "note": "3,565개 리뷰 검증 맞춤 헤링본. 170×230이 49,900원 무배이며, 밝은 우디 탄 브라운 결이 라탄·오크·월넛 소품과 차분히 어울립니다."}, {"id": "W09", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "mocha", "pickRank": 0, "brand": "채우다공간", "title": "헤이즐 루프 워셔블 사이잘룩 러그 2컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4345339", "size": "160×230", "price": 59000, "shipping": 0, "altSizes": "100×160 24,900원 · 200×300 89,000원", "rating": 5.0, "reviews": 11, "wash": "워셔블 루프 사이잘룩", "tones": ["brown", "sand"], "pattern": "헤이즐 카멜 바스켓 루프", "img": "./rugs_img/oh_4345339_hazel.jpg", "colors": [{"name": "오트밀 (헤이즐 브라운)", "hex": "#B99D7A"}, {"name": "펄그레이", "hex": "#A9A8A4"}], "note": "★5.0 만점 · 160×230 59,000원 무배. 따뜻한 헤이즐넛·시나몬빛 오트밀 바스켓 루프 직조가 원목 마루와 베이지 벽 사이를 부드럽게 이어줍니다."}, {"id": "W10", "collection": "woody", "group": "faded_vintage", "wCat": "vintage", "wTone": "espresso", "pickRank": 0, "brand": "더프리그", "title": "더시티 빈티지 페르시안 워셔블 단모 러그 (다크월넛)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3833505", "size": "150×200", "price": 62900, "shipping": 0, "altSizes": "100×150 32,900원", "rating": 4.9, "reviews": 119, "wash": "워셔블 극세사 단모", "tones": ["brown"], "pattern": "다크월넛 에이징 페르시안", "img": "./rugs_img/oh_3833505_thecity.jpg", "colors": [{"name": "에스프레소 다크월넛", "hex": "#3E2F26"}], "note": "★4.9 · 리뷰 119개. 어두운 에스프레소·월넛 바탕에 패턴 채도를 낮춰 눌러 담은 빈티지 페르시안으로, 밝은 베이지 소파/벽의 무게중심을 잡아줍니다."}, {"id": "W11", "collection": "woody", "group": "micro_weave", "wCat": "stripe", "wTone": "taupe", "pickRank": 0, "brand": "레시앙뜨", "title": "데니안 스트라이프 워셔블 러그 (베이지·모카)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3095511", "size": "170×230", "price": 68900, "shipping": 0, "altSizes": "150×200 47,900원 · 200×250 86,900원", "rating": 4.8, "reviews": 75, "wash": "워셔블 단모", "tones": ["sand", "brown"], "pattern": "모카 베이지×크림 잔줄", "img": "./rugs_img/oh_3095511_denian.jpg", "colors": [{"name": "01.베이지 (모카줄)", "hex": "#C2B19B"}, {"name": "02.그린", "hex": "#667B66"}, {"name": "03.블랙", "hex": "#3D3C3A"}], "note": "170×230 68,900원 무배. 은은한 라떼 모카와 크림 투톤 잔스트라이프로, 어두운 그린 소파 앞을 가볍고 경쾌하게 밝혀줍니다."}, {"id": "W12", "collection": "woody", "group": "micro_weave", "wCat": "stripe", "wTone": "mocha", "pickRank": 0, "brand": "에모프", "title": "멀티 스트라이프 브라운 디자인 단모 워셔블 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2942265", "size": "160×230", "price": 75900, "shipping": 0, "altSizes": "140×200 59,400원 · 180×250 94,500원", "rating": 4.7, "reviews": 67, "wash": "사계절 워셔블 단모", "tones": ["brown", "sand"], "pattern": "시나몬·월넛 멀티 잔줄", "img": "./rugs_img/oh_2942265_emove.jpg", "colors": [{"name": "시나몬 월넛 멀티", "hex": "#9B7B60"}], "note": "원목 선반과 완벽하게 어우러지는 시나몬·코코아·아이보리 미드센추리 스트라이프. 160×230 7.59만원, 180×250 대형도 9.45만원으로 합리적입니다."}, {"id": "W13", "collection": "woody", "group": "micro_weave", "wCat": "check", "wTone": "espresso", "pickRank": 0, "brand": "VODM", "title": "도트체크 생활방수 워셔블 터치 러그 (초코브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4000734", "size": "150×200", "price": 89900, "shipping": 0, "altSizes": "170×230 129,000원 · 100×150 49,900원", "rating": 5.0, "reviews": 8, "wash": "생활방수 + 워셔블 터치 단모", "tones": ["brown", "sand"], "pattern": "에스프레소 도트 + 깅엄 엣지", "img": "./rugs_img/oh_4000734_brown.jpg", "colors": [{"name": "초코브라운(거실컷)", "hex": "#4E3829", "img": "./rugs_img/oh_4000734_brown.jpg"}, {"name": "초코브라운(근접컷)", "hex": "#5C4433", "img": "./rugs_img/oh_4000734_macro.jpg"}], "note": "★5.0 만점. 짙은 다크 초코브라운에 크림 잔도트와 한쪽 깅엄 체크 테두리를 더한 미드센추리 위트 디자인으로, 그린 소파와의 조합이 실사로 검증됩니다."}, {"id": "W14", "collection": "woody", "group": "micro_weave", "wCat": "check", "wTone": "taupe", "pickRank": 0, "brand": "더프리그", "title": "레베카 북유럽 먼지없는 워셔블 체크 거실 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2635321", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원 · 200×270 139,000원", "rating": 4.8, "reviews": 176, "wash": "먼지없는 워셔블 단모", "tones": ["sand", "brown"], "pattern": "오트밀×모카 여린 격자 체크", "img": "./rugs_img/oh_2635321_rebecca.jpg", "colors": [{"name": "오트밀 모카 체크", "hex": "#B5A798"}], "note": "리뷰 176개 검증 체크. 강한 격자 대신 물 빠진 모카·토프 톤으로 부드럽게 교차되는 잔잔한 체크라 장시간 봐도 눈이 피로하지 않습니다."}, {"id": "W15", "collection": "woody", "group": "micro_weave", "wCat": "stripe", "wTone": "espresso", "pickRank": 0, "brand": "더프리그", "title": "멜로브 고밀도 워셔블 스트라이프 버건디브라운 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4320749", "size": "170×230", "price": 99900, "shipping": 0, "altSizes": "150×200 65,900원 · 200×270 129,000원", "rating": 4.7, "reviews": 3, "wash": "워셔블 고밀도 단모", "tones": ["brown", "charcoal"], "pattern": "다크 에스프레소·브라운 잔줄", "img": "./rugs_img/oh_4320749_melove.jpg", "colors": [{"name": "버건디 에스프레소 브라운", "hex": "#44322B"}], "note": "이름은 버건디브라운이지만 실제 톤은 딥 에스프레소·월넛에 아주 옅은 와인빛이 스민 중후한 다크브라운 잔스트라이프입니다."}, {"id": "W16", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "espresso", "pickRank": 0, "brand": "러디브", "title": "노아 사이잘룩 워셔블 거실 러그 (아이언 브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4146044", "size": "150×200", "price": 99900, "shipping": 0, "altSizes": "170×230 129,900원 · 100×150 49,900원", "rating": 4.8, "reviews": 15, "wash": "워셔블·울코스 공식 Q&A 확인", "tones": ["brown", "charcoal", "sand"], "pattern": "아이언 브라운×샌드 투톤 평직", "img": "./rugs_img/oh_4146044_brown.jpg", "colors": [{"name": "아이언 브라운", "hex": "#6E645B", "img": "./rugs_img/oh_4146044_brown.jpg"}, {"name": "오리진 베이지", "hex": "#A89E93", "img": "./rugs_img/oh_4146044_beige.jpg"}, {"name": "스톤 화이트", "hex": "#DFDDD8", "img": "./rugs_img/oh_4146044_white.jpg"}], "note": "스텐/블랙 체어 다리와 질감이 기가 막히게 붙는 아이언 브라운 투톤 바스켓 직조. 공식 Q&A로 세탁기 울코스 워셔블이 확인되었습니다."}, {"id": "W17", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "espresso", "pickRank": 0, "brand": "체고루루", "title": "탄탄한 내추럴 사이잘룩 워셔블 러그 (스모크 브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4162381", "size": "170×230", "price": 108800, "shipping": 0, "altSizes": "150×200 79,800원 · 200×250 141,800원", "rating": 5.0, "reviews": 41, "wash": "워셔블 탄탄 사이잘룩", "tones": ["brown", "charcoal", "sand"], "pattern": "스모크 브라운×샌드 미세 도트직조", "img": "./rugs_img/oh_4162381_brown.jpg", "colors": [{"name": "스모크 브라운 (근접)", "hex": "#685C54", "img": "./rugs_img/oh_4162381_brown.jpg"}, {"name": "스모크 브라운 (거실컷)", "hex": "#75685F", "img": "./rugs_img/oh_4162381_room.jpg"}, {"name": "내츄럴 베이지", "hex": "#B4A696", "img": "./rugs_img/oh_4162381_beige.jpg"}, {"name": "크림 화이트", "hex": "#E3DED6", "img": "./rugs_img/oh_4162381_cream.jpg"}], "note": "★5.0 · 리뷰 41개. 어두운 스모크 브라운과 크림 실이 촘촘히 교차해 바이빔 우디브라운의 투톤 텍스처를 깔끔한 정사이즈 170×230으로 구현합니다."}, {"id": "W18", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "taupe", "pickRank": 0, "brand": "체고루루", "title": "위브 사이잘룩 방수 워셔블 거실 러그 (샌드·토프)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3518936", "size": "170×230", "price": 113800, "shipping": 0, "altSizes": "150×200 84,800원 · 200×250 144,800원", "rating": 4.8, "reviews": 280, "wash": "생활방수 + 워셔블 사이잘룩", "tones": ["sand", "brown", "charcoal"], "pattern": "샌드 토프 바스켓 위브", "img": "./rugs_img/oh_3518936_weave.jpg", "colors": [{"name": "샌드 베이지", "hex": "#C2B5A3"}, {"name": "오트밀 아이보리", "hex": "#DDD6CA"}, {"name": "문 그레이", "hex": "#9B9C9A"}, {"name": "차콜 그레이", "hex": "#565758"}], "note": "리뷰 280개 검증 방수+워셔블. 음료가 튕기는 발수 기능과 입체적인 샌드·토프 바스켓 직조가 어우러져 실사용 관리 편의성이 최상입니다."}, {"id": "W19", "collection": "woody", "group": "faded_vintage", "wCat": "check", "wTone": "espresso", "pickRank": 0, "brand": "노미아", "title": "헤일리 브라운 사계절 워셔블 디자인 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3732719", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 200×300 146,900원", "rating": 4.8, "reviews": 702, "wash": "세탁기 세탁 가능 실리뷰·워셔블 라인", "tones": ["brown", "green"], "pattern": "에스프레소 브라운 미세 빈티지 도트", "img": "./rugs_img/oh_3732719_hailey.jpg", "colors": [{"name": "헤일리 브라운(근접)", "hex": "#2E241E", "img": "./rugs_img/oh_3732719_hailey.jpg"}, {"name": "헤일리 브라운(전체)", "hex": "#3C2E26", "img": "./rugs_img/oh_3732719_full.jpg"}], "note": "★4.8 · 리뷰 702개. 짙은 다크 에스프레소 바탕에 아주 작은 민트·크림 빈티지 점무늬가 규칙적으로 놓여 바오트 딥그린 소파와 환상적인 포인트 매치를 냅니다."}, {"id": "W20", "collection": "woody", "group": "micro_weave", "wCat": "stripe", "wTone": "mocha", "pickRank": 0, "brand": "노미아", "title": "헤이즐 사계절 워셔블 디자인 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4215870", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 100×150 42,900원", "rating": 4.8, "reviews": 116, "wash": "찬물 울코스 단독세탁 공식 Q&A 확인", "tones": ["brown", "sand"], "pattern": "헤이즐넛·코코아 빈티지 잔줄", "img": "./rugs_img/oh_4215870_hazel_nm.jpg", "colors": [{"name": "헤이즐 브라운", "hex": "#7E5B48"}], "note": "노미아 공식 Q&A 워셔블 확인. 구운 헤이즐넛·코코아·오트밀이 차분한 세로 스트라이프로 짜여 따뜻하고 깊이 있는 미드센추리 거실을 완성합니다."}, {"id": "W21", "collection": "woody", "group": "faded_vintage", "wCat": "vintage", "wTone": "mocha", "pickRank": 0, "brand": "노미아", "title": "말리부 워셔블 우디 보더 디자인 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4215875", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 100×150 42,900원", "rating": 4.9, "reviews": 82, "wash": "세탁기 세탁 가능 실리뷰·워셔블 라인", "tones": ["sand", "brown"], "pattern": "오트밀 + 월넛 직조 이중 보더", "img": "./rugs_img/oh_4215875_malibu.jpg", "colors": [{"name": "오트밀 × 월넛 보더", "hex": "#8F6B4E"}], "note": "★4.9 · 리뷰 82개. 전면 브라운이 너무 어두울까 고민될 때 최적인 오트밀+월넛 프레임 러그. 바닥 면적을 환하게 유지하면서 우디 브라운 포인트만 얹어줍니다."}, {"id": "W22", "collection": "woody", "group": "faded_vintage", "wCat": "check", "wTone": "taupe", "pickRank": 0, "brand": "노미아", "title": "엘레나 워셔블 우디 미세도트·보더 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4067945", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원 · 100×150 42,900원", "rating": 4.9, "reviews": 355, "wash": "물세탁·세탁기 단독세탁 공식 Q&A 확인", "tones": ["sand", "brown"], "pattern": "월넛 미세도트 + 월넛 보더", "img": "./rugs_img/oh_4067945_elena.jpg", "colors": [{"name": "오트밀 × 월넛 도트", "hex": "#9B7B5E"}], "note": "★4.9 · 리뷰 355개. 베이지·오트밀 바탕 위에 깨알 같은 우디브라운 도트와 정갈한 월넛 테두리를 둘러 원목 체어·딥그린 소파에 아주 정숙하게 녹아듭니다."}, {"id": "W23", "collection": "woody", "group": "micro_weave", "wCat": "weave", "wTone": "mocha", "pickRank": 0, "brand": "눅디자인", "title": "부클 국내생산 워셔블 생활방수 거실 러그 (브라운)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3177023", "size": "170×230", "price": 121700, "shipping": 0, "altSizes": "150×200 82,700원 · 200×270 154,700원", "rating": 4.9, "reviews": 161, "wash": "국내생산 워셔블 + 생활방수", "tones": ["brown", "charcoal", "sand"], "pattern": "시나몬 월넛 투톤 미세 루프", "img": "./rugs_img/oh_3177023_brown.jpg", "colors": [{"name": "브라운 (근접)", "hex": "#8B694E", "img": "./rugs_img/oh_3177023_brown.jpg"}, {"name": "브라운 (거실컷)", "hex": "#7D5E45", "img": "./rugs_img/oh_3177023_room.jpg"}, {"name": "라이트 그레이", "hex": "#BDBEB9", "img": "./rugs_img/oh_3177023_gray.jpg"}, {"name": "차콜", "hex": "#3C4048", "img": "./rugs_img/oh_3177023_charcoal.jpg"}], "note": "★4.9 · 리뷰 161개. 싸구려 뽀글이가 아닌 탄탄한 국내생산 평직 미세 루프로, 시나몬·코코아 브라운 투톤 실이 어우러져 발바닥 촉감과 내구성이 모두 우수합니다."}], "orig": [{"id": "M01", "group": "micro_weave", "pickRank": 0, "brand": "스칸디앤홈", "title": "먼지없는 헤링본 사이잘룩 워셔블 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/310706", "size": "150×200", "price": 33700, "shipping": 0, "altSizes": "200×250 52,700원", "rating": 4.7, "reviews": 45536, "wash": "30℃ 손세탁·세탁기 울코스 확인", "tones": ["sand", "charcoal", "green"], "pattern": "미세 헤링본", "img": "./rugs_img/r1_oh_310706.jpg", "colors": [{"name": "크림베이지", "hex": "#DDD3C2"}, {"name": "애쉬그레이", "hex": "#A5A39E"}, {"name": "다크그레이", "hex": "#5E5E5C"}, {"name": "스노우블랙", "hex": "#343433"}, {"name": "블루그린", "hex": "#466362"}, {"name": "크림아이보리", "hex": "#ECE7DC"}], "note": "4.5만 리뷰 검증 초가성비 헤링본. 200×250 특대형도 52,700원으로, 애쉬그레이·블루그린이 딥그린 커튼과 담백하게 이어집니다.", "collection": "orig"}, {"id": "M02", "group": "micro_weave", "pickRank": 0, "brand": "한빛카페트", "title": "헤링본 워셔블 사이잘룩 러그 8컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/348334", "size": "170×230", "price": 47900, "shipping": 0, "altSizes": "150×200 33,900원 · 200×250 52,900원", "rating": 4.8, "reviews": 67316, "wash": "워셔블 물세탁 사이잘룩", "tones": ["brown", "sand", "charcoal", "slate"], "pattern": "미세 헤링본", "img": "./rugs_img/r1_oh_348334.jpg", "colors": [{"name": "베이지", "hex": "#CFC4B2"}, {"name": "브라운", "hex": "#7D6857"}, {"name": "실버그레이", "hex": "#B4B4B0"}, {"name": "다크그레이", "hex": "#595957"}, {"name": "네이비", "hex": "#354254"}, {"name": "파스텔 그린", "hex": "#9CAF9E"}, {"name": "파스텔 블루", "hex": "#9BAAB8"}, {"name": "파스텔 핑크", "hex": "#D2B8B4"}], "note": "6.7만 리뷰 국민 워셔블 헤링본. 정사이즈 170×230이 47,900원 무배로 기준 러그 대비 13만원 이상 절감되며 브라운·다크그레이 추천.", "collection": "orig"}, {"id": "M03", "group": "micro_weave", "pickRank": 2, "brand": "가온길카페트", "title": "워셔블 투톤 블렌드 사각 단모 러그", "mall": "네이버 스마트스토어", "url": "https://smartstore.naver.com/gaongilcarpet/products/11424092839", "size": "170×230", "price": 49800, "shipping": 0, "altSizes": "150×200 35,900원 · 200×250 67,500원", "rating": 4.84, "reviews": 257, "wash": "워셔블 물세탁(실리뷰 확인)", "tones": ["brown", "sand", "charcoal", "slate"], "pattern": "투톤 미세 멜란지", "img": "./rugs_img/r1_nv_gaongil.jpg", "colors": [{"name": "샌드모카", "hex": "#9A8F7E"}, {"name": "스토미그레이", "hex": "#727578"}, {"name": "쿠키앤크림", "hex": "#C8C1B4"}, {"name": "미드나잇네이비", "hex": "#323D4E"}, {"name": "민트초코", "hex": "#7A8C82"}], "note": "★TOP 2 초가성비 미세직조. 멀리선 톤다운 모카 단색, 가까이선 투톤 보카시 직조가 월넛·블랙 가구와 빈티지하게 어우러집니다.", "collection": "orig"}, {"id": "M04", "group": "micro_weave", "pickRank": 0, "brand": "인룸", "title": "워셔블 라탄룩 자카드 거실 러그 5컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/1917375", "size": "170×230", "price": 54900, "shipping": 0, "altSizes": "150×200 39,900원", "rating": 4.6, "reviews": 48, "wash": "워셔블 평직 자카드", "tones": ["brown", "charcoal", "sand"], "pattern": "라탄룩 미세 자카드", "img": "./rugs_img/r1_oh_1917375.jpg", "colors": [{"name": "초코 브라운", "hex": "#5E4D42"}, {"name": "차콜", "hex": "#4B4C4A"}, {"name": "그레이", "hex": "#9C9C98"}, {"name": "베이지", "hex": "#C9BEAD"}, {"name": "아이보리", "hex": "#E6E1D6"}], "note": "먼지 끼임 없는 촘촘한 라탄룩 미세 바스켓 자카드. 초코 브라운과 차콜 톤이 월넛 테이블·스텐 다리와 깔끔하게 정돈됩니다.", "collection": "orig"}, {"id": "M05", "group": "micro_weave", "pickRank": 3, "brand": "심플먼트", "title": "이지케어 워셔블 헤링본 자가드 사이잘 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/701000", "size": "170×230", "price": 67800, "shipping": 0, "altSizes": "150×200 47,800원 · 200×260 87,800원", "rating": 4.7, "reviews": 7, "wash": "이지케어 워셔블", "tones": ["brown", "green", "charcoal", "sand"], "pattern": "마이크로 헤링본 자카드", "img": "./rugs_img/r1_oh_701000_charcoalbrown.jpg", "colors": [{"name": "차콜 브라운", "hex": "#5A534D", "img": "./rugs_img/r1_oh_701000_charcoalbrown.jpg"}, {"name": "블루 그린", "hex": "#305263", "img": "./rugs_img/r1_oh_701000_bluegreen.jpg"}, {"name": "웜 그레이", "hex": "#9B9892", "img": "./rugs_img/r1_oh_701000.jpg"}, {"name": "크림 오트밀", "hex": "#DDD6C7", "img": "./rugs_img/r1_oh_701000_oatmeal.jpg"}], "note": "★TOP 3 정교한 미세 직조. 4색 모두 채도를 한 톤 누른 고급 팔레트로, 차콜 브라운·블루 그린 실사가 월넛·딥그린 공간에 찰떡입니다.", "collection": "orig"}, {"id": "M06", "group": "micro_weave", "pickRank": 0, "brand": "어스코코", "title": "플랫 먼지없는 워셔블 사계절 자카드 러그 7컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/1692200", "size": "170×230", "price": 69000, "shipping": 0, "altSizes": "150×200 49,000원", "rating": 5.0, "reviews": 5, "wash": "워셔블 플랫 자카드", "tones": ["charcoal", "green", "slate", "sand"], "pattern": "미세 격자 평직 자카드", "img": "./rugs_img/r1_oh_1692200_charcoal.jpg", "colors": [{"name": "차콜", "hex": "#4E5357", "img": "./rugs_img/r1_oh_1692200_charcoal.jpg"}, {"name": "딥그린", "hex": "#284B42", "img": "./rugs_img/r1_oh_1692200_swatches.jpg"}, {"name": "그레이블루", "hex": "#5E6B76", "img": "./rugs_img/r1_oh_1692200_swatches.jpg"}, {"name": "아이보리", "hex": "#E3DED4", "img": "./rugs_img/r1_oh_1692200_ivory.jpg"}, {"name": "머스타드", "hex": "#B59348", "img": "./rugs_img/r1_oh_1692200_mustard.jpg"}, {"name": "더스티핑크", "hex": "#C49E99", "img": "./rugs_img/r1_oh_1692200_swatches.jpg"}, {"name": "브릭레드", "hex": "#8F4139", "img": "./rugs_img/r1_oh_1692200_swatches.jpg"}], "note": "린넨 패브릭처럼 촘촘한 평직 자카드. 차콜·딥그린·그레이블루가 차분하게 가라앉아 소파 아래 깔끔한 베이스를 만듭니다.", "collection": "orig"}, {"id": "M07", "group": "micro_weave", "pickRank": 0, "brand": "한일카페트", "title": "트위드 먼지없는 사이잘룩 대형 워셔블 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2058231", "size": "180×230", "price": 69900, "shipping": 0, "altSizes": "150×200 49,900원", "rating": 4.8, "reviews": 1351, "wash": "워셔블 사이잘룩", "tones": ["sand", "charcoal"], "pattern": "미세 트위드 직조", "img": "./rugs_img/r1_oh_2058231.jpg", "colors": [{"name": "믹스 베이지", "hex": "#CBBFA9"}, {"name": "믹스 그레이", "hex": "#8F8F8B"}, {"name": "라이트 그레이", "hex": "#C8C8C4"}, {"name": "아이보리", "hex": "#EAE6DD"}], "note": "폭 180×230cm 넉넉 규격에 69,900원 무배. 국내 전통 카페트 브랜드의 촘촘한 트위드 혼방 직조로 1,351개 리뷰가 내구성을 검증합니다.", "collection": "orig"}, {"id": "M08", "group": "micro_weave", "pickRank": 0, "brand": "노미아", "title": "먼지없는 사이잘룩 헤링본 사계절 워셔블 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/407324", "size": "170×230", "price": 74800, "shipping": 0, "altSizes": "150×200 52,800원 · 200×265 92,800원", "rating": 4.7, "reviews": 2372, "wash": "물세탁·세탁기 울코스 공식 확인", "tones": ["charcoal", "sand"], "pattern": "선명한 미세 헤링본", "img": "./rugs_img/r1_oh_407324.jpg", "colors": [{"name": "차콜", "hex": "#454648"}, {"name": "다크 그레이", "hex": "#6E6F70"}, {"name": "그레이", "hex": "#AEAEAA"}, {"name": "아이보리", "hex": "#E2DDD2"}], "note": "헤링본 결이 흐트러지지 않고 탄탄한 조직감. 2,372개 리뷰와 공식 Q&A로 찬물 울코스 단독세탁이 명확히 확인된 스테디셀러입니다.", "collection": "orig"}, {"id": "M09", "group": "micro_weave", "pickRank": 0, "brand": "한빛카페트", "title": "텍스처드 셔닐 워셔블 러그 6컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2498948", "size": "170×230", "price": 79900, "shipping": 0, "altSizes": "150×200 55,900원", "rating": 4.8, "reviews": 104, "wash": "셔닐 워셔블", "tones": ["green", "slate", "charcoal", "sand"], "pattern": "미세 결감 셔닐 직조", "img": "./rugs_img/r1_oh_2498948.jpg", "colors": [{"name": "틸그린", "hex": "#2B5662"}, {"name": "차콜", "hex": "#4D4E50"}, {"name": "그레이", "hex": "#9E9E9A"}, {"name": "베이지", "hex": "#C8BCAA"}, {"name": "크림베이지", "hex": "#E2DACB"}, {"name": "인디고블루", "hex": "#3B4F6B"}], "note": "부드러운 셔닐사 표면에 잔잔한 직조 결이 살아있는 단모. 딥한 틸그린·차콜이 월넛 테이블과 딥그린 커튼을 매끄럽게 이어줍니다.", "collection": "orig"}, {"id": "M10", "group": "micro_weave", "pickRank": 0, "brand": "오늘의집 layer", "title": "쉽게 세탁하는 사계절 루프 직조 러그 (마이크로 스트라이프)", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3919961", "size": "175×230", "price": 82800, "shipping": 0, "altSizes": "150×200 59,800원", "rating": 4.9, "reviews": 3405, "wash": "쉽게 세탁하는 워셔블 루프", "tones": ["charcoal", "sand", "slate", "green"], "pattern": "초미세 핀스트라이프 루프", "img": "./rugs_img/r1_oh_3919961.jpg", "colors": [{"name": "마이크로 차콜", "hex": "#5E5E5B"}, {"name": "마이크로 블루", "hex": "#667A8C"}, {"name": "마이크로 민트", "hex": "#8BA49B"}, {"name": "슬림 블랙", "hex": "#3A3A38"}, {"name": "슬림 블루", "hex": "#5A7288"}, {"name": "슬림 민트", "hex": "#829C92"}], "note": "★4.9 · 리뷰 3,405개 압도적 만족도. 멀리선 크림그레이 단색, 가까이선 정갈한 초미세 핀스트라이프 루프가 모던 빈티지 무드를 살립니다.", "collection": "orig"}, {"id": "M11", "group": "micro_weave", "pickRank": 0, "brand": "스타일러그", "title": "슬럽 워셔블 사계절 거실 러그 3컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2293098", "size": "170×230", "price": 82900, "shipping": 0, "altSizes": "150×200 62,900원 · 200×265 106,900원", "rating": 4.8, "reviews": 88, "wash": "워셔블 슬럽 직조", "tones": ["green", "charcoal", "sand"], "pattern": "미세 슬럽 보카시", "img": "./rugs_img/r1_oh_2293098.jpg", "colors": [{"name": "올리브그린", "hex": "#9FA67B"}, {"name": "그레이", "hex": "#A9A8A4"}, {"name": "아이보리", "hex": "#E8E3D8"}], "note": "차분한 올리브그린 슬럽사가 자연스럽게 섞인 미세 직조. 딥그린 암막커튼과 명도 차이를 두어 톤온톤 그린 레이어링하기 좋습니다.", "collection": "orig"}, {"id": "M12", "group": "micro_weave", "pickRank": 0, "brand": "심플먼트", "title": "이지케어 워셔블 슬러브 거실 러그 10컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/279905", "size": "175×230", "price": 87800, "shipping": 0, "altSizes": "150×200 63,800원 · 200×260 99,800원", "rating": 4.7, "reviews": 28760, "wash": "이지케어 워셔블", "tones": ["green", "brown", "sand", "charcoal"], "pattern": "미세 슬러브 멜란지", "img": "./rugs_img/r1_oh_279905.jpg", "colors": [{"name": "애쉬 카키", "hex": "#7D8471"}, {"name": "웜 베이지", "hex": "#CBBFA9"}, {"name": "테디 베어", "hex": "#967B62"}, {"name": "미드 그레이", "hex": "#8B8C89"}, {"name": "더스티 민트", "hex": "#8FA69E"}, {"name": "오리엔탈 블랙", "hex": "#3B3B3A"}, {"name": "라이트 그레이", "hex": "#C2C2BE"}, {"name": "크림 아이보리", "hex": "#ECE7DC"}], "note": "2.8만 리뷰 검증 워셔블 슬러브. 잔잔한 실 뭉침 결이 가까이서 고급스럽게 보이며 애쉬 카키·테디 베어·웜 베이지 선택 폭이 넓습니다.", "collection": "orig"}, {"id": "M13", "group": "micro_weave", "pickRank": 0, "brand": "오늘의집 layer", "title": "쉽게 세탁하는 먼지없는 셔닐 패턴 러그 2컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4238222", "size": "160×230", "price": 89900, "shipping": 0, "altSizes": "150×200 69,900원", "rating": 5.0, "reviews": 38, "wash": "쉽게 세탁하는 셔닐 워셔블", "tones": ["brown", "sand", "slate"], "pattern": "여린 빈티지 멀티스트라이프", "img": "./rugs_img/r1_oh_4238222.jpg", "colors": [{"name": "멀티스트라이프 블루브라운", "hex": "#A99886"}, {"name": "멀티스트라이프 라이트블루베이지", "hex": "#C8BEB0"}], "note": "★5.0 만점. 오트밀 셔닐 바탕에 극세 실선 같은 빈티지 브라운·슬레이트 줄무늬가 은은하게 지나가 단색보다 훨씬 깊이 있습니다.", "collection": "orig"}, {"id": "M14", "group": "micro_weave", "pickRank": 0, "brand": "블랑데코", "title": "크로스 내추럴 워셔블 사이잘룩 5컬러", "mall": "네이버 스마트스토어", "url": "https://smartstore.naver.com/blancdecor/products/5107861488", "size": "170×230", "price": 96000, "shipping": 0, "altSizes": "140×200 74,000원 · 200×290 136,000원", "rating": 4.73, "reviews": 15, "wash": "워셔블 사이잘룩", "tones": ["brown", "charcoal", "sand", "slate"], "pattern": "미세 크로스 보카시 직조", "img": "./rugs_img/r1_nv_blancdecor.jpg", "colors": [{"name": "보카시 브라운", "hex": "#6E5A4B"}, {"name": "보카시 차콜", "hex": "#4E524E"}, {"name": "네이비그레이", "hex": "#4B5666"}, {"name": "보카시 그레이", "hex": "#A8ABA8"}, {"name": "보카시 아이보리", "hex": "#E2DDD2"}], "note": "교차 보카시 조직이 육안으로 또렷하게 잡히는 바스켓 직조. 5색 전부 채도가 낮아 보카시 브라운·차콜이 월넛·스텐 인테리어에 안정적입니다.", "collection": "orig"}, {"id": "M15", "group": "micro_weave", "pickRank": 0, "brand": "더프리그", "title": "먼지없는 워셔블 클래식 빈티지 엔틱 그린 체크 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3794594", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원", "rating": 4.8, "reviews": 49, "wash": "워셔블 단모", "tones": ["green", "brown"], "pattern": "엔틱 그린 빈티지 체크", "img": "./rugs_img/r1_oh_3794594.jpg", "colors": [{"name": "엔틱 그린 체크", "hex": "#4B5B44"}], "note": "바이빔 포레스트그린 체크 무드를 8만원 저렴하게 구현한 워시드 올리브·모스 타탄 체크. 톤이 차분해 월넛·가죽·블랙과 찰떡입니다.", "collection": "orig"}, {"id": "F01", "group": "faded_vintage", "pickRank": 0, "brand": "철거예정리빙", "title": "페르시안 엔틱 빈티지 워셔블 단모 러그", "mall": "네이버 스마트스토어", "url": "https://smartstore.naver.com/cgyj-living/products/13779512704", "size": "150×200", "price": 29800, "shipping": 4000, "altSizes": "배송비 포함 33,800원 (오늘의집 대비 -7,450원)", "rating": 4.79, "reviews": 437, "wash": "워셔블·세탁기 세탁 실리뷰 검증", "tones": ["sand", "brown", "slate"], "pattern": "워시드 샌드 페르시안", "img": "./rugs_img/r1_nv_persian_1.jpg", "colors": [{"name": "워시드 샌드·슬레이트", "hex": "#C8B39C"}], "note": "30종 중 압도적 최저가(배송비 포함 3.38만·기준 대비 14.9만원 절감). 실리뷰에서 '무늬 색이 튀지 않고 우드톤에 은은하다'는 평이 많습니다.", "collection": "orig"}, {"id": "F02", "group": "faded_vintage", "pickRank": 0, "brand": "더프리그", "title": "사계절 물세탁 단모 빈티지 가든 거실 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/711414", "size": "150×200", "price": 52900, "shipping": 2900, "altSizes": "100×150 32,900원", "rating": 4.8, "reviews": 5530, "wash": "물세탁 단모", "tones": ["sand", "green"], "pattern": "여린 워시드 가든 메달리온", "img": "./rugs_img/r1_oh_711414.jpg", "colors": [{"name": "워시드 세이지·오트밀", "hex": "#C8C6BA"}], "note": "5,530개 리뷰 검증 물세탁 빈티지 베스트셀러. 오트밀 바탕에 아주 옅은 세이지·로즈빛 문양이 물 빠진 듯 번져 부담이 전혀 없습니다.", "collection": "orig"}, {"id": "F03", "group": "faded_vintage", "pickRank": 0, "brand": "작은꾸밈", "title": "페르시안 거실 단모 먼지없는 워셔블 대형 러그 3컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/766896", "size": "150×200", "price": 59800, "shipping": 0, "altSizes": "150×240 79,900원", "rating": 4.9, "reviews": 1214, "wash": "워셔블 단모", "tones": ["sand", "green", "slate"], "pattern": "저대비 워시드 메달리온", "img": "./rugs_img/r1_oh_766896.jpg", "colors": [{"name": "페르시안 그린", "hex": "#9EACA2"}, {"name": "페르시안 피치베이지", "hex": "#D7C6B9"}, {"name": "페르시안 스카이블루", "hex": "#A6B5BF"}], "note": "★4.9 · 리뷰 1,214개. 바탕과 문양 명도 차를 확 줄여 멀리서 보면 부드러운 파스텔 워시드 톤으로 정돈되며 150×240 대형 옵션도 7.99만입니다.", "collection": "orig"}, {"id": "F04", "group": "faded_vintage", "pickRank": 0, "brand": "더프리그", "title": "먼지없는 워셔블 빈티지 세이지 사계절 단모 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/1893701", "size": "150×200", "price": 62900, "shipping": 0, "altSizes": "100×150 34,900원", "rating": 4.9, "reviews": 498, "wash": "워셔블 단모", "tones": ["green", "charcoal"], "pattern": "물빠진 세이지 보태니컬", "img": "./rugs_img/r1_oh_1893701.jpg", "colors": [{"name": "더스티 세이지 그레이", "hex": "#919E98"}], "note": "★4.9 · 리뷰 498개. 회빛이 섞인 더스티 세이지 바탕에 여린 보태니컬 라인이 얹혀 딥그린 암막커튼과 자연스럽게 톤이 연결됩니다.", "collection": "orig"}, {"id": "F05", "group": "faded_vintage", "pickRank": 5, "brand": "더프리그", "title": "빈티지 키코 워셔블 고밀도 딥그린 대형 단모 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4105808", "size": "170×230", "price": 75900, "shipping": 0, "altSizes": "150×200 59,900원", "rating": 4.8, "reviews": 59, "wash": "워셔블 고밀도 단모", "tones": ["green"], "pattern": "미세 빈티지 모티프 딥그린", "img": "./rugs_img/r1_oh_4105808.jpg", "colors": [{"name": "딥그린 빈티지 모티프", "hex": "#2B463B"}], "note": "★TOP 5 포레스트그린 직계 가성비. 기존 바이빔과 가장 비슷한 짙은 딥그린 톤에 잔잔한 미세 문양을 얹고도 170×230이 10.3만원 저렴합니다.", "collection": "orig"}, {"id": "F06", "group": "faded_vintage", "pickRank": 4, "brand": "바이빔", "title": "페르시안 잔드 발수 워셔블 대형 거실 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/352976", "size": "160×230", "price": 84900, "shipping": 0, "altSizes": "150×200 71,900원 · 200×250 116,900원", "rating": 4.7, "reviews": 9211, "wash": "발수 + 울코스 단독세탁 공식 확인", "tones": ["sand", "brown"], "pattern": "워시드 샌드·베이지 페르시안", "img": "./rugs_img/r1_oh_352976.jpg", "colors": [{"name": "워시드 샌드·그레이지", "hex": "#CBB9A0"}], "note": "★TOP 4 기존 브랜드 반값 검증작. 바이빔 정품·9,211개 리뷰·발수+울코스 세탁 지원으로, 물 빠진 샌드톤 페르시안이 기준 대비 9.4만원 절감됩니다.", "collection": "orig"}, {"id": "F07", "group": "faded_vintage", "pickRank": 1, "brand": "인룸", "title": "빈티지 워시드 페르시안 러그 카페트 2컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4036561", "size": "160×230", "price": 85900, "shipping": 0, "altSizes": "150×200 62,900원", "rating": 4.8, "reviews": 16, "wash": "손세탁·기계세탁 울코스 공식 확인", "tones": ["green", "sand", "brown"], "pattern": "디스트레스드 워시드 페르시안", "img": "./rugs_img/r1_oh_4036561_sage.jpg", "colors": [{"name": "세이지 그린", "hex": "#97A094", "img": "./rugs_img/r1_oh_4036561_sage.jpg"}, {"name": "버건디", "hex": "#8B6A6E", "img": "./rugs_img/r1_oh_4036561_burgundy.jpg"}], "note": "★TOP 1 여린 빈티지 끝판왕. 문양이 은은하게 닳아 물이 쫙 빠진 세이지 그린 디스트레스드 페르시안으로 딥그린 커튼·월넛 조합과 완벽히 맞습니다.", "collection": "orig"}, {"id": "F08", "group": "faded_vintage", "pickRank": 0, "brand": "바이빔", "title": "페르시안 러그 컬렉션 워셔블 빈티지 클래식 5종", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2581739", "size": "160×230", "price": 89700, "shipping": 0, "altSizes": "150×200 69,700원", "rating": 5.0, "reviews": 2, "wash": "워셔블 빈티지 단모", "tones": ["green", "charcoal", "brown", "slate"], "pattern": "에이징 워시드 페르시안 5타입", "img": "./rugs_img/r1_oh_2581739_a.jpg", "colors": [{"name": "A · 세이지 토프", "hex": "#92968C", "img": "./rugs_img/r1_oh_2581739_a.jpg"}, {"name": "B · 페일 실버그레이", "hex": "#B6BDC2", "img": "./rugs_img/r1_oh_2581739_b.jpg"}, {"name": "C · 워시드 슬레이트", "hex": "#C8CFD4", "img": "./rugs_img/r1_oh_2581739_c.jpg"}, {"name": "D · 모카 빈티지", "hex": "#9E8978", "img": "./rugs_img/r1_oh_2581739_d.jpg"}, {"name": "E · 워시드 로즈그레이", "hex": "#B28E92", "img": "./rugs_img/r1_oh_2581739_e.jpg"}], "note": "바이빔 워셔블 페르시안 5종 실사 비교 가능. 특히 A(세이지 토프)와 B(페일 실버그레이)는 채도가 쫙 빠져 모던 빈티지 공간에 세련되게 스며듭니다.", "collection": "orig"}, {"id": "F09", "group": "faded_vintage", "pickRank": 0, "brand": "작은꾸밈", "title": "관리편한 먼지없는 페르시안 단모 워셔블 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3467896", "size": "150×240", "price": 89900, "shipping": 0, "altSizes": "100×150 39,900원 · 200×290 129,900원", "rating": 4.9, "reviews": 75, "wash": "워셔블 먼지없는 단모", "tones": ["sand", "brown"], "pattern": "크림·토프 여린 메달리온", "img": "./rugs_img/r1_oh_3467896.jpg", "colors": [{"name": "워시드 오트밀·토프", "hex": "#DACBB8"}], "note": "★4.9 · 가로 240cm 길쭉한 비율이라 소파+사이드테이블 하부를 넓게 덮습니다. 따뜻한 오트밀·토프 저대비 문양이 공간을 화사하게 받쳐줍니다.", "collection": "orig"}, {"id": "F10", "group": "faded_vintage", "pickRank": 0, "brand": "더프리그", "title": "위니 빈티지 워셔블 미세격자 거실 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2390050", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원", "rating": 4.8, "reviews": 109, "wash": "워셔블 단모", "tones": ["sand", "brown", "charcoal"], "pattern": "워시드 미세 격자·오트밀", "img": "./rugs_img/r1_oh_2390050.jpg", "colors": [{"name": "워시드 크림·그레이지", "hex": "#C9BFA9"}], "note": "페르시안 무늬가 부담스러울 때 최적인 워시드 미세 격자. 멀리선 차분한 베이지-그레이지 단색, 가까이선 손그림 같은 잔격자 질감이 살아납니다.", "collection": "orig"}, {"id": "F11", "group": "faded_vintage", "pickRank": 0, "brand": "더프리그", "title": "마르올리 먼지없는 빈티지 워셔블 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3539691", "size": "170×230", "price": 98900, "shipping": 0, "altSizes": "150×200 62,900원", "rating": 4.9, "reviews": 130, "wash": "찬물 울코스 단독세탁 공식 확인", "tones": ["green", "slate", "charcoal"], "pattern": "물빠진 모스·세이지 워시드", "img": "./rugs_img/r1_oh_3539691.jpg", "colors": [{"name": "워시드 모스·세이지", "hex": "#7D8C85"}], "note": "★4.9 · 리뷰 130개. 푸른빛 감도는 톤다운 세이지-모스 바탕에 패턴이 희미하게 녹아들어, 스텐 프레임·유리 테이블·딥그린 커튼과 매우 세련됩니다.", "collection": "orig"}, {"id": "F12", "group": "faded_vintage", "pickRank": 0, "brand": "노미아", "title": "메리 빈티지 보더 워셔블 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/2889330", "size": "170×230", "price": 112900, "shipping": 0, "altSizes": "150×200 품절 · 170×230 즉시구매", "rating": 4.8, "reviews": 216, "wash": "워셔블 단모", "tones": ["sand", "brown"], "pattern": "흐릿한 빈티지 이중 보더", "img": "./rugs_img/r1_oh_2889330.jpg", "colors": [{"name": "오트밀 + 월넛 보더", "hex": "#E2DDD1"}], "note": "중앙은 잔잔한 워시드 크림, 테두리만 얇은 월넛 브라운 보더로 잡아준 미니멀 빈티지. 패턴 피로도 0%로 좁은 거실을 가장 넓어 보이게 합니다.", "collection": "orig"}, {"id": "F13", "group": "faded_vintage", "pickRank": 0, "brand": "노미아", "title": "모스 사계절 디자인 워셔블 대형 러그", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3967913", "size": "170×230", "price": 116900, "shipping": 0, "altSizes": "150×200 85,900원", "rating": 4.9, "reviews": 1978, "wash": "물세탁·세탁기 울코스 공식 Q&A 확인", "tones": ["green", "brown", "slate"], "pattern": "워시드 모스·토프 스트라이프", "img": "./rugs_img/r1_oh_3967913.jpg", "colors": [{"name": "모스 올리브·토프", "hex": "#8D8B77"}], "note": "★4.9 · 리뷰 1,978개 노미아 대표 인기작. 톤다운 올리브·토프·슬레이트 세로 줄이 빈티지 패브릭처럼 여리게 깔려 딥그린·월넛 공간과 찰떡입니다.", "collection": "orig"}, {"id": "F14", "group": "faded_vintage", "pickRank": 0, "brand": "러그룸", "title": "베르노 디자인 빈티지 워셔블 거실 러그 2타입", "mall": "오늘의집", "url": "https://store.ohou.se/goods/4245569", "size": "170×230", "price": 118000, "shipping": 0, "altSizes": "150×200 85,000원", "rating": 5.0, "reviews": 6, "wash": "워셔블 단모", "tones": ["brown", "sand", "charcoal"], "pattern": "에이징 토프·그레이지 페르시안", "img": "./rugs_img/r1_oh_4245569.jpg", "colors": [{"name": "A-Type (토프·오트밀)", "hex": "#A99B8D"}, {"name": "B-Type (그레이지·빈티지)", "hex": "#8D8A84"}], "note": "★5.0 단독 신상. 정사이즈 170×230에 118,000원 무배. 고밀도 워시드 토프·그레이지 톤으로 소파와 바닥 사이를 차분하게 눌러줍니다.", "collection": "orig"}, {"id": "F15", "group": "faded_vintage", "pickRank": 0, "brand": "효성카페트", "title": "스퀘어엔틱 먼지없는 셔닐 페르시안 워셔블 3컬러", "mall": "오늘의집", "url": "https://store.ohou.se/goods/3406758", "size": "160×230", "price": 118900, "shipping": 0, "altSizes": "150×200 94,900원 · 200×250 149,900원", "rating": 5.0, "reviews": 5, "wash": "30℃ 중성세제 기계세탁 공식 확인", "tones": ["sand", "slate", "brown"], "pattern": "저대비 셔닐 엔틱 페르시안", "img": "./rugs_img/r1_oh_3406758.jpg", "colors": [{"name": "베이지", "hex": "#CDC6B8"}, {"name": "스카이블루", "hex": "#92A3AF"}, {"name": "버건디레드", "hex": "#885354"}], "note": "셔닐사 특유의 은은한 광택과 저대비 베이지 엔틱 패턴이 돋보이는 160×230 대형 러그. 30℃ 약세탁 공식 안내로 관리가 편리합니다.", "collection": "orig"}]};
+const BASE = CATALOG.baseline;
+const FOCUS = CATALOG.focus;
+const WOODY = CATALOG.woody;
+const ORIG = CATALOG.orig;
+const ALL_ITEMS = [...FOCUS, ...WOODY, ...ORIG];
+const BY_ID = Object.fromEntries(ALL_ITEMS.map(x => [x.id, x]));
+const USER_PICK_IDS = new Set(['R02', 'R05']);
+const COMPARE_IDS = ['R01', 'R03', 'R11', 'W01', 'W02'];
+const STORAGE_KEY = 'zjae_vintage_rugs_favs_v3';
+
+const state = {
+  view: 'focus',
+  subCat: 'all',
+  priceBand: 'all',
+  tone: 'all',
+  mall: 'all',
+  query: '',
+  sort: 'rec',
+  favOnly: false,
+  favs: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('zjae_vintage_rugs_favs_v2') || '[]')),
+  activeColorIdx: { REF: 0 }
+};
+
+function fmtWon(n) {
+  return Number(n).toLocaleString('ko-KR') + '원';
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function getPool() {
+  if (state.view === 'focus') return FOCUS;
+  if (state.view === 'woody') return WOODY;
+  if (state.view === 'orig') return ORIG;
+  return ALL_ITEMS;
+}
+
+function renderFinalPicks() {
+  const r02 = BY_ID['R02'];
+  const r05 = BY_ID['R05'];
+  const cIdx = state.activeColorIdx[BASE.id] ?? 0;
+  const curBaseCol = BASE.colors[cIdx] || BASE.colors[0];
+  const baseSwatches = BASE.colors.map((c, idx) => `
+    <button type="button" class="sw-btn ${idx === cIdx ? 'is-active' : ''}"
+      style="background:${c.hex}" title="${esc(c.name)}"
+      data-sw-id="${BASE.id}" data-sw-idx="${idx}"></button>
+  `).join('');
+
+  const top3Html = [
+    {
+      item: r02, isPick: true, badge: '★ 사용자 최종 픽 ① · [R02]',
+      desc: '올리브그린 × 웜 우디베이지 잔체크(핑크기 0%). 170×230 정사이즈 무료배송 99,900원으로 바이빔 기준 대비 79,600원 절감.'
+    },
+    {
+      item: r05, isPick: true, badge: '★ 사용자 최종 픽 ② · [R05]',
+      desc: '세이지·올리브그린 × 우디베이지 잔스트라이프(핑크기 0%). 170×230 정사이즈 무료배송 94,900원으로 바이빔 기준 대비 84,600원 절감.'
+    },
+    {
+      item: BASE, isPick: false, badge: '기준 앵커 · ' + curBaseCol.name,
+      desc: '원래 고른 기준 모델(170×230 · 179,500원 · 포레스트그린/우디브라운 4색). 아래 스와치로 기준 색상을 전환하며 최종 픽 2종과 바로 비교하세요.'
+    }
+  ].map(({ item, isPick, badge, desc }) => {
+    const save = BASE.price - item.price;
+    const imgSrc = isPick ? item.img : (curBaseCol.img || item.img);
+    return `
+      <article class="fp-card ${isPick ? 'is-user-pick' : ''}">
+        <div class="fp-thumb">
+          <img src="${imgSrc}" alt="${esc(item.brand + ' ' + item.title)}" />
+          <span class="fp-badge ${isPick ? '' : 'is-anchor'}">${esc(badge)}</span>
+          ${isPick ? `<span class="fp-save">기준 대비 -${save.toLocaleString('ko-KR')}원</span>` : `<span class="fp-save" style="color:var(--wood)">비교 기준가</span>`}
+        </div>
+        <div class="fp-body">
+          <div class="fp-price-row">
+            <span class="fp-price">${fmtWon(item.price)}</span>
+            <span class="size-pill">${esc(item.size)} · 무료배송</span>
+          </div>
+          <div class="fp-brand ${isPick ? '' : 'is-anchor'}">${esc(item.brand)} · ★${item.rating} (${item.reviews})</div>
+          <div class="fp-title">${esc(item.title)}</div>
+          ${isPick ? `<div class="tags-row"><span class="mini-pill">${esc(item.wash)}</span><span class="mini-pill mini-pill-olive">${esc(item.pattern)}</span></div>` : `
+          <div class="swatch-box">
+            <div class="swatch-head">
+              <span class="swatch-active-name">색상: ${esc(curBaseCol.name)} (${BASE.colors.length}색)</span>
+              <span class="swatch-hint">실사 전환</span>
+            </div>
+            <div class="swatches">${baseSwatches}</div>
+          </div>`}
+          <p class="fp-desc">${esc(desc)}</p>
+          <div class="fp-actions">
+            <a class="fp-btn ${isPick ? 'fp-btn-primary' : 'fp-btn-anchor'}" href="${item.url}" target="_blank" rel="noopener">오늘의집 보기 ↗</a>
+            ${isPick ? `<button type="button" class="fp-btn fp-btn-ghost" data-jump="${item.id}">상세 카드 ↓</button>` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  document.getElementById('finalTop3').innerHTML = top3Html;
+
+  const compHtml = COMPARE_IDS.map(id => {
+    const it = BY_ID[id];
+    if (!it) return '';
+    const save = BASE.price - it.price;
+    const isWood = it.collection === 'woody' || it.track === 'nomia_soft';
+    const tagTxt = it.collection === 'woody' ? `2차 우디 · ${it.id}` : (it.track === 'nomia_soft' ? `3차 잔잔 · ${it.id}` : `3차 초록+브라운 · ${it.id}`);
+    return `
+      <div class="pick-mini" data-jump="${it.id}" role="button" tabindex="0">
+        <div class="pick-mini-thumb">
+          <img src="${it.img}" alt="${esc(it.brand + ' ' + it.title)}" />
+          <span class="pick-rank ${isWood ? 'is-wood' : ''}">${tagTxt}</span>
+          <span class="pick-save">-${Math.round(save / 1000)}천원</span>
+        </div>
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price ${isWood ? 'is-wood' : ''}">${fmtWon(it.price)}</span>
+            <span class="pick-mini-sz">${esc(it.size)}</span>
+          </div>
+          <div class="pick-mini-title">${esc(it.brand)} · ${esc(it.title)}</div>
+          <div class="pick-mini-pal">${esc(it.pattern)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('compareStrip').innerHTML = compHtml;
+}
+
+function renderHero() {
+  const hero = document.getElementById('heroBox');
+  const pool = getPool();
+  const prices = pool.map(x => x.price);
+  const minP = Math.min(...prices);
+  const maxP = Math.max(...prices);
+  const maxSave = BASE.price - minP;
+  const avgSave = Math.round(pool.reduce((s, x) => s + (BASE.price - x.price), 0) / pool.length);
+  const lowCut = state.view === 'focus' ? 90000 : 70000;
+  const lowCnt = pool.filter(x => x.price < lowCut).length;
+  const midCnt = pool.length - lowCnt;
+  const ohCnt = pool.filter(x => x.mall === '오늘의집').length;
+  const nvCnt = pool.length - ohCnt;
+
+  if (state.view === 'focus') {
+    const t1 = FOCUS.filter(x => x.track === 'frigg_gb').length;
+    const t2 = FOCUS.filter(x => x.track === 'nomia_soft').length;
+    hero.innerHTML = `
+      <div class="eyebrow-row">
+        <span class="pill pill-focus">3차 핀포인트 특집</span>
+        <span class="pill pill-olive">트랙1 · 더프리그 초록×브라운 (핑크 0%)</span>
+        <span class="pill pill-wood-soft">트랙2 · 노미아 잔잔 우디·그린</span>
+      </div>
+      <h2 class="hero-title">더프리그(초록+브라운) · 노미아(패턴 약한 잔잔 무드) 집중 특집 20선</h2>
+      <p class="lead">
+        <strong>① 더프리그에서 핑크·버건디를 0% 배제하고 올리브·세이지 그린과 우디브라운/오트밀이 섞인 10종(베이터·그린비 포함)</strong>과,
+        <strong>② 노미아(+동급 평직)에서 강한 패턴을 덜어낸 잔잔한 우디브라운·그린 10종</strong>을 모았습니다.
+      </p>
+      <div class="tip-strip">
+        <span class="pill pill-accent">참고 팁</span>
+        <span>기존 <strong>1차 30선 탭</strong>의 <strong>M15 더프리그 엔틱 그린 체크(98,900원)</strong> · <strong>F11 마르올리 세이지(98,900원)</strong> · <strong>F13 노미아 모스(116,900원)</strong>도 중복 제외 후 함께 비교할 수 있습니다.</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">3차 핀포인트 매물</div>
+          <div class="kpi-val is-accent">${FOCUS.length}종 <span style="font-size:13.5px;font-weight:700;color:var(--ink-2)">(중복 0%)</span></div>
+          <div class="kpi-sub">트랙1 더프리그 초록+브라운 ${t1} · 트랙2 노미아 잔잔 ${t2}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">대형 실옵션 가격대</div>
+          <div class="kpi-val">${fmtWon(minP)} ~ ${fmtWon(maxP)}</div>
+          <div class="kpi-sub">3~8만원대 가성비 ${lowCnt}종 · 9~12만원대 ${midCnt}종</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">바이빔 179,500원 대비</div>
+          <div class="kpi-val is-accent">최대 -${fmtWon(maxSave)}</div>
+          <div class="kpi-sub">20종 평균 -${fmtWon(avgSave)} 절감</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">색감 · 워셔블 QA</div>
+          <div class="kpi-val">핑크 0% · 워셔블 100%</div>
+          <div class="kpi-sub">다색 상품 그린/브라운 옵션 실사 직접 연결</div>
+        </div>
+      </div>
+    `;
+  } else if (state.view === 'woody') {
+    const weaveC = WOODY.filter(x => x.wCat === 'weave').length;
+    const checkC = WOODY.filter(x => x.wCat === 'check').length;
+    const stripeC = WOODY.filter(x => x.wCat === 'stripe').length;
+    const vintC = WOODY.filter(x => x.wCat === 'vintage').length;
+    hero.innerHTML = `
+      <div class="eyebrow-row">
+        <span class="pill pill-wood">2차 · 우디브라운 특집</span>
+        <span class="pill pill-accent">워셔블 단모·평직 100%</span>
+      </div>
+      <h2 class="hero-title">우디브라운 계열 잔패턴 · 미드센추리 워셔블 대형 러그 23선</h2>
+      <p class="lead">2차 탐색에서 발굴한 <strong>월넛·에스프레소·모카·코코아·브라운×샌드</strong> 워셔블 대형 러그 23종입니다.</p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">2차 우디브라운 매물</div><div class="kpi-val is-wood">${WOODY.length}종</div><div class="kpi-sub">직조 ${weaveC} · 체크/도트 ${checkC} · 잔줄 ${stripeC} · 빈티지 ${vintC}</div></div>
+        <div class="kpi"><div class="kpi-label">대형 실옵션 가격대</div><div class="kpi-val">${fmtWon(minP)} ~ ${fmtWon(maxP)}</div><div class="kpi-sub">4~6만원대 ${lowCnt}종 · 7~12만원대 ${midCnt}종</div></div>
+        <div class="kpi"><div class="kpi-label">바이빔 179,500원 대비</div><div class="kpi-val is-accent">최대 -${fmtWon(maxSave)}</div><div class="kpi-sub">23종 평균 -${fmtWon(avgSave)} 절감</div></div>
+        <div class="kpi"><div class="kpi-label">판매처 구성</div><div class="kpi-val">오늘의집 ${ohCnt} · 네이버 ${nvCnt}</div><div class="kpi-sub">전 제품 우디브라운 계열 실사 검증</div></div>
+      </div>
+    `;
+  } else if (state.view === 'orig') {
+    const mc = ORIG.filter(x => x.group === 'micro_weave').length;
+    const fc = ORIG.length - mc;
+    hero.innerHTML = `
+      <div class="eyebrow-row">
+        <span class="pill pill-dark">1차 · 기존 30선 보존</span>
+        <span class="pill pill-accent">워셔블 100% 검증</span>
+      </div>
+      <h2 class="hero-title">기존 가성비 빈티지 · 워셔블 · 저채도 대형 러그 30선</h2>
+      <p class="lead">1차 리서치의 미세 직조 15종 + 여린 빈티지 15종 전체를 무손실 보존했습니다. (M15 더프리그 엔틱 그린 체크 · F11 마르올리 · F13 노미아 모스 포함)</p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">1차 검증 매물</div><div class="kpi-val">${ORIG.length}종</div><div class="kpi-sub">미세 직조 ${mc}종 · 여린 빈티지 ${fc}종</div></div>
+        <div class="kpi"><div class="kpi-label">대형 실옵션 가격대</div><div class="kpi-val">${fmtWon(minP)} ~ ${fmtWon(maxP)}</div><div class="kpi-sub">3~6만원대 ${lowCnt}종 · 7~11만원대 ${midCnt}종</div></div>
+        <div class="kpi"><div class="kpi-label">바이빔 179,500원 대비</div><div class="kpi-val is-accent">최대 -${fmtWon(maxSave)}</div><div class="kpi-sub">30종 평균 -${fmtWon(avgSave)} 절감</div></div>
+        <div class="kpi"><div class="kpi-label">판매처 구성</div><div class="kpi-val">오늘의집 ${ohCnt} · 네이버 ${nvCnt}</div><div class="kpi-sub">미끼가 0% · 워셔블 100%</div></div>
+      </div>
+    `;
+  } else {
+    hero.innerHTML = `
+      <div class="eyebrow-row">
+        <span class="pill pill-dark">전체 통합 카탈로그</span>
+        <span class="pill pill-focus">3차 ${FOCUS.length}종</span>
+        <span class="pill pill-wood">2차 ${WOODY.length}종</span>
+        <span class="pill pill-accent">1차 ${ORIG.length}종</span>
+      </div>
+      <h2 class="hero-title">플랜 A v3 워셔블 빈티지 대형 러그 전체 통합 ${ALL_ITEMS.length}선</h2>
+      <p class="lead">3차 집중 특집 20종, 2차 우디브라운 23종, 1차 저채도 30종을 중복 없이 통합해 가격·색상·리뷰순으로 한 번에 비교할 수 있습니다.</p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">통합 검증 실매물</div><div class="kpi-val">${ALL_ITEMS.length}종 <span style="font-size:13.5px;font-weight:700;color:var(--ink-2)">+ 기준 1종</span></div><div class="kpi-sub">3차 ${FOCUS.length} · 2차 ${WOODY.length} · 1차 ${ORIG.length}</div></div>
+        <div class="kpi"><div class="kpi-label">대형 실옵션 가격대</div><div class="kpi-val">${fmtWon(minP)} ~ ${fmtWon(maxP)}</div><div class="kpi-sub">3~6만원대 ${lowCnt}종 · 7~12만원대 ${midCnt}종</div></div>
+        <div class="kpi"><div class="kpi-label">바이빔 179,500원 대비</div><div class="kpi-val is-accent">최대 -${fmtWon(maxSave)}</div><div class="kpi-sub">전체 평균 -${fmtWon(avgSave)} 절감</div></div>
+        <div class="kpi"><div class="kpi-label">판매처 구성</div><div class="kpi-val">오늘의집 ${ohCnt} · 네이버 ${nvCnt}</div><div class="kpi-sub">워셔블 100% · 실판매 대형가 검증</div></div>
+      </div>
+    `;
+  }
+}
+
+function renderTopPicks() {
+  let src = FOCUS;
+  let title = '3차 핀포인트 추천 TOP 5';
+  let sub = '더프리그 초록+브라운 믹스(핑크 0%) 3종 + 노미아 패턴 약한 잔잔 우디·그린 2종 · 클릭 시 해당 카드로 이동';
+  let isWoodTheme = false;
+
+  if (state.view === 'woody') {
+    src = WOODY; title = '우디브라운 2차 TOP 5'; isWoodTheme = true;
+    sub = '바이빔 우디브라운 무드 일치도 + 월넛/오크·딥파인 그린 소파 조화 · 클릭 시 해당 카드로 이동';
+  } else if (state.view === 'orig') {
+    src = ORIG; title = '기존 1차 30선 추천 TOP 5';
+    sub = '딥그린 커튼 · 바오트 소파 · 월넛/스텐 조화 + 가성비·워셔블 최상위 · 클릭 시 해당 카드로 이동';
+  }
+
+  const picks = src.filter(x => x.pickRank > 0).sort((a, b) => a.pickRank - b.pickRank);
+  document.getElementById('picksTitle').textContent = title;
+  document.getElementById('picksSub').textContent = sub;
+
+  document.getElementById('picksRow').innerHTML = picks.map(it => {
+    const save = BASE.price - it.price;
+    const isT2 = it.track === 'nomia_soft';
+    const rankCls = (isWoodTheme || isT2) ? 'is-wood' : '';
+    const trTag = it.track === 'frigg_gb' ? ' · T1' : (it.track === 'nomia_soft' ? ' · T2' : '');
+    return `
+      <div class="pick-mini" data-jump="${it.id}" role="button" tabindex="0">
+        <div class="pick-mini-thumb">
+          <img src="${it.img}" alt="${esc(it.brand + ' ' + it.title)}" />
+          <span class="pick-rank ${rankCls}">TOP ${it.pickRank}${trTag}</span>
+          <span class="pick-save">-${Math.round(save / 1000)}천원</span>
+        </div>
+        <div class="pick-mini-body">
+          <div class="pick-mini-top">
+            <span class="pick-mini-price ${rankCls}">${fmtWon(it.price)}</span>
+            <span class="pick-mini-sz">${esc(it.size)}</span>
+          </div>
+          <div class="pick-mini-title">${esc(it.brand)} · ${esc(it.title)}</div>
+          <div class="pick-mini-pal">${esc(it.pattern)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderFilterBar() {
+  const pool = getPool();
+  const lowCut = state.view === 'focus' ? 90000 : 70000;
+  const lowC = pool.filter(x => x.price < lowCut).length;
+  const midC = pool.length - lowC;
+  const ohC = pool.filter(x => x.mall === '오늘의집').length;
+  const nvC = pool.length - ohC;
+  const actCls = (state.view === 'focus' || state.view === 'orig') ? 'active-green' : 'active';
+
+  const r1 = document.getElementById('filterRow1');
+  const r2 = document.getElementById('filterRow2');
+
+  if (state.view === 'focus') {
+    const t1C = FOCUS.filter(x => x.track === 'frigg_gb').length;
+    const t2C = FOCUS.filter(x => x.track === 'nomia_soft').length;
+    r1.innerHTML = `
+      <span class="ctrl-label">트랙 선택</span>
+      <button type="button" class="fbtn ${state.subCat === 'all' ? actCls : ''}" data-filter="subCat" data-val="all">전체 (${FOCUS.length})</button>
+      <button type="button" class="fbtn ${state.subCat === 'frigg_gb' ? actCls : ''}" data-filter="subCat" data-val="frigg_gb">트랙 1 · 더프리그 초록+브라운 (${t1C})</button>
+      <button type="button" class="fbtn ${state.subCat === 'nomia_soft' ? 'active' : ''}" data-filter="subCat" data-val="nomia_soft">트랙 2 · 노미아 잔잔 우디·그린 (${t2C})</button>
+      <span class="ctrl-sep"></span>
+      <span class="ctrl-label">가격대</span>
+      <button type="button" class="fbtn ${state.priceBand === 'all' ? actCls : ''}" data-filter="priceBand" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.priceBand === 'low' ? actCls : ''}" data-filter="priceBand" data-val="low">3~8만원대 가성비 (${lowC})</button>
+      <button type="button" class="fbtn ${state.priceBand === 'mid' ? actCls : ''}" data-filter="priceBand" data-val="mid">9~12만원대 디자인 (${midC})</button>
+    `;
+    r2.innerHTML = `
+      <span class="ctrl-label">색감 무드</span>
+      <button type="button" class="fbtn ${state.tone === 'all' ? actCls : ''}" data-filter="tone" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.tone === 'gb_mix' ? actCls : ''}" data-filter="tone" data-val="gb_mix"><span class="tone-dot" style="background:#6E7358"></span>초록×브라운 믹스</button>
+      <button type="button" class="fbtn ${state.tone === 'woody_soft' ? 'active' : ''}" data-filter="tone" data-val="woody_soft"><span class="tone-dot" style="background:#9C846E"></span>잔잔 우디브라운</button>
+      <button type="button" class="fbtn ${state.tone === 'green_soft' ? actCls : ''}" data-filter="tone" data-val="green_soft"><span class="tone-dot" style="background:#2E5947"></span>세이지·포레스트 그린</button>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" value="${esc(state.query)}" placeholder="베이터·그린비·노미아 검색..." aria-label="러그 검색" />
+        <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+          <option value="rec" ${state.sort === 'rec' ? 'selected' : ''}>추천순 (최종 픽 우선)</option>
+          <option value="priceAsc" ${state.sort === 'priceAsc' ? 'selected' : ''}>낮은 가격순</option>
+          <option value="saveDesc" ${state.sort === 'saveDesc' ? 'selected' : ''}>절감액 큰 순</option>
+          <option value="revDesc" ${state.sort === 'revDesc' ? 'selected' : ''}>리뷰 많은 순</option>
+        </select>
+      </div>
+    `;
+  } else if (state.view === 'woody') {
+    const cWeave = WOODY.filter(x => x.wCat === 'weave').length;
+    const cCheck = WOODY.filter(x => x.wCat === 'check').length;
+    const cStripe = WOODY.filter(x => x.wCat === 'stripe').length;
+    const cVint = WOODY.filter(x => x.wCat === 'vintage').length;
+    r1.innerHTML = `
+      <span class="ctrl-label">우디 패턴</span>
+      <button type="button" class="fbtn ${state.subCat === 'all' ? actCls : ''}" data-filter="subCat" data-val="all">전체 (${WOODY.length})</button>
+      <button type="button" class="fbtn ${state.subCat === 'weave' ? actCls : ''}" data-filter="subCat" data-val="weave">미세 직조·헤링본 (${cWeave})</button>
+      <button type="button" class="fbtn ${state.subCat === 'check' ? actCls : ''}" data-filter="subCat" data-val="check">잔체크·도트·격자 (${cCheck})</button>
+      <button type="button" class="fbtn ${state.subCat === 'stripe' ? actCls : ''}" data-filter="subCat" data-val="stripe">미드센추리 잔줄 (${cStripe})</button>
+      <button type="button" class="fbtn ${state.subCat === 'vintage' ? actCls : ''}" data-filter="subCat" data-val="vintage">빈티지·보더 (${cVint})</button>
+      <span class="ctrl-sep"></span>
+      <span class="ctrl-label">가격대</span>
+      <button type="button" class="fbtn ${state.priceBand === 'all' ? actCls : ''}" data-filter="priceBand" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.priceBand === 'low' ? actCls : ''}" data-filter="priceBand" data-val="low">4~6만 초가성비 (${lowC})</button>
+      <button type="button" class="fbtn ${state.priceBand === 'mid' ? actCls : ''}" data-filter="priceBand" data-val="mid">7~12만 중가 (${midC})</button>
+    `;
+    r2.innerHTML = `
+      <span class="ctrl-label">브라운 톤</span>
+      <button type="button" class="fbtn ${state.tone === 'all' ? actCls : ''}" data-filter="tone" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.tone === 'espresso' ? actCls : ''}" data-filter="tone" data-val="espresso"><span class="tone-dot" style="background:#463529"></span>에스프레소·다크월넛</button>
+      <button type="button" class="fbtn ${state.tone === 'mocha' ? actCls : ''}" data-filter="tone" data-val="mocha"><span class="tone-dot" style="background:#8E6C52"></span>모카·시나몬</button>
+      <button type="button" class="fbtn ${state.tone === 'taupe' ? actCls : ''}" data-filter="tone" data-val="taupe"><span class="tone-dot" style="background:#B5A492"></span>우디샌드·토프</button>
+      <span class="ctrl-sep"></span>
+      <span class="ctrl-label">쇼핑몰</span>
+      <button type="button" class="fbtn ${state.mall === 'all' ? actCls : ''}" data-filter="mall" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.mall === '오늘의집' ? actCls : ''}" data-filter="mall" data-val="오늘의집">오늘의집 (${ohC})</button>
+      <button type="button" class="fbtn ${state.mall === '네이버' ? actCls : ''}" data-filter="mall" data-val="네이버">네이버 (${nvC})</button>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" value="${esc(state.query)}" placeholder="브랜드·패턴·색상 검색..." aria-label="러그 검색" />
+        <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+          <option value="rec" ${state.sort === 'rec' ? 'selected' : ''}>추천순 (TOP 5 우선)</option>
+          <option value="priceAsc" ${state.sort === 'priceAsc' ? 'selected' : ''}>낮은 가격순</option>
+          <option value="saveDesc" ${state.sort === 'saveDesc' ? 'selected' : ''}>절감액 큰 순</option>
+          <option value="revDesc" ${state.sort === 'revDesc' ? 'selected' : ''}>리뷰 많은 순</option>
+        </select>
+      </div>
+    `;
+  } else {
+    const mc = pool.filter(x => x.group === 'micro_weave').length;
+    const fc = pool.length - mc;
+    r1.innerHTML = `
+      <span class="ctrl-label">패턴 분류</span>
+      <button type="button" class="fbtn ${state.subCat === 'all' ? actCls : ''}" data-filter="subCat" data-val="all">전체 (${pool.length})</button>
+      <button type="button" class="fbtn ${state.subCat === 'micro_weave' ? actCls : ''}" data-filter="subCat" data-val="micro_weave">미세 직조·패턴 (${mc})</button>
+      <button type="button" class="fbtn ${state.subCat === 'faded_vintage' ? actCls : ''}" data-filter="subCat" data-val="faded_vintage">여린 빈티지·워시드 (${fc})</button>
+      <span class="ctrl-sep"></span>
+      <span class="ctrl-label">가격대</span>
+      <button type="button" class="fbtn ${state.priceBand === 'all' ? actCls : ''}" data-filter="priceBand" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.priceBand === 'low' ? actCls : ''}" data-filter="priceBand" data-val="low">3~6만 초가성비 (${lowC})</button>
+      <button type="button" class="fbtn ${state.priceBand === 'mid' ? actCls : ''}" data-filter="priceBand" data-val="mid">7~12만 중가 (${midC})</button>
+    `;
+    r2.innerHTML = `
+      <span class="ctrl-label">색상 톤</span>
+      <button type="button" class="fbtn ${state.tone === 'all' ? actCls : ''}" data-filter="tone" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.tone === 'green' ? actCls : ''}" data-filter="tone" data-val="green"><span class="tone-dot" style="background:#3B5B4A"></span>올리브·그린</button>
+      <button type="button" class="fbtn ${state.tone === 'brown' ? actCls : ''}" data-filter="tone" data-val="brown"><span class="tone-dot" style="background:#7E6550"></span>우디브라운·토프</button>
+      <button type="button" class="fbtn ${state.tone === 'sand' ? actCls : ''}" data-filter="tone" data-val="sand"><span class="tone-dot" style="background:#D3C6B1"></span>샌드·오트밀</button>
+      <button type="button" class="fbtn ${state.tone === 'charcoal' ? actCls : ''}" data-filter="tone" data-val="charcoal"><span class="tone-dot" style="background:#565756"></span>차콜·그레이지</button>
+      <button type="button" class="fbtn ${state.tone === 'slate' ? actCls : ''}" data-filter="tone" data-val="slate"><span class="tone-dot" style="background:#546B7D"></span>슬레이트·블루</button>
+      <span class="ctrl-sep"></span>
+      <span class="ctrl-label">쇼핑몰</span>
+      <button type="button" class="fbtn ${state.mall === 'all' ? actCls : ''}" data-filter="mall" data-val="all">전체</button>
+      <button type="button" class="fbtn ${state.mall === '오늘의집' ? actCls : ''}" data-filter="mall" data-val="오늘의집">오늘의집 (${ohC})</button>
+      <button type="button" class="fbtn ${state.mall === '네이버' ? actCls : ''}" data-filter="mall" data-val="네이버">네이버 (${nvC})</button>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" value="${esc(state.query)}" placeholder="브랜드·패턴·색상 검색..." aria-label="러그 검색" />
+        <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+          <option value="rec" ${state.sort === 'rec' ? 'selected' : ''}>추천순 (최종 픽 우선)</option>
+          <option value="priceAsc" ${state.sort === 'priceAsc' ? 'selected' : ''}>낮은 가격순</option>
+          <option value="saveDesc" ${state.sort === 'saveDesc' ? 'selected' : ''}>절감액 큰 순</option>
+          <option value="revDesc" ${state.sort === 'revDesc' ? 'selected' : ''}>리뷰 많은 순</option>
+        </select>
+      </div>
+    `;
+  }
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.query = e.target.value;
+    renderGrid();
+  });
+  document.getElementById('sortSelect').addEventListener('change', (e) => {
+    state.sort = e.target.value;
+    renderGrid();
+  });
+}
+
+function getFiltered() {
+  const pool = getPool();
+  const q = state.query.trim().toLowerCase();
+  const lowCut = state.view === 'focus' ? 90000 : 70000;
+  let list = pool.filter(it => {
+    if (state.subCat !== 'all') {
+      if (state.view === 'focus' && it.track !== state.subCat) return false;
+      if (state.view === 'woody' && it.wCat !== state.subCat) return false;
+      if ((state.view === 'orig' || state.view === 'all') && it.group !== state.subCat) return false;
+    }
+    if (state.priceBand === 'low' && it.price >= lowCut) return false;
+    if (state.priceBand === 'mid' && it.price < lowCut) return false;
+    if (state.tone !== 'all') {
+      if (state.view === 'focus' && it.fTone !== state.tone) return false;
+      if (state.view === 'woody' && it.wTone !== state.tone) return false;
+      if ((state.view === 'orig' || state.view === 'all') && !it.tones.includes(state.tone)) return false;
+    }
+    if (state.mall !== 'all') {
+      if (state.mall === '네이버' && !it.mall.includes('네이버')) return false;
+      if (state.mall === '오늘의집' && it.mall !== '오늘의집') return false;
+    }
+    if (state.favOnly && !state.favs.has(it.id)) return false;
+    if (q) {
+      const hay = [it.id, it.brand, it.title, it.pattern, it.note, it.mall, it.size, ...it.colors.map(c => c.name)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === 'priceAsc') {
+    list.sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping));
+  } else if (state.sort === 'saveDesc') {
+    list.sort((a, b) => (BASE.price - b.price) - (BASE.price - a.price));
+  } else if (state.sort === 'revDesc') {
+    list.sort((a, b) => b.reviews - a.reviews);
+  } else {
+    const colOrd = { focus: 0, woody: 1, orig: 2 };
+    list.sort((a, b) => {
+      const upA = USER_PICK_IDS.has(a.id) ? 0 : 1;
+      const upB = USER_PICK_IDS.has(b.id) ? 0 : 1;
+      if (upA !== upB) return upA - upB;
+      if (state.view === 'all') {
+        const cA = colOrd[a.collection] ?? 9;
+        const cB = colOrd[b.collection] ?? 9;
+        if (cA !== cB) return cA - cB;
+      }
+      const ra = a.pickRank || 99;
+      const rb = b.pickRank || 99;
+      if (ra !== rb) return ra - rb;
+      if (state.view === 'focus') {
+        const trA = a.track === 'frigg_gb' ? 0 : 1;
+        const trB = b.track === 'frigg_gb' ? 0 : 1;
+        if (trA !== trB) return trA - trB;
+      }
+      return a.price - b.price;
+    });
+  }
+  return list;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('cardGrid');
+  const pool = getPool();
+  const list = getFiltered();
+  const viewLblMap = {
+    focus: '3차 집중 특집',
+    woody: '우디브라운 2차',
+    orig: '기존 1차 30선',
+    all: '전체 통합'
+  };
+  document.getElementById('countStatus').textContent = `${viewLblMap[state.view]} ${list.length}종 표시 중 (현재 탭 ${pool.length}종 · 기준 바이빔 ${fmtWon(BASE.price)})`;
+  document.getElementById('favCount').textContent = String(state.favs.size);
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state">조건에 맞는 러그가 없습니다. 필터를 완화하거나 검색어를 지워보세요.</div>';
+    return;
+  }
+
+  const wCatMap = { weave: '미세 직조', check: '잔체크·도트', stripe: '미드센추리 줄', vintage: '빈티지·보더' };
+
+  grid.innerHTML = list.map(it => {
+    const save = BASE.price - it.price;
+    const isFav = state.favs.has(it.id);
+    const isUserPick = USER_PICK_IDS.has(it.id);
+    const isFocus = it.collection === 'focus';
+    const isWoody = it.collection === 'woody';
+    const isT1 = it.track === 'frigg_gb';
+    const isT2 = it.track === 'nomia_soft';
+    const cIdx = state.activeColorIdx[it.id] || 0;
+    const curCol = it.colors[cIdx] || it.colors[0];
+    const hasPhotoSwap = it.colors.some(c => Boolean(c.img));
+    const displayImg = (curCol && curCol.img) ? curCol.img : it.img;
+    const shipTxt = it.shipping > 0 ? `배송 +${it.shipping.toLocaleString('ko-KR')}원` : '무배';
+    const isNv = it.mall.includes('네이버');
+
+    let badgePrimary = '';
+    if (isUserPick) {
+      badgePrimary = `<span class="img-pill img-pill-pick">★ 사용자 픽</span>`;
+    } else if (isFocus) {
+      badgePrimary = isT1
+        ? `<span class="img-pill img-pill-t1">T1 · 초록+브라운</span>`
+        : `<span class="img-pill img-pill-t2">T2 · 잔잔 우디·그린</span>`;
+    } else if (isWoody) {
+      badgePrimary = `<span class="img-pill img-pill-new">우디 · ${wCatMap[it.wCat] || '우디브라운'}</span>`;
+    } else {
+      badgePrimary = `<span class="img-pill ${it.group === 'micro_weave' ? 'img-pill-micro' : 'img-pill-faded'}">${it.group === 'micro_weave' ? '미세 직조' : '여린 빈티지'}</span>`;
+    }
+
+    const swatchesHtml = it.colors.map((c, idx) => `
+      <button type="button" class="sw-btn ${idx === cIdx ? 'is-active' : ''}"
+        style="background:${c.hex}" title="${esc(c.name)}"
+        data-sw-id="${it.id}" data-sw-idx="${idx}"></button>
+    `).join('');
+
+    const brandGreen = isT1 || (!isWoody && !isT2);
+    const patPillCls = isT1 ? 'mini-pill-olive' : (isT2 || isWoody ? 'mini-pill-wood' : 'mini-pill-neutral');
+    const linkCls = isNv ? 'is-nv' : ((isWoody || isT2) ? 'is-wood' : '');
+
+    return `
+      <article class="card" id="card-${it.id}">
+        <div class="thumb-box">
+          <img src="${displayImg}" alt="${esc(it.brand + ' ' + it.title)}" loading="lazy" />
+          <div class="badge-tl">
+            ${badgePrimary}
+            <span class="img-pill ${isNv ? 'img-pill-nv' : 'img-pill-mall'}">${isNv ? '네이버' : '오늘의집'}</span>
+          </div>
+          <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" data-fav="${it.id}" aria-label="찜하기">${isFav ? '♥' : '♡'}</button>
+          <span class="save-badge">바이빔 대비 -${save.toLocaleString('ko-KR')}원</span>
+        </div>
+        <div class="card-body">
+          <div class="price-row">
+            <span class="price">${fmtWon(it.price)}</span>
+            <span class="size-pill">${esc(it.size)} · ${shipTxt}</span>
+          </div>
+          <div class="alt-sizes">${esc(it.altSizes)}</div>
+          <div>
+            <div class="card-brand ${brandGreen ? 'is-green' : ''}">${esc(it.id)} · ${esc(it.brand)}</div>
+            <div class="card-title">${esc(it.title)}</div>
+          </div>
+          <div class="tags-row">
+            <span class="mini-pill">${esc(it.wash)}</span>
+            <span class="mini-pill ${patPillCls}">${esc(it.pattern)}</span>
+            <span class="mini-pill mini-pill-rev">★${it.rating} (${it.reviews.toLocaleString('ko-KR')})</span>
+          </div>
+          <div class="swatch-box">
+            <div class="swatch-head">
+              <span class="swatch-active-name">${esc(curCol.name)}${it.colors.length > 1 ? ` (총 ${it.colors.length}색)` : ' (단일)'}</span>
+              ${hasPhotoSwap ? '<span class="swatch-hint">실사 전환</span>' : ''}
+            </div>
+            <div class="swatches">${swatchesHtml}</div>
+          </div>
+          <p class="note">${esc(it.note)}</p>
+          <a class="buy-link ${linkCls}" href="${it.url}" target="_blank" rel="noopener">${isNv ? esc(it.mall) + ' 보기 →' : '오늘의집에서 보기 →'}</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderAll() {
+  const tabClassMap = {
+    focus: 'is-active-focus',
+    woody: 'is-active-wood',
+    orig: 'is-active-green',
+    all: 'is-active-dark'
+  };
+  document.querySelectorAll('.vtab').forEach(btn => {
+    btn.classList.remove('is-active-focus', 'is-active-wood', 'is-active-green', 'is-active-dark');
+    if (btn.dataset.view === state.view) {
+      btn.classList.add(tabClassMap[state.view]);
+    }
+  });
+  renderFinalPicks();
+  renderHero();
+  renderTopPicks();
+  renderFilterBar();
+  renderGrid();
+}
+
+document.addEventListener('click', (e) => {
+  const vtab = e.target.closest('.vtab[data-view]');
+  if (vtab) {
+    state.view = vtab.dataset.view;
+    state.subCat = 'all';
+    state.priceBand = 'all';
+    state.tone = 'all';
+    state.mall = 'all';
+    state.favOnly = false;
+    state.activeColorIdx[BASE.id] = state.view === 'woody' ? 1 : 0;
+    document.getElementById('favOnlyBtn').classList.remove('warm-active');
+    renderAll();
+    return;
+  }
+
+  const fbtn = e.target.closest('.fbtn[data-filter]');
+  if (fbtn) {
+    state[fbtn.dataset.filter] = fbtn.dataset.val;
+    renderFilterBar();
+    renderGrid();
+    return;
+  }
+
+  const sw = e.target.closest('.sw-btn[data-sw-id]');
+  if (sw) {
+    const id = sw.dataset.swId;
+    state.activeColorIdx[id] = Number(sw.dataset.swIdx);
+    if (id === BASE.id) renderFinalPicks();
+    else renderGrid();
+    return;
+  }
+
+  const fav = e.target.closest('.fav-btn[data-fav]');
+  if (fav) {
+    const id = fav.dataset.fav;
+    if (state.favs.has(id)) {
+      state.favs.delete(id);
+      showToast('찜 해제했습니다.');
+    } else {
+      state.favs.add(id);
+      showToast('찜 목록에 담았습니다.');
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.favs]));
+    renderGrid();
+    return;
+  }
+
+  const jump = e.target.closest('[data-jump]');
+  if (jump) {
+    const id = jump.dataset.jump;
+    const targetItem = BY_ID[id];
+    if (targetItem && state.view !== 'all' && state.view !== targetItem.collection) {
+      state.view = targetItem.collection;
+    }
+    state.subCat = 'all'; state.priceBand = 'all'; state.tone = 'all'; state.mall = 'all'; state.favOnly = false; state.query = '';
+    document.getElementById('favOnlyBtn').classList.remove('warm-active');
+    renderAll();
+    const card = document.getElementById('card-' + id);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('flash');
+      setTimeout(() => card.classList.remove('flash'), 1800);
+    }
+  }
+});
+
+document.getElementById('favOnlyBtn').addEventListener('click', (e) => {
+  state.favOnly = !state.favOnly;
+  e.currentTarget.classList.toggle('warm-active', state.favOnly);
+  renderGrid();
+});
+
+document.getElementById('copyFavBtn').addEventListener('click', async () => {
+  const picked = ALL_ITEMS.filter(x => state.favs.has(x.id));
+  if (!picked.length) {
+    showToast('먼저 카드 우측 상단 ♥ 버튼으로 러그를 찜해 주세요.');
+    return;
+  }
+  const lines = picked.map(it => {
+    const c = it.colors[state.activeColorIdx[it.id] || 0];
+    return `- [${it.id}] ${it.brand} ${it.title} (${it.size} · ${fmtWon(it.price)} · 선택색: ${c.name}) ${it.url}`;
+  });
+  const text = '[플랜 A v3 워셔블 러그 찜 목록]\n' + lines.join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(`찜한 ${picked.length}종 목록을 클립보드에 복사했습니다.`);
+  } catch {
+    showToast('복사 권한이 제한되어 콘솔에 출력했습니다.');
+    console.log(text);
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
