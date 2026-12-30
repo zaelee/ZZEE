@@ -743,6 +743,7 @@ button.dark-btn:hover:not(:disabled) {
   font-size: 11px;
   line-height: 1.4;
   color: var(--muted);
+  word-break: keep-all;
 }
 
 /* 2-Cell Mini Meta Box (Borderless soft surface) */
