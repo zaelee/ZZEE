@@ -55,6 +55,19 @@
     .app { grid-template-columns: 1fr; grid-template-rows: 1fr 350px; }
     body.sidebar-collapsed .app { grid-template-rows: 1fr; }
   }
+  @media (max-width: 640px) {
+    .app { grid-template-rows: 1fr 270px; }
+    .hud-top { left: 10px; right: 10px; top: 10px; gap: 6px; }
+    .hud-bottom { left: 10px; right: 10px; bottom: 10px; gap: 6px; }
+    .hud-card { padding: 6px 10px; }
+    .brand-sub, .hint-pill, .human-strip-lbl { display: none; }
+    .mode-bar, .cam-strip, .shader-strip, .human-strip, .tool-bar {
+      flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .mode-bar::-webkit-scrollbar, .cam-strip::-webkit-scrollbar, .shader-strip::-webkit-scrollbar, .human-strip::-webkit-scrollbar, .tool-bar::-webkit-scrollbar { display: none; }
+    .cam-btn, .sh-btn, .h-chip, .t-btn, .mode-btn, .sidebar-toggle-btn { font-size: 10.5px; padding: 5px 9px; }
+    .sidebar { padding: 12px; gap: 12px; }
+  }
 
   .stage {
     position: relative;
