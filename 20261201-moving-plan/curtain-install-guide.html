@@ -519,6 +519,51 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Borderless Dimension Table (DEFAULT_UI_DESIGN_RULES: no outer/vertical lines, single header hairline) */
+    .table-box {
+      background: var(--bg-subtle);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .dim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      min-width: 640px;
+    }
+    .dim-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 8px 10px 10px;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+    .dim-table td {
+      padding: 12px 10px;
+      vertical-align: top;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .dim-table tbody tr + tr td {
+      border-top: 1px solid var(--hairline);
+    }
+    .dim-table strong { color: var(--text-primary); }
+    .dim-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
     /* Footer */
     .footer-bar {
       display: flex;
@@ -562,7 +607,7 @@
         </div>
       </div>
       <nav class="step-nav" aria-label="단계 바로가기">
-        <a href="#step-0">Step 0 · 줄자 실측</a>
+        <a href="#step-0">Step 0 · 실측 치수</a>
         <a href="#step-1">Step 1 · 원스톱 주문</a>
         <a href="#step-2">Step 2 · 큰방 180cm</a>
         <a href="#step-3">Step 3 · 침대 150cm</a>
@@ -581,7 +626,7 @@
       </div>
       <div>
         <h1>커튼 · 빔스크린 주문 &amp; 설치 가이드</h1>
-        <p class="hero-sub">큰방 주창문(180cm) · 침대 반창문(150cm) · 작은방 문(75cm) 3곳을 위에서 아래로 체크하며 그대로 끝내는 순서 가이드입니다.</p>
+        <p class="hero-sub">큰방 주창문(180×120cm) · 침대 반창문(150×120cm) · 작은방 문틀(75×~205~210cm) 3곳을 위에서 아래로 체크하며 그대로 끝내는 순서 가이드입니다.</p>
       </div>
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -606,9 +651,9 @@
     <section class="surface" id="step-0">
       <div class="step-header">
         <div class="step-title-group">
-          <span class="step-badge">STEP 0 · 주문 전 확인</span>
-          <h2>줄자 실측 체크 (딱 2가지)</h2>
-          <p class="step-desc">주문 버튼 누르기 전, 이 2가지만 5분 안에 확인하면 사이즈 실패와 재주문을 100% 막을 수 있습니다.</p>
+          <span class="step-badge">STEP 0 · 주문 전 치수 확정</span>
+          <h2>우리 집 실측 치수 &amp; 아일렛 세로 주문 공식 (반창 vs 문틀)</h2>
+          <p class="step-desc">실제 아파트 실측값(천장고 235cm)을 반영했습니다. 아일렛 커튼은 <strong>봉 위로 원단이 약 3cm 올라가므로</strong>(봉 아래 실길이 = 주문 총길이 - 3cm), <strong>반창과 바닥형 문틀의 계산이 정반대</strong>입니다.</p>
         </div>
       </div>
 
@@ -619,7 +664,7 @@
             <div class="check-body">
               <div class="check-top">
                 <span class="check-title">0-1. 보유 롤 빔스크린 상단 방식 &amp; 창틀 턱 치수 확인</span>
-                <span class="pill pill-blue">큰방 180cm</span>
+                <span class="pill pill-blue">큰방 180×120cm</span>
               </div>
               <p class="check-detail">
                 • <strong>롤 빔스크린</strong>: 상단이 <strong>레일/클립 이동식</strong>이면 창틀(180cm)보다 양옆 몇 cm 커도 180cm 안쪽에 짧은 브라켓 3개 고정 OK! <em>(양끝 고정 D링 구형일 때만 고리 간격이 180cm 이내인지 확인)</em><br />
@@ -632,12 +677,12 @@
             <input type="checkbox" />
             <div class="check-body">
               <div class="check-top">
-                <span class="check-title">0-2. 3곳 세로 높이 실측 → 주문 길이 = 실측 - 3cm</span>
-                <span class="pill pill-amber">아일렛형 공식</span>
+                <span class="check-title">0-2. 3곳 세로 주문 길이 결정 — 반창(+3cm / 빛샘 +10~15cm) vs 문틀(-2~3cm)</span>
+                <span class="pill pill-amber">실측 반영 완료</span>
               </div>
               <p class="check-detail">
-                • <strong>측정 기준</strong>: 커튼봉 상단(창틀 상단 근처) ~ 바닥(침대창은 창턱)까지 수직 실측 후 <strong>3cm를 빼서 주문</strong>합니다.<br />
-                • 예: 큰방 봉 상단~바닥 233cm → <strong>230cm 주문</strong> / 침대 반창문 148cm → <strong>145cm</strong> / 작은방 문틀 210cm → <strong>207cm</strong>.
+                • <strong>① 반창 2곳 (큰방·침대창 — 창틀 세로 120cm)</strong>: 창틀 120cm에서 3cm를 빼면 창턱 위로 붕 떠서 빛이 다 샙니다! 봉 위 3cm를 보태 <strong>창턱 딱 맞춤 123~125cm</strong>, 하단 빛샘 차단 여유(+10~15cm) 시 <strong>큰방 133~135cm · 침대창 135~140cm</strong> 주문!<br />
+                • <strong>② 작은방 문틀 (75 × ~205~210cm, 바닥형)</strong>: 여기만 바닥 끌림 방지용 <strong>-2~3cm</strong> 적용! 압축봉을 상단 3.5~4cm 아래에 달고 바닥 1~2cm 띄우므로 <strong>문틀 실측 - 2~3cm (202~207cm)</strong> 주문 <em>(입주 시 문틀 세로만 줄자 1회 확인)</em>.
               </p>
             </div>
           </label>
@@ -645,10 +690,66 @@
 
         <div class="photo-card">
           <div class="photo-frame tall">
-            <img src="./assets/moving/curtain-guide/leenroom_eyelet_3cm.jpg" alt="리앤룸 아일렛형 세로 길이 실측 -3cm 공식 안내" />
+            <img src="./assets/moving/curtain-guide/leenroom_eyelet_3cm.jpg" alt="리앤룸 아일렛형 커튼봉 위 원단 3cm 구조" />
           </div>
-          <div class="photo-cap-title">리앤룸 공식 아일렛 세로 길이 기준</div>
-          <div class="photo-cap-sub">아일렛 링 위 원단 여유가 있어 봉 상단~바닥 실측에서 <strong>-3cm</strong> 빼야 바닥에 끌리지 않습니다.</div>
+          <div class="photo-cap-title">아일렛 링 위 원단 3cm 구조</div>
+          <div class="photo-cap-sub">봉 위로 원단이 <strong>3cm</strong> 올라갑니다(봉 아래 실길이 = 주문길이 - 3cm). 그래서 반창(120cm)은 <strong>+3cm(딱 맞춤 123~125cm / 빛샘 여유 133~140cm)</strong>, 바닥형 문틀만 <strong>-2~3cm</strong>로 계산합니다.</div>
+        </div>
+      </div>
+
+      <!-- Exact Measured Dimensions Table -->
+      <div class="table-box">
+        <div class="group-head">
+          <h3>우리 집 실제 실측 기준 · 3곳 세로 주문 치수표 (천장고 235cm)</h3>
+          <span class="pill pill-green">큰방·침대창 = 창형(~170cm) · 문틀 = 중형(171~250cm)</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dim-table">
+            <thead>
+              <tr>
+                <th>공간</th>
+                <th>실측 창틀·문틀</th>
+                <th>주변 높이 기준</th>
+                <th>추천 주문 세로 (리앤룸 옵션)</th>
+                <th>계산 근거 &amp; 실용 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>큰방 주창문</strong></td>
+                <td class="dim-num">180 × 120cm</td>
+                <td>창턱 91cm · 창틀상단 210cm<br />바로 앞 책상 H75cm</td>
+                <td>
+                  <strong>창턱 딱 맞춤: 123~125cm</strong><br />
+                  <span style="color:var(--accent-green-deep);font-weight:800;">빛샘 차단 추천: 133~135cm</span><br />
+                  <span style="font-size:12px;color:var(--text-muted);">리앤룸 창형(~170cm)</span>
+                </td>
+                <td>창틀 120 + 봉 위 3cm(+빛샘 여유 10~12cm). 창턱(91cm) 아래·책상(75cm) 위에서 깔끔히 멈춤 <em>(앞 책상·수납장 때문에 바닥형 210cm 비추천)</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>침대 반창문</strong></td>
+                <td class="dim-num">150 × 120cm</td>
+                <td>창턱 101cm · 창틀상단 220cm<br />침대 헤드 H98cm</td>
+                <td>
+                  <strong>창턱 딱 맞춤: 123~125cm</strong><br />
+                  <span style="color:var(--accent-green-deep);font-weight:800;">빛샘 차단 추천: 135~140cm</span><br />
+                  <span style="font-size:12px;color:var(--text-muted);">리앤룸 창형(~170cm)</span>
+                </td>
+                <td>창틀 120 + 봉 위 3cm(+여유 12~17cm). 창턱(101cm)·헤드(98cm) 뒤로 살짝 내려와 하단 빛샘 0% · 헤드 벽 2cm 밀착 OK!</td>
+              </tr>
+              <tr>
+                <td><strong>작은방 문틀</strong></td>
+                <td class="dim-num">75 × ~205~210cm<br /><span style="font-size:11.5px;font-weight:600;color:var(--text-muted);">입주 시 줄자 1회 확인</span></td>
+                <td>바닥까지 롱커튼<br />타이탄 32mm 압축봉</td>
+                <td>
+                  <span style="color:var(--accent-blue);font-weight:800;">문틀 실측 - 2~3cm</span><br />
+                  <strong>예상 202~207cm</strong><br />
+                  <span style="font-size:12px;color:var(--text-muted);">리앤룸 중형(171~250cm)</span>
+                </td>
+                <td>압축봉을 상단보다 3.5~4cm 아래에 달고 바닥 1~2cm 띄워야 끌리지 않음 (<strong>-3cm 공식은 바닥형 문틀 전용!</strong>).</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -677,14 +778,14 @@
             <input type="checkbox" />
             <div class="check-body">
               <div class="check-top">
-                <span class="check-title">1-1. [1차 결제] 큰방 주창문 — 엘리자베스 레인포레스트 2폭</span>
+                <span class="check-title">1-1. [1차 결제] 큰방 주창문 — 엘리자베스 레인포레스트 반창 2폭</span>
                 <div class="check-meta">
                   <span class="price-tag">~70,500원</span>
                   <a class="shop-btn" href="https://store.ohou.se/goods/390353" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
                 </div>
               </div>
               <p class="check-detail">
-                옵션: <strong>아일렛형</strong> · <strong>엘리자베스 레인포레스트</strong> · <strong>2폭(자동 2장 양개)</strong> · 세로 <code>실측 - 3cm</code> (암막률 90~95% 고차단 · 큰방은 절대 1장 이어 제작 금지!)
+                옵션: <strong>아일렛형</strong> · <strong>창형(~170cm)</strong> · <strong>엘리자베스 레인포레스트</strong> · <strong>2폭(자동 2장 양개)</strong> · 세로 <code>123~125cm</code>(창턱 딱 맞춤) 또는 <code>133~135cm</code>(하단 빛샘 차단 추천 · 창틀 180×120cm · 암막 90~95% · 1장 이어 제작 금지!)
               </p>
             </div>
           </label>
@@ -693,14 +794,14 @@
             <input type="checkbox" />
             <div class="check-body">
               <div class="check-top">
-                <span class="check-title">1-2. [2차 결제] 침대 반창문 — 포에버 100% 양면 반창숏 2폭</span>
+                <span class="check-title">1-2. [2차 결제] 침대 반창문 — 포에버 100% 양면 반창 2폭</span>
                 <div class="check-meta">
                   <span class="price-tag">~57,000원</span>
                   <a class="shop-btn" href="https://store.ohou.se/goods/390353" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
                 </div>
               </div>
               <p class="check-detail">
-                옵션: <strong>아일렛형</strong> · <strong>포에버 100% 양면</strong> · <strong>반창숏 2폭(자동 2장 양개)</strong> · 세로 <code>140~150cm(실측 - 3cm)</code> (100% 완전암막)
+                옵션: <strong>아일렛형</strong> · <strong>창형(~170cm)</strong> · <strong>포에버 100% 양면</strong> · <strong>2폭(자동 2장 양개)</strong> · 세로 <code>123~125cm</code>(창턱 딱 맞춤) 또는 <code>135~140cm</code>(하단 빛샘 차단 추천 · 창틀 150×120cm · 100% 완전암막)
               </p>
             </div>
           </label>
@@ -709,14 +810,14 @@
             <input type="checkbox" />
             <div class="check-body">
               <div class="check-top">
-                <span class="check-title">1-3. [3차 결제] 작은방 문 — 포에버 100% 양면 1폭</span>
+                <span class="check-title">1-3. [3차 결제] 작은방 문 — 포에버 100% 양면 롱 1폭</span>
                 <div class="check-meta">
                   <span class="price-tag">~34,000원</span>
                   <a class="shop-btn" href="https://store.ohou.se/goods/390353" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
                 </div>
               </div>
               <p class="check-detail">
-                옵션: <strong>아일렛형</strong> · <strong>포에버 100% 양면</strong> · <strong>1폭(1장 단개)</strong> · 세로 <code>실측 - 3cm(약 205~210cm)</code> (방한·완전암막)
+                옵션: <strong>아일렛형</strong> · <strong>중형(171~250cm)</strong> · <strong>포에버 100% 양면</strong> · <strong>1폭(1장 단개)</strong> · 세로 <code>문틀 실측 - 2~3cm</code> (75×~205~210cm → 주문 <strong>202~207cm</strong> · 바닥 끌림 방지 · 방한·완전암막)
               </p>
             </div>
           </label>
