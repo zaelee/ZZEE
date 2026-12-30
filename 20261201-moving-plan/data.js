@@ -6,7 +6,7 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-30",
-    "priceAsOf": "2026-12-30 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 헤즈로 · 리앤룸 2곳+데코지오 침대 100% 암막 137,000원 · 노엘리안 9개+창안애 봉·링 올블랙 하드웨어 98,100원 · 수프로 월넛 스위치 포함 · 총 2,877,350원) / 이사 선택 5종 (379,170원)",
+    "priceAsOf": "2026-12-30 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 눅텐 모보 1000 블랙 129,000원 무배 · IKEA 뒤블링에 블랙 258,000원[⚠️ 단종예정/품절] · 리앤룸 2곳+데코지오 침대 100% 암막 137,000원 · 노엘리안 9개+창안애 봉·링 올블랙 하드웨어 98,100원 · 수프로 월넛 스위치 포함 · 총 2,958,350원) / 이사 선택 5종 (379,170원)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -345,40 +345,99 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "desk-chair",
         "category": "생활가구",
-        "label": "★ 에이비퍼니쳐 듀블 회전의자 + 발받침 스툴 세트 (그린 확정)",
+        "label": "★ IKEA DYVLINGE 뒤블링에 회전라운지체어 (셸링에 블랙 · 205.708.29 · ⚠️ 단종예정/품절)",
         "kind": "cart",
         "selected": true,
-        "defaultOption": "abfurniture-duvel-chair",
-        "notes": "플랜 A 확정 · 그린 컬러! 큰방 중앙 러그 위 배치 → 1600 책상 미닉스 좌측(X=106cm) 모니터암 최대 당김 시 거리 1.4~1.5m(32\" 시야각 27~28°)로 밥 먹으면서 유튜브 시청 스윗스팟!",
+        "defaultOption": "ikea-dyvlinge-kelinge-black",
+        "notes": "플랜 A 확정 · 이케아 오리지널 뉘틸베르카드 회전라운지체어(셸링에 블랙 · 205.708.29 · 단품/스툴 미포함 · W630×D750×H680 · SH430 · 258,000원 = 249,000원 + IKEA Family 알뜰배송 9,000원 · 비회원 배송 19,000원). ⚠️ 2026-12-30 기준 '마지막 기회(단종 예정)' · 공식몰 전국 5매장·서울 온라인 일시품절(재입고 알림 신청 필요). 급구매 시 병행수입(큐케아 26.9만+ / 오늘의집 30.5만+) 또는 기존 듀블(16.1만) 대체 검토.",
         "budgetRole": "main",
-        "purchaseChannel": "오늘의집",
-        "deliveryTime": "3~7영업일 (무료배송)",
-        "unattendedDelivery": "택배 문앞 수령 가능 (간단 자가조립)",
+        "purchaseChannel": "이케아 코리아",
+        "deliveryTime": "가구배송 2~5일 (⚠️ 12/30 기준 공식몰 블랙 일시품절)",
+        "unattendedDelivery": "IKEA Family 알뜰배송(9,000원) 시 문 앞 비대면 배송",
         "unattendedType": "parcel",
-        "orderTiming": "d7",
-        "orderTimingLabel": "입주 1주 전 주문 (D-7)",
+        "orderTiming": "d14",
+        "orderTimingLabel": "재입고 알림 신청 후 즉시 구매 (또는 병행/듀블 대체)",
         "purchaseWave": "wave2",
-        "timingShort": "1~2일 전",
-        "delivShort": "1~3일",
-        "unattShort": "문앞 수령 O",
+        "timingShort": "⚠️ 품절",
+        "delivShort": "가구배송 2~5일",
+        "unattShort": "알뜰 문앞 O",
         "options": [
           {
+            "id": "ikea-dyvlinge-kelinge-black",
+            "cardLabel": "★ IKEA 뒤블링에 블랙 (⚠️ 단종·품절)",
+            "name": "IKEA DYVLINGE 뒤블링에 회전라운지체어 (셸링에 블랙 · 205.708.29)",
+            "priceMin": 249000,
+            "priceMax": 249000,
+            "shippingMin": 9000,
+            "shippingMax": 9000,
+            "priceNote": "이케아 코리아 공식몰 라이브 검증(2026-12-30): 본품 249,000원 + IKEA Family 무료회원 가구 알뜰배송 9,000원 = 258,000원 (비회원 알뜰배송 19,000원 · 스툴 미포함 단품 · 평점 ★4.5 리뷰 746 · 4,980 헤이포인트 적립). ⚠️ 2026-12-30 기준 '마지막 기회(단종 예정)' · 전국 5매장·서울 온라인 일시품절(재입고 알림 신청 필요).",
+            "dimensions": "W630 × D750 × H680mm (시트고 430mm · 크롬 5발 · 코듀로이 블랙 · 10년 보증)",
+            "checks": [
+              "⚠️ 2026-12-30 기준 '마지막 기회(단종 예정)' · 공식몰 전국 5매장·서울 온라인 일시품절(재입고 알림 신청 필요). 급구매 시 병행수입(큐케아 26.9만+ / 오늘의집 30.5만+) 또는 기존 듀블(16.1만) 대체 검토",
+              "포장 크기 65×40×82cm(12.81kg)로 택배 무료(6만원+) 대상 제외 → 가구배송 25kg 미만 적용(IKEA Family 알뜰 9,000원 / 일반 14,000원 / 비회원 19,000원)",
+              "스툴 미포함 단품(시트폭 630 · 시트깊이 470 · 시트고 430mm · 110kg 내구성 테스트 · 10년 보증 · 고정커버 세탁불가)"
+            ],
+            "links": [
+              {
+                "label": "이케아 코리아 공식몰 · DYVLINGE 셸링에 블랙 205.708.29 (249,000원)",
+                "url": "https://www.ikea.com/kr/ko/p/dyvlinge-swivel-easy-chair-kelinge-black-20570829/"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "이케아 코리아 공식몰 (IKEA Family 알뜰배송 기준)",
+                "url": "https://www.ikea.com/kr/ko/p/dyvlinge-swivel-easy-chair-kelinge-black-20570829/",
+                "price": 249000,
+                "shipping": 9000,
+                "delivered": 258000,
+                "conditions": "본품 249,000원 + IKEA Family 무료회원 가구 알뜰배송 9,000원(비회원 19,000원 · 스툴 미포함). ⚠️ 12/30 기준 '마지막 기회' 전국 5매장·온라인 일시품절(재입고 알림 필요).",
+                "verified": true,
+                "evidence": "2026-12-30 Aside 이케아 공식몰 라이브·장바구니(06236) 조회 확인",
+                "checkedAt": "2026-12-30",
+                "statusLabel": "⚠️ 단종예정 · 일시품절 (공식가 25.8만)"
+              }
+            ],
+            "fitGuide": "오리지널 W630×D750×H680(SH430)으로 기존 카피 듀블(650×830×750)보다 깊이 8cm·높이 7cm 컴팩트해 큰방 거실 동선·모보 1000 블랙 앞 개방감 최상.",
+            "comparisonStatus": "이케아 오리지널 확정 (⚠️ 공식몰 일시품절 · 대안 옵션 보존)",
+            "researchCheckedAt": "2026-12-30",
+            "priceCheckedAt": "2026-12-30",
+            "purchaseNote": "249,000원 + IKEA Family 알뜰배송 9,000원 = 258,000원(비회원 19,000원 · 스툴 미포함). 공식몰 재입고 알림 신청 또는 병행/듀블 대체.",
+            "buyLinkLabel": "이케아 공식몰 보기",
+            "buyUrl": "https://www.ikea.com/kr/ko/p/dyvlinge-swivel-easy-chair-kelinge-black-20570829/",
+            "preferredStore": "이케아 코리아",
+            "preferredUrl": "https://www.ikea.com/kr/ko/p/dyvlinge-swivel-easy-chair-kelinge-black-20570829/",
+            "urlKind": "product",
+            "imageUrl": "./assets/moving/ikea-dyvlinge-black.jpg",
+            "imageSourceUrl": "https://www.ikea.com/kr/ko/p/dyvlinge-swivel-easy-chair-kelinge-black-20570829/",
+            "imageLabel": "IKEA DYVLINGE 뒤블링에 회전라운지체어 셸링에 블랙 공식 이미지",
+            "imageExact": true,
+            "deliveryTime": "가구배송 2~5일 (⚠️ 12/30 기준 일시품절)",
+            "unattendedDelivery": "IKEA Family 알뜰배송(9,000원) 시 문 앞 비대면 배송",
+            "unattendedType": "parcel",
+            "orderTiming": "d14",
+            "orderTimingLabel": "재입고 알림 신청 후 즉시 구매",
+            "timingShort": "⚠️ 품절·알림",
+            "delivShort": "가구배송 2~5일",
+            "unattShort": "알뜰 문앞 O"
+          },
+          {
             "id": "abfurniture-duvel-chair",
-            "name": "에이비퍼니쳐 듀블 회전 쇼파 + 발받침 스툴 세트 (보조의자 겸용)",
+            "cardLabel": "[대안 · 즉시구매] 에이비퍼니쳐 듀블 회전의자 + 스툴 세트 (161,000원 무배)",
+            "name": "[대안 · 즉시구매] 에이비퍼니쳐 듀블 회전 쇼파 + 발받침 스툴 세트 (이케아 품절 시 대체)",
             "priceMin": 161000,
             "priceMax": 161000,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceNote": "단품 108,000원 + 스툴 53,000원 기준 합산 161,000원(오늘의집 [쇼파+스툴] 옵션 할인가 결제 전 확인, 무료배송).",
+            "priceNote": "단품 108,000원 + 스툴 53,000원 기준 합산 161,000원(오늘의집 [쇼파+스툴] 옵션 할인가 결제 전 확인, 무료배송). 이케아 뒤블링에 블랙 품절 시 즉시구매 대안.",
             "dimensions": "의자 W650×D830×SH440×H750mm + 스툴 약 560×450mm (5발 크롬 회전)",
             "checks": [
+              "이케아 오리지널 뒤블링에 블랙(205.708.29) 일시품절/단종 시 즉시 구매 가능한 대체 옵션(블랙/그린 컬러 선택 가능)",
               "데스크(높이 75cm)에서 사용 시 좌판(44cm)이 살짝 낮거나 등받이가 누워 있을 수 있어 등쿠션/모니터암 조합 권장",
-              "스툴(발받침)은 큰방 동선 확인 후 필요 시 추후 추가 가능",
               "제조국: 중국 OEM / 수입·유통: (주)에이비퍼니쳐 (이케아 뒤블링에 스타일)"
             ],
             "links": [
               {
-                "label": "오늘의집 상품 (108,000원 무배)",
+                "label": "오늘의집 상품 (단품 108,000원 / 스툴세트 161,000원 무배)",
                 "url": "https://store.ohou.se/goods/2936179"
               }
             ],
@@ -393,14 +452,14 @@ window.ZZEE_HOME_DATA = {
                 "verified": true,
                 "evidence": "2026-11-24 Aside 라이브 조회 확인",
                 "checkedAt": "2026-11-24",
-                "statusLabel": "최저가 확인 · 무료배송"
+                "statusLabel": "대체 즉시구매 · 무료배송"
               }
             ],
-            "fitGuide": "가로 65cm × 깊이 83cm로 에일로(76×49×SH52)보다 폭이 슬림하고 좌판이 낮아 코듀로이 소파 옆·일자 데스크 앞 모두 자연스럽게 배치됨.",
-            "comparisonStatus": "오늘의집 최저가 확인 (쿠팡 대비 -8,000원)",
+            "fitGuide": "가로 65cm × 깊이 83cm로 이케아 오리지널 품절 시 대체 가능.",
+            "comparisonStatus": "보조 대안 옵션 (이케아 오리지널 뒤블링에 블랙 확정)",
             "researchCheckedAt": "2026-11-24",
             "priceCheckedAt": "2026-11-24",
-            "purchaseNote": "단품 108,000원 무료배송. 코듀로이 소파와 색상 톤 맞춰 선택.",
+            "purchaseNote": "단품 108,000원 / 스툴세트 161,000원 무료배송.",
             "buyLinkLabel": "오늘의집 상품 보기",
             "buyUrl": "https://store.ohou.se/goods/2936179",
             "preferredStore": "오늘의집",
@@ -790,19 +849,70 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "storage-bench",
         "category": "생활가구",
-        "label": "★ 헤즈로 미스바 원목 접이식 리프트업 테이블 (100×60 · 월넛 확정)",
+        "label": "★ 눅텐 모보 빈티지 스틸 2in1 입식+좌식 듀얼 테이블 1000 (블랙 확정)",
         "kind": "candidate",
         "selected": true,
         "options": [
           {
+            "id": "nukten-mobo-1000-black",
+            "cardLabel": "★ 눅텐 모보 스틸 2in1 1000 (블랙)",
+            "name": "눅텐 모보 빈티지 스틸 2in1 입식+좌식 듀얼 테이블 1000 (블랙)",
+            "priceMin": 129000,
+            "priceMax": 129000,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-30",
+            "priceNote": "오늘의집 4066872 라이브 검증(2026-12-30): 색상 블랙 / 사이즈 1000 특가 129,000원(정가 200,000원 · 35% 할인) + 오늘의집배송 무료배송 0원 = 총 129,000원 (★4.8 · 리뷰 292 · 거실·소파테이블 4위 · 정상 판매 중 / 1200 옵션 159,000원 무배).",
+            "dimensions": "W1000 × D680 × H380(좌식) ↔ H700(입식)mm · 201 스틸 프레임 + E0 LPM 블랙",
+            "deliveryTime": "오늘의집배송 무료배송 (정상 판매 중)",
+            "unattendedDelivery": "문앞 비대면 수령 가능 (오늘의집배송)",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/4066872",
+            "buyUrl": "https://store.ohou.se/goods/4066872",
+            "buyLinkLabel": "오늘의집 눅텐 모보 1000 블랙",
+            "imageUrl": "./assets/moving/nukten-mobo-1000-black.jpg",
+            "imageSourceUrl": "https://store.ohou.se/goods/4066872",
+            "imageLabel": "눅텐 모보 빈티지 스틸 2in1 1000 블랙 공식 이미지",
+            "imageExact": true,
+            "checks": [
+              "✅ 3D 플랜 A v3 반영 확정 모델! 프레임을 90° 세워 좌식 소파테이블(H380) ↔ 입식 식탁/노트북 테이블(H700) 2-in-1 즉시 변환.",
+              "✅ Ø19 빈티지 201 스테인리스 스틸 프레임 + 무광 블랙 E0 LPM 상판으로 IKEA 뒤블링에 블랙(크롬 5발)과 미드센츄리 스틸·블랙 톤 완벽 통일!",
+              "✅ 바오트 2P 소파 앞 배치 시 레그룸 200mm · 오늘의집배송 무료배송 129,000원(기존 헤즈로 미스바 대비 -16,000원 절감 · 제주/도서산간 배송 불가)."
+            ],
+            "links": [
+              {
+                "label": "오늘의집 눅텐 모보 빈티지 스틸 2in1 · 1000 블랙 (129,000원 무배)",
+                "url": "https://store.ohou.se/goods/4066872"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 단독 / 눅텐 (블랙 · 1000)",
+                "url": "https://store.ohou.se/goods/4066872",
+                "price": 129000,
+                "shipping": 0,
+                "delivered": 129000,
+                "verified": true,
+                "statusLabel": "2026-12-30 라이브 확인 · 오늘의집 무배",
+                "checkedAt": "2026-12-30",
+                "conditions": "색상: 블랙 / 사이즈: 1000 · 오늘의집배송 무료배송(정상 판매 중 · ★4.8 리뷰 292)."
+              }
+            ],
+            "timingShort": "3일 전",
+            "delivShort": "오늘의집배송",
+            "unattShort": "문앞 수령 O"
+          },
+          {
             "id": "hezro-misba-folding-lift",
-            "name": "★ 헤즈로 미스바 원목 리프트업 높이조절 접이식 소파테이블 · 월넛 (100×60 · 확정)",
+            "cardLabel": "[대안 · 원목 월넛] 헤즈로 미스바 원목 접이식 리프트업 테이블 (100×60 · 145,000원)",
+            "name": "[대안 · 원목 월넛 접이식] 헤즈로 미스바 원목 리프트업 높이조절 접이식 소파테이블 · 월넛 (100×60)",
             "priceMin": 125000,
             "priceMax": 128000,
             "shippingMin": 20000,
             "shippingMax": 20000,
             "priceCheckedAt": "2026-12-28",
-            "priceNote": "오늘의집 라이브 검증(2026-12-28): 쿠폰가 125,000원(정가 128,000원) + 착불 20,000원 = 145,000~148,000원 (리뷰 210 · ★4.7).",
+            "priceNote": "오늘의집 라이브 검증(2026-12-28): 쿠폰가 125,000원(정가 128,000원) + 착불 20,000원 = 145,000~148,000원 (리뷰 210 · ★4.7). 원목 접이식 비교 대안으로 보존.",
             "dimensions": "W1000 × D600mm · 높이조절 리프트업 + 납작 접이식 (따뜻한 원목 월넛)",
             "deliveryTime": "업체직접배송 약 1~2주",
             "unattendedDelivery": "해피콜 협의",
@@ -814,8 +924,8 @@ window.ZZEE_HOME_DATA = {
             "imageUrl": "./assets/moving/planA_hezro_lift.jpg",
             "imageExact": true,
             "checks": [
-              "2인용 소파 펼침매트(160×200) 펼칠 때 접어서 벽에 1초 세워 보관 가능!",
-              "좌식 ↔ 소파 식사·노트북 높이 조절 + 듀블 회전의자 식사 테이블 겸용 완벽."
+              "원목 월넛 + 납작 접이식 보관이 필요할 때 참고하는 보조 대안(확정: 눅텐 모보 1000 블랙).",
+              "2인용 소파 펼침매트(160×200) 펼칠 때 접어서 벽에 세워 보관 가능."
             ],
             "links": [
               {
@@ -831,7 +941,7 @@ window.ZZEE_HOME_DATA = {
                 "shipping": 20000,
                 "delivered": 145000,
                 "verified": true,
-                "statusLabel": "2026-12-28 라이브 확인 · 쿠폰가",
+                "statusLabel": "2026-12-28 라이브 확인 · 대안 보존",
                 "checkedAt": "2026-12-28",
                 "conditions": "쿠폰 할인가 125,000원 + 착불 20,000원."
               }
@@ -841,19 +951,19 @@ window.ZZEE_HOME_DATA = {
             "unattShort": "해피콜 협의"
           }
         ],
-        "defaultOption": "hezro-misba-folding-lift",
-        "notes": "플랜 A 사용자 확정 픽 · 바오트 2인용 소파(160×200 펼침) 앞에서 납작하게 접어 세워 보관 가능 + 식사/노트북 리프트업 높이 조절 지원!",
+        "defaultOption": "nukten-mobo-1000-black",
+        "notes": "플랜 A 사용자 확정 픽(3D 반영) · 눅텐 모보 빈티지 스틸 2in1 1000 블랙(129,000원 오늘의집 무료배송)! W1000×D680 × 좌식 H380 ↔ 입식 H700 90° 변환으로 소파 커피테이블·식탁·노트북 작업 겸용 + IKEA 뒤블링에 블랙과 스틸·블랙 미드센츄리 톤 매칭!",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "addedAt": "2026-11-16",
-        "deliveryTime": "1~3영업일 (평일 13:30 전 결제 시 당일출고 택배)",
+        "deliveryTime": "오늘의집배송 무료배송 (정상 판매 중)",
         "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
         "unattendedType": "parcel",
-        "orderTiming": "d2",
-        "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
+        "orderTiming": "d7",
+        "orderTimingLabel": "입주 3~7일 전 주문",
         "purchaseWave": "wave1",
-        "timingShort": "1~2일 전",
-        "delivShort": "1~3일",
+        "timingShort": "3일 전",
+        "delivShort": "오늘의집배송",
         "unattShort": "문앞 수령 O",
         "boardTab": "interior",
         "confirmed": true
@@ -4918,13 +5028,13 @@ window.ZZEE_HOME_DATA = {
       "policy": "동일 모델·옵션 우선. 지정 판매처 정확 가격 미확인 시 기존 가격 출처와 분리. 검색 링크는 상품 상세로 표시하지 않음."
     },
     "purchaseChannelsNote": "희망 구매처별 정리. 가격 출처는 상품별 별도 표시하며 네이버 검색은 구매가 확인을 뜻하지 않음.",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "themePresets": null,
     "layoutPlans": {
       "planA": {
-        "label": "★ 플랜 A 최종 확정 (보니타 Q · 패런트 202 · 룸앤홈 지아 · 바오트 2P · 트루베 2000 · NB F100A)",
+        "label": "★ 플랜 A 최종 확정 (보니타 Q · 패런트 202 · 룸앤홈 지아 · 바오트 2P · 눅텐 모보 · 뒤블링에 · 트루베 2000 · NB F100A)",
         "shortLabel": "★ 플랜 A 최종 확정",
-        "summary": "작은방(240×210) 몬트디자인 보니타 Q 올월넛(216×150 · LED 수납헤드+3칸 서랍) + 침대 100% 암막 핀형 반창커튼(데코지오 160cm · 발치 22cm) + 32mm 양면암막 문커튼 · 큰방(375×350) 윗벽 패런트 202 거울장 + 룸앤홈 지아 스텐 파티션 행거(빨래건조 겸용), 우측벽 바오트 2P + 헤즈로 미스바 + 큰 러그 170×230 + 그린 듀블, 아랫벽 1600×600 브라운 책상·하부 미닉스·B1 NB F100A(65cm) + 트루베 감각 2000 세트(창문 0mm) · 주방 매트릭 트롤리.",
+        "summary": "작은방(240×210) 몬트디자인 보니타 Q 올월넛(216×150 · LED 수납헤드+3칸 서랍) + 침대 100% 암막 핀형 반창커튼(데코지오 160cm · 발치 22cm) + 32mm 양면암막 문커튼 · 큰방(375×350) 윗벽 패런트 202 거울장 + 룸앤홈 지아 스텐 파티션 행거(빨래건조 겸용), 우측벽 바오트 2P + 눅텐 모보 2in1 1000 블랙 + 큰 러그 170×230 + IKEA 뒤블링에 블랙, 아랫벽 1600×600 브라운 책상·하부 미닉스·B1 NB F100A(65cm) + 트루베 감각 2000 세트(창문 0mm) · 주방 매트릭 트롤리.",
         "floorplanUrl": "./real-floorplan-layout.html?preset=planA",
         "enableIds": [
           "planb-walnut-wide-wardrobe",
@@ -4941,8 +5051,8 @@ window.ZZEE_HOME_DATA = {
             "desc": "800×2통 + 400 전신거울장(202.4×56cm) 왼쪽 82.2cm에 올스텐 3단 폴딩 파티션(ㄱ자 75×54 ↔ 펼침 158cm) 배치 — 외투 걸이와 빨래건조대 2-in-1 겸용(51,130원)."
           },
           {
-            "title": "우측벽 바오트 2P + 헤즈로 미스바 + 큰 러그 170×230",
-            "desc": "바오트 2인용(160×100 · 딥그린) + 헤즈로 접이식 리프트업(100×60) + 그린 듀블·스툴 아래 대형 워셔블 러그 배치 (큰방 문 간섭 0 · 좌측 빈벽 85인치 빔 투사)."
+            "title": "우측벽 바오트 2P + 눅텐 모보 1000 블랙 + IKEA 뒤블링에 블랙",
+            "desc": "바오트 2인용(160×100 · 딥그린) + 눅텐 모보 2in1 스틸 테이블(100×68 · 블랙 · 좌식 H380↔입식 H700) + IKEA 뒤블링에 셸링에 블랙(63×75 · 단품) + 바이빔 대형 러그(170×230 · 포레스트그린) 배치."
           },
           {
             "title": "아랫벽 1600 책상·B1 NB F100A + 트루베 감각 2000",

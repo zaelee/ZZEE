@@ -332,7 +332,7 @@
             <a class="nav-pill" href="./index.html#interior">← 이사 플랜</a>
             <a class="nav-pill accent" href="./real-floorplan-layout.html?preset=planA">2D 평면도 ↗</a>
           </div>
-          <div class="brand-sub">확정 기본구성(모카 러그·블랙 듀블·모보 블랙 1000)·좌측 NB F100A 65cm 스윙·167cm 사람 실루엣 토글 · 19종 개폐</div>
+          <div class="brand-sub">확정 기본구성(모카 러그·IKEA 뒤블링에 블랙·눅텐 모보 1000 블랙)·좌측 NB F100A 65cm 스윙·167cm 사람 실루엣 토글 · 19종 개폐</div>
         </div>
 
         <div class="mode-bar" role="group" aria-label="작업 모드">
@@ -419,8 +419,8 @@
 
         <div class="style-group">
           <div class="style-row-head">
-            <span class="style-label">듀블 회전의자 (8색 · 딥그린 천)</span>
-            <span class="style-val" id="chairColorLabel">블랙</span>
+            <span class="style-label">IKEA 뒤블링에 (셸링에 블랙 · 천)</span>
+            <span class="style-val" id="chairColorLabel">셸링에 블랙 (오리지널)</span>
           </div>
           <div class="swatch-row" id="chairSwatches"></div>
         </div>
@@ -664,16 +664,16 @@
       note: '실물 2인+가드 2P(등받이1+팔걸이1 원암 L코너 + 외측 스텐 U가드 브래킷) + 카키(올리브) & 샌드 쿠션 각 1개. 팔걸이 좌/우 전환 가능.'
     },
     {
-      id: 'table_hezro_misba', name: '눅텐 모보 빈티지 스틸 2in1 1000 (블랙)', zone: '큰방 거실', room: 'main',
+      id: 'table_hezro_misba', name: '눅텐 모보 2in1 1000 블랙 (W1000×D680×H380↔700 · 12.9만 무배)', zone: '큰방 거실', room: 'main',
       w: 680, d: 1000, h: 450, cx: 2190, cz: 1850, rot: 0, price: '129,000원 (무배 · 오늘의집 4066872)',
       dims: 'W1000 × D680 × H380↔700 mm',
       note: '실물 Ø19 빈티지 201 원형 스텐 오픈 프레임 + 20mm 완전 무광 블랙 E0 LPM 상판. 클릭 시 실제 90° 프레임 회전+상판 전환(좌식 H380 ↔ 입식 H700).'
     },
     {
-      id: 'chair_duvel', name: '에이비퍼니쳐 듀블 회전의자 (블랙)', zone: '큰방 거실', room: 'main',
-      w: 660, d: 780, h: 750, cx: 1360, cz: 1380, rot: 28, price: '161,000원 (단품 배치)',
-      dims: 'W650 × D830 × H750 mm',
-      note: '버킷 곡면 쉘 + 버튼 터프팅 + 유광 크롬 5발 베이스 + 등받이~좌판 밀착 딥그린 직조 천 드레이핑 (스툴 제외 · 넓어진 거실 동선).'
+      id: 'chair_duvel', name: 'IKEA DYVLINGE 뒤블링에 셸링에 블랙 (W630×D750×H680 · SH430 · 25.8만)', zone: '큰방 거실', room: 'main',
+      w: 630, d: 750, h: 680, cx: 1360, cz: 1380, rot: 28, price: '258,000원 (24.9만+Family배송 9천 · 205.708.29)',
+      dims: 'W630 × D750 × H680 mm (시트고 430mm)',
+      note: 'IKEA 오리지널 Nytillverkad 셸링에 블랙 코듀로이 + 버튼 터프팅 + 유광 크롬 5발 베이스 + 딥그린 직조 천 드레이핑 (스툴 미포함 단품 · ⚠️ 12/30 공식몰 단종 예정/일시품절).'
     },
     {
       id: 'rug_bybeam', name: '바이빔 하운드투스 대형 러그 (모카)', zone: '큰방 바닥', room: 'main',
@@ -716,7 +716,7 @@
     { id: 'camel',      label: '카멜',            short: '카멜',     hex: '#a66c3e', sheen: '#daa57a', btn: '#5e3a1d', swatch: '#9c6438' },
     { id: 'orange',     label: '오렌지',          short: '오렌지',   hex: '#e35b1c', sheen: '#ffa370', btn: '#8f3108', swatch: '#de5516' },
     { id: 'blue',       label: '블루',            short: '블루',     hex: '#2a5699', sheen: '#7eabee', btn: '#142c54', swatch: '#254d8c' },
-    { id: 'black',      label: '블랙',            short: '블랙',     hex: '#24282e', sheen: '#6a7280', btn: '#0d0f12', swatch: '#1f2227' },
+    { id: 'black',      label: '셸링에 블랙 (오리지널)', short: '셸링에 블랙', hex: '#24282e', sheen: '#6a7280', btn: '#0d0f12', swatch: '#1f2227' },
   ];
   const RUG_COLORS = [
     { id: 'deepgreen',  label: '포레스트그린 (하운드투스)', short: '포레스트그린', hex: '#203632', sheen: '#486862', swatch: '#1d322e' },
@@ -743,7 +743,7 @@
     },
     mobo_1000_black: {
       id: 'mobo_1000_black', kind: 'mobo', size: 1000, color: 'black', topHex: '#25272a', shortLabel: '모보 블랙 1000',
-      name: '눅텐 모보 빈티지 스틸 2in1 1000 (블랙)', w: 680, d: 1000, h: 450, defaultCx: 2190,
+      name: '눅텐 모보 2in1 1000 블랙 (W1000×D680×H380↔700 · 12.9만 무배)', w: 680, d: 1000, h: 450, defaultCx: 2190,
       price: '129,000원 (무배 · 오늘의집 4066872)', dims: 'W1000 × D680 × H380↔700 mm',
       note: '실물 Ø19 빈티지 201 원형 스텐 오픈 프레임 + 20mm 완전 무광 블랙 E0 LPM 상판. 클릭 시 실제 90° 프레임 회전+상판 전환(좌식 H380 ↔ 입식 H700).'
     },
@@ -3003,31 +3003,31 @@
     moboAssemblies[1000].root.visible = true;
   }
 
-  // ---- 6.10 DUVEL SWIVEL LOUNGE CHAIR (TUFTED BUTTON SHELL + CHROME 5-STAR BASE + DEEP-GREEN DRAPED THROW, NO STOOL!) ----
+  // ---- 6.10 IKEA DYVLINGE SWIVEL LOUNGE CHAIR (W630×D750×H680 · SH430 · CHROME 5-STAR BASE + DEEP-GREEN DRAPED THROW, NO STOOL!) ----
   {
     const spec = FURNITURE_SPECS.find(f => f.id === 'chair_duvel');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
-    // Polished Chrome 5-Star Swivel Base + Glide Feet + Central Gas Cylinder!
-    addLathe(g, 'Duvel_Hub', 0, 0, 52, [[42,0],[38,38],[26,48],[24,205]], MAT.chrome, 20, o);
+    // Polished Chrome 5-Star Swivel Base + Glide Feet + Central Gas Cylinder (1:1 IKEA DYVLINGE 205.708.29 proportions)
+    addLathe(g, 'Duvel_Hub', 0, 0, 48, [[40,0],[36,36],[24,46],[22,195]], MAT.chrome, 20, o);
     for (let i = 0; i < 5; i++) {
       const a = (i * 72) * Math.PI / 180;
-      const ex = Math.cos(a) * 320, ez = Math.sin(a) * 320;
-      addBentTube(g, `Duvel_Leg_${i}`, [[0, 0, 74], [ex * 0.55, ez * 0.55, 62], [ex, ez, 24]], 11, MAT.chrome, 12, o);
+      const ex = Math.cos(a) * 310, ez = Math.sin(a) * 310;
+      addBentTube(g, `Duvel_Leg_${i}`, [[0, 0, 68], [ex * 0.55, ez * 0.55, 56], [ex, ez, 22]], 11, MAT.chrome, 12, o);
       addCyl(g, `Duvel_Foot_${i}`, ex, ez, 0, 22, 18, 14, MAT.black, 12, o);
     }
-    // Sculpted Button-Tufted Bucket Seat & Reclined Rounded Backrest!
-    const seat = addTuftedCushion(g, 'Duvel_Seat', 640, 195, 560, 2, 2, MAT.duvelChairFab, MAT.duvelChairBtn, o);
-    seat.position.set(0, 345 * MM, 48 * MM); seat.rotation.x = -0.16;
-    const back = addTuftedCushion(g, 'Duvel_Back', 625, 195, 515, 2, 2, MAT.duvelChairFab, MAT.duvelChairBtn, o);
-    back.position.set(0, 545 * MM, -225 * MM); back.rotation.x = Math.PI / 2 - 0.34;
-    // Fitted Deep-Green Woven Throw Blanket Draped Tightly Over Backrest Shoulder & Seat Front (ZERO cushion poke-through!)
+    // Sculpted Button-Tufted Bucket Seat (W630 · SH430) & Low-Slung Reclined Backrest (H680 · D750)!
+    const seat = addTuftedCushion(g, 'Duvel_Seat', 630, 175, 520, 2, 2, MAT.duvelChairFab, MAT.duvelChairBtn, o);
+    seat.position.set(0, 310 * MM, 75 * MM); seat.rotation.x = -0.15;
+    const back = addTuftedCushion(g, 'Duvel_Back', 620, 175, 435, 2, 2, MAT.duvelChairFab, MAT.duvelChairBtn, o);
+    back.position.set(0, 475 * MM, -215 * MM); back.rotation.x = Math.PI / 2 - 0.36;
+    // Fitted Deep-Green Woven Throw Blanket Draped Tightly Over H680 Backrest Shoulder & SH430 Seat Front (ZERO cushion poke-through!)
     const throwSpineYZ = [
-      [355, -398], [520, -394], [724, -386],
-      [802, -316], [798, -214],
-      [598, -110], [472, -58],
-      [476,  52],  [490,  298],
-      [414,  346], [225,  348]
+      [300, -396], [470, -394], [645, -380],
+      [718, -305], [712, -195],
+      [568, -94],  [446, -24],
+      [438,  96],  [452,  330],
+      [378,  362], [205,  364]
     ];
     addDrapedThrow(g, 'Duvel_DeepGreenThrow', throwSpineYZ, -145, 315, MAT.deepGreenCloth, MAT.deepGreenFringe, o);
   }
@@ -3983,8 +3983,8 @@
     { key: 'truve_1200',        furnId: 'truve_2000',        name: '트루베 1200 하부장 (3문)', sub: 'W1200×D410×H800 · 캐리어 수납' },
     { key: 'truve_800_low',     furnId: 'truve_2000',        name: '트루베 800 하부장 (2문)', sub: 'W800×D410×H800 · 우측 코너' },
     { key: 'sofa_baot_2p',      furnId: 'sofa_baot_2p',      name: '바오트 오브 2P 소파 (1팔걸이)', sub: 'W1600×D1000×H686 · 카키+샌드 쿠션' },
-    { key: 'chair_duvel',       furnId: 'chair_duvel',       name: '듀블 회전의자 (+딥그린 천)', sub: 'W650×D830×H750 · 크롬 5발' },
-    { key: 'table_hezro_misba', furnId: 'table_hezro_misba', name: '소파 앞 탁자 (모보 / 미스바)', sub: '모보 블랙 1000 기본 ↔ 화이트 · 미스바 월넛' },
+    { key: 'chair_duvel',       furnId: 'chair_duvel',       name: 'IKEA DYVLINGE 뒤블링에 (+딥그린 천)', sub: 'W630×D750×H680 · SH430 · 25.8만' },
+    { key: 'table_hezro_misba', furnId: 'table_hezro_misba', name: '눅텐 모보 2in1 1000 블랙', sub: 'W1000×D680×H380↔700 · 12.9만 무배' },
     { key: 'rug_bybeam',        furnId: 'rug_bybeam',        name: '바이빔 하운드투스 대형 러그', sub: 'W2300×D1700 · 모카 브라운/7색' },
     { key: 'desk_sorano_1600',  furnId: 'desk_sorano_1600',  name: '1600 메인 책상 (+좌측 모니터암)', sub: 'W1600×D500×H750 · 좌측 클램프·블랙 패드' },
     { key: 'dryer_minix',       furnId: 'dryer_minix',       name: '미닉스 미니 건조기', sub: 'W490×D418×H631 · 그레이지' },
@@ -4160,7 +4160,7 @@
     applyLayoutSnapshot({ poses, style: Object.assign({}, DEFAULT_STYLE, { humanStandSpot: 0 }), hiddenItems: Object.assign({}, DEFAULT_HIDDEN) });
     renderDoorsList(); updateAllOpenBtn();
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
-    showToast('플랜 A v3 확정 기본구성(모카 러그·블랙 듀블·모보 블랙·167cm 사람)으로 초기화했습니다');
+    showToast('플랜 A v3 확정 기본구성(모카 러그·IKEA 뒤블링에 블랙·눅텐 모보 1000 블랙·167cm 사람)으로 초기화했습니다');
   }
 
   // ---- REAL-TIME OFFICIAL COLOR & TABLE VARIANT CONTROLLERS (AUTO-SAVED TO localStorage!) ----
@@ -4205,9 +4205,11 @@
     if (MAT.duvelChairFab.userData.uSheenColor) MAT.duvelChairFab.userData.uSheenColor.value.copy(srgbCol(opt.sheen));
     MAT.duvelChairBtn.color.copy(srgbCol(opt.btn));
     const fc = FURNITURE.chair_duvel;
-    if (fc) fc.spec.name = `에이비퍼니쳐 듀블 회전의자 (${opt.short})`;
+    if (fc) fc.spec.name = opt.id === 'black'
+      ? 'IKEA DYVLINGE 뒤블링에 셸링에 블랙 (W630×D750×H680 · SH430 · 25.8만)'
+      : `IKEA DYVLINGE 뒤블링에 (${opt.short})`;
     renderStyleUI(); populateFurnitureList(); refreshInspectorHTML();
-    if (!silent) { autoSaveLayout(); showToast(`듀블 회전의자 → ${opt.short} (자동 저장됨)`); }
+    if (!silent) { autoSaveLayout(); showToast(`IKEA 뒤블링에 → ${opt.short} (자동 저장됨)`); }
   }
   function setRugColor(id, silent = false) {
     const opt = RUG_COLORS.find(c => c.id === id);
@@ -4298,7 +4300,7 @@
     const cBox = document.getElementById('chairSwatches');
     if (cBox) {
       cBox.innerHTML = DUVEL_COLORS.map(c =>
-        `<button class="swatch-btn ${c.id === state.chairColor ? 'active' : ''} ${c.soldOut ? 'soldout' : ''}" style="background:${c.swatch};" title="듀블 회전의자 · ${c.label}" aria-label="듀블 회전의자 ${c.label}" onclick="setChairColor('${c.id}')"></button>`
+        `<button class="swatch-btn ${c.id === state.chairColor ? 'active' : ''} ${c.soldOut ? 'soldout' : ''}" style="background:${c.swatch};" title="IKEA 뒤블링에 · ${c.label}" aria-label="IKEA 뒤블링에 ${c.label}" onclick="setChairColor('${c.id}')"></button>`
       ).join('');
     }
     const rBox = document.getElementById('rugSwatches');

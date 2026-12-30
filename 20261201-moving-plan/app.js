@@ -378,7 +378,7 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const PLAN_A_SYNC_VER = '2026-12-29-planA-v2';
+    const PLAN_A_SYNC_VER = '2026-12-30-dyvlinge-mobo-v3';
     const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
     state.planASyncVer = PLAN_A_SYNC_VER;
     const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);
@@ -715,7 +715,7 @@
         '<option value="st:owned">보유·가족</option>' +
         '</optgroup>' +
         '<optgroup label="구매처">' +
-        ['오늘의집', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
+        ['오늘의집', '이케아 코리아', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
         '</optgroup>';
       $sort.innerHTML =
         '<option value="default">웨이브순</option>' +
@@ -741,7 +741,7 @@
         '<option value="st:unselected">후보 (미선택)</option>' +
         '</optgroup>' +
         '<optgroup label="구매처">' +
-        ['오늘의집', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
+        ['오늘의집', '이케아 코리아', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
         '</optgroup>';
       $sort.innerHTML =
         '<option value="default">카테고리순</option>' +
@@ -1439,7 +1439,7 @@
       ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
           <div class="wood-plan-copy">
             <strong>🪵 플랜 A 월넛/멀바우 최종 확정</strong>
-            <p>트루베 2000 세트 · 1600×600 책상 · 몬트디자인 보니타 Q · 헤즈로 접이식 · 패런트 202 · 룸앤홈 지아 · 리앤룸 2곳+데코지오 100% 암막</p>
+            <p>트루베 2000 세트 · 1600×600 책상 · 몬트디자인 보니타 Q · 눅텐 모보 1000 블랙 · IKEA 뒤블링에 블랙 · 패런트 202 · 룸앤홈 지아 · 리앤룸 2곳+데코지오 100% 암막</p>
           </div>
           <div class="wood-plan-btns">
             <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">★ 플랜 A · 월넛/멀바우 확정</button>
@@ -1495,7 +1495,7 @@
     }
 
     const categoryOrder = [
-      { key: '생활가구', title: '생활가구 · 1600책상 · 트루베 1200+800상부 · 바오트 2P · 헤즈로 · 듀블', sub: '플랜 A 확정 핵심 가구' },
+      { key: '생활가구', title: '생활가구 · 1600책상 · 트루베 1200+800상부 · 바오트 2P · 눅텐 모보 · 뒤블링에', sub: '플랜 A 확정 핵심 가구' },
       { key: '가전·화면', title: '화면·데스크 암 · 노스바유 NB F100A 65cm 롱 모니터암', sub: 'B1 우측뒤(X=158) 장착 · 소파·책상 2-모드 확정' },
       { key: '드레스룸', title: '드레스룸 · 패런트 202 거울장 · 룸앤홈 지아 스텐 행거', sub: '큰방 윗벽 284.6cm 확정 · 외투+빨래건조 2-in-1' },
       { key: '침실', title: '침실 · 몬트디자인 보니타 Q · 에이스 CA LQ · 패브릭', sub: '작은방 가로 216×150 LED헤드 + 3칸 서랍 확정' },
@@ -2127,7 +2127,7 @@
       const activeItems = isInterior ? interiorItems : movingItems;
       const summary = isInterior ? grand.inr : grand.mv;
       const sc = purchaseScenarios(activeItems, state.moving);
-      const stores = ['오늘의집', '쿠팡', '네이버', '기타'];
+      const stores = ['오늘의집', '이케아 코리아', '쿠팡', '네이버', '기타'];
       const curStore = filtersByTab[tab].secondary.startsWith('store:')
         ? filtersByTab[tab].secondary.slice(6)
         : '';
