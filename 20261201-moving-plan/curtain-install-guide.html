@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>커튼 · 빔스크린 주문 &amp; 설치 가이드 | 2026-12 이사 플랜</title>
+  <style>
+    :root {
+      --bg-canvas: #F3F4F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-tint-green: #ECFDF5;
+      --bg-tint-blue: #EFF6FF;
+      --bg-tint-amber: #FFFBEB;
+      --bg-tint-rose: #FFF1F2;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6B7280;
+      --accent-dark: #111827;
+      --accent-green: #15803D;
+      --accent-green-deep: #14532D;
+      --accent-blue: #1D4ED8;
+      --accent-amber: #B45309;
+      --accent-rose: #BE123C;
+      --hairline: rgba(15, 23, 42, 0.08);
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-sm: 10px;
+      --r-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation (Borderless surface + subtle backdrop) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--hairline);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .back-link:hover { background: #E5E7EB; }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .progress-track {
+      width: 128px;
+      height: 8px;
+      border-radius: var(--r-pill);
+      background: #E5E7EB;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-green);
+      border-radius: var(--r-pill);
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-green-deep);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .reset-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--bg-canvas); color: var(--text-primary); }
+
+    .step-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .step-nav::-webkit-scrollbar { display: none; }
+    .step-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-canvas);
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .step-nav a:hover { background: var(--accent-dark); color: #FFFFFF; }
+
+    /* Page Container (24px group separation, no divider lines) */
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .surface {
+      background: var(--bg-surface);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-margin-top: 112px;
+    }
+
+    /* Typography & Filled Pills (No Borders) */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .pill-dark { background: #111827; color: #FFFFFF; }
+    .pill-green { background: #DCFCE7; color: #14532D; }
+    .pill-blue { background: #DBEAFE; color: #1E40AF; }
+    .pill-amber { background: #FEF3C7; color: #92400E; }
+    .pill-rose { background: #FFE4E6; color: #9F1239; }
+    .pill-slate { background: #F1F5F9; color: #334155; }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .step-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .step-badge.green { background: #15803D; }
+    .step-badge.blue { background: #1D4ED8; }
+    .step-badge.amber { background: #B45309; }
+    h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .step-desc {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    /* Summary KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--bg-canvas);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-card.emphasis { background: var(--bg-tint-green); }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .kpi-card.emphasis .kpi-value { color: var(--accent-green-deep); }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Callout Banners (Surface Tints Only, No Borders) */
+    .callout {
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .callout strong { color: var(--text-primary); }
+    .callout.amber { background: var(--bg-tint-amber); }
+    .callout.green { background: var(--bg-tint-green); }
+    .callout.blue { background: var(--bg-tint-blue); }
+    .callout.rose { background: var(--bg-tint-rose); }
+
+    /* Interactive Checklist Rows (Inset 56px Hairline Rule) */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-subtle);
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+    .check-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .check-item:hover { background: rgba(15, 23, 42, 0.025); }
+    .check-item + .check-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 18px;
+      height: 1px;
+      background: var(--hairline);
+    }
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 7px;
+      border: 2px solid #6B7280;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .check-item input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+    .check-item input[type="checkbox"]::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2.4px solid #FFFFFF;
+      border-bottom: 2.4px solid #FFFFFF;
+      transform: rotate(-45deg) translate(1px, -1px);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+    .check-item input[type="checkbox"]:checked::after { opacity: 1; }
+
+    .check-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .check-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .check-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .check-detail {
+      font-size: 13.3px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .check-detail strong { color: var(--text-primary); }
+    .check-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .price-tag {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .shop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: #111827;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .shop-btn:hover { background: #374151; }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-item.done .check-detail { color: #9CA3AF; }
+    .check-item.done .price-tag { color: var(--text-muted); }
+
+    /* Two-column Step 0 Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* Photo Cards */
+    .photo-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .photo-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .photo-card {
+      background: var(--bg-canvas);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .photo-frame {
+      background: #FFFFFF;
+      border-radius: var(--r-sm);
+      height: 176px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame.tall { height: 224px; }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      display: block;
+    }
+    .photo-frame.cover img {
+      object-fit: cover;
+      padding: 0;
+    }
+    .photo-cap-title {
+      font-size: 13.3px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+    .photo-cap-sub {
+      font-size: 12.3px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--bg-canvas);
+      border-radius: var(--r-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .diagram-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--r-sm);
+      background: #FFFFFF;
+    }
+
+    /* Order Subgroups */
+    .order-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .group-sum {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-green-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 4px 4px 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 10px 14px; }
+      .page { padding: 16px 14px 48px; gap: 18px; }
+      .surface { padding: 20px 16px; border-radius: 16px; gap: 16px; }
+      h1 { font-size: 21px; }
+      h2 { font-size: 18px; }
+      .kpi-grid,
+      .split-grid,
+      .photo-grid-3,
+      .photo-grid-2 { grid-template-columns: 1fr; }
+      .progress-track { width: 88px; }
+      .check-item { padding: 14px; gap: 12px; }
+      .check-item + .check-item::before { left: 48px; right: 14px; }
+      .photo-frame { height: 184px; }
+      .photo-frame.tall { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <a class="back-link" href="./index.html#interior">← 이사 플랜 인벤토리</a>
+        <div class="progress-box">
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-label" id="progressLabel">0 / 20 완료</span>
+          <button type="button" class="reset-btn" id="resetBtn">초기화</button>
+        </div>
+      </div>
+      <nav class="step-nav" aria-label="단계 바로가기">
+        <a href="#step-0">Step 0 · 줄자 실측</a>
+        <a href="#step-1">Step 1 · 원스톱 주문</a>
+        <a href="#step-2">Step 2 · 큰방 180cm</a>
+        <a href="#step-3">Step 3 · 침대 150cm</a>
+        <a href="#step-4">Step 4 · 작은방 문 75cm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero Summary -->
+    <section class="surface">
+      <div class="pill-row">
+        <span class="pill pill-dark">실전 주문 · 설치 매뉴얼</span>
+        <span class="pill pill-green">올블랙 무타공 6+2 분리</span>
+        <span class="pill pill-blue">오늘의집 1곳 일괄 · 추가 브라켓 0원</span>
+      </div>
+      <div>
+        <h1>커튼 · 빔스크린 주문 &amp; 설치 가이드</h1>
+        <p class="hero-sub">큰방 주창문(180cm) · 침대 반창문(150cm) · 작은방 문(75cm) 3곳을 위에서 아래로 체크하며 그대로 끝내는 순서 가이드입니다.</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">원단 3곳 · 리앤룸 390353</span>
+          <span class="kpi-value">161,500원</span>
+          <span class="kpi-sub">아일렛형 · 3번 나눠 결제 · 전부 무배</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">올블랙 하드웨어 4품목</span>
+          <span class="kpi-value">91,100원</span>
+          <span class="kpi-sub">창안애 스냅 6개 기본 동봉 · 별매 0원</span>
+        </div>
+        <div class="kpi-card emphasis">
+          <span class="kpi-label">커튼 · 하드웨어 총 합계</span>
+          <span class="kpi-value">252,600원</span>
+          <span class="kpi-sub">드릴·못 타공 0곳 · 원상복구 100%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 0: Pre-Order Measurements -->
+    <section class="surface" id="step-0">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 0 · 주문 전 확인</span>
+          <h2>줄자 실측 체크 (딱 2가지)</h2>
+          <p class="step-desc">주문 버튼 누르기 전, 이 2가지만 5분 안에 확인하면 사이즈 실패와 재주문을 100% 막을 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="checklist">
+          <label class="check-item" data-id="s0-1">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">0-1. 보유 롤 빔스크린 상단 방식 &amp; 창틀 턱 치수 확인</span>
+                <span class="pill pill-blue">큰방 180cm</span>
+              </div>
+              <p class="check-detail">
+                • <strong>롤 빔스크린</strong>: 상단이 <strong>레일/클립 이동식</strong>이면 창틀(180cm)보다 양옆 몇 cm 커도 180cm 안쪽에 짧은 브라켓 3개 고정 OK! <em>(양끝 고정 D링 구형일 때만 고리 간격이 180cm 이내인지 확인)</em><br />
+                • <strong>노출 PVC 창틀 턱</strong>: 큰방·침대 창틀 턱 두께 <strong>25mm 이하</strong>, 앞뒤 깊이 <strong>15mm 이상</strong> 확인 (노엘리안 압착 조건).
+              </p>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="s0-2">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">0-2. 3곳 세로 높이 실측 → 주문 길이 = 실측 - 3cm</span>
+                <span class="pill pill-amber">아일렛형 공식</span>
+              </div>
+              <p class="check-detail">
+                • <strong>측정 기준</strong>: 커튼봉 상단(창틀 상단 근처) ~ 바닥(침대창은 창턱)까지 수직 실측 후 <strong>3cm를 빼서 주문</strong>합니다.<br />
+                • 예: 큰방 봉 상단~바닥 233cm → <strong>230cm 주문</strong> / 침대 반창문 148cm → <strong>145cm</strong> / 작은방 문틀 210cm → <strong>207cm</strong>.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame tall">
+            <img src="./assets/moving/curtain-guide/leenroom_eyelet_3cm.jpg" alt="리앤룸 아일렛형 세로 길이 실측 -3cm 공식 안내" />
+          </div>
+          <div class="photo-cap-title">리앤룸 공식 아일렛 세로 길이 기준</div>
+          <div class="photo-cap-sub">아일렛 링 위 원단 여유가 있어 봉 상단~바닥 실측에서 <strong>-3cm</strong> 빼야 바닥에 끌리지 않습니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: One-Stop Shopping Checklist -->
+    <section class="surface" id="step-1">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge green">STEP 1 · 오늘의집 주문</span>
+          <h2>원스톱 주문 체크리스트 (원단 3건 + 하드웨어 4품목)</h2>
+          <p class="step-desc">전부 오늘의집 1곳에서 끝납니다. 창안애 1313307 스냅형에 스냅 봉걸이 6개·금속판 6개가 기본 포함이라 <strong>별도 브라켓·커튼링 구매 0원</strong>입니다.</p>
+        </div>
+      </div>
+
+      <!-- 1A. Curtain Fabric -->
+      <div class="order-group">
+        <div class="group-head">
+          <h3>A. 커튼 원단 — 리앤룸 390353 (전부 아일렛형 · 공간별 3번 나눠 결제)</h3>
+          <span class="group-sum">소계 161,500원 · 전부 무배</span>
+        </div>
+        <div class="callout amber">
+          <strong>필수 주문 규칙:</strong> 리앤룸 390353은 1건으로 묶어 주문하면 전체 폭을 합쳐 2등분합니다. 반드시 아래 <strong>①·②·③을 각각 3번 결제</strong>하세요 (3건 모두 무료배송, 추가 배송비 0원 / 2폭 주문 시 자동 좌·우 2장 양개 제작).
+        </div>
+        <div class="checklist">
+          <label class="check-item" data-id="s1-1">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-1. [1차 결제] 큰방 주창문 — 엘리자베스 레인포레스트 2폭</span>
+                <div class="check-meta">
+                  <span class="price-tag">~70,500원</span>
+                  <a class="shop-btn" href="https://store.ohou.se/goods/390353" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                옵션: <strong>아일렛형</strong> · <strong>엘리자베스 레인포레스트</strong> · <strong>2폭(자동 2장 양개)</strong> · 세로 <code>실측 - 3cm</code> (암막률 90~95% 고차단 · 큰방은 절대 1장 이어 제작 금지!)
+              </p>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="s1-2">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-2. [2차 결제] 침대 반창문 — 포에버 100% 양면 반창숏 2폭</span>
+                <div class="check-meta">
+                  <span class="price-tag">~57,000원</span>
+                  <a class="shop-btn" href="https://store.ohou.se/goods/390353" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                옵션: <strong>아일렛형</strong> · <strong>포에버 100% 양면</strong> · <strong>반창숏 2폭(자동 2장 양개)</strong> · 세로 <code>140~150cm(실측 - 3cm)</code> (100% 완전암막)
+              </p>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="s1-3">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-3. [3차 결제] 작은방 문 — 포에버 100% 양면 1폭</span>
+                <div class="check-meta">
+                  <span class="price-tag">~34,000원</span>
+                  <a class="shop-btn" href="https://store.ohou.se/goods/390353" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                옵션: <strong>아일렛형</strong> · <strong>포에버 100% 양면</strong> · <strong>1폭(1장 단개)</strong> · 세로 <code>실측 - 3cm(약 205~210cm)</code> (방한·완전암막)
+              </p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 1B. All-Black Hardware -->
+      <div class="order-group">
+        <div class="group-head">
+          <h3>B. 올블랙 무타공 하드웨어 — 4품목 일괄 (스냅·커튼링 별매 0원)</h3>
+          <span class="group-sum">소계 91,100원 (상품 82,100 + 배송 9,000)</span>
+        </div>
+        <div class="checklist">
+          <label class="check-item" data-id="s1-4">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-4. 노엘리안 407013 — 노피스슬림 블랙 8개 + 롱브라켓(12cm) 블랙 3개</span>
+                <div class="check-meta">
+                  <span class="price-tag">39,500원</span>
+                  <a class="shop-btn" href="https://ohou.se/productions/407013/selling" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                옵션: 노피스슬림 블랙 <strong>3개(11,000) × 2 + 2개(8,000) = 8개</strong> + 롱브라켓 12cm 블랙 <strong>3개(6,500)</strong> + 배송 3,000 (큰방 6개 분리 + 침대창 2개)
+              </p>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="s1-5">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-5. 창안애 1313307 — 25mm 플레인 스냅형 블랙 (08자 + 06자)</span>
+                <div class="check-meta">
+                  <span class="price-tag">30,000원</span>
+                  <a class="shop-btn" href="https://ohou.se/productions/1313307/selling" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                옵션: <strong>08자(123~240cm · 16,000)</strong> + <strong>06자(93~180cm · 11,000)</strong> + 배송 3,000 · 블랙 스냅 봉걸이 6개 + 금속 스냅판 6개 기본 동봉 (둘 다 2단봉)
+              </p>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="s1-6">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-6. 타이탄 1471905 — 32mm 강력압축봉 1호 블랙 (70~110cm)</span>
+                <div class="check-meta">
+                  <span class="price-tag">16,900원</span>
+                  <a class="shop-btn" href="https://ohou.se/productions/1471905/selling" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                무료배송 · 작은방 75cm 문틀 전용 · 내하중 40kg 이하 · 50mm 고무발 완전 탈착으로 아일렛 링 통과 OK
+              </p>
+            </div>
+          </label>
+
+          <label class="check-item" data-id="s1-7">
+            <input type="checkbox" />
+            <div class="check-body">
+              <div class="check-top">
+                <span class="check-title">1-7. 제이라이프 2898968 — 압축봉 추락방지 지지대 2P (투명)</span>
+                <div class="check-meta">
+                  <span class="price-tag">4,700원</span>
+                  <a class="shop-btn" href="https://ohou.se/productions/2898968/selling" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">오늘의집 ↗</a>
+                </div>
+              </div>
+              <p class="check-detail">
+                1,700원 + 배송 3,000 · 7×7cm 부착 패드 + 5cm 평면 삼각 선반으로 타이탄 50mm 고무발을 아래서 통째 지지
+              </p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Main Room 180cm (6-Clamp Separation) -->
+    <section class="surface" id="step-2">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge blue">STEP 2 · 큰방 주창문 (180cm)</span>
+          <h2>6개 분리 설치 — 안쪽 롤 빔스크린 3 + 바깥쪽 커튼 3</h2>
+          <p class="step-desc">노엘리안 1개 폭이 3cm라 6개를 다 물려도 창틀 180cm 중 18cm(10%)만 차지합니다. 중앙 2개만 5~8cm 어긋나게 두면 끝입니다.</p>
+        </div>
+      </div>
+
+      <!-- Inline SVG Side + Front Diagram -->
+      <div class="diagram-box">
+        <div class="diagram-head">
+          <h3>측면 단면도 &amp; 큰방 180cm 정면 6개 분리 배치도</h3>
+          <span class="pill pill-slate">짧은 3개(빔스크린) + 긴 3개(커튼봉 220cm)</span>
+        </div>
+        <svg viewBox="0 0 1060 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="큰방 180cm 창문 측면 단면도 및 6개 분리 정면 배치도">
+          <rect x="0" y="0" width="510" height="385" fill="#FFFFFF" />
+          <rect x="510" y="0" width="550" height="385" fill="#FAFBFD" />
+          <line x1="510" y1="16" x2="510" y2="369" stroke="#E5E7EB" stroke-width="1" />
+
+          <!-- LEFT: SIDE SECTION -->
+          <text x="22" y="30" font-size="14" font-weight="800" fill="#111827" font-family="Pretendard, Malgun Gothic, sans-serif">A. 옆에서 본 단면도 (앞뒤 돌출 cm &amp; 스냅 결합)</text>
+
+          <line x1="92" y1="56" x2="376" y2="56" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="3 3" />
+          <line x1="92" y1="50" x2="92" y2="64" stroke="#6B7280" stroke-width="1.5" />
+          <line x1="250" y1="50" x2="250" y2="64" stroke="#2563EB" stroke-width="1.5" />
+          <line x1="360" y1="50" x2="360" y2="64" stroke="#15803D" stroke-width="1.5" />
+          <text x="92" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B7280" font-family="Pretendard, Malgun Gothic, sans-serif">0cm 창틀</text>
+          <text x="250" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">~7.5cm (짧은 3개)</text>
+          <text x="366" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">12cm (긴 3개 앞끝)</text>
+
+          <rect x="22" y="74" width="44" height="284" rx="4" fill="#E5E7EB" />
+          <text x="44" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#6B7280" transform="rotate(-90 44 218)" font-family="Pretendard, Malgun Gothic, sans-serif">외벽 · 창문 유리</text>
+          <rect x="66" y="74" width="26" height="62" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1" />
+          <text x="79" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Pretendard, Malgun Gothic, sans-serif">노출</text>
+          <text x="79" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Pretendard, Malgun Gothic, sans-serif">창틀턱</text>
+
+          <!-- Clamp Body -->
+          <path d="M 64 108 L 64 80 L 102 80 L 102 124 L 84 124" fill="none" stroke="#1F2937" stroke-width="5" stroke-linejoin="round" />
+          <rect x="92" y="90" width="26" height="5" rx="2" fill="#94A3B8" />
+          <rect x="92" y="102" width="26" height="5" rx="2" fill="#94A3B8" />
+
+          <!-- Short Arm: Beam Screen -->
+          <rect x="102" y="78" width="144" height="8" rx="2" fill="#3B82F6" opacity="0.88" />
+          <rect x="144" y="88" width="96" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <circle cx="192" cy="116" r="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+          <circle cx="192" cy="116" r="7" fill="#3B82F6" />
+          <rect x="176" y="144" width="5" height="182" fill="#60A5FA" />
+          <rect x="170" y="323" width="17" height="9" rx="3" fill="#1D4ED8" />
+          <rect x="125" y="184" width="116" height="58" rx="8" fill="#FFFFFF" fill-opacity="0.95" stroke="#DBEAFE" stroke-width="1" />
+          <text x="183" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">안쪽 롤 빔스크린</text>
+          <text x="183" y="217" text-anchor="middle" font-size="10.5" fill="#3B82F6" font-family="Pretendard, Malgun Gothic, sans-serif">(짧은 노피스 3개)</text>
+          <text x="183" y="233" text-anchor="middle" font-size="10" fill="#64748B" font-family="Pretendard, Malgun Gothic, sans-serif">케이스 ~4~6cm</text>
+
+          <!-- Long Bracket: Curtain Rod -->
+          <rect x="102" y="67" width="270" height="9" rx="2.5" fill="#111827" />
+          <rect x="336" y="76" width="38" height="6" rx="1.5" fill="#94A3B8" stroke="#475569" stroke-width="1" />
+          <path d="M 346 82 L 366 82 L 366 116 C 366 134 340 134 340 118 L 346 118 C 346 126 360 126 360 116 L 360 90 L 346 90 Z" fill="#111827" />
+          <circle cx="353" cy="114" r="13" fill="#1F2937" stroke="#0F172A" stroke-width="2" />
+          <circle cx="353" cy="114" r="4" fill="#6B7280" />
+
+          <!-- Curtain Wave -->
+          <path d="M 304 108 Q 328 98 353 98 Q 378 98 402 108 L 402 328 Q 378 336 353 328 Q 328 320 304 328 Z" fill="#14532D" opacity="0.16" stroke="#15803D" stroke-width="1.8" />
+          <line x1="353" y1="127" x2="353" y2="328" stroke="#15803D" stroke-width="1.4" stroke-dasharray="4 3" />
+
+          <line x1="244" y1="174" x2="300" y2="174" stroke="#15803D" stroke-width="2" />
+          <polygon points="244,174 252,169 252,179" fill="#15803D" />
+          <polygon points="300,174 292,169 292,179" fill="#15803D" />
+          <rect x="245" y="150" width="54" height="19" rx="9" fill="#DCFCE7" />
+          <text x="272" y="163" text-anchor="middle" font-size="10" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">분리 간격</text>
+
+          <rect x="406" y="66" width="94" height="42" rx="8" fill="#ECFDF5" />
+          <text x="453" y="83" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">창안애 스냅판</text>
+          <text x="453" y="98" text-anchor="middle" font-size="10" fill="#15803D" font-family="Pretendard, Malgun Gothic, sans-serif">딸깍 직결(0원)</text>
+
+          <rect x="300" y="191" width="108" height="58" rx="8" fill="#FFFFFF" fill-opacity="0.95" stroke="#DCFCE7" stroke-width="1" />
+          <text x="354" y="208" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">바깥쪽 암막커튼</text>
+          <text x="354" y="224" text-anchor="middle" font-size="10.5" fill="#15803D" font-family="Pretendard, Malgun Gothic, sans-serif">(롱브라켓 3개)</text>
+          <text x="354" y="240" text-anchor="middle" font-size="10" fill="#64748B" font-family="Pretendard, Malgun Gothic, sans-serif">뒤 주름 ~7.5cm</text>
+
+          <rect x="108" y="346" width="388" height="24" rx="12" fill="#F3F4F6" />
+          <text x="302" y="362" text-anchor="middle" font-size="10.6" font-weight="700" fill="#374151" font-family="Pretendard, Malgun Gothic, sans-serif">※ 영화 볼 땐 커튼을 좌우로 활짝 열고 안쪽 빔스크린만 내려서 시청 (간섭 0%!)</text>
+
+          <!-- RIGHT: FRONT 6-CLAMP LAYOUT -->
+          <text x="530" y="30" font-size="14" font-weight="800" fill="#111827" font-family="Pretendard, Malgun Gothic, sans-serif">B. 정면 6개 분리 배치도 (중앙만 5~8cm 어긋남)</text>
+          <text x="785" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569" font-family="Pretendard, Malgun Gothic, sans-serif">노출 PVC 창틀 상단 턱 (폭 180cm · 6개 합계 18cm뿐)</text>
+
+          <rect x="620" y="106" width="330" height="184" rx="6" fill="#EBF2FC" stroke="#93C5FD" stroke-width="2" />
+          <rect x="616" y="94" width="338" height="16" rx="4" fill="#CBD5E1" />
+
+          <!-- Overhang Roll Screen -->
+          <rect x="596" y="124" width="378" height="14" rx="5" fill="#2563EB" opacity="0.22" stroke="#2563EB" stroke-width="1.6" />
+          <rect x="596" y="138" width="378" height="138" rx="4" fill="#FFFFFF" fill-opacity="0.93" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5 4" />
+          <rect x="598" y="143" width="22" height="128" fill="#DBEAFE" fill-opacity="0.6" />
+          <rect x="950" y="143" width="22" height="128" fill="#DBEAFE" fill-opacity="0.6" />
+          <rect x="650" y="150" width="270" height="22" rx="11" fill="#DBEAFE" />
+          <text x="785" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">창틀보다 양옆 몇 cm 큰 롤스크린도 OK!</text>
+          <text x="785" y="206" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">안쪽 롤 빔스크린 · 3점 지지</text>
+          <text x="785" y="224" text-anchor="middle" font-size="10.8" fill="#2563EB" font-family="Pretendard, Malgun Gothic, sans-serif">좌(짧은①) · 중앙(짧은②) · 우(짧은③)</text>
+          <text x="785" y="242" text-anchor="middle" font-size="10" fill="#64748B" font-family="Pretendard, Malgun Gothic, sans-serif">상단 레일/클립 이동식이면 180cm 창틀 안쪽 고정</text>
+
+          <!-- 6 Clamps -->
+          <rect x="622" y="76" width="18" height="44" rx="4" fill="#14532D" />
+          <text x="631" y="69" text-anchor="middle" font-size="9.8" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">긴①</text>
+          <rect x="652" y="82" width="18" height="32" rx="4" fill="#2563EB" />
+          <text x="661" y="74" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">짧은①</text>
+
+          <rect x="758" y="76" width="18" height="44" rx="4" fill="#14532D" />
+          <text x="758" y="69" text-anchor="middle" font-size="9.8" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">긴②(커튼)</text>
+          <rect x="796" y="82" width="18" height="32" rx="4" fill="#2563EB" />
+          <text x="814" y="74" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">짧은②(빔)</text>
+          <text x="786" y="92" text-anchor="middle" font-size="8.8" font-weight="800" fill="#64748B" font-family="Pretendard, Malgun Gothic, sans-serif">↔</text>
+
+          <rect x="900" y="82" width="18" height="32" rx="4" fill="#2563EB" />
+          <text x="909" y="74" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">짧은③</text>
+          <rect x="930" y="76" width="18" height="44" rx="4" fill="#14532D" />
+          <text x="939" y="69" text-anchor="middle" font-size="9.8" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">긴③</text>
+
+          <!-- 220cm Rod -->
+          <rect x="542" y="114" width="246" height="9" rx="4.5" fill="#111827" />
+          <rect x="768" y="115" width="260" height="7" rx="3.5" fill="#374151" />
+          <rect x="532" y="112" width="13" height="13" rx="3" fill="#0F172A" />
+          <rect x="1025" y="112" width="13" height="13" rx="3" fill="#0F172A" />
+
+          <!-- Open curtain parking -->
+          <rect x="544" y="128" width="46" height="162" rx="6" fill="#14532D" opacity="0.22" />
+          <rect x="980" y="128" width="46" height="162" rx="6" fill="#14532D" opacity="0.22" />
+          <text x="567" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">커튼</text>
+          <text x="567" y="220" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">좌측</text>
+          <text x="1003" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">커튼</text>
+          <text x="1003" y="220" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">우측</text>
+
+          <line x1="538" y1="306" x2="1032" y2="306" stroke="#111827" stroke-width="1.4" />
+          <text x="785" y="324" text-anchor="middle" font-size="11" font-weight="800" fill="#111827" font-family="Pretendard, Malgun Gothic, sans-serif">앞 커튼봉 08자 220cm (2단 이음매 1곳이 중앙 '긴②' 바로 아래 지지!)</text>
+
+          <rect x="536" y="343" width="242" height="24" rx="12" fill="#DBEAFE" />
+          <text x="657" y="359" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8" font-family="Pretendard, Malgun Gothic, sans-serif">■ 짧은 3개 = 롤 빔스크린 (하중 분산)</text>
+          <rect x="788" y="343" width="250" height="24" rx="12" fill="#DCFCE7" />
+          <text x="913" y="359" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D" font-family="Pretendard, Malgun Gothic, sans-serif">■ 긴 3개 = 커튼봉 (중앙 처짐 0%)</text>
+        </svg>
+      </div>
+
+      <!-- 3 Real Hardware Photos -->
+      <div class="photo-grid-3">
+        <div class="photo-card">
+          <div class="photo-frame cover">
+            <img src="./assets/moving/curtain-guide/noelian_long_black.jpg" alt="노엘리안 블랙 노피스슬림 및 12cm 롱브라켓" />
+          </div>
+          <div class="photo-cap-title">① 노엘리안 블랙 + 12cm 롱브라켓</div>
+          <div class="photo-cap-sub">육각렌치 2볼트로 창틀에 압착 고정. 짧은 3개는 빔스크린, 롱 3개는 커튼봉 전용입니다.</div>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/moving/curtain-guide/changane_snap_click.jpg" alt="창안애 기본 동봉 금속 스냅판 및 블랙 스냅 봉걸이" />
+          </div>
+          <div class="photo-cap-title">② 창안애 스냅판 '딸깍' 직결 (0원)</div>
+          <div class="photo-cap-sub">창안애 박스에 기본 동봉된 금속 스냅판을 롱브라켓 앞끝에 끼우고 블랙 봉걸이를 딸깍 체결합니다.</div>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame cover">
+            <img src="./assets/moving/curtain-guide/noelian_roller_dual.jpg" alt="노엘리안 안쪽 롤스크린 및 바깥쪽 커튼 2중 설치 실물" />
+          </div>
+          <div class="photo-cap-title">③ 실제 2중 설치 완성 모습</div>
+          <div class="photo-cap-sub">안쪽에 롤 빔스크린, 바깥쪽 롱브라켓에 커튼봉이 나란히 분리 설치됩니다.</div>
+        </div>
+      </div>
+
+      <!-- 5 Ordered Steps -->
+      <div class="checklist">
+        <label class="check-item" data-id="s2-1">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">2-1. 롱브라켓(12cm) 3개 미리 조립</span></div>
+            <p class="check-detail">노피스슬림 블랙 3개 위에 12cm 롱브라켓 블랙 3개를 동봉 볼트로 먼저 결합합니다. (나머지 짧은 노피스 3개는 그대로 유지)</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s2-2">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">2-2. 창틀 180cm에 6개 분리 압착 고정</span></div>
+            <p class="check-detail">좌(<code>긴① · 짧은①</code>), 중앙(<code>긴② · 짧은②</code> <strong>5~8cm 어긋남</strong>), 우(<code>짧은③ · 긴③</code>) 위치에 육각렌치 2볼트를 균등하게 조여 고정합니다.</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s2-3">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">2-3. 창안애 스냅판 장착 &amp; 블랙 봉걸이 '딸깍' 결합</span></div>
+            <p class="check-detail"><code>긴①·②·③</code> 앞끝에 창안애 기본 동봉 금속 스냅판 3개를 끼우고, 블랙 스냅 봉걸이 3개를 딸깍 소리가 날 때까지 밀어 넣습니다.</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s2-4">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">2-4. 08자 2단봉 220cm 맞춤 → 전기테이프 1바퀴 → 아일렛 2장 좌·우 분리 장착</span></div>
+            <p class="check-detail">봉을 <strong>220cm</strong>(창문 양옆 +20cm 빛샘 차단)로 늘리고 중앙 이음매 단차에 <strong>검정 전기테이프 1바퀴</strong>를 감습니다. 리앤룸 커튼 2장을 <strong>중앙 <code>긴②</code> 왼쪽 1장 · 오른쪽 1장</strong>으로 나눠 끼운 뒤 봉걸이에 얹고 양끝 마개를 닫습니다.</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s2-5">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">2-5. 안쪽 짧은 노피스 3개에 롤 빔스크린 거치 &amp; 개폐 확인</span></div>
+            <p class="check-detail"><code>짧은①·②·③</code>에 빔스크린 상단 클립 3개를 끼우고 내렸다 올려 수평을 확인합니다. <em>(커튼 닫을 때 아일렛 뒷주름 ~7.5cm가 케이스에 살짝 스칠 수 있으며, 영화 볼 때 커튼을 양옆으로 열면 간섭 0%입니다.)</em></p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 3: Bed Half Window 150cm -->
+    <section class="surface" id="step-3">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge green">STEP 3 · 침대 반창문 (150cm)</span>
+          <h2>짧은 노피스 2개 + 06자 2단봉 간단 설치</h2>
+          <p class="step-desc">빔스크린이 없고 폭도 150cm로 가벼워, 남은 짧은 노피스 2개와 창안애 06자 봉으로 10분 만에 끝납니다.</p>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <label class="check-item" data-id="s3-1">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">3-1. 남은 짧은 노피스슬림 블랙 2개 좌·우 고정</span></div>
+            <p class="check-detail">침대 반창문(150cm) 좌·우 창틀 상단 턱 양끝에서 약 5cm 안쪽에 육각렌치로 단단히 압착 고정합니다.</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s3-2">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">3-2. 창안애 금속 스냅판 2개 + 블랙 봉걸이 2개 '딸깍' 결합</span></div>
+            <p class="check-detail">06자 봉에 함께 온 스냅판·블랙 봉걸이 2개를 짧은 노피스 본체 앞단에 바로 끼웁니다.</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s3-3">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">3-3. 06자 2단봉 165~175cm 장착 &amp; 포에버 반창숏 2장 걸기</span></div>
+            <p class="check-detail">봉 이음매에 검정 전기테이프 1바퀴를 감고, 포에버 양면 반창숏 2장(아일렛)을 끼워 좌우로 부드럽게 열리는지 확인합니다.</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 4: Small Room Doorframe 75cm -->
+    <section class="surface" id="step-4">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge amber">STEP 4 · 작은방 문틀 (75cm)</span>
+          <h2>제이라이프 지지대 + 타이탄 32mm 압축봉 설치</h2>
+          <p class="step-desc">32mm 굵은 봉에 아일렛 커튼을 매끄럽게 쓰는 핵심은 <strong>① 한쪽 고무발 분리</strong>와 <strong>② 길이조절 버튼 아래 방향</strong> 2가지입니다.</p>
+        </div>
+      </div>
+
+      <div class="photo-grid-2">
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/moving/curtain-guide/jlife_5cm_support.jpg" alt="제이라이프 투명 추락방지 지지대 5cm 평판 선반 실물" />
+          </div>
+          <div class="photo-cap-title">① 제이라이프 5cm 평판 선반 (벽지 부착 금지)</div>
+          <div class="photo-cap-sub">7×7cm 패드의 5cm 평판 선반이 타이탄 50mm 고무발을 아래서 통째로 받칩니다. 반드시 매끄러운 문틀 안쪽 평면에 붙이세요.</div>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/moving/curtain-guide/titan_32mm_detach.jpg" alt="타이탄 32mm 압축봉 50mm 고무발 탈착 및 길이조절 버튼 아래 설치" />
+          </div>
+          <div class="photo-cap-title">② 타이탄 50mm 고무발 분리 &amp; 핀 버튼 아래 방향</div>
+          <div class="photo-cap-sub">한쪽 고무발을 빼서 아일렛(40mm)을 끼운 뒤 재결합하고, 설치 시 <strong>길이조절 핀 버튼이 반드시 아래</strong>를 향하게 돌립니다.</div>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <label class="check-item" data-id="s4-1">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">4-1. 매끄러운 문틀 안쪽 평면에 제이라이프 지지대 2P 부착</span></div>
+            <p class="check-detail">문틀 안쪽 좌·우 먼지를 닦고 수평을 맞춰 투명 지지대 2개를 꾹 눌러 부착합니다. <strong>(⚠️ 벽지·요철면 부착 시 떨어짐 → 반드시 문틀 프레임 평면 부착!)</strong></p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s4-2">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">4-2. 타이탄 50mm 고무발 1쪽 분리 → 아일렛 1장 꿰기 → 재결합</span></div>
+            <p class="check-detail">타이탄 32mm 압축봉의 한쪽 원형 고무발(50mm)을 돌려 빼고, 포에버 양면 아일렛 커튼 1장을 끝까지 꿴 뒤 고무발을 다시 결합합니다.</p>
+          </div>
+        </label>
+
+        <label class="check-item" data-id="s4-3">
+          <input type="checkbox" />
+          <div class="check-body">
+            <div class="check-top"><span class="check-title">4-3. +5cm(약 80cm) 맞춤 &amp; 핀 버튼 '아래쪽' 향하게 압착 고정</span></div>
+            <p class="check-detail">문틀 실측(75cm)보다 <strong>+5cm 길게</strong> 조절해 제이라이프 선반 위에 올려 밀어 넣고 미세조절 너트를 조입니다. <strong>⚠️ 길이조절 핀 버튼이 반드시 아래쪽을 향해야</strong> 아일렛 링이 걸리지 않고 부드럽게 미끄러집니다.</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <a class="back-link" href="./index.html#interior">← 이사 플랜 인벤토리로 돌아가기</a>
+      <span>체크 상태는 현재 브라우저에 자동 저장됩니다.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'zzee_curtain_install_guide_v1';
+      const items = Array.from(document.querySelectorAll('.check-item[data-id]'));
+      const fillEl = document.getElementById('progressFill');
+      const labelEl = document.getElementById('progressLabel');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function render() {
+        const state = loadState();
+        let doneCount = 0;
+        items.forEach((item) => {
+          const id = item.getAttribute('data-id');
+          const cb = item.querySelector('input[type="checkbox"]');
+          const checked = Boolean(state[id]);
+          cb.checked = checked;
+          item.classList.toggle('done', checked);
+          if (checked) doneCount += 1;
+        });
+        const total = items.length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        fillEl.style.width = pct + '%';
+        labelEl.textContent = doneCount + ' / ' + total + ' 완료';
+      }
+
+      items.forEach((item) => {
+        const id = item.getAttribute('data-id');
+        const cb = item.querySelector('input[type="checkbox"]');
+        cb.addEventListener('change', () => {
+          const state = loadState();
+          state[id] = cb.checked;
+          saveState(state);
+          render();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        saveState({});
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
