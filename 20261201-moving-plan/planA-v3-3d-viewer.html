@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>플랜 A v3 · Archviz 1:1 3D 샌드박스 (현관·3D 프린터실·온라인 집들이)</title>
+<title>플랜 A v3 · Archviz 1:1 3D 샌드박스 (현관·거실·작은방·3D 프린터실)</title>
 <style>
   :root {
     --canvas: #f5f4f0;
@@ -49,17 +49,11 @@
     height: 100%;
     background: var(--canvas);
   }
-  body.sidebar-collapsed .app,
-  body.guest-mode .app,
-  body.party-minimal .app { grid-template-columns: 1fr; }
-  body.sidebar-collapsed .sidebar,
-  body.guest-mode .sidebar,
-  body.party-minimal .sidebar { display: none !important; }
+  body.sidebar-collapsed .app { grid-template-columns: 1fr; }
+  body.sidebar-collapsed .sidebar { display: none !important; }
   @media (max-width: 1040px) {
     .app { grid-template-columns: 1fr; grid-template-rows: 1fr 350px; }
-    body.sidebar-collapsed .app,
-    body.guest-mode .app,
-    body.party-minimal .app { grid-template-rows: 1fr; }
+    body.sidebar-collapsed .app { grid-template-rows: 1fr; }
   }
 
   .stage {
@@ -111,92 +105,6 @@
   .mobo-meta a { color: var(--forest); font-weight: 700; text-decoration: none; }
   .mobo-meta a:hover { text-decoration: underline; }
 
-  /* Online Housewarming (온라인 집들이) UI — Borderless surface-and-spacing design */
-  .party-launch-btn {
-    pointer-events: auto; border: none; border-radius: 999px; padding: 8px 15px;
-    font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
-    background: var(--forest); color: #ffffff; display: inline-flex; align-items: center; gap: 6px;
-    box-shadow: 0 8px 22px rgba(27, 67, 50, 0.28); transition: transform 0.14s ease, background 0.14s ease; white-space: nowrap;
-  }
-  .party-launch-btn:hover { background: var(--forest-mid); transform: translateY(-1px); }
-  .party-launch-btn.active { background: #0f766e; }
-  .party-invite-quick {
-    pointer-events: auto; border: none; border-radius: 999px; padding: 8px 13px;
-    font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    background: var(--surface-glass); backdrop-filter: blur(14px); color: var(--forest);
-    box-shadow: 0 6px 18px rgba(24, 24, 27, 0.10); white-space: nowrap; display: none;
-  }
-  .party-invite-quick:hover { background: var(--forest-bg); }
-  .party-hud-bar {
-    position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 16;
-    display: none; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; max-width: calc(100% - 24px);
-  }
-  .party-hud-bar.active { display: flex; }
-  .party-walk-row {
-    pointer-events: auto; display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 7px;
-    background: var(--surface-glass); backdrop-filter: blur(16px); border-radius: 999px; padding: 6px 11px;
-    box-shadow: 0 12px 32px rgba(24, 24, 27, 0.14); max-width: 100%; overflow-x: auto;
-  }
-  /* 360-degree Circular Virtual Joystick */
-  .party-joy {
-    width: 42px; height: 42px; border-radius: 999px; background: var(--canvas);
-    position: relative; flex-shrink: 0; touch-action: none; cursor: grab; user-select: none;
-    box-shadow: inset 0 1px 4px rgba(24, 24, 27, 0.12);
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .party-joy:active { cursor: grabbing; }
-  .party-joy-knob {
-    width: 20px; height: 20px; border-radius: 999px; background: var(--forest);
-    box-shadow: 0 3px 8px rgba(27, 67, 50, 0.34); pointer-events: none;
-    transition: transform 0.06s linear;
-  }
-  .party-joy.idle .party-joy-knob { transition: transform 0.14s ease-out; }
-  .party-sit-btn {
-    border: none; border-radius: 999px; padding: 7px 12px; font-family: inherit; font-size: 11.5px; font-weight: 800;
-    background: var(--canvas); color: var(--ink-muted); cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  }
-  .party-sit-btn.ready { background: var(--walnut); color: #ffffff; }
-  .party-sit-btn:disabled { opacity: 0.92; cursor: default; }
-  .party-emote-btn {
-    width: 30px; height: 30px; border: none; border-radius: 999px; background: var(--canvas); flex-shrink: 0;
-    font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  }
-  .party-emote-btn:hover { background: var(--surface-subtle); transform: scale(1.1); }
-  .party-chat-input {
-    border: 1.5px solid #8a8a94; border-radius: 999px; padding: 6px 12px; font-family: inherit;
-    font-size: 11.5px; font-weight: 600; color: var(--ink); background: #ffffff; width: 164px; outline: none; flex-shrink: 1; min-width: 110px;
-  }
-  .party-chat-input:focus { border-color: var(--forest); }
-  .party-chat-send {
-    border: none; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 11.5px; font-weight: 800;
-    background: var(--forest); color: #ffffff; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  }
-  /* Minimal Housewarming & Guest Top Overlay (ONLY 2 slim bars at top + 1 slim bar at bottom!) */
-  .party-minimal-top {
-    position: absolute; left: 16px; right: 16px; top: 14px; z-index: 16;
-    display: none; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; flex-wrap: wrap;
-  }
-  body.guest-mode .party-minimal-top,
-  body.party-minimal .party-minimal-top { display: flex; }
-  .party-top-cluster {
-    pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    background: var(--surface-glass); backdrop-filter: blur(16px); border-radius: 999px; padding: 5px 7px;
-    box-shadow: 0 8px 24px rgba(24, 24, 27, 0.10);
-  }
-  .p-pill-btn {
-    border: none; border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 11.5px; font-weight: 800;
-    background: transparent; color: var(--ink-muted); cursor: pointer; white-space: nowrap; transition: background 0.14s ease, color 0.14s ease;
-  }
-  .p-pill-btn:hover { background: var(--surface-subtle); color: var(--ink); }
-  .p-pill-btn.active { background: var(--ink); color: #ffffff; }
-  .p-pill-btn.primary { background: var(--forest); color: #ffffff; }
-  .p-pill-btn.primary:hover { background: var(--forest-mid); }
-  .p-pill-btn.subtle { background: var(--canvas); color: var(--ink); }
-  .p-pill-btn.subtle:hover { background: var(--surface-subtle); }
-  .party-status-badge {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
-    background: var(--forest); color: #ffffff; font-size: 12px; font-weight: 800; white-space: nowrap;
-  }
   .sidebar-toggle-btn {
     pointer-events: auto; border: none; border-radius: 999px; padding: 7px 12px;
     font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
@@ -204,72 +112,6 @@
     box-shadow: 0 6px 18px rgba(24, 24, 27, 0.08); white-space: nowrap;
   }
   .sidebar-toggle-btn:hover { background: var(--surface-subtle); }
-  .party-avatar-tag {
-    position: absolute; transform: translate(-50%, -100%); pointer-events: none;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; transition: opacity 0.14s ease;
-  }
-  .party-bubble {
-    background: rgba(255, 255, 255, 0.96); color: var(--ink); padding: 5px 11px; border-radius: 14px;
-    font-size: 11.5px; font-weight: 700; box-shadow: 0 6px 18px rgba(24, 24, 27, 0.16);
-    max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .party-name-pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-    background: rgba(24, 24, 27, 0.86); color: #ffffff; font-size: 10.5px; font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); white-space: nowrap;
-  }
-  .party-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
-  .party-dot.male { background: #14b8a6; }
-  .party-dot.female { background: #fb7185; }
-  .party-member-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .party-member-chip {
-    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
-    background: var(--canvas); color: var(--ink); font-size: 11px; font-weight: 700;
-  }
-  .party-room-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
-
-  .party-modal {
-    position: fixed; inset: 0; z-index: 120; background: rgba(20, 22, 20, 0.56); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; padding: 20px;
-  }
-  .party-modal.open { display: flex; }
-  .party-card {
-    width: 100%; max-width: 440px; background: var(--surface); border-radius: 22px; padding: 24px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24); display: flex; flex-direction: column; gap: 18px;
-  }
-  .party-card-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .party-card-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
-  .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .gender-opt {
-    border: none; border-radius: 16px; padding: 16px 12px; background: var(--canvas); cursor: pointer;
-    font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px;
-    transition: background 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
-  }
-  .gender-opt:hover { background: var(--surface-subtle); transform: translateY(-1px); }
-  .gender-opt.active.male { background: #e6f4f1; box-shadow: inset 0 0 0 2px #0f766e; }
-  .gender-opt.active.female { background: #fdf0ed; box-shadow: inset 0 0 0 2px #c2410c; }
-  .gender-opt-name { font-size: 14px; font-weight: 800; color: var(--ink); }
-  .gender-opt-sub { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
-  .party-input-label { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 6px; display: block; }
-  .party-text-input {
-    width: 100%; border: 1.5px solid #8a8a94; border-radius: 12px; padding: 10px 13px;
-    font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: #ffffff; outline: none;
-  }
-  .party-text-input:focus { border-color: var(--forest); }
-  .party-room-code-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: var(--canvas); border-radius: 12px; padding: 9px 12px; font-size: 11.5px; color: var(--ink-muted);
-  }
-  .party-room-code-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; }
-
-  /* Guest Privacy Mode (?party=CODE) & Fullscreen Housewarming Minimal UI: hide ALL admin/architectural chrome! */
-  body.guest-mode .host-only { display: none !important; }
-  body.guest-mode .hud-top,
-  body.guest-mode .hud-bottom,
-  body.party-minimal .hud-top,
-  body.party-minimal .hud-bottom { display: none !important; }
-  body.party-active .human-strip { display: none !important; }
-  body.party-active .hint-pill { display: none !important; }
 
   .mode-bar {
     pointer-events: auto; display: inline-flex; align-items: center; gap: 4px;
@@ -474,28 +316,26 @@
     <div class="overlay-layer" id="overlayLayer"></div>
     <div class="hover-tip" id="hoverTip"></div>
 
-    <!-- Top Floating HUD (Host Architectural View — 100% hidden for Guests & Minimal Housewarming!) -->
+    <!-- Top Floating HUD -->
     <div class="hud-top">
       <div class="hud-row">
         <div class="hud-card">
           <div class="brand-title">
             <span id="brandTitleText">플랜 A v3 · 1:1 3D 뷰어</span>
-            <span class="pill ok host-only" id="hudStatusPill">충돌 0 · PASS</span>
-            <a class="nav-pill host-only" href="./index.html#moving">← 이사 · 인테리어</a>
-            <a class="nav-pill accent host-only" href="./real-floorplan-layout.html?preset=planA">2D 평면도 ↗</a>
+            <span class="pill ok" id="hudStatusPill">충돌 0 · PASS</span>
+            <a class="nav-pill" href="./index.html#moving">← 이사 · 인테리어</a>
+            <a class="nav-pill accent" href="./real-floorplan-layout.html?preset=planA">2D 평면도 ↗</a>
           </div>
-          <div class="brand-sub" id="brandSubText">현관·거실·작은방·3D 프린터실 통합 · 온라인 집들이 지원</div>
+          <div class="brand-sub" id="brandSubText">현관·거실·작은방·3D 프린터실 통합 · 167cm 실루엣 · 19종 개폐</div>
         </div>
 
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button class="party-launch-btn" id="btnPartyLaunch" onclick="openPartyModal()">🎉 온라인 집들이</button>
-          <button class="party-invite-quick" id="btnPartyInviteQuick" onclick="copyPartyInviteLink()">초대 링크 복사</button>
-          <button class="sidebar-toggle-btn host-only" id="btnToggleSidebar" onclick="toggleHostSidebar()">패널 접기</button>
+          <button class="sidebar-toggle-btn" id="btnToggleSidebar" onclick="toggleHostSidebar()">패널 접기</button>
           <div class="mode-bar" role="group" aria-label="작업 모드">
             <button class="mode-btn active" id="mode-view" onclick="setToolMode('view')">둘러보기</button>
-            <button class="mode-btn m-move host-only" id="mode-move" onclick="setToolMode('move')">가구 옮기기</button>
+            <button class="mode-btn m-move" id="mode-move" onclick="setToolMode('move')">가구 옮기기</button>
             <button class="mode-btn m-open" id="mode-open" onclick="setToolMode('open')">문·서랍 열기</button>
-            <button class="mode-btn m-measure host-only" id="mode-measure" onclick="setToolMode('measure')">2점 줄자</button>
+            <button class="mode-btn m-measure" id="mode-measure" onclick="setToolMode('measure')">2점 줄자</button>
           </div>
         </div>
       </div>
@@ -532,99 +372,32 @@
       </div>
     </div>
 
-    <!-- Ultra-Minimal Housewarming & Guest Top Overlay (ONLY 3 essentials on screen!) -->
-    <div class="party-minimal-top" id="partyMinimalTop">
-      <div class="party-top-cluster">
-        <span class="party-status-badge" id="partyMinStatus">🎉 온라인 집들이</span>
-        <button class="p-pill-btn subtle" id="btnMinInvite" onclick="copyPartyInviteLink()">초대 링크 복사</button>
-        <button class="p-pill-btn" id="btnMinCharAction" onclick="openPartyCharChange()">캐릭터 변경</button>
-        <button class="p-pill-btn host-only" id="btnMinAdminBack" onclick="exitMinimalToHost()">관리 도구</button>
-      </div>
-
-      <div class="party-top-cluster" id="partyRoomBar" role="group" aria-label="방 이동">
-        <button class="p-pill-btn active" data-proom="entry" onclick="goPartyRoom('entry')">현관</button>
-        <button class="p-pill-btn" data-proom="living" onclick="goPartyRoom('living')">거실</button>
-        <button class="p-pill-btn" data-proom="small" onclick="goPartyRoom('small')">작은방</button>
-        <button class="p-pill-btn" data-proom="printer" onclick="goPartyRoom('printer')">3D 프린터실</button>
-      </div>
-    </div>
-
-    <!-- Online Housewarming Floating Walk Controls (Bottom Center Slim Bar) -->
-    <div class="party-hud-bar" id="partyHudBar">
-      <div class="party-walk-row">
-        <div class="party-joy idle" id="partyJoystick" title="드래그해 360° 이동" aria-label="가상 조이스틱">
-          <div class="party-joy-knob" id="partyJoyKnob"></div>
-        </div>
-        <button class="party-sit-btn" id="btnPartySit" onclick="togglePartySit()" disabled>바닥 클릭해 이동</button>
-        <button class="party-emote-btn" onclick="sendPartyEmote('👋')" title="손 흔들기">👋</button>
-        <button class="party-emote-btn" onclick="sendPartyEmote('✨')" title="감탄">✨</button>
-        <button class="party-emote-btn" onclick="sendPartyEmote('🛋️')" title="편안함">🛋️</button>
-        <button class="party-emote-btn" onclick="sendPartyEmote('🔥')" title="멋짐">🔥</button>
-        <input class="party-chat-input" id="partyChatInput" type="text" maxlength="40" placeholder="말풍선 한 줄 입력..." />
-        <button class="party-chat-send" onclick="submitPartyChat()">말하기</button>
-      </div>
-    </div>
-
     <!-- Bottom Controls -->
     <div class="hud-bottom">
       <div class="tool-bar">
-        <button class="t-btn on host-only" id="btnDims" onclick="toggleDimensions()">치수선 ON</button>
+        <button class="t-btn on" id="btnDims" onclick="toggleDimensions()">치수선 ON</button>
         <button class="t-btn" id="btnAllOpen" onclick="toggleAllInteractables()">문·서랍 일괄열기</button>
         <button class="t-btn warm" id="btnLight" onclick="toggleEvening()">조명: 주간</button>
         <button class="t-btn warm" id="btnWallLow" onclick="toggleWallCutaway()">벽 낮추기</button>
         <button class="t-btn" id="btnWalls" onclick="cycleWallMode()">벽체: 자동컷</button>
-        <button class="t-btn host-only" id="btnUndo" onclick="undoLayout()" disabled>실행취소</button>
-        <button class="t-btn host-only" id="btnSave" onclick="saveLayout()">배치 저장</button>
-        <button class="t-btn host-only" id="btnReset" onclick="resetLayout()">v3 초기화</button>
+        <button class="t-btn" id="btnUndo" onclick="undoLayout()" disabled>실행취소</button>
+        <button class="t-btn" id="btnSave" onclick="saveLayout()">배치 저장</button>
+        <button class="t-btn" id="btnReset" onclick="resetLayout()">v3 초기화</button>
       </div>
-      <div class="hint-pill" id="hintPill">좌드래그 회전 · 문/창문/서랍 클릭=개폐 · 🎉 온라인 집들이로 남/여 실루엣 함께 구경</div>
+      <div class="hint-pill" id="hintPill">좌드래그 회전 · 문/창문/서랍 클릭=개폐 · W=벽 낮추기 · P=셰이더 전환 · [가구 옮기기] 드래그/R회전</div>
     </div>
   </div>
 
   <!-- RIGHT BORDERLESS SIDEBAR -->
   <aside class="sidebar">
     <div class="side-tabs" role="tablist">
-      <button class="stab active" id="tab-inspect" onclick="switchSideTab('inspect')">공간·집들이</button>
+      <button class="stab active" id="tab-inspect" onclick="switchSideTab('inspect')">가구·이동</button>
       <button class="stab" id="tab-doors" onclick="switchSideTab('doors')">문·서랍</button>
-      <button class="stab host-only" id="tab-audit" onclick="switchSideTab('audit')">충돌·여유</button>
-      <button class="stab host-only" id="tab-tools" onclick="switchSideTab('tools')">줄자·GLB</button>
+      <button class="stab" id="tab-audit" onclick="switchSideTab('audit')">충돌·여유</button>
+      <button class="stab" id="tab-tools" onclick="switchSideTab('tools')">줄자·GLB</button>
     </div>
 
     <div id="pane-inspect" style="display:flex;flex-direction:column;gap:14px;">
-      <!-- Online Housewarming Card -->
-      <div class="panel" id="housewarmingPanel">
-        <div class="panel-head" style="margin-bottom:8px;">
-          <h2 class="panel-title">🎉 온라인 집들이 (함께 구경)</h2>
-          <span class="pill forest" id="partyCountPill">대기 중</span>
-        </div>
-        <div id="partyIdleBox">
-          <div style="font-size:12px;color:var(--ink-muted);line-height:1.5;margin-bottom:10px;">
-            남자·여자 실루엣을 골라 현관부터 직접 걸어 다니고, 초대 링크를 공유하면 지인들과 실시간으로 집 안을 함께 구경할 수 있어요.
-          </div>
-          <div class="btn-row">
-            <button class="mini-btn forest" onclick="openPartyModal()">캐릭터 고르고 입장</button>
-            <button class="mini-btn" onclick="copyPartyInviteLink()">초대 링크 복사</button>
-          </div>
-        </div>
-        <div id="partyActiveBox" style="display:none;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-muted);">
-            <span>방 코드 <strong id="partyRoomLabel" style="color:var(--ink);">—</strong></span>
-            <span id="partyNetBadge" style="font-weight:700;color:var(--forest);">동기화 준비 중</span>
-          </div>
-          <div class="party-member-list" id="partyMemberList"></div>
-          <div class="party-room-pills">
-            <button class="mini-btn" onclick="teleportParty('entry')">현관</button>
-            <button class="mini-btn" onclick="teleportParty('living')">거실</button>
-            <button class="mini-btn" onclick="teleportParty('small')">작은방</button>
-            <button class="mini-btn" onclick="teleportParty('printer')">프린터실</button>
-          </div>
-          <div class="btn-row" style="margin-top:8px;">
-            <button class="mini-btn forest" onclick="copyPartyInviteLink()">초대 링크 복사</button>
-            <button class="mini-btn" onclick="leaveParty()">집들이 나가기</button>
-          </div>
-        </div>
-      </div>
-
       <!-- Practical Room Interactions ONLY (Color swatches permanently removed!) -->
       <div class="panel" id="roomActionPanel">
         <div class="panel-head" style="margin-bottom:10px;">
@@ -672,7 +445,7 @@
             3D 화면에서 가구를 클릭하거나 아래 목록을 선택하세요. <strong>[가구 옮기기]</strong> 모드에서 바닥 드래그(10mm 스냅 · Shift 1mm) 및 <strong>R(90°) / Q·E(15°)</strong> 회전이 가능합니다.
           </div>
         </div>
-        <div class="move-controls host-only" id="moveControls" style="display:none;">
+        <div class="move-controls" id="moveControls" style="display:none;">
           <div class="btn-row">
             <button class="mini-btn primary" onclick="setToolMode('move')">드래그 이동 모드</button>
             <button class="mini-btn" onclick="rotateSelected(-15)">↺ -15° (Q)</button>
@@ -688,7 +461,7 @@
         </div>
       </div>
 
-      <div class="panel host-only">
+      <div class="panel">
         <div class="panel-head">
           <h2 class="panel-title">사람 실루엣 · 전 가구 넣기/빼기 (<span id="visCountBadge">22/23</span>)</h2>
           <button class="pill forest pill-btn" id="btnShowAllFurn" onclick="showAllItems()">전체 표시</button>
@@ -758,53 +531,6 @@
   </aside>
 </div>
 
-<!-- Online Housewarming Character Select Modal (Male / Female + Optional Nickname) -->
-<div class="party-modal" id="partyModal" role="dialog" aria-modal="true" aria-labelledby="partyModalTitle">
-  <div class="party-card">
-    <div>
-      <h2 class="party-card-title" id="partyModalTitle">🎉 온라인 집들이 입장</h2>
-      <p class="party-card-sub">캐릭터를 고르면 현관 신발존에서 바로 입장해 집 안을 함께 걸어 다니며 구경할 수 있어요.</p>
-    </div>
-
-    <div class="gender-grid" role="radiogroup" aria-label="캐릭터 선택">
-      <button type="button" class="gender-opt active male" id="optGenderMale" onclick="selectPartyGender('male')">
-        <svg width="54" height="72" viewBox="0 0 54 72" fill="none" aria-hidden="true">
-          <circle cx="27" cy="13" r="8" fill="#263845"/>
-          <path d="M13 28C13 24.5 16 22 20 22H34C38 22 41 24.5 41 28L39 45H35V66H29V47H25V66H19V45H15L13 28Z" fill="#263845"/>
-          <ellipse cx="27" cy="68" rx="14" ry="2.5" fill="#0f766e" opacity="0.45"/>
-        </svg>
-        <span class="gender-opt-name">남자 실루엣</span>
-        <span class="gender-opt-sub">175cm · 틸 링</span>
-      </button>
-      <button type="button" class="gender-opt female" id="optGenderFemale" onclick="selectPartyGender('female')">
-        <svg width="54" height="72" viewBox="0 0 54 72" fill="none" aria-hidden="true">
-          <path d="M19 13C19 7.5 22.5 4.5 27 4.5C31.5 4.5 35 7.5 35 13C35 16.5 34.5 20 33 21.5H21C19.5 20 19 16.5 19 13Z" fill="#3b303a"/>
-          <circle cx="36.5" cy="16.5" r="3.4" fill="#3b303a"/>
-          <path d="M16 29C16 25.5 18.8 23 22 23H32C35.2 23 38 25.5 38 29L35.5 42L38 49H33.5V66H28.5V49H25.5V66H20.5V49H16L18.5 42L16 29Z" fill="#3b303a"/>
-          <ellipse cx="27" cy="68" rx="14" ry="2.5" fill="#c2410c" opacity="0.45"/>
-        </svg>
-        <span class="gender-opt-name">여자 실루엣</span>
-        <span class="gender-opt-sub">162cm · 코랄 링</span>
-      </button>
-    </div>
-
-    <div>
-      <label class="party-input-label" for="partyNickInput">닉네임 (선택)</label>
-      <input class="party-text-input" id="partyNickInput" type="text" maxlength="12" placeholder="예: 손님 1 (비워두면 자동 이름)" />
-    </div>
-
-    <div class="party-room-code-bar">
-      <span>초대 방 코드 <strong id="partyModalRoomCode">HOME26</strong></span>
-      <button type="button" class="mini-btn" style="flex:0 0 auto;padding:5px 10px;" onclick="copyPartyInviteLink()">링크 복사</button>
-    </div>
-
-    <div class="btn-row">
-      <button type="button" class="mini-btn" onclick="closePartyModal()">둘러보기만</button>
-      <button type="button" class="mini-btn forest" style="flex:1.6;padding:10px;" onclick="confirmJoinParty()">현관으로 입장하기</button>
-    </div>
-  </div>
-</div>
-
 <script src="./vendor/three.min.js"></script>
 <script>
 (function() {
@@ -819,8 +545,6 @@
   const T_INT = 100;
   const STORAGE_KEY = 'planA-v3-exact-3d-layout-v6';
   const initUrlParams = new URLSearchParams(window.location.search);
-  const initPartyCode = (initUrlParams.get('party') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16);
-  const isGuestMode = !!initPartyCode;
   const DEFAULT_STYLE = {
     sofaColor: 'green',
     sofaArm: 'south',
@@ -1646,11 +1370,6 @@
     shoeBlack: new THREE.MeshStandardMaterial({ color: 0x1f2228, roughness: 0.68 }),
     shoeCream: new THREE.MeshStandardMaterial({ color: 0xe6e0d4, roughness: 0.72 }),
     shoeOlive: new THREE.MeshStandardMaterial({ color: 0x4b5842, roughness: 0.80 }),
-    // Online Housewarming Male (175cm Teal-Slate) & Female (162cm Coral-Plum) Silhouette Avatars
-    avatarMaleBody: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#243846'), roughness: 0.72, metalness: 0.05, transparent: true, opacity: 0.93, depthWrite: false, depthTest: true, depthFunc: THREE.LessEqualDepth }), srgbCol('#7ec4d6').getHex(), 2.1, 0.48, 0.0, 'avatar_male_v2'),
-    avatarMaleRing: new THREE.MeshBasicMaterial({ color: 0x0f766e, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }),
-    avatarFemaleBody: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#4a3340'), roughness: 0.72, metalness: 0.05, transparent: true, opacity: 0.93, depthWrite: false, depthTest: true, depthFunc: THREE.LessEqualDepth }), srgbCol('#efa4a7').getHex(), 2.1, 0.50, 0.0, 'avatar_female_v2'),
-    avatarFemaleRing: new THREE.MeshBasicMaterial({ color: 0xc2410c, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }),
   };
 
   // =========================================================================
@@ -4926,7 +4645,7 @@
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('pointerdown', (e) => {
     dragMoved = false; downX = prevX = e.clientX; downY = prevY = e.clientY; setPointerNDC(e);
-    if (toolMode === 'move' && e.button === 0 && !party.active && !isGuestMode) {
+    if (toolMode === 'move' && e.button === 0) {
       const fHits = rayHitsVisible(pickables);
       if (fHits.length > 0 && raycaster.ray.intersectPlane(floorPlane, floorHitPt)) {
         const fid = fHits[0].object.userData.furnId; selectFurniture(fid);
@@ -4942,29 +4661,6 @@
     const rect = setPointerNDC(e);
     if (!pointerState) {
       canvas.classList.remove('pointer', 'move-hover'); hoverTip.style.display = 'none';
-      if (party.active) {
-        const seatHits = rayHitsVisible(pickables);
-        if (seatHits.length > 0) {
-          const fid = seatHits[0].object.userData.furnId;
-          const seatId = fid === 'sofa_baot_2p' ? 'sofa' : (fid === 'chair_duvel' ? 'chair' : (fid === 'desk_sorano_1600' ? 'desk' : null));
-          if (seatId) {
-            const st = PARTY_SEATS.find(s => s.id === seatId);
-            canvas.classList.add('pointer');
-            hoverTip.textContent = `클릭: ${st.label}에 걸어가서 앉기`;
-            hoverTip.style.left = (e.clientX - rect.left) + 'px'; hoverTip.style.top = (e.clientY - rect.top) + 'px'; hoverTip.style.display = 'block';
-            return;
-          }
-        }
-        const iHitsP = rayHitsVisible(interactMeshes);
-        if (iHitsP.length > 0) {
-          const itP = interactById[iHitsP[0].object.userData.interactId];
-          if (itP) { canvas.classList.add('pointer'); hoverTip.textContent = `클릭: ${itP.name} ${itP.open ? '닫기' : '열기'}`; hoverTip.style.left = (e.clientX - rect.left) + 'px'; hoverTip.style.top = (e.clientY - rect.top) + 'px'; hoverTip.style.display = 'block'; return; }
-        }
-        if (raycaster.ray.intersectPlane(floorPlane, floorHitPt) && isPointNearWalkable(floorHitPt.x * 1000, floorHitPt.z * 1000)) {
-          canvas.classList.add('pointer');
-        }
-        return;
-      }
       if (toolMode === 'open' || toolMode === 'view') {
         const hHits = rayHitsVisible(humanPickMeshes);
         if (hHits.length > 0 && hHits[0].object.userData.humanClickId === 'human_stand') {
@@ -5016,26 +4712,6 @@
     if (prevState === 'dragFurn') { autoSaveLayout(); return; }
     if (wasMoved) return;
     setPointerNDC(e);
-    if (party.active) {
-      // 1. Click a seat (Sofa / DYVLINGE / Desk) -> walk over & auto-sit!
-      const pHits = rayHitsVisible(pickables);
-      if (pHits.length > 0) {
-        const fid = pHits[0].object.userData.furnId;
-        const seatId = fid === 'sofa_baot_2p' ? 'sofa' : (fid === 'chair_duvel' ? 'chair' : (fid === 'desk_sorano_1600' ? 'desk' : null));
-        if (seatId) { walkToSeat(seatId); return; }
-      }
-      // 2. Click a door / curtain / lift-up table -> toggle it!
-      const iHitsP = rayHitsVisible(interactMeshes);
-      if (iHitsP.length > 0) {
-        const iid = iHitsP[0].object.userData.interactId;
-        if (iid) { toggleInteractable(iid); return; }
-      }
-      // 3. Click anywhere on the floor or rug -> walk smoothly there!
-      if (raycaster.ray.intersectPlane(floorPlane, floorHitPt)) {
-        walkToFloorPoint(floorHitPt.x * 1000, floorHitPt.z * 1000);
-      }
-      return;
-    }
     if (toolMode === 'measure') { const hits = rayHitsVisible(rayMeshes); if (hits.length > 0) addMeasurePoint(hits[0].point); return; }
     if (toolMode === 'open' || toolMode === 'view') {
       const hHits = rayHitsVisible(humanPickMeshes);
@@ -5097,14 +4773,13 @@
     const f = FURNITURE[selectedFurnId], b = getFurnWorldBox(f), issues = (latestAudit && latestAudit.perFurnIssues[selectedFurnId]) || [];
     document.getElementById('inspZonePill').textContent = f.spec.zone;
     document.getElementById('inspZonePill').className = 'pill ' + (issues.length ? 'err' : 'forest');
-    const cleanName = isGuestMode ? f.spec.name.replace(/\s*\([^)]*만[^)]*\)/g, '').replace(/\s*·\s*[0-9.]+만[^)]*/g, '') : f.spec.name;
     document.getElementById('inspContent').innerHTML = `
-      <div class="insp-name">${cleanName}</div>
+      <div class="insp-name">${f.spec.name}</div>
       <div class="insp-grid">
         <div class="insp-kv"><div class="insp-kv-k">실측 규격</div><div class="insp-kv-v">${f.spec.dims}</div></div>
-        <div class="insp-kv host-only"><div class="insp-kv-k">확정 가격</div><div class="insp-kv-v">${f.spec.price}</div></div>
-        <div class="insp-kv host-only"><div class="insp-kv-k">현재 중심 좌표 (X, Y)</div><div class="insp-kv-v">${f.cx}, ${f.cz} mm</div></div>
-        <div class="insp-kv host-only"><div class="insp-kv-k">회전 각도 · 범위</div><div class="insp-kv-v">${f.rot}° (${b.x0}~${b.x1})</div></div>
+        <div class="insp-kv"><div class="insp-kv-k">확정 가격</div><div class="insp-kv-v">${f.spec.price}</div></div>
+        <div class="insp-kv"><div class="insp-kv-k">현재 중심 좌표 (X, Y)</div><div class="insp-kv-v">${f.cx}, ${f.cz} mm</div></div>
+        <div class="insp-kv"><div class="insp-kv-k">회전 각도 · 범위</div><div class="insp-kv-v">${f.rot}° (${b.x0}~${b.x1})</div></div>
       </div>
       <div class="insp-note ${issues.length ? 'err' : ''}">${issues.length ? '⚠ ' + issues.join(' / ') : f.spec.note}</div>
     `;
@@ -5833,1071 +5508,19 @@
     if (clashTagEl.style.display !== 'none') projectToOverlay(clashPos3, clashTagEl);
     if (measureMid3D && measureTagEl.style.display !== 'none') projectToOverlay(measureMid3D, measureTagEl);
     if (sightEl.style.display !== 'none') projectToOverlay(new THREE.Vector3(2.33, 1.04, 2.33), sightEl);
-    if (typeof updatePartyOverlays === 'function') updatePartyOverlays();
-  }
-  // =========================================================================
-  // 12. ONLINE HOUSEWARMING (온라인 집들이) — MALE/FEMALE SILHOUETTES + SERVERLESS P2P
-  // =========================================================================
-  const partyGroup = new THREE.Group();
-  partyGroup.name = 'Online_Housewarming_Avatars';
-  scene.add(partyGroup);
-
-  const AVATAR_LIMB_GEO = new THREE.CylinderGeometry(0.84, 1.0, 1.0, 10);
-  const AVATAR_RING_GEO = new THREE.RingGeometry(0.21, 0.275, 28);
-  const AVATAR_MALE_TORSO_GEO = new THREE.LatheGeometry([
-    [98, -45], [150, -10], [166, 50], [154, 120], [152, 185], [168, 280],
-    [194, 395], [190, 452], [156, 488], [68, 518], [56, 580], [46, 610]
-  ].map(([r, y]) => new THREE.Vector2(r * MM, y * MM)), 20);
-  const AVATAR_FEMALE_TORSO_GEO = new THREE.LatheGeometry([
-    [90, -45], [154, -8], [164, 48], [140, 115], [122, 185], [136, 275],
-    [154, 370], [150, 435], [126, 470], [56, 502], [46, 560], [40, 590]
-  ].map(([r, y]) => new THREE.Vector2(r * MM, y * MM)), 20);
-
-  const PARTY_SEATS = [
-    { id: 'sofa',  label: '바오트 2P 소파',  x: 3160, z: 1850, yaw: -Math.PI / 2, seatY: 425, recline: -0.18 },
-    { id: 'chair', label: 'IKEA 뒤블링에',   x: 1360, z: 1380, yaw: 1.18,         seatY: 420, recline: -0.22 },
-    { id: 'desk',  label: '소라노 책상',     x: 740,  z: 2480, yaw: 0,            seatY: 455, recline: 0.06  },
-  ];
-  const PARTY_TELEPORTS = {
-    entry:   { label: '현관',      x: 780,  z: -1650, yaw: 0 },
-    living:  { label: '거실',      x: 2050, z: 1120,  yaw: 0.35 },
-    small:   { label: '작은방',    x: 2080, z: -1300, yaw: 1.55 },
-    printer: { label: '3D 프린터실', x: 1740, z: -3560, yaw: Math.PI / 2 },
-  };
-  const PARTY_WALK_ZONES = [
-    { x0: -210, x1: 1120, z0: -1910, z1: 30 },     // Entryway + Kitchen corridor
-    { x0: 165,  x1: 865,  z0: -160,  z1: 210 },    // Main room doorway
-    { x0: 150,  x1: 3590, z0: 150,   z1: 3350 },   // Main room
-    { x0: 980,  x1: 1360, z0: -1860, z1: -1220 },  // Small room doorway
-    { x0: 1300, x1: 3450, z0: -3010, z1: -1130 },  // Small room
-    { x0: 1290, x1: 2940, z0: -3920, z1: -3320 },  // 3D Printer room
-  ];
-  const PARTY_STATIC_BLOCKS = [
-    { x0: -808, x1: 410,  z0: -2000, z1: -1385 },  // Kitchen N cabinet
-    { x0: -808, x1: -230, z0: -1400, z1: -700 },   // Kitchen W cabinet
-    { x0: -808, x1: -100, z0: -700,  z1: 0 },      // Fridge
-    { x0: 860,  x1: 1192, z0: -300,  z1: 20 },     // Kitchen column
-    { x0: 392,  x1: 632,  z0: -1965, z1: -1490 },  // Entryway slim shoe rack
-  ];
-
-  function genRoomCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let out = 'HOME';
-    for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return out;
-  }
-  function getDefaultRoomCode() {
-    if (initPartyCode) return initPartyCode;
-    try {
-      const saved = sessionStorage.getItem('zzee-party-room-code');
-      if (saved && /^[A-Z0-9_-]{4,16}$/.test(saved)) return saved;
-      const fresh = genRoomCode();
-      sessionStorage.setItem('zzee-party-room-code', fresh);
-      return fresh;
-    } catch { return 'HOME2026'; }
-  }
-
-  const party = {
-    active: false,
-    minimalUI: isGuestMode,
-    uid: 'u_' + Math.random().toString(36).slice(2, 10),
-    roomCode: getDefaultRoomCode(),
-    selectedGender: 'male',
-    netStatus: '대기 중',
-    webrtcConnected: false,
-    bc: null,
-    trysteroRoom: null,
-    sendStateP2P: null,
-    sendChatP2P: null,
-    sendByeP2P: null,
-    peerMapByWebRtcId: new Map(),
-    avatars: new Map(), // uid -> avatar record
-    keys: new Set(),
-    joyX: 0,
-    joyY: 0,
-    joyActive: false,
-    walkQueue: [],
-    walkGoal: null,
-    autoSitSeatId: null,
-    followCam: true,
-    savedHumanHidden: null,
-    heartbeatTimer: null,
-    lastBroadcastAt: 0,
-    lastFrameAt: performance.now(),
-  };
-
-  // Floor Click-to-Walk Destination Ring (shown ONLY while walking to a clicked destination!)
-  const partyDestGroup = new THREE.Group();
-  partyDestGroup.visible = false;
-  const partyDestOuter = new THREE.Mesh(
-    new THREE.RingGeometry(0.14, 0.195, 28),
-    new THREE.MeshBasicMaterial({ color: 0x0f766e, transparent: true, opacity: 0.78, side: THREE.DoubleSide, depthWrite: false })
-  );
-  partyDestOuter.rotation.x = -Math.PI / 2; partyDestOuter.position.y = 0.015; partyDestOuter.renderOrder = 3;
-  const partyDestInner = new THREE.Mesh(
-    new THREE.CircleGeometry(0.065, 20),
-    new THREE.MeshBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })
-  );
-  partyDestInner.rotation.x = -Math.PI / 2; partyDestInner.position.y = 0.016; partyDestInner.renderOrder = 3;
-  partyDestGroup.add(partyDestOuter, partyDestInner);
-  scene.add(partyDestGroup);
-
-  function classifyWalkRoom(xMm, zMm) {
-    if (zMm < -3120) return 'printer';
-    if (zMm < 0 && xMm > 1160) return 'small';
-    if (zMm < 0) return 'entry_kit';
-    return 'main';
-  }
-  function isPointNearWalkable(xMm, zMm) {
-    return !!clampToWalkable(xMm, zMm);
-  }
-  function clampToWalkable(xMm, zMm) {
-    if (isWalkablePoint(xMm, zMm)) return { x: xMm, z: zMm };
-    for (const r of [90, 180, 280, 400, 540]) {
-      for (let a = 0; a < 12; a++) {
-        const rad = (a / 12) * Math.PI * 2;
-        const cx = xMm + Math.cos(rad) * r;
-        const cz = zMm + Math.sin(rad) * r;
-        if (isWalkablePoint(cx, cz)) return { x: cx, z: cz };
-      }
-    }
-    return null;
-  }
-  function buildWalkPath(sx, sz, gx, gz) {
-    const rFrom = classifyWalkRoom(sx, sz);
-    const rTo = classifyWalkRoom(gx, gz);
-    const KIT_MID = { x: 640, z: -900 };
-    const MAIN_N = { x: 560, z: -220 };
-    const MAIN_S = { x: 560, z: 320 };
-    const SMALL_W = { x: 960, z: -1520 };
-    const SMALL_E = { x: 1400, z: -1460 };
-    const goal = { x: gx, z: gz };
-    if (rFrom === rTo) return [goal];
-    if (rTo === 'printer') return [{ x: 1740, z: -3560, snap: true }, goal];
-    if (rFrom === 'printer') {
-      const land = rTo === 'small' ? { x: 2050, z: -1360, snap: true } : (rTo === 'main' ? { x: 1620, z: 960, snap: true } : { x: 780, z: -1650, snap: true });
-      return [land, goal];
-    }
-    if (rFrom === 'entry_kit' && rTo === 'main') return sz < -980 ? [KIT_MID, MAIN_N, MAIN_S, goal] : [MAIN_N, MAIN_S, goal];
-    if (rFrom === 'main' && rTo === 'entry_kit') return gz < -980 ? [MAIN_S, MAIN_N, KIT_MID, goal] : [MAIN_S, MAIN_N, goal];
-    if (rFrom === 'entry_kit' && rTo === 'small') return [SMALL_W, SMALL_E, goal];
-    if (rFrom === 'small' && rTo === 'entry_kit') return [SMALL_E, SMALL_W, goal];
-    if (rFrom === 'main' && rTo === 'small') return [MAIN_S, MAIN_N, KIT_MID, SMALL_W, SMALL_E, goal];
-    if (rFrom === 'small' && rTo === 'main') return [SMALL_E, SMALL_W, KIT_MID, MAIN_N, MAIN_S, goal];
-    return [goal];
-  }
-  function clearWalkTarget() {
-    party.walkQueue = [];
-    party.walkGoal = null;
-    party.autoSitSeatId = null;
-    partyDestGroup.visible = false;
-  }
-  function walkToFloorPoint(rawX, rawZ, autoSitSeatId = null) {
-    if (!party.active) return false;
-    const me = party.avatars.get(party.uid);
-    if (!me) return false;
-    const target = clampToWalkable(rawX, rawZ);
-    if (!target) return false;
-    if (me.seated) { me.seated = null; updateSitButtonUI(); }
-    party.walkQueue = buildWalkPath(me.x, me.z, target.x, target.z);
-    party.walkGoal = target;
-    party.autoSitSeatId = autoSitSeatId;
-    partyDestGroup.position.set(target.x * MM, 0, target.z * MM);
-    partyDestGroup.visible = true;
-    party.lastFrameAt = performance.now();
-    requestRender();
-    return true;
-  }
-  function walkToSeat(seatId) {
-    const st = PARTY_SEATS.find(s => s.id === seatId);
-    if (!st) return;
-    const approach = seatId === 'sofa' ? { x: 2560, z: 1850 } : (seatId === 'chair' ? { x: 1740, z: 1380 } : { x: 760, z: 2220 });
-    walkToFloorPoint(approach.x, approach.z, seatId);
-  }
-  function applyMinimalLayout(on) {
-    party.minimalUI = isGuestMode ? true : !!on;
-    document.body.classList.toggle('party-minimal', party.minimalUI);
-    requestAnimationFrame(() => resize());
   }
   function toggleHostSidebar() {
-    if (isGuestMode) return;
     const collapsed = document.body.classList.toggle('sidebar-collapsed');
     const b = document.getElementById('btnToggleSidebar');
     if (b) b.textContent = collapsed ? '패널 열기' : '패널 접기';
     requestAnimationFrame(() => resize());
   }
-  function openPartyCharChange() {
-    const modal = document.getElementById('partyModal');
-    const rcEl = document.getElementById('partyModalRoomCode');
-    if (rcEl) rcEl.textContent = party.roomCode;
-    if (modal) modal.classList.add('open');
-  }
-  function exitMinimalToHost() {
-    if (isGuestMode) return;
-    applyMinimalLayout(false);
-    showToast('관리 도구 패널로 전환했습니다');
-  }
-  function goPartyRoom(spotKey) {
-    if (party.active) {
-      teleportParty(spotKey);
-    } else {
-      const camMap = { entry: 'entry', living: 'hero', small: 'small', printer: 'printer' };
-      setCameraPreset(camMap[spotKey] || 'entry');
-      syncPartyRoomBar(spotKey);
-    }
-  }
-  function syncPartyRoomBar(activeRoomKey) {
-    document.querySelectorAll('#partyRoomBar .p-pill-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.proom === activeRoomKey);
-    });
-  }
-
-  function makeAvatarPart(parent, geo, mat, sx, sy, sz, px, py, pz) {
-    const pre = new THREE.Mesh(geo, MAT.humanPrepass);
-    pre.scale.set(sx, sy, sz); pre.position.set(px, py, pz);
-    pre.renderOrder = 8; pre.castShadow = false; pre.receiveShadow = false;
-    parent.add(pre);
-    const m = new THREE.Mesh(geo, mat);
-    m.scale.set(sx, sy, sz); m.position.set(px, py, pz);
-    m.renderOrder = 9; m.castShadow = false; m.receiveShadow = false;
-    parent.add(m);
-    return m;
-  }
-
-  function buildArticulatedAvatar(gender, name, isSelf) {
-    const isFemale = gender === 'female';
-    const bodyMat = isFemale ? MAT.avatarFemaleBody : MAT.avatarMaleBody;
-    const ringMat = isFemale ? MAT.avatarFemaleRing : MAT.avatarMaleRing;
-    const sY = isFemale ? (1620 / 1670) : (1750 / 1670);
-    const crownM = isFemale ? 1.62 : 1.75;
-
-    const root = new THREE.Group();
-    root.name = `PartyAvatar_${gender}_${name}`;
-    const ring = new THREE.Mesh(AVATAR_RING_GEO, ringMat);
-    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.006; ring.renderOrder = 2;
-    root.add(ring);
-    addContactAO(root, 320, 320);
-
-    const rig = new THREE.Group();
-    rig.scale.set(1, sY, 1);
-    root.add(rig);
-
-    const pelvis = new THREE.Group();
-    pelvis.position.set(0, 865 * MM, 0);
-    rig.add(pelvis);
-
-    const torso = new THREE.Group();
-    pelvis.add(torso);
-    const torsoGeo = isFemale ? AVATAR_FEMALE_TORSO_GEO : AVATAR_MALE_TORSO_GEO;
-    makeAvatarPart(torso, torsoGeo, bodyMat, 1.0, 1.0, isFemale ? 0.62 : 0.68, 0, 0, 0);
-
-    const shX = (isFemale ? 132 : 156) * MM;
-    const shY = (isFemale ? 428 : 446) * MM;
-    const shR = (isFemale ? 40 : 48) * MM;
-    makeAvatarPart(torso, HUMAN_SPHERE_GEO, bodyMat, shR, shR * 1.04, shR,  shX, shY, 0);
-    makeAvatarPart(torso, HUMAN_SPHERE_GEO, bodyMat, shR, shR * 1.04, shR, -shX, shY, 0);
-
-    // Head + Female sculpted bob hair & ponytail silhouette
-    const headBaseY = (isFemale ? 592 : 612) * MM;
-    const headG = new THREE.Group();
-    headG.position.set(0, headBaseY, 4 * MM);
-    torso.add(headG);
-    makeAvatarPart(headG, HUMAN_SPHERE_GEO, bodyMat, (isFemale ? 76 : 82) * MM, (isFemale ? 95 : 102) * MM, (isFemale ? 88 : 95) * MM, 0, 92 * MM, 2 * MM);
-    makeAvatarPart(headG, HUMAN_SPHERE_GEO, bodyMat, (isFemale ? 46 : 52) * MM, 42 * MM, 50 * MM, 0, 32 * MM, 14 * MM);
-    if (isFemale) {
-      // Sculpted sleek bob cap + low ponytail silhouette so Female is unmistakable from every angle
-      makeAvatarPart(headG, HUMAN_SPHERE_GEO, bodyMat, 90 * MM, 98 * MM, 96 * MM, 0, 96 * MM, -16 * MM);
-      makeAvatarPart(headG, HUMAN_SPHERE_GEO, bodyMat, 36 * MM, 74 * MM, 44 * MM, 0, 12 * MM, -98 * MM);
-    }
-
-    function makeArm(side) {
-      const piv = new THREE.Group();
-      piv.position.set(side * shX, shY, 0);
-      torso.add(piv);
-      const rU = (isFemale ? 38 : 46) * MM;
-      const rL = (isFemale ? 27 : 34) * MM;
-      makeAvatarPart(piv, AVATAR_LIMB_GEO, bodyMat, rU, 285 * MM, rU, side * 14 * MM, -142 * MM, 0);
-      makeAvatarPart(piv, HUMAN_SPHERE_GEO, bodyMat, rU * 0.88, rU * 0.88, rU * 0.88, side * 22 * MM, -285 * MM, 0);
-      makeAvatarPart(piv, AVATAR_LIMB_GEO, bodyMat, rL, 255 * MM, rL, side * 16 * MM, -410 * MM, 18 * MM);
-      makeAvatarPart(piv, HUMAN_SPHERE_GEO, bodyMat, 22 * MM, 46 * MM, 30 * MM, side * 12 * MM, -545 * MM, 28 * MM);
-      return piv;
-    }
-    const armL = makeArm(1);
-    const armR = makeArm(-1);
-
-    function makeLeg(side) {
-      const hipX = (isFemale ? 84 : 92) * MM;
-      const hipPiv = new THREE.Group();
-      hipPiv.position.set(side * hipX, 0, 0);
-      pelvis.add(hipPiv);
-      const rT = (isFemale ? 66 : 76) * MM;
-      const rC = (isFemale ? 46 : 54) * MM;
-      makeAvatarPart(hipPiv, HUMAN_SPHERE_GEO, bodyMat, rT * 0.94, rT * 0.94, rT * 0.94, 0, 0, 0);
-      makeAvatarPart(hipPiv, AVATAR_LIMB_GEO, bodyMat, rT, 405 * MM, rT, 0, -202 * MM, 6 * MM);
-
-      const kneePiv = new THREE.Group();
-      kneePiv.position.set(0, -405 * MM, 10 * MM);
-      hipPiv.add(kneePiv);
-      makeAvatarPart(kneePiv, HUMAN_SPHERE_GEO, bodyMat, rC * 0.98, rC * 0.98, rC * 0.98, 0, 0, 0);
-      makeAvatarPart(kneePiv, AVATAR_LIMB_GEO, bodyMat, rC, 395 * MM, rC, 0, -198 * MM, -8 * MM);
-      makeAvatarPart(kneePiv, HUMAN_SPHERE_GEO, bodyMat, 42 * MM, 30 * MM, 114 * MM, 0, -425 * MM, 36 * MM);
-      return { hipPiv, kneePiv };
-    }
-    const legL = makeLeg(1);
-    const legR = makeLeg(-1);
-
-    // 2D HTML Floating Nameplate + Speech Bubble
-    const tagEl = document.createElement('div');
-    tagEl.className = 'party-avatar-tag';
-    const bubbleEl = document.createElement('div');
-    bubbleEl.className = 'party-bubble';
-    bubbleEl.style.display = 'none';
-    const nameEl = document.createElement('div');
-    nameEl.className = 'party-name-pill';
-    nameEl.innerHTML = `<span class="party-dot ${isFemale ? 'female' : 'male'}"></span><span>${escapeHtml(name)}${isSelf ? ' (나)' : ''}</span>`;
-    tagEl.appendChild(bubbleEl);
-    tagEl.appendChild(nameEl);
-    overlayLayer.appendChild(tagEl);
-
-    partyGroup.add(root);
-    return {
-      root, rig, pelvis, torso, armL, armR, legL, legR,
-      tagEl, bubbleEl, nameEl, crownM,
-      gender, name, isSelf,
-    };
-  }
-
-  function escapeHtml(s) {
-    return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  }
-
-  function isWalkablePoint(xMm, zMm) {
-    const inZone = PARTY_WALK_ZONES.some(r => xMm >= r.x0 && xMm <= r.x1 && zMm >= r.z0 && zMm <= r.z1);
-    if (!inZone) return false;
-    for (const blk of PARTY_STATIC_BLOCKS) {
-      if (xMm > blk.x0 && xMm < blk.x1 && zMm > blk.z0 && zMm < blk.z1) return false;
-    }
-    const pad = 165;
-    for (const id of Object.keys(FURNITURE)) {
-      if (id === 'rug_bybeam' || id === 'dryer_minix' || isFurnHidden(id)) continue;
-      const b = getFurnWorldBox(FURNITURE[id]);
-      if (xMm > b.x0 - pad && xMm < b.x1 + pad && zMm > b.z0 - pad && zMm < b.z1 + pad) return false;
-    }
-    return true;
-  }
-
-  function findNearestSeat(xMm, zMm) {
-    let best = null, bestD = 1280;
-    for (const st of PARTY_SEATS) {
-      const d = Math.hypot(xMm - st.x, zMm - st.z);
-      if (d < bestD) { bestD = d; best = st; }
-    }
-    return best;
-  }
-
-  function getRoomNameForPos(xMm, zMm) {
-    if (zMm < -3120) return '3D 프린터실';
-    if (xMm > 1192 && zMm < -1020) return '작은방';
-    if (xMm >= 380 && xMm <= 1120 && zMm >= -2020 && zMm <= -1450) return '현관';
-    if (zMm < 0) return '주방·복도';
-    return '거실';
-  }
-
-  function ensurePartyAvatar(uid, data, isSelf = false) {
-    let rec = party.avatars.get(uid);
-    const gender = data.gender === 'female' ? 'female' : 'male';
-    const name = String(data.name || (gender === 'female' ? '손님(여)' : '손님(남)')).slice(0, 12);
-    if (!rec || rec.gender !== gender) {
-      if (rec) removePartyAvatar(uid);
-      const mesh = buildArticulatedAvatar(gender, name, isSelf);
-      rec = {
-        uid, isSelf, gender, name,
-        x: data.x ?? 780, z: data.z ?? -1650, yaw: data.yaw ?? 0,
-        tx: data.x ?? 780, tz: data.z ?? -1650, tyaw: data.yaw ?? 0,
-        walking: !!data.walking, walkPhase: 0,
-        seated: data.seated || null, sitBlend: data.seated ? 1 : 0,
-        waveUntil: 0, bubbleText: '', bubbleUntil: 0,
-        lastSeen: performance.now(),
-        mesh,
-      };
-      mesh.root.position.set(rec.x * MM, 0, rec.z * MM);
-      mesh.root.rotation.y = rec.yaw;
-      party.avatars.set(uid, rec);
-      updatePartySidebarUI();
-    } else {
-      rec.name = name;
-      rec.mesh.nameEl.innerHTML = `<span class="party-dot ${gender === 'female' ? 'female' : 'male'}"></span><span>${escapeHtml(name)}${isSelf ? ' (나)' : ''}</span>`;
-      if (!isSelf) {
-        const prevRoom = getRoomNameForPos(rec.x, rec.z);
-        if (typeof data.x === 'number') rec.tx = data.x;
-        if (typeof data.z === 'number') rec.tz = data.z;
-        if (typeof data.yaw === 'number') rec.tyaw = data.yaw;
-        rec.walking = !!data.walking;
-        rec.seated = data.seated || null;
-        // Snap immediately on large jumps (teleport / sitting / tab wake) so peers never glide through walls!
-        if (Math.hypot(rec.tx - rec.x, rec.tz - rec.z) > 950 || rec.seated) {
-          rec.x = rec.tx; rec.z = rec.tz; rec.yaw = rec.tyaw;
-          rec.mesh.root.position.set(rec.x * MM, 0, rec.z * MM);
-          rec.mesh.root.rotation.y = rec.yaw;
-          if (rec.seated) { rec.sitBlend = 1; animateAvatarPose(rec, 0.016, performance.now()); }
-        }
-        if (getRoomNameForPos(rec.x, rec.z) !== prevRoom) updatePartySidebarUI();
-      }
-      rec.lastSeen = performance.now();
-    }
-    return rec;
-  }
-
-  function removePartyAvatar(uid) {
-    const rec = party.avatars.get(uid);
-    if (!rec) return;
-    partyGroup.remove(rec.mesh.root);
-    if (rec.mesh.tagEl && rec.mesh.tagEl.parentNode) rec.mesh.tagEl.parentNode.removeChild(rec.mesh.tagEl);
-    party.avatars.delete(uid);
-    updatePartySidebarUI();
-    requestRender();
-  }
-
-  function showAvatarBubble(rec, text, isWave = false) {
-    if (!rec) return;
-    rec.bubbleText = String(text || '').slice(0, 42);
-    rec.bubbleUntil = performance.now() + 5200;
-    if (isWave) rec.waveUntil = performance.now() + 1800;
-    rec.mesh.bubbleEl.textContent = rec.bubbleText;
-    rec.mesh.bubbleEl.style.display = rec.bubbleText ? 'block' : 'none';
-    requestRender();
-  }
-
-  function buildPartyInviteUrl() {
-    const u = new URL(window.location.href);
-    u.searchParams.set('party', party.roomCode);
-    u.searchParams.delete('cam');
-    return u.toString();
-  }
-
-  function copyPartyInviteLink() {
-    const url = buildPartyInviteUrl();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => {
-        showToast(`집들이 초대 링크 복사 완료! (방 코드: ${party.roomCode})`);
-      }).catch(() => {
-        window.prompt('아래 초대 링크를 복사해 친구에게 보내세요:', url);
-      });
-    } else {
-      window.prompt('아래 초대 링크를 복사해 친구에게 보내세요:', url);
-    }
-  }
-
-  function selectPartyGender(g) {
-    party.selectedGender = g === 'female' ? 'female' : 'male';
-    const bM = document.getElementById('optGenderMale');
-    const bF = document.getElementById('optGenderFemale');
-    if (bM) bM.classList.toggle('active', party.selectedGender === 'male');
-    if (bF) bF.classList.toggle('active', party.selectedGender === 'female');
-  }
-
-  function openPartyModal() {
-    if (party.active) {
-      switchSideTab('inspect');
-      showToast(`이미 온라인 집들이 중입니다 (접속 중 ${party.avatars.size}명)`);
-      return;
-    }
-    const rcEl = document.getElementById('partyModalRoomCode');
-    if (rcEl) rcEl.textContent = party.roomCode;
-    const modal = document.getElementById('partyModal');
-    if (modal) modal.classList.add('open');
-  }
-
-  function closePartyModal() {
-    const modal = document.getElementById('partyModal');
-    if (modal) modal.classList.remove('open');
-  }
-
-  function broadcastSelfState(force = false) {
-    if (!party.active) return;
-    const me = party.avatars.get(party.uid);
-    if (!me) return;
-    const now = performance.now();
-    if (!force && now - party.lastBroadcastAt < 85) return;
-    party.lastBroadcastAt = now;
-    const payload = {
-      type: 'state', uid: party.uid, name: me.name, gender: me.gender,
-      x: Math.round(me.x), z: Math.round(me.z), yaw: +me.yaw.toFixed(3),
-      walking: me.walking, seated: me.seated,
-    };
-    try { if (party.bc) party.bc.postMessage(payload); } catch {}
-    try { if (party.sendStateP2P) party.sendStateP2P(payload); } catch {}
-  }
-
-  function broadcastChat(text, isWave = false) {
-    if (!party.active) return;
-    const payload = { type: 'chat', uid: party.uid, text, isWave };
-    try { if (party.bc) party.bc.postMessage(payload); } catch {}
-    try { if (party.sendChatP2P) party.sendChatP2P(payload); } catch {}
-  }
-
-  function handleIncomingPacket(msg, webrtcPeerId = null) {
-    if (!msg || !msg.uid || msg.uid === party.uid) return;
-    if (webrtcPeerId) party.peerMapByWebRtcId.set(webrtcPeerId, msg.uid);
-    if (msg.type === 'bye') { removePartyAvatar(msg.uid); return; }
-    if (msg.type === 'hello') { broadcastSelfState(true); return; }
-    if (msg.type === 'state') {
-      ensurePartyAvatar(msg.uid, msg, false);
-      requestRender();
-    } else if (msg.type === 'chat') {
-      const rec = party.avatars.get(msg.uid);
-      if (rec) showAvatarBubble(rec, msg.text, !!msg.isWave);
-    }
-  }
-
-  async function startPartyNetworking() {
-    stopPartyNetworking();
-    party.netStatus = '로컬·P2P 연결 중...';
-    updatePartySidebarUI();
-
-    // 1. Instant same-browser / cross-tab BroadcastChannel (zero latency, works offline!)
-    if (typeof BroadcastChannel !== 'undefined') {
-      try {
-        party.bc = new BroadcastChannel('zzee-plana-housewarming-' + party.roomCode);
-        party.bc.onmessage = (ev) => handleIncomingPacket(ev.data, null);
-        party.bc.postMessage({ type: 'hello', uid: party.uid });
-        party.netStatus = '실시간 동기화 중';
-        updatePartySidebarUI();
-      } catch {}
-    }
-
-    // 2. Global static serverless WebRTC P2P mesh via trystero/mqtt (lazy ESM import — 0KB overhead when idle!)
-    try {
-      const mod = await import('https://esm.sh/trystero@0.20.1/mqtt');
-      if (!party.active) return;
-      const room = mod.joinRoom({ appId: 'zzee-plana-housewarming-v1' }, party.roomCode);
-      party.trysteroRoom = room;
-      const [sendState, getState] = room.makeAction('st');
-      const [sendChat, getChat] = room.makeAction('msg');
-      const [sendBye, getBye] = room.makeAction('bye');
-      party.sendStateP2P = sendState;
-      party.sendChatP2P = sendChat;
-      party.sendByeP2P = sendBye;
-      party.webrtcConnected = true;
-      party.netStatus = '실시간 P2P 연결됨';
-      updatePartySidebarUI();
-
-      getState((data, peerId) => handleIncomingPacket(data, peerId));
-      getChat((data, peerId) => handleIncomingPacket(data, peerId));
-      getBye((data, peerId) => handleIncomingPacket(data, peerId));
-      room.onPeerJoin(() => { broadcastSelfState(true); });
-      room.onPeerLeave((peerId) => {
-        const uid = party.peerMapByWebRtcId.get(peerId);
-        party.peerMapByWebRtcId.delete(peerId);
-        if (uid) removePartyAvatar(uid);
-      });
-      broadcastSelfState(true);
-    } catch {
-      party.webrtcConnected = false;
-      party.netStatus = party.bc ? '로컬 탭 동기화' : '1인 투어 모드';
-      updatePartySidebarUI();
-    }
-  }
-
-  function stopPartyNetworking() {
-    try { if (party.bc) { party.bc.postMessage({ type: 'bye', uid: party.uid }); party.bc.close(); } } catch {}
-    party.bc = null;
-    try { if (party.sendByeP2P) party.sendByeP2P({ type: 'bye', uid: party.uid }); } catch {}
-    try { if (party.trysteroRoom) party.trysteroRoom.leave(); } catch {}
-    party.trysteroRoom = null;
-    party.sendStateP2P = null; party.sendChatP2P = null; party.sendByeP2P = null;
-    party.webrtcConnected = false;
-    party.peerMapByWebRtcId.clear();
-  }
-
-  function joinParty({ gender, name, roomCode } = {}) {
-    if (roomCode) party.roomCode = String(roomCode).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16) || party.roomCode;
-    const g = gender === 'female' ? 'female' : (gender === 'male' ? 'male' : party.selectedGender);
-    const n = (name || '').trim() || (g === 'female' ? '손님(여)' : '손님(남)');
-    party.selectedGender = g;
-    party.active = true;
-    document.body.classList.add('party-active');
-    closePartyModal();
-
-    // Temporarily hide static 167cm scale silhouettes so live avatars are the hero
-    if (!party.savedHumanHidden) {
-      party.savedHumanHidden = {
-        human_stand: !!state.hiddenItems.human_stand,
-        human_sit_sofa: !!state.hiddenItems.human_sit_sofa,
-        human_sit_desk: !!state.hiddenItems.human_sit_desk,
-      };
-      state.hiddenItems.human_stand = true;
-      state.hiddenItems.human_sit_sofa = true;
-      state.hiddenItems.human_sit_desk = true;
-      applyVisibilityState();
-    }
-
-    // Spawn at Entryway shoe zone facing into the home (preserve position if only changing character!)
-    const prevMe = party.avatars.get(party.uid);
-    const spawnX = prevMe ? prevMe.x : (780 + (Math.random() - 0.5) * 120);
-    const spawnZ = prevMe ? prevMe.z : -1650;
-    const spawnYaw = prevMe ? prevMe.yaw : 0;
-    const me = ensurePartyAvatar(party.uid, { gender: g, name: n, x: spawnX, z: spawnZ, yaw: spawnYaw }, true);
-    clearWalkTarget();
-    showAvatarBubble(me, prevMe ? `${n}(으)로 변경! ✨` : '집들이 왔어요! 👋', true);
-
-    // Enter fullscreen minimal UI cleanly (guests ALWAYS minimal; host can return via '관리 도구')
-    applyMinimalLayout(true);
-
-    // Frame entryway nicely behind the spawned avatar (keep current view if only switching character)
-    if (!prevMe) {
-      isOrtho = false; activeCam = perspCam; perspCam.fov = 58; perspCam.updateProjectionMatrix();
-      camGoalTarget.set(me.x * MM, 1.02, me.z * MM);
-      setSphFromEyeTarget(camGoalSph, [me.x * MM - 0.25, 1.72, me.z * MM + 1.65], [me.x * MM, 1.02, me.z * MM]);
-      document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === 'entry'));
-      curCamKey = 'entry';
-      syncPartyRoomBar('entry');
-    }
-
-    const bar = document.getElementById('partyHudBar'); if (bar) bar.classList.add('active');
-    const qInv = document.getElementById('btnPartyInviteQuick'); if (qInv) qInv.style.display = 'inline-flex';
-    const hint = document.getElementById('hintPill');
-    if (hint) hint.textContent = '🎉 바닥 클릭해 이동 · 드래그 회전 · 좌하단 조이스틱/WASD · E=앉기';
-
-    if (!party.bc && !party.trysteroRoom) startPartyNetworking();
-    else broadcastSelfState(true);
-    clearInterval(party.heartbeatTimer);
-    party.heartbeatTimer = setInterval(() => {
-      if (!party.active) return;
-      broadcastSelfState(true);
-      const now = performance.now();
-      for (const [uid, rec] of Array.from(party.avatars.entries())) {
-        if (!rec.isSelf && now - rec.lastSeen > 12000) removePartyAvatar(uid);
-      }
-    }, 2200);
-
-    updatePartySidebarUI();
-    updateSitButtonUI();
-    updateWallVisibility();
-    requestRender(true);
-    showToast(`${n} (${g === 'female' ? '여자 162cm' : '남자 175cm'}) — 바닥을 클릭해 걸어 다녀 보세요!`);
-  }
-
-  function confirmJoinParty() {
-    const inp = document.getElementById('partyNickInput');
-    joinParty({ gender: party.selectedGender, name: inp ? inp.value : '' });
-  }
-
-  function leaveParty() {
-    if (!party.active) return;
-    stopPartyNetworking();
-    clearInterval(party.heartbeatTimer);
-    party.heartbeatTimer = null;
-    clearWalkTarget();
-    party.active = false;
-    party.keys.clear(); party.joyX = 0; party.joyY = 0; party.joyActive = false;
-    document.body.classList.remove('party-active');
-    for (const uid of Array.from(party.avatars.keys())) removePartyAvatar(uid);
-
-    if (party.savedHumanHidden) {
-      Object.keys(party.savedHumanHidden).forEach(k => {
-        if (party.savedHumanHidden[k]) state.hiddenItems[k] = true;
-        else delete state.hiddenItems[k];
-      });
-      party.savedHumanHidden = null;
-      applyVisibilityState();
-    }
-    const bar = document.getElementById('partyHudBar'); if (bar) bar.classList.remove('active');
-    const qInv = document.getElementById('btnPartyInviteQuick'); if (qInv) qInv.style.display = 'none';
-    const hint = document.getElementById('hintPill');
-    if (hint) hint.textContent = '좌드래그 회전 · 문/창문/서랍 클릭=개폐 · 🎉 온라인 집들이로 남/여 실루엣 함께 구경';
-    if (!isGuestMode) applyMinimalLayout(false);
-    updatePartySidebarUI();
-    setCameraPreset(isGuestMode ? 'entry' : 'hero');
-    showToast('온라인 집들이에서 나왔습니다');
-  }
-
-  function teleportParty(spotKey) {
-    if (!party.active) return;
-    const sp = PARTY_TELEPORTS[spotKey];
-    const me = party.avatars.get(party.uid);
-    if (!sp || !me) return;
-    clearWalkTarget();
-    me.x = sp.x; me.z = sp.z; me.yaw = sp.yaw; me.seated = null; me.walking = false;
-    me.mesh.root.position.set(me.x * MM, 0, me.z * MM);
-    me.mesh.root.rotation.y = me.yaw;
-    camGoalTarget.set(me.x * MM, 1.02, me.z * MM);
-    if (spotKey === 'printer') setCameraPreset('printer');
-    else if (spotKey === 'entry') setCameraPreset('entry');
-    else if (spotKey === 'small') setCameraPreset('small');
-    else {
-      isOrtho = false; activeCam = perspCam; curCamKey = 'living';
-      setSphFromEyeTarget(camGoalSph, [me.x * MM - 1.45, 1.72, me.z * MM - 1.25], [me.x * MM, 1.02, me.z * MM]);
-      updateWallVisibility();
-    }
-    syncPartyRoomBar(spotKey);
-    broadcastSelfState(true);
-    updatePartySidebarUI();
-    updateSitButtonUI();
-    requestRender();
-    showToast(`${sp.label}(으)로 이동했습니다`);
-  }
-
-  function togglePartySit(forceSeatId = null) {
-    if (!party.active) return;
-    const me = party.avatars.get(party.uid);
-    if (!me) return;
-    if (me.seated && !forceSeatId) {
-      me.seated = null;
-      broadcastSelfState(true);
-      updateSitButtonUI();
-      requestRender();
-      showToast('자리에서 일어났습니다');
-      return;
-    }
-    const seat = forceSeatId ? PARTY_SEATS.find(s => s.id === forceSeatId) : findNearestSeat(me.x, me.z);
-    if (!seat) { showToast('소파·뒤블링에·책상 근처에서 앉을 수 있어요'); return; }
-    me.seated = seat.id;
-    me.x = seat.x; me.z = seat.z; me.yaw = seat.yaw; me.walking = false;
-    camGoalTarget.set(me.x * MM, 0.96, me.z * MM);
-    broadcastSelfState(true);
-    updateSitButtonUI();
-    requestRender();
-    showToast(`${seat.label}에 앉았습니다`);
-  }
-
-  function sendPartyEmote(emoji) {
-    if (!party.active) return;
-    const me = party.avatars.get(party.uid);
-    if (!me) return;
-    const isWave = emoji === '👋';
-    showAvatarBubble(me, emoji, isWave);
-    broadcastChat(emoji, isWave);
-  }
-
-  function submitPartyChat() {
-    if (!party.active) return;
-    const inp = document.getElementById('partyChatInput');
-    if (!inp) return;
-    const text = inp.value.trim();
-    if (!text) return;
-    inp.value = '';
-    const me = party.avatars.get(party.uid);
-    if (!me) return;
-    showAvatarBubble(me, text, text.includes('👋') || text.includes('안녕'));
-    broadcastChat(text, text.includes('👋') || text.includes('안녕'));
-  }
-
-  function updateSitButtonUI() {
-    const btn = document.getElementById('btnPartySit');
-    if (!btn || !party.active) return;
-    const me = party.avatars.get(party.uid);
-    if (!me) return;
-    if (me.seated) {
-      btn.disabled = false; btn.classList.add('ready'); btn.textContent = '🧍 일어나기 (E)';
-    } else {
-      const near = findNearestSeat(me.x, me.z);
-      if (near) {
-        btn.disabled = false; btn.classList.add('ready'); btn.textContent = `🪑 ${near.label} 앉기 (E)`;
-      } else {
-        btn.disabled = true; btn.classList.remove('ready'); btn.textContent = '바닥 클릭해 이동';
-      }
-    }
-  }
-
-  function updatePartySidebarUI() {
-    const cnt = party.avatars.size;
-    const launchBtn = document.getElementById('btnPartyLaunch');
-    if (launchBtn) {
-      launchBtn.classList.toggle('active', party.active);
-      launchBtn.textContent = party.active ? `🎉 집들이 중 · ${cnt}명` : '🎉 온라인 집들이';
-    }
-    const minStat = document.getElementById('partyMinStatus');
-    if (minStat) minStat.textContent = party.active ? `🎉 온라인 집들이 · ${cnt}명` : '🎉 온라인 집들이';
-    const minChar = document.getElementById('btnMinCharAction');
-    if (minChar) minChar.textContent = party.active ? '캐릭터 변경' : '캐릭터 입장';
-    const pill = document.getElementById('partyCountPill');
-    if (pill) pill.textContent = party.active ? `접속 중 ${cnt}명` : '대기 중';
-    const idleBox = document.getElementById('partyIdleBox');
-    const actBox = document.getElementById('partyActiveBox');
-    if (idleBox) idleBox.style.display = party.active ? 'none' : 'block';
-    if (actBox) actBox.style.display = party.active ? 'block' : 'none';
-    const rLbl = document.getElementById('partyRoomLabel');
-    if (rLbl) rLbl.textContent = party.roomCode;
-    const nBadge = document.getElementById('partyNetBadge');
-    if (nBadge) nBadge.textContent = party.netStatus;
-    const listEl = document.getElementById('partyMemberList');
-    if (listEl && party.active) {
-      listEl.innerHTML = Array.from(party.avatars.values()).map(a =>
-        `<span class="party-member-chip"><span class="party-dot ${a.gender === 'female' ? 'female' : 'male'}"></span>${escapeHtml(a.name)}${a.isSelf ? '(나)' : ''} · ${getRoomNameForPos(a.x, a.z)}</span>`
-      ).join('');
-    }
-  }
-
-  function updatePartyOverlays() {
-    const now = performance.now();
-    for (const rec of party.avatars.values()) {
-      if (rec.bubbleText && now > rec.bubbleUntil) {
-        rec.bubbleText = '';
-        rec.mesh.bubbleEl.style.display = 'none';
-      }
-      const yOff = rec.seated ? (rec.mesh.crownM - 0.30) : (rec.mesh.crownM + 0.10);
-      const p = new THREE.Vector3(rec.x * MM, yOff, rec.z * MM).project(activeCam);
-      const el = rec.mesh.tagEl;
-      if (p.z > 1 || p.z < -1) { el.style.opacity = '0'; continue; }
-      const x = (p.x * 0.5 + 0.5) * stage.clientWidth;
-      const y = (-p.y * 0.5 + 0.5) * stage.clientHeight;
-      if (x < 24 || x > stage.clientWidth - 24 || y < 38 || y > stage.clientHeight - 76) { el.style.opacity = '0'; continue; }
-      el.style.opacity = '1'; el.style.left = x + 'px'; el.style.top = y + 'px';
-    }
-  }
-
-  function animateAvatarPose(rec, dt, now) {
-    let animating = false;
-    const seatObj = rec.seated ? PARTY_SEATS.find(s => s.id === rec.seated) : null;
-    const sitTarget = seatObj ? 1 : 0;
-    if (Math.abs(sitTarget - rec.sitBlend) > 0.01) {
-      rec.sitBlend += (sitTarget - rec.sitBlend) * Math.min(1, dt * 10);
-      animating = true;
-    } else rec.sitBlend = sitTarget;
-
-    if (rec.walking && !seatObj) {
-      rec.walkPhase += dt * 9.5;
-      animating = true;
-    } else if (Math.abs(rec.walkPhase % Math.PI) > 0.04) {
-      rec.walkPhase = 0;
-    }
-
-    const wSin = rec.walking && !seatObj ? Math.sin(rec.walkPhase) : 0;
-    const wBob = rec.walking && !seatObj ? Math.abs(Math.sin(rec.walkPhase)) * 0.022 : 0;
-    const sb = rec.sitBlend;
-    const basePelvisY = seatObj ? (seatObj.seatY * MM) : (865 * MM);
-    rec.mesh.pelvis.position.y = THREE.MathUtils.lerp(865 * MM + wBob, basePelvisY, sb);
-    rec.mesh.torso.rotation.x = THREE.MathUtils.lerp(rec.walking ? 0.05 : 0.01, seatObj ? seatObj.recline : 0, sb);
-
-    rec.mesh.legL.hipPiv.rotation.x = THREE.MathUtils.lerp(wSin * 0.44, -1.42, sb);
-    rec.mesh.legR.hipPiv.rotation.x = THREE.MathUtils.lerp(-wSin * 0.44, -1.42, sb);
-    rec.mesh.legL.kneePiv.rotation.x = THREE.MathUtils.lerp(Math.max(0, -wSin) * 0.36, 1.38, sb);
-    rec.mesh.legR.kneePiv.rotation.x = THREE.MathUtils.lerp(Math.max(0, wSin) * 0.36, 1.38, sb);
-
-    const waving = now < rec.waveUntil;
-    if (waving) {
-      const wv = Math.sin(now * 0.016) * 0.36;
-      rec.mesh.armR.rotation.x = -2.45;
-      rec.mesh.armR.rotation.z = -0.38 + wv;
-      rec.mesh.armL.rotation.x = THREE.MathUtils.lerp(wSin * 0.34, -0.55, sb);
-      rec.mesh.armL.rotation.z = 0;
-      animating = true;
-    } else {
-      rec.mesh.armL.rotation.x = THREE.MathUtils.lerp(-wSin * 0.36, -0.52, sb);
-      rec.mesh.armR.rotation.x = THREE.MathUtils.lerp(wSin * 0.36, -0.52, sb);
-      rec.mesh.armL.rotation.z = 0;
-      rec.mesh.armR.rotation.z = 0;
-    }
-    return animating;
-  }
-
-  function stepPartyAvatars() {
-    if (!party.active) return false;
-    const now = performance.now();
-    const rawElapsed = Math.max(0.004, (now - party.lastFrameAt) / 1000);
-    const dt = Math.min(0.06, rawElapsed);
-    const walkDt = Math.min(1.1, rawElapsed);
-    party.lastFrameAt = now;
-    let needsMore = false;
-
-    const me = party.avatars.get(party.uid);
-    if (me) {
-      let fwd = 0, right = 0;
-      if (party.keys.has('w') || party.keys.has('arrowup')) fwd += 1;
-      if (party.keys.has('s') || party.keys.has('arrowdown')) fwd -= 1;
-      if (party.keys.has('d') || party.keys.has('arrowright')) right += 1;
-      if (party.keys.has('a') || party.keys.has('arrowleft')) right -= 1;
-      if (Math.abs(party.joyX) > 0.08 || Math.abs(party.joyY) > 0.08) {
-        right += party.joyX;
-        fwd += -party.joyY;
-      }
-
-      const prevRoomKey = classifyWalkRoom(me.x, me.z);
-      let movedNow = false;
-      let moveDx = 0, moveDz = 0;
-
-      if (Math.hypot(fwd, right) > 0.08) {
-        // Manual WASD / 360° Joystick cancels click-to-walk smoothly
-        if (party.walkQueue.length > 0) clearWalkTarget();
-        if (me.seated) { me.seated = null; updateSitButtonUI(); }
-        const mag = Math.min(1, Math.hypot(fwd, right));
-        const len = Math.hypot(fwd, right) || 1;
-        fwd = (fwd / len) * mag; right = (right / len) * mag;
-        const fDir = new THREE.Vector3(camTarget.x - perspCam.position.x, 0, camTarget.z - perspCam.position.z);
-        if (fDir.lengthSq() < 1e-4) fDir.set(0, 0, 1);
-        fDir.normalize();
-        const rDir = new THREE.Vector3(-fDir.z, 0, fDir.x);
-        const speedMm = 1520;
-        moveDx = (fDir.x * fwd + rDir.x * right) * speedMm * dt;
-        moveDz = (fDir.z * fwd + rDir.z * right) * speedMm * dt;
-
-        const nx = me.x + moveDx, nz = me.z + moveDz;
-        if (isWalkablePoint(nx, nz)) { me.x = nx; me.z = nz; }
-        else if (isWalkablePoint(nx, me.z)) { me.x = nx; }
-        else if (isWalkablePoint(me.x, nz)) { me.z = nz; }
-        movedNow = true;
-      } else if (party.walkQueue.length > 0) {
-        // Frame-rate-independent Click/Tap-to-Walk smooth path following (safe 60mm substeps so even low-FPS devices never skip walls!)
-        const speedMm = 1850;
-        let remainMm = speedMm * walkDt;
-        let guard = 0;
-        while (remainMm > 1 && party.walkQueue.length > 0 && guard++ < 48) {
-          const wp = party.walkQueue[0];
-          if (wp.snap) {
-            me.x = wp.x; me.z = wp.z;
-            party.walkQueue.shift();
-            movedNow = true;
-            continue;
-          }
-          const toX = wp.x - me.x, toZ = wp.z - me.z;
-          const dist = Math.hypot(toX, toZ);
-          if (dist <= 55) {
-            me.x = wp.x; me.z = wp.z;
-            party.walkQueue.shift();
-            if (party.walkQueue.length === 0) {
-              const sitId = party.autoSitSeatId;
-              clearWalkTarget();
-              if (sitId) togglePartySit(sitId);
-            }
-            movedNow = true;
-            continue;
-          }
-          const stepMm = Math.min(60, remainMm, dist);
-          const sdx = (toX / dist) * stepMm;
-          const sdz = (toZ / dist) * stepMm;
-          moveDx = sdx; moveDz = sdz;
-          const nx = me.x + sdx, nz = me.z + sdz;
-          if (isWalkablePoint(nx, nz)) { me.x = nx; me.z = nz; }
-          else if (isWalkablePoint(nx, me.z)) { me.x = nx; }
-          else if (isWalkablePoint(me.x, nz)) { me.z = nz; }
-          else { party.walkQueue.shift(); if (party.walkQueue.length === 0) clearWalkTarget(); break; }
-          remainMm -= stepMm;
-          movedNow = true;
-          if (interactById.door_main && !interactById.door_main.open && Math.hypot(me.x - 500, me.z - 0) < 1100) {
-            interactById.door_main.open = true; renderDoorsList(); updateAllOpenBtn();
-          }
-          if (interactById.curtain_small_door && !interactById.curtain_small_door.open && Math.hypot(me.x - 1150, me.z + 1540) < 1100) {
-            interactById.curtain_small_door.open = true; renderDoorsList(); updateAllOpenBtn();
-          }
-        }
-        if (partyDestGroup.visible) {
-          const pulse = 1 + Math.sin(now * 0.008) * 0.14;
-          partyDestOuter.scale.set(pulse, pulse, 1);
-        }
-      }
-
-      if (movedNow) {
-        if (Math.hypot(moveDx, moveDz) > 0.5) {
-          const desiredYaw = Math.atan2(moveDx, moveDz);
-          let dYaw = desiredYaw - me.yaw;
-          while (dYaw > Math.PI) dYaw -= Math.PI * 2;
-          while (dYaw < -Math.PI) dYaw += Math.PI * 2;
-          me.yaw += dYaw * Math.min(1, dt * 15);
-        }
-        me.walking = party.walkQueue.length > 0 || Math.hypot(fwd, right) > 0.08;
-
-        // Smooth 3rd-person auto-follow camera (keeps avatar centered while preserving user orbit angle!)
-        if (!isOrtho && party.followCam) {
-          camGoalTarget.x += (me.x * MM - camGoalTarget.x) * 0.20;
-          camGoalTarget.z += (me.z * MM - camGoalTarget.z) * 0.20;
-          camGoalTarget.y = 1.02;
-          if (!pointerState && (camGoalSph.radius > 4.2 || camGoalSph.radius < 1.25)) {
-            camGoalSph.radius += (2.65 - camGoalSph.radius) * 0.08;
-          }
-        }
-        if (interactById.door_main && !interactById.door_main.open && Math.hypot(me.x - 500, me.z - 0) < 1050) {
-          interactById.door_main.open = true; renderDoorsList(); updateAllOpenBtn();
-        }
-        if (interactById.curtain_small_door && !interactById.curtain_small_door.open && Math.hypot(me.x - 1150, me.z + 1540) < 1050) {
-          interactById.curtain_small_door.open = true; renderDoorsList(); updateAllOpenBtn();
-        }
-        const curRoomKey = classifyWalkRoom(me.x, me.z);
-        if (curRoomKey !== prevRoomKey) {
-          const barKey = curRoomKey === 'entry_kit' ? 'entry' : (curRoomKey === 'main' ? 'living' : curRoomKey);
-          syncPartyRoomBar(barKey);
-          curCamKey = barKey;
-          updateWallVisibility();
-          updatePartySidebarUI();
-        }
-        updateSitButtonUI();
-        broadcastSelfState(false);
-        needsMore = true;
-      } else if (me.walking) {
-        me.walking = false;
-        broadcastSelfState(true);
-        updatePartySidebarUI();
-      }
-      me.mesh.root.position.set(me.x * MM, 0, me.z * MM);
-      me.mesh.root.rotation.y = me.yaw;
-      if (animateAvatarPose(me, dt, now)) needsMore = true;
-    }
-
-    for (const rec of party.avatars.values()) {
-      if (rec.isSelf) continue;
-      let dYaw = rec.tyaw - rec.yaw;
-      while (dYaw > Math.PI) dYaw -= Math.PI * 2;
-      while (dYaw < -Math.PI) dYaw += Math.PI * 2;
-      const dist = Math.hypot(rec.tx - rec.x, rec.tz - rec.z);
-      if (dist > 3 || Math.abs(dYaw) > 0.01) {
-        rec.x += (rec.tx - rec.x) * 0.22;
-        rec.z += (rec.tz - rec.z) * 0.22;
-        rec.yaw += dYaw * 0.22;
-        needsMore = true;
-      } else {
-        rec.x = rec.tx; rec.z = rec.tz; rec.yaw = rec.tyaw;
-      }
-      rec.mesh.root.position.set(rec.x * MM, 0, rec.z * MM);
-      rec.mesh.root.rotation.y = rec.yaw;
-      if (animateAvatarPose(rec, dt, now)) needsMore = true;
-    }
-    return needsMore;
-  }
-
-  // Bind 360-degree Circular Virtual Joystick & Chat Enter key
-  const joyEl = document.getElementById('partyJoystick');
-  const joyKnobEl = document.getElementById('partyJoyKnob');
-  if (joyEl && joyKnobEl) {
-    let joyPid = null;
-    const maxR = 14;
-    function updateJoy(ev) {
-      const rect = joyEl.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5, cy = rect.top + rect.height * 0.5;
-      let ox = ev.clientX - cx, oy = ev.clientY - cy;
-      const d = Math.hypot(ox, oy);
-      if (d > maxR) { ox = (ox / d) * maxR; oy = (oy / d) * maxR; }
-      joyKnobEl.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
-      party.joyX = ox / maxR;
-      party.joyY = oy / maxR;
-      party.lastFrameAt = performance.now();
-      requestRender();
-    }
-    joyEl.addEventListener('pointerdown', (ev) => {
-      ev.preventDefault(); ev.stopPropagation();
-      joyPid = ev.pointerId; party.joyActive = true;
-      joyEl.classList.remove('idle'); joyEl.setPointerCapture(ev.pointerId);
-      updateJoy(ev);
-    });
-    joyEl.addEventListener('pointermove', (ev) => { if (party.joyActive && ev.pointerId === joyPid) updateJoy(ev); });
-    const resetJoy = () => {
-      party.joyActive = false; joyPid = null; party.joyX = 0; party.joyY = 0;
-      joyEl.classList.add('idle'); joyKnobEl.style.transform = 'translate(0px, 0px)';
-    };
-    joyEl.addEventListener('pointerup', resetJoy);
-    joyEl.addEventListener('pointercancel', resetJoy);
-  }
-  const chatInputEl = document.getElementById('partyChatInput');
-  if (chatInputEl) chatInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitPartyChat(); } });
-  const nickInputEl = document.getElementById('partyNickInput');
-  if (nickInputEl) nickInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); confirmJoinParty(); } });
-  window.addEventListener('beforeunload', () => { if (party.active) stopPartyNetworking(); });
 
   const clockStart = performance.now();
   function renderFrame() {
     rafId = 0;
     SHADER_U.uTime.value = (performance.now() - clockStart) * 0.001;
     let needsMore = Boolean(pointerState);
-    if (stepPartyAvatars()) needsMore = true;
 
     if (camTarget.distanceToSquared(camGoalTarget) > 1e-7) { camTarget.lerp(camGoalTarget, 0.16); needsMore = true; }
     else camTarget.copy(camGoalTarget);
@@ -6941,12 +5564,6 @@
     const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
     const k = e.key.toLowerCase();
-    if (party.active && ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
-      e.preventDefault();
-      if (!party.keys.has(k)) { party.keys.add(k); party.lastFrameAt = performance.now(); requestRender(); }
-      return;
-    }
-    if (party.active && k === 'e') { e.preventDefault(); togglePartySit(); return; }
     if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); undoLayout(); return; }
     if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redoLayout(); return; }
     const camMap = { '1': 'hero', '2': 'iso', '3': 'south', '4': 'living', '5': 'north', '6': 'small', '7': 'evening', '8': 'top', '9': 'printer', '0': 'entry' };
@@ -6957,18 +5574,12 @@
       return;
     }
     if (k === 'w') { toggleWallCutaway(); return; }
-    if (k === 'r' && selectedFurnId && !isGuestMode) { rotateSelected(90); return; }
-    if (k === 'q' && selectedFurnId && !isGuestMode) { rotateSelected(-15); return; }
-    if (k === 'e' && selectedFurnId && !isGuestMode) { rotateSelected(15); return; }
+    if (k === 'r' && selectedFurnId) { rotateSelected(90); return; }
+    if (k === 'q' && selectedFurnId) { rotateSelected(-15); return; }
+    if (k === 'e' && selectedFurnId) { rotateSelected(15); return; }
     if (e.key === 'Escape') {
-      const pm = document.getElementById('partyModal');
-      if (pm && pm.classList.contains('open')) { closePartyModal(); return; }
       if (toolMode !== 'view') setToolMode('view');
     }
-  });
-  document.addEventListener('keyup', (e) => {
-    const k = e.key.toLowerCase();
-    if (party.keys.has(k)) party.keys.delete(k);
   });
 
   Object.assign(window, {
@@ -6981,10 +5592,7 @@
     setTableVariant, selectMoboColor, setMoboSize,
     setMonitorArmPos, toggleItemVisibility, showAllItems,
     cycleHumanStandSpot, setHumanStandSpot,
-    openPartyModal, closePartyModal, selectPartyGender, confirmJoinParty,
-    openPartyCharChange, exitMinimalToHost, goPartyRoom, toggleHostSidebar,
-    joinParty, leaveParty, copyPartyInviteLink, teleportParty,
-    togglePartySit, sendPartyEmote, submitPartyChat,
+    toggleHostSidebar,
     exportLiveGLB,
     __QA_API__: {
       getAudit: () => latestAudit,
@@ -6998,46 +5606,8 @@
         hiddenItems: Object.assign({}, state.hiddenItems),
         visCatalogCount: VIS_CATALOG.length,
         colorSwatchCount: document.querySelectorAll('.swatch-btn').length,
-        isGuestMode,
-        minimalUI: party.minimalUI,
         furnitureCount: Object.keys(FURNITURE).length,
       }),
-      party: {
-        join: (opts) => { joinParty(opts); renderPipeline(); updateAllOverlays(); return party.avatars.size; },
-        leave: () => { leaveParty(); renderPipeline(); updateAllOverlays(); },
-        walkTo: (x, z) => walkToFloorPoint(x, z),
-        walkToSeat: (seatId) => walkToSeat(seatId),
-        projectWorldToScreen: (xMm, yMm, zMm) => {
-          const rect = canvas.getBoundingClientRect();
-          const p = new THREE.Vector3(xMm * MM, yMm * MM, zMm * MM).project(activeCam);
-          return { x: rect.left + (p.x * 0.5 + 0.5) * rect.width, y: rect.top + (-p.y * 0.5 + 0.5) * rect.height, z: p.z };
-        },
-        moveTo: (x, z, yaw = 0, seated = null) => {
-          const me = party.avatars.get(party.uid);
-          if (!me) return null;
-          clearWalkTarget();
-          me.x = x; me.z = z; me.yaw = yaw; me.seated = seated; me.walking = false;
-          me.mesh.root.position.set(x * MM, 0, z * MM);
-          me.mesh.root.rotation.y = yaw;
-          animateAvatarPose(me, 1.0, performance.now());
-          broadcastSelfState(true);
-          updatePartySidebarUI(); updateSitButtonUI();
-          renderPipeline(); updateAllOverlays();
-          return { x: me.x, z: me.z, yaw: me.yaw, seated: me.seated };
-        },
-        say: (text, isWave = false) => {
-          const me = party.avatars.get(party.uid);
-          if (me) { showAvatarBubble(me, text, isWave); broadcastChat(text, isWave); updateAllOverlays(); }
-        },
-        getState: () => ({
-          active: party.active, minimalUI: party.minimalUI, roomCode: party.roomCode, isGuestMode,
-          netStatus: party.netStatus, webrtcConnected: party.webrtcConnected,
-          peerCount: party.avatars.size,
-          walkQueueLen: party.walkQueue.length,
-          destVisible: partyDestGroup.visible,
-          avatars: Array.from(party.avatars.values()).map(a => ({ uid: a.uid, isSelf: a.isSelf, name: a.name, gender: a.gender, x: Math.round(a.x), z: Math.round(a.z), seated: a.seated, walking: a.walking, bubble: a.bubbleText })),
-        }),
-      },
       getShaderInfo: () => ({ preset: state.shaderPreset, wallMode: state.wallMode, clipH: wallClipPlane.constant, isWebGL2, hasHalfFloatRT, mirrorRT: [mirrorRT.width, mirrorRT.height], sceneRT: [fullRes.x, fullRes.y] }),
       getRenderStats: () => ({ mainTriangles: lastSceneStats.triangles, mainCalls: lastSceneStats.calls, mirrorTriangles: lastMirrorStats.triangles, mirrorCalls: lastMirrorStats.calls, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, shadowMap: [sunLight.shadow.mapSize.x, sunLight.shadow.mapSize.y], dpr: renderer.getPixelRatio(), idleRafActive: rafId !== 0, framesRendered }),
       getInteractables: () => INTERACTABLES.map(i => ({ id: i.id, name: i.name, open: i.open, prog: i.prog })),
@@ -7091,20 +5661,10 @@
   renderDoorsList(); updateAllOpenBtn(); renderStyleUI();
   setShaderPreset('cinematic');
   const initCamParam = initUrlParams.get('cam');
-  const startCam = (initCamParam && PRESETS[initCamParam]) ? initCamParam : (isGuestMode ? 'entry' : 'hero');
-  if (isGuestMode) {
-    document.body.classList.add('guest-mode', 'party-minimal');
-    if (state.dims) toggleDimensions();
-    resize();
-  }
+  const startCam = (initCamParam && PRESETS[initCamParam]) ? initCamParam : 'hero';
   setCameraPreset(startCam, true);
   selectFurniture(startCam === 'printer' ? 'storage_a1mini' : 'desk_sorano_1600', false);
   stepInteractables(true); updateGizmoAndAudit(false); renderFrame();
-  if (isGuestMode) {
-    syncPartyRoomBar('entry');
-    updatePartySidebarUI();
-    setTimeout(() => openPartyModal(), 120);
-  }
 })();
 </script>
 </body>
