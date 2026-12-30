@@ -309,13 +309,14 @@
 
       <div class="hud-row">
         <div class="cam-strip" id="camStrip" role="group" aria-label="카메라 프리셋">
-          <button class="cam-btn active" data-cam="iso" onclick="setCameraPreset('iso')">01 아이소메트릭</button>
-          <button class="cam-btn" data-cam="south" onclick="setCameraPreset('south')">02 남벽 데스크</button>
-          <button class="cam-btn" data-cam="living" onclick="setCameraPreset('living')">03 거실·옷장</button>
-          <button class="cam-btn" data-cam="north" onclick="setCameraPreset('north')">04 드레스존·방문</button>
-          <button class="cam-btn" data-cam="small" onclick="setCameraPreset('small')">05 작은방</button>
-          <button class="cam-btn" data-cam="evening" onclick="setCameraPreset('evening')">06 저녁 3000K</button>
-          <button class="cam-btn" data-cam="top" onclick="setCameraPreset('top')">07 탑뷰 2D</button>
+          <button class="cam-btn active" data-cam="hero" onclick="setCameraPreset('hero')">01 거실·커튼 전체</button>
+          <button class="cam-btn" data-cam="iso" onclick="setCameraPreset('iso')">02 아이소메트릭</button>
+          <button class="cam-btn" data-cam="south" onclick="setCameraPreset('south')">03 남벽 데스크·커튼</button>
+          <button class="cam-btn" data-cam="living" onclick="setCameraPreset('living')">04 소파·옷장</button>
+          <button class="cam-btn" data-cam="north" onclick="setCameraPreset('north')">05 드레스존·방문</button>
+          <button class="cam-btn" data-cam="small" onclick="setCameraPreset('small')">06 작은방</button>
+          <button class="cam-btn" data-cam="evening" onclick="setCameraPreset('evening')">07 저녁 3000K</button>
+          <button class="cam-btn" data-cam="top" onclick="setCameraPreset('top')">08 탑뷰 2D</button>
         </div>
 
         <div class="shader-strip" role="group" aria-label="셰이더 프리셋">
@@ -413,9 +414,9 @@
               <button class="seg-btn active" id="btnMobo1000" onclick="setMoboSize(1000)">1000×680 (12.9만)</button>
               <button class="seg-btn" id="btnMobo1200" onclick="setMoboSize(1200)">1200×680 (15.9만)</button>
             </div>
-            <button class="mini-btn forest" id="btnMoboLift" onclick="toggleInteractable('mobo_lift_mode')">좌식 H380 → 입식 H700 리프트업</button>
+            <button class="mini-btn forest" id="btnMoboLift" onclick="toggleInteractable('mobo_lift_mode')">좌식 H380 → 입식 H700 (90° 변환)</button>
             <div class="mobo-meta">
-              <span>눅텐 모보 201 스텐+LPM 2in1</span>
+              <span>눅텐 모보 Ø19 201 스텐 2in1</span>
               <a href="https://store.ohou.se/goods/4066872" target="_blank" rel="noopener noreferrer">오늘의집 4066872 ↗</a>
             </div>
           </div>
@@ -548,16 +549,16 @@
 
   const FURNITURE_SPECS = [
     {
-      id: 'desk_sorano_1600', name: '쿠팡 에코 소라노 원목 책상 (v3)', zone: '큰방 남벽', room: 'main',
+      id: 'desk_sorano_1600', name: '쿠팡 에코 소라노 원목 책상 (+건조기 딥그린 천)', zone: '큰방 남벽', room: 'main',
       w: 1600, d: 500, h: 750, cx: 820, cz: 3130, rot: 0, price: '115,000원 (쿠폰가 무배)',
       dims: 'W1600 × D500 × H750 mm',
-      note: '라운드 베벨 올월넛 상판 + 60mm 에이프런 + 살짝 벌어진 테이퍼 원목 4다리. NB F100A 피스톤 모니터암·맥북·데스크매트 일체.'
+      note: '라운드 베벨 올월넛 상판 + 좌측 건조기 위 딥그린 앞·뒤 천(클릭 시 앞천 젖힘) + 우측 블랙 데스크 패드 위 노트북·키보드·마우스·NB F100A 모니터암 일체.'
     },
     {
-      id: 'dryer_minix', name: '미닉스 미니 건조기 (+딥그린 앞·뒤 가림천)', zone: '큰방 남벽 (책상 하부)', room: 'main',
+      id: 'dryer_minix', name: '미닉스 미니 건조기 (책상 하부)', zone: '큰방 남벽 (책상 하부)', room: 'main',
       w: 490, d: 418, h: 631, cx: 1285, cz: 3149, rot: 0, price: '보유 가전 (+배기키트 3.8만)',
       dims: 'W490 × D418 × H631 mm',
-      note: '앞·상·뒤 딥그린 직조 천 가림막으로 닫힘 시 건조기 비노출. 천 클릭 시 말려 올라가며 내부 미닉스 LED·크롬 원형 도어 개방.'
+      note: '책상 위로 씌운 앞·뒤 딥그린 천으로 닫힘 시 완전 가림 · 천 클릭해 젖히면 LED(0:45)·크롬 원형 도어 노출 및 단독 개폐 가능.'
     },
     {
       id: 'truve_2000', name: '트루베 감각 2000 세트 (1200+800상하부)', zone: '큰방 남벽', room: 'main',
@@ -674,28 +675,28 @@
       note: '라운드 베벨 월넛 상판 + 실제 X교차 원목 트레슬 다리·브라스 볼트 + 패빗 인센스 + 머그컵.'
     },
     mobo_1000_black: {
-      id: 'mobo_1000_black', kind: 'mobo', size: 1000, color: 'black', topHex: '#1b1d21', shortLabel: '모보 블랙 1000',
-      name: '눅텐 모보 빈티지 스틸 2in1 1000 (블랙)', w: 680, d: 1000, h: 530, defaultCx: 2190,
+      id: 'mobo_1000_black', kind: 'mobo', size: 1000, color: 'black', topHex: '#25272a', shortLabel: '모보 블랙 1000',
+      name: '눅텐 모보 빈티지 스틸 2in1 1000 (블랙)', w: 680, d: 1000, h: 450, defaultCx: 2190,
       price: '129,000원 (무배 · 오늘의집 4066872)', dims: 'W1000 × D680 × H380↔700 mm',
-      note: '201 빈티지 브러시드 스텐 사각 프레임 + 무광 블랙 LPM 상판. 상판 클릭 시 좌식(H380) ↔ 입식/리프트업(H700) 전환 및 하부 오픈 수납 확인.'
+      note: '실물 Ø19 빈티지 201 원형 스텐 오픈 프레임 + 20mm 완전 무광 블랙 E0 LPM 상판. 클릭 시 실제 90° 프레임 회전+상판 전환(좌식 H380 ↔ 입식 H700).'
     },
     mobo_1000_white: {
-      id: 'mobo_1000_white', kind: 'mobo', size: 1000, color: 'white', topHex: '#eeece5', shortLabel: '모보 화이트 1000',
-      name: '눅텐 모보 빈티지 스틸 2in1 1000 (웜화이트)', w: 680, d: 1000, h: 530, defaultCx: 2190,
+      id: 'mobo_1000_white', kind: 'mobo', size: 1000, color: 'white', topHex: '#ebe6dc', shortLabel: '모보 화이트 1000',
+      name: '눅텐 모보 빈티지 스틸 2in1 1000 (웜화이트)', w: 680, d: 1000, h: 450, defaultCx: 2190,
       price: '129,000원 (무배 · 오늘의집 4066872)', dims: 'W1000 × D680 × H380↔700 mm',
-      note: '201 빈티지 브러시드 스텐 사각 프레임 + 웜화이트 LPM 상판. 상판 클릭 시 좌식(H380) ↔ 입식/리프트업(H700) 전환.'
+      note: '실물 Ø19 빈티지 201 원형 스텐 오픈 프레임 + 20mm 완전 무광 웜화이트 E0 LPM 상판. 클릭 시 90° 프레임 회전(좌식 H380 ↔ 입식 H700).'
     },
     mobo_1200_black: {
-      id: 'mobo_1200_black', kind: 'mobo', size: 1200, color: 'black', topHex: '#1b1d21', shortLabel: '모보 블랙 1200',
-      name: '눅텐 모보 빈티지 스틸 2in1 1200 (블랙)', w: 680, d: 1200, h: 530, defaultCx: 2190,
+      id: 'mobo_1200_black', kind: 'mobo', size: 1200, color: 'black', topHex: '#25272a', shortLabel: '모보 블랙 1200',
+      name: '눅텐 모보 빈티지 스틸 2in1 1200 (블랙)', w: 680, d: 1200, h: 450, defaultCx: 2190,
       price: '159,000원 (무배 · 오늘의집 4066872)', dims: 'W1200 × D680 × H380↔700 mm',
-      note: '와이드 1200mm 201 스텐 프레임 + 무광 블랙 LPM 상판. 상판 클릭 시 좌식(H380) ↔ 입식/리프트업(H700) 전환.'
+      note: '와이드 1200mm Ø19 원형 스텐 프레임 + 20mm 완전 무광 블랙 LPM 상판. 클릭 시 90° 프레임 회전(좌식 H380 ↔ 입식 H700).'
     },
     mobo_1200_white: {
-      id: 'mobo_1200_white', kind: 'mobo', size: 1200, color: 'white', topHex: '#eeece5', shortLabel: '모보 화이트 1200',
-      name: '눅텐 모보 빈티지 스틸 2in1 1200 (웜화이트)', w: 680, d: 1200, h: 530, defaultCx: 2190,
+      id: 'mobo_1200_white', kind: 'mobo', size: 1200, color: 'white', topHex: '#ebe6dc', shortLabel: '모보 화이트 1200',
+      name: '눅텐 모보 빈티지 스틸 2in1 1200 (웜화이트)', w: 680, d: 1200, h: 450, defaultCx: 2190,
       price: '159,000원 (무배 · 오늘의집 4066872)', dims: 'W1200 × D680 × H380↔700 mm',
-      note: '와이드 1200mm 201 스텐 프레임 + 웜화이트 LPM 상판. 상판 클릭 시 좌식(H380) ↔ 입식/리프트업(H700) 전환.'
+      note: '와이드 1200mm Ø19 원형 스텐 프레임 + 20mm 완전 무광 웜화이트 LPM 상판. 클릭 시 90° 프레임 회전(좌식 H380 ↔ 입식 H700).'
     },
   };
 
@@ -998,11 +999,31 @@
       ctx.fillStyle = '#d3d0c8';
       for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) ctx.fillRect(10 + c * 17, 12 + r * 21, 14, 16);
     });
+    // Fine Matte E0 LPM Board Micro-Grain Texture (100% opaque solid melamine board look — ZERO glass sheen!)
+    const lpmMatteMap = makeCanvas(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = '#dedede'; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 2) {
+        const v = 216 + Math.round((rnd() - 0.5) * 14);
+        ctx.fillStyle = `rgba(${v},${v},${v},0.35)`; ctx.fillRect(0, y, w, 1.5);
+      }
+      for (let n = 0; n < 7500; n++) {
+        ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.065)' : 'rgba(0,0,0,0.065)';
+        ctx.fillRect(rnd() * w, rnd() * h, 2, 2);
+      }
+    });
+    const lpmMatteBump = makeCanvas(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, w, h);
+      for (let n = 0; n < 6500; n++) {
+        const v = 104 + Math.round(rnd() * 48);
+        ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(rnd() * w, rnd() * h, 2, 2);
+      }
+    });
 
     return {
       flColor: texFromCanvas(flColor, 5.5, 5.5, true), flBump: texFromCanvas(flBump, 5.5, 5.5, false),
       mbColor: texFromCanvas(mbColor, 1.3, 1.8, true), mbBump: texFromCanvas(mbBump, 1.3, 1.8, false),
       wnColor: texFromCanvas(wnColor, 1.4, 1.4, true), wnHoriz: texFromCanvas(wnHoriz, 1.4, 1.4, true),
+      lpmMatteMap: texFromCanvas(lpmMatteMap, 2.5, 2.5, true), lpmMatteBump: texFromCanvas(lpmMatteBump, 4, 4, false),
       cordLuma: texFromCanvas(cordLuma, 5, 3, true), cordBump: texFromCanvas(cordBump, 5, 3, false),
       duvelLuma: texFromCanvas(duvelLuma, 8, 8, true), duvelBump: texFromCanvas(duvelBump, 10, 10, false),
       rugLuma: texFromCanvas(rugLuma, 12, 9, true), rugBump: texFromCanvas(rugBump, 16, 12, false),
@@ -1198,10 +1219,12 @@
     sashAlu: new THREE.MeshStandardMaterial({ color: 0xdcdfe3, roughness: 0.28, metalness: 0.48 }),
     glass: new THREE.MeshPhysicalMaterial({ color: 0xdff0fa, roughness: 0.05, metalness: 0.05, clearcoat: 0.9, transparent: true, opacity: 0.18, depthWrite: false }),
     darkGlass: new THREE.MeshPhysicalMaterial({ color: 0x0f1217, roughness: 0.05, metalness: 0.52, clearcoat: 0.95, clearcoatRoughness: 0.06 }),
-    // Satin Oil-Finish Solid Wood Clearcoat Materials
-    merbau: new THREE.MeshPhysicalMaterial({ map: P.mbColor, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.34, metalness: 0.02, clearcoat: 0.28, clearcoatRoughness: 0.34, reflectivity: 0.58 }),
-    walnutV: new THREE.MeshPhysicalMaterial({ map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0038, roughness: 0.32, metalness: 0.02, clearcoat: 0.38, clearcoatRoughness: 0.26, reflectivity: 0.66 }),
-    walnutH: new THREE.MeshPhysicalMaterial({ map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0038, roughness: 0.32, metalness: 0.02, clearcoat: 0.38, clearcoatRoughness: 0.26, reflectivity: 0.66 }),
+    // Natural Matte/Satin Oiled Solid Wood Materials (Zero Glassy Plastic Glare!)
+    merbau: new THREE.MeshPhysicalMaterial({ map: P.mbColor, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.56, metalness: 0.0, clearcoat: 0.06, clearcoatRoughness: 0.52, envMapIntensity: 0.30 }),
+    walnutV: new THREE.MeshPhysicalMaterial({ map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.62, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
+    walnutH: new THREE.MeshPhysicalMaterial({ map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0042, roughness: 0.62, metalness: 0.0, clearcoat: 0.05, clearcoatRoughness: 0.54, envMapIntensity: 0.28 }),
+    misbaWalnutH: new THREE.MeshStandardMaterial({ map: P.wnHoriz, bumpMap: P.mbBump, bumpScale: 0.0048, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.22, transparent: false, opacity: 1.0 }),
+    misbaWalnutV: new THREE.MeshStandardMaterial({ map: P.wnColor, bumpMap: P.mbBump, bumpScale: 0.0048, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.22, transparent: false, opacity: 1.0 }),
     oak: new THREE.MeshPhysicalMaterial({ color: 0xbe9364, roughness: 0.48, clearcoat: 0.18, clearcoatRoughness: 0.40 }),
     // Velvet / Corduroy / Easy-Clean Fabric Materials (True sRGB->Linear Dynamic Color Channels!)
     baotCorduroy: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#24523b'), map: P.cordLuma, bumpMap: P.cordBump, bumpScale: 0.018, roughness: 0.90 }), srgbCol('#6ba68a').getHex(), 2.2, 0.42, 0.0, 'baot_dyn'),
@@ -1214,9 +1237,9 @@
     deepGreenCloth: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: srgbCol('#153b28'), map: P.duvelLuma, bumpMap: P.clothBump, bumpScale: 0.011, roughness: 0.91, side: THREE.DoubleSide }), srgbCol('#4d8c6b').getHex(), 2.1, 0.40, 0.14, 'dg_cloth'),
     deepGreenFringe: new THREE.MeshStandardMaterial({ color: srgbCol('#2a5941'), roughness: 0.92 }),
     leatherStrap: new THREE.MeshStandardMaterial({ color: srgbCol('#6e482b'), roughness: 0.52 }),
-    // Nookten Mobo Vintage 201 Brushed Stainless + True Deep Matte Black / Warm White LPM Tabletop
-    moboSteel: new THREE.MeshStandardMaterial({ color: srgbCol('#b4b9be'), roughnessMap: P.steelRough, roughness: 0.22, metalness: 0.88, envMapIntensity: 0.85 }),
-    moboTop: new THREE.MeshPhysicalMaterial({ color: srgbCol('#15171a'), roughness: 0.54, metalness: 0.02, clearcoat: 0.06, clearcoatRoughness: 0.26, envMapIntensity: 0.40 }),
+    // Nookten Mobo Vintage 201 Brushed Stainless + 100% Opaque Pure Matte E0 LPM Board (ZERO glass reflection!)
+    moboSteel: new THREE.MeshStandardMaterial({ color: srgbCol('#b4b9be'), roughnessMap: P.steelRough, roughness: 0.26, metalness: 0.86, envMapIntensity: 0.78 }),
+    moboTop: new THREE.MeshStandardMaterial({ color: srgbCol('#25272a'), map: P.lpmMatteMap, bumpMap: P.lpmMatteBump, bumpScale: 0.0014, roughness: 0.88, metalness: 0.0, envMapIntensity: 0.18, transparent: false, opacity: 1.0 }),
     moboShelf: new THREE.MeshStandardMaterial({ color: srgbCol('#22252a'), roughness: 0.56, metalness: 0.35, envMapIntensity: 0.45 }),
     moboScissor: new THREE.MeshStandardMaterial({ color: srgbCol('#181a1e'), roughness: 0.36, metalness: 0.72 }),
     moboBook1: new THREE.MeshStandardMaterial({ color: srgbCol('#e0d8c8'), roughness: 0.68 }),
@@ -1226,7 +1249,7 @@
     ivory: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xf1ece3, roughness: 0.88, side: THREE.DoubleSide }), 0xfff8ec, 2.4, 0.34, 0.18),
     oatmeal: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xd9d1c3, roughness: 0.90, side: THREE.DoubleSide }), 0xf7eee0, 2.5, 0.30, 0.10),
     knitThrow: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xc2b29a, roughness: 0.94, side: THREE.DoubleSide }), 0xf2e4cf, 2.0, 0.38, 0.08),
-    deskMat: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0x2a2c2f, roughness: 0.86 }), 0x626870, 2.8, 0.18, 0.0),
+    deskMat: new THREE.MeshStandardMaterial({ color: srgbCol('#1e2023'), map: P.lpmMatteMap, bumpMap: P.lpmMatteBump, bumpScale: 0.0018, roughness: 0.85, metalness: 0.0, envMapIntensity: 0.15, transparent: false, opacity: 1.0 }),
     coatBeige: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0xb8a388, roughness: 0.85 }), 0xe8d7be, 2.4, 0.28, 0.0),
     coatCharcoal: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0x292d33, roughness: 0.85 }), 0x66707d, 2.3, 0.26, 0.0),
     coatOlive: enhanceFabricSheen(new THREE.MeshStandardMaterial({ color: 0x45543c, roughness: 0.85 }), 0x89a07b, 2.3, 0.28, 0.0),
@@ -1713,20 +1736,26 @@
   wallBuckets.south = sMeshes;
   const isoSouthStub = addBox(archGroup, 'Iso_SouthStub', -T_EXT, 3750 + T_EXT, 3500, 3500 + T_EXT, 0, 200, MAT.wallCut, { ray: false });
   isoSouthStub.visible = false;
+  const isoWestStub = addBox(archGroup, 'Iso_WestStub', -T_EXT, 0, 0, 3500, 0, 200, MAT.wallCut, { ray: false });
+  isoWestStub.visible = false;
 
   // Exterior & Partition Walls + Full 80mm Baseboards & Crown Moldings
+  const mainWestWall = addBox(archGroup, 'Wall_Main_W', -T_EXT, 0, 0, 3500, 0, H_CEIL, MAT.wall);
+  const mainWestBase = addBox(archGroup, 'Base_W', 0, 14, 0, 3500, 0, 80, MAT.molding);
+  const mainWestCrown = addBox(archGroup, 'Crown_W', 0, 26, 0, 3500, H_CEIL - 42, H_CEIL, MAT.molding);
+  const westCutMeshes = [mainWestWall, mainWestBase, mainWestCrown];
   const outerWalls = [
-    addBox(archGroup, 'Wall_Main_W', -T_EXT, 0, 0, 3500, 0, H_CEIL, MAT.wall),
+    mainWestWall,
     addBox(archGroup, 'Wall_Main_E', 3750, 3750 + T_EXT, -T_INT, 3500, 0, H_CEIL, MAT.wall),
     addBox(archGroup, 'Wall_Main_N_W', -T_EXT, 104, -T_INT, 0, 0, H_CEIL, MAT.wall),
     addBox(archGroup, 'Wall_Main_N_Top', 104, 904, -T_INT, 0, 2050, H_CEIL, MAT.wall),
     addBox(archGroup, 'Wall_Main_N_Run', 904, 3750, -T_INT, 0, 0, H_CEIL, MAT.wall),
     addBox(archGroup, 'Base_N', 968, 3750, 0, 14, 0, 80, MAT.molding),
     addBox(archGroup, 'Base_E', 3736, 3750, 0, 3500, 0, 80, MAT.molding),
-    addBox(archGroup, 'Base_W', 0, 14, 0, 3500, 0, 80, MAT.molding),
+    mainWestBase,
     addBox(archGroup, 'Crown_N', 0, 3750, 0, 26, H_CEIL - 42, H_CEIL, MAT.molding),
     addBox(archGroup, 'Crown_E', 3724, 3750, 0, 3500, H_CEIL - 42, H_CEIL, MAT.molding),
-    addBox(archGroup, 'Crown_W', 0, 26, 0, 3500, H_CEIL - 42, H_CEIL, MAT.molding),
+    mainWestCrown,
     // Detailed Soopro Walnut Wide Switch Plate + 2 Tactile Rocker Buttons!
     addRoundedBox(archGroup, 'Switch_Soopro_Plate', 974, 1046, 0, 14, 1120, 1242, 6, 2, MAT.walnutV),
     addBox(archGroup, 'Switch_Soopro_Btn1', 986, 1034, 12, 20, 1184, 1226, MAT.walnutH),
@@ -2012,7 +2041,7 @@
 
   archHighHide.push(smallCurtainPivot, mainWinSlidePivot, smallWinSlidePivot, mainCurtLPivot, mainCurtRPivot, swCurtNPivot, swCurtSPivot);
   archGroup.traverse(obj => {
-    if (!obj.isMesh || obj === isoSouthStub) return;
+    if (!obj.isMesh || obj === isoSouthStub || obj === isoWestStub) return;
     const nm = obj.name || '';
     if (KEEP_UNCLIPPED_RE.test(nm) || nm === '') return;
     if (HIGH_HIDE_RE.test(nm)) { archHighHide.push(obj); return; }
@@ -2242,21 +2271,98 @@
       leg.position.x += sx * 0.016; leg.position.z += sz * 0.014;
     });
 
-    // Dark Felt Desk Mat + Detailed MacBook Pro + Mechanical Keyboard + Ergonomic Mouse + Arched Desk Lamp!
-    addRoundedBox(g, 'Desk_Mat', -540, 260, -205, 115, 750, 754, 14, 1, MAT.deskMat, o);
-    addRoundedBox(g, 'MacBook_Base', 240, 552, -130, 90, 750, 762, 12, 2, MAT.stainless, o);
-    addBox(g, 'MacBook_KB', 265, 527, -105, 25, 761, 764, MAT.black, o);
-    addBox(g, 'MacBook_TP', 355, 437, -120, -68, 761, 764, MAT.sashAlu, o);
-    const mbLid = addRoundedBox(g, 'MacBook_Lid', 240, 552, 82, 92, 762, 974, 10, 2, MAT.stainless, o);
-    mbLid.rotation.x = 0.17; mbLid.position.z = 104 * MM;
-    const mbScr = addBox(g, 'MacBook_Scr', 248, 544, 79, 83, 772, 964, MAT.screen, o);
-    mbScr.rotation.x = 0.17; mbScr.position.z = 101 * MM;
-    addRoundedBox(g, 'Mech_KB', -235, 85, -165, -45, 754, 774, 8, 3, MAT.kbMat, o);
-    addRoundedBox(g, 'Ergo_Mouse', 135, 200, -145, -42, 754, 788, 26, 12, MAT.appliance, o);
-    // Curved Arch Desk Lamp (Lathe dome + curved metal neck)
-    addCyl(g, 'DL_Base', 435, 110, 750, 770, 68, 62, MAT.black, 20, o);
-    addBentTube(g, 'DL_Neck', [[435, 110, 770], [445, 155, 980], [420, 120, 1145], [380, 65, 1105]], 7.5, MAT.brass, 20, o);
-    addLathe(g, 'DL_Shade', 380, 65, 1020, [[118,0],[108,45],[65,86],[28,96]], MAT.lampGlow, 22, o);
+    // Matte Black Leather/Felt Desk Pad (User's Right Work Zone X:-748..+152) + Over-the-Desk Deep-Green Runner Drape (User's Left Dryer Zone X:+195..+775!)
+    addRoundedBox(g, 'Desk_Mat', -748, 152, -208, 132, 750, 754, 14, 1, MAT.deskMat, o);
+    addRoundedBox(g, 'Mech_KB', -255, 65, -172, -52, 754, 774, 8, 3, MAT.kbMat, o);
+    addRoundedBox(g, 'Ergo_Mouse', -368, -303, -155, -52, 754, 788, 26, 12, MAT.appliance, o);
+
+    // ---- INTERACTABLE #17: 책상 위로 씌우는 건조기 앞·뒤 딥그린 천 (닫힘 시 앞·뒤 바닥까지 늘어뜨림 ↔ 클릭 시 앞천 책상 위로 젖힘!) ----
+    const dco = { furnId: spec.id, interactId: 'dryer_curtain' };
+    // 1. Flat Woven Deep-Green Runner resting flush ON TOP of Sorano walnut tabletop (X:+195..+775, Z:-254..+254, Y:750..757mm!)
+    addRoundedBox(g, 'DeskDrape_Top', 195, 775, -254, 254, 750, 757, 10, 3, MAT.deepGreenCloth, dco);
+    // Soft rounded waterfall edge shoulders wrapping smoothly over front (Z=-254) and back (Z=+254) walnut lips!
+    const fLip = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.580, 14), MAT.deepGreenCloth);
+    fLip.rotation.z = Math.PI / 2; fLip.position.set(485 * MM, 746 * MM, -255 * MM);
+    fLip.castShadow = true; fLip.receiveShadow = true; tagMesh(fLip, dco); g.add(fLip);
+    const bLip = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.580, 14), MAT.deepGreenCloth);
+    bLip.rotation.z = Math.PI / 2; bLip.position.set(485 * MM, 746 * MM, 255 * MM);
+    bLip.castShadow = true; bLip.receiveShadow = true; tagMesh(bLip, dco); g.add(bLip);
+
+    // Helper: soft vertical pleated linen cascade hanging from desk edge (Y=748 -> Y=22mm above floor!)
+    function makeDeskCascadePanel(pName, wMm, hMm, folds, ampMm) {
+      const wM = wMm * MM, hM = hMm * MM, aM = ampMm * MM;
+      const geo = new THREE.PlaneGeometry(wM, hM, folds * 8, 12);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const px = pos.getX(i), py = pos.getY(i);
+        const u = (px / wM) + 0.5, v = 0.5 - (py / hM); // 0=top desk lip .. 1=bottom hem
+        const wave = Math.sin(u * folds * Math.PI * 2) * aM * (0.14 + 0.86 * v);
+        pos.setZ(i, wave);
+      }
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, MAT.deepGreenCloth);
+      mesh.name = pName; mesh.position.set(0, -hM * 0.5, 0);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      tagMesh(mesh, dco);
+      return mesh;
+    }
+
+    // 2. Front Waterfall Drape (Z=-259 -> 65mm in front of Minix chrome door, 36mm in front of walnut legs, hangs down to Y=22mm!)
+    const deskDrapeFrontPivot = new THREE.Group();
+    deskDrapeFrontPivot.name = 'DeskDrape_FrontPivot';
+    deskDrapeFrontPivot.position.set(485 * MM, 748 * MM, -259 * MM);
+    g.add(deskDrapeFrontPivot);
+    deskDrapeFrontPivot.add(makeDeskCascadePanel('DeskDrape_Front', 580, 726, 8, 8.5));
+    addBox(deskDrapeFrontPivot, 'DeskDrape_FrontHem', -290, 290, -5, 5, -726, -710, MAT.deepGreenFringe, dco);
+
+    // 3. Flipped-Back Folded Cloth Stack ON TOP of Front Desk Edge (visible smoothly when Front Drape is flipped open!)
+    const deskDrapeFolded = new THREE.Group();
+    deskDrapeFolded.name = 'DeskDrape_FoldedOnDesk';
+    deskDrapeFolded.position.set(485 * MM, 757 * MM, -206 * MM);
+    g.add(deskDrapeFolded);
+    addRoundedBox(deskDrapeFolded, 'DeskDrape_Fold1', -288, 288, -50, 52, 0, 18, 12, 6, MAT.deepGreenCloth, dco);
+    addRoundedBox(deskDrapeFolded, 'DeskDrape_Fold2', -284, 284, -42, 40, 15, 34, 12, 6, MAT.deepGreenCloth, dco);
+    addRoundedBox(deskDrapeFolded, 'DeskDrape_FoldTrim', -284, 284, 34, 48, 20, 32, 6, 3, MAT.deepGreenFringe, dco);
+    deskDrapeFolded.visible = false;
+
+    // 4. Rear Waterfall Drape (Z=+259 -> hangs cleanly down back of desk to Y=22mm, 100% concealing Minix from behind!)
+    const deskDrapeBackPivot = new THREE.Group();
+    deskDrapeBackPivot.name = 'DeskDrape_BackPivot';
+    deskDrapeBackPivot.position.set(485 * MM, 748 * MM, 259 * MM);
+    g.add(deskDrapeBackPivot);
+    deskDrapeBackPivot.add(makeDeskCascadePanel('DeskDrape_Back', 580, 726, 8, 8.0));
+    addBox(deskDrapeBackPivot, 'DeskDrape_BackHem', -290, 290, -5, 5, -726, -710, MAT.deepGreenFringe, dco);
+
+    registerInteractable({
+      id: 'dryer_curtain', name: '책상 위 건조기 딥그린 앞·뒤 천', group: '가구 도어·서랍',
+      apply: (p) => {
+        // Closed (p=0): front cloth cascades straight down from desk top to floor hiding Minix!
+        // Open (p=1): front cloth flips cleanly up & folds onto front edge of desk exposing Minix!
+        deskDrapeFrontPivot.scale.y = THREE.MathUtils.lerp(1.0, 0.035, p);
+        deskDrapeFrontPivot.visible = p < 0.96;
+        deskDrapeFolded.visible = p > 0.08;
+        const fs = THREE.MathUtils.lerp(0.15, 1.0, p);
+        deskDrapeFolded.scale.set(1, fs, THREE.MathUtils.lerp(0.35, 1.0, p));
+      }
+    });
+
+    // MacBook Pro placed cleanly on User's Right Work Zone (Matte Black Desk Pad, clear of Left Deep-Green Dryer Drape!)
+    const macGroup = new THREE.Group();
+    macGroup.name = 'MacBook_RightZone';
+    macGroup.position.set(-565 * MM, 754 * MM, -10 * MM);
+    macGroup.rotation.y = -0.22; // ergonomically angled toward seated user!
+    g.add(macGroup);
+    addRoundedBox(macGroup, 'MacBook_Base', -156, 156, -110, 110, 0, 12, 12, 2, MAT.stainless, o);
+    addBox(macGroup, 'MacBook_KB', -131, 131, -85, 45, 11, 14, MAT.black, o);
+    addBox(macGroup, 'MacBook_TP', -41, 41, -100, -48, 11, 14, MAT.sashAlu, o);
+    const mbLid = addRoundedBox(macGroup, 'MacBook_Lid', -156, 156, 98, 108, 12, 224, 10, 2, MAT.stainless, o);
+    mbLid.rotation.x = 0.17; mbLid.position.z = 122 * MM;
+    const mbScr = addBox(macGroup, 'MacBook_Scr', -148, 148, 94, 98, 22, 214, MAT.screen, o);
+    mbScr.rotation.x = 0.17; mbScr.position.z = 116.5 * MM;
+    // Curved Arch Desk Lamp tucked neatly at rear-left corner of Deep-Green Runner (front drape folds open with 0mm interference!)
+    addCyl(g, 'DL_Base', 485, 138, 757, 777, 68, 62, MAT.black, 20, o);
+    addBentTube(g, 'DL_Neck', [[485, 138, 777], [495, 178, 987], [470, 144, 1152], [430, 92, 1112]], 7.5, MAT.brass, 20, o);
+    addLathe(g, 'DL_Shade', 430, 92, 1027, [[118,0],[108,45],[65,86],[28,96]], MAT.lampGlow, 22, o);
 
     // Multi-Detail NB F100A Gas-Spring Monitor Arm (C-clamp + gas piston + knuckles + VESA + 32" slim bezel display)
     registerInteractable({
@@ -2339,106 +2445,6 @@
     // Door handle recess indent on left rim
     const mPull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.075, 0.022), MAT.stainless);
     mPull.position.set(-0.312, 0, -0.008); tagMesh(mPull, mdo); minixDoorPivot.add(mPull);
-
-    // ---- INTERACTABLE #17: 건조기 앞·상·뒤 딥그린 직조 천 가림막 (닫힘 시 건조기 비노출 ↔ 클릭 시 말려 올라가며 개방!) ----
-    const dco = { furnId: spec.id, interactId: 'dryer_curtain' };
-    // Top draped cloth cap resting flush atop Minix (y=634..646, clears Sorano 666mm apron by 20mm!)
-    addRoundedBox(g, 'DryerCloth_Top', -258, 258, -242, 236, 634, 646, 12, 4, MAT.deepGreenCloth, dco);
-
-    // Helper: soft vertical pleated linen skirt hanging downward from y=0 to y=-hM inside its top pivot
-    function makeDryerPleatPanel(pName, wMm, hMm, folds, ampMm) {
-      const wM = wMm * MM, hM = hMm * MM, aM = ampMm * MM;
-      const geo = new THREE.PlaneGeometry(wM, hM, folds * 8, 10);
-      const pos = geo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const px = pos.getX(i), py = pos.getY(i);
-        const u = (px / wM) + 0.5, v = 0.5 - (py / hM); // 0=top..1=bottom
-        const wave = Math.sin(u * folds * Math.PI * 2) * aM * (0.28 + 0.72 * v);
-        pos.setZ(i, wave);
-      }
-      geo.computeVertexNormals();
-      const mesh = new THREE.Mesh(geo, MAT.deepGreenCloth);
-      mesh.name = pName; mesh.position.set(0, -hM * 0.5, 0);
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      tagMesh(mesh, dco);
-      return mesh;
-    }
-
-    // Front Pleated Curtain Pivot (at Z=-242, Y=640 -> +14mm clean clearance past chrome rim/handle, ZERO poke-through!)
-    const dryerFrontPivot = new THREE.Group();
-    dryerFrontPivot.name = 'DryerCloth_FrontPivot';
-    dryerFrontPivot.position.set(0, 640 * MM, -242 * MM);
-    g.add(dryerFrontPivot);
-    dryerFrontPivot.add(makeDryerPleatPanel('DryerCloth_Front', 516, 626, 7, 6.5));
-    // Bottom stitched weighted hem + trim strip on front drape
-    addBox(dryerFrontPivot, 'DryerCloth_FrontHem', -258, 258, -5, 5, -626, -610, MAT.deepGreenFringe, dco);
-
-    // Rolled-Up Front Linen Bolster + Twin Leather Tie-Straps (grows smoothly as front curtain rolls up!)
-    const dryerFrontRoll = new THREE.Group();
-    dryerFrontRoll.name = 'DryerCloth_FrontRoll';
-    dryerFrontRoll.position.set(0, 618 * MM, -244 * MM);
-    g.add(dryerFrontRoll);
-    const fRollMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.520, 18), MAT.deepGreenCloth);
-    fRollMesh.rotation.z = Math.PI / 2; fRollMesh.castShadow = true; fRollMesh.receiveShadow = true;
-    tagMesh(fRollMesh, dco); dryerFrontRoll.add(fRollMesh);
-    for (const sx of [-150, 150]) {
-      const strap = new THREE.Mesh(new THREE.TorusGeometry(0.030, 0.0045, 8, 18), MAT.leatherStrap);
-      strap.rotation.y = Math.PI / 2; strap.position.set(sx * MM, 0, 0);
-      tagMesh(strap, dco); dryerFrontRoll.add(strap);
-    }
-
-    // Back Pleated Curtain Pivot (at Z=+236, Y=640 -> hides entire rear face toward South window when closed!)
-    const dryerBackPivot = new THREE.Group();
-    dryerBackPivot.name = 'DryerCloth_BackPivot';
-    dryerBackPivot.position.set(0, 640 * MM, 236 * MM);
-    g.add(dryerBackPivot);
-    dryerBackPivot.add(makeDryerPleatPanel('DryerCloth_Back', 516, 626, 7, 6.5));
-    addBox(dryerBackPivot, 'DryerCloth_BackHem', -258, 258, -5, 5, -626, -610, MAT.deepGreenFringe, dco);
-
-    const dryerBackRoll = new THREE.Group();
-    dryerBackRoll.name = 'DryerCloth_BackRoll';
-    dryerBackRoll.position.set(0, 618 * MM, 238 * MM);
-    g.add(dryerBackRoll);
-    const bRollMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.520, 16), MAT.deepGreenCloth);
-    bRollMesh.rotation.z = Math.PI / 2; bRollMesh.castShadow = true;
-    tagMesh(bRollMesh, dco); dryerBackRoll.add(bRollMesh);
-
-    // Side Draped Skirts (anchored at rear Z=+234, completely cover white sides when closed & fold neatly back when open!)
-    const dryerSidePivot = new THREE.Group();
-    dryerSidePivot.name = 'DryerCloth_SidePivot';
-    dryerSidePivot.position.set(0, 0, 234 * MM);
-    g.add(dryerSidePivot);
-    for (const sx of [-257, 257]) {
-      const sGeo = new THREE.PlaneGeometry(476 * MM, 620 * MM, 8, 8);
-      const sPos = sGeo.attributes.position;
-      for (let i = 0; i < sPos.count; i++) {
-        const px = sPos.getX(i), py = sPos.getY(i);
-        sPos.setZ(i, Math.sin(px * 26) * 0.004 * (0.5 - py / (620 * MM)));
-      }
-      sGeo.computeVertexNormals();
-      const sm = new THREE.Mesh(sGeo, MAT.deepGreenCloth);
-      sm.name = `DryerCloth_Side_${sx}`;
-      sm.rotation.y = Math.PI / 2;
-      sm.position.set(sx * MM, 330 * MM, -238 * MM);
-      sm.castShadow = true; sm.receiveShadow = true;
-      tagMesh(sm, dco); dryerSidePivot.add(sm);
-    }
-
-    registerInteractable({
-      id: 'dryer_curtain', name: '건조기 딥그린 앞·뒤 가림천', group: '가구 도어·서랍',
-      apply: (p) => {
-        dryerFrontPivot.scale.y = THREE.MathUtils.lerp(1.0, 0.055, p);
-        dryerBackPivot.scale.y = THREE.MathUtils.lerp(1.0, 0.10, p);
-        dryerSidePivot.scale.z = THREE.MathUtils.lerp(1.0, 0.36, p);
-        const rScale = THREE.MathUtils.lerp(0.18, 1.0, p);
-        dryerFrontRoll.visible = p > 0.04;
-        dryerFrontRoll.scale.set(1, rScale, rScale);
-        dryerBackRoll.visible = p > 0.04;
-        dryerBackRoll.scale.set(1, rScale, rScale);
-      }
-    });
-    dryerFrontRoll.visible = false;
-    dryerBackRoll.visible = false;
   }
 
   // ---- 6.3 TRUVE GAMGAK 2000 (3mm SHADOW REVEALS + 20" SUITCASE + OPEN-BACK BOOKS/POTHOS LEAVES/MUSHROOM LAMP!) ----
@@ -2731,151 +2737,111 @@
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
 
-    // (A) Hezro Misba Walnut X-Leg Table
+    // (A) Hezro Misba Walnut X-Leg Table (100% Opaque Matte Solid Walnut — ZERO glossy glass sheen!)
     tableMisbaGroup = new THREE.Group(); tableMisbaGroup.name = 'Table_Hezro_Misba'; g.add(tableMisbaGroup);
-    addRoundedBox(tableMisbaGroup, 'Misba_Top', -300, 300, -500, 500, 404, 430, 26, 5, MAT.walnutH, o);
+    addRoundedBox(tableMisbaGroup, 'Misba_Top', -300, 300, -500, 500, 404, 430, 26, 5, MAT.misbaWalnutH, o);
     for (const tz of [-370, 370]) {
-      addRod(tableMisbaGroup, `Misba_X1_${tz}`, [-245, tz, 18], [245, tz, 404], 18, MAT.walnutV, 12, o);
-      addRod(tableMisbaGroup, `Misba_X2_${tz}`, [245, tz, 18], [-245, tz, 404], 18, MAT.walnutV, 12, o);
+      addRod(tableMisbaGroup, `Misba_X1_${tz}`, [-245, tz, 18], [245, tz, 404], 18, MAT.misbaWalnutV, 12, o);
+      addRod(tableMisbaGroup, `Misba_X2_${tz}`, [245, tz, 18], [-245, tz, 404], 18, MAT.misbaWalnutV, 12, o);
       const bolt = addCyl(tableMisbaGroup, `Misba_Bolt_${tz}`, 0, tz, 200, 224, 10, 10, MAT.brass, 12, o);
       bolt.rotation.x = Math.PI / 2; bolt.position.set(0, 211 * MM, tz * MM);
-      addRoundedBox(tableMisbaGroup, `Misba_Ft_${tz}`, -265, 265, tz-20, tz+20, 0, 28, 12, 4, MAT.walnutH, o);
+      addRoundedBox(tableMisbaGroup, `Misba_Ft_${tz}`, -265, 265, tz-20, tz+20, 0, 28, 12, 4, MAT.misbaWalnutH, o);
     }
-    addRod(tableMisbaGroup, 'Misba_Tie', [0, -370, 211], [0, 370, 211], 14, MAT.walnutH, 10, o);
+    addRod(tableMisbaGroup, 'Misba_Tie', [0, -370, 211], [0, 370, 211], 14, MAT.misbaWalnutH, 10, o);
     addRoundedBox(tableMisbaGroup, 'Fabbit_Box', -42, 8, -175, 55, 430, 456, 4, 1.5, MAT.stainless, o);
     addBox(tableMisbaGroup, 'Fabbit_Slot', -22, -12, -155, 35, 455, 458, MAT.black, o);
     addBentTube(tableMisbaGroup, 'Incense_Smoke', [[-17, -60, 458], [-8, -50, 530], [-25, -40, 610], [-10, -25, 695]], 6, MAT.smoke, 18, { cast: false, ray: false });
-    addCyl(tableMisbaGroup, 'Misba_Coaster', 75, 195, 430, 438, 50, 50, MAT.walnutH, 18, o);
+    addCyl(tableMisbaGroup, 'Misba_Coaster', 75, 195, 430, 438, 50, 50, MAT.misbaWalnutH, 18, o);
     addLathe(tableMisbaGroup, 'Misba_Mug', 75, 195, 438, [[34,0],[40,18],[42,76],[38,84],[34,84],[33,12]], MAT.ceramic, 20, o);
     const mugH = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0055, 8, 16, Math.PI), MAT.ceramic);
     mugH.position.set(115 * MM, 480 * MM, 195 * MM); mugH.rotation.z = -Math.PI / 2; tagMesh(mugH, o); tableMisbaGroup.add(mugH);
 
-    // (B) Nookten Mobo Vintage 201 Stainless Steel 2in1 Dual Table (Ohouse 4066872 — 1000×680 & 1200×680, H380↔H700!)
-    function alignStrut(mesh, x0, y0, z0, x1, y1, z1) {
-      const a = new THREE.Vector3(x0 * MM, y0 * MM, z0 * MM);
-      const b = new THREE.Vector3(x1 * MM, y1 * MM, z1 * MM);
-      const d = b.clone().sub(a);
-      const len = d.length();
-      mesh.position.copy(a).add(b).multiplyScalar(0.5);
-      mesh.scale.set(1, Math.max(0.01, len), 1);
-      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    }
-
+    // (B) AUTHENTIC 1:1 NOOKTEN MOBO VINTAGE 201 ROUND-TUBE STAINLESS 2in1 TABLE (Ohouse 4066872!)
+    // Verified directly from product photos: ONE rigid Ø19mm round stainless frame that rotates 90° upright
+    // (Low D680×H450 with H380 top <-> Standing D450×H680 with H700 top overhanging cleanly — ZERO scissor hinges, ZERO fake lower storage!)
     function buildMoboAssembly(widthMm) {
       const root = new THREE.Group();
       root.name = `Table_Nookten_Mobo_${widthMm}`;
       root.visible = false;
       g.add(root);
       const hw = widthMm * 0.5;   // 500 or 600
-      const hd = 340;             // D = 680mm exact!
-      const mo = { furnId: spec.id };
+      const R = 9.5;              // Authentic Ø19mm brushed 201 round stainless steel pipe!
       const mlo = { furnId: spec.id, interactId: 'mobo_lift_mode' };
 
-      // 1. Rubber Floor Glides & Lower 20×20mm 201 Brushed Stainless Chassis (Zero Coplanar Overlap!)
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-        const px = sx * (hd - 10), pz = sz * (hw - 10);
-        addCyl(root, `Mobo_Pad_${sx}_${sz}`, px, pz, 0, 8, 11, 11, MAT.black, 12, mo);
-        // 4 Main Lower Square-Tube Corner Posts (y = 8..510mm; top rail 510..530 rests flush on top!)
-        addBox(root, `Mobo_Post_${sx}_${sz}`, px - 10, px + 10, pz - 10, pz + 10, 8, 510, MAT.moboSteel, mo);
-        // Precision Brushed Telescopic Collar Clamp at y=502..512
-        addBox(root, `Mobo_Col_${sx}_${sz}`, px - 11.5, px + 11.5, pz - 11.5, pz + 11.5, 502, 512, MAT.chrome, mo);
-      }
-      // Left & Right End Bottom Floor Bars + Mid Support Bars (strictly between corner posts!)
-      for (const sz of [-1, 1]) {
-        const z0 = sz < 0 ? -hw : hw - 20, z1 = sz < 0 ? -hw + 20 : hw;
-        addBox(root, `Mobo_EndBot_${sz}`, -(hd - 20), (hd - 20), z0, z1, 8, 28, MAT.moboSteel, mo);
-        addBox(root, `Mobo_EndLowSup_${sz}`, -(hd - 20), (hd - 20), z0 + 1, z1 - 1, 336, 356, MAT.moboSteel, mo);
-      }
-      // Rear Lengthwise Lower & Under-Top Stabilizer Bars (keeps front & back open above Low tabletop just like real Mobo!)
-      addBox(root, 'Mobo_RearBotBar', -hd, -hd + 20, -(hw - 20), (hw - 20), 8, 28, MAT.moboSteel, mo);
-      addBox(root, 'Mobo_RearMidBar', -hd + 2, -hd + 18, -(hw - 20), (hw - 20), 336, 354, MAT.moboSteel, mo);
+      // 1. Single Rigid Ø19mm Round Brushed 201 Stainless Open Frame (rotates 0° -> +90° around Z!)
+      const frameGrp = new THREE.Group();
+      frameGrp.name = `Mobo_RigidFrame_${widthMm}`;
+      root.add(frameGrp);
 
-      // 2. Open Under-Table Storage Shelf Bay (y=146..166mm — exposed clearly when lifted to H700!)
-      addBox(root, 'Mobo_ShelfRailL', -248, -230, -(hw - 20), (hw - 20), 140, 156, MAT.moboSteel, mo);
-      addBox(root, 'Mobo_ShelfRailR', 230, 248, -(hw - 20), (hw - 20), 140, 156, MAT.moboSteel, mo);
-      for (const sz of [-1, 1]) {
-        const zc = sz * (hw - 24);
-        addBox(root, `Mobo_ShelfEnd_${sz}`, -248, 248, zc - 7, zc + 7, 140, 156, MAT.moboSteel, mo);
-      }
-      // Dark Matte Metal Storage Tray + Hardcover Art Books + Remote/Coaster Tray inside Lower Bay
-      addRoundedBox(root, 'Mobo_BayDeck', -252, 252, -(hw - 30), (hw - 30), 156, 168, 8, 2, MAT.moboShelf, mo);
-      addRoundedBox(root, 'Mobo_Book1', -185, 115, -(hw - 85), -(hw - 325), 168, 198, 4, 2, MAT.moboBook1, mo);
-      const bk2 = addRoundedBox(root, 'Mobo_Book2', -160, 95, -(hw - 105), -(hw - 305), 198, 222, 4, 2, MAT.moboBook2, mo);
-      bk2.rotation.y = 0.08;
-      addRoundedBox(root, 'Mobo_OrgTray', -130, 155, (hw - 310), (hw - 75), 168, 200, 10, 3, MAT.black, mo);
-      addRoundedBox(root, 'Mobo_Remote', -85, 85, (hw - 235), (hw - 190), 200, 214, 6, 2, MAT.stainless, mo);
-      addCyl(root, 'Mobo_Candle', 10, (hw - 125), 200, 265, 32, 32, MAT.ceramic, 16, mo);
-
-      // 3. Telescoping Upper Double-Rail 201 Steel Frame (yOffset: 0 at Low H530 -> +146mm at High H676!)
-      const upperFrame = new THREE.Group();
-      upperFrame.name = `Mobo_Upper_${widthMm}`;
-      root.add(upperFrame);
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-        const px = sx * (hd - 10), pz = sz * (hw - 10);
-        // Inner telescopic stainless sleeve (16×16mm inside 20×20mm post — ZERO coplanar z-fighting!)
-        addBox(upperFrame, `Mobo_Slv_${sx}_${sz}`, px - 8, px + 8, pz - 8, pz + 8, 355, 510, MAT.moboSteel, mlo);
-      }
-      for (const sz of [-1, 1]) {
-        const z0 = sz < 0 ? -hw : hw - 20, z1 = sz < 0 ? -hw + 20 : hw;
-        // Iconic Dual End-Frame Guardrails ONLY on left & right short ends (matches official Mobo CAD 100%!)
-        addBox(upperFrame, `Mobo_TopRail_${sz}`, -hd, hd, z0, z1, 510, 530, MAT.moboSteel, mlo);
-        addBox(upperFrame, `Mobo_MidRail_${sz}`, -(hd - 20), (hd - 20), z0 + 2, z1 - 2, 438, 456, MAT.moboSteel, mlo);
+      // Helper for smooth rounded corner joint spheres on Ø19mm welded steel pipes
+      const jointGeo = new THREE.SphereGeometry(R * MM, 10, 10);
+      function addMoboJoint(u, v, z) {
+        const j = new THREE.Mesh(jointGeo, MAT.moboSteel);
+        j.position.set(u * MM, v * MM, z * MM);
+        j.castShadow = true; tagMesh(j, mlo); frameGrp.add(j);
       }
 
-      // 4. Articulated Twin Black-Steel Scissor-Lift Hinges (dynamically pinned from chassis to tabletop!)
-      const strutGeo = new THREE.BoxGeometry(0.018, 1.0, 0.008);
-      const struts = [];
+      // Left & Right End Hoops (u: -330..+330 = 680mm long side, v: 10..440 = 450mm short side!)
       for (const sz of [-1, 1]) {
-        const zPos = sz * (hw - 36);
-        const sFront = new THREE.Mesh(strutGeo, MAT.moboScissor);
-        const sRear = new THREE.Mesh(strutGeo, MAT.moboScissor);
-        const sCross = new THREE.Mesh(strutGeo, MAT.moboScissor);
-        const pinM = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.022, 10), MAT.chrome);
-        pinM.rotation.x = Math.PI / 2;
-        [sFront, sRear, sCross, pinM].forEach(m => { m.castShadow = true; tagMesh(m, mlo); root.add(m); });
-        struts.push({ zPos, sFront, sRear, sCross, pinM });
+        const z = sz * (hw - 10);
+        // Bottom-in-Low / Front-Leg-in-High (v=10, u=-330..+330)
+        addRod(frameGrp, `Mobo_PBot_${sz}`, [-330, z, 10], [330, z, 10], R, MAT.moboSteel, 14, mlo);
+        // Top-Guardrail-in-Low / Rear-Leg-in-High (v=440, u=-330..+360 — includes signature +30mm cantilevered pipe tip!)
+        addRod(frameGrp, `Mobo_PTop_${sz}`, [-330, z, 440], [360, z, 440], R, MAT.moboSteel, 14, mlo);
+        // Rear-Post-in-Low / Floor-EndBar-in-High (u=-330, v=10..440)
+        addRod(frameGrp, `Mobo_PRear_${sz}`, [-330, z, 10], [-330, z, 440], R, MAT.moboSteel, 14, mlo);
+        // Front-Post-in-Low / Top-EndBar-in-High (u=+330, v=10..440)
+        addRod(frameGrp, `Mobo_PFront_${sz}`, [330, z, 10], [330, z, 440], R, MAT.moboSteel, 14, mlo);
+        // Inner Tabletop-Support / Upper Sub-Bar (u=+252, v=10..440 -> becomes Y=592mm double-bar right under H700 top in Standing!)
+        addRod(frameGrp, `Mobo_PSub_${sz}`, [252, z, 10], [252, z, 440], R * 0.90, MAT.moboSteel, 12, mlo);
+        // Low-mode side tabletop rest rail (v=354, u=-330..+252 -> rests cleanly under H380 top in Low!)
+        addRod(frameGrp, `Mobo_PRest_${sz}`, [-330, z, 354], [252, z, 354], R * 0.85, MAT.moboSteel, 12, mlo);
+        // Welded corner caps
+        [[-330, 10], [330, 10], [-330, 440], [330, 440], [360, 440]].forEach(([cu, cv]) => addMoboJoint(cu, cv, z));
       }
 
-      // 5. Lifting Matte LPM Tabletop + 201 Brushed Steel Edge Rim + Props (clickable for H380 <-> H700!)
+      // Lengthwise Open Stretchers connecting Left & Right End Hoops (100% matching mobo_s3/s4/s5.jpg!)
+      // Twin close floor tie-bars in Standing (u=-330, v=10 & v=118) -> sleek low rear tie-bars in Low!
+      addRod(frameGrp, 'Mobo_TieRear1', [-330, -(hw - 10), 10],  [-330, (hw - 10), 10],  R, MAT.moboSteel, 14, mlo);
+      addRod(frameGrp, 'Mobo_TieRear2', [-330, -(hw - 10), 118], [-330, (hw - 10), 118], R * 0.92, MAT.moboSteel, 12, mlo);
+      // Front floor tie-bar in Low -> Front top support bar right under H700 tabletop in Standing!
+      addRod(frameGrp, 'Mobo_TieFront1', [330, -(hw - 10), 10],  [330, (hw - 10), 10],  R, MAT.moboSteel, 14, mlo);
+      // Front mid stabilizer bar in Low (seen crossing front in mobo_s3/s4.jpg) -> Mid top stabilizer in Standing!
+      addRod(frameGrp, 'Mobo_TieFront2', [330, -(hw - 10), 255], [330, (hw - 10), 255], R * 0.92, MAT.moboSteel, 12, mlo);
+      // Upper stabilizer tie bar (u=+252, v=354) -> sits cleanly UNDER H380 top in Low (100% open front/back!) & at Y=592 under H700 top in Standing!
+      addRod(frameGrp, 'Mobo_TieUpper', [252, -(hw - 10), 354], [252, (hw - 10), 354], R * 0.88, MAT.moboSteel, 12, mlo);
+
+      // 2. Solid 20mm 100% Opaque Pure Matte E0 LPM Tabletop (Matching Matte Edge — ZERO glossy/glassy illusion!)
       const topGroup = new THREE.Group();
       topGroup.name = `Mobo_TopGrp_${widthMm}`;
       root.add(topGroup);
-      // Slim Brushed Steel Outer Trim Frame around LPM slab
-      addRoundedBox(topGroup, `Mobo_Rim_${widthMm}`, -332, 332, -(hw - 22), (hw - 22), 358, 378, 8, 2, MAT.moboSteel, mlo);
-      // Matte Black / Warm White E0 LPM Slab (H380mm at Low -> H700mm at High!)
-      addRoundedBox(topGroup, `Mobo_Slab_${widthMm}`, -326, 326, -(hw - 28), (hw - 28), 360, 380, 6, 2, MAT.moboTop, mlo);
-      // Under-top steel mounting channels
-      for (const sz of [-1, 1]) {
-        addBox(topGroup, `Mobo_SubRail_${sz}`, -240, 240, sz * (hw - 42) - 8, sz * (hw - 42) + 8, 348, 358, MAT.moboScissor, mlo);
-      }
-      // Tabletop Props (glide up smoothly with tabletop!)
-      addRoundedBox(topGroup, `Mobo_Fabbit_${widthMm}`, -62, -12, -195, 35, 380, 406, 4, 1.5, MAT.stainless, mlo);
-      addBox(topGroup, `Mobo_FabbitSlot_${widthMm}`, -42, -32, -175, 15, 405, 408, MAT.black, mlo);
-      addCyl(topGroup, `Mobo_Coaster_${widthMm}`, 88, 195, 380, 388, 50, 50, MAT.walnutH, 18, mlo);
-      addLathe(topGroup, `Mobo_Mug_${widthMm}`, 88, 195, 388, [[34,0],[40,18],[42,76],[38,84],[34,84],[33,12]], MAT.ceramic, 20, mlo);
+      // 20mm Solid Matte Black / Warm White E0 LPM Board (sits flush Y=360..380 in Low, Y=680..700 in Standing!)
+      addRoundedBox(topGroup, `Mobo_Slab_${widthMm}`, -338, 338, -(hw - 21), (hw - 21), 0, 20, 4, 1.5, MAT.moboTop, mlo);
+      // Minimalist Tabletop Props (incense box + ceramic mug resting cleanly on solid 20mm LPM top!)
+      addRoundedBox(topGroup, `Mobo_Fabbit_${widthMm}`, -62, -12, -195, 35, 20, 46, 4, 1.5, MAT.stainless, mlo);
+      addBox(topGroup, `Mobo_FabbitSlot_${widthMm}`, -42, -32, -175, 15, 45, 48, MAT.black, mlo);
+      addCyl(topGroup, `Mobo_Coaster_${widthMm}`, 88, 195, 20, 28, 50, 50, MAT.misbaWalnutH, 18, mlo);
+      addLathe(topGroup, `Mobo_Mug_${widthMm}`, 88, 195, 28, [[34,0],[40,18],[42,76],[38,84],[34,84],[33,12]], MAT.ceramic, 20, mlo);
       const mh2 = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0055, 8, 16, Math.PI), MAT.ceramic);
-      mh2.position.set(128 * MM, 430 * MM, 195 * MM); mh2.rotation.z = -Math.PI / 2; tagMesh(mh2, mlo); topGroup.add(mh2);
+      mh2.position.set(128 * MM, 70 * MM, 195 * MM); mh2.rotation.z = -Math.PI / 2; tagMesh(mh2, mlo); topGroup.add(mh2);
 
-      function applyLift(p) {
-        const liftY = p * 320;      // 380mm -> 700mm (+320mm exact!)
-        const shiftX = p * 85;      // +85mm ergonomic reach toward Baot 2P sofa!
-        topGroup.position.set(shiftX * MM, liftY * MM, 0);
-        upperFrame.position.y = (p * 146) * MM; // End frame rises cleanly from 530mm -> 676mm!
-        const topBaseY = 352 + liftY;
-        struts.forEach(st => {
-          // Parallel dual lift arms + diagonal scissor brace
-          alignStrut(st.sRear,  -205, 166, st.zPos, -205 + shiftX, topBaseY, st.zPos);
-          alignStrut(st.sFront,  155, 166, st.zPos,  155 + shiftX, topBaseY, st.zPos);
-          alignStrut(st.sCross, -205, 166, st.zPos,  155 + shiftX, topBaseY, st.zPos);
-          st.pinM.position.set((-25 + shiftX * 0.5) * MM, (166 + topBaseY) * 0.5 * MM, st.zPos * MM);
-        });
+      // Authentic 90° Rigid-Frame Flip + Tabletop Swing Animation (p=0: Low H380 <-> p=1: Standing H700!)
+      function applyFlip(p) {
+        const angle = p * (Math.PI / 2);
+        frameGrp.rotation.z = angle;
+        // Exact floor-rolling pivot keeps frame resting cleanly on y=0 and centered on x=0 at both 0° and 90°!
+        frameGrp.position.set(225 * Math.sin(angle) * MM, 340 * Math.sin(angle) * MM, 0);
+        // Tabletop moves cleanly from Low (y=360 -> top H380) to Standing (y=680 -> top H700) with authentic mid-swing tilt!
+        const topY = THREE.MathUtils.lerp(360, 680, p) + Math.sin(p * Math.PI) * 55;
+        topGroup.position.set(0, topY * MM, 0);
+        topGroup.rotation.z = Math.sin(p * Math.PI) * 0.42;
       }
-      applyLift(0);
-      return { root, applyLift };
+      applyFlip(0);
+      return { root, applyLift: applyFlip };
     }
 
     registerInteractable({
-      id: 'mobo_lift_mode', name: '눅텐 모보 2in1 (좌식 H380 ↔ 입식 H700)', group: '가구 도어·서랍',
+      id: 'mobo_lift_mode', name: '눅텐 모보 2in1 (좌식 H380 ↔ 입식 H700 · 90° 변환)', group: '가구 도어·서랍',
       apply: (p) => {
         Object.values(moboAssemblies).forEach(a => a.applyLift(p));
       }
@@ -3161,7 +3127,7 @@
       liveMirrorMesh.visible = false;
       if (!isLowCut) {
         southGroup.visible = true;
-        ceilGroup.visible = true;
+        ceilGroup.visible = false;
         exteriorGroup.visible = true;
       }
       isoSouthStub.visible = false; gizmoGroup.visible = false; dimLinesGroup.visible = false;
@@ -3610,8 +3576,9 @@
   }
 
   const PRESETS = {
-    iso:     { eye: [1.55, 7.60, 8.90], target: [1.48, 0.25, -0.45], fov: 36, ortho: false, evening: false },
-    south:   { eye: [1.86, 1.44, 0.68], target: [1.86, 0.96, 3.38], fov: 56, ortho: false, evening: false },
+    hero:    { eye: [0.34, 1.48, 0.44], target: [2.36, 0.86, 2.52], fov: 60, ortho: false, evening: false },
+    iso:     { eye: [-5.10, 6.90, 0.90], target: [1.80, 0.35, 0.20], fov: 38, ortho: false, evening: false },
+    south:   { eye: [1.86, 1.38, 0.72], target: [1.80, 0.96, 3.38], fov: 56, ortho: false, evening: false },
     living:  { eye: [0.46, 1.46, 2.74], target: [2.58, 0.88, 1.12], fov: 54, ortho: false, evening: false },
     north:   { eye: [1.85, 1.38, 2.88], target: [1.78, 1.02, 0.22], fov: 55, ortho: false, evening: false },
     small:   { eye: [1.24, 1.38, -1.46], target: [3.30, 0.66, -2.18], fov: 56, ortho: false, evening: false },
@@ -3619,7 +3586,7 @@
     top:     { eye: [1.50, 12.0, -0.20], target: [1.50, 0.0, -0.20], fov: 40, ortho: true,  evening: false },
   };
 
-  let curCamKey = 'iso', toolMode = 'view', selectedFurnId = null, clampWalls = true;
+  let curCamKey = 'hero', toolMode = 'view', selectedFurnId = null, clampWalls = true;
   const state = {
     dims: true, evening: false, wallMode: 'auto', shaderPreset: 'cinematic',
     sofaColor: 'green', sofaArm: 'south', chairColor: 'darkgreen', rugColor: 'deepgreen', curtainColor: 'deepgreen',
@@ -3749,10 +3716,12 @@
       moboAssemblies[sz].root.visible = isMobo && (Number(sz) === v.size);
     });
     if (isMobo && v.topHex) {
-      MAT.moboTop.color.copy(srgbCol(v.color === 'black' ? '#14161a' : '#ebe7de'));
-      MAT.moboTop.roughness = v.color === 'black' ? 0.54 : 0.58;
-      MAT.moboTop.clearcoat = v.color === 'black' ? 0.06 : 0.04;
-      MAT.moboTop.envMapIntensity = v.color === 'black' ? 0.36 : 0.55;
+      MAT.moboTop.color.copy(srgbCol(v.color === 'black' ? '#25272a' : '#ebe6dc'));
+      MAT.moboTop.roughness = v.color === 'black' ? 0.88 : 0.86;
+      MAT.moboTop.metalness = 0.0;
+      MAT.moboTop.envMapIntensity = v.color === 'black' ? 0.18 : 0.20;
+      MAT.moboTop.transparent = false;
+      MAT.moboTop.opacity = 1.0;
     }
     const f = FURNITURE.table_hezro_misba;
     if (f) {
@@ -3842,7 +3811,7 @@
     const liftBtn = document.getElementById('btnMoboLift');
     if (liftBtn && interactById.mobo_lift_mode) {
       const lifted = !!interactById.mobo_lift_mode.open;
-      liftBtn.textContent = lifted ? '입식 H700 열림 → 좌식 H380 내리기' : '좌식 H380 → 입식 H700 리프트업';
+      liftBtn.textContent = lifted ? '입식 H700 → 좌식 H380 (90° 변환)' : '좌식 H380 → 입식 H700 (90° 변환)';
       liftBtn.className = 'mini-btn ' + (lifted ? 'primary' : 'forest');
     }
   }
@@ -4106,8 +4075,11 @@
     const isLow = state.wallMode === 'low';
     const isFloor = state.wallMode === 'floor';
     const isLowCut = isLow || isFloor;
-    const cutSouth = (state.wallMode === 'auto') && (curCamKey === 'iso' || isOrtho);
-    const hideCeil = isLowCut || (state.wallMode === 'glass') || ((state.wallMode === 'auto') && (elevated || curCamKey === 'iso' || isOrtho));
+    // In Isometric Auto-Cut, hide ONLY the empty West wall so South Wall + 220cm Main Room Curtain stay 100% VISIBLE!
+    const cutSouth = (state.wallMode === 'auto') && isOrtho;
+    const cutWest = (state.wallMode === 'auto') && (curCamKey === 'iso') && !isOrtho;
+    // Open-Top Dollhouse Mode by default: NEVER pop a roof/ceiling slab over any preset or free-orbit camera!
+    const hideCeil = true;
     const glassOn = (state.wallMode === 'glass');
 
     // 1. Update Wall Clipping Plane height (0ms instant cutaway, ZERO shader recompile!)
@@ -4121,15 +4093,17 @@
       wallCapSouthMid.visible = isFloor; // At 95cm South window sill is open; at 25cm lower brick wall is continuous!
     }
 
-    // 3. Toggle South wall, Ceilings, and High/Mid Wall-Mounted Fixtures (ZERO floating AC/curtains/windows!)
+    // 3. Toggle South/West walls, Ceilings, and High/Mid Wall-Mounted Fixtures (ZERO floating AC/curtains/windows!)
     ceilGroup.visible = !hideCeil;
     southGroup.visible = !cutSouth;
     isoSouthStub.visible = cutSouth;
     archHighHide.forEach(m => { m.visible = !isLowCut; });
     archMidHide.forEach(m => { m.visible = !isFloor; });
+    westCutMeshes.forEach(m => { if (cutWest) m.visible = false; else if (!archHighHide.includes(m)) m.visible = true; });
+    isoWestStub.visible = cutWest;
 
-    // 4. Real 3D Outdoor Sky & Distant Seoul Skyline (visible in interior/full views, hidden in diorama cutaway/top!)
-    const showExterior = !isOrtho && !isLowCut && (state.wallMode === 'full' || curCamKey !== 'iso');
+    // 4. Real 3D Outdoor Sky & Distant Seoul Skyline (visible in interior eye-level views; clean studio diorama grid in elevated/cutaway/top views!)
+    const showExterior = !isOrtho && !isLowCut && !elevated && curCamKey !== 'iso';
     exteriorGroup.visible = showExterior;
     gridHelper.visible = !showExterior;
 
@@ -4703,7 +4677,7 @@
     });
     doorArcGroup.visible = state.dims || interactById.door_main.prog > 0.02 || toolMode === 'move';
     const isLowCut = state.wallMode === 'low' || state.wallMode === 'floor';
-    const cutSouth = (state.wallMode === 'auto') && (curCamKey === 'iso' || isOrtho);
+    const cutSouth = (state.wallMode === 'auto') && isOrtho;
     const mainCurtOpen = !interactById.curtain_main_win || interactById.curtain_main_win.prog > 0.25;
     const smallCurtOpen = !interactById.curtain_small_win || interactById.curtain_small_win.prog > 0.25;
     sunShaftMain.visible = !cutSouth && !isLowCut && !isOrtho && mainCurtOpen && state.shaderPreset === 'cinematic';
@@ -4734,7 +4708,7 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLayout(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redoLayout(); return; }
-    const camMap = { '1': 'iso', '2': 'south', '3': 'living', '4': 'north', '5': 'small', '6': 'evening', '7': 'top' };
+    const camMap = { '1': 'hero', '2': 'iso', '3': 'south', '4': 'living', '5': 'north', '6': 'small', '7': 'evening', '8': 'top' };
     if (camMap[e.key]) { setCameraPreset(camMap[e.key]); return; }
     const k = e.key.toLowerCase();
     if (k === 'p') {
@@ -4805,7 +4779,7 @@
   interactById.curtain_small_door.open = true; interactById.curtain_small_door.prog = 1.0;
   renderDoorsList(); updateAllOpenBtn(); renderStyleUI();
   setShaderPreset('cinematic');
-  setCameraPreset('iso', true); selectFurniture('desk_sorano_1600', false);
+  setCameraPreset('hero', true); selectFurniture('desk_sorano_1600', false);
   stepInteractables(true); updateGizmoAndAudit(false); renderFrame();
 })();
 </script>
