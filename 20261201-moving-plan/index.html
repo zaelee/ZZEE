@@ -9,45 +9,39 @@
     <title>ZZAE Inventory</title>
     <meta
       name="description"
-      content="이사 19종 · 인테리어 17종(플랜 A 최종 확정 16종: 몬트디자인 보니타 Q · 룸앤홈 지아 스텐 행거 · 패런트 202 · 바오트 2P · 눅텐 모보 1000 블랙 · IKEA 뒤블링에 블랙 · 트루베 2000 세트 · 에코 소라노 엔틱 월넛 원목 책상 · 노스바유 NB F100A · 바이빔 170×230 · 리앤룸 2곳+데코지오 침대 100% 암막 · 수프로 월넛 스위치), 주방 35종, 위시리스트 24종, 캠핑 33종, A1 mini 19종을 한곳에서 관리하는 ZZAE Inventory."
+      content="이사·인테리어 35종(1차·2차·3차 구매 단계별 정리 · 총 20종 3,364,160원), 주방 36종(광파오븐 1차 · 나머지 2·3차), 위시리스트 24종, 캠핑 33종, A1 mini 19종을 한곳에서 관리하는 ZZAE Inventory."
     />
-    <link rel="stylesheet" href="./styles.css?v=20261230v2" />
-    <script src="./data.js?v=20261230v4" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261230v4" />
+    <script src="./data.js?v=20261230v5" defer></script>
     <script src="./camping-data.js?v=20261222dark" defer></script>
-    <script src="./app.js?v=20261230v6" defer></script>
+    <script src="./app.js?v=20261230v7" defer></script>
   </head>
   <body>
     <main class="shell">
       <div class="topbar">
         <a class="back" href="../index.html">← ZZEE Index</a>
         <nav class="topbar-links" aria-label="도면 및 3D 바로가기">
-          <a class="top-link" href="./real-floorplan-layout.html">평면도 ↗</a>
+          <a class="top-link" href="./real-floorplan-layout.html">실측 평면도 ↗</a>
           <a class="top-link" href="./planA-v3-3d-viewer.html">플랜 A 1:1 3D ↗</a>
-          <a class="top-link" href="./storage-3d-viewer.html">3D 프린터실 ↗</a>
           <a class="top-link" href="./curtain-install-guide.html">커튼·빔 가이드 ↗</a>
-          <a class="top-link" href="./blanket-series/index.html">블랭킷·러그 모음집 ↗</a>
         </nav>
       </div>
 
       <header class="hero">
         <div class="hero-copy">
           <h1>ZZAE Inventory</h1>
-          <p class="lead">이사 19 · 인테리어 17(플랜 A 확정 16) · 주방 35 · 위시 24 · 발견 0 · 캠핑 33 · A1 mini 19.</p>
-          <p class="update-stamp" id="headerStamp">Updated 2026-12-30 · 에코 소라노 원목 책상 + IKEA 뒤블링에 블랙 + 눅텐 모보 1000 블랙 반영 (인테리어 16종 3,033,390원)</p>
+          <p class="lead">이사·인테리어 35(1·2·3차) · 주방 36(광파오븐 1차) · 위시 24 · 발견 0 · 캠핑 33 · A1 mini 19.</p>
+          <p class="update-stamp" id="headerStamp">Updated 2026-12-30 · 이사·인테리어 1·2·3차 통합 (선택 20종 약 336만원) · 3D 프린터실 통합</p>
         </div>
 
         <nav class="domain-tiles" role="tablist" aria-label="도메인 전환">
           <button type="button" class="domain-tile is-active" role="tab" data-tab="moving" aria-selected="true">
-            <span>Moving</span>
-            <strong>이사 <em id="cnt-moving">19</em></strong>
-          </button>
-          <button type="button" class="domain-tile" role="tab" data-tab="interior" aria-selected="false">
-            <span>Interior</span>
-            <strong>인테리어 <em id="cnt-interior">17</em></strong>
+            <span>Moving · Interior</span>
+            <strong>이사·인테리어 <em id="cnt-moving">35</em></strong>
           </button>
           <button type="button" class="domain-tile" role="tab" data-tab="kitchen" aria-selected="false">
             <span>Kitchen</span>
-            <strong>주방 <em id="cnt-kitchen">35</em></strong>
+            <strong>주방 <em id="cnt-kitchen">36</em></strong>
           </button>
           <button type="button" class="domain-tile" role="tab" data-tab="wishlist" aria-selected="false">
             <span>Wish</span>
@@ -84,7 +78,7 @@
       </div>
 
       <footer class="board-footer">
-        <span>ZZAE Inventory · Updated 2026-12-29</span>
+        <span>ZZAE Inventory · Updated 2026-12-30</span>
         <span>결제 전 최신가·배송비 재확인 · 구매 실행 없음</span>
       </footer>
     </main>

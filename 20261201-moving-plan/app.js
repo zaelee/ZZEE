@@ -254,8 +254,7 @@
   const CAMPING_PACK_KEY = 'zzee-camping-pack-preview';
 
   const allMovingItems = DATA.moving.items || [];
-  const movingItems = allMovingItems.filter((i) => i.boardTab !== 'interior');
-  const interiorItems = allMovingItems.filter((i) => i.boardTab === 'interior');
+  const movingItems = allMovingItems;
   const kitchenItems = DATA.kitchen.items || [];
   const wishlistItems = DATA.wishlist.items || [];
   const discoverData = DATA.discover || {};
@@ -288,7 +287,7 @@
     return [...new Set(arr.map((id) => legacyAliases[id] || id).filter((id) => typeof id === 'string' && id))];
   }
 
-  const VALID_TABS = ['moving', 'interior', 'kitchen', 'wishlist', 'discover', 'camping', 'printer'];
+  const VALID_TABS = ['moving', 'kitchen', 'wishlist', 'discover', 'camping', 'printer'];
   const CAMPING_SECTION_HASHES = {
     'shared-gear': 'Shared Gear',
     backpacking: 'Backpacking',
@@ -297,9 +296,9 @@
 
   function resolveTabFromHash() {
     const raw = window.location.hash.replace(/^#/, '').trim();
-    if (raw === 'interior-planb') return { tab: 'interior', section: 'planb' };
-    if (raw === 'moving-plana') return { tab: 'moving', section: 'moving-plana' };
-    if (raw === 'moving-planb') return { tab: 'moving', section: 'moving-planb' };
+    if (raw === 'interior' || raw === 'interior-planb') return { tab: 'moving', section: raw === 'interior-planb' ? 'planb' : null };
+    if (raw === 'moving-plana') return { tab: 'moving', section: 'moving-wave1' };
+    if (raw === 'moving-planb') return { tab: 'moving', section: 'moving-wave3' };
     if (VALID_TABS.includes(raw)) return { tab: raw, section: null };
     if (['wishlist-brands', 'wishlist-apparel', 'wishlist-general', 'wishlist-washing-guide'].includes(raw)) {
       return { tab: 'wishlist', section: raw };
@@ -378,7 +377,7 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const PLAN_A_SYNC_VER = '2026-12-30-ecosorano-v4';
+    const PLAN_A_SYNC_VER = '2026-12-30-unified-v5';
     const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
     state.planASyncVer = PLAN_A_SYNC_VER;
     const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);
@@ -393,8 +392,9 @@
     const srcKitchen = unified?.kitchen || {};
     const srcKitchenOpts = unified?.kitchenOptions || {};
     for (const item of kitchenItems) {
+      const useDefault = needPlanASync && item.id === 'convection-oven' && typeof srcKitchen[item.id] !== 'boolean';
       state.kitchen[item.id] =
-        typeof srcKitchen[item.id] === 'boolean' ? srcKitchen[item.id] : item.include !== false;
+        !useDefault && typeof srcKitchen[item.id] === 'boolean' ? srcKitchen[item.id] : item.include !== false;
       if (Array.isArray(item.options) && item.options.length) {
         const chosen = srcKitchenOpts[item.id];
         const valid = item.options.some((o) => o.id === chosen);
@@ -442,10 +442,11 @@
     state.notes = unified?.notes && typeof unified.notes === 'object' ? { ...unified.notes } : {};
 
     const hashInfo = resolveTabFromHash();
+    const savedTab = unified?.activeTab === 'interior' ? 'moving' : unified?.activeTab;
     if (hashInfo.tab) {
       state.activeTab = hashInfo.tab;
-    } else if (VALID_TABS.includes(unified?.activeTab)) {
-      state.activeTab = unified.activeTab;
+    } else if (VALID_TABS.includes(savedTab)) {
+      state.activeTab = savedTab;
     }
 
     return state;
@@ -659,23 +660,21 @@
   }
 
   function calculateGrandSummary() {
-    const mv = calculateMoving(movingItems, state.moving);
-    const inr = calculateMoving(interiorItems, state.moving);
+    const mv = calculateMoving(allMovingItems, state.moving);
     const kt = calculateKitchen();
     const wl = calculateWishlist();
     const pr = calculatePrinter();
-    const min = mv.totalMin + inr.totalMin + kt.total + wl.krw;
-    const max = mv.totalMax + inr.totalMax + kt.total + wl.krw;
+    const min = mv.totalMin + kt.total + wl.krw;
+    const max = mv.totalMax + kt.total + wl.krw;
     const text = moneyRange(min, max) + (wl.usd > 0 ? ` + ${formatUsd(wl.usd)}` : '');
     return {
       mv,
-      inr,
       kt,
       wl,
       pr,
       min,
       max,
-      totalCount: mv.selected + inr.selected + kt.selected + wl.selected,
+      totalCount: mv.selected + kt.selected + wl.selected,
       text,
     };
   }
@@ -695,14 +694,15 @@
     $search.value = f.q;
 
     if (tab === 'moving') {
-      $search.placeholder = '이사 품목, 가전, 모델, 구매처 검색';
-      const cats = [...new Set(movingItems.map((i) => i.category))];
+      $search.placeholder = '이사·인테리어 가구, 커튼, 러그, 가전, 브랜드 검색';
+      const cats = [...new Set(allMovingItems.map((i) => i.category))];
       $primary.innerHTML =
-        '<option value="all">전체 웨이브·카테고리</option>' +
-        '<optgroup label="구매 웨이브">' +
-        '<option value="wave:wave1">1차 구매 (핵심 가전·수납)</option>' +
-        '<option value="wave:wave2">2차 구매 (생활용품·정리)</option>' +
-        '<option value="wave:owned">보유 · 가족지원</option>' +
+        '<option value="all">전체 구매 차수·카테고리</option>' +
+        '<optgroup label="구매 차수">' +
+        '<option value="wave:wave1">1차 구매 (이사 전·당일 필수)</option>' +
+        '<option value="wave:wave2">2차 구매 (입주 직후 1~2주)</option>' +
+        '<option value="wave:wave3">3차 구매 (정착 후·여유 보강)</option>' +
+        '<option value="wave:owned">보유 · 가족 지원</option>' +
         '</optgroup>' +
         `<optgroup label="카테고리">${cats
           .map((c) => `<option value="cat:${esc(c)}">${esc(c)}</option>`)
@@ -718,33 +718,7 @@
         ['오늘의집', '이케아 코리아', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
         '</optgroup>';
       $sort.innerHTML =
-        '<option value="default">웨이브순</option>' +
-        '<option value="price-asc">가격 낮은순</option>' +
-        '<option value="price-desc">가격 높은순</option>' +
-        '<option value="selected">담김 우선</option>';
-    } else if (tab === 'interior') {
-      $search.placeholder = '가구, 커튼, 러그, 휴도 테이블, 브랜드 검색';
-      const cats = [...new Set(interiorItems.map((i) => i.category))];
-      $primary.innerHTML =
-        '<option value="all">전체 카테고리·웨이브</option>' +
-        `<optgroup label="카테고리">${cats
-          .map((c) => `<option value="cat:${esc(c)}">${esc(c)}</option>`)
-          .join('')}</optgroup>` +
-        '<optgroup label="구매 웨이브">' +
-        '<option value="wave:wave1">1차 구매 (큰 가구)</option>' +
-        '<option value="wave:wave2">2차 구매 (패브릭·소품)</option>' +
-        '</optgroup>';
-      $secondary.innerHTML =
-        '<option value="all">전체 상태·구매처</option>' +
-        '<optgroup label="상태">' +
-        '<option value="st:selected">예산 담김</option>' +
-        '<option value="st:unselected">후보 (미선택)</option>' +
-        '</optgroup>' +
-        '<optgroup label="구매처">' +
-        ['오늘의집', '이케아 코리아', '쿠팡', '네이버', '기타'].map((s) => `<option value="store:${esc(s)}">${esc(s)}</option>`).join('') +
-        '</optgroup>';
-      $sort.innerHTML =
-        '<option value="default">카테고리순</option>' +
+        '<option value="default">구매 차수순</option>' +
         '<option value="price-asc">가격 낮은순</option>' +
         '<option value="price-desc">가격 높은순</option>' +
         '<option value="selected">담김 우선</option>';
@@ -752,8 +726,15 @@
       $search.placeholder = '주방 품목, 브랜드, 규격 검색';
       const cats = [...new Set(kitchenItems.map((i) => i.category))];
       $primary.innerHTML =
-        '<option value="all">전체 카테고리</option>' +
-        cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        '<option value="all">전체 구매 차수·카테고리</option>' +
+        '<optgroup label="구매 차수">' +
+        '<option value="wave:wave1">1차 구매 (광파오븐 유일 1차)</option>' +
+        '<option value="wave:wave2">2차 구매 (입주 직후 조리·보관)</option>' +
+        '<option value="wave:wave3">3차 구매 (정착 후 스텐·보강)</option>' +
+        '</optgroup>' +
+        `<optgroup label="카테고리">${cats
+          .map((c) => `<option value="cat:${esc(c)}">${esc(c)}</option>`)
+          .join('')}</optgroup>`;
       $secondary.innerHTML =
         '<option value="all">전체 상태</option>' +
         '<option value="checked">예산 담김</option>' +
@@ -762,7 +743,7 @@
         '<option value="st:proposed">추천 후보</option>' +
         '<option value="st:reserve">예비 후보</option>';
       $sort.innerHTML =
-        '<option value="default">카테고리순</option>' +
+        '<option value="default">구매 차수순</option>' +
         '<option value="price-asc">가격 낮은순</option>' +
         '<option value="price-desc">가격 높은순</option>' +
         '<option value="selected">담김 우선</option>';
@@ -890,10 +871,20 @@
     const priceTitle = !canBuy ? '예산 제외' : moneyRange(opt.priceMin, opt.priceMax);
     const waveRight =
       item.purchaseWave === 'wave1'
-        ? `1차 · ${item.timingShort || '1주 전'}`
+        ? `1차 · ${item.timingShort || '이사 전·당일'}`
         : item.purchaseWave === 'wave2'
-          ? `2차 · ${item.timingShort || '입주전후'}`
-          : '보유·가족';
+          ? `2차 · ${item.timingShort || '입주 1~2주'}`
+          : item.purchaseWave === 'wave3'
+            ? `3차 · ${item.timingShort || '정착 후'}`
+            : '보유·가족';
+    const wavePillHtml =
+      item.purchaseWave === 'wave1'
+        ? '<span class="qty is-wave1">1차</span>'
+        : item.purchaseWave === 'wave2'
+          ? '<span class="qty is-wave2">2차</span>'
+          : item.purchaseWave === 'wave3'
+            ? '<span class="qty is-wave3">3차</span>'
+            : '';
 
     if (item.wideGuideHref && safeAssetUrl(item.wideGuideHref)) {
       const optPriceText = canBuy ? moneyRange(opt.priceMin, opt.priceMax) : '보유';
@@ -941,23 +932,26 @@
     }
 
     const isMovingPlanB = item.planGroup === 'planB';
+    const collectionLinkHtml =
+      item.collectionHref && safeAssetUrl(item.collectionHref)
+        ? `<a class="card-action link-cta" href="${esc(item.collectionHref)}">${esc(item.collectionLabel || '모음집 ↗')}</a>`
+        : '';
     return `<article class="gear-card${isSelected ? ' is-selected' : ''}${isMujiActive ? ' is-muji-wood' : ''}${isMovingPlanB ? ' is-moving-planb' : ''}" data-card-domain="moving" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
       ${mediaTileHtml({ img, alt: cardTitle, category: item.category, badge: store })}
       <div class="gear-body">
         <div class="gear-title" data-open-domain="moving" data-open-id="${esc(item.id)}">
-          <span>${esc(item.category)}${isMujiActive ? ' · ☀️ 플랜 B 밝은 나무' : isMovingPlanB ? ' · ✨ 이사 플랜 B' : ''}</span>
+          <span>${esc(item.category)}${isMujiActive ? ' · ☀️ 플랜 B 밝은 나무' : isMovingPlanB ? ' · 보류 참고' : ''}</span>
           <strong title="${esc(cardTitle)}">${esc(cardTitle)}</strong>
         </div>
         <div class="status-row">
           <span class="status">${esc(statusText)}</span>
+          ${wavePillHtml}
           ${
             mujiOpts.length
-              ? `<span class="qty ${isMujiActive ? 'is-muji-pill' : ''}">${isMujiActive ? `밝은원목 ${mujiOpts.length}종` : `플랜B 밝은나무 ${mujiOpts.length}종`}</span>`
-              : isMovingPlanB
-                ? `<span class="qty is-planb-pill">플랜B · ${item.options.length}후보</span>`
-                : item.options.length > 1
-                  ? `<span class="qty">${item.options.length}옵션</span>`
-                  : ''
+              ? `<span class="qty ${isMujiActive ? 'is-muji-pill' : ''}">${isMujiActive ? `밝은원목 ${mujiOpts.length}종` : `옵션 ${item.options.length}종`}</span>`
+              : item.options.length > 1
+                ? `<span class="qty">${item.options.length}옵션</span>`
+                : ''
           }
         </div>
         <div class="gear-meta">
@@ -966,7 +960,7 @@
         </div>
         <div class="card-actions">
           <button type="button" class="card-action toggle${isSelected ? ' is-on' : ''}" data-toggle-domain="moving" data-toggle-id="${esc(item.id)}" ${canBuy ? '' : 'disabled'}>${!canBuy ? '보유' : isSelected ? '담김 ✓' : '담기'}</button>
-          <button type="button" class="card-action detail" data-open-domain="moving" data-open-id="${esc(item.id)}">상세</button>
+          ${collectionLinkHtml || `<button type="button" class="card-action detail" data-open-domain="moving" data-open-id="${esc(item.id)}">상세</button>`}
         </div>
       </div>
     </article>`;
@@ -990,6 +984,13 @@
     const fullPriceTitle = total != null ? (qty > 1 ? `${moneyOne(view.price)} × ${qty} = ${moneyOne(total)}` : moneyOne(total)) : '확인 필요';
     const sizeText = shortSize(view.size);
     const optCnt = Array.isArray(item.options) && item.options.length > 1 ? item.options.length : 0;
+    const kWave = item.purchaseWave || 'wave2';
+    const kWavePill =
+      kWave === 'wave1'
+        ? '<span class="qty is-wave1">1차 · 유일</span>'
+        : kWave === 'wave3'
+          ? '<span class="qty is-wave3">3차</span>'
+          : '<span class="qty is-wave2">2차</span>';
 
     return `<article class="gear-card${checked ? ' is-selected' : ''}" data-card-domain="kitchen" data-card-id="${esc(item.id)}" style="--status-color: ${statusVar}">
       ${mediaTileHtml({ img: view.image, alt: view.name, category: item.category, badge: brandMark(view.brand) })}
@@ -1000,6 +1001,7 @@
         </div>
         <div class="status-row">
           <span class="status">${esc(statusText)}</span>
+          ${kWavePill}
           ${optCnt ? `<span class="qty">${optCnt}후보</span>` : ''}
           ${qty > 1 ? `<span class="qty">×${qty}</span>` : ''}
           ${item.floorplanAlert ? '<span class="qty is-warn">주의</span>' : ''}
@@ -1247,52 +1249,53 @@
   function renderMovingMain() {
     const f = filtersByTab.moving;
     const q = f.q.trim().toLowerCase();
-    const lp = DATA.moving.layoutPlans;
-    const layoutPlan = getActiveMovingLayoutPlan();
 
-    const hasPlanB = Boolean(lp?.planB);
-    const layoutPlanBarHtml = lp
-      ? `<section class="moving-plan-bar" id="moving-plana" aria-label="이사 배치 플랜 요약">
-          <div class="moving-plan-copy" id="moving-planb">
-            <strong>🏠 ${hasPlanB ? '이사 배치 플랜 A (최신 확정) / 플랜 B (기존 배치)' : esc(lp.planA.label)}</strong>
-            <p>${esc(hasPlanB && layoutPlan === 'planB' ? lp.planB.summary : lp.planA.summary)}</p>
+    const hubHtml = `<section class="interior-hub" aria-label="공간 도면 및 3D 뷰어 바로가기">
+      <div class="interior-hub-head">
+        <h2>실측 평면도 · 1:1 3D 뷰어</h2>
+        <p>큰방 375×350 · 작은방 240×210 · 북향 창고 92×240 (3D 프린터실 통합)</p>
+      </div>
+      <div class="interior-hub-grid">
+        <a class="interior-hub-card" href="./real-floorplan-layout.html">
+          <div class="interior-hub-thumb">
+            <img src="./room-plan-whole.png?v=20261124v7" alt="실측 평면도" loading="lazy" />
           </div>
-          <div class="moving-plan-btns">
-            ${
-              hasPlanB
-                ? `<button type="button" class="is-planb ${layoutPlan === 'planA' ? 'is-active' : ''}" data-moving-layout-plan="planA">${esc(lp.planA.shortLabel)}</button>
-                   <button type="button" class="${layoutPlan === 'planB' ? 'is-active' : ''}" data-moving-layout-plan="planB">${esc(lp.planB.shortLabel)}</button>`
-                : ''
-            }
-            <a class="moving-plan-link" href="${esc(hasPlanB && layoutPlan === 'planB' ? lp.planB.floorplanUrl : lp.planA.floorplanUrl)}">📐 실측 평면도 (플랜 A) ↗</a>
-            <a class="moving-plan-link" href="./planA-v3-3d-viewer.html">🧊 플랜 A 1:1 3D 뷰어 ↗</a>
+          <div class="interior-hub-body">
+            <span class="hub-pill">2D 실측 · 드래그</span>
+            <strong>실측 평면도 ↗</strong>
+            <small>가구 드래그 배치 · 동선·문열림 체크</small>
           </div>
-        </section>${
-          (!hasPlanB || layoutPlan !== 'planB') && lp.planA?.highlights?.length
-            ? `<section class="moving-planb-brief" aria-label="이사 플랜 A 확정 요약">
-                <div class="moving-planb-brief-head">
-                  <h3>★ 이사 플랜 A 최종 확정 핵심 정리 · 2026-12-29 실측 반영</h3>
-                  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-                    <a href="./real-floorplan-layout.html?preset=planA">2D 실측 평면도 ↗</a>
-                    <a href="./planA-v3-3d-viewer.html">플랜 A v3 1:1 3D 뷰어 ↗</a>
-                  </div>
-                </div>
-                <div class="moving-planb-grid">
-                  ${lp.planA.highlights
-                    .map(
-                      (h) => `<div class="moving-planb-point">
-                        <strong>${esc(h.title)}</strong>
-                        <p>${esc(h.desc)}</p>
-                      </div>`
-                    )
-                    .join('')}
-                </div>
-              </section>`
-            : ''
-        }`
-      : '';
+        </a>
+        <a class="interior-hub-card" href="./planA-v3-3d-viewer.html">
+          <div class="interior-hub-thumb">
+            <img src="./planA-v3-3d-thumb.jpg?v=20261229" alt="플랜 A v3 1:1 3D 뷰어 (3D 프린터실 통합)" loading="lazy" />
+          </div>
+          <div class="interior-hub-body">
+            <span class="hub-pill is-3d">1:1 3D · 프린터실 통합</span>
+            <strong>플랜 A v3 1:1 3D 뷰어 ↗</strong>
+            <small>거실·작은방 + 북향 창고 A1 mini 작업실 통합 뷰</small>
+          </div>
+        </a>
+      </div>
+    </section>`;
 
-    let list = movingItems.filter((item) => {
+    const curWave = f.primary.startsWith('wave:') ? f.primary.slice(5) : f.primary === 'all' ? 'all' : '';
+    const wCounts = {
+      all: allMovingItems.length,
+      wave1: allMovingItems.filter((i) => i.purchaseWave === 'wave1').length,
+      wave2: allMovingItems.filter((i) => i.purchaseWave === 'wave2').length,
+      wave3: allMovingItems.filter((i) => i.purchaseWave === 'wave3').length,
+      owned: allMovingItems.filter((i) => i.purchaseWave === 'owned').length,
+    };
+    const waveChipsHtml = `<div class="wave-chip-bar" role="group" aria-label="구매 차수 필터">
+      <button type="button" class="wave-chip${curWave === 'all' ? ' is-active' : ''}" data-wave-chip="moving:all">전체 (${wCounts.all})</button>
+      <button type="button" class="wave-chip${curWave === 'wave1' ? ' is-active' : ''}" data-wave-chip="moving:wave1">1차 구매 · 필수 (${wCounts.wave1})</button>
+      <button type="button" class="wave-chip${curWave === 'wave2' ? ' is-active' : ''}" data-wave-chip="moving:wave2">2차 구매 · 입주 직후 (${wCounts.wave2})</button>
+      <button type="button" class="wave-chip${curWave === 'wave3' ? ' is-active' : ''}" data-wave-chip="moving:wave3">3차 구매 · 정착 후 (${wCounts.wave3})</button>
+      <button type="button" class="wave-chip${curWave === 'owned' ? ' is-active' : ''}" data-wave-chip="moving:owned">보유 · 가족 (${wCounts.owned})</button>
+    </div>`;
+
+    let list = allMovingItems.filter((item) => {
       const saved = state.moving[item.id];
       const opt = optionFor(item, saved);
       const canBuy = eligible(item);
@@ -1306,14 +1309,14 @@
       if (f.secondary.startsWith('store:') && item.purchaseChannel !== f.secondary.slice(6)) return false;
 
       if (!q) return true;
-      return [item.label, item.category, item.purchaseChannel, item.notes, opt.name, opt.dimensions]
+      return [item.label, item.category, item.purchaseChannel, item.notes, opt.name, opt.cardLabel, opt.dimensions]
         .join(' ')
         .toLowerCase()
         .includes(q);
     });
 
     if (!list.length) {
-      return `${layoutPlanBarHtml}<div class="empty-box"><strong>표시할 이사 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
+      return `${hubHtml}${waveChipsHtml}<div class="empty-box"><strong>표시할 이사·인테리어 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
     }
 
     const priceOf = (item) => {
@@ -1333,209 +1336,84 @@
         }
         return 0;
       });
-      return `${layoutPlanBarHtml}<section class="section">
-        <div class="section-head"><h2>이사 · 가전 · 생활</h2><p>${list.length}종 표시</p></div>
+      return `${hubHtml}${waveChipsHtml}<section class="section">
+        <div class="section-head"><h2>이사 · 인테리어 전체</h2><p>${list.length}종 표시</p></div>
         <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
       </section>`;
     }
 
-    const planBList = list.filter((i) => i.planGroup === 'planB');
-    const regularList = list.filter((i) => i.planGroup !== 'planB');
-
-    const planBSection = planBList.length
-      ? (() => {
-          const selCnt = planBList.filter((i) => eligible(i) && state.moving[i.id].selected).length;
-          return `<section class="section" id="moving-planb-items">
-            <div class="section-head">
-              <h2>보류 · 기각된 구 플랜 B 참고 품목</h2>
-              <p>${planBList.length}종 · ${selCnt}개 담김 · 무타공 미닫이(→커튼 대체) · 작은방 건조기 랙(→책상 하부 대체)</p>
-            </div>
-            <div class="gear-grid">${planBList.map(renderMovingCard).join('')}</div>
-          </section>`;
-        })()
-      : '';
-
     const waves = [
-      { id: 'wave1', title: '1차 구매 · 핵심 가전 · 드레스룸', sub: '입주 1~2주 전' },
-      { id: 'wave2', title: '2차 구매 · 생활용품 · 수납', sub: '입주 전후' },
-      { id: 'owned', title: '보유 · 가족 지원', sub: '예산 제외·확인' },
+      {
+        id: 'wave1',
+        title: '1차 구매 · 이사 전·당일 필수',
+        sub: '큰 가구 · 침대 · 커튼 · 필수 가전',
+        guideHref: './curtain-install-guide.html',
+        guideLabel: '커튼·빔 가이드 ↗',
+      },
+      {
+        id: 'wave2',
+        title: '2차 구매 · 입주 직후 1~2주',
+        sub: '러그·블랭킷 모음집 · 생활·정리·보조 테이블',
+      },
+      {
+        id: 'wave3',
+        title: '3차 구매 · 정착 후·여유 보강',
+        sub: '오브제 · 스위치 · 보류 참고 후보',
+      },
+      {
+        id: 'owned',
+        title: '보유 · 가족 지원',
+        sub: '예산 제외 · 기존 장비',
+      },
     ];
 
     const waveSections = waves
       .map((w) => {
-        const items = regularList.filter((i) => i.purchaseWave === w.id);
+        const items = list.filter((i) => i.purchaseWave === w.id);
         if (!items.length) return '';
-        const selectedCnt = items.filter((i) => eligible(i) && state.moving[i.id].selected).length;
+        const calc = calculateMoving(items, state.moving);
+        const subMeta =
+          w.id === 'owned'
+            ? `${items.length}종 · ${w.sub}`
+            : `${items.length}종 · ${calc.selected}개 담김 · 소계 ${moneyRange(calc.totalMin, calc.totalMax)} · ${w.sub}`;
         return `<section class="section" id="moving-${w.id}">
           <div class="section-head">
             <h2>${esc(w.title)}</h2>
-            <p>${items.length}종 · ${selectedCnt}개 담김 · ${esc(w.sub)}</p>
+            <p>${esc(subMeta)}${w.guideHref && safeAssetUrl(w.guideHref) ? ` <a class="mini-link" style="margin-left:8px;vertical-align:middle;" href="${esc(w.guideHref)}">${esc(w.guideLabel || '가이드 ↗')}</a>` : ''}</p>
           </div>
           <div class="gear-grid">${items.map(renderMovingCard).join('')}</div>
         </section>`;
       })
       .join('');
 
-    return layoutPlan === 'planB'
-      ? `${layoutPlanBarHtml}${planBSection}${waveSections}`
-      : `${layoutPlanBarHtml}${waveSections}${planBSection}`;
-  }
-
-  function renderInteriorMain() {
-    const f = filtersByTab.interior;
-    const q = f.q.trim().toLowerCase();
-
-    const hubHtml = `<section class="interior-hub" aria-label="공간 도면 및 3D 뷰어 바로가기">
-      <div class="interior-hub-head">
-        <h2>공간 도면 · 3D 뷰어 바로가기</h2>
-        <p>큰방 375×350cm · 작은방 240×210cm 실측 · 2D 평면도 &amp; 1:1 Archviz 3D</p>
-      </div>
-      <div class="interior-hub-grid">
-        <a class="interior-hub-card" href="./real-floorplan-layout.html">
-          <div class="interior-hub-thumb">
-            <img src="./room-plan-whole.png?v=20261124v7" alt="실측 평면도" loading="lazy" />
-          </div>
-          <div class="interior-hub-body">
-            <span class="hub-pill">2D 드래그</span>
-            <strong>실측 평면도 ↗</strong>
-            <small>가구 드래그 배치 · 동선 체크</small>
-          </div>
-        </a>
-        <a class="interior-hub-card" href="./planA-v3-3d-viewer.html">
-          <div class="interior-hub-thumb">
-            <img src="./planA-v3-3d-thumb.jpg?v=20261229" alt="플랜 A v3 1:1 3D 뷰어" loading="lazy" />
-          </div>
-          <div class="interior-hub-body">
-            <span class="hub-pill is-3d">1:1 3D · 셰이더</span>
-            <strong>플랜 A v3 1:1 3D 뷰어 ↗</strong>
-            <small>167cm 실루엣 · 모니터암 · 가구 넣기/빼기</small>
-          </div>
-        </a>
-        <a class="interior-hub-card" href="./storage-3d-viewer.html">
-          <div class="interior-hub-thumb">
-            <img src="./room-plan-closet.png?v=20261124v7" alt="3D 프린터실" loading="lazy" />
-          </div>
-          <div class="interior-hub-body">
-            <span class="hub-pill is-3d">Storage 3D</span>
-            <strong>3D 프린터실 ↗</strong>
-            <small>북향 창고 92×240cm · A1 mini 작업실</small>
-          </div>
-        </a>
-        <a class="interior-hub-card" href="./blanket-series/index.html">
-          <div class="interior-hub-thumb">
-            <img src="./blanket-series-thumb.jpg?v=20261230" alt="블랭킷 + 러그 모음집" loading="lazy" />
-          </div>
-          <div class="interior-hub-body">
-            <span class="hub-pill">블랭킷 110 · 러그 73</span>
-            <strong>블랭킷 + 러그 모음집 ↗</strong>
-            <small>블랭킷 110종 · 베이터·그린비 등 러그 73종</small>
-          </div>
-        </a>
-      </div>
-    </section>`;
-
-    const woodPlan = getActiveWoodPlan();
-    const woodPlanBarHtml = DATA.moving.themePresets
-      ? `<section class="wood-plan-bar" aria-label="나무 가구 원목 톤 플랜 전환">
-          <div class="wood-plan-copy">
-            <strong>🪵 플랜 A 월넛/멀바우 최종 확정</strong>
-            <p>트루베 2000 세트 · 에코 소라노 원목 책상 · 몬트디자인 보니타 Q · 눅텐 모보 1000 블랙 · IKEA 뒤블링에 블랙 · 패런트 202 · 룸앤홈 지아 · 리앤룸 2곳+데코지오 100% 암막</p>
-          </div>
-          <div class="wood-plan-btns">
-            <button type="button" class="${woodPlan === 'planA' ? 'is-active' : ''}" data-moving-preset="planA">★ 플랜 A · 월넛/멀바우 확정</button>
-            <button type="button" class="is-muji ${woodPlan === 'planB' ? 'is-active' : ''}" data-moving-preset="planB">☀️ 플랜 B · 소프트 밝은 오크 (4종)</button>
-          </div>
-        </section>`
-      : '';
-
-    let list = interiorItems.filter((item) => {
-      const saved = state.moving[item.id];
-      const opt = optionFor(item, saved);
-      const canBuy = eligible(item);
-
-      if (f.primary.startsWith('wave:') && item.purchaseWave !== f.primary.slice(5)) return false;
-      if (f.primary.startsWith('cat:') && item.category !== f.primary.slice(4)) return false;
-
-      if (f.secondary === 'st:selected' && !(canBuy && saved.selected)) return false;
-      if (f.secondary === 'st:unselected' && !(canBuy && !saved.selected)) return false;
-      if (f.secondary.startsWith('store:') && item.purchaseChannel !== f.secondary.slice(6)) return false;
-
-      if (!q) return true;
-      return [item.label, item.category, item.purchaseChannel, item.notes, opt.name, opt.dimensions]
-        .join(' ')
-        .toLowerCase()
-        .includes(q);
-    });
-
-    if (!list.length) {
-      return `${hubHtml}${woodPlanBarHtml}<div class="empty-box"><strong>표시할 인테리어 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
-    }
-
-    const priceOf = (item) => {
-      if (!eligible(item)) return 0;
-      const opt = optionFor(item, state.moving[item.id]);
-      return (opt.priceMin || 0) + (opt.shippingMin || 0);
-    };
-
-    if (f.sort !== 'default') {
-      list = [...list].sort((a, b) => {
-        if (f.sort === 'price-asc') return priceOf(a) - priceOf(b);
-        if (f.sort === 'price-desc') return priceOf(b) - priceOf(a);
-        if (f.sort === 'selected') {
-          const sa = eligible(a) && state.moving[a.id].selected ? 1 : 0;
-          const sb = eligible(b) && state.moving[b.id].selected ? 1 : 0;
-          return sb - sa;
-        }
-        return 0;
-      });
-      return `${hubHtml}${woodPlanBarHtml}<section class="section">
-        <div class="section-head"><h2>인테리어 큐레이션</h2><p>${list.length}종 표시</p></div>
-        <div class="gear-grid">${list.map(renderMovingCard).join('')}</div>
-      </section>`;
-    }
-
-    const categoryOrder = [
-      { key: '생활가구', title: '생활가구 · 에코 소라노 원목 책상 · 트루베 2000 · 바오트 2P · 눅텐 모보 · 뒤블링에', sub: '플랜 A 확정 핵심 가구' },
-      { key: '가전·화면', title: '화면·데스크 암 · 노스바유 NB F100A 65cm 롱 모니터암', sub: 'B1 우측뒤(X=158) 장착 · 소파·책상 2-모드 확정' },
-      { key: '드레스룸', title: '드레스룸 · 패런트 202 거울장 · 룸앤홈 지아 스텐 행거', sub: '큰방 윗벽 284.6cm 확정 · 외투+빨래건조 2-in-1' },
-      { key: '침실', title: '침실 · 몬트디자인 보니타 Q · 에이스 CA LQ · 패브릭', sub: '작은방 가로 216×150 LED헤드 + 3칸 서랍 확정' },
-      { key: '창문·바닥', title: '창문 · 리앤룸 2곳 + 데코지오 100% 암막 · 하드웨어 · 대형 러그', sub: '침대창 데코지오 100% 암막(핀형+블랙링) · 큰방/문 리앤룸 · 물세탁', guideHref: './curtain-install-guide.html', guideLabel: '커튼·빔 가이드 ↗' },
-      { key: '오브제·소품', title: '인테리어 오브제 · 스위치 · 향', sub: '디테일 소품' },
-    ];
-    const extras = [...new Set(list.map((i) => i.category))].filter(
-      (c) => !categoryOrder.some((def) => def.key === c)
-    );
-    const groups = [
-      ...categoryOrder,
-      ...extras.map((c) => ({ key: c, title: c, sub: '인테리어' })),
-    ];
-
-    const sectionsHtml = groups
-      .map((g) => {
-        const items = list.filter((i) => i.category === g.key);
-        if (!items.length) return '';
-        const selectedCnt = items.filter((i) => eligible(i) && state.moving[i.id].selected).length;
-        return `<section class="section">
-          <div class="section-head">
-            <h2>${esc(g.title)}</h2>
-            <p>${items.length}종 · ${selectedCnt}개 담김 · ${esc(g.sub)}${g.guideHref && safeAssetUrl(g.guideHref) ? ` <a class="mini-link" style="margin-left:8px;vertical-align:middle;" href="${esc(g.guideHref)}">${esc(g.guideLabel || '가이드 ↗')}</a>` : ''}</p>
-          </div>
-          <div class="gear-grid">${items.map(renderMovingCard).join('')}</div>
-        </section>`;
-      })
-      .join('');
-
-    return `${hubHtml}${woodPlanBarHtml}${sectionsHtml}`;
+    return `${hubHtml}${waveChipsHtml}${waveSections}`;
   }
 
   function renderKitchenMain() {
     const f = filtersByTab.kitchen;
     const q = f.q.trim().toLowerCase();
 
+    const curKWave = f.primary.startsWith('wave:') ? f.primary.slice(5) : f.primary === 'all' ? 'all' : '';
+    const kwCounts = {
+      all: kitchenItems.length,
+      wave1: kitchenItems.filter((i) => (i.purchaseWave || 'wave2') === 'wave1').length,
+      wave2: kitchenItems.filter((i) => (i.purchaseWave || 'wave2') === 'wave2').length,
+      wave3: kitchenItems.filter((i) => (i.purchaseWave || 'wave2') === 'wave3').length,
+    };
+    const kWaveChipsHtml = `<div class="wave-chip-bar" role="group" aria-label="주방 구매 차수 필터">
+      <button type="button" class="wave-chip${curKWave === 'all' ? ' is-active' : ''}" data-wave-chip="kitchen:all">전체 (${kwCounts.all})</button>
+      <button type="button" class="wave-chip${curKWave === 'wave1' ? ' is-active' : ''}" data-wave-chip="kitchen:wave1">1차 · 광파오븐 유일 (${kwCounts.wave1})</button>
+      <button type="button" class="wave-chip${curKWave === 'wave2' ? ' is-active' : ''}" data-wave-chip="kitchen:wave2">2차 · 입주 직후 조리·보관 (${kwCounts.wave2})</button>
+      <button type="button" class="wave-chip${curKWave === 'wave3' ? ' is-active' : ''}" data-wave-chip="kitchen:wave3">3차 · 정착 후 보강 (${kwCounts.wave3})</button>
+    </div>`;
+
     let list = kitchenItems.filter((item) => {
       const view = getActiveKitchenView(item);
       const checked = Boolean(state.kitchen[item.id]);
-      if (f.primary !== 'all' && item.category !== f.primary) return false;
+      const itemWave = item.purchaseWave || 'wave2';
+      if (f.primary.startsWith('wave:') && itemWave !== f.primary.slice(5)) return false;
+      if (f.primary.startsWith('cat:') && item.category !== f.primary.slice(4)) return false;
+      if (f.primary !== 'all' && !f.primary.startsWith('wave:') && !f.primary.startsWith('cat:') && item.category !== f.primary) return false;
       if (f.secondary === 'checked' && !checked) return false;
       if (f.secondary === 'unchecked' && checked) return false;
       if (f.secondary.startsWith('st:') && item.status !== f.secondary.slice(3)) return false;
@@ -1556,7 +1434,7 @@
     });
 
     if (!list.length) {
-      return '<div class="empty-box"><strong>표시할 주방 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>';
+      return `${kWaveChipsHtml}<div class="empty-box"><strong>표시할 주방 품목이 없습니다</strong>검색어나 필터를 초기화해 보세요.</div>`;
     }
 
     const totalOf = (item) => {
@@ -1571,28 +1449,35 @@
         if (f.sort === 'selected') return Number(Boolean(state.kitchen[b.id])) - Number(Boolean(state.kitchen[a.id]));
         return 0;
       });
-      return `<section class="section">
+      return `${kWaveChipsHtml}<section class="section">
         <div class="section-head"><h2>자취방 주방</h2><p>${list.length}종 표시</p></div>
         <div class="gear-grid">${list.map(renderKitchenCard).join('')}</div>
       </section>`;
     }
 
-    const cats = [...new Set(list.map((i) => i.category))];
-    return cats
-      .map((cat) => {
-        const items = list.filter((i) => i.category === cat);
-        const selSum = items
-          .filter((i) => state.kitchen[i.id])
-          .reduce((acc, i) => acc + totalOf(i), 0);
-        return `<section class="section">
-          <div class="section-head">
-            <h2>${esc(cat)}</h2>
-            <p>${items.length}종 · 선택 ${moneyOne(selSum)}</p>
-          </div>
-          <div class="gear-grid">${items.map(renderKitchenCard).join('')}</div>
-        </section>`;
-      })
-      .join('');
+    const kWaves = [
+      { id: 'wave1', title: '1차 구매 · 주방 핵심 가전 (광파오븐 유일 1차)', sub: '입주 당일 가동 · 주방 유일 1차' },
+      { id: 'wave2', title: '2차 구매 · 기본 조리·칼·도마·보관', sub: '입주 직후 1~2주 · 최소 2차' },
+      { id: 'wave3', title: '3차 구매 · 정착 후 스텐 정리·보강 가전', sub: '살아보며 추가 보강' },
+    ];
+    return (
+      kWaveChipsHtml +
+      kWaves
+        .map((w) => {
+          const items = list.filter((i) => (i.purchaseWave || 'wave2') === w.id);
+          if (!items.length) return '';
+          const selItems = items.filter((i) => state.kitchen[i.id]);
+          const selSum = selItems.reduce((acc, i) => acc + totalOf(i), 0);
+          return `<section class="section" id="kitchen-${w.id}">
+            <div class="section-head">
+              <h2>${esc(w.title)}</h2>
+              <p>${items.length}종 · ${selItems.length}개 담김 · 소계 ${moneyOne(selSum)} · ${esc(w.sub)}</p>
+            </div>
+            <div class="gear-grid">${items.map(renderKitchenCard).join('')}</div>
+          </section>`;
+        })
+        .join('')
+    );
   }
 
   function renderWishlistWashingGuide(query) {
@@ -1915,7 +1800,7 @@
         <p>북향 창고(92×240×235cm) 50×52×82cm 3단 타워 · 보유 2종 ₩0 우선 활용 · Wi-Fi 2.4GHz 원격 출력</p>
       </div>
       <div class="printer-banner-actions">
-        <a class="primary" href="./storage-3d-viewer.html">3D 프린터실 ↗</a>
+        <a class="primary" href="./planA-v3-3d-viewer.html?cam=printer">3D 프린터실 (통합 뷰어) ↗</a>
         <a href="./real-floorplan-layout.html?a1mini=1">드래그 평면도 ↗</a>
         <button type="button" data-open-domain="wishlist" data-open-id="bambu-a1-mini">위시 상세</button>
       </div>
@@ -1997,43 +1882,30 @@
   // =========================================================================
   function buildSelectedChecklistText(tab) {
     if (tab === 'moving') {
-      const mv = calculateMoving(movingItems, state.moving);
-      const rows = movingItems
+      const mv = calculateMoving(allMovingItems, state.moving);
+      const waveLabel = { wave1: '1차', wave2: '2차', wave3: '3차', owned: '보유' };
+      const rows = allMovingItems
         .filter((i) => eligible(i) && state.moving[i.id].selected)
         .map((i) => {
           const o = optionFor(i, state.moving[i.id]);
-          return `- [ ] [${i.purchaseChannel}] ${i.label} (${o.name}) | ${moneyRange(o.priceMin, o.priceMax)}`;
+          return `- [ ] [${waveLabel[i.purchaseWave] || '기타'} · ${i.purchaseChannel}] ${o.cardLabel || i.label} (${o.name}) | ${moneyRange(o.priceMin, o.priceMax)}`;
         });
       return [
-        '# ZZEE 이사 선택 체크리스트',
+        '# ZZEE 이사 · 인테리어 선택 체크리스트',
         `선택: ${mv.selected}종 · 합계: ${moneyRange(mv.totalMin, mv.totalMax)} (상품 ${moneyRange(mv.goodsMin, mv.goodsMax)} + 배송 ${moneyRange(mv.shippingMin, mv.shippingMax)})`,
-        '',
-        ...rows,
-      ].join('\n');
-    }
-    if (tab === 'interior') {
-      const inr = calculateMoving(interiorItems, state.moving);
-      const rows = interiorItems
-        .filter((i) => eligible(i) && state.moving[i.id].selected)
-        .map((i) => {
-          const o = optionFor(i, state.moving[i.id]);
-          return `- [ ] [${i.category} · ${i.purchaseChannel}] ${i.label} (${o.name}) | ${moneyRange(o.priceMin, o.priceMax)}`;
-        });
-      return [
-        '# ZZEE 자취방 인테리어 선택 체크리스트',
-        `선택: ${inr.selected}종 · 합계: ${moneyRange(inr.totalMin, inr.totalMax)} (상품 ${moneyRange(inr.goodsMin, inr.goodsMax)} + 배송 ${moneyRange(inr.shippingMin, inr.shippingMax)})`,
         '',
         ...rows,
       ].join('\n');
     }
     if (tab === 'kitchen') {
       const kt = calculateKitchen();
+      const waveLabel = { wave1: '1차', wave2: '2차', wave3: '3차' };
       const rows = kitchenItems
         .filter((i) => state.kitchen[i.id])
         .map((i) => {
           const v = getActiveKitchenView(i);
           const fullName = v.brand && String(v.name || '').startsWith(v.brand) ? v.name : `${v.brand || ''} ${v.name || ''}`.trim();
-          return `- [ ] [${i.category}] ${fullName} (${v.size}) | ${moneyOne(v.price * (v.qty || 1))}`;
+          return `- [ ] [${waveLabel[i.purchaseWave || 'wave2'] || '2차'} · ${i.category}] ${fullName} (${v.size}) | ${moneyOne(v.price * (v.qty || 1))}`;
         });
       return [
         '# ZZEE 자취방 주방 선택 체크리스트',
@@ -2122,19 +1994,34 @@
     const grand = calculateGrandSummary();
     const $aside = document.getElementById('sidePanel');
 
-    if (tab === 'moving' || tab === 'interior') {
-      const isInterior = tab === 'interior';
-      const activeItems = isInterior ? interiorItems : movingItems;
-      const summary = isInterior ? grand.inr : grand.mv;
-      const sc = purchaseScenarios(activeItems, state.moving);
+    if (tab === 'moving') {
+      const summary = grand.mv;
+      const sc = purchaseScenarios(allMovingItems, state.moving);
+      const curWave = filtersByTab.moving.primary.startsWith('wave:') ? filtersByTab.moving.primary.slice(5) : '';
+      const waveDefs = [
+        { key: 'wave1', label: '1차 구매 (필수)', dot: 'var(--dream)' },
+        { key: 'wave2', label: '2차 구매 (입주 직후)', dot: 'var(--owned)' },
+        { key: 'wave3', label: '3차 구매 (정착 후)', dot: 'var(--wishlist)' },
+      ];
+      const waveRows = waveDefs
+        .map((w) => {
+          const grp = allMovingItems.filter((i) => i.purchaseWave === w.key);
+          const calc = calculateMoving(grp, state.moving);
+          return `<button type="button" class="stat-row is-btn${curWave === w.key ? ' is-active' : ''}" data-aside-wave="moving:${esc(w.key)}" title="${esc(moneyRange(calc.totalMin, calc.totalMax))}">
+            <b><i class="dot" style="--dot: ${w.dot}"></i> ${esc(w.label)}</b>
+            <span>${calc.selected}/${grp.length} · ${calc.totalMin ? compactKrw(calc.totalMin) : '0원'}</span>
+          </button>`;
+        })
+        .join('');
+
       const stores = ['오늘의집', '이케아 코리아', '쿠팡', '네이버', '기타'];
-      const curStore = filtersByTab[tab].secondary.startsWith('store:')
-        ? filtersByTab[tab].secondary.slice(6)
+      const curStore = filtersByTab.moving.secondary.startsWith('store:')
+        ? filtersByTab.moving.secondary.slice(6)
         : '';
 
       const storeRows = stores
         .map((s) => {
-          const grp = activeItems.filter((i) => eligible(i) && i.purchaseChannel === s);
+          const grp = allMovingItems.filter((i) => eligible(i) && i.purchaseChannel === s);
           if (!grp.length) return '';
           const sel = grp.filter((i) => state.moving[i.id].selected);
           const sum = sel.reduce((acc, i) => {
@@ -2143,7 +2030,7 @@
           }, 0);
           return `<button type="button" class="stat-row is-btn${curStore === s ? ' is-active' : ''}" data-aside-store="${esc(s)}">
             <b>${esc(s)}</b>
-            <span>${sel.length}/${grp.length} · ${compactKrw(sum)}</span>
+            <span>${sel.length}/${grp.length} · ${sum ? compactKrw(sum) : '0원'}</span>
           </button>`;
         })
         .join('');
@@ -2151,82 +2038,27 @@
       $aside.innerHTML = `
         <section class="panel">
           <div class="panel-head">
-            <h2>${isInterior ? '인테리어 예산 요약' : '이사 예산 요약'}</h2>
-            <span class="panel-sub">${summary.selected} / ${activeItems.length}종</span>
+            <h2>이사 · 인테리어 요약</h2>
+            <span class="panel-sub">${summary.selected} / ${allMovingItems.length}종</span>
           </div>
           <div class="aside-total">
             <span>선택 합계 (배송 포함)</span>
             <strong>${esc(moneyRange(summary.totalMin, summary.totalMax))}</strong>
             <small>상품 ${esc(moneyRange(summary.goodsMin, summary.goodsMax))} · 배송 ${esc(moneyRange(summary.shippingMin, summary.shippingMax))}</small>
           </div>
-          <div class="stat-list">${storeRows}</div>
-          ${
-            DATA.moving.themePresets && isInterior
-              ? (() => {
-                  const wp = getActiveWoodPlan();
-                  return `<div class="panel-actions" style="margin-top:10px;">
-                    <button type="button" class="${wp === 'planA' ? 'primary' : ''}" data-moving-preset="planA" title="나무 가구 4종을 기존 월넛 원목으로 전환">🌙 월넛 4종</button>
-                    <button type="button" class="${wp === 'planB' ? 'primary' : ''}" data-moving-preset="planB" title="나무 가구 4종만 밝은 나무(무지 스타일)로 전환">☀️ 밝은나무 4종</button>
-                  </div>`;
-                })()
-              : DATA.moving.layoutPlans?.planB && !isInterior
-                ? (() => {
-                    const lp = getActiveMovingLayoutPlan();
-                    return `<div class="panel-actions" style="margin-top:10px;">
-                      <button type="button" class="${lp === 'planA' ? 'primary' : ''}" data-moving-layout-plan="planA">★ 플랜 A</button>
-                      <button type="button" class="${lp === 'planB' ? 'primary' : ''}" data-moving-layout-plan="planB">플랜 B</button>
-                    </div>`;
-                  })()
-                : ''
-          }
+          <div class="stat-list">${waveRows}</div>
+          <div class="stat-list" style="margin-top:8px;">${storeRows}</div>
           <div class="grand-mini">
             <span>전체 선택 (${grand.totalCount}종)</span>
-            <strong title="${isInterior ? '인테리어' : '이사'} 전체 후보 시 ${esc(moneyRange(sc.all.totalMin, sc.all.totalMax))}">${esc(grand.text)}</strong>
+            <strong title="전체 후보 시 ${esc(moneyRange(sc.all.totalMin, sc.all.totalMax))}">${esc(grand.text)}</strong>
           </div>
           <div class="panel-actions single">
-            <button type="button" class="dark-btn" data-copy-tab="${esc(tab)}">선택 체크리스트 복사</button>
+            <button type="button" class="dark-btn" data-copy-tab="moving">선택 체크리스트 복사</button>
           </div>
           <div class="copy-toast" id="asideToast" role="status"></div>
         </section>
 
-        <details class="aside-details"${isInterior ? ' open' : ''}>
-          <summary>📐 실측 평면도 (5장) · 3D 뷰어</summary>
-          <div class="aside-details-body">
-            <div class="mini-plan-grid">
-              <div class="mini-plan-card" data-lightbox-src="./room-3d-isometric.jpg?v=20261208" data-lightbox-cap="큰방 375x350 3D 아이소메트릭">
-                <img src="./room-3d-isometric.jpg?v=20261208" alt="큰방 3D" loading="lazy" />
-                <span>큰방 3D</span>
-              </div>
-              <div class="mini-plan-card" data-lightbox-src="./room-plan-whole.png?v=20261124v7" data-lightbox-cap="전체 실측 구조 + 배선">
-                <img src="./room-plan-whole.png?v=20261124v7" alt="전체 실측" loading="lazy" />
-                <span>전체 실측</span>
-              </div>
-              <div class="mini-plan-card" data-lightbox-src="./room-plan-daily.png?v=20261124v7" data-lightbox-cap="평소 배치 (일자 데스크)">
-                <img src="./room-plan-daily.png?v=20261124v7" alt="평소 배치" loading="lazy" />
-                <span>평소 배치</span>
-              </div>
-              <div class="mini-plan-card" data-lightbox-src="./room-plan-cinema.png?v=20261124v7" data-lightbox-cap="빔 관람 배치">
-                <img src="./room-plan-cinema.png?v=20261124v7" alt="빔 관람" loading="lazy" />
-                <span>빔 관람</span>
-              </div>
-              <div class="mini-plan-card" data-lightbox-src="./room-plan-closet.png?v=20261124v7" data-lightbox-cap="드레스룸 (왕자 4P + 미닉스)">
-                <img src="./room-plan-closet.png?v=20261124v7" alt="드레스룸" loading="lazy" />
-                <span>드레스룸</span>
-              </div>
-            </div>
-            <div class="mini-link-row">
-              <a class="mini-link" href="./real-floorplan-layout.html">드래그 평면도 ↗</a>
-              <a class="mini-link" href="./planA-v3-3d-viewer.html">플랜 A 1:1 3D ↗</a>
-              <a class="mini-link" href="./storage-3d-viewer.html">3D 프린터실 ↗</a>
-              <a class="mini-link" href="./curtain-install-guide.html">커튼·빔 가이드 ↗</a>
-              <a class="mini-link" href="./blanket-series/index.html">블랭킷 + 러그 모음집 ↗</a>
-            </div>
-          </div>
-        </details>
-
-        ${
-          !isInterior
-            ? `<details class="aside-details">
+        <details class="aside-details">
           <summary>🎵 MR3 · LP · 빔 배선 3줄</summary>
           <div class="aside-details-body">
             <div class="wire-list">
@@ -2235,16 +2067,34 @@
               <div class="wire-row-item"><strong>빔/폰</strong> → MR3 블루투스 5.4 무선</div>
             </div>
           </div>
-        </details>`
-            : ''
-        }
+        </details>
       `;
       return;
     }
 
     if (tab === 'kitchen') {
       const kt = grand.kt;
-      const rice = kitchenItems.find((i) => i.id === 'rice');
+      const curKWave = filtersByTab.kitchen.primary.startsWith('wave:') ? filtersByTab.kitchen.primary.slice(5) : '';
+      const kWaveDefs = [
+        { key: 'wave1', label: '1차 · 광파오븐 (유일)', dot: 'var(--dream)' },
+        { key: 'wave2', label: '2차 · 조리·칼·보관', dot: 'var(--owned)' },
+        { key: 'wave3', label: '3차 · 스텐·보강', dot: 'var(--wishlist)' },
+      ];
+      const kWaveRows = kWaveDefs
+        .map((w) => {
+          const grp = kitchenItems.filter((i) => (i.purchaseWave || 'wave2') === w.key);
+          const sel = grp.filter((i) => state.kitchen[i.id]);
+          const sum = sel.reduce((acc, i) => {
+            const v = getActiveKitchenView(i);
+            return acc + (finite(v.price) ? v.price * (v.qty || 1) : 0);
+          }, 0);
+          return `<button type="button" class="stat-row is-btn${curKWave === w.key ? ' is-active' : ''}" data-aside-wave="kitchen:${esc(w.key)}" title="${esc(moneyOne(sum))}">
+            <b><i class="dot" style="--dot: ${w.dot}"></i> ${esc(w.label)}</b>
+            <span>${sel.length}/${grp.length} · ${sum ? compactKrw(sum) : '0원'}</span>
+          </button>`;
+        })
+        .join('');
+
       $aside.innerHTML = `
         <section class="panel">
           <div class="panel-head">
@@ -2254,13 +2104,9 @@
           <div class="aside-total">
             <span>선택 상품가 합계</span>
             <strong>${esc(moneyOne(kt.total))}</strong>
-            <small>배송비 별도 (가위 +2,500원 · 다이소 조건부)</small>
+            <small>광파오븐만 1차 · 나머지 최소 2차·3차 구매</small>
           </div>
-          <div class="stat-list">
-            <div class="stat-row"><b><i class="dot" style="--dot: var(--owned)"></i> 기본 선택</b><span>${kt.selected}개 포함</span></div>
-            <div class="stat-row"><b><i class="dot" style="--dot: var(--wishlist)"></i> 도자기 밥용기</b><span>총 ${rice ? (rice.qty || 1) * 4 : 12}개 (${rice ? compactKrw(rice.price * rice.qty) : ''})</span></div>
-            <div class="stat-row"><b><i class="dot" style="--dot: var(--dream)"></i> 다이소 26+30cm</b><span>₩5천 (세일스텐레스)</span></div>
-          </div>
+          <div class="stat-list">${kWaveRows}</div>
           <div class="grand-mini">
             <span>전체 선택 (${grand.totalCount}종)</span>
             <strong>${esc(grand.text)}</strong>
@@ -2582,7 +2428,7 @@
         <div class="stat-list">
           <a class="stat-row" style="text-decoration:none;" href="./planA-v3-3d-viewer.html"><b>플랜 A 1:1 3D 뷰어</b><span>열기 ↗</span></a>
           <a class="stat-row" style="text-decoration:none;" href="./real-floorplan-layout.html?a1mini=1"><b>드래그 평면도</b><span>열기 ↗</span></a>
-          <a class="stat-row" style="text-decoration:none;" href="./storage-3d-viewer.html"><b>3D 프린터실</b><span>열기 ↗</span></a>
+          <a class="stat-row" style="text-decoration:none;" href="./planA-v3-3d-viewer.html?cam=printer"><b>3D 프린터실 (통합 뷰어)</b><span>열기 ↗</span></a>
         </div>
       </section>
 
@@ -2733,10 +2579,15 @@
             ${
               item.wideGuideHref && safeAssetUrl(item.wideGuideHref)
                 ? `<a class="primary" href="${esc(item.wideGuideHref)}" target="_blank" rel="noopener noreferrer">${esc(item.wideGuideCta || '새 창으로 리서치 가이드 보기 ↗')}</a>`
-                : ''
+                : item.collectionHref && safeAssetUrl(item.collectionHref)
+                  ? `<a class="primary" href="${esc(item.collectionHref)}">${esc(item.collectionLabel || '모음집 열기 ↗')}</a>`
+                  : ''
             }
-            ${buyUrl ? `<a class="${item.wideGuideHref ? '' : 'primary'}" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(opt.buyLinkLabel || `${modalStore} 링크 열기`)} ↗</a>` : ''}
-            ${extraLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}
+            ${buyUrl ? `<a class="${item.wideGuideHref || item.collectionHref ? '' : 'primary'}" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(opt.buyLinkLabel || `${modalStore} 링크 열기`)} ↗</a>` : ''}
+            ${extraLinks
+              .filter((l) => l.url !== item.collectionHref)
+              .map((l) => `<a href="${esc(l.url)}" ${safeHttpUrl(l.url) ? 'target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)} ↗</a>`)
+              .join('')}
           </div>
 
           ${
@@ -3179,9 +3030,7 @@
       const noteVal = state.notes[`printer:${item.id}`] || '';
       const statusVar = isOwned || isSelected ? 'var(--owned)' : pMeta.color;
       const statusText = isOwned ? '보유 ₩0' : isSelected ? '예산 담김' : pMeta.label;
-      const viewerHref = item.viewerItemId
-        ? `./storage-3d-viewer.html#focus=${encodeURIComponent(item.viewerItemId)}`
-        : './storage-3d-viewer.html';
+      const viewerHref = './planA-v3-3d-viewer.html?cam=printer';
 
       $modalContent.innerHTML = `
         ${modalMediaHtml(item.image || '', '', item.name, item.category)}
@@ -3252,8 +3101,7 @@
       const el = document.getElementById(id);
       if (el) el.textContent = String(val);
     };
-    set('cnt-moving', movingItems.length);
-    set('cnt-interior', interiorItems.length);
+    set('cnt-moving', allMovingItems.length);
     set('cnt-kitchen', kitchenItems.length);
     set('cnt-wishlist', allWishlistItems().length);
     set('cnt-discover', discoverItems.length);
@@ -3271,7 +3119,6 @@
 
     const $main = document.getElementById('mainContent');
     if (state.activeTab === 'moving') $main.innerHTML = renderMovingMain();
-    else if (state.activeTab === 'interior') $main.innerHTML = renderInteriorMain();
     else if (state.activeTab === 'kitchen') $main.innerHTML = renderKitchenMain();
     else if (state.activeTab === 'wishlist') $main.innerHTML = renderWishlistMain();
     else if (state.activeTab === 'discover') $main.innerHTML = renderDiscoverMain();
@@ -3412,13 +3259,27 @@
       return;
     }
 
-    // Aside moving / interior store filter button
+    // Wave quick-filter chips (main area + aside)
+    const waveChipBtn = e.target.closest('[data-wave-chip], [data-aside-wave]');
+    if (waveChipBtn) {
+      const spec = waveChipBtn.dataset.waveChip || waveChipBtn.dataset.asideWave || '';
+      const [wTab, wKey] = spec.split(':');
+      if (wTab && filtersByTab[wTab]) {
+        const nextVal = wKey === 'all' ? 'all' : `wave:${wKey}`;
+        filtersByTab[wTab].primary =
+          waveChipBtn.hasAttribute('data-aside-wave') && filtersByTab[wTab].primary === nextVal ? 'all' : nextVal;
+        syncControlsForTab(wTab);
+        renderAll();
+      }
+      return;
+    }
+
+    // Aside moving store filter button
     const storeBtn = e.target.closest('[data-aside-store]');
     if (storeBtn) {
       const val = `store:${storeBtn.dataset.asideStore}`;
-      const tab = state.activeTab === 'interior' ? 'interior' : 'moving';
-      filtersByTab[tab].secondary = filtersByTab[tab].secondary === val ? 'all' : val;
-      syncControlsForTab(tab);
+      filtersByTab.moving.secondary = filtersByTab.moving.secondary === val ? 'all' : val;
+      syncControlsForTab('moving');
       renderAll();
       return;
     }

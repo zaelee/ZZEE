@@ -329,10 +329,10 @@
           <div class="brand-title">
             <span>플랜 A v3 · 1:1 3D 샌드박스</span>
             <span class="pill ok" id="hudStatusPill">충돌 0 · PASS</span>
-            <a class="nav-pill" href="./index.html#interior">← 이사 플랜</a>
+            <a class="nav-pill" href="./index.html#moving">← 이사 · 인테리어</a>
             <a class="nav-pill accent" href="./real-floorplan-layout.html?preset=planA">2D 평면도 ↗</a>
           </div>
-          <div class="brand-sub">확정 기본구성(모카 러그·IKEA 뒤블링에 블랙·눅텐 모보 1000 블랙)·좌측 NB F100A 65cm 스윙·167cm 사람 실루엣 토글 · 19종 개폐</div>
+          <div class="brand-sub">확정 기본구성(모카 러그·IKEA 뒤블링에 블랙·눅텐 모보 1000 블랙)·3D 프린터실 통합(창고 92×240)·167cm 실루엣 토글</div>
         </div>
 
         <div class="mode-bar" role="group" aria-label="작업 모드">
@@ -353,6 +353,7 @@
           <button class="cam-btn" data-cam="small" onclick="setCameraPreset('small')">06 작은방</button>
           <button class="cam-btn" data-cam="evening" onclick="setCameraPreset('evening')">07 저녁 3000K</button>
           <button class="cam-btn" data-cam="top" onclick="setCameraPreset('top')">08 탑뷰 2D</button>
+          <button class="cam-btn" data-cam="printer" onclick="setCameraPreset('printer')">09 3D 프린터실</button>
         </div>
 
         <div class="shader-strip" role="group" aria-label="셰이더 프리셋">
@@ -588,7 +589,7 @@
   const H_CEIL = 2350;
   const T_EXT = 140;
   const T_INT = 100;
-  const STORAGE_KEY = 'planA-v3-exact-3d-layout-v4';
+  const STORAGE_KEY = 'planA-v3-exact-3d-layout-v5';
   const DEFAULT_STYLE = {
     sofaColor: 'green',
     sofaArm: 'south',
@@ -694,10 +695,10 @@
       note: '브러시드 스텐 파이프 프레임 + 3단 가드 트레이 + 회전 캐스터 바퀴 + 개킨 수건·소품.'
     },
     {
-      id: 'storage_a1mini', name: '창고 작업대 + Bambu Lab A1 mini', zone: '창고', room: 'storage',
-      w: 800, d: 550, h: 1110, cx: 3040, cz: -3745, rot: 0, price: '보유 3D 프린터',
-      dims: 'W800 × D550 × H1110 mm',
-      note: '창고 동측 3D 프린터 스테이션.'
+      id: 'storage_a1mini', name: '3D 프린터실 · A1 mini 3단 타워 (92×240cm)', zone: '북향 창고 (3D 프린터실)', room: 'storage',
+      w: 520, d: 500, h: 1320, cx: 3312, cz: -3780, rot: 0, price: 'A1 mini ₩309,000 + Layout A 세팅',
+      dims: '타워 W520 × D500 × H820 + A1 mini (총 H1320 mm)',
+      note: '북향 창고 92×240cm Layout A 통합: 3단 스틸 타워 + EVA·화강석 방진패드 + Bambu A1 mini + 개방형 방진텐트 + 필라멘트 건조기·PTFE + 방습함 2통 + Ø80 창문 배기 + 5단 슬림 신발장 + 보유 공청기·보일러.'
     },
   ];
 
@@ -1369,6 +1370,13 @@
     plant: new THREE.MeshPhysicalMaterial({ color: 0x2c6b25, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.32, side: THREE.DoubleSide }),
     ceramic: new THREE.MeshPhysicalMaterial({ color: 0xeae5db, roughness: 0.18, clearcoat: 0.72, clearcoatRoughness: 0.14 }),
     orange: new THREE.MeshStandardMaterial({ color: 0xe86b1a, roughness: 0.36 }),
+    storBrick: new THREE.MeshStandardMaterial({ color: 0x9b5542, roughness: 0.88 }),
+    storSlate: new THREE.MeshStandardMaterial({ color: 0x303640, roughness: 0.72, metalness: 0.08 }),
+    storGranite: new THREE.MeshStandardMaterial({ color: 0x8a8f96, roughness: 0.58, metalness: 0.12 }),
+    storTent: new THREE.MeshStandardMaterial({ color: 0x222730, roughness: 0.82, side: THREE.DoubleSide }),
+    storCyanLed: new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x22d3ee, emissiveIntensity: 1.45, roughness: 0.2 }),
+    storAcrylic: new THREE.MeshPhysicalMaterial({ color: 0xdcebf4, roughness: 0.12, metalness: 0.05, clearcoat: 0.65, transparent: true, opacity: 0.42, depthWrite: false }),
+    storGreenLed: new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x22c55e, emissiveIntensity: 1.5, roughness: 0.2 }),
     smoke: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.24, depthWrite: false }),
     aoMat: new THREE.MeshBasicMaterial({ map: P.ao, transparent: true, depthWrite: false, opacity: 0.42 }),
     backdrop: new THREE.MeshBasicMaterial({ map: P.seoulDay, color: new THREE.Color(1.38, 1.35, 1.30), side: THREE.DoubleSide }),
@@ -1951,7 +1959,64 @@
   addRoundedBox(archGroup, 'Kit_FridgeUpper', -144, -124, -674, -26, 620, 1774, 14, 5, MAT.pvc);
   addRoundedBox(archGroup, 'Kit_FridgeLower', -144, -124, -674, -26, 16, 608, 14, 5, MAT.pvc);
   addBox(archGroup, 'Kit_FridgeGap', -146, -124, -676, -24, 608, 620, MAT.shadowGap);
-  addRoundedBox(archGroup, 'Stor_Shoes', 1380, 2280, -4020, -3680, 0, 950, 12, 4, MAT.oak);
+  // Integrated North Storage 3D Printer Room (92x240x235cm Layout A — inner walls Z=-4040..-3220, ZERO window overlap!)
+  // 1) Interlocking dark slate modular floor mat + grid grooves
+  addBox(archGroup, 'Floor_Stor_Tiles', 1200, 3584, -4032, -3226, 0, 12, MAT.storSlate, { cast: false });
+  for (let gx = 1500; gx < 3580; gx += 300) addBox(archGroup, `Floor_Stor_GX_${gx}`, gx - 3, gx + 3, -4030, -3228, 11, 13.5, MAT.shadowGap, { cast: false, ray: false });
+  for (let gz = -3760; gz < -3240; gz += 260) addBox(archGroup, `Floor_Stor_GZ_${gz}`, 1202, 3582, gz - 3, gz + 3, 11, 13.5, MAT.shadowGap, { cast: false, ray: false });
+  // 2) South warm red-brick accent wall (flush on inner face Z=-3220) + north PVC sliding window + Ø80 exhaust baffle
+  addBox(archGroup, 'Stor_BrickWall', 1200, 3588, -3232, -3220, 0, H_CEIL, MAT.storBrick);
+  addBox(archGroup, 'Stor_Win_FrameT', 1800, 3120, -4040, -4002, 1992, 2030, MAT.pvc);
+  addBox(archGroup, 'Stor_Win_FrameB', 1800, 3120, -4040, -4002, 975, 1012, MAT.pvc);
+  addBox(archGroup, 'Stor_Win_FrameL', 1800, 1836, -4040, -4002, 1012, 1992, MAT.pvc);
+  addBox(archGroup, 'Stor_Win_FrameR', 3084, 3120, -4040, -4002, 1012, 1992, MAT.pvc);
+  addBox(archGroup, 'Stor_Win_Mullion', 2445, 2475, -4036, -4006, 1012, 1992, MAT.pvc);
+  addBox(archGroup, 'Stor_Win_Glass', 1836, 2918, -4032, -4024, 1012, 1992, MAT.aquaGlass, { cast: false, ray: false });
+  addBox(archGroup, 'Stor_Win_ExhaustPanel', 2920, 3084, -4034, -4008, 1012, 1992, MAT.appliance);
+  const storExFlange = addCyl(archGroup, 'Stor_Win_Flange', 3002, -3996, 1455, 1515, 48, 48, MAT.black, 18);
+  storExFlange.rotation.x = Math.PI / 2; storExFlange.position.set(3002 * MM, 1485 * MM, -3996 * MM);
+  addBentTube(archGroup, 'Stor_ExhaustDuct', [[3215, -3845, 1280], [3165, -3915, 1380], [3085, -3968, 1455], [3002, -3996, 1485]], 40, MAT.satinSteel, 24);
+  const storInlineFan = addCyl(archGroup, 'Stor_InlineFan', 3115, -3952, 1385, 1495, 54, 54, MAT.black, 18);
+  storInlineFan.rotation.z = Math.PI / 3; storInlineFan.position.set(3115 * MM, 1435 * MM, -3952 * MM);
+  // 3) Entrance 5-Tier Ultra-Slim Tilting Shoe Tower (20cm deep, ZERO window overlap!)
+  addRoundedBox(archGroup, 'Stor_Shoes_Body', 1245, 1765, -4032, -3835, 12, 1720, 10, 4, MAT.appliance);
+  for (let si = 0; si < 5; si++) {
+    const sy0 = 42 + si * 332;
+    addBox(archGroup, `Stor_Shoes_Drw_${si}`, 1262, 1748, -3840, -3824, sy0, sy0 + 312, MAT.pvc);
+    addBox(archGroup, `Stor_Shoes_Hdl_${si}`, 1440, 1570, -3826, -3810, sy0 + 258, sy0 + 276, MAT.black);
+  }
+  // 4) Fold-Down Wall Work Shelf + Folding Wooden Stool (North wall under window)
+  addRoundedBox(archGroup, 'Stor_FoldShelf_Top', 2300, 2880, -4032, -3780, 742, 768, 8, 3, MAT.oak);
+  addBox(archGroup, 'Stor_FoldShelf_Mat', 2350, 2810, -4000, -3810, 768, 774, MAT.storSlate);
+  addRod(archGroup, 'Stor_FoldShelf_BrkL', [2360, -4028, 560], [2360, -3820, 742], 9, MAT.black, 10);
+  addRod(archGroup, 'Stor_FoldShelf_BrkR', [2820, -4028, 560], [2820, -3820, 742], 9, MAT.black, 10);
+  addCyl(archGroup, 'Stor_Stool_Seat', 2600, -3650, 430, 456, 155, 155, MAT.oak, 20);
+  addRod(archGroup, 'Stor_Stool_Leg1', [2490, -3750, 12], [2540, -3600, 432], 12, MAT.oak, 10);
+  addRod(archGroup, 'Stor_Stool_Leg2', [2710, -3750, 12], [2660, -3600, 432], 12, MAT.oak, 10);
+  addRod(archGroup, 'Stor_Stool_Leg3', [2490, -3550, 12], [2540, -3700, 432], 12, MAT.oak, 10);
+  addRod(archGroup, 'Stor_Stool_Leg4', [2710, -3550, 12], [2660, -3700, 432], 12, MAT.oak, 10);
+  // 5) Wall-Mounted Gas Boiler + Pipes + Partially Rolled Cream Roller Blind (Flush on South Brick Wall Z=-3232!)
+  addRoundedBox(archGroup, 'Stor_Boiler_Body', 2905, 3335, -3425, -3232, 1080, 1810, 16, 6, MAT.appliance);
+  addBox(archGroup, 'Stor_Boiler_Panel', 3045, 3195, -3430, -3422, 1210, 1345, MAT.black);
+  addBox(archGroup, 'Stor_Boiler_Led', 3075, 3165, -3432, -3428, 1285, 1320, MAT.storCyanLed);
+  addRod(archGroup, 'Stor_Boiler_Flue', [3120, -3330, 1810], [3120, -3330, 2180], 36, MAT.stainless, 14);
+  for (let pi = 0; pi < 4; pi++) addRod(archGroup, `Stor_Boiler_Pipe_${pi}`, [2980 + pi * 85, -3305, 420], [2980 + pi * 85, -3305, 1080], 11, pi === 3 ? MAT.f100aYellow : MAT.brass, 10);
+  addBox(archGroup, 'Stor_Boiler_BlindBar', 2520, 3490, -3468, -3430, 2210, 2258, MAT.pvc);
+  addBox(archGroup, 'Stor_Boiler_BlindSheet', 2530, 3480, -3454, -3444, 1980, 2215, MAT.oatmeal);
+  // 6) Owned Samsung Air Purifier (South Wall Floor) + Upper Seasonal Acrylic Shoe Cases
+  addRoundedBox(archGroup, 'Stor_Purifier_Body', 2160, 2495, -3525, -3234, 12, 545, 22, 8, MAT.appliance);
+  addBox(archGroup, 'Stor_Purifier_Grille', 2185, 2470, -3530, -3522, 75, 455, MAT.deskMat);
+  addBox(archGroup, 'Stor_Purifier_Led', 2265, 2390, -3532, -3526, 485, 502, MAT.storGreenLed);
+  addBox(archGroup, 'Stor_UpperShoe_Shelf1', 1380, 2420, -3478, -3232, 1400, 1422, MAT.black);
+  addBox(archGroup, 'Stor_UpperShoe_Shelf2', 1380, 2420, -3478, -3232, 1715, 1737, MAT.black);
+  for (let sc = 0; sc < 4; sc++) {
+    const sx0 = 1405 + sc * 250;
+    addBox(archGroup, `Stor_ShoeBoxL_${sc}`, sx0, sx0 + 232, -3468, -3242, 1424, 1685, MAT.storAcrylic, { cast: false });
+    addBox(archGroup, `Stor_ShoeBoxU_${sc}`, sx0, sx0 + 232, -3468, -3242, 1739, 1995, MAT.storAcrylic, { cast: false });
+    addRoundedBox(archGroup, `Stor_SneakerL_${sc}`, sx0 + 38, sx0 + 194, -3415, -3280, 1432, 1520, 14, 5, sc % 2 ? MAT.coatNavy : MAT.oatmeal, { cast: false });
+    addRoundedBox(archGroup, `Stor_SneakerU_${sc}`, sx0 + 38, sx0 + 194, -3415, -3280, 1747, 1835, 14, 5, sc % 2 ? MAT.coatOlive : MAT.ivory, { cast: false });
+  }
+  addRoundedBox(archGroup, 'LED_Stor_Batten', 1660, 3140, -3655, -3585, H_CEIL - 45, H_CEIL - 5, 12, 4, MAT.ceilLed, { cast: false, ray: false });
 
   // =========================================================================
   // 5B. BOLD ARCHITECTURAL DOORS WITH MOLDED CASING, 3-PANEL TRIM, HINGES, LEVERS!
@@ -2145,8 +2210,8 @@
   const archClipMatMap = new Map();
   let archWallClippedMat = null;
 
-  const KEEP_UNCLIPPED_RE = /^(Floor_|Kit_Base|Kit_Ctr|Kit_Cooktop|Kit_Sink|Kit_Swan|Kit_Washer|Kit_Fridge|Bath_Tank|Bath_Bowl|Bath_Sink|Bath_Pedestal|Stor_Shoes)/;
-  const HIGH_HIDE_RE = /^(Ceil_|LED_|AC_|Outlet_AC|Curtain_|SmallWin_|SmallDoor_Rod|SmallDoor_Cap|Crown_|Switch_Soopro|Kit_Upper|Kit_UpD_|Bath_Shower|Win_Main_Frame|Win_Main_Sash|Win_Main_Glass|Win_Main_Track|Win_Main_Rail|Win_Main_Latch|Win_Small_|DM_CaseT|DM_JambT|DB_CaseT|DE_FrameT|DS_CaseT|DM_Hinge_1025|DM_Hinge_1770|EntryPeephole|EntrySafetyLatch|EntryLock_|BathDoor_Glass|BathDoor_H|BathDoor_Grip|DoorRosette|DoorStem|DoorLever|DoorKeyEsc)/;
+  const KEEP_UNCLIPPED_RE = /^(Floor_|Kit_Base|Kit_Ctr|Kit_Cooktop|Kit_Sink|Kit_Swan|Kit_Washer|Kit_Fridge|Bath_Tank|Bath_Bowl|Bath_Sink|Bath_Pedestal|Stor_Shoes|Stor_Purifier|Stor_Stool|Stor_FoldShelf)/;
+  const HIGH_HIDE_RE = /^(Ceil_|LED_|AC_|Outlet_AC|Curtain_|SmallWin_|SmallDoor_Rod|SmallDoor_Cap|Crown_|Switch_Soopro|Kit_Upper|Kit_UpD_|Bath_Shower|Win_Main_Frame|Win_Main_Sash|Win_Main_Glass|Win_Main_Track|Win_Main_Rail|Win_Main_Latch|Win_Small_|DM_CaseT|DM_JambT|DB_CaseT|DE_FrameT|DS_CaseT|DM_Hinge_1025|DM_Hinge_1770|EntryPeephole|EntrySafetyLatch|EntryLock_|BathDoor_Glass|BathDoor_H|BathDoor_Grip|DoorRosette|DoorStem|DoorLever|DoorKeyEsc|Stor_Win_|Stor_ExhaustDuct|Stor_InlineFan|Stor_Boiler_|Stor_UpperShoe_|Stor_ShoeBox|Stor_Sneaker)/;
   const MID_HIDE_RE = /^(Win_Main_Sill|Win_Main_ExtLedge|Outlet_Desk|Outlet_Small_E|Kit_Back_|DM_Hinge_280)/;
 
   archHighHide.push(smallCurtainPivot, mainWinSlidePivot, smallWinSlidePivot, mainCurtLPivot, mainCurtRPivot, swCurtNPivot, swCurtSPivot);
@@ -3130,13 +3195,48 @@
     const spec = FURNITURE_SPECS.find(f => f.id === 'storage_a1mini');
     const g = createFurnitureRoot(spec);
     const o = { furnId: spec.id };
-    addRoundedBox(g, 'Stor_Top', -400, 400, -275, 275, 715, 745, 12, 3, MAT.walnutH, o);
-    for (const lx of [-370, 370]) for (const lz of [-245, 245]) addBox(g, 'Stor_Leg', lx-16, lx+16, lz-16, lz+16, 0, 715, MAT.black, o);
-    addRoundedBox(g, 'A1_Base', -180, 167, -135, 180, 745, 815, 14, 4, MAT.appliance, o);
-    addBox(g, 'A1_Z', -170, -95, -95, 5, 815, 1110, MAT.stainless, o);
-    addBox(g, 'A1_X', -170, 155, -70, -20, 965, 1015, MAT.stainless, o);
-    addRoundedBox(g, 'A1_Head', -40, 35, -65, 10, 920, 1020, 10, 3, MAT.appliance, o);
-    addBox(g, 'A1_Plate', -80, 120, -85, 115, 815, 828, MAT.orange, o);
+    // 1) 520x500x820mm 3-Tier Heavy-Duty Matte-Black Steel Printer Tower
+    for (const lx of [-248, 248]) for (const lz of [-238, 238]) {
+      addBox(g, `Tower_Post_${lx}_${lz}`, lx - 12, lx + 12, lz - 12, lz + 12, 12, 822, MAT.black, o);
+    }
+    for (const sy of [118, 465, 800]) {
+      addRoundedBox(g, `Tower_Shelf_${sy}`, -254, 254, -244, 244, sy, sy + 22, 6, 2, sy === 800 ? MAT.walnutH : MAT.deskMat, o);
+    }
+    // 2) Top Tier: 40x40x2cm EVA Mat + 40x40x3cm Granite Paver + Detailed Bambu Lab A1 mini (347x315x365mm)
+    addRoundedBox(g, 'A1_EVA_Pad', -200, 200, -200, 200, 822, 842, 6, 2, MAT.black, o);
+    addRoundedBox(g, 'A1_Granite', -198, 198, -198, 198, 842, 872, 4, 2, MAT.storGranite, o);
+    addRoundedBox(g, 'A1_Base', -174, 173, -158, 157, 872, 938, 12, 4, MAT.appliance, o);
+    addBox(g, 'A1_Z_Pillar', -164, -96, -110, -18, 938, 1236, MAT.satinSteel, o);
+    addBox(g, 'A1_X_Arm', -164, 162, -90, -40, 1085, 1134, MAT.satinSteel, o);
+    addRoundedBox(g, 'A1_Toolhead', -42, 34, -84, -8, 1036, 1142, 10, 3, MAT.appliance, o);
+    addBox(g, 'A1_ToolheadLed', -28, 20, -88, -82, 1105, 1122, MAT.storCyanLed, o);
+    addBox(g, 'A1_PEI_Plate', -78, 102, -96, 84, 938, 948, MAT.orange, o);
+    addRoundedBox(g, 'A1_PrintPart', -22, 36, -34, 24, 948, 1004, 8, 3, MAT.coatOlive, o);
+    addBox(g, 'A1_Screen', 96, 168, 92, 148, 938, 996, MAT.black, o);
+    addBox(g, 'A1_ScreenUi', 102, 162, 146, 150, 948, 990, MAT.storCyanLed, o);
+    // 3) Roll-Up Dust Tent Frame (open West-front & South-side so A1 mini is 100% visible!)
+    for (const tx of [-246, 246]) for (const tz of [-236, 236]) {
+      addRod(g, `Tent_Pole_${tx}_${tz}`, [tx, tz, 822], [tx, tz, 1295], 7, MAT.black, 8, o);
+    }
+    addBox(g, 'Tent_BackE', 240, 250, -238, 238, 822, 1295, MAT.storTent, o);
+    addBox(g, 'Tent_BackN', -248, 248, -242, -232, 822, 1295, MAT.storTent, o);
+    addBox(g, 'Tent_Roof', -248, 248, -242, 238, 1288, 1298, MAT.storTent, o);
+    addCyl(g, 'Tent_RollFlap', -244, 0, 1255, 1295, 22, 22, MAT.storTent, 12, o);
+    // 4) Middle Tier (Y=487): Filament Dryer Box + Glowing OLED + Curved PTFE Tube to A1 mini + Tool Tray
+    addRoundedBox(g, 'Dryer_Body', -220, -10, -165, 145, 487, 650, 14, 4, MAT.deskMat, o);
+    addRoundedBox(g, 'Dryer_Lid', -216, -14, -160, 140, 650, 735, 18, 5, MAT.storAcrylic, o);
+    addBox(g, 'Dryer_Oled', -224, -218, -50, 50, 540, 595, MAT.storCyanLed, o);
+    const dSpool = addCyl(g, 'Dryer_Spool', -115, -10, 525, 705, 84, 84, MAT.orange, 18, o);
+    dSpool.rotation.x = Math.PI / 2; dSpool.position.set(-115 * MM, 615 * MM, -10 * MM);
+    addBentTube(g, 'Dryer_PTFE', [[-115, -10, 735], [-195, -55, 895], [-135, -75, 1140], [-4, -46, 1142]], 5.5, MAT.pvc, 22, o);
+    addRoundedBox(g, 'Mid_ToolTray', 20, 220, -150, 150, 487, 540, 8, 3, MAT.black, o);
+    // 5) Bottom Tier (Y=140): 2x Sealed Filament Dryboxes w/ Colored Spools
+    for (const [bi, bx0, bx1, spMat] of [[0, -228, -14, MAT.orange], [1, 14, 228, MAT.coatOlive]]) {
+      addRoundedBox(g, `DryBox_${bi}`, bx0, bx1, -180, 180, 140, 405, 12, 4, MAT.storAcrylic, o);
+      addBox(g, `DryBoxLid_${bi}`, bx0 - 4, bx1 + 4, -184, 184, 396, 414, MAT.black, o);
+      const sp = addCyl(g, `DrySpool_${bi}`, (bx0 + bx1) * 0.5, 0, 180, 360, 86, 86, spMat, 18, o);
+      sp.rotation.z = Math.PI / 2; sp.position.set(((bx0 + bx1) * 0.5) * MM, 268 * MM, 0);
+    }
   }
 
   // ---- 6.13 167CM REAL-SCALE ATHLETIC HUMAN SILHOUETTES (STANDING 3-SPOT + SEATED SOFA + SEATED DESK!) ----
@@ -3369,6 +3469,8 @@
   const truveLight = new THREE.PointLight(0xffb463, 0.25, 4.8, 1.7); truveLight.position.set(3.40, 1.05, 3.30); scene.add(truveLight);
   const deskLight = new THREE.PointLight(0xffba6e, 0.25, 4.8, 1.7); deskLight.position.set(1.46, 1.05, 3.27); scene.add(deskLight);
   const bonitaLight = new THREE.PointLight(0xffb05c, 0.22, 3.6, 1.7); bonitaLight.position.set(3.40, 0.90, -2.35); scene.add(bonitaLight);
+  const storLightA = new THREE.PointLight(0xfff6e8, 1.35, 4.2, 1.4); storLightA.position.set(2.05, 2.12, -3.58); scene.add(storLightA);
+  const storLightB = new THREE.PointLight(0xf0f7ff, 1.45, 4.2, 1.4); storLightB.position.set(3.15, 2.10, -3.62); scene.add(storLightB);
 
   // =========================================================================
   // 7B. REAL-TIME PLANAR MIRROR SHADER + VOLUMETRIC SUN SHAFTS / PATCHES / HALOS
@@ -3905,6 +4007,9 @@
     { p0: [1285, 2930, 631], p1: [1285, 2930, 666], label: '소라노↔미닉스 H+35 / D+82mm', kind: 'ok', cams: ['iso', 'top', 'south'] },
     { p0: [2775, 3440, 1300], p1: [2950, 3440, 1300], label: '창문↔트루베 +175mm (0mm간섭)', kind: 'ok', cams: ['iso', 'top', 'south'] },
     { p0: [2530, 1850, 260], p1: [2730, 1850, 260], label: '소파↔모보 200mm', kind: 'ok', cams: ['iso', 'top', 'living'], id: 'sofa_table_gap' },
+    { p0: [1192, -4000, 140], p1: [3592, -4000, 140], label: '북향 창고 2,400×920mm (3D 프린터실)', kind: 'room', cams: ['printer', 'top'] },
+    { p0: [3052, -3520, 860], p1: [3572, -3520, 860], label: 'A1 mini 3단 타워 520×500', kind: 'ok', cams: ['printer'] },
+    { p0: [1765, -3580, 100], p1: [3052, -3580, 100], label: '작업 통로 개방 · Ø80 창문 배기', kind: 'ok', cams: ['printer'] },
   ];
   const dimTagEls = [];
   DIM_SPECS.forEach(d => {
@@ -3956,6 +4061,7 @@
     small:   { eye: [1.24, 1.38, -1.46], target: [3.30, 0.66, -2.18], fov: 56, ortho: false, evening: false },
     evening: { eye: [0.42, 1.52, 0.58], target: [2.42, 0.82, 2.82], fov: 56, ortho: false, evening: true  },
     top:     { eye: [1.50, 12.0, -0.20], target: [1.50, 0.0, -0.20], fov: 40, ortho: true,  evening: false },
+    printer: { eye: [1.34, 1.54, -3.62], target: [3.26, 0.96, -3.66], fov: 58, ortho: false, evening: false },
   };
 
   let curCamKey = 'hero', toolMode = 'view', selectedFurnId = null, clampWalls = true;
@@ -3995,7 +4101,7 @@
     { key: 'zia_hanger',        furnId: 'zia_hanger',        name: '룸앤홈 지아 3단 스텐 행거', sub: 'W750×D540×H1550 · ㄱ자 폴딩' },
     { key: 'bed_bonita_q',      furnId: 'bed_bonita_q',      name: '몬트디자인 보니타 Q 올월넛 침대', sub: 'L2160×W1500×H980 · 그린 침구' },
     { key: 'trolley_matrix',    furnId: 'trolley_matrix',    name: '매트릭 이동식 스틸 트롤리', sub: 'W345×D525×H790 · 주방/드레스' },
-    { key: 'storage_a1mini',    furnId: 'storage_a1mini',    name: '창고 작업대 + A1 mini', sub: 'W800×D550×H1110 · 3D 프린터' },
+    { key: 'storage_a1mini',    furnId: 'storage_a1mini',    name: '3D 프린터실 · A1 mini 3단 타워', sub: 'W520×D500×H1320 · 북향 창고 92×240 통합' },
     { key: 'curtain_main',      furnId: null,                name: '큰방 주창문 220cm 암막커튼', sub: '리앤룸 엘리자베스 레인포레스트' },
     { key: 'curtain_small_win', furnId: null,                name: '침대 옆 창문 170cm 숏커튼', sub: '리앤룸 포에버 반창숏' },
     { key: 'curtain_small_door',furnId: null,                name: '작은방 문틀 75cm 커튼', sub: '32mm 블랙 압축봉 + 아일렛' },
@@ -5300,7 +5406,7 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLayout(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redoLayout(); return; }
-    const camMap = { '1': 'hero', '2': 'iso', '3': 'south', '4': 'living', '5': 'north', '6': 'small', '7': 'evening', '8': 'top' };
+    const camMap = { '1': 'hero', '2': 'iso', '3': 'south', '4': 'living', '5': 'north', '6': 'small', '7': 'evening', '8': 'top', '9': 'printer' };
     if (camMap[e.key]) { setCameraPreset(camMap[e.key]); return; }
     const k = e.key.toLowerCase();
     if (k === 'p') {
@@ -5392,7 +5498,10 @@
   interactById.curtain_small_door.open = true; interactById.curtain_small_door.prog = 1.0;
   renderDoorsList(); updateAllOpenBtn(); renderStyleUI();
   setShaderPreset('cinematic');
-  setCameraPreset('hero', true); selectFurniture('desk_sorano_1600', false);
+  const initCamParam = new URLSearchParams(window.location.search).get('cam');
+  const startCam = (initCamParam && PRESETS[initCamParam]) ? initCamParam : 'hero';
+  setCameraPreset(startCam, true);
+  selectFurniture(startCam === 'printer' ? 'storage_a1mini' : 'desk_sorano_1600', false);
   stepInteractables(true); updateGizmoAndAudit(false); renderFrame();
 })();
 </script>

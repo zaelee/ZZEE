@@ -165,10 +165,10 @@ p {
   text-transform: uppercase;
 }
 
-/* 7 Domain Jump Tiles (full-width clean row, zero clipping) */
+/* 6 Domain Jump Tiles (full-width clean row, zero clipping) */
 .domain-tiles {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -666,32 +666,108 @@ button.dark-btn:hover:not(:disabled) {
 
 .interior-hub-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .interior-hub-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  border: 0;
+  border-radius: 14px;
   background: var(--surface-elevated);
   text-decoration: none;
-  transition: transform 170ms ease, border-color 170ms ease, background-color 170ms ease;
+  transition: transform 170ms ease, background-color 170ms ease;
 }
 
 .interior-hub-card:hover {
   transform: translateY(-2px);
-  border-color: var(--blue-line);
   background: var(--surface-soft);
 }
 
 .interior-hub-thumb {
   position: relative;
-  height: 92px;
+  height: 112px;
   overflow: hidden;
-  background: #08090a;
+  background: #14171d;
+}
+
+.interior-hub-card:first-child .interior-hub-thumb {
+  background: #f5f3ee;
+}
+
+.interior-hub-card:first-child .interior-hub-thumb img {
+  object-fit: contain;
+  padding: 4px;
+}
+
+.wave-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wave-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.wave-chip:hover {
+  background: var(--surface-elevated);
+  color: var(--ink);
+}
+
+.wave-chip.is-active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.wave-chip em {
+  font-style: normal;
+  opacity: 0.78;
+  font-size: 11px;
+}
+
+.qty.is-wave1 {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.qty.is-wave2 {
+  background: var(--blue-bg);
+  color: var(--blue-soft);
+}
+
+.qty.is-wave3 {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.card-action.link-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.card-action.link-cta:hover {
+  background: rgba(207, 178, 107, 0.22);
 }
 
 .interior-hub-thumb img {
@@ -2443,7 +2519,7 @@ a.brand-row:hover .brand-row-arrow {
   }
 
   .interior-hub-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2490,7 +2566,7 @@ a.brand-row:hover .brand-row-arrow {
   }
 
   .interior-hub-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .apparel-guide-bar {

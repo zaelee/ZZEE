@@ -1,4 +1,4 @@
-// Generated lossless unified dataset for ZZEE Home Board (2026-12-29)
+// Generated lossless unified dataset for ZZEE Home Board (2026-12-30)
 window.ZZEE_HOME_DATA = {
   "meta": {
     "updatedAt": "2026-12-30",
@@ -6,7 +6,7 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-30",
-    "priceAsOf": "2026-12-30 최종 확정: 인테리어 확정 16종 (몬트디자인 보니타 Q 305,000원 · 룸앤홈 지아 스텐 행거 51,130원 · 트루베 2000 세트 348,800원 · 에코 소라노 엔틱 월넛 원목 책상 155,000원 무배 · NB F100A 블랙 57,900원 · 패런트 202 · 바오트 2P · 눅텐 모보 1000 블랙 129,000원 무배 · IKEA 뒤블링에 블랙 258,000원[⚠️ 단종예정/품절] · 리앤룸 2곳+데코지오 침대 100% 암막 137,000원 · 노엘리안 9개+창안애 봉·링 올블랙 하드웨어 98,100원 · 수프로 월넛 스위치 포함 · 총 3,033,390원) / 이사 선택 5종 (379,170원)",
+    "priceAsOf": "2026-12-30 통합 개편: 이사·인테리어 선택 20종 총 3,364,160원 (1차 14종 2,779,760원 · 2차 4종 552,500원 · 3차 2종 31,900원 · 우드페어 수프로 미담김 / 주방은 광파오븐만 1차, 나머지 2·3차)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -973,116 +973,6 @@ window.ZZEE_HOME_DATA = {
         "unattShort": "문앞 수령 O",
         "boardTab": "interior",
         "confirmed": true
-      },
-      {
-        "id": "convection-oven",
-        "category": "가전·화면",
-        "label": "23L 컴팩트 광파오븐 (블랙 · 90×50 상판 맞춤)",
-        "kind": "candidate",
-        "selected": false,
-        "options": [
-          {
-            "id": "navien-eof-1102nt-23l-black",
-            "name": "나비엔매직 듀얼광파 오븐 블랙 23L (EOF-1102NT · 쿠팡 188,000원)",
-            "priceMin": 188000,
-            "priceMax": 188000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceCheckedAt": "2026-11-24",
-            "dimensions": "가로 469 × 깊이 400 × 높이 280mm · 23L 블랙 · 고객직접설치",
-            "preferredStore": "쿠팡",
-            "preferredUrl": "https://www.coupang.com/vp/products/8665339559",
-            "buyUrl": "https://www.coupang.com/vp/products/8665339559",
-            "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2025/03/21/12/0/06d5ff23-ca3b-4556-93fc-bf0f4cf8c20f.png",
-            "purchaseNote": "사용자 지정 23L 블랙. 깊이 40cm라 90×50 상판에 뒤 10cm 여유 두고 쏙 들어감(리뷰 466개, 무료배송).",
-            "checks": [
-              "90×50cm 상판에 폭 46.9cm(옆 43cm 여유)·깊이 40cm(뒤 10cm 여유) 완벽 적합."
-            ],
-            "links": [
-              {
-                "label": "쿠팡 나비엔매직 23L 블랙 (188,000원 무배)",
-                "url": "https://www.coupang.com/vp/products/8665339559"
-              }
-            ],
-            "offers": [],
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O",
-            "unattendedType": "parcel"
-          },
-          {
-            "id": "midea-mto2300bl-23l-black",
-            "name": "마이디어 광파오븐 에어프라이어 23L 블랙 (MTO2300BL · 쿠팡 142,870원 · 리뷰 1,483)",
-            "priceMin": 142870,
-            "priceMax": 142870,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceCheckedAt": "2026-11-24",
-            "dimensions": "가로 469 × 깊이 415 × 높이 280mm · 23L 블랙 · 전자레인지+에프+오븐 3in1",
-            "preferredStore": "쿠팡",
-            "preferredUrl": "https://www.coupang.com/vp/products/7634815305",
-            "buyUrl": "https://www.coupang.com/vp/products/7634815305",
-            "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/1750914775515875-b92173a9-99d2-4d0b-bf6f-5d50983a73fa.jpg",
-            "purchaseNote": "나비엔 23L과 거의 같은 46.9×41.5cm 컴팩트 섀시인데 4.5만 원 더 저렴(142,870원 무배) + 리뷰 1,483개 + 쿠팡 무상 A/S.",
-            "checks": [
-              "가성비 최강 대안. 마이디어 청소기(MP07KRBK)와 같은 브랜드·쿠팡 무상 A/S 지원."
-            ],
-            "links": [
-              {
-                "label": "쿠팡 마이디어 23L 블랙 (142,870원 무배)",
-                "url": "https://www.coupang.com/vp/products/7634815305"
-              }
-            ],
-            "offers": [],
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O",
-            "unattendedType": "parcel"
-          },
-          {
-            "id": "rinnai-rcd-250w-25l-flat",
-            "name": "린나이 올인원 무회전 25L 광파오븐 (RCD-250W 화이트 · 쿠팡 229,000원)",
-            "priceMin": 229000,
-            "priceMax": 229000,
-            "shippingMin": 0,
-            "shippingMax": 0,
-            "priceCheckedAt": "2026-11-24",
-            "dimensions": "25L · 무회전(플랫) · 전자레인지+에어프라이어+오븐",
-            "preferredStore": "쿠팡",
-            "preferredUrl": "https://www.coupang.com/vp/products/9374053477",
-            "buyUrl": "https://www.coupang.com/vp/products/9374053477",
-            "imageUrl": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/c13c/39667377f375bad45f43e34e1d899fb01bc671989bad5dabe29d89f921ac.jpg",
-            "purchaseNote": "회전판 없는 무회전(플랫) 방식이라 사각 용기도 안 걸리고 내부 청소가 편함(화이트).",
-            "checks": [
-              "화이트 컬러 가능 시 무회전 편의성 우수."
-            ],
-            "links": [
-              {
-                "label": "쿠팡 린나이 무회전 25L (229,000원 무배)",
-                "url": "https://www.coupang.com/vp/products/9374053477"
-              }
-            ],
-            "offers": [],
-            "timingShort": "1주 전",
-            "delivShort": "2~4일",
-            "unattShort": "문앞 수령 O",
-            "unattendedType": "parcel"
-          }
-        ],
-        "defaultOption": "navien-eof-1102nt-23l-black",
-        "notes": "싱크대 상판 90×50cm 실측 반영: 30L(깊이 52.8cm)는 문 열림/개수대 간섭 우려 → 깊이 40~41.5cm인 23L 블랙 모델로 변경(뒤 8~10cm 여유 확보). 나비엔매직 23L(188,000원) vs 마이디어 23L(142,870원·리뷰 1,483·무상A/S) 비교.",
-        "budgetRole": "main",
-        "purchaseChannel": "쿠팡",
-        "deliveryTime": "2~4영업일 (무료택배 배송)",
-        "unattendedDelivery": "부재중 문앞 비대면 수령 가능 (자가 설치형)",
-        "unattendedType": "parcel",
-        "orderTiming": "d7",
-        "orderTimingLabel": "입주 1주 전 주문 (D-5)",
-        "purchaseWave": "wave1",
-        "timingShort": "1주 전",
-        "delivShort": "2~4일",
-        "unattShort": "문앞 수령 O",
-        "boardTab": "moving"
       },
       {
         "id": "duvet-cover",
@@ -2300,7 +2190,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave1",
+        "purchaseWave": "wave3",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
@@ -2607,7 +2497,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave1",
+        "purchaseWave": "wave3",
         "timingShort": "1~2일 전",
         "delivShort": "1~2일",
         "unattShort": "문앞 수령 O",
@@ -2806,7 +2696,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d7",
         "orderTimingLabel": "입주 1주 전 주문 (맞춤제작)",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave1",
         "timingShort": "1주 전",
         "delivShort": "1~5일",
         "unattShort": "문앞 수령 O",
@@ -2942,7 +2832,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
@@ -3363,7 +3253,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
@@ -3536,7 +3426,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave3",
         "timingShort": "1~2일 전",
         "delivShort": "1~2일",
         "unattShort": "문앞 수령 O",
@@ -3550,7 +3440,7 @@ window.ZZEE_HOME_DATA = {
         "selected": true,
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave3",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
@@ -3617,7 +3507,7 @@ window.ZZEE_HOME_DATA = {
         "selected": true,
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave3",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
@@ -4075,7 +3965,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d3",
         "orderTimingLabel": "입주 3일 전 주문 (D-3)",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave1",
         "timingShort": "1~2일 전",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
@@ -4668,11 +4558,11 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "dark-green-washable-rug",
         "category": "창문·바닥",
-        "label": "★ 바이빔 하운드투스 워셔블 대형 러그 · 포레스트그린 (170×230 황금비 / 200×250)",
+        "label": "★ 거실 러그 · 블랭킷 모음집 (73종 러그 + 110종 블랭킷 비교)",
         "kind": "cart",
         "selected": true,
         "defaultOption": "bybeam-houndstooth-forestgreen-170x230",
-        "notes": "플랜 A 큰 러그 상향 확정 · 2026-12-28 오늘의집 3829451 실옵션 가격 확인(기존 59,800원은 100×100 단가!). 170×230(179,500원 무배 · 가로 230 배치 시 문 여유 +9.6cm 황금비!) 또는 200×250(239,400원 무배 · 단모라 문 +1.6cm 통과).",
+        "notes": "러그 73종(원래 기준 바이빔 하운드투스 179,500원 + 최종 픽 더프리그 베이터 체크 99,900원 · 그린비 스트라이프 94,900원 포함)과 블랭킷 110종 통합 모음집! 예산 기준은 원래 픽 바이빔 170×230(179,500원)으로 유지하며 클릭 1번으로 베이터·그린비로 전환 가능합니다.",
         "budgetRole": "main",
         "purchaseChannel": "오늘의집",
         "deliveryTime": "2~4영업일 (무료배송)",
@@ -4681,20 +4571,21 @@ window.ZZEE_HOME_DATA = {
         "orderTiming": "d7",
         "orderTimingLabel": "입주 1주 전 주문 (D-7)",
         "purchaseWave": "wave2",
-        "timingShort": "1~2일 전",
+        "timingShort": "모음집 비교",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
         "options": [
           {
             "id": "bybeam-houndstooth-forestgreen-170x230",
-            "name": "★ 바이빔 하운드투스 워셔블 단모 러그 · 포레스트그린 170×230cm (황금비 · 문 여유 +9.6cm · 무배)",
+            "cardLabel": "★ 거실 러그 · 블랭킷 모음집 (기준: 바이빔)",
+            "name": "바이빔 하운드투스 워셔블 단모 러그 · 포레스트그린 170×230cm (원래 기준)",
             "priceMin": 179500,
             "priceMax": 179500,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceCheckedAt": "2026-12-28",
-            "priceNote": "오늘의집 3829451 라이브 옵션 실측(2026-12-28): 포레스트그린 170×230 = 179,500원 무료배송 (10% 쿠폰 적용 시 ~161,550원).",
-            "dimensions": "1700 × 2300mm (큰방 가로 230 배치 · 소파 앞~듀블·스툴 완전 커버 · 문 +9.6cm 여유)",
+            "priceCheckedAt": "2026-12-30",
+            "priceNote": "원래 기준 러그: 오늘의집 3829451 포레스트그린 170×230 = 179,500원 무료배송 (모음집 내 베이터 99,900원 · 그린비 94,900원 선택 시 8만 원대 절감).",
+            "dimensions": "1700 × 2300mm (큰방 가로 230 배치 · 문 여유 +9.6cm · 물세탁 단모)",
             "deliveryTime": "2~4영업일",
             "unattendedDelivery": "문앞 수령 O",
             "unattendedType": "parcel",
@@ -4702,13 +4593,21 @@ window.ZZEE_HOME_DATA = {
             "preferredUrl": "https://store.ohou.se/goods/3829451",
             "buyUrl": "https://store.ohou.se/goods/3829451",
             "buyLinkLabel": "오늘의집 바이빔 170×230",
-            "imageUrl": "https://bucketplace-v2-development.s3.ap-northeast-1.amazonaws.com/uploads/openapi/924921/1763282899956.jpg",
+            "imageUrl": "./blanket-series-thumb.jpg",
             "imageExact": true,
             "checks": [
-              "소파 앞 60cm + 듀블·스툴 4발 안정 수용 · 큰방 문 열림 구역(90.4cm)과 +9.6cm 간섭 ZERO!",
-              "물세탁 워셔블 + 생활방수 단모로 식사·음료 흘림 관리 편리."
+              "✅ 러그 73종(원래 기준 바이빔 179,500원 포함) + 블랭킷 110종을 모음집에서 한 번에 실사 비교!",
+              "✅ 모음집 최종 픽 베이터 체크(99,900원) · 그린비 스트라이프(94,900원)로 전환 시 약 8만 원 절감."
             ],
             "links": [
+              {
+                "label": "러그 73종 + 원래 바이빔 비교 모음집",
+                "url": "./blanket-series/rugs.html"
+              },
+              {
+                "label": "블랭킷 110종 + 러그 통합 모음집",
+                "url": "./blanket-series/index.html"
+              },
               {
                 "label": "오늘의집 바이빔 하운드투스 170×230 (179,500원 무배)",
                 "url": "https://store.ohou.se/goods/3829451"
@@ -4716,69 +4615,126 @@ window.ZZEE_HOME_DATA = {
             ],
             "offers": [
               {
-                "seller": "오늘의집 / 바이빔",
+                "seller": "오늘의집 / 바이빔 (원래 기준)",
                 "url": "https://store.ohou.se/goods/3829451",
                 "price": 179500,
                 "shipping": 0,
                 "delivered": 179500,
                 "verified": true,
-                "statusLabel": "2026-12-28 라이브 옵션가 확인",
-                "checkedAt": "2026-12-28",
+                "statusLabel": "원래 기준가 · 무료배송",
+                "checkedAt": "2026-12-30",
                 "conditions": "포레스트그린 170×230 · 무료배송."
               }
             ],
-            "timingShort": "3일 전",
+            "timingShort": "모음집 비교",
             "delivShort": "2~4일",
             "unattShort": "문앞 수령 O"
           },
           {
-            "id": "bybeam-houndstooth-forestgreen-200x250",
-            "name": "[특대 풀라운지] 바이빔 하운드투스 워셔블 단모 러그 · 포레스트그린 200×250cm (문 +1.6cm 초밀착 · 무배)",
-            "priceMin": 239400,
-            "priceMax": 239400,
+            "id": "thefrigg-bater-check-170x230",
+            "cardLabel": "[최종 픽 ①] 더프리그 베이터 체크 러그 170×230",
+            "name": "[최종 픽 ①] 더프리그 베이터 고밀도 극세사 대형 체크 러그 170×230 (올리브·우디베이지)",
+            "priceMin": 99900,
+            "priceMax": 99900,
             "shippingMin": 0,
             "shippingMax": 0,
-            "priceCheckedAt": "2026-12-28",
-            "priceNote": "오늘의집 3829451 라이브 옵션 실측(2026-12-28): 포레스트그린 200×250 = 239,400원 무료배송 (300cm는 문 -15.4cm 침범으로 제외!).",
-            "dimensions": "2000 × 2500mm (큰방 가로 250 배치 · 단모라 문 하단 간섭 최소)",
+            "priceCheckedAt": "2026-12-30",
+            "priceNote": "오늘의집 단독 4220268: 170×230 정사이즈 99,900원 무료배송 (바이빔 대비 -79,600원 절감 · ★4.8).",
+            "dimensions": "1700 × 2300mm · 올리브그린 × 웜 우디베이지 잔체크 (핑크기 0% · 찬물 울코스 워셔블)",
             "deliveryTime": "2~4영업일",
             "unattendedDelivery": "문앞 수령 O",
             "unattendedType": "parcel",
             "preferredStore": "오늘의집",
-            "preferredUrl": "https://store.ohou.se/goods/3829451",
-            "buyUrl": "https://store.ohou.se/goods/3829451",
-            "buyLinkLabel": "오늘의집 바이빔 200×250",
-            "imageUrl": "https://bucketplace-v2-development.s3.ap-northeast-1.amazonaws.com/uploads/openapi/924921/1763282899956.jpg",
+            "preferredUrl": "https://store.ohou.se/goods/4220268",
+            "buyUrl": "https://store.ohou.se/goods/4220268",
+            "buyLinkLabel": "오늘의집 베이터 체크",
+            "imageUrl": "./blanket-series/rugs_img/r02_4220268.jpg",
             "imageExact": true,
             "checks": [
-              "소파 앞 71cm까지 넉넉히 덮는 특대형. 단, 큰방 문 반경(90.4cm)과 +1.6cm 초밀착이므로 얇은 단모만 통과."
+              "핑크기 0% 올리브그린 × 웜 우디베이지 잔체크 · 바이빔 대비 -79,600원 절감!"
             ],
             "links": [
               {
-                "label": "오늘의집 바이빔 하운드투스 200×250 (239,400원 무배)",
-                "url": "https://store.ohou.se/goods/3829451"
+                "label": "러그 73종 비교 모음집 열기",
+                "url": "./blanket-series/rugs.html"
+              },
+              {
+                "label": "오늘의집 더프리그 베이터 체크 (99,900원 무배)",
+                "url": "https://store.ohou.se/goods/4220268"
               }
             ],
             "offers": [
               {
-                "seller": "오늘의집 / 바이빔",
-                "url": "https://store.ohou.se/goods/3829451",
-                "price": 239400,
+                "seller": "오늘의집 / 더프리그",
+                "url": "https://store.ohou.se/goods/4220268",
+                "price": 99900,
                 "shipping": 0,
-                "delivered": 239400,
+                "delivered": 99900,
                 "verified": true,
-                "statusLabel": "2026-12-28 라이브 옵션가 확인",
-                "checkedAt": "2026-12-28",
-                "conditions": "포레스트그린 200×250 · 무료배송."
+                "statusLabel": "최종 픽 ① · -79,600원 절감",
+                "checkedAt": "2026-12-30",
+                "conditions": "170×230 · 무료배송."
               }
             ],
-            "timingShort": "3일 전",
+            "timingShort": "2~4일 전",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O"
+          },
+          {
+            "id": "thefrigg-greenbee-stripe-170x230",
+            "cardLabel": "[최종 픽 ②] 더프리그 그린비 스트라이프 170×230",
+            "name": "[최종 픽 ②] 더프리그 그린비 워셔블 스트라이프 대형 러그 170×230 (세이지·우디베이지)",
+            "priceMin": 94900,
+            "priceMax": 94900,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-30",
+            "priceNote": "오늘의집 4035174: 170×230 정사이즈 94,900원 무료배송 (바이빔 대비 -84,600원 절감).",
+            "dimensions": "1700 × 2300mm · 세이지그린 × 우디베이지 잔스트라이프 (핑크기 0% · 워셔블)",
+            "deliveryTime": "2~4영업일",
+            "unattendedDelivery": "문앞 수령 O",
+            "unattendedType": "parcel",
+            "preferredStore": "오늘의집",
+            "preferredUrl": "https://store.ohou.se/goods/4035174",
+            "buyUrl": "https://store.ohou.se/goods/4035174",
+            "buyLinkLabel": "오늘의집 그린비 스트라이프",
+            "imageUrl": "./blanket-series/rugs_img/r05_4035174.jpg",
+            "imageExact": true,
+            "checks": [
+              "핑크기 0% 세이지·올리브그린 × 우디베이지 잔줄 · 바이빔 대비 -84,600원 절감!"
+            ],
+            "links": [
+              {
+                "label": "러그 73종 비교 모음집 열기",
+                "url": "./blanket-series/rugs.html"
+              },
+              {
+                "label": "오늘의집 더프리그 그린비 스트라이프 (94,900원 무배)",
+                "url": "https://store.ohou.se/goods/4035174"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "오늘의집 / 더프리그",
+                "url": "https://store.ohou.se/goods/4035174",
+                "price": 94900,
+                "shipping": 0,
+                "delivered": 94900,
+                "verified": true,
+                "statusLabel": "최종 픽 ② · -84,600원 절감",
+                "checkedAt": "2026-12-30",
+                "conditions": "170×230 · 무료배송."
+              }
+            ],
+            "timingShort": "2~4일 전",
             "delivShort": "2~4일",
             "unattShort": "문앞 수령 O"
           }
         ],
         "boardTab": "interior",
-        "confirmed": true
+        "confirmed": true,
+        "collectionHref": "./blanket-series/rugs.html",
+        "collectionLabel": "모음집 ↗"
       },
       {
         "id": "planb-walnut-wide-wardrobe",
@@ -4933,8 +4889,8 @@ window.ZZEE_HOME_DATA = {
         "category": "오브제·소품",
         "label": "★ 우드페어 수프로(SOOPRO) 천연원목 와이드 스위치 [월넛]",
         "kind": "cart",
-        "selected": true,
-        "confirmed": true,
+        "selected": false,
+        "confirmed": false,
         "options": [
           {
             "id": "woodfair-soopro-walnut-4room",
@@ -5010,7 +4966,7 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d7",
         "orderTimingLabel": "구수 확인 후 입주 전후 주문",
-        "purchaseWave": "wave2",
+        "purchaseWave": "wave3",
         "timingShort": "입주 전후",
         "delivShort": "택배 1~3일",
         "unattShort": "문앞 수령 O"
@@ -5069,10 +5025,119 @@ window.ZZEE_HOME_DATA = {
     }
   },
   "kitchen": {
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "currency": "KRW",
     "pricePolicy": "공식 브랜드스토어·검증 최저가 기준. 쿠폰·배송비는 각 카드 상세 표기 참고.",
     "items": [
+      {
+        "id": "convection-oven",
+        "category": "주방 핵심 가전",
+        "purchaseWave": "wave1",
+        "brand": "나비엔매직",
+        "name": "23L 컴팩트 광파오븐 (블랙 · 90×50 상판 맞춤)",
+        "size": "W469 × D400 × H280mm · 23L",
+        "price": 188000,
+        "qty": 1,
+        "qtyLabel": "1대",
+        "status": "proposed",
+        "include": false,
+        "confirmed": false,
+        "role": "전자레인지 + 에어프라이어 + 오븐 3in1 (주방 유일 1차 구매)",
+        "url": "https://www.coupang.com/vp/products/8665339559",
+        "shopLabel": "쿠팡 무료배송",
+        "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2025/03/21/12/0/06d5ff23-ca3b-4556-93fc-bf0f4cf8c20f.png",
+        "specs": [
+          "주방 유일 1차 구매",
+          "23L 컴팩트 블랙",
+          "깊이 40cm(뒤 10cm 여유)",
+          "전자레인지+에프+오븐 3in1"
+        ],
+        "priceLabel": "쿠팡 무료배송",
+        "priceNote": "나비엔매직 23L 188,000원 vs 마이디어 23L 142,870원 vs 린나이 무회전 25L 229,000원 (3후보 전환)",
+        "shipping": "무료배송",
+        "reason": "싱크대 상판 90×50cm 실측 반영: 30L(깊이 52.8cm) 대신 깊이 40~41.5cm인 23L 블랙 모델로 뒤 8~10cm 여유 확보. 입주 직후 식사·데우기 핵심이라 주방 항목 중 유일하게 1차 구매로 분류.",
+        "watch": "나머지 주방 조리도구·수납은 모두 입주 후 2차·3차 구매로 순차 진행.",
+        "defaultOption": "navien-eof-1102nt-23l-black",
+        "options": [
+          {
+            "id": "navien-eof-1102nt-23l-black",
+            "optionTag": "1픽 · 23L 블랙",
+            "optionTitle": "나비엔매직 듀얼광파 23L",
+            "optionPrice": "188,000원 (무배)",
+            "brand": "나비엔매직",
+            "name": "나비엔매직 듀얼광파 오븐 블랙 23L (EOF-1102NT)",
+            "size": "469×400×280mm · 23L",
+            "price": 188000,
+            "qty": 1,
+            "qtyLabel": "1대",
+            "url": "https://www.coupang.com/vp/products/8665339559",
+            "shopLabel": "쿠팡 무료배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/2025/03/21/12/0/06d5ff23-ca3b-4556-93fc-bf0f4cf8c20f.png",
+            "specs": [
+              "23L 블랙",
+              "깊이 40cm",
+              "리뷰 466",
+              "무료배송"
+            ],
+            "priceLabel": "쿠팡 무료배송",
+            "priceNote": "90×50 상판에 폭 46.9cm·깊이 40cm(뒤 10cm 여유) 완벽 적합",
+            "shipping": "무료배송",
+            "reason": "사용자 지정 23L 블랙. 90×50cm 싱크대 상판 맞춤 컴팩트 규격.",
+            "watch": "고객직접설치형(문앞 수령 가능)."
+          },
+          {
+            "id": "midea-mto2300bl-23l-black",
+            "optionTag": "가성비 대안",
+            "optionTitle": "마이디어 23L 블랙",
+            "optionPrice": "142,870원 (무배)",
+            "brand": "마이디어",
+            "name": "마이디어 광파오븐 에어프라이어 23L 블랙 (MTO2300BL)",
+            "size": "469×415×280mm · 23L",
+            "price": 142870,
+            "qty": 1,
+            "qtyLabel": "1대",
+            "url": "https://www.coupang.com/vp/products/7634815305",
+            "shopLabel": "쿠팡 무료배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/retail/images/1750914775515875-b92173a9-99d2-4d0b-bf6f-5d50983a73fa.jpg",
+            "specs": [
+              "23L 블랙",
+              "리뷰 1,483",
+              "쿠팡 무상 A/S",
+              "3in1"
+            ],
+            "priceLabel": "쿠팡 무료배송",
+            "priceNote": "나비엔 대비 -45,130원 절감 · 리뷰 1,483개",
+            "shipping": "무료배송",
+            "reason": "동일 23L 블랙 섀시에 4.5만원 더 저렴한 가성비 대안.",
+            "watch": "깊이 41.5cm(뒤 8.5cm 여유)."
+          },
+          {
+            "id": "rinnai-rcd-250w-25l-flat",
+            "optionTag": "무회전 플랫",
+            "optionTitle": "린나이 25L 무회전",
+            "optionPrice": "229,000원 (무배)",
+            "brand": "린나이",
+            "name": "린나이 올인원 무회전 25L 광파오븐 (RCD-250W 화이트)",
+            "size": "25L · 무회전 플랫",
+            "price": 229000,
+            "qty": 1,
+            "qtyLabel": "1대",
+            "url": "https://www.coupang.com/vp/products/9374053477",
+            "shopLabel": "쿠팡 무료배송",
+            "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/c13c/39667377f375bad45f43e34e1d899fb01bc671989bad5dabe29d89f921ac.jpg",
+            "specs": [
+              "25L 플랫 무회전",
+              "사각 용기 호환",
+              "화이트"
+            ],
+            "priceLabel": "쿠팡 무료배송",
+            "priceNote": "회전판 없는 무회전 방식으로 사각 용기·내부 청소 편리",
+            "shipping": "무료배송",
+            "reason": "사각 그릇이 걸리지 않는 플랫 무회전 편의성.",
+            "watch": "화이트 컬러."
+          }
+        ]
+      },
       {
         "id": "kca-handy-pan-24",
         "category": "냄비·팬",
@@ -5191,7 +5256,8 @@ window.ZZEE_HOME_DATA = {
             "watch": "컬러가 올블랙이 아닌 애쉬블루이며, 동일 라인 18편수는 세라믹 코팅이라 강불 볶음에는 불리합니다."
           }
         ],
-        "confirmed": true
+        "confirmed": true,
+        "purchaseWave": "wave2"
       },
       {
         "id": "kca-handy-wok-24",
@@ -5307,7 +5373,8 @@ window.ZZEE_HOME_DATA = {
             "watch": "스텐 바디 특성상 무게감 있음, 식세기 미권장."
           }
         ],
-        "confirmed": true
+        "confirmed": true,
+        "purchaseWave": "wave2"
       },
       {
         "id": "livingcastle-multipot-24",
@@ -5452,7 +5519,8 @@ window.ZZEE_HOME_DATA = {
             "reason": "24cm 호환 뚜껑이 따로 없다면 2종 대비 단 5,000원만 더해 핸들 꽂은 채 덮이는 전용 실리콘 유리뚜껑(507g)까지 30,800원 무배 완성.",
             "watch": "뚜껑·핸들은 중국 OEM(냄비 본체만 국산). 수령 직후 물 끓여 IH 인식 테스트 필수."
           }
-        ]
+        ],
+        "purchaseWave": "wave2"
       },
       {
         "id": "sukiyaki26",
@@ -5484,7 +5552,8 @@ window.ZZEE_HOME_DATA = {
             "label": "26cm 양수형 열원 표기",
             "url": "https://www.kolonmall.com/Product/K1721630263131052NO01"
           }
-        ]
+        ],
+        "purchaseWave": "wave2"
       },
       {
         "id": "kinto-kakomi-ih-12l",
@@ -5527,7 +5596,8 @@ window.ZZEE_HOME_DATA = {
             "label": "국내발송 호사 (116,000원)",
             "url": "https://smartstore.naver.com/hosalife/products/6838618020"
           }
-        ]
+        ],
+        "purchaseWave": "wave2"
       },
       {
         "id": "locknlock-daekket-cookplate",
@@ -5659,7 +5729,8 @@ window.ZZEE_HOME_DATA = {
             "reason": "광파오븐에서도 쓰고 싶은 손님상 2번째 타원 접시! 폭 270mm로 광파오븐 통과 + 원형 28cm 세트와 합쳐 105,140원 실속 2종 완성.",
             "watch": "높이 60mm·0.9L의 얕은 타원 접시라 메인 큰 그릇은 원형 28cm(1.7L)부터 시작하세요."
           }
-        ]
+        ],
+        "purchaseWave": "wave3"
       },
       {
         "id": "reborn18",
@@ -5694,7 +5765,8 @@ window.ZZEE_HOME_DATA = {
             "label": "구성 확인 · 리본제이 공식",
             "url": "https://www.rebornj.co.kr/goods/goods_view.php?goodsNo=1000000677"
           }
-        ]
+        ],
+        "purchaseWave": "wave2"
       },
       {
         "id": "bowl26",
@@ -5721,7 +5793,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "다이소몰 직접 확인: 2,000원, 품번 16079, 지름 26cm, 제조판매원 세일스텐레스. 리뷰에는 가벼움과 초기 연마제 세척 부담이 함께 나타남. 실제 1.2kg 작업 테스트는 하지 않음.",
         "shopLabel": "지정 구매처 · 다이소몰",
         "reason": "30cm와 같은 제조사·고급 믹싱볼 라인. 1.2kg 고기 프렙의 중간 볼 후보로 넣었습니다.",
-        "watch": "공식 상세에 깊이·L 용량 미표기. 채소와 양념을 많이 넣는 6인분은 30cm 볼을 사용하면 작업 여유를 확보하기 쉽습니다."
+        "watch": "공식 상세에 깊이·L 용량 미표기. 채소와 양념을 많이 넣는 6인분은 30cm 볼을 사용하면 작업 여유를 확보하기 쉽습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "bowl30",
@@ -5748,7 +5821,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "다이소몰 직접 확인: 3,000원, 품번 58861, 30cm, 세일스텐레스 제조. 실제 비빔밥 사용 후기와 가벼움 평가 확인. 초기 세척 부담도 언급됨.",
         "shopLabel": "지정 구매처 · 다이소몰",
         "reason": "원한 30cm 크기를 다이소에서 찾았습니다. 친구들과 비빔밥, 많은 채소와 고기를 섞는 용도로 26cm와 맞출 수 있습니다.",
-        "watch": "용량·깊이 미표기. 지름만으로 6L 등 용량을 단정하지 않았습니다."
+        "watch": "용량·깊이 미표기. 지름만으로 6L 등 용량을 단정하지 않았습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "turner",
@@ -5773,7 +5847,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "다이소몰에서 품번·2,000원·32.5cm 및 실제 후기 직접 확인.",
         "shopLabel": "지정 구매처 · 다이소몰",
         "reason": "요청한 다이소 네오플램 제품. 프라이팬·웍의 음식 뒤집기용.",
-        "watch": "후기에 헤드가 크다는 의견과 오래 쓰면 끝이 갈라진다는 의견이 있습니다."
+        "watch": "후기에 헤드가 크다는 의견과 오래 쓰면 끝이 갈라진다는 의견이 있습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "ladle",
@@ -5801,7 +5876,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡 로켓배송 (와우 무료배송)",
         "verification": "2026-12-22 쿠팡 라이브 확인 (리뷰 620건 · 쿠팡픽 로켓배송).",
         "reason": "기존 다이소 국자 택배 일시품절 + 기존 보유 스텐 냄비·스키야키팬과 잘 어울리는 이음새 없는 304 올스텐 일체형 국자가 위생·미니멀 톤에 완벽합니다.",
-        "watch": "논스틱 코팅팬(24·28cm) 내부를 강하게 긁지 말고 스텐 냄비·국물용으로 사용하세요."
+        "watch": "논스틱 코팅팬(24·28cm) 내부를 강하게 긁지 말고 스텐 냄비·국물용으로 사용하세요.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "scraper",
@@ -5827,7 +5903,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "다이소몰 직접 확인. 길이 약27.5cm±3mm, 내냉-20°C/내열220°C, 식기세척기 가능. 상세이미지에 짧은 시간 열탕소독 가능 표기.",
         "shopLabel": "지정 구매처 · 다이소몰",
         "reason": "양념 섞기·볼의 내용물을 긁어 담는 용도.",
-        "watch": "열탕소독은 짧은 시간만 가능하다고 표시됩니다."
+        "watch": "열탕소독은 짧은 시간만 가능하다고 표시됩니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "measure",
@@ -5859,7 +5936,8 @@ window.ZZEE_HOME_DATA = {
             "label": "같은 품번의 크기·소재 설명",
             "url": "https://hanpoom.com/products/실리콘-미니-요리스푼-1p"
           }
-        ]
+        ],
+        "purchaseWave": "wave2"
       },
       {
         "id": "chopsticks",
@@ -5883,7 +5961,8 @@ window.ZZEE_HOME_DATA = {
         "priceNote": "33% 일반 할인 표시 · 별도 WOW 쿠폰 없음",
         "shipping": "WOW 무료배송 · 비회원 배송 조건 별도",
         "verification": "2026.10.06 상품 화면 직접 확인. 회원·쿠폰·배송 혜택은 결제 조건에 따라 달라질 수 있습니다.",
-        "reason": "보내준 쿠팡 상품 그대로 반영. 조리 중 끝부분이 바닥에 닿지 않는 형태입니다."
+        "reason": "보내준 쿠팡 상품 그대로 반영. 조리 중 끝부분이 바닥에 닿지 않는 형태입니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "jalla",
@@ -5907,7 +5986,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "배송 2,500원 · 1개 도착가 24,500원",
         "verification": "모아모아·더존오피스 판매자 옵션 직접 비교. 후기에는 그립·절삭력 평가와 분리 후 재조립의 번거로움이 함께 있습니다.",
         "reason": "잘라(JALLA) 20cm. 확인한 같은 상품의 판매자 2곳은 모두 22,000원 + 배송 2,500원이었습니다.",
-        "watch": "확인한 판매자 내 최저 도착가이며 쿠팡 전체 최저가를 보증하지 않습니다."
+        "watch": "확인한 판매자 내 최저 도착가이며 쿠팡 전체 최저가를 보증하지 않습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "knife",
@@ -5934,7 +6014,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "IKEA 한국 공식 페이지 가격·날 길이·품번·재질 확인. 독립 절삭력 시험 제품으로 주장하지 않음.",
         "shopLabel": "IKEA 공식 제품",
         "reason": "요청한 이케아 일반 식칼은 올스텐 365+ 20cm를 주력 후보로 반영했습니다.",
-        "watch": "쿠팡에서 동일 품번의 검증된 현재 판매가를 확보하지 못해 공식가로 계산했습니다."
+        "watch": "쿠팡에서 동일 품번의 검증된 현재 판매가를 확보하지 못해 공식가로 계산했습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "hidden-knife-rack",
@@ -6085,7 +6166,8 @@ window.ZZEE_HOME_DATA = {
             "reason": "문 안쪽 부착이나 서랍 수납이 불가할 때 선택하는 불투명 사각 올스텐 케이스.",
             "watch": "칼날은 100% 가려지나 손잡이 상단이 보이고 90×50 상판 구석을 소폭 점유합니다."
           }
-        ]
+        ],
+        "purchaseWave": "wave2"
       },
       {
         "id": "acacia",
@@ -6112,7 +6194,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "IKEA 한국 공식 상품명·가격·치수·소재·품번 직접 확인.",
         "shopLabel": "IKEA 공식 제품",
         "reason": "말씀한 아카시아 28×22cm 제품은 스모에타입니다. 소량 손질과 작은 자취방 조리대에 쓰는 메인 소형 도마.",
-        "watch": "손세척 제품. 쿠팡 동일 품번의 현재가가 미확인이라 공식가로 계산했습니다."
+        "watch": "손세척 제품. 쿠팡 동일 품번의 현재가가 미확인이라 공식가로 계산했습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "endgrain",
@@ -6136,7 +6219,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
         "verification": "쿠팡 실제 선택 옵션 40×32×2.5cm·1개, 가격32,380원, 리뷰471개 확인. 판매자 답변은 중국 OEM으로 안내.",
         "reason": "리뷰가 471개인 40cm급 후보. 이케아 소형 도마와 역할을 나누고 넓은 손질 공간을 확보합니다.",
-        "watch": "리뷰 수를 기준으로 고른 후보이며 판매 순위 1위라는 의미는 아닙니다."
+        "watch": "리뷰 수를 기준으로 고른 후보이며 판매 순위 1위라는 의미는 아닙니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "steelboard",
@@ -6161,7 +6245,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "화면상 무료배송 · 비회원·주소별 조건 재확인",
         "verification": "2026.10.06 상품 화면 직접 확인. 회원·쿠폰·배송 혜택은 결제 조건에 따라 달라질 수 있습니다.",
         "reason": "40cm급 엔드그레인과 비슷한 크기로 맞춘 스텐 도마 후보. 생고기와 김치 손질에 구분해서 사용합니다.",
-        "watch": "리뉴얼 후 제품의 304 등급은 확인되지 않아 SUS304로 표기하지 않았습니다."
+        "watch": "리뉴얼 후 제품의 304 등급은 확인되지 않아 SUS304로 표기하지 않았습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "allpoomlock-sig-posco304-set",
@@ -6208,7 +6293,8 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "reason": "개별 구매(2호 1+1 51,000 + 4호 1+1 59,000 + 6호 단품 ~38,000 + 8호 3L 42,300 = ~190,300원)보다 ★시그니처 6종세트(2·4·6호 각2개 = 138,000원 무배) + 8호 3L(42,300원) = 총 180,300원 무배가 1만 원 더 싸면서 1.75L 통 1개 추가 확보! (교체용 패킹 1,000~1,900원 공식몰 단품 판매)",
-        "watch": "주문 시 교체용 실리콘 패킹(2·4·6·8호 사이즈별 1,000~1,900원)을 1세트 함께 담아두면 무료배송 합배송으로 3~5년 뒤 패킹 교체 걱정까지 완전히 해결됩니다."
+        "watch": "주문 시 교체용 실리콘 패킹(2·4·6·8호 사이즈별 1,000~1,900원)을 1세트 함께 담아두면 무료배송 합배송으로 3~5년 뒤 패킹 교체 걱정까지 완전히 해결됩니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "rice",
@@ -6235,7 +6321,8 @@ window.ZZEE_HOME_DATA = {
         "verification": "2026.10.06 앞선 실제 상품 화면에서 4개입 19,630원과 쿠폰 1,500원 확인. 이번 수량 변경 시 정확한 URL 재열람이 차단되어 기존 확인 단가를 유지했습니다. 3세트 결제액은 미검증입니다.",
         "reason": "요청한 총 12개로 확정했습니다. 기존에 확인한 355mL 아이보리 4개 세트를 3세트로 계산했습니다.",
         "watch": "계획액 58,890원은 세 세트 모두 같은 쿠폰가를 적용할 때입니다. 다중 수량 쿠폰 적용과 더 저렴한 12개 묶음 옵션은 미확인입니다. 기존 단가에서 쿠폰 1,500원을 모두 빼지 않으면 63,390원으로 계산됩니다.",
-        "include": true
+        "include": true,
+        "purchaseWave": "wave2"
       },
       {
         "id": "daiso-mallang-600",
@@ -6264,7 +6351,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "다이소 배송 3,000원 · 합계 30,000원 이상 무료 (매장 픽업 무료)",
         "verification": "2026-12-22 다이소몰 품번 1051098 직접 확인 (1,000원 · 600ml · 16×11×5.3cm · (주)프라피아 PP+엘라스토머 · 평점 4.8★ 2,799건).",
         "reason": "16 × 11 × 5.3 cm · (주)프라피아 유연 PP+엘라스토머(-30~100℃) · 그레이 무날개 캡 · 고기 200g 비다짐육 소분 및 전자레인지 해동(뚜껑 열고 단시간) 최적화 · 평점 4.8★(2,799건). 10개 일괄 구매 기준으로 반영했습니다.",
-        "watch": "전자레인지 해동 시 반드시 뚜껑을 열고 단시간만 사용하세요(내열 100℃ · 기름기 많은 고온 조리·오븐·식기세척기 고온 세척은 변형 주의)."
+        "watch": "전자레인지 해동 시 반드시 뚜껑을 열고 단시간만 사용하세요(내열 100℃ · 기름기 많은 고온 조리·오븐·식기세척기 고온 세척은 변형 주의).",
+        "purchaseWave": "wave2"
       },
       {
         "id": "glasslock-hunmaeng-900",
@@ -6293,7 +6381,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "글라스락 공식몰 무료배송 (2조 17,500원 단위)",
         "verification": "2026-12-22 글라스락 네이버 공식몰 직접 확인 (렌지쿡 훈맹정음 햇밥용기 직사각 900ml · 오이스터 그레이 · 2조 17,500원 무배).",
         "reason": "17.0 × 12.0 × 7.6 cm · 국산 내열강화유리 + 100% 올실리콘(파란색 0%) · 뚜껑 덮고 스팀홀 오픈 레인지 OK · 공식몰 2조 17,500원 무배 단위 판매(4개 35,000원 / 900×2+700×3=5개 39,400원 / 6개 52,500원 선택 가능)",
-        "watch": "공식몰은 2조(17,500원 무배) 단위 판매이므로 실주문 시 4개(35,000원) · 900×2+700×3=5개(39,400원) · 6개(52,500원) 중 선택하세요. 전자레인지 가열 시 반드시 뚜껑 스팀홀을 열어 사용하세요."
+        "watch": "공식몰은 2조(17,500원 무배) 단위 판매이므로 실주문 시 4개(35,000원) · 900×2+700×3=5개(39,400원) · 6개(52,500원) 중 선택하세요. 전자레인지 가열 시 반드시 뚜껑 스팀홀을 열어 사용하세요.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "wagensteiger-mesh-tray-25cm",
@@ -6323,7 +6412,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "무료 · 새벽배송 (2026.12.24 쿠팡)",
         "verification": "2026-12-24 쿠팡 상품 화면 직접 확인. 대(Ø25cm) 옵션 15,900원 · 리뷰 1,088개 · 나비엔매직 EOF-1102NT(조리실 폭 301mm · 회전판 Ø288mm급) 회전 통과 실측 검증.",
         "reason": "나비엔매직 EOF-1102NT에 회전 걸림 없이 들어가는 최대 원형 2단 기름빠짐 스텐 메쉬 트레이입니다. Ø21cm(벨라쿠진) 대비 조리 면적이 +41.7% 넓어 치킨·삼겹살·냉동튀김을 겹치지 않고 바삭하게 굽고 식세기로 바로 세척할 수 있습니다.",
-        "watch": "⚠️ 전자레인지 모드 및 고주파 혼합 자동메뉴에서는 스파크 위험으로 절대 사용 금지! 에프·오븐·그릴 전용입니다. 특대(27cm 초과)는 회전판·벽면 여유가 좁아 대(Ø25cm) 옵션으로 확정했습니다."
+        "watch": "⚠️ 전자레인지 모드 및 고주파 혼합 자동메뉴에서는 스파크 위험으로 절대 사용 금지! 에프·오븐·그릴 전용입니다. 특대(27cm 초과)는 회전판·벽면 여유가 좁아 대(Ø25cm) 옵션으로 확정했습니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "wagensteiger-ceramic-ce1",
@@ -6353,7 +6443,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "무료 · 새벽배송 (2026.12.24 쿠팡)",
         "verification": "2026-12-24 쿠팡 상품 화면 직접 확인. Ce 1(22×15cm) 13,070원 · 공식 무게 555g · 리뷰 150개 · 대각선 26.6cm로 EOF-1102NT(조리실 폭 301mm) 360° 회전 통과 검증.",
         "reason": "유리보다 가벼운 555g 국산 세라믹 본체로 전자레인지·오븐·에프·식세기 4관왕을 모두 커버하고, 바삭한 구이 시 전용 스텐 랙을 올려 2단 기름빠짐까지 가능한 만능 사각 트레이입니다. 상위 크기 Ce 2(26×18.5cm)는 대각선 31.9cm로 폭 301mm 조리실 회전 불가라 Ce 1이 최대 정답 규격입니다.",
-        "watch": "⚠️ 전자레인지 모드 사용 시에는 반드시 스텐 랙을 빼고 세라믹 본체만 단독 사용하세요. 일반 내열 도자기라 가스 직화·인덕션(IH) 직접 가열은 불가합니다."
+        "watch": "⚠️ 전자레인지 모드 사용 시에는 반드시 스텐 랙을 빼고 세라믹 본체만 단독 사용하세요. 일반 내열 도자기라 가스 직화·인덕션(IH) 직접 가열은 불가합니다.",
+        "purchaseWave": "wave2"
       },
       {
         "id": "ss-rollup-dish-mat",
@@ -6381,7 +6472,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡픽 · 쿠팡 로켓배송 (와우 무료배송)",
         "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
         "reason": "90×50 상판에 오븐을 두면 43cm만 남아 일반 식기건조대 배치 불가. 개수대 위에 펼쳐 식기 건조·도마 보조 작업대로 쓰고 안 쓸 땐 돌돌 말아 조리대 점유 0%!",
-        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-upper-cabinet-towel-hanger",
@@ -6409,7 +6501,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡 로켓배송",
         "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
         "reason": "전월세 무타공으로 상부장 선반에 꽂아 공중 수납. 좁은 조리대 위에서 키친타월 스탠드 자리를 완전히 없애줌.",
-        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-sink-sponge-holder",
@@ -6493,7 +6586,8 @@ window.ZZEE_HOME_DATA = {
             "reason": "개수대 벽면 안쪽에 부착해 수세미 물기를 바로 배수하고 상판 점유 0% (주방세제+수세미 통합 원할 시 공감스토어 자동물빠짐 거치대 선택).",
             "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
           }
-        ]
+        ],
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-utensil-holder",
@@ -6577,7 +6671,8 @@ window.ZZEE_HOME_DATA = {
             "reason": "롤매트나 레일에 걸어 쓸 수도 있고 세워 쓸 수도 있는 컴팩트 304 펀칭 수저·조리도구 꽂이 (뒤집개·국자·가위까지 넉넉히 나누려면 3칸 스토피아 추천).",
             "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
           }
-        ]
+        ],
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-fridge-magnet-rack",
@@ -6605,7 +6700,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡 로켓배송",
         "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
         "reason": "주방 좌하단 폭 70cm 냉장고 옆면(빈 수직벽)에 무타공 자석 부착 → 양념통·랩·호일·오일병을 조리대 밖으로 빼내어 43cm 조리공간 확보.",
-        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-door-trash-holder",
@@ -6633,7 +6729,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡 로켓배송",
         "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
         "reason": "주방 코너가 28×28cm뿐이라 일반 휴지통을 두면 동선이 막힘. 하부장 문짝 안쪽/바깥쪽에 무타공으로 걸어 요리 중 음식물/비닐 쓰레기를 바닥 점유 0%로 처리.",
-        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-undersink-sliding-rack",
@@ -6661,7 +6758,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡 로켓배송",
         "verification": "2026-12-22 쿠팡 로켓배송 실재고·직링크·사진 검증 완료.",
         "reason": "좁은 ㄱ자 싱크대 하부장 배수관 옆 틈새를 2단 서랍화. 안쪽 냄비·세제·리필용품을 앞으로 쭉 당겨 꺼내 쓰며, 블랙 오븐·인덕션과 무채색 톤 통일 (풀 스텐 2단 원할 시 해외직구 6~8만 원대라 가성비·로켓배송 기준 블랙 스틸이 실용적).",
-        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요."
+        "watch": "핵심 예산에 기본 미포함(선택 후보). 입주 후 조리대(가용폭 43cm)·냉장고 옆면(70cm)·하부장 배관 실측에 맞춰 필요한 것만 체크하세요.",
+        "purchaseWave": "wave3"
       },
       {
         "id": "ss-oil-dispenser-bonus",
@@ -6745,7 +6843,8 @@ window.ZZEE_HOME_DATA = {
             "reason": "알록달록한 식용유·참기름 페트병을 제거하고 스테인리스 미니멀 주방 톤 완성 + 기름 흘림 방지.",
             "watch": "기본픽과 용량·부착 방식을 비교해 선택하세요."
           }
-        ]
+        ],
+        "purchaseWave": "wave3"
       },
       {
         "id": "ninja-nutri-pro-bn500kr",
@@ -6778,7 +6877,8 @@ window.ZZEE_HOME_DATA = {
         "shipping": "쿠팡 로켓 무료배송",
         "verification": "위시리스트에서 주방 탭으로 이관 (2026-12-28) · 쿠팡 로켓·다나와 최저가 기준.",
         "reason": "1,000W · 6중날 · 900/700/500ml 3컵(양파·블루베리 완벽 분리) · 컵/칼날 식세기 O · PULSE 버튼으로 1~2초씩 끊어 치면 덜 갈기/거친 다지기 정밀 조절 가능.",
-        "watch": "소음(약 95dB)이 있는 편이라 심야 원룸 사용 시 주의. 양파·마늘 다지기처럼 덜 갈고 싶을 땐 Auto-iQ 대신 PULSE 버튼을 1~2초씩 2~3회 끊어 치면 거친 다지기·반갈기 정밀 조절 가능!"
+        "watch": "소음(약 95dB)이 있는 편이라 심야 원룸 사용 시 주의. 양파·마늘 다지기처럼 덜 갈고 싶을 땐 Auto-iQ 대신 PULSE 버튼을 1~2초씩 2~3회 끊어 치면 거친 다지기·반갈기 정밀 조절 가능!",
+        "purchaseWave": "wave3"
       }
     ],
     "budgetNotes": [
