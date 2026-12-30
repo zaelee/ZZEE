@@ -377,7 +377,7 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const PLAN_A_SYNC_VER = '2026-12-30-wave-opt-v6';
+    const PLAN_A_SYNC_VER = '2026-12-30-snapfit-black-v7';
     const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
     state.planASyncVer = PLAN_A_SYNC_VER;
     const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);

@@ -6,7 +6,7 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-30",
-    "priceAsOf": "2026-12-30 차수 재배치·최적화: 이사·인테리어 선택 22종 총 3,441,860~3,471,860원 (1차 12/13종 2,131,430~2,161,430원 · 2차 8/12종 1,278,530원 · 3차 2/6종 31,900원 / 주방은 광파오븐만 1차, 나머지 2·3차)",
+    "priceAsOf": "2026-12-30 스냅핏 BLACK SOLID 확정 반영: 이사·인테리어 선택 22종 총 3,538,860~3,568,860원 (1차 12/13종 2,228,430~2,258,430원 · 2차 8/12종 1,278,530원 · 3차 2/6종 31,900원 / 주방은 광파오븐만 1차, 나머지 2·3차)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -1086,10 +1086,59 @@ window.ZZEE_HOME_DATA = {
       {
         "id": "mattress-protection-set",
         "category": "침실",
-        "label": "방수 매트리스커버 (올블랙/그린 · 밴드 노출 ZERO)",
+        "label": "★ 댄스온더플로어 스냅핏 사계절 방수커버 + 똑딱이 패드 세트 (BLACK SOLID · Q)",
         "kind": "optional",
         "selected": true,
         "options": [
+          {
+            "id": "dof-snapfit-4season-black-q",
+            "cardLabel": "★ 댄스온더플로어 스냅핏 사계절 BLACK SOLID (Q)",
+            "name": "댄스온더플로어 스냅핏 사계절 방수커버 + 똑딱이 패드 세트 (BLACK SOLID · Q · 29CM 이구데이)",
+            "priceMin": 116800,
+            "priceMax": 116800,
+            "shippingMin": 0,
+            "shippingMax": 0,
+            "priceCheckedAt": "2026-12-30",
+            "dimensions": "Q 150×200cm · 최대 높이 45cm (에이스 CA LQ 25cm 호환) · 300T 매트 퍼리스 웜차콜블랙 원톤 · TPU 방수 윗면 + 사방 12개 고장력 스냅",
+            "preferredStore": "29CM",
+            "preferredUrl": "https://product.29cm.co.kr/catalog/3860218",
+            "buyUrl": "https://product.29cm.co.kr/catalog/3860218",
+            "imageUrl": "./assets/moving/dof-snapfit-4season-black.jpg",
+            "purchaseNote": "2026-12-30 사용자 확정 · 29CM 이구데이 Q 116,800원 무료배송 (참고: 오늘의집 10% 쿠폰 120,600원 · 공식몰 교체 패드 단품 별매 가능). 사방 12개 고장력 스냅은 양손 분리·세탁 시 단독 울코스 권장.",
+            "checks": [
+              "Q 150×200cm · 최대 높이 45cm (에이스침대 CA LQ 25cm 여유 호환).",
+              "300T 매트 퍼리스 웜차콜블랙 원톤 · TPU 방수 윗면 + 사방 12개 고장력 스냅.",
+              "양손 분리 권장 · 단독 울코스 세탁 · 공식몰 상단 교체 패드 단품 별매 가능."
+            ],
+            "links": [
+              {
+                "label": "29CM 이구데이 스냅핏 사계절 BLACK SOLID Q (116,800원 무배)",
+                "url": "https://product.29cm.co.kr/catalog/3860218"
+              },
+              {
+                "label": "오늘의집 스냅핏 사계절 BLACK SOLID Q (10% 쿠폰 120,600원)",
+                "url": "https://store.ohou.se/goods/4012386"
+              }
+            ],
+            "offers": [
+              {
+                "seller": "29CM (이구데이)",
+                "delivered": 116800,
+                "statusLabel": "Q 무료배송 · 확정 최저가",
+                "url": "https://product.29cm.co.kr/catalog/3860218"
+              },
+              {
+                "seller": "오늘의집",
+                "delivered": 120600,
+                "statusLabel": "10% 쿠폰 적용가 · 무료배송",
+                "url": "https://store.ohou.se/goods/4012386"
+              }
+            ],
+            "timingShort": "입주 전 주문",
+            "delivShort": "2~4일",
+            "unattShort": "문앞 수령 O",
+            "unattendedType": "parcel"
+          },
           {
             "id": "sineet-allblack-waterproof-box-q",
             "name": "SINEET 올블랙 방수 누빔 매트리스커버 Q (360도 하단밴딩 · 흰고무줄 없음)",
@@ -1223,10 +1272,10 @@ window.ZZEE_HOME_DATA = {
             "unattendedType": "parcel"
           }
         ],
-        "defaultOption": "sineet-allblack-waterproof-box-q",
-        "notes": "블랙/딥그린 모서리 고정밴드 패드(더자리·마틸라·방수블랙 등)를 실제 사진 확인한 결과 대부분 흰색 고무줄이 도드라짐. 고무줄이 아예 안 보이는 360도 하단밴딩 박스형 방수커버(SINEET 올블랙 19,800원 / 아라자 올리브그린 20,700원 / 타카타카 30컬러)가 가장 깔끔함.",
+        "defaultOption": "dof-snapfit-4season-black-q",
+        "notes": "2026-12-30 플랜 A 확정 · 댄스온더플로어 스냅핏 사계절 BLACK SOLID Q (29CM 이구데이 116,800원 무배 · 오늘의집 10% 쿠폰 120,600원). 300T 매트 퍼리스 웜차콜블랙 원톤 + TPU 방수 윗면 + 사방 12개 고장력 스냅(양손 분리·단독 울코스 권장 · 공식몰 교체 패드 단품 별매). 기존 SINEET/타카타카/씰리/라모뜨는 보조 대안으로 보존.",
         "budgetRole": "main",
-        "purchaseChannel": "오늘의집",
+        "purchaseChannel": "기타",
         "deliveryTime": "2~4영업일 (이케아·오늘의집 택배)",
         "unattendedDelivery": "부재중 문앞 비대면 수령 가능",
         "unattendedType": "parcel",
@@ -1236,7 +1285,8 @@ window.ZZEE_HOME_DATA = {
         "timingShort": "입주 전 주문",
         "delivShort": "2~4일",
         "unattShort": "문앞 수령 O",
-        "boardTab": "moving"
+        "boardTab": "moving",
+        "confirmed": true
       },
       {
         "id": "bidet",
