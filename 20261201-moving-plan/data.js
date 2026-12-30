@@ -6,7 +6,7 @@ window.ZZEE_HOME_DATA = {
   },
   "moving": {
     "asOf": "2026-12-30",
-    "priceAsOf": "2026-12-30 통합 개편: 이사·인테리어 선택 20종 총 3,364,160원 (1차 14종 2,779,760원 · 2차 4종 552,500원 · 3차 2종 31,900원 · 우드페어 수프로 미담김 / 주방은 광파오븐만 1차, 나머지 2·3차)",
+    "priceAsOf": "2026-12-30 차수 재배치·최적화: 이사·인테리어 선택 22종 총 3,441,860~3,471,860원 (1차 12/13종 2,131,430~2,161,430원 · 2차 8/12종 1,278,530원 · 3차 2/6종 31,900원 / 주방은 광파오븐만 1차, 나머지 2·3차)",
     "items": [
       {
         "id": "nesino-jena-1200-walnut",
@@ -174,8 +174,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "call",
         "orderTiming": "d14",
         "orderTimingLabel": "이사 전 수령 시 12/24~28 주문 (또는 1/8~이사 후 여유 주문)",
-        "purchaseWave": "wave1",
-        "timingShort": "2주+ 전",
+        "purchaseWave": "wave2",
+        "timingShort": "입주 1~2주",
         "delivShort": "2.5~3주(화물)",
         "unattShort": "완조립·지정일X",
         "boardTab": "interior"
@@ -967,8 +967,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d7",
         "orderTimingLabel": "입주 3~7일 전 주문",
-        "purchaseWave": "wave1",
-        "timingShort": "3일 전",
+        "purchaseWave": "wave2",
+        "timingShort": "입주 1~2주",
         "delivShort": "오늘의집배송",
         "unattShort": "문앞 수령 O",
         "boardTab": "interior",
@@ -979,7 +979,7 @@ window.ZZEE_HOME_DATA = {
         "category": "침실",
         "label": "누빔 이불커버 세트 (그린 · 인기 베스트)",
         "kind": "candidate",
-        "selected": false,
+        "selected": true,
         "options": [
           {
             "id": "hellosleep-quilted-set-967068",
@@ -1077,8 +1077,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave2",
-        "timingShort": "1~2일 전",
+        "purchaseWave": "wave1",
+        "timingShort": "입주 전 주문",
         "delivShort": "2~4일",
         "unattShort": "문앞 수령 O",
         "boardTab": "interior"
@@ -1088,7 +1088,7 @@ window.ZZEE_HOME_DATA = {
         "category": "침실",
         "label": "방수 매트리스커버 (올블랙/그린 · 밴드 노출 ZERO)",
         "kind": "optional",
-        "selected": false,
+        "selected": true,
         "options": [
           {
             "id": "sineet-allblack-waterproof-box-q",
@@ -1232,8 +1232,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave2",
-        "timingShort": "1~2일 전",
+        "purchaseWave": "wave1",
+        "timingShort": "입주 전 주문",
         "delivShort": "2~4일",
         "unattShort": "문앞 수령 O",
         "boardTab": "moving"
@@ -1683,7 +1683,7 @@ window.ZZEE_HOME_DATA = {
           }
         ],
         "defaultOption": "lg-32gs60qc",
-        "notes": "32형은 비교 기준일 뿐 크기·용도는 미확정이다. 옵션은 한 행에서 골라 중복 합산하지 않는다.",
+        "notes": "일단 기존 보유 모니터 우선 사용 · 추후 업그레이드용 2차 후보. 32형은 비교 기준일 뿐 크기·용도는 미확정이다. 옵션은 한 행에서 골라 중복 합산하지 않는다.",
         "budgetRole": "main",
         "purchaseChannel": "쿠팡",
         "deliveryTime": "1~3영업일 (무료택배 배송)",
@@ -1691,8 +1691,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave1",
-        "timingShort": "1~2일 전",
+        "purchaseWave": "wave2",
+        "timingShort": "보유 우선",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
         "boardTab": "moving"
@@ -2618,8 +2618,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave2",
-        "timingShort": "1~2일 전",
+        "purchaseWave": "wave1",
+        "timingShort": "입주 전 주문",
         "delivShort": "1~2일",
         "unattShort": "문앞 수령 O",
         "boardTab": "moving"
@@ -2696,8 +2696,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d7",
         "orderTimingLabel": "입주 1주 전 주문 (맞춤제작)",
-        "purchaseWave": "wave1",
-        "timingShort": "1주 전",
+        "purchaseWave": "wave2",
+        "timingShort": "실측 후 주문",
         "delivShort": "1~5일",
         "unattShort": "문앞 수령 O",
         "boardTab": "interior",
@@ -2832,8 +2832,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d2",
         "orderTimingLabel": "입주 1~2일 전 주문 (D-2)",
-        "purchaseWave": "wave1",
-        "timingShort": "1~2일 전",
+        "purchaseWave": "wave2",
+        "timingShort": "실측 후 주문",
         "delivShort": "1~3일",
         "unattShort": "문앞 수령 O",
         "boardTab": "interior",
@@ -4876,8 +4876,8 @@ window.ZZEE_HOME_DATA = {
         "unattendedType": "parcel",
         "orderTiming": "d3",
         "orderTimingLabel": "입주 3~5일 전 주문",
-        "purchaseWave": "wave1",
-        "timingShort": "3일 전",
+        "purchaseWave": "wave2",
+        "timingShort": "입주 1~2주",
         "delivShort": "2~3일(택배)",
         "unattShort": "문앞 수령 O",
         "boardTab": "interior"

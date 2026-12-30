@@ -377,7 +377,7 @@
       legacyVariants = safeReadJSON(LEGACY_WISH_VARIANTS_KEY, {}) || {};
     }
 
-    const PLAN_A_SYNC_VER = '2026-12-30-unified-v5';
+    const PLAN_A_SYNC_VER = '2026-12-30-wave-opt-v6';
     const needPlanASync = Boolean(unified && unified.planASyncVer !== PLAN_A_SYNC_VER);
     state.planASyncVer = PLAN_A_SYNC_VER;
     const srcMoving = needPlanASync ? {} : (unified?.moving || legacyMoving);
@@ -1346,14 +1346,14 @@
       {
         id: 'wave1',
         title: '1차 구매 · 이사 전·당일 필수',
-        sub: '큰 가구 · 침대 · 커튼 · 필수 가전',
-        guideHref: './curtain-install-guide.html',
-        guideLabel: '커튼·빔 가이드 ↗',
+        sub: '침대·매트리스·침구·옷장·소파·책상·배기·청소',
       },
       {
         id: 'wave2',
         title: '2차 구매 · 입주 직후 1~2주',
-        sub: '러그·블랭킷 모음집 · 생활·정리·보조 테이블',
+        sub: '실측 후 커튼·트루베·모보·러그모음집·파티션행거',
+        guideHref: './curtain-install-guide.html',
+        guideLabel: '커튼·빔 가이드 ↗',
       },
       {
         id: 'wave3',
