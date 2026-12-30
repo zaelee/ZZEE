@@ -830,17 +830,140 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      overflow: hidden;
+      overflow-y: auto;
     }
 
     .lb-stage img {
       max-width: 100%;
-      max-height: 64vh;
+      max-height: 68vh;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
       border-radius: 10px;
+    }
+
+    /* Mobile Gym Card-News Showcase & Calf Primer Box */
+    .cardnews-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cardnews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cardnews-item {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .cardnews-preview-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      border: none;
+      padding: 0;
+      background: #EEF2F7;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .cardnews-preview-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+
+    .cardnews-preview-btn:hover img {
+      transform: scale(1.02);
+    }
+
+    .cardnews-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background: #1E40AF;
+    }
+
+    .btn-download-emerald {
+      background: var(--emerald);
+    }
+
+    .btn-download-emerald:hover {
+      background: #0D5E58;
+    }
+
+    .primer-callout {
+      background: linear-gradient(135deg, #EBF3FF 0%, #E8F7F4 100%);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .primer-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .primer-point-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.7px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .primer-point-card > strong:first-child {
+      display: block;
+      color: var(--ink);
+      font-size: 14.2px;
+      margin-bottom: 5px;
+    }
+
+    .primer-point-card strong {
+      color: var(--ink);
+      font-weight: 700;
     }
 
     .lb-foot {
@@ -1266,7 +1389,7 @@
 
     /* Responsive */
     @media (max-width: 900px) {
-      .exec-grid, .prehab-grid, .signal-grid, .phase-grid, .central-grid, .avoid-grid, .stretch-grid, .rehab-visual-grid {
+      .exec-grid, .prehab-grid, .signal-grid, .phase-grid, .central-grid, .avoid-grid, .stretch-grid, .rehab-visual-grid, .cardnews-grid, .primer-points {
         grid-template-columns: 1fr;
       }
       .stretch-card.is-wide {
@@ -1303,8 +1426,9 @@
           <span class="pill pill-emerald">근거 기반 팩트체크</span>
           <span class="pill pill-crimson">레드플래그 안전 수정 포함</span>
           <span class="pill pill-violet">자세 일러스트 24종 검수</span>
+          <span class="pill pill-primary">카드뉴스 2장 저장</span>
         </div>
-        <span class="hero-meta tnum">2026-12-30 v3 · 자세 예시 통합 가이드</span>
+        <span class="hero-meta tnum">2026-12-30 v4 · 카드뉴스 2장 + 종아리 프라이머 반영</span>
       </div>
 
       <h1>고중량 스쿼트·데드리프트 락아웃 시 왼쪽 깊은 엉덩이 찌릿함<br />좌골신경통 원인 분석 &amp; 프리웨이트·안전 스트레칭 가이드</h1>
@@ -1340,11 +1464,12 @@
       </div>
 
       <nav class="toc-nav" aria-label="문서 목차">
+        <a class="toc-link" style="background:var(--primary-bg); color:var(--primary);" href="#sec-cardnews">📱 헬스장 저장용 카드뉴스 2장</a>
         <a class="toc-link" href="#sec-sciatica">01 좌골신경통 감별 &amp; 레드플래그</a>
         <a class="toc-link" href="#sec-lockout">02 락아웃 때 왼쪽만 찌릿한 이유</a>
         <a class="toc-link" href="#sec-factcheck">03 코치님 말씀 과학적 팩트체크</a>
         <a class="toc-link" href="#sec-exercises">04 프리웨이트 메인 추천 12종</a>
-        <a class="toc-link" href="#sec-routine">05 5분 프리햅 &amp; 주간 루틴</a>
+        <a class="toc-link" href="#sec-routine">05 5분 프리햅 · 종아리 프라이머 &amp; 루틴</a>
         <a class="toc-link toc-link-alert" href="#sec-redflag-protocol">06 레드플래그 1·2번 안전 수정 &amp; 스트레칭</a>
         <a class="toc-link" href="#sec-sources">07 의학·논문 출처</a>
       </nav>
@@ -2107,15 +2232,85 @@
       </div>
     </section>
 
-    <!-- SECTION 05: PREHAB + WEEKLY ROUTINE + SELF-CHECK -->
+    <!-- SECTION 05: PREHAB + CALF PRIMER + WEEKLY ROUTINE + CARD NEWS -->
     <section id="sec-routine" class="card">
       <div class="section-head">
         <span class="section-num">Section 05 · Practical Protocol</span>
-        <h2>실전 적용: 하체 전 5분 프리햅 + 주간 하체 루틴 + 찌릿함 체크리스트</h2>
-        <p>기존 스쿼트·데드리프트 훈련에 부담 없이 끼워 넣을 수 있도록 5분 프리햅과 주 2회 하체 배치 예시를 설계했습니다.</p>
+        <h2>실전 적용: 카드뉴스 2장 저장 · 종아리 선행 프라이머 · 5분 프리햅 &amp; 주간 루틴</h2>
+        <p>헬스장에서 폰으로 바로 꺼내 볼 수 있는 1080px 요약 카드뉴스 2장과, 스쿼트·데드리프트 직전 발목·접지를 먼저 깨우는 종아리 선행 활성화 전략을 반영했습니다.</p>
       </div>
 
       <div class="stack-24">
+        <!-- GYM SAVEABLE CARD NEWS 2-PACK -->
+        <div id="sec-cardnews" class="cardnews-box">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <span class="pill pill-primary">📱 헬스장 저장용 카드뉴스 2장</span>
+              <h3 style="font-size:17px; font-weight:800;">폰 갤러리에 저장해 운동 중 1초 만에 확인하세요 (1080px 고해상도 PNG)</h3>
+            </div>
+            <span style="font-size:12.8px; color:var(--ink-muted); font-weight:600;">클릭 시 전체 확대 · 원클릭 저장</span>
+          </div>
+
+          <div class="cardnews-grid">
+            <article class="cardnews-item">
+              <button type="button" class="cardnews-preview-btn" data-lb-src="card_01_stretching_prehab.png" data-lb-title="카드뉴스 1/2 · 하체 전 5분 프리햅 · 좌골신경 안전 스트레칭 1장 요약" data-lb-en="1080 × 2242 px · Mobile Gym Reference Card" data-lb-check="하체 전 5분 프리햅 4단계 + 안전 스트레칭 3종 + 절대 금지 3가지 & 말초화 중단 기준">
+                <img src="card_01_stretching_prehab.png" alt="하체 전 5분 프리햅 및 좌골신경 안전 스트레칭 카드뉴스 1장 요약" loading="lazy" />
+                <span class="zoom-chip">전체 크게 보기</span>
+              </button>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                  <span class="pill pill-primary">CARD 01 · 스트레칭·프리햅</span>
+                </div>
+                <h4 style="font-size:15.5px; font-weight:800; margin-bottom:4px;">하체 전 5분 프리햅 · 안전 스트레칭 1장 요약</h4>
+                <p style="font-size:13.5px; color:var(--ink-secondary); line-height:1.55;">90/90·좌골신경 슬라이더·벽 터치·데드버그 4단계와 안전 스트레칭 3종, 절대 금지 3가지를 한 장에 압축했습니다.</p>
+              </div>
+              <div class="cardnews-actions">
+                <a class="btn-download" href="card_01_stretching_prehab.png" download="01_하체전_5분프리햅_좌골신경_안전스트레칭.png">↓ PNG 이미지 저장</a>
+                <button type="button" class="alt-pose-btn" data-lb-src="card_01_stretching_prehab.png" data-lb-title="카드뉴스 1/2 · 하체 전 5분 프리햅 · 좌골신경 안전 스트레칭 1장 요약" data-lb-en="1080 × 2242 px · Mobile Gym Reference Card" data-lb-check="하체 전 5분 프리햅 4단계 + 안전 스트레칭 3종 + 절대 금지 3가지 & 말초화 중단 기준">전체 확대 보기 ↗</button>
+              </div>
+            </article>
+
+            <article class="cardnews-item">
+              <button type="button" class="cardnews-preview-btn" data-lb-src="card_02_workout_routine.png" data-lb-title="카드뉴스 2/2 · 좌골신경 안전 하체 프리웨이트 루틴 1장 요약 (종아리 선행 프라이머)" data-lb-en="1080 × 1626 px · Mobile Gym Reference Card" data-lb-check="STEP 0 종아리 프라이머(RPE 5~6) + Day A/B 주간 루틴 + 미세 저림 시 척추 압박 0 대체 4종">
+                <img src="card_02_workout_routine.png" alt="좌골신경 안전 하체 프리웨이트 루틴 및 종아리 선행 프라이머 카드뉴스 1장 요약" loading="lazy" />
+                <span class="zoom-chip">전체 크게 보기</span>
+              </button>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                  <span class="pill pill-emerald">CARD 02 · 하체 운동 루틴</span>
+                </div>
+                <h4 style="font-size:15.5px; font-weight:800; margin-bottom:4px;">하체 프리웨이트 루틴 1장 요약 (종아리 선행 프라이머)</h4>
+                <p style="font-size:13.5px; color:var(--ink-secondary); line-height:1.55;">STEP 0 종아리 선행 활성화 + Day A/B 메인·보강 루틴 + 미세 저림 시 척추 축압 0 대체 4종을 한눈에 봅니다.</p>
+              </div>
+              <div class="cardnews-actions">
+                <a class="btn-download btn-download-emerald" href="card_02_workout_routine.png" download="02_좌골신경_안전_하체루틴_종아리프라이머.png">↓ PNG 이미지 저장</a>
+                <button type="button" class="alt-pose-btn" data-lb-src="card_02_workout_routine.png" data-lb-title="카드뉴스 2/2 · 좌골신경 안전 하체 프리웨이트 루틴 1장 요약 (종아리 선행 프라이머)" data-lb-en="1080 × 1626 px · Mobile Gym Reference Card" data-lb-check="STEP 0 종아리 프라이머(RPE 5~6) + Day A/B 주간 루틴 + 미세 저림 시 척추 압박 0 대체 4종">전체 확대 보기 ↗</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- STEP 0: CALF PRE-ACTIVATION PRIMER -->
+        <div class="primer-callout">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <span class="pill pill-primary" style="background:var(--primary); color:#FFFFFF;">★ STEP 0 · 종아리 선행 프라이머</span>
+              <h3 style="font-size:17px; font-weight:800;">Q. 종아리 운동을 마지막 말고 처음에 가볍게 먼저 해도 되나요? → 매우 좋은 전략입니다!</h3>
+            </div>
+            <span class="pill pill-amber tnum">1~2세트 × 12~15회 · 하단 2초 · RPE 5~6</span>
+          </div>
+          <div class="primer-points">
+            <div class="primer-point-card">
+              <strong>✓ 왜 본 운동 직전에 먼저 하면 좋을까? (3가지 생체역학 이점)</strong>
+              ① 가벼운 부하의 최하단 2초 정지 스트레치로 <strong>가자미근·아킬레스건 발목 가동성(배측굴곡)이 즉시 열려</strong> 스쿼트 깊이·좌우 골반 대칭(쉬프트 예방)이 좋아지고, ② <strong>발바닥 삼각접지·지면반력 고유수용감각이 각성</strong>되며, ③ <strong>척추 축압이 0 kg</strong>이라 허리·좌골신경 피로 없이 워밍업 효과가 큽니다.
+            </div>
+            <div class="primer-point-card">
+              <strong>⚠️ 단 1가지 주의: 실패지점(RPE 9~10) 금지 → 2단계 분할 배치가 최적!</strong>
+              스쿼트 전에 종아리를 지칠 때까지 털면 바텀 구간 발목 안정성이 오히려 떨어집니다. <strong>시작 시엔 '스탠딩 또는 시티드 카프 1~2세트 × 12~15회(RPE 5~6 각성용)'</strong>만 가볍게 깨우고, 종아리 근비대용 고강도 세트는 본 운동 끝에서 <strong>2세트 보강 마무리</strong>하는 2단계 구성이 가장 효과적입니다.
+            </div>
+          </div>
+        </div>
+
         <!-- 5-MINUTE PREHAB -->
         <div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
@@ -2228,10 +2423,11 @@
                 </button>
                 <div class="routine-body">
                   <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                    <span class="pill pill-violet">종아리</span>
+                    <span class="pill pill-violet">선택 마무리</span>
+                    <span class="pill pill-neutral">시작 STEP 0 프라이머 후 2세트 보강</span>
                   </div>
-                  <h4>프리웨이트 시티드 카프 레이즈 (3×12~15회 · 하단 2초 정지)</h4>
-                  <p>스쿼트 무릎 각도(90°)의 가자미근·발목 안정성 강화.</p>
+                  <h4>프리웨이트 시티드 카프 레이즈 (마무리 2×12~15회 · 하단 2초 정지)</h4>
+                  <p>시작 전 STEP 0(1~2세트 · RPE 5~6)로 발목을 먼저 연 뒤, 운동 끝에서 가자미근 근비대만 2세트 보강합니다.</p>
                   <div class="routine-check">✓ 무릎 90° · 최하단 2초 정지</div>
                 </div>
               </li>
@@ -2290,11 +2486,11 @@
                 </button>
                 <div class="routine-body">
                   <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                    <span class="pill pill-violet">종아리</span>
+                    <span class="pill pill-violet">선택 마무리</span>
                     <button type="button" class="alt-pose-btn" data-lb-src="img_exercises/10_single_leg_calf_raise.webp" data-lb-title="원레그 덤벨 카프 레이즈 (보완)" data-lb-en="Single-Leg Dumbbell Calf Raise" data-lb-check="엄지·검지 발볼 수직 지지 · 발목 바깥 꺾임 금지">원레그 보기 ↗</button>
                   </div>
-                  <h4>스탠딩 카프 레이즈 (3~4×10~15회) + 원레그 보완 (하단 2초 정지)</h4>
-                  <p>긴 근육 길이 신장성 장력으로 비복근·가자미근·발목 접지력 강화.</p>
+                  <h4>스탠딩 카프 레이즈 (마무리 2×10~15회) + 원레그 보완 (하단 2초 정지)</h4>
+                  <p>시작 전 STEP 0 프라이머(1~2세트) 후, 본 운동 끝에서 긴 근육 길이 신장성 장력으로 비복근·가자미근 근비대 2세트 마무리.</p>
                   <div class="routine-check">✓ 무릎 펴고 최하단 2초 완전 정지</div>
                 </div>
               </li>
