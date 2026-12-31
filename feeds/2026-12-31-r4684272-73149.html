@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>포켓몬 GO 본캐 리서치 확인 및 방생 예외 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">가이드</span>
+        <span class="pill id">r4684272-73149</span>
+      </div>
+      <span>2026. 12. 31. 10:58 KST</span>
+    </div>
+    <header class="hero">
+      <h1>포켓몬 GO 본캐 리서치 확인 및 방생 예외</h1>
+      <div class="meta">후속 제안 #1 · Codex · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>BlueStacks 본캐 접속 후 진행 중인 리서치를 직접 확인했습니다.<br />그림자 정화용 3마리 보관이 필요하며, 오늘 7마리를 추가 포획하면 18,000XP를 받을 수 있습니다.<br />실제 방생 및 보상 수령은 진행하지 않았습니다.</p></section>
+    <article class="doc">
+      <p><strong>BlueStacks를 실행하고 포켓몬 GO 본캐(레벨 70)의 리서치를 직접 확인했습니다.</strong></p>
+<p>현재 방생 전에 반드시 고려해야 할 미션은 <strong>그림자 포켓몬 3마리 정화</strong>입니다.</p>
+<p>12월 31일 오전 10시 57분 기준입니다.</p>
+<h3>1. 이벤트 리서치</h3>
+<div class="table-wrap"><table><thead><tr><th>리서치</th><th>진행 상황</th><th>남은 시간</th></tr></thead><tbody><tr><td>시간제한 리서치</td><td>포켓몬 5마리 잡기 3/5</td><td>약 13시간</td></tr><tr><td>시간제한 리서치</td><td>포켓몬 10마리 잡기 3/10</td><td>약 13시간</td></tr><tr><td>새해 2027 (1/3)</td><td>과제 완료, 보상 미수령</td><td>4일 23시간</td></tr><tr><td>GO배틀리그 (2/6)</td><td>10회 배틀, 5승</td><td>61일 2시간</td></tr></tbody></table></div>
+<p><strong>오늘 포켓몬을 7마리 더 잡으면</strong> 첫 번째 시간제한 리서치의 두 과제를 모두 완료할 수 있습니다. 전체 보상은 18,000XP입니다.</p>
+<h3>2. 스페셜리서치</h3>
+<p>진행 중인 리서치 6개를 확인했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>리서치</th><th>남은 미션</th></tr></thead><tbody><tr><td>보물찾기의 길 (4/12)</td><td>그림자 3마리 정화, 로켓단 조무래기 2회 추가 승리</td></tr><tr><td>유니크 섀도 (4/6)</td><td>그림자 레이드 3회 추가 승리</td></tr><tr><td>겹치는 운명 (5/10)</td><td>체육관 배틀 3회 추가</td></tr><tr><td>GO Fest 2024 황혼의 모험 (5/5)</td><td>네크로즈마 합체</td></tr><tr><td>숲의 속삭임 (1/6)</td><td>성도 메달 플래티넘 달성</td></tr><tr><td>팀 플레이 스페셜 (1/4)</td><td>팀 챌린지 2건 추가 완료</td></tr></tbody></table></div>
+<p>기존 완료 리서치는 123개입니다.</p>
+<h3>3. 필드리서치</h3>
+<ul><li>레이드배틀 1회 승리</li><li>파트너와 걸어서 사탕 2개 획득 (0/2)</li><li>선물 3개 보내기 (2/3)</li><li>미수령 포켓몬 보상 있음</li><li>리서치 스탬프 5/7개 획득</li></ul>
+<h3>4. 방생 필터에 반영할 예외</h3>
+<p>기존 100점 유지 기준에 다음 조건을 추가하는 것을 권장합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>대상</th><th>처리 기준</th></tr></thead><tbody><tr><td>그림자 포켓몬</td><td>정화 비용이 저렴한 개체 최소 3마리 보관</td></tr><tr><td>네크로즈마 및 합체 대상</td><td>합체 미션 완료까지 보호</td></tr><tr><td>새해 이벤트 관련 개체</td><td>다음 단계 미션 확인 전까지 보류</td></tr><tr><td>일반 포켓몬</td><td>기존 100점 유지 기준 적용</td></tr></tbody></table></div>
+<p>현재 공개된 미션에는 진화·강화·교환·박사에게 보내기 과제가 없습니다. 다만 새해 이벤트 2~3단계는 아직 열리지 않아 추가 확인이 필요합니다.</p>
+<h3>5. 실제 실행 결과</h3>
+<ul><li>✅ BlueStacks 실행 및 본캐 접속</li><li>✅ 필드·이벤트·스페셜리서치 확인</li><li>✅ 방생 예외 조건 확인</li><li>방생·정화·보상 수령 <strong>0건</strong></li><li>프로젝트 파일 및 설정 변경 <strong>없음</strong></li></ul>
+<p>바로 이어서 확인할 수 있도록 BlueStacks는 스페셜리서치 화면에 열어두었습니다.</p>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
