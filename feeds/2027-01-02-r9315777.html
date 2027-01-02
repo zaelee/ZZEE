@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>조코딩 로블록스 AI 개발 도구 RoDesigner &amp; 무료 27개 스킬 분석 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9315777</span>
+      </div>
+      <span>2027. 01. 02. 15:03 KST</span>
+    </div>
+    <header class="hero">
+      <h1>조코딩 로블록스 AI 개발 도구 RoDesigner &amp; 무료 27개 스킬 분석</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>조코딩 인스타 릴스에 소개된 로블록스 AI 디자인 MCP(RoDesigner, 첫 달 최대 30% 할인)와 무료 MIT 오픈소스 스킬 27종(RoDesignerAI/roblox-skills)을 조사했습니다. 유료 결제 없이도 27개 스킬을 Codex·Antigravity에 먼저 도입할 수 있고, RoDesigner MCP는 무료 100 크레딧으로 UI 5종 검사·VFX·3D 품질을 테스트한 뒤 판단하는 구성을 추천합니다.</p></section>
+    <article class="doc">
+      <p>인스타그램 원본 게시물과 RoDesigner 상세 페이지 내용을 확인 중입니다.<br />RoDesigner MCP 연결 명령어와 오픈소스 Roblox 스킬 목록을 추가로 확인 중입니다.</p>
+<h4>핵심 결론</h4>
+<ul><li><strong>분류</strong>: <strong>1) AI 스킬 등록</strong> (로블록스 게임 개발용 AI 에이전트 MCP + 무료 오픈소스 스킬 세트)</li><li><strong>핵심 내용</strong>: 조코딩(<code>@youtubejocoding</code>, Jocoding Inc.)이 공개한 로블록스 전용 AI 디자인 MCP 서비스 <strong>RoDesigner</strong>(<a href="https://rodesigner.com/jo" target="_blank" rel="noopener noreferrer">할인 링크</a>)%EC%99%80, 함께 공개된 <strong>27개 MIT 라이선스 오픈소스 스킬 저장소</strong>(<a href="https://github.com/RoDesignerAI/roblox-skills" target="_blank" rel="noopener noreferrer">RoDesignerAI/roblox-skills</a>)%EC%9E%85%EB%8B%88%EB%8B%A4.</li><li><strong>실용 추천</strong>: 현재 운영 중인 <code>Robrox</code>(Pupsters/사고멍치) 및 <code>Zzoblux</code> 프로젝트에 바로 활용할 가치가 높습니다. <strong>유료 결제 없이도</strong> 오픈소스 <code>roblox-skills</code> 27개 스킬을 Codex·Antigravity에 먼저 설치해 활용할 수 있고, RoDesigner MCP는 가입 시 제공되는 <strong>무료 100 크레딧(카드 등록 불필요)</strong>으로 UI 5종 기기 검사·이펙트·3D/아이콘 생성을 먼저 테스트해 보는 구성이 가장 안전합니다.</li></ul>
+<hr />
+<h4>1. 원본 게시물 확인 및 검증 범위</h4>
+<ul><li><strong>게시물</strong>: <a href="https://www.instagram.com/p/DhkdvRDBpTk/" target="_blank" rel="noopener noreferrer">Instagram @youtubejocoding 릴스</a> (2026-12-30 게시, 23.68초 영상)</li><li><strong>캡션 / 고정 댓글</strong>: <code>로블록스 게임 개발 ㄹㅇ 개꿀팁</code> / `조코딩 시청자 최대 30% 할인 링크: <a href="https://rodesigner.com/jo%60" target="_blank" rel="noopener noreferrer">https://rodesigner.com/jo%60</a></li><li><strong>리다이렉트 확인 URL</strong>: `https://rodesigner.com/ko?invite=PX2VW2SS9GNC%60</li><li><strong>검증 범위 안내</strong>: 인스타그램 게시물 메타데이터·캡션·댓글과 RoDesigner 공식 사이트·가격표·GitHub README를 Aside(<code>u1</code>)로 직접 확인했습니다. 23.68초 릴스 영상의 음성 내레이션 자체는 재생·전사하지 않았으므로, 아래 내용은 모두 공식 페이지와 GitHub에서 직접 검증한 사실만 정리했습니다.</li></ul>
+<hr />
+<h4>2. RoDesigner 핵심 기능 및 요금 (2027-01-02 확인 기준)</h4>
+<p>RoDesigner는 Claude Code, Codex, Cursor, <strong>Antigravity</strong>에 MCP 서버로 연결해 로블록스 게임 에셋과 UI를 게임 톤앤매너에 맞춰 생성·검수하는 도구입니다.</p>
+<ul><li><strong>8대 모듈</strong>: <code>FX</code>(스킬 이펙트), <code>3D</code>(3D 모델), <code>Rig</code>(리깅), <code>Motion</code>(애니메이션 모션), <code>UI</code>(HUD/상점 화면 + <strong>89개 규칙·5개 화면 크기 자동 린터</strong>), <code>Store Art</code>(썸네일·아이콘·시즌 아트워크), <code>World</code>(맵 컨셉/배치, Beta), <code>Sound</code>(효과음·BGM 선별 및 볼륨 맞춤, Beta)</li><li><strong>내장 에셋·레퍼런스</strong>: 바로 넣는 완성품 637개, 로블록스 18개 장르 실제 게임 레퍼런스 1,664장, 패키지(스터드 크리처 30종, 시뮬레이터 로비, 펫 36종, 보스 아레나 8곳 등)</li><li><strong>무료 테스트</strong>: 가입 시 <strong>100 크레딧 무료</strong>(카드 등록 없음), 디자인 가이드 및 5종 화면 크기 UI 린터 포함</li></ul>
+<h4>조코딩 링크(<code>invite=PX2VW2SS9GNC</code>) 적용 요금표</h4>
+<div class="table-wrap"><table><thead><tr><th>플랜</th><th>월 크레딧</th><th>정가 (월)</th><th>첫 달 할인가 (계정당 1회)</th><th>1회 작업 환산 예시 (단일 항목 몰빵 기준)</th></tr></thead><tbody><tr><td><strong>Starter</strong></td><td>2,000</td><td>₩11,900</td><td><strong>₩8,925 (-25%)</strong></td><td>3D 설계 40회 / 이펙트 50회 / 썸네일 66장 / 아이콘 1,197개</td></tr><tr><td><strong>Pro (추천)</strong></td><td>10,000</td><td>₩53,000</td><td><strong>₩38,690 (-27%)</strong></td><td>3D 설계 200회 / 이펙트 250회 / 썸네일 333장 / 아이콘 5,994개</td></tr><tr><td><strong>Studio</strong></td><td>26,000</td><td>₩133,000</td><td><strong>₩93,100 (-30%)</strong></td><td>3D 설계 520회 / 이펙트 650회 / 썸네일 866장 / 아이콘 15,597개</td></tr><tr><td><strong>1회 크레딧 팩</strong></td><td>1,200</td><td>₩8,300</td><td>- (소멸 없음)</td><td>정기 구독 없이 단발 테스트용</td></tr></tbody></table></div>
+<blockquote>결제 수단: Stripe(카카오페이, 네이버페이, 국내 카드 지원). 사용한 크레딧은 환불 불가, 언제든 해지 가능.</blockquote>
+<hr />
+<h4>3. AI 스킬 등록 및 로컬 적용 방안</h4>
+<h4>① [우선 추천 · 무료] 오픈소스 <code>RoDesignerAI/roblox-skills</code> 도입</h4>
+<p>RoDesigner 팀이 MIT 라이선스로 공개한 <strong>27개 로블록스 개발 스킬</strong>(<a href="https://github.com/RoDesignerAI/roblox-skills" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>, Star 63 / 693 커밋)은 <strong>RoDesigner 유료 MCP 없이도 단독으로 작동</strong>합니다. 기획 인터뷰, Luau/Rojo 파이프라인, 모바일/태블릿/TV 안전 영역 UI 검사, 장르별 UI 프리셋, Blender 익스포트, 스토어 아트, 출시 체크까지 포함합니다.</p>
+<pre><code data-lang="bash"># Codex (플러그인 방식)
+codex plugin marketplace add RoDesignerAI/roblox-skills
+codex plugin add roblox-skills@roblox-skills
+
+# Antigravity / Cursor 등 SKILL.md 기반 에이전트
+npx skills add RoDesignerAI/roblox-skills
+
+# Claude Code (플러그인 방식)
+claude plugin marketplace add RoDesignerAI/roblox-skills
+claude plugin install roblox-skills@roblox-skills</code></pre>
+<ul><li><strong>기존 프로젝트와의 역할 분리</strong>: 이미 설치된 <code>pupsters-designer</code> / <code>pupsters-game-studio</code> / <code>steam-to-roblox</code> 스킬은 <strong>사고멍치(Pupsters) 고유 브랜드·비율·전투 규칙</strong>을 담당하고, <code>roblox-skills</code>는 <strong>범용 로블록스 UI 기기 호환성·VFX·Blender 익스포트·출시 체크리스트</strong> 보강 용도로 병행하면 충돌 없이 시너지가 납니다.</li></ul>
+<h4>② [선택 · 무료 100 크레딧 테스트] RoDesigner MCP 연결 명령어</h4>
+<p>공식 사이트에서 확인한 에이전트별 MCP 등록 명령어입니다. (승인 전 자동 실행하지 않았습니다.)</p>
+<pre><code data-lang="bash"># Antigravity
+agy mcp add rodesigner https://rodesigner.com/api/mcp
+
+# Codex
+codex mcp add rodesigner --url https://rodesigner.com/api/mcp
+
+# Claude Code
+claude mcp add --transport http --scope user --callback-port 3118 rodesigner https://rodesigner.com/api/mcp ; claude mcp login rodesigner</code></pre>
+<ul><li><strong>함께 연결하면 좋은 무료 MCP</strong>: <code>roblox-skills</code> README에서 권장하는 공식 <strong>Roblox Studio MCP</strong>(<code>/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP</code>)와 <strong>Blender MCP</strong>(<code>uvx mcp-for-blender</code>)를 붙이면 유료 크레딧 없이도 스튜디오/블렌더 연동 워크플로우가 크게 좋아집니다.</li></ul>
+<h4>③ 로컬 커스텀 스킬 초안 (승인 시 등록용)</h4>
+<p><code>rodesigner-roblox-workflow</code> 이름으로 래퍼 스킬을 만든다면 아래 구조가 깔끔합니다.</p>
+<ul><li><strong>Trigger</strong>: 로블록스 게임 UI/VFX/3D/스토어 아트 제작·검수 요청 시</li><li><strong>기본 동작</strong>: 1) 먼저 무료 <code>roblox-skills</code> + Roblox Studio MCP/Blender MCP + <code>pupsters-designer</code>(Pupsters 프로젝트일 때)로 제작 → 2) 2회 이상 수정해도 비주얼·UI 레이아웃이 부족하거나 5개 기기 UI 자동 린터/레퍼런스가 필요할 때만 RoDesigner MCP 호출 제안</li><li><strong>안전 가드</strong>: 크레딧을 소모하는 RoDesigner 생성 툴 호출 전 예상 크레딧과 무료 잔여량 확인, 자동 결제·유료 플랜 업그레이드 금지</li></ul>
+<hr />
+<h4>4. 실무 체크포인트 (댓글 반응 포함)</h4>
+<ul><li>게시물 댓글에도 <em>&quot;클로드/AI 에이전트만으로 충분히 만들 수 있다&quot;</em>는 회의적 의견이 함께 달렸습니다. 실제로 기본 Luau 스크립트·간단한 UI·Blender 에셋은 <strong>Codex/Claude + Roblox Studio MCP + 무료 <code>roblox-skills</code></strong>만으로 제작 가능합니다.</li><li>따라서 <strong>유료 구독을 바로 결제하기보다</strong>, ① 무료 MIT 스킬(<code>RoDesignerAI/roblox-skills</code>)을 먼저 도입해 보고, ② RoDesigner MCP는 무료 100 크레딧으로 <strong>UI 5종 기기 검사·이펙트·아이콘 시트</strong> 품질이 실제 <code>Robrox</code>/<code>Zzoblux</code> 작업 시간을 줄여주는지 검증한 뒤 결정하는 것을 권장합니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
