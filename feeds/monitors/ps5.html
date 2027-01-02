@@ -210,16 +210,16 @@
         <span class="pill">쇼핑</span>
         <span class="pill id">ps5-main</span>
       </div>
-      <span>2027. 01. 02. 19:00 KST</span>
+      <span>2027. 01. 02. 21:00 KST</span>
     </div>
     <header class="hero">
       <h1>🎮 PS5 슬림 디스크 감시</h1>
       <div class="meta">매일 09~23시(2시간 간격) KST · 2027-01-02 KST · Antigravity · 모바일 최적화 피드 보고서</div>
     </header>
-    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>권한 거부 및 명령 취소로 2027-01-02 19시 정기 조회를 수행하지 못해 확인된 신규 매물이 없습니다.</p></section>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>2027-01-02 21시 KST 점검이 로컬 설정·스킬 읽기 권한 차단으로 중단되어 당근 공개 매물을 조회하지 못했습니다.</p></section>
     <article class="doc">
-      <p>기준 시각: 2027-01-02 KST · 점검 미완료(권한 거부 및 명령 취소로 당근 매물 조회를 수행하지 못했습니다)</p>
-<ul><li><strong>확인 결과</strong>: 신규 알림·추천·후보 매물 확인 없음 (실제 조회 미수행)</li><li><strong>차단 사유 및 검증 한계</strong>:</li><li><code>~/.local/share/ps5-watch/WORKFLOW.md</code>, <code>config.json</code>, <code>state.json</code> 및 <code>aside-browser</code> 스킬 파일 읽기 권한이 거부되었습니다.</li><li>Aside(<code>aside --account u1</code>) 조회 명령이 취소되어 서울 전역(광진·성동, 반포·서초), 철산, 춘천 지역 당근 공개 매물 및 기존 후보 상태 확인을 실행하지 못했습니다.</li><li><strong>참고 기준</strong>: 2027-01-10 이사 전까지 특가 기준(신품급 60만 원 이하, 구매 증빙 있는 미개봉 65만 원 이하, 정상 일반 중고 55만 원 이하)이 적용됩니다. 권한 허용 후 재실행하면 전체 지역 조회를 진행할 수 있습니다.</li></ul>
+      <p>기준 시각: 2027-01-02 KST — 파일 읽기 권한 차단으로 이번 정기 점검(21시 KST)을 수행하지 못해 확인된 신규 매물 변화 없음.</p>
+<ul><li><strong>실제 확인 결과 및 차단 사유</strong>:</li><li>로컬 설정 파일(<code>~/.local/share/ps5-watch/config.json</code>) 및 <code>aside-browser</code> 스킬 문서 읽기가 권한 거부(deny rule / user denied)로 차단되었고, 함께 요청한 <code>WORKFLOW.md</code>·<code>state.json</code>·영수증 목록 조회도 취소되었습니다.</li><li>이에 따라 기존 중복 제외 기준 확인 및 Aside(<code>aside --account u1</code>)를 통한 당근 공개 매물 조회(광진·성동, 반포·서초, 철산, 춘천, 서울 전역)를 진행하지 못했습니다.</li><li><strong>신규 알림·추천</strong>: 없음 (미조회로 인해 1월 10일 이전 특가 기준에 해당하는 신규 매물·가격 인하 여부 미확인).</li><li><strong>필요 조치</strong>: 자동 감시 실행 환경에서 <code>~/.local/share/ps5-watch/</code>(WORKFLOW·config·state·영수증) 읽기 및 Aside 조회 권한을 허용하면 다음 점검부터 정상 조회가 가능합니다.</li></ul>
     </article>
     <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
   </main>
