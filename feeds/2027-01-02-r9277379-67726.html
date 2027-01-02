@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>RoDesigner MCP 연동 우선순위 및 절차 정리 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9277379-67726</span>
+      </div>
+      <span>2027. 01. 02. 16:04 KST</span>
+    </div>
+    <header class="hero">
+      <h1>RoDesigner MCP 연동 우선순위 및 절차 정리</h1>
+      <div class="meta">후속 제안 #1 · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>기공명 아레나(Zzoblux)에서 먼저 RoDesigner MCP 연동을 검증한 뒤, 공존 자산이 많은 K-Pop 뷰티(Robrox)로 확장하는 순서를 정리했습니다. 현재 세션의 권한 제한으로 RoDesigner 공식 MCP 명령어와 로컬 내부 구조는 미확인 상태이며, 확인이 필요한 항목을 구분해 정리했습니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<ul><li><strong>권장 적용 순서:</strong> <strong>① 빈 테스트용 Roblox Place(또는 <code>Zzoblux</code> 기공명 아레나)</strong>에서 먼저 RoDesigner MCP 연동을 검증한 뒤, <strong>② <code>Robrox</code> 내 K-Pop 뷰티</strong>로 확장하는 순서를 권장합니다.</li><li><strong>선정 이유:</strong> UI·소품 비중이 큰 K-Pop 뷰티가 시각적 체감은 가장 크지만, 로컬 맵 기준 <code>~/Documents/ChatGPT/Robrox</code>에는 <strong>Pupsters/사고멍치·K-Pop 뷰티·Discord 브릿지</strong>가 함께 구성되어 있어 첫 MCP 연동 실험 시 영향 범위를 좁히기 어렵습니다. 반면 기공명 아레나(<code>~/Documents/Zzoblux</code>) 쪽이 독립 실험에 더 안전합니다.</li><li><strong>확인 한계(현재 세션 제한):</strong> 이번 실행에서는 로컬 디렉토리 조회(<code>~/Documents/Zzoblux</code>, <code>~/Documents/ChatGPT/Robrox</code>)와 <code>aside-browser</code> 스킬 접근이 권한 정책으로 차단되어, <strong>RoDesigner 공식 사이트의 최신 MCP 설치 명령·인증 방식</strong>과 <strong>두 프로젝트 내부의 실제 폴더/Rojo 구조</strong>는 실시간으로 확인하지 못했습니다. 따라서 아래 순서는 현재 확인된 프로젝트 정보와 이전 정리 내용에 근거하며, RoDesigner 전용 MCP 설정 명령은 추측하지 않고 확인 항목으로 분리했습니다.</li></ul>
+<hr />
+<h4>1. 두 프로젝트 우선순위 비교</h4>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>1순위: 기공명 아레나 (<code>~/Documents/Zzoblux</code>)</th><th>2순위: K-Pop 뷰티 (<code>~/Documents/ChatGPT/Robrox</code>)</th></tr></thead><tbody><tr><td><strong>로컬 구성 특성</strong></td><td>별도 워크스페이스(Kiaura Unite v10 · WebGL 3D 훈련장 v11.10)</td><td>Pupsters/사고멍치·K-Pop 뷰티·Discord 브릿지 공존</td></tr><tr><td><strong>첫 테스트 대상 UI</strong></td><td>전투 HUD (체력바·기공명 게이지·스킬 쿨타임)</td><td>메이크업·코디 스튜디오 UI (카테고리·팔레트·미리보기)</td></tr><tr><td><strong>RoDesigner 활용 체감</strong></td><td>전투 시인성·HUD 규칙·이펙트 검증에 적합</td><td>UI·소품·연출 비중이 높아 결과물 체감이 가장 큼</td></tr><tr><td><strong>초기 MCP 연동 리스크</strong></td><td>상대적으로 낮음 (단일 프로젝트 단위 격리 용이)</td><td>기존 Pupsters/브릿지 자산과 혼선 방지를 위한 격리 필수</td></tr></tbody></table></div>
+<hr />
+<h4>2. RoDesigner MCP 연동 권장 순서</h4>
+<ol><li><strong>RoDesigner 공식 MCP 사양 확인 (미확인 항목 우선 점검)</strong></li></ol>
+<ul><li><a href="https://rodesigner.com/jo" target="_blank" rel="noopener noreferrer">RoDesigner 할인/안내 페이지</a> 및 공식 문서에서 아래 실제 사양을 먼저 확인합니다.</li><li>MCP 서버 설치/연결 방식(로컬 CLI / 원격 엔드포인트 / API 키 또는 로그인 토큰 방식)</li><li>Roblox Studio 연동용 플러그인 필요 여부 및 지원 클라이언트(Codex / Claude / Cursor / Antigravity 등)</li><li>무료 100크레딧에서 MCP 호출과 UI 생성별 크레딧 차감 기준</li></ul>
+<ol><li><strong>작업 환경 격리 및 백업 준비</strong></li></ol>
+<ul><li>실제 프로젝트 파일을 건드리기 전에 Git 작업 트리 상태와 별도 테스트 브랜치(또는 빈 Roblox Studio 테스트 Place)를 준비합니다.</li><li>무료 100크레딧 범위 내에서만 테스트하도록 결제 수단 미등록 상태를 유지합니다.</li></ul>
+<ol><li><strong>1단계 파일럿: 기공명 아레나(<code>Zzoblux</code>)에 먼저 MCP 연동</strong></li></ol>
+<ul><li>테스트 Place 또는 격리 브랜치에 RoDesigner MCP를 연결해 읽기/생성 동작이 정상 작동하는지 1회 검증합니다.</li><li>이전 정리의 첫 테스트 프롬프트(<strong>전투 HUD + 스킬 슬롯 UI</strong>) 1종만 먼저 생성해 PC 키보드/모바일 터치 레이아웃, 생성 파일 형식, 크레딧 소모량을 확인합니다.</li></ul>
+<ol><li><strong>2단계 확장: K-Pop 뷰티(<code>Robrox</code>) 적용</strong></li></ol>
+<ul><li>1단계에서 생성물 구조와 크레딧 효율이 검증되면, <code>Robrox</code> 내 <strong>K-Pop 뷰티 전용 폴더/브랜치</strong>로만 작업 범위를 제한해 연동합니다.</li><li>이전 정리의 <strong>메이크업·코디 스튜디오 UI</strong> 1종을 생성해 모바일 세로·가로 및 PC 화면 규칙을 검증합니다.</li></ul>
+<ol><li><strong>결과 비교 후 유료 전환 여부 결정</strong></li></ol>
+<ul><li>두 프로젝트에서 각 1종씩 만든 결과물의 수정 공수·품질·크레딧 소모 속도를 비교한 뒤, 계속 사용할 가치가 있을 때만 첫 달 할인 플랜을 검토합니다.</li></ul>
+<hr />
+<h4>3. 바로 다음 단계로 구체화하려면</h4>
+<p>현재 세션에서 차단된 <strong>웹 조회(<code>aside --account u1</code>)</strong>와 <strong>두 프로젝트 폴더 읽기 권한</strong>이 허용된 상태에서 다시 요청하시면, 아래 두 가지를 추측 없이 실제 확인 기반으로 바로 완성할 수 있습니다.</p>
+<ul><li>RoDesigner 공식 문서 기준 <strong>실제 MCP 설정 명령어·JSON 설정 블록·필수 플러그인 절차</strong></li><li><code>~/Documents/Zzoblux</code>와 <code>~/Documents/ChatGPT/Robrox</code>의 실제 파일/Rojo 구조를 반영한 <strong>프로젝트별 정확한 반영 경로와 체크리스트</strong></li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
