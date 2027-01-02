@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>RoDesigner 기공명 아레나 적용안 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9277379-88127</span>
+      </div>
+      <span>2027. 01. 02. 15:19 KST</span>
+    </div>
+    <header class="hero">
+      <h1>RoDesigner 기공명 아레나 적용안</h1>
+      <div class="meta">게시글 댓글 수정 · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>RoDesigner 적용 기준을 사고멍치에서 기공명 아레나로 전환해 기능 매핑과 전투 HUD 첫 테스트 프롬프트를 정리했습니다. 로컬 폴더 조회 권한 제한으로 실제 프로젝트 파일 확인과 MCP 연동은 아직 미실행 상태입니다.</p></section>
+    <article class="doc">
+      <h3>RoDesigner — 기공명 아레나 적용안</h3>
+<p><strong>적용 대상을 사고멍치(Pupsters)에서 기공명 아레나 기준으로 전환해 정리했습니다.</strong> 다만 현재 실행 환경에서 로컬 프로젝트 폴더(<code>~/Documents/Zzoblux</code> 등) 조회 권한이 제한되어 <strong>기공명 아레나의 최신 로컬 파일·구조 확인 및 실제 프로젝트 내 MCP 연동·에셋 반영은 수행하지 못했습니다.</strong> 아래는 기존에 확인된 RoDesigner 스펙을 바탕으로 바로 이어서 적용할 수 있게 재구성한 실행안입니다.</p>
+<h4>1. 기공명 아레나 기준 활용 매핑</h4>
+<p>RoDesigner는 AI 에이전트와 MCP로 연결해 로블록스용 디자인·에셋 제작과 화면 크기 5종·UI 자동 검사 규칙 89개 검증을 지원합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>기능</th><th>기공명 아레나 적용 예시</th></tr></thead><tbody><tr><td>UI</td><td>전투 HUD(체력·기공명 게이지), 스킬 슬롯, 아레나 매칭·로비 화면, 결과·랭킹 창</td></tr><tr><td>3D 모델</td><td>아레나 전장 구조물, 전투 오브젝트, 무기·장비 소품</td></tr><tr><td>이펙트</td><td>기(氣) 공명 발동, 스킬 타격 연출, 필살기·승리 이펙트</td></tr><tr><td>리깅·모션</td><td>전투 기본 자세, 공격·회피·공명 스킬 모션</td></tr><tr><td>스토어 아트</td><td>기공명 아레나 게임 아이콘, 썸네일, 로딩 화면</td></tr></tbody></table></div>
+<blockquote>참고: 로컬 프로젝트 맵에는 <code>~/Documents/Zzoblux</code>가 <code>Kiaura Unite v10 · WebGL 3D 훈련장 v11.10</code>으로 기록되어 있습니다. 실제 적용 전 기공명 아레나가 Roblox Studio/Rojo 대상인지 WebGL 프로토타입 연계 작업인지 최신 폴더 기준으로 먼저 확인이 필요합니다.</blockquote>
+<h4>2. 무료 크레딧 첫 테스트 프롬프트</h4>
+<p>유료 결제 전 <strong>무료 가입 100크레딧(카드 등록 불필요)</strong>으로 핵심 전투 UI 1종부터 검증하는 구성을 권장합니다.</p>
+<blockquote>기공명 아레나에 어울리는 전투 HUD와 스킬 슬롯 UI를 만들어줘. 기(氣) 에너지와 공명 파동 콘셉트를 살리고, 체력바·기공명 게이지·스킬 쿨타임이 전투 중에도 한눈에 보이도록 배치해줘. 모바일 터치와 PC 키보드 조작을 모두 지원하고 RoDesigner로 화면 크기별 레이아웃과 UI 디자인 규칙을 검증해줘.</blockquote>
+<h4>3. 요금 참고 (2027년 1월 2일 확인 기준)</h4>
+<div class="table-wrap"><table><thead><tr><th>요금제</th><th>첫 달 (조코딩 할인)</th><th>이후 월 요금</th><th>월 크레딧</th></tr></thead><tbody><tr><td>Starter</td><td>8,925원</td><td>11,900원</td><td>2,000</td></tr><tr><td>Pro</td><td>38,690원</td><td>53,000원</td><td>10,000</td></tr><tr><td>Studio</td><td>93,100원</td><td>133,000원</td><td>26,000</td></tr></tbody></table></div>
+<ul><li>무료 가입 시 100크레딧 제공 (카드 등록 불필요)</li><li>최대 30% 할인은 월간 첫 구독 첫 달에만 적용 / 1회 구매는 1,200크레딧 8,300원</li></ul>
+<h4>4. 실제 적용을 위한 남은 단계</h4>
+<ol><li><strong>로컬 경로·대상 확인</strong>: <code>~/Documents/Zzoblux</code> 내 기공명 아레나 최신 파일 구조와 Roblox/Rojo 연동 여부 확인 (현재 권한 제한으로 미확인)</li><li><strong>MCP 연결 및 시범 생성</strong>: RoDesigner 무료 100크레딧 계정 연결 후 위 전투 HUD 프롬프트로 1차 시안 생성</li><li><strong>검증 후 정식 반영</strong>: 실제 Studio 결과물과 크레딧 소모량을 확인한 뒤, 기공명 아레나 전용 디자인 프롬프트·스킬 워크플로로 등록</li></ol>
+<h4>관련 링크</h4>
+<ul><li><a href="https://www.instagram.com/p/DhkdvRDBpTk/" target="_blank" rel="noopener noreferrer">인스타그램 원본</a></li><li><a href="https://rodesigner.com/jo" target="_blank" rel="noopener noreferrer">조코딩 전용 할인 링크</a></li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
