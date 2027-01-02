@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>RoDesignerAI roblox-skills 27종 선별 분석 (Robrox·Zzoblux) · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9315777-97632</span>
+      </div>
+      <span>2027. 01. 02. 15:20 KST</span>
+    </div>
+    <header class="hero">
+      <h1>RoDesignerAI roblox-skills 27종 선별 분석 (Robrox·Zzoblux)</h1>
+      <div class="meta">후속 제안 #1 · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>RoDesignerAI/roblox-skills 중 실증 확인된 18개 스킬을 Robrox(Pupsters)와 Zzoblux 기준으로 분류했습니다. Robrox는 기존 4역할·pupsters 스킬과 겹치는 파이프라인을 제외하고 pitfalls·combat·ui-mobile·audio·data-saves 등 7종 선별 도입이 적합하며, 미확인 9종은 저장소 트리 직접 조회 후 확정할 수 있습니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<ul><li><strong>전체 도입보다 선별 도입 권장</strong>: <a href="https://github.com/RoDesignerAI/roblox-skills" target="_blank" rel="noopener noreferrer">RoDesignerAI/roblox-skills</a> 27종을 일괄 설치하면 기존 <code>Robrox</code>의 [AGENTS.md](file://~/Documents/ChatGPT/Robrox/AGENTS.md) 4역할 체계 및 <code>pupsters-designer</code>·<code>pupsters-game-studio</code> 스킬과 워크플로가 충돌할 수 있습니다.</li><li><strong>Robrox(Pupsters/사고멍치) 1순위 추천 7종</strong>: <code>roblox-pitfalls</code>, <code>roblox-combat-tools</code>, <code>roblox-ui-mobile</code>, <code>roblox-audio</code>, <code>roblox-data-saves</code>, <code>roblox-bots-npcs</code>, <code>roblox-studio-ai-tools</code> — 기존 스킬이 다루지 않는 <strong>Roblox 엔진 실전 버그 회피·서버 권위 전투·모바일 UI 레이아웃·Audio API(Mureka 대안)·DataStore 세션 락</strong>을 직접 보강합니다.</li><li><strong>Zzoblux 판단</strong>: <code>Kiaura Unite v10 · WebGL 3D 훈련장 v11.10</code> 웹 3D 작업에는 Roblox 전용 스킬 대부분이 불필요합니다. 로블록스 이식·프로토타입이 있을 때만 <code>roblox-combat-tools</code>, <code>roblox-match-flow</code>, <code>roblox-character-motion</code>, <code>roblox-ui-mobile</code>, <code>roblox-pitfalls</code> 5종을 참고하세요.</li><li><strong>확인 범위 한계(중요)</strong>: 이번 세션에서는 셸 실행(<code>aside --account u1</code>, <code>ls</code>) 및 <code>~/.codex/skills</code>·<code>~/.gemini/plugins</code> 직접 읽기 권한이 차단되어, 웹 검색으로 <a href="https://github.com/RoDesignerAI/roblox-skills" target="_blank" rel="noopener noreferrer">RoDesignerAI/roblox-skills</a> 및 Skills Directory에 공개 색인된 <strong>18개 정확한 스킬 ID</strong>와 로컬 [AGENTS.md](file://~/Documents/ChatGPT/Robrox/AGENTS.md)·[skills-index.json](file://~/.config/agent-workbench/skills-index.json)만 실증 확인했습니다. <strong>나머지 9개 스킬의 정확한 슬러그</strong>는 저장소 트리를 직접 열 수 없어 추측하지 않았습니다.</li></ul>
+<hr />
+<h4>1. 확인된 18개 스킬별 Robrox / Zzoblux 선별표</h4>
+<div class="table-wrap"><table><thead><tr><th>분류</th><th>확인된 스킬 ID</th><th>핵심 역할</th><th>Robrox(Pupsters)</th><th>Zzoblux</th><th>선별 이유 / 기존 체계 관계</th></tr></thead><tbody><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-pitfalls</code></td><td>Open Cloud 409/403, 빈 이미지, 카메라 클리핑, 물리 버그 트러블슈팅</td><td><strong>필수</strong></td><td>조건부</td><td>기존 스킬에 없는 Roblox 실전 함정 회피집</td></tr><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-combat-tools</code></td><td>히트 판정, 서버 검증, 랙 보상, Server Authority 가드레일</td><td><strong>필수</strong></td><td>조건부</td><td>Pupsters 전투 판정·보안 품질 직접 보강</td></tr><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-ui-mobile</code> (<code>roblox-ui</code>)</td><td>모바일 우선 <code>UDim2</code>·세이프 인셋·HUD 레이어·기기 프리셋</td><td><strong>필수</strong></td><td>조건부</td><td>브랜드 룩은 <code>pupsters-designer</code> 유지, 엔진 반응형 규칙만 보강</td></tr><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-audio</code></td><td>Audio API 믹싱·덕킹·사운드 맵·Creator Store 연동</td><td><strong>필수</strong></td><td>제외</td><td>현재 Mureka 인증 블록 상태에서 오디오 통합 실전 대안</td></tr><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-data-saves</code></td><td>DataStore 구조, 세션 락, 재시도, 스키마 마이그레이션</td><td><strong>필수</strong></td><td>제외</td><td>계정 레벨·특전 포인트(최대 30) 저장 안정성 확보</td></tr><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-bots-npcs</code></td><td>적/아군 AI 상태 머신, 패스파인딩, 솔로 테스트용 봇 채우기</td><td><strong>추천</strong></td><td>제외</td><td>비공개 플레이스 1인 테스트·전투 밸런싱에 유용</td></tr><tr><td><strong>1순위 (즉시 도입)</strong></td><td><code>roblox-studio-ai-tools</code></td><td>Roblox Studio 내장 MCP 도구 연동 규칙</td><td><strong>추천</strong></td><td>제외</td><td>Studio MCP 연결 시 도구 오남용 방지</td></tr><tr><td><strong>2순위 (선택/발췌)</strong></td><td><code>roblox-feel-audio-vfx</code></td><td>게임 필 피드백 맵, 파티클 예산, 모바일 최적화</td><td><strong>부분 참고</strong></td><td>제외</td><td><code>pupsters-game-studio</code>와 일부 중복 → 예산 체크리스트만 발췌</td></tr><tr><td><strong>2순위 (선택/발췌)</strong></td><td><code>roblox-fun-effects</code></td><td>레어리티 연출, 리빌 비트, 히트스톱, 피니셔, 번쩍임 가드레일</td><td><strong>부분 참고</strong></td><td>제외</td><td>전투 타격감·보상 연출 확장 시 참고</td></tr><tr><td><strong>2순위 (선택/발췌)</strong></td><td><code>roblox-character-design</code></td><td>플레이 거리 실루엣, 아바타 스케일링, 메시/리깅 규격</td><td><strong>주의 참고</strong></td><td>제외</td><td><code>pupsters-designer</code>의 체형 바운드·피벗 규칙이 최우선</td></tr><tr><td><strong>2순위 (선택/발췌)</strong></td><td><code>roblox-character-motion</code></td><td>커스텀 캐릭터 모션, 루프, 이모트, 컨택트 솔브</td><td><strong>선택</strong></td><td>조건부</td><td>공격 모션 축소 보정 등 애니메이션 작업 시 참고</td></tr><tr><td><strong>2순위 (선택/발췌)</strong></td><td><code>roblox-match-flow</code></td><td>라운드, 로비, 매치메이킹, ReservedServer, 텔레포트, AFK</td><td><strong>선택</strong></td><td>조건부</td><td>로비/매치 구조 확장 시 필요</td></tr><tr><td><strong>2순위 (선택/발췌)</strong></td><td><code>roblox-cinematics</code></td><td>인트로·보스 등장 연출, 샷 리스트, 스킵/복원 규칙</td><td><strong>선택</strong></td><td>제외</td><td>연출 도입 단계에서 선택</td></tr><tr><td><strong>2순위 (주의 필요)</strong></td><td><code>roblox-release-automation</code></td><td>Open Cloud로 플레이스·게임패스·아이콘·썸네일 자동 배포</td><td><strong>참고만</strong></td><td>제외</td><td>비공개 플레이스(<code>72494850046303</code>)만 배포 허용 — 공개 전환·상품 생성 금지 규칙 준수 필수</td></tr><tr><td><strong>제외 (충돌/불필요)</strong></td><td><code>roblox-game-pipeline</code></td><td>기획→스타일 보드→빌드→출시 전체 파이프라인</td><td><strong>제외</strong></td><td>제외</td><td>기존 <code>Robrox</code> 4역할 팀(<code>tasks/plan.md</code>) 워크플로와 충돌</td></tr><tr><td><strong>제외 (충돌/불필요)</strong></td><td><code>roblox-project-intake</code></td><td>초기 도구 점검·인터뷰·<code>docs/brief.md</code> 생성</td><td><strong>제외</strong></td><td>제외</td><td>이미 진행 중인 프로젝트라 불필요(신규 게임 시작 시만)</td></tr><tr><td><strong>제외 (시기상조)</strong></td><td><code>roblox-market-research</code></td><td>로블록스 트렌드/라이징 차트·경쟁작 분석</td><td><strong>보류</strong></td><td>제외</td><td>차기작(<code>steam-to-roblox</code>) 기획 단계에서 활용</td></tr><tr><td><strong>제외 (시기상조)</strong></td><td><code>roblox-launch-benchmarks</code></td><td>D1/D7 리텐션·세션 길이·CCU 벤치마크</td><td><strong>보류</strong></td><td>제외</td><td>공개 출시 준비 단계에서 활용</td></tr></tbody></table></div>
+<hr />
+<h4>2. 미확인 9개 스킬 현황 및 추가 확인 필요 항목</h4>
+<ul><li>웹 색인 요약상 전체 27종에는 위 18종 외에 <strong>빌딩/월드, 애셋 최적화, 스토어 아트/썸네일 랩, 로컬라이제이션, 수익화/보안/리텐션</strong> 계열 스킬 9종이 더 포함되어 있습니다.</li><li>단, GitHub 저장소 <code>skills/</code> 디렉터리 원문을 직접 읽지 못했기 때문에 정확한 스킬 폴더명과 <code>SKILL.md</code> 본문은 미확인 상태입니다.</li><li><code>Zzoblux</code> 역시 <code>README.md</code>/<code>AGENTS.md</code> 파일이 없어 내부에 로블록스 연계 코드가 있는지 확인하지 못했습니다.</li></ul>
+<hr />
+<h4>3. 권장 적용 방법 (승인 후 실행)</h4>
+<p>전체 플러그인 일괄 설치 대신, Skills CLI로 <strong>1순위 7종만 개별 지정</strong>해 설치하면 기존 <code>Robrox</code> 규칙과의 충돌을 최소화할 수 있습니다.</p>
+<pre><code data-lang="bash"># 예시: 필요한 스킬만 개별 선택 설치 (실행 전 대상 에이전트/경로 확인)
+npx -y skills add RoDesignerAI/roblox-skills --skill roblox-pitfalls
+npx -y skills add RoDesignerAI/roblox-skills --skill roblox-combat-tools
+npx -y skills add RoDesignerAI/roblox-skills --skill roblox-ui-mobile
+npx -y skills add RoDesignerAI/roblox-skills --skill roblox-audio
+npx -y skills add RoDesignerAI/roblox-skills --skill roblox-data-saves</code></pre>
+<ul><li><strong>주의</strong>: <code>pupsters-designer</code>와 <code>pupsters-game-studio</code>가 이미 Robrox의 최상위 기준이므로, 새로 넣는 <code>roblox-*</code> 스킬은 <strong>엔진·API 구현 참고용</strong>으로만 두고 역할 경계·배포 권한(<code>Robrox/AGENTS.md</code>)을 덮어쓰지 않도록 유지하세요.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
