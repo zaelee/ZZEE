@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0d0e10" />
+  <title>SO-101(LeRobot) AI 로봇팔 — A1 mini 공식 STL &amp; 약 25만 원 제작 레퍼런스 · zzaegent</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #15171a;
+      --surface-2: #1c1e22;
+      --ink: #ededef;
+      --muted: #9397a0;
+      --line: rgba(255, 255, 255, 0.085);
+      --blue: #56779b;
+      --blue-soft: #8cb0d6;
+      --blue-bg: rgba(86, 119, 155, 0.18);
+      --gold: #cfb26b;
+      --gold-bg: rgba(207, 178, 107, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pill.id {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    header.hero {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 5.2vw, 26px);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .summary-card {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 178, 107, 0.34);
+      background: var(--gold-bg);
+    }
+    .summary-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+    article.doc {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    article.doc > :first-child { margin-top: 0; }
+    article.doc > :last-child { margin-bottom: 0; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.35;
+      color: #f5f6f8;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--blue-soft);
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a {
+      color: var(--blue-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      background: var(--surface-2);
+      color: #d6d9e0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #e4d4a8;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0a0b0d;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code { padding: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+    .table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--blue-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pills">
+        <span class="pill">인스타</span>
+        <span class="pill id">r9135944</span>
+      </div>
+      <span>2027. 01. 02. 14:58 KST</span>
+    </div>
+    <header class="hero">
+      <h1>SO-101(LeRobot) AI 로봇팔 — A1 mini 공식 STL &amp; 약 25만 원 제작 레퍼런스</h1>
+      <div class="meta">Instagram @zaeleez · Antigravity · 모바일 최적화 피드 보고서</div>
+    </header>
+    <section class="summary-card"><span class="summary-label">핵심 요약</span><p>@jecozy_의 25만 원대 SO-101(LeRobot) AI 로봇팔 릴스를 분석했습니다. 공식 GitHub에 Bambu Lab A1 mini 전용 STL이 제공되어 비-AMS 출력에 바로 적합하며, STS3215 서보 6개와 웹캠 2대 손 트래킹·책상 높이 자동 보정 구성을 확인했습니다.</p></section>
+    <article class="doc">
+      <h4>핵심 결론</h4>
+<ul><li><strong>분류 판정</strong>: <strong>3D 프린터 레퍼런스 (주)</strong> + <strong>AI 로보틱스 제작 워크플로우 참고 (보조)</strong></li><li><strong>원본 릴스</strong>: 제코지(<code>@jecozy_</code>) — <a href="https://www.instagram.com/jecozy_/reel/DgP0OkBBbuu/" target="_blank" rel="noopener noreferrer"><a href="https://www.instagram.com/jecozy_/reel/DgP0OkBBbuu/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/jecozy_/reel/DgP0OkBBbuu/</a></a> (2026-11-27 게시 · 38.5초)</li><li><strong>핵심 내용</strong>: 로봇 입문자가 AI(영상 내 Codex 데스크톱 앱 화면 확인)와 함께 오픈소스 로봇팔 <strong>SO-101 (LeRobot)</strong> 1대(Follower 암)를 <strong>약 25만 원</strong>에 제작하고, 리더암 대신 <strong>웹캠 2대(상단·측면)로 엄지·검지 끝을 트래킹</strong>해 실제 물건을 집도록 만든 사례입니다.</li><li><strong>Bambu Lab A1 mini 핵심 포인트</strong>: 공식 GitHub 저장소에 <strong><code>BambuLabA1mini_Follower_SO101.stl</code></strong> 전용 파일이 이미 제공되어 있어, 별도 분할 작업 없이 <strong>비-AMS A1 mini(180×180×180mm)에서 바로 출력 가능한 최상급 레퍼런스</strong>입니다.</li></ul>
+<hr />
+<h4>1. 3D 프린터 레퍼런스 초안 ([instagram-3d-refs.md](file://~/Documents/3Z/references/instagram-3d-refs.md) 형식)</h4>
+<p>아래 항목을 그대로 [instagram-3d-refs.md](file://~/Documents/3Z/references/instagram-3d-refs.md)에 추가할 수 있습니다.</p>
+<pre><code data-lang="markdown">### N. SO-101 (LeRobot) 오픈소스 AI 로봇팔 — 웹캠 2대 손 트래킹 단일 팔(Follower) 구성
+- **출처**: `@jecozy_` — [https://www.instagram.com/jecozy_/reel/DgP0OkBBbuu/](https://www.instagram.com/jecozy_/reel/DgP0OkBBbuu/)
+- **공식 저장소/STL**:
+  - 저장소: [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100)
+  - A1 mini 전용 Follower 일괄 STL: [BambuLabA1mini_Follower_SO101.stl](https://github.com/TheRobotStudio/SO-ARM100/blob/main/STL/SO101/Follower/BambuLabA1mini_Follower_SO101.stl) (PR #96 반영)
+  - 개별 파츠 폴더: [STL/SO101/Individual](https://github.com/TheRobotStudio/SO-ARM100/tree/main/STL/SO101/Individual) (공용 9종 + Follower 전용 2종 `Moving_Jaw_SO101.stl`, `Wrist_Roll_Follower_SO101.stl`)
+  - 조립·캘리브레이션 가이드: [Hugging Face LeRobot SO-101](https://huggingface.co/docs/lerobot/so101)
+- **분류**: 로보틱스 / 데스크 메이커 프로젝트 / 기능성 기구
+- **핵심 아이디어**: 검증된 오픈소스 6축 로봇팔 SO-101 하드웨어를 3D 프린팅하고, 별도 리더암 없이 웹캠 2대로 손가락(엄지·검지)을 추적해 물체를 집는 저비용(약 25만 원) AI 로봇팔 구현
+- **A1 mini (180mm · 비-AMS) 검토**:
+  - **빌드 볼륨 적합성**: 공식 `BambuLabA1mini_Follower_SO101.stl` 파일이 A1 mini `180×180×180mm` 베드에 맞춰 Z축 상향 배치로 제공됨. 분할 불필요.
+  - **비-AMS 투톤 전략**: 본체(화이트 등 단색)와 그리퍼 집게 파츠(`Moving_Jaw_SO101.stl` 또는 팁 패드)만 개별 STL로 플레이트를 분리 출력하면 AMS 없이도 영상처럼 깔끔한 화이트+오렌지 투톤 재현 가능.
+  - **공식 권장 출력 세팅**: 소재 **PLA+** (또는 하중·모터 발열 고려 시 PETG 검토), `0.4mm` 노즐 / `0.2mm` 레이어 높이, 인필 `15~20%`, 45° 초과 오버행에만 서포트 적용(**수평 나사 구멍 내부 서포트 제외 필수**).
+  - **출력 전 공차 검증(필수)**: 본출력 전 공식 [STL/Gauges](https://github.com/TheRobotStudio/SO-ARM100/tree/main/STL/Gauges)%EC%9D%98 서보 맞춤 게이지(`Gauge_0.STL`, `Gauge_tight_1.STL`) 또는 레고 테스트(`Lego_Size_Test_02_zero.STL`, `Lego_Size_Test_02_minuspoint1.STL`)로 **STS3215 서보 끼워맞춤 공차**를 먼저 확인해야 조립 실패를 막을 수 있음.
+  - **보드 마운트 선택 주의**: 사용하는 서보 드라이버 보드에 맞춰 `WaveShare_Mounting_Plate_SO101.stl` 또는 `Seeedstudio_Mounting_Plate_SO101.stl` 중 1종만 출력.</code></pre>
+<hr />
+<h4>2. 확인된 하드웨어 구성 및 실제작 비용</h4>
+<p>릴스 화면(12.0초 알리익스프레스 화면), 작성자 댓글, 공식 <code>SO-ARM100</code> README에서 직접 확인한 사양입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>확인된 사양 / 비용</th><th>출처 및 비고</th></tr></thead><tbody><tr><td><strong>서보 모터 (Follower 1대 기준)</strong></td><td><strong>Feetech STS3215</strong> 6개&lt;br&gt;- 영상 화면: <code>12V 30KG</code> 6pcs 세트 <strong>₩152,200</strong> (알리익스프레스)&lt;br&gt;- 작성자 댓글: 모터 개당 약 3만 원 × 6개</td><td>12V(30kg·cm) 버전 선택 시 <strong>12V 5A+ 전원 어댑터</strong> 필요 (공식 기본 7.4V 버전은 단가 $13.89 / 5V~6V 전원)</td></tr><tr><td><strong>기타 전자·잡비</strong></td><td>약 <strong>7만 원</strong> (버스 서보 컨트롤러 보드, 전원, 케이블, 클램프, 필라멘트 등)</td><td>작성자 댓글 기준 총 <strong>약 25만 원</strong> 소요</td></tr><tr><td><strong>3D 프린팅 파츠</strong></td><td>Follower 1대 기준 공용 9종 + Follower 전용 2종</td><td>A1 mini 직접 출력 시 필라멘트 비용만 발생 (외주 참고: 공식 README 기준 리더+팔로워 2대 PCBWay 약 $95)</td></tr><tr><td><strong>공식 국내/해외 키트 판매처</strong></td><td>국내: <a href="https://smartstore.naver.com/roboseasy" target="_blank" rel="noopener noreferrer">RoboSEasy (네이버 스마트스토어)</a>, <a href="https://www.brainus.io/" target="_blank" rel="noopener noreferrer">BrainUs</a>&lt;br&gt;해외: <a href="https://www.seeedstudio.com/SO-ARM100-Low-Cost-AI-Arm-Kit.html" target="_blank" rel="noopener noreferrer">Seeed Studio</a>, [Robonine](<a href="https://robonine.com/shop/so-arm101-black-white-robotic-arm-kit/" target="_blank" rel="noopener noreferrer">https://robonine.com/shop/so-arm101-black-white-robotic-arm-kit/</a></td><td>공식 <code>SO-ARM100</code> README 등록 판매처</td></tr></tbody></table></div>
+<hr />
+<h4>3. 보조 분석: AI 제작 워크플로우 (스킬화 검토)</h4>
+<p>이 릴스 자체에 복사해 바로 쓸 프롬프트나 완성 코드가 공개된 상태는 아니므로 <strong>즉시 독립 스킬 등록 대상은 보류</strong>하고, 아래 5단계 워크플로우 패턴만 참고하는 것이 실용적입니다.</p>
+<ol><li><strong>하드웨어 선정·장바구니 자동화</strong>: 검증된 오픈소스 기구(<code>SO-101</code>)를 고정하고, AI에게 필요 부품(서보·드라이버 보드·전원·나사) 목록과 구매 옵션을 정리시킴.</li><li><strong>프린터 맞춤 STL 준비</strong>: 공식 저장소에서 A1 mini 전용 STL(<code>BambuLabA1mini_Follower_SO101.stl</code>) 확보 후 출력·조립.</li><li><strong>시뮬레이션 선검증</strong>: 실물 구동 전 3D 물리 시뮬레이션(영상 19~20초, 노란색 SO-101 모델의 큐브 파지 테스트)으로 역기구학·자세 계산을 먼저 검증.</li><li><strong>리더암 대체 비전 트래킹</strong>: 로봇팔 2대 대신 <strong>웹캠 2대(상단: 앞뒤·좌우 / 측면: 높이)</strong>로 손가락 끝(검지·엄지)을 추적해 Follower 1대만 제어.</li><li><strong>실물 자동 보정 루틴</strong>: 영상 9.5~11초 Codex 화면에서 확인된 방식 — 로봇팔이 책상 16개 지점을 약한 힘으로 천천히 터치해 실제 책상 높이 오차(예: 계산값 대비 약 1.6cm 차이)를 실측하고, 감지 임계치를 AI와 반복 튜닝.</li></ol>
+<blockquote><strong>참고</strong>: 작성자는 댓글에서 커스텀 손 트래킹 소프트웨어의 <strong>GitHub 공유 및 제작 과정 롱폼 영상</strong>을 추후 공개 예정이라고 밝혔습니다. 해당 코드가 올라오면 실제 재사용 가능한 로컬 스킬/프로젝트로 바로 전환할 가치가 높습니다.</blockquote>
+<hr />
+<h4>확인 범위 및 제한 사항</h4>
+<ul><li>Aside(<code>aside --account u1</code>)를 통해 Instagram 릴스 원문, 전체 댓글·답글, 38.5초 영상의 20개 시각 프레임(한글/영문 자막 및 화면 UI 포함), 공식 <code>TheRobotStudio/SO-ARM100</code> 저장소를 직접 확인했습니다.</li><li>별도 오디오 청취는 수행하지 않았으며(영상 내 자막과 댓글 기반으로 확인), 작성자의 커스텀 손 트래킹 GitHub 링크는 아직 미공개 상태입니다.</li></ul>
+    </article>
+    <footer>zzaegent · Unlisted HTML Feed · Index 미등록</footer>
+  </main>
+</body>
+</html>
